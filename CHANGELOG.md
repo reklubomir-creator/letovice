@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.23 · 15. 12. 2026
+
+- Všechny dosud vykreslované analogové ciferníky mají skutečný čas Europe/Prague, včetně letního času a plynulé polohy hodinové ručičky podle minut.
+- Obnovení ciferníků po změně minuty i při vypnutých animacích a ruční volbě denního/nočního vzhledu.
+
 ## 1.7.22 · 15. 12. 2026
 
 - Chodci mají průchozí úseky a odstupy v metrech, kočárky širší rezervu; při střetu čekají nebo se otočí.
