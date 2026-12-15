@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.26 · 15. 12. 2026
+
+- Chodci mohou začínat a končit u modelovaných vchodů, pokud existuje krátké průchozí napojení na chodník; uvnitř budovy se nevykreslují. Vstupy bez přesné dokumentace jsou odvozené z fasád.
+- Stánky a betlém jako prostorové objekty s pevným společným směrem; světle modrobílé osvětlení stromu a bílé ozdobné kužely podle dodaných fotografií. Rozmístění kuželů a orientace jsou odhadnuté.
+- SDH Letovice, Nové Město 243/11: garáže, plochá střecha a věž podle historické fotografie (https://www.pozary.cz/clanek/49449-predstavujeme-sdh-mesta-letovice/); rozměry a současné barvy nejsou zaměřené.
+
 ## 1.7.25 · 15. 12. 2026
 
 - Chodci mají vícebodové cesty po propojených pěších komunikacích a vybírají dosažitelné cíle (obchody, nádraží, školy, park, stánky i další uzly). Po příchodu chvíli postojí a vyberou další cíl místo pravidelného otáčení na konci jednoho chodníku.
