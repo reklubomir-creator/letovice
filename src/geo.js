@@ -184,9 +184,9 @@ export function cityData(city,sq){
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   // Nádražní 167/6: trim the erroneous street-side footprint to the
-  // eastern edge of the mapped road, with a small facade clearance.
+  // eastern side of the road, with a larger sidewalk clearance.
   if(id===113988580){
-   const side=([x,y])=>x+172.9+(29.3/137.7)*(y+213.2)-4.2
+   const side=([x,y])=>x+172.9+(29.3/137.7)*(y+213.2)-9.0
    rings=rings.map(ring=>ring.flatMap((p,i)=>{
     const q=ring[(i+1)%ring.length],a=side(p),b=side(q),out=[]
     if(a>=0)out.push(p)
