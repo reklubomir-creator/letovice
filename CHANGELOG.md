@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.3.1 · 15. 12. 2026
+
+- Přirozenější české texty při načítání mapy a v záhlaví.
+
 ## 1.3.0 · 15. 12. 2026
 
 Kachny u mostu přes Svitavu na Masarykově náměstí. Hejna sama vzlétají, krouží a přistávají. Klepnutí na plovoucí kachnu zvedne její skupinku. Počet a pohyb jsou ilustrativní.
