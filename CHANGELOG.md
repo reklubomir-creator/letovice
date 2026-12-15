@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.2 · 15. 12. 2026
+
+- Tři řady oken hlavní budovy kláštera při zachování výšky; větší rozestupy oken. Souvislé oblouky kostelních oken, odlišné věžní otvory, výraznější barokní cibulová báň a hodiny. Širší přízemní okna Bártovy bez nápisů. Vizuální shoda vyžaduje kontrolu v prohlížeči.
+
 ## 1.5.1 · 15. 12. 2026
 
 - Oprava Bártovy dle OSM ID 113988425, nízká střecha a regresní test. Věže ve společném hloubkovém vykreslení; verzování modulů proti staré cache.

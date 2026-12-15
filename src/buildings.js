@@ -21,7 +21,7 @@ export const special=new Map([
  [282549739,['#f6d69d','#c35130',3,13,'castle']],
  [282983784,['#ffe7ca','#bb5137',2,8,'arcade']],
  [1193193124,['#fae3c2','#bc5136',2,8,'arcade']],
- [113989518,['#f3e7bf','#55534f',2,10.2,'monastery']],
+ [113989518,['#f3e7bf','#55534f',3,10.2,'monastery']],
  [282549737,['#f3e7bf','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
  [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
@@ -129,18 +129,24 @@ function facade(a,b,f){
   if(kind==='bartova')box(0,-.55*s,L,.55*s,'#754c38')
  }
  if(kind==='tower'){c.restore();return}
- const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:2.86)))
+ const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:kind==='monastery'?4.15:2.86)))
  const pitch=(L-s*.68)/columns,hw=h/levels,door=church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
-   let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:1.38)*s)
+   let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
    let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
    let left=X-wid/2,lit=rng()<(.21+.50*a.t+(b.centre?.18:0))||isArch||isDoor
    if(s<1.32){box(left,top,wid,hi,lit?P.gold:P.dark);continue}
    let F=s*.22
-   if(isArch){
+   if(isArch&&church){
+    // The real churches have continuous arched window openings, not rectangular window caps.
+    const shoulder=top+wid*.7,bottom=top+hi,arch=(w,t)=>[[X-w/2,bottom],[X-w/2,shoulder],[X-w*.38,top+wid*.25],[X,top-t],[X+w*.38,top+wid*.25],[X+w/2,shoulder],[X+w/2,bottom]]
+    poly(arch(wid+2*F,F),trim);poly(arch(wid,0),P.dark)
+    if(s>2.25)line([[X,shoulder],[X,bottom]],P.bark,.12*s)
+    continue
+   }else if(isArch){
     ellipse(X,top+wid*.14,wid*.72,wid*.85,trim);ellipse(X,top+wid*.14,wid*.58,wid*.72,P.dark)
     if(lit)ellipse(X,top+wid*.17,wid*.4,wid*.48,P.light)
    }else if(!isDoor&&b.spec&&k>0&&s>2.5){
@@ -240,16 +246,17 @@ function towerMesh(a,b){
   face([bottom[i],bottom[j],crown[j],crown[i]],shade,()=>{
    const p=(f,z)=>vertex([bottom[i][0]+(bottom[j][0]-bottom[i][0])*f,bottom[i][1]+(bottom[j][1]-bottom[i][1])*f,z])
    for(const z of [H,top-5.3,top-.25])line([p(0,z),p(1,z)],P.wall,.36*s)
-   poly([p(.39,top-4.9),p(.61,top-4.9),p(.61,top-2.4),p(.5,top-1.85),p(.39,top-2.4)],P.dark,P.bark,.15*s)
-   if(church){const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.72*s,.72*s,P.dark)}
-   else {const q=p(.5,top-1.1);clock(a,q[0],q[1],.8*s)}
+   const opening=church?[[.31,top-5.2],[.69,top-5.2],[.69,top-2.2],[.5,top-1.35],[.31,top-2.2]]:[[.32,top-6],[.68,top-6],[.68,top-3.15],[.59,top-2.85],[.41,top-2.85],[.32,top-3.15]]
+   poly(opening.map(([f,z])=>p(f,z)),P.dark,P.bark,.15*s)
+   if(church){const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.9*s,.9*s,'#b99a69');a.ellipse(q[0],q[1],.68*s,.68*s,P.dark)}
+   else {const q=p(.5,top-1.25);clock(a,q[0],q[1],1.02*s)}
   })
  }
  if(church){
   const tip=world(0,0,top+14.2)
   for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],tip],i%2?P.needle:P.spruce)
  }else{
-  const layers=[[R*Math.SQRT2,top],[3.25,top+.7],[3.75,top+2.1],[3.3,top+3.6],[1.55,top+5.0],[.7,top+6.1],[.7,top+7.7],[1.55,top+8.1],[1.65,top+9],[.1,top+10.6]]
+  const layers=[[R*Math.SQRT2,top],[3.45,top+.45],[2.65,top+1.25],[3.55,top+2.0],[3.85,top+2.9],[3.25,top+3.9],[1.65,top+5.0],[1.05,top+5.8],[1.05,top+7.4],[1.65,top+7.65],[1.5,top+8.55],[.75,top+9.4],[.1,top+10.6]]
   const start=ring(layers[0][0],layers[0][1],8)
   for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],start[(i*2+2)%8],start[(i*2+1)%8],start[i*2]],P.needle)
   for(let k=1;k<layers.length;k++){
