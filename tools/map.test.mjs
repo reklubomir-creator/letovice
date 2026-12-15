@@ -73,7 +73,7 @@ test('Ulice, zkrácené názvy, část obce, evidenční i orientační čísla'
   ['Komenskeho 5','Komenského 902/5'],['nadrazni 256/9','Nádražní 256/9'],
   ['Kochov 1','Kochov 1'],['Masarykovo nam 19','Masarykovo náměstí 210/19'],
   ['Jasinov ev.1','Jasinov ev.1'],['9. kvetna 725/51','9. května 725/51'],
-  ['zamek','Zámek Letovice'],['kostel','Kostel sv. Prokopa'],['nadrazi','Vlakové nádraží']
+  ['zamek','Zámek Letovice'],['kostel','Farní kostel sv. Prokopa'],['kostel svateho vaclava','Klášterní kostel sv. Václava'],['nadrazi','Vlakové nádraží']
  ])assert.equal(search.search(query)[0]?.name,result,query)
  assert.equal(search.search('neexistujiciulice111').length,0)
 })
