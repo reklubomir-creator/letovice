@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.11 · 15. 12. 2026
+
+- Auta, nákladní auta a autobusy čekají před sklopenými závorami podle skutečné trasy, tvoří fronty a po otevření zrychlují. Autobusy zachovávají virtuální čas jízdního řádu s odhadovaným zpožděním. Červenobílá regionální vozidla IDS JMK a Moravia S2, modrobílá ČD na R19/S22; import uchovává agenturu GTFS, pokud nejde jen o organizátora. Skutečné nasazení jednotlivých vozidel není známo.
+
 ## 1.5.10 · 15. 12. 2026
 
 - Oprava světlých výběžků: pěší plochy oddělené od motorových spojů, hlavní silnice překrývá vedlejší napojení, směrový filtr. Lampy mimo vozovky, koleje a vodu, bez shluků. Zábradlí jen u větších vodních přemostění. Závory na pravých stranách příjezdů se sklápějí při přiblížení simulovaného vlaku; výstraha bliká, řízení aut zatím není synchronizované.

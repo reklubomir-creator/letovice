@@ -1,0 +1,11 @@
+// Approximate liveries, not a claim about a particular assigned vehicle.
+const operators={
+ '254':'ČSAD Tišnov / ZDAR','255':'ČSAD Tišnov / ZDAR','271':'ČSAD Tišnov / DOPAZ','272':'ČSAD Tišnov / DOPAZ','273':'ČSAD Tišnov','274':'ČSAD Tišnov','275':'ČSAD Tišnov / ZDAR','276':'ČSAD Tišnov','277':'ČSAD Tišnov'
+}
+export function livery(run){
+ const line=String(run?.line||''),operator=run?.operator||operators[line]||(['S2','S22','R19'].includes(line)?'České dráhy':'')
+ if(/regiojet/i.test(operator))return {base:'#f5cf25',stripe:'#24252b',lower:'#e3ae19',roof:'#dddddb',upper:'#30343d',operator}
+ if(/arriva/i.test(operator))return {base:'#f1f3eb',stripe:'#058c89',lower:'#087e80',roof:'#d2d9d7',upper:'#233a43',operator}
+ if(line==='R19'||line==='S22')return {base:'#e8edf0',stripe:'#1767a8',lower:'#16487e',roof:'#b8c5ce',upper:'#244866',operator}
+ return {base:'#f4f3ef',stripe:'#c91f32',lower:'#b9bec4',roof:'#d8dadc',upper:'#323943',operator}
+}

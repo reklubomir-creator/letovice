@@ -1,5 +1,6 @@
 import {alignment} from './rail.js'
 import {gateGeometry,crossingClosed} from './topology.js'
+import {routeGates,advanceRoad} from './road-traffic.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
@@ -12,7 +13,7 @@ const week=[.18,.12,.1,.12,.27,.87,1.67,1.93,1.51,1.31,1.36,1.39,1.37,1.45,1.65,
 export function intensity(day,h){
  return (day+4)%7%6===0?(.16+1.12*Math.exp(-((h-14)**2)/42)):week[h]
 }
-export function scheduled(data,day,sec,lookahead=0){
+export function scheduled(data,day,sec,lookahead=0,grace=0){
  let out=[]
  for(let a=-1;a<=1;a++){
   const t=sec-a*86400,i=day+a-Date.parse(data.start)/86400000
@@ -24,9 +25,9 @@ export function scheduled(data,day,sec,lookahead=0){
    const start=marks.length>1&&first?marks[0][2]:marks[0][1]
    const end=marks.length>1&&last?marks.at(-1)[1]:marks.at(-1)[2]
    const enter=trip[5]+start-marks[0][1],exit=trip[6]+end-marks.at(-1)[2]
-   if(t<enter-lookahead||t>exit+16)continue
+   if(t<enter-lookahead||t>exit+16+(train?0:grace))continue
    const empty=first&&t<start-90||last&&t>end+90
-   out.push({trip,t,line,num,dest,train,empty,enter,exit,next:marks.find(m=>m[2]>=t),start,end})
+   out.push({trip,t,line,num,dest,train,empty,enter,exit,next:marks.find(m=>m[2]>=t),start,end,operator:trip[10]||'',serviceDay:day+a})
   }
  }
  return out
@@ -45,7 +46,8 @@ export function position(run,len){
  return last+(len-last)*clamp((t-departure)/Math.max(1,run.exit-departure),0,1)
 }
 export function movement(M,data,vehicle){
- const paths=new Map(),rails=new Map()
+ const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
+ let previousFrame=null
  function trainPath(id){
   // Use the identical geometry as the visible railway, including through
   // stations where the timetable adds projected stop points.
@@ -79,7 +81,7 @@ export function movement(M,data,vehicle){
   if(M.config.motion)now=Date.now()
   if(stamp!==Math.floor(now/1000)){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
-   live=scheduled(data,day,sec)
+   live=scheduled(data,day,sec,0,1800)
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
     key=day*24+hour;cars=[]
@@ -92,28 +94,50 @@ export function movement(M,data,vehicle){
    const track=trainPath(run.trip[4]),at=position(run,track.len),count=run.line==='R19'?5:run.line==='S2'?4:2
    for(let j=0;j<count;j++){const d=at-j*18;if(d>=0&&d<=track.len)trainPoints.push(along(track,d))}
   }
-  const time=Math.floor(sec)+now%1000/1000
+  const time=Math.floor(sec)+now%1000/1000,absolute=day*86400+time
+  const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
+  if(dt>15)states.clear()
+  previousFrame=now
+  const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[],closed=new Set(crossings.map((z,k)=>crossingClosed(z,trainPoints)?k:-1).filter(k=>k>=0))
+  const items=[],seen=new Set()
+  function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw){
+   if(!gates.has(pathId))gates.set(pathId,routeGates(l,crossings))
+   let state=states.get(id)
+   if(!state){
+    const d=target(initialTime)
+    if(d>l.len)return
+    state={time:initialTime,d,speed:maxSpeed};states.set(id,state)
+   }
+   seen.add(id)
+   if(state.d>l.len)return
+   items.push({state,gates:gates.get(pathId),target,half,maxSpeed,draw,l})
+  }
   for(const {id,start,speed,color,truck}of cars){
-   const d=(time-start)*speed
-   if(d<0)continue
-   const l=road(id)
-   if(d<l.len)vehicle(M,l,d,1,color,false,false,false,null,truck)
+   const age=time-start
+   if(age<0)continue
+   const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
+   enqueue(key,id,l,t=>Math.max(0,t*speed),age,truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck))
   }
   for(const run of live){
    const l=run.train?trainPath(run.trip[4]):road(run.trip[4]),count=run.train?(run.line==='R19'?5:run.line==='S2'?4:2):1
    run.t=Math.floor(run.t)+now%1000/1000
+   if(!run.train){
+    const key='bus:'+tripIds.get(run.trip)+':'+run.serviceDay
+    enqueue(key,run.trip[4],l,t=>position({...run,t},l.len),run.t,5.2,18,(d,st)=>{
+     run.xy=along(l,d);run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
+     vehicle(M,l,d,1,1,false,true,true,run)
+    })
+    continue
+   }
    const at=position(run,l.len)
    if(at<=l.len){run.xy=along(l,at);M.live.push(run)}
    const coaches=[]
-   for(let j=count-1;j>=0;j--){
-    let d=at-j*18
-    if(d<0||d>l.len)continue
-    const [x,y]=along(l,d)
-    coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})
-   }
-   for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))
-    vehicle(M,l,d,1,1,run.train,j===0,!run.train,run)
+   for(let j=count-1;j>=0;j--){const d=at-j*18;if(d<0||d>l.len)continue;const [x,y]=along(l,d);coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})}
+   for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))vehicle(M,l,d,1,1,true,j===0,false,run)
   }
+  if(step>0)advanceRoad(items,closed,step)
+  for(const v of items)if(v.state.d<=v.l.len)v.draw(v.state.d,v.state)
+  for(const k of states.keys())if(!seen.has(k))states.delete(k)
   if(M.z>1)for(const z of M.data.transport?.crossings||[]){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue

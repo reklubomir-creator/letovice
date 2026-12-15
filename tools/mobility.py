@@ -4,10 +4,16 @@ import sys
 src=zipfile.ZipFile(sys.argv[1])
 def rows(name):
  return csv.DictReader(io.TextIOWrapper(src.open(name+'.txt'),encoding='utf-8-sig'))
-routes={r['route_id']:r['route_short_name'] for r in rows('routes')}
+agencies={r.get('agency_id',''):r.get('agency_name','') for r in rows('agency')}
+route_rows={r['route_id']:r for r in rows('routes')}
+routes={k:r['route_short_name'] for k,r in route_rows.items()}
+def operator(route_id):
+ r=route_rows[route_id]
+ name=agencies.get(r.get('agency_id',''),'')
+ return '' if re.search(r'KORDIS|IDS JMK|Integrovan',name,re.I) else name
 stops={r['stop_id']:[r['stop_name'],round((float(r['stop_lon'])-16.574317)*72360,2),round((49.54668-float(r['stop_lat']))*111230,2),r.get('platform_code','')] for r in rows('stops')}
 local={k for k,v in stops.items()if -5810<v[1]<5500 and -7770<v[2]<4050}
-trips={r['trip_id']:[routes[r['route_id']],r['trip_headsign'],r['service_id']] for r in rows('trips')}
+trips={r['trip_id']:[routes[r['route_id']],r['trip_headsign'],r['service_id'],operator(r['route_id'])] for r in rows('trips')}
 times=collections.defaultdict(list)
 for r in rows('stop_times'):
  times[r['trip_id']].append([r['stop_id'],r['arrival_time'],r['departure_time']])
@@ -111,7 +117,7 @@ def legset(line,ids,before,after):
  full=[gate(pp[0],before),*pp,gate(pp[-1],after)]
  return [route(line,a,b) for a,b in zip(full,full[1:])]
 for key,v in good.items():
- line,dest,service=trips[key]
+ line,dest,service,carrier=trips[key]
  if not any(stops[s][0].startswith(('Letovice','Zboněk')) for s,*_ in v):continue
  within=[i for i,(s,*_)in enumerate(v)if inside(stops[s][1:3])]
  if not within:continue
@@ -137,7 +143,7 @@ for key,v in good.items():
   return max(1,round(gap*length/max(1,length+math.dist(stops[s][1:3],seq[0 if k<i else -1]))))
  start=marks[0][1]-offset(i-1,marks[0][1],marks[0][3])
  end=marks[-1][2]+offset(j+1,marks[-1][2],d-marks[-1][3])
- services.append([line,nums.get(key,''),dest,service,save(seq),start,end,marks,int(not before),int(not after)])
+ services.append([line,nums.get(key,''),dest,service,save(seq),start,end,marks,int(not before),int(not after),carrier])
 days={};date=lambda s:dt.datetime.strptime(s,'%Y%m%d').date()
 cal=list(rows('calendar'));start=min(date(r['start_date'])for r in cal);end=max(date(r['end_date'])for r in cal)
 for r in cal:

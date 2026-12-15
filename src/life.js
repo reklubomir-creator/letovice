@@ -3,6 +3,7 @@ import {ducks} from './ducks.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
+import {livery} from './livery.js'
 import {read} from './map.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,tree} from './geo.js'
 const cars=['#ba333b','#dce5eb','#3e547e','#398579','#9f3851','#f4bd45']
@@ -53,7 +54,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#172039',white='#eaf2fe',hue=train?(run.line==='S2'?'#d33735':'#20528e'):still?'#3978b6':cars[i%cars.length]
+ const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:cars[i%cars.length]
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
   for(let m=0;m<4;m++){
@@ -79,12 +80,12 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   }
   if(!engine)path(c,[p(L,.8,1),p(9.55,.8,1),p(9.55,.8,2.9),p(L,.8,2.9)],dark,dark)
  }
- body(.18,H*.59,L,W,still?white:hue,hue)
- if(train||still){
-  body(.45,.82,L,W,still?hue:run.line==='S2'?'#f6ba31':'#5196cc',white)
-  body(.86,1.14,L,W,still?'#488dcc':white,white)
+ body(.18,H*.59,L,W,hue,hue)
+ if(paint){
+  body(.18,.48,L,W,paint.lower,paint.lower)
+  body(.50,H*.32,L,W,paint.stripe,paint.base)
  }
- body(H*.58,H,(train||still)?L*.99:L*.61,W*.92,train?'#18233b':still?white:hue,train||still?'#becce2':hue,train?8:still?6:1)
+ body(H*.58,H,(train||still)?L*.99:L*.61,W*.92,paint?paint.base:hue,paint?paint.roof:hue,train?8:still?6:1)
  if(truck)body(.59,3.05,L*.77,W,white,white)
  if(run&&lo<=0&&hi>=0){
   let a=p(-L,0,H*.52),b=p(L,0,H*.52)
