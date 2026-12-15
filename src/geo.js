@@ -33,9 +33,24 @@ export function camera(height,q=0){
  const ang=2.69+q*Math.PI/2,C=Math.cos(ang),S=Math.sin(ang)
  function proj(x,y,z=0,level=height(x,y)){return [C*x+S*y,(-S*x+C*y)*TILT-(level-329)*.68-z*UP]}
  function inverse(u,v){
-  let x=0,y=0,d=v/TILT
-  for(let i=0;i<8;i++){x=C*u-S*d;y=S*u+C*d;d=(v+(height(x,y)-329)*.68)/TILT}
-  return [x,y]
+  const xy=d=>[C*u-S*d,S*u+C*d]
+  const residual=d=>d*TILT-(height(...xy(d))-329)*.68-v
+  let d=v/TILT
+  for(let i=0;i<48;i++){
+   const e=residual(d)
+   if(Math.abs(e)<.00001)return xy(d)
+   d-=e/TILT
+  }
+  // Steep terrain can make fixed-point iteration oscillate. Bracket the ground intersection.
+  let span=32,lo=d-span,hi=d+span
+  for(let i=0;i<16&&(residual(lo)>0||residual(hi)<0);i++){span*=2;lo=d-span;hi=d+span}
+  if(residual(lo)>0||residual(hi)<0)return xy(d)
+  for(let i=0;i<48;i++){
+   const mid=(lo+hi)/2,e=residual(mid)
+   if(Math.abs(e)<.00001)return xy(mid)
+   if(e>0)hi=mid;else lo=mid
+  }
+  return xy((lo+hi)/2)
  }
  return {proj,inverse,C,S,height,q}
 }
