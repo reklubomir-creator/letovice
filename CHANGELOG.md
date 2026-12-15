@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.25 · 15. 12. 2026
+
+- Chodci mají vícebodové cesty po propojených pěších komunikacích a vybírají dosažitelné cíle (obchody, nádraží, školy, park, stánky i další uzly). Po příchodu chvíli postojí a vyberou další cíl místo pravidelného otáčení na konci jednoho chodníku.
+- Kočárky a lidé s holí neplánují přes schody, zachovány odstupy a kolizní kontrola. Při zablokování čekají, případně přepočítají cestu; nevymýšlí se dlouhé spojky přes chybějící mapová data. Trasy a účely jsou simulované.
+
 ## 1.7.24 · 15. 12. 2026
 
 - Všechny dosud vykreslované analogové ciferníky mají skutečný čas Europe/Prague, včetně letního času a plynulé polohy hodinové ručičky podle minut.
