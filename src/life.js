@@ -1,6 +1,7 @@
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
+import {pedestrianClearance,walkerRadius,clearWalkSegments,roomFor,stepWalker} from './pedestrian-space.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
@@ -303,6 +304,7 @@ export function animate(M){
   }
   return hit
  }
+ const clearance=pedestrianClearance(data),walkCache=new WeakMap(),agents=new Map()
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
   [[-6,-6],[-5,4],[22,9],[31,8]], [[-54,-1],[-50,-3],[-40,-2],[-39,4]], [[-9,15],[-23,12],[-40,9],[-61,6]],
@@ -333,7 +335,7 @@ export function animate(M){
   }
   ref=spec
  }
- function move(time){
+ function move(time,dt){
   const s=M.z,parkedDraws=[]
   if(s>.65){
    const stamp=Math.floor(Date.now()/60000)
@@ -344,28 +346,46 @@ export function animate(M){
   parkedDraws.push(...winter(time))
   if(traffic)traffic(parkedDraws)
   else for(const item of parkedDraws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
-  let people=[]
   if(s<1.38)return
-  const go=(l,i,speed)=>{
-   const profile=pedestrianProfile(i,l.k!=='steps')
-   const phase=mod(i*31.21+time*speed*profile.speed,l.len*2),dir=phase<l.len?1:-1
-   const d=l.len-Math.abs(phase-l.len),[x,y]=along(l,d),[u,v]=M.screen(x,y)
-   const A=M.screen(...along(l,Math.max(0,d-.5))),B=M.screen(...along(l,Math.min(l.len,d+.5)))
-   const du=B[0]-A[0],dv=B[1]-A[1],length=Math.hypot(du,dv)||1
-   if(u>0&&u<M.w&&v>0&&v<M.h+26&&!M.obscured(u,v))people.push([u,v,i,false,[dir*du/length,dir*dv/length],profile])
+  const wanted=[],occupied=parkedDraws.map(o=>({p:o.p,r:1.15}))
+  const get=(key,l,i,speed,stillPoint=null)=>{
+   const profile=pedestrianProfile(i,l?.k!=='steps',!!stillPoint),r=walkerRadius(profile)
+   let a=agents.get(key)
+   if(!a){
+    if(stillPoint){if(!clearance.safe(stillPoint,r))return;a={p:stillPoint,still:true}}
+    else {
+     let cache=walkCache.get(l);if(!cache){cache=new Map();walkCache.set(l,cache)}
+     if(!cache.has(r))cache.set(r,clearWalkSegments(l,r,clearance.safe))
+     const parts=cache.get(r);if(!parts.length)return
+     const route=parts.reduce((best,p)=>p.len>best.len?p:best,parts[0])
+     const d=mod(i*31.21,route.len),p=along(route,d).slice(0,2)
+     a={route,d,p,dir:i%2?1:-1,wait:0}
+    }
+    Object.assign(a,{i,profile,r,speed:speed*profile.speed});agents.set(key,a)
+   }
+   wanted.push(a)
   }
-  for(let l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)go(l,l.id+i*5,1.02+i%4*.11)
-  festiveWalks.forEach((l,j)=>{for(let i=0;i<3;i++)go(l,67+j*11+i*7,.67+(i+j)%3*.23)})
-  for(let [x,y,n] of [[-48,-7,4],[-50,-6,5],[-29,-6,6],[-24,-8,3],[-22,9,7],[-34,-6,2],[5,1,1],[-20,6,9]]){
-   const [u,v]=M.screen(x,y);people.push([u,v,n,true])
+  for(const [x,y,n] of [[-48,-7,4],[-50,-6,5],[-29,-6,6],[-24,-8,3],[-22,9,7],[-34,-6,2],[5,1,1],[-20,6,9]])get('still'+n,null,n,0,[x,y])
+  for(const [j,l] of festiveWalks.entries())for(let i=0;i<3;i++)get('square'+j+':'+i,l,67+j*11+i*7,.67+(i+j)%3*.23)
+  for(const l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)get('path'+l.id+':'+i,l,l.id+i*5,1.02+i%4*.11)
+  const active=[]
+  // Give existing positions priority; new walkers enter only at free positions.
+  for(const a of wanted.sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
+   if(roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
+   else if(a.active&&!a.still&&roomFor(a.p,a.r,active)){active.push(a)}
+   else a.active=false
   }
-  people.sort((a,b)=>a[1]-b[1])
-  const [tx,ty]=M.screen(...tree)
-  for(let [x,y,n,still,heading,profile] of people){
-   const dh=(ty-y)/s
-   if(dh>-.3&&dh<21&&Math.abs(tx-x)<s*(7.5-.335*dh))continue
-   person(M,x,y,n,time,still,heading,profile)
+  for(const a of active)stepWalker(a,dt,active.filter(b=>b!==a).concat(occupied),clearance.safe)
+  const people=[]
+  for(const a of active){
+   const [u,v]=M.screen(...a.p)
+   if(u<0||u>M.w||v<0||v>M.h+26||M.obscured(u,v)||clearance.occluded(M,a.p,u,v,a.profile))continue
+   let heading=[1,0]
+   if(a.route){const [, ,dx,dy]=along(a.route,a.d),B=M.screen(a.p[0]+dx*a.dir,a.p[1]+dy*a.dir),L=Math.hypot(B[0]-u,B[1]-v)||1;heading=[(B[0]-u)/L,(B[1]-v)/L]}
+   people.push({u,v,a,heading})
   }
+  people.sort((a,b)=>a.v-b.v)
+  for(const {u,v,a,heading} of people)person(M,u,v,a.i,time,a.still||a.wait>0,heading,a.profile)
  }
  function burst(x,y,n=48){
   for(let i=0;i<n;i++){
@@ -394,7 +414,7 @@ export function animate(M){
    rect(c,x+Math.sin(phase)*S*.6,y+Math.cos(phase)*S*.37,L*1.2*V.k,z*.17,i%3?'#b4e5fc':'#ffd78b')
   }
   c.globalAlpha=1
-  move(time)
+  move(time,dt)
   flock(time)
   if(z>1.34){
    const p=V.lights
