@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.3 · 15. 12. 2026
+
+- Mapová data se načítají z adresáře s číslem verze, včetně komprimovaných souborů a jejich nekomprimované alternativy. Aktualizace tak nepřebírá starý katastrální výřez z cache. Správní území Letovic (20 katastrů) zůstává stejné jako ve verzi 1.7.2. Staré adresy jsou zachovány pro dříve otevřené klienty.
+
 ## 1.7.2 · 15. 12. 2026
 
 - Mapa zahrnuje celé správní území města Letovice (RÚIAN 581917), tedy všech 20 jeho katastrálních území včetně místních částí. Sestavení ověřuje počet a příslušnost katastrů a spojuje jejich hranice. Samostatné okolní obce nejsou zahrnuty. Obnoven širší rozsah oddálení. Úpravy typologie staveb z 1.7.1 zůstávají zachovány.

@@ -12,6 +12,10 @@ for(const x of datasets){
  const buf=readFileSync('dist/data/'+x)
  if(buf.length>50000)writeFileSync('dist/data/'+x+'.gz',gzipSync(buf,{level:9}))
 }
+// Keep legacy data URLs for already-open older clients, and publish an immutable
+// versioned set for new clients. Copy only files, not nested directories.
+mkdirSync('dist/data/'+version,{recursive:true})
+for(const x of readdirSync('dist/data',{withFileTypes:true}).filter(x=>x.isFile()))cpSync('dist/data/'+x.name,'dist/data/'+version+'/'+x.name)
 for(const x of ['index.html','app.js','sources.html'])writeFileSync('dist/'+x,readFileSync('src/'+x,'utf8').replaceAll('__VERSION__',version))
 // Version all ES-module imports including the render worker.
 for(const x of readdirSync('dist').filter(x=>x.endsWith('.js'))){

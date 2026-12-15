@@ -1,10 +1,13 @@
 import {terrain,camera,cityData,tree,clamp,pointIn,scopePoint} from './geo.js'
 import {localLight} from './palette.js'
 import {transportDetails} from './topology.js'
+// Each published data set has a unique directory, independent of browser/CDN caches.
+export const datasetUrl=(name,version=new URL(import.meta.url).searchParams.get('v'))=>
+ './data/'+(version?encodeURIComponent(version)+'/':'')+name
 export const read=async(name,onload)=>{
  const zipped=typeof DecompressionStream!=='undefined'&&name!=='square.json'
- let res=await fetch('./data/'+name+(zipped?'.gz':''))
- if(!res.ok&&zipped)res=await fetch('./data/'+name)
+ let res=await fetch(datasetUrl(name+(zipped?'.gz':'')))
+ if(!res.ok&&zipped)res=await fetch(datasetUrl(name))
  if(!res.ok)throw Error('Chybí soubor '+name)
  let b=await res.arrayBuffer()
  if(new Uint8Array(b,0,1)[0]===31&&new Uint8Array(b)[1]===139){
