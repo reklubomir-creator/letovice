@@ -1,0 +1,25 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {distancePath} from '../src/geo.js'
+import {pedestrianClearance,marketStalls,clearWalkSegments,walkerRadius,roomFor,stepWalker} from '../src/pedestrian-space.js'
+test('market props, mapped trees and buildings reserve real ground',()=>{
+ const c=pedestrianClearance({square:{square:[],trees:[[10,10]],benches:[],beds:[]},buildings:[{rings:[[[0,0],[4,0],[4,4],[0,4]]]}]})
+ assert.equal(c.safe(marketStalls[0],.48),false)
+ assert.equal(c.safe([10,10],.48),false)
+ assert.equal(c.safe([2,2],.48),false)
+ assert.equal(c.safe([20,20],.48),true)
+})
+test('walks are split at obstacles and stroller requires more clearance',()=>{
+ const l=distancePath([[-10,0],[10,0]]),safe=(p,r)=>Math.abs(p[0])>2+r
+ const parts=clearWalkSegments(l,.5,safe)
+ assert.equal(parts.length,2)
+ assert.ok(parts.every(p=>p.pts.every(q=>safe(q,.5))))
+ assert.ok(walkerRadius({type:'stroller'})>walkerRadius({type:'adult'}))
+})
+test('walker waits instead of passing through another person',()=>{
+ const a={route:distancePath([[0,0],[10,0]]),d:1,p:[1,0],dir:1,r:.48,speed:1},other={p:[2.15,0],r:.48}
+ assert.equal(roomFor([1.18,0],a.r,[other]),false)
+ stepWalker(a,.18,[other],()=>true);assert.deepEqual(a.p,[1,0])
+ for(let i=0;i<11;i++)stepWalker(a,.18,[other],()=>true)
+ assert.ok(a.dir===-1||a.p[0]<1)
+})
