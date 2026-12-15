@@ -10,7 +10,7 @@ export function parkingFootprint(x,y,angle){
 }
 export function parkedVehicles(data){
  const all=[]
- for(const z of data.zones.filter(z=>z.k==='parking')){
+ for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
   const ring=z.rings[0],b=z.b
   if(b[2]-b[0]<2||b[3]-b[1]<2)continue
   const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail'].includes(l.k))
@@ -27,11 +27,12 @@ export function parkedVehicles(data){
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return
    if(all.some(v=>Math.hypot(v.x-x,v.y-y)<2.65))return
    const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
-   const car={x,y,angle,color,occupancy,lot:z.id,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
+   const car={x,y,angle,color,occupancy,lot:z.id,residentialParking:z.residentialParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    slots.push(car);all.push(car)
   }
   const width=top-bot
-  if(width<5.4){for(let u=lo+2.7;u<=hi-2.7;u+=5.5)add(u,(bot+top)/2,axis)}
+  if(z.rowParking){for(let u=lo+1.4;u<=hi-1.35;u+=2.8)add(u,(bot+top)/2,axis+Math.PI/2)}
+  else if(width<5.4){for(let u=lo+2.7;u<=hi-2.7;u+=5.5)add(u,(bot+top)/2,axis)}
   else {
    const rows=[bot+2.65]
    if(width>=10.8)rows.push(top-2.65)
@@ -43,7 +44,7 @@ export function parkedVehicles(data){
  return all
 }
 export function parkingOccupancy(car,hour){
- const residential=[282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172].includes(car.lot)
+ const residential=car.residentialParking||[282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172].includes(car.lot)
  const pool=[47157571,69728059,69728098].includes(car.lot),day=hour>=7&&hour<19
  return car.occupancy<(pool?.16:residential?(day?.53:.84):day?.67:.30)
 }

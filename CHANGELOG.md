@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.20 · 15. 12. 2026
+
+- Sídliště: samostatné řady kolmého parkování na Družstevní, Průchodní a Komenského podle dodaných leteckých snímků z 30. 7. 2024. Polohy jsou odhadnuté z uliční geometrie, s mezerami pro průjezdy a zeleň.
+- Původní zpevněné plochy jsou zachovány; nevhodné automatické rozložení aut na dvou plochách nahrazeno řadami. Nová stání respektují stávající kontrolu kolizí a večerní rezidenční obsazenost.
+- Regresní test rozložení a parkovací orientace na skutečných datech.
+
 ## 1.7.19 · 15. 12. 2026
 
 - Bruslař se otáčí na cyklostezce u příjezdu k letišti a dál směrem na Písečnou nepokračuje; stále jezdí až k J. Haška a zpět.

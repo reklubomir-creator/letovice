@@ -65,8 +65,36 @@ export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,re
 export const removedBytexIds=[113988768,113990187,113989522,113989552]
 export const nadrazniParkingId=-20408
 export const bytexGroundId=-13705
+// Parking rows interpreted from the supplied aerial photos (30 July 2024).
+// Endpoints are approximate local metres; separate rows preserve driveway gaps.
+export const estateParkingRows=[
+ // Družstevní, on the estate side of the through road
+ [[849.8,271.2],[846.1,253.8]],
+ [[839.6,231.3],[838.2,223.1]],
+ [[832.1,207.5],[827.5,186.1]],
+ [[820.4,161.4],[817.4,148.1]],
+ [[811.9,132.1],[809.5,121.5]],
+ // Průchodní, on the side of the smaller buildings
+ [[765.8,256.2],[764.3,250.6]],
+ [[758.6,233.8],[755.2,218.2]],
+ [[751.3,210.3],[746,210.5]],
+ [[750.2,194.7],[747,194.8]],
+ // Komenského, north of the roadway, interrupted at Průchodní
+ [[826.2,292.5],[794,294.9]],
+ [[766.6,300.5],[751.8,302]]
+]
+export const estateParkingId=i=>-170200-i
+function estateParkingZone([a,b],i){
+ const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
+ const p=(u,v)=>[a[0]+u*dx-v*dy,a[1]+u*dy+v*dx]
+ const ring=[p(-1.4,-2.6),p(len+1.4,-2.6),p(len+1.4,2.6),p(-1.4,2.6)]
+ return {id:estateParkingId(i),k:'parking',rings:[ring],b:bounds(ring),rowParking:true,residentialParking:true}
+}
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
+ // Keep existing paved areas, but replace their automatic parking layout with individual rows.
+ for(const z of zones)if([282549820,708044390].includes(z.id))z.noAutoParking=true
+ zones.push(...estateParkingRows.map(estateParkingZone))
  // Reuse the former footprints as clickable cleared ground; keep ELIM and the street-side businesses.
  for(const [id,, ,r] of city.buildings)if(removedBytexIds.includes(id)){
   const rings=r.map(coords);zones.push({id:bytexGroundId,k:'cleared',rings,b:bounds(rings[0])})
