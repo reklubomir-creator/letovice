@@ -22,6 +22,7 @@ try{
 }catch{}
 const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config))}catch{}}
 function bind(M){
+ installStreetView(M)
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
@@ -412,6 +413,47 @@ function bind(M){
  })
  mode()
 }
+
+function installStreetView(M){
+ const button=document.createElement('button');button.textContent='3D';button.title='Pohled chodce nebo řidiče';button.setAttribute('aria-label',button.title);
+ document.querySelector('#tools .glass').append(button);
+ const root=document.createElement('section');root.hidden=true;root.style.cssText='position:fixed;inset:0;z-index:10000;background:#152337;color:white;overflow:hidden';
+ const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated';root.append(cv);
+ const bar=document.createElement('div');bar.style.cssText='position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center';root.append(bar);
+ const make=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.style.cssText='padding:10px 14px;background:#20354e;color:white;border:1px solid #c2d3e2;border-radius:8px;font:inherit;touch-action:none';b.onclick=fn;bar.append(b);return b};
+ const info=document.createElement('div');info.style.cssText='position:absolute;bottom:90px;left:12px;right:12px;text-align:center;text-shadow:0 1px 3px black;pointer-events:none';root.append(info);
+ const pad=document.createElement('div');pad.style.cssText='position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px';root.append(pad);
+ document.body.append(root);
+ const ctx=cv.getContext('2d'),keys=new Set();let mode='walk',x=0,y=0,yaw=0,last=0,frame=0,drag=null,active=false;
+ const roads=M.data.lines.filter(l=>['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service'].includes(l.k));
+ const walks=M.data.lines.filter(l=>['footway','path','pedestrian','cycleway','living_street'].includes(l.k));
+ function nearest(px,py,list){let best=null,d=Infinity;for(const l of list){if(px<l.b[0]-d||px>l.b[2]+d||py<l.b[1]-d||py>l.b[3]+d)continue;for(let i=1;i<l.pts.length;i++){const a=l.pts[i-1],b=l.pts[i],dx=b[0]-a[0],dy=b[1]-a[1],q=dx*dx+dy*dy;if(!q)continue;const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/q)),u=a[0]+t*dx,v=a[1]+t*dy,e=Math.hypot(px-u,py-v);if(e<d){d=e;best={x:u,y:v,d,angle:Math.atan2(dx,dy),l}}}}return best}
+ function setMode(m,reset=false){mode=m;walkButton.setAttribute('aria-pressed',String(m==='walk'));driveButton.setAttribute('aria-pressed',String(m==='drive'));if(reset){const p=M.world();x=p[0];y=p[1]}const n=nearest(x,y,m==='drive'?roads:walks);if(n&&(m==='drive'||n.d<80)){x=n.x;y=n.y;yaw=n.angle}info.textContent=(m==='walk'?'Chůze':'Jízda')+' · WASD / šipky · tažením rozhlížení · Esc návrat'}
+ const walkButton=make('Chodec',()=>setMode('walk')),driveButton=make('Řidič',()=>setMode('drive'));
+ function close(){active=false;root.hidden=true;keys.clear();cancelAnimationFrame(frame);M.fly(x,y,Math.max(5,M.z),0,false);M.update()}
+ make('Zpět na mapu',close);
+ for(const [key,label] of [['a','◀'],['w','▲'],['s','▼'],['d','▶']]){const b=document.createElement('button');b.textContent=label;b.style.cssText='width:52px;height:52px;background:#20354ecc;color:white;border:1px solid #c2d3e2;border-radius:8px;touch-action:none;font-size:22px';pad.append(b);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(key)}
+ function key(e,down){if(!active)return;const k=e.key.toLowerCase();if(k==='escape'&&down){e.preventDefault();e.stopImmediatePropagation();close();return}if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();if(down)keys.add(k);else keys.delete(k)}
+ window.addEventListener('keydown',e=>key(e,true),true);window.addEventListener('keyup',e=>key(e,false),true);window.addEventListener('blur',()=>keys.clear());
+ cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){yaw+=(e.clientX-drag)*.005;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>drag=null;
+ function render(now){if(!active)return;const dt=Math.min(.05,(now-last)/1000||0);last=now;
+ const turn=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);yaw+=turn*dt*(mode==='drive'?1.1:1.9);
+ const move=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);
+ if(move){const step=move*dt*(mode==='drive'?9:2),nx=x+Math.sin(yaw)*step,ny=y+Math.cos(yaw)*step;if(mode==='drive'){const n=nearest(nx,ny,roads);if(n&&n.d<Math.max(1.5,n.l.w/2)){x=nx;y=ny}}else if(!M.data.buildings.some(b=>nx>=b.b[0]&&nx<=b.b[2]&&ny>=b.b[1]&&ny<=b.b[3]&&streetInside([nx,ny],b.rings[0]))){x=nx;y=ny}}
+ const w=Math.min(1000,Math.max(320,Math.round(cv.clientWidth*.8))),h=Math.max(220,Math.round(w*cv.clientHeight/Math.max(1,cv.clientWidth)));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const f=w*.74,hy=h*.44,eye=M.height(x,y)+(mode==='drive'?1.35:1.7),sn=Math.sin(yaw),cs=Math.cos(yaw),night=M.t>.65;
+ ctx.fillStyle=night?'#263651':'#a9c5df';ctx.fillRect(0,0,w,hy);ctx.fillStyle=night?'#8191a6':'#e5e9ef';ctx.fillRect(0,hy,w,h-hy);
+ const faces=[];function transform(p){let dx=p[0]-x,dy=p[1]-y;return [dx*cs-dy*sn,p[2]-eye,dx*sn+dy*cs]}
+ function face(ps,color){const vs=ps.map(transform),out=[];for(let i=0;i<vs.length;i++){const a=vs[i],b=vs[(i+1)%vs.length];if(a[2]>=.45)out.push(a);if((a[2]>=.45)!==(b[2]>=.45)){const t=(.45-a[2])/(b[2]-a[2]);out.push(a.map((v,j)=>v+(b[j]-v)*t))}}if(out.length<3)return;faces.push({d:out.reduce((s,p)=>s+p[2],0)/out.length,color,ps:out.map(p=>[w/2+p[0]*f/p[2],hy-p[1]*f/p[2]])})}
+ const nearby=b=>b[0]<x+150&&b[2]>x-150&&b[1]<y+150&&b[3]>y-150;
+ for(const l of roads){if(!nearby(l.b))continue;for(let i=1;i<l.pts.length;i++){const a=l.pts[i-1],b=l.pts[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)continue;const k=l.w/2,nx=-dy/len*k,ny=dx/len*k;const p=(q,s)=>[q[0]+nx*s,q[1]+ny*s,M.height(...q)+.03];face([p(a,1),p(b,1),p(b,-1),p(a,-1)],night?'#424e61':'#737c85')}}
+ for(const b of M.data.buildings){if(!nearby(b.b))continue;const ring=b.rings[0],base=M.height(b.x,b.y),H=(b.l||2)*3.2+.7;for(let i=0;i<ring.length;i++){const a=ring[i],q=ring[(i+1)%ring.length];face([[...a,base],[...q,base],[...q,base+H],[...a,base+H]],night?(i%2?'#736c6c':'#958781'):(i%2?'#c5ad96':'#e2c6aa'));const len=Math.hypot(q[0]-a[0],q[1]-a[1]),n=Math.min(14,Math.floor(len/3));for(let j=0;j<n;j++){const t=(j+.5)/n,u=a[0]+(q[0]-a[0])*t,v=a[1]+(q[1]-a[1])*t,dx=(q[0]-a[0])/len*.45,dy=(q[1]-a[1])/len*.45;for(let z=1.2;z<H-1;z+=3.2)face([[u-dx,v-dy,base+z],[u+dx,v+dy,base+z],[u+dx,v+dy,base+z+1.1],[u-dx,v-dy,base+z+1.1]],night?'#e1ba76':'#526b80')}}face(ring.map(p=>[...p,base+H]),night?'#a1aabc':'#f1f3f5')}
+ faces.sort((a,b)=>b.d-a.d);for(const q of faces){ctx.beginPath();q.ps.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=q.color;ctx.fill()}
+ if(mode==='drive'){ctx.fillStyle='#182331';ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,h*.88);ctx.lineTo(w*.18,h*.79);ctx.lineTo(w*.82,h*.79);ctx.lineTo(w,h*.88);ctx.lineTo(w,h);ctx.fill();ctx.strokeStyle='#3d4856';ctx.lineWidth=12;ctx.beginPath();ctx.arc(w*.28,h*.99,h*.12,Math.PI,2*Math.PI);ctx.stroke()}
+ frame=requestAnimationFrame(render)}
+ button.onclick=()=>{if(active)return;root.hidden=false;active=true;setMode('walk',true);last=performance.now();frame=requestAnimationFrame(render)};
+}
+function streetInside(p,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
+
 try{
  const raw=await load(()=>$('progress').value++)
  const M=createMap(raw,config,()=>{$('progress').value=7;$('loading').hidden=true},fail)
