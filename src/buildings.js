@@ -35,6 +35,7 @@ export const special=new Map([
  [55935891,['#ed9690','#953f41',2,8.6,'primary']],
  [273611448,['#fff1d2','#504958',2,8.4,'station']],
  [432451779,['#ece6d8','#515068',1,4.7,'bus']],
+ [113989971,['#ead79d','#535c61',1,4.1,'capkova']],
  [113989789,['#b7b9b4','#424a4e',1,4.4,'firestation']],
  [113988467,['#f4ebcb','#6c5261',2,8,'hospital']],
  [113988606,['#eabe85','#995043',2,9,'museum']]
@@ -211,11 +212,33 @@ function facade(a,b,f){
   c.restore();return
  }
  if(kind==='firestation'){
-  box(0,-h,L,.32*s,'#454e52');box(0,-.24*s,L,.24*s,'#888b84')
-  if(f.j===5||f.j===3){
-   const n=f.j===5?3:2,pitch=L/n,D=Math.min(3.4*s,h*.87)
-   for(let j=0;j<n;j++){const X=pitch*(j+.5),W=Math.min(pitch*.86,4.2*s);box(X-W/2,-D,W,D,'#474e53');for(let k=1;k<7;k++)box(X-W/2,-D+D*k/7,W,.055*s,'#697176')}
-  }else if(len>5){for(let j=1;j<=Math.max(1,Math.floor(len/4));j++){const n=Math.max(1,Math.floor(len/4)),X=L*j/(n+1);box(X-.65*s,-h*.73,1.3*s,.85*s,'#4e6775')}}
+  const office=b.wing==='office',front=office&&f.j===3
+  if(front)box(.07*L,-h,.34*L,h,'#606976')
+  box(0,-h,L,.24*s,'#343f49');box(0,-.24*s,L,.24*s,'#747679')
+  if(!office&&f.j===0){
+   const pitch=L/4,D=h-.91*s
+   box(0,-h,L,.91*s,'#465668')
+   if(s>1.3){
+    c.fillStyle='#f6fafc';c.font='bold '+(.78*s)+'px sans-serif';c.textAlign='center'
+    c.fillText('HASIČI LETOVICE',L/2,-h+.73*s,L*.8)
+   }
+   for(let j=0;j<4;j++){
+    const X=pitch*(j+.5),W=pitch*.84,left=X-W/2
+    box(left,-D,W,D,'#3b4149')
+    box(left+.12*s,-D+.12*s,W-.24*s,D-.12*s,'#aa3028')
+    for(let k=0;k<4;k++)box(left+W*(.05+k*.23),-D+.32*s,W*.21,.54*s,'#354759')
+    for(let k=1;k<5;k++)box(left,-D+k*D/5,W,.045*s,'#792e2c')
+    if(j===3){box(X-.56*s,-2*s,1.12*s,2*s,'#dac8b9');box(X-.45*s,-1.89*s,.9*s,1.89*s,'#9b3029')}
+   }
+  }else if(len>4){
+   const n=front?4:Math.floor(len/3.5)
+   for(let k=0;k<levels;k++)for(let j=0;j<n;j++){
+    if(front&&!k&&j>1)continue
+    const X=L*(j+.5)/n,Y=-s*(2.6+k*3.25)
+    box(X-.87*s,Y,1.74*s,1.48*s,'#e1e3df')
+    for(let m of [-.74,.06])box(X+m*s,Y+.1*s,.68*s,1.22*s,'#425c71')
+   }
+  }else if(office&&f.j===4){box(.3*L,-2.3*s,.4*L,2.3*s,'#60342d');box(.34*L,-2.1*s,.32*L,1.3*s,'#87a0ab')}
   c.restore();return
  }
  if(kind==='garage'||kind==='utility'){
@@ -800,7 +823,15 @@ export function buildings(a,city){
   a.ellipse(cx,cy-H,1.6*s,.63*s,P.ink);a.spark(cx+1.8*s,cy-H-s,.47*s,'#fe4934')
   a.hits.push([11540140264,[[cx-3*s,cy],[cx-3*s,cy-H],[cx+3*s,cy-H],[cx+3*s,cy]],cy])
  })
- for(let b of city.buildings){
+ function* parts(){
+  for(const b of city.buildings){
+   if(b.id!==113989789){yield b;continue}
+   const r=b.rings[0]
+   yield {...b,wing:'hall',rings:[[r[5],r[6],r[7],r[8],r[9],r[0]]]}
+   yield {...b,wing:'office',rings:[[r[0],r[1],r[2],r[3],r[4],r[5]]]}
+  }
+ }
+ for(let b of parts()){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
   let base=cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
@@ -820,9 +851,10 @@ export function buildings(a,city){
   let levels=spec?.[2]||profile?.levels||l||(centre||size>23?2:1)
   let H=spec?.[3]||profile?.H||(levels*3.23+.72)
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
+  if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
@@ -848,7 +880,7 @@ export function buildings(a,city){
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
     for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
-   if(kind==='firestation')fireStationTower(a,b)
+   if(b.wing==='office')fireStationTower(a,b)
    gable?.()
    tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
@@ -887,9 +919,11 @@ function fireStationTower(a,b){
  const sides=ring.map((q,i)=>({q,n:ring[(i+1)%4],i})).filter(({q,n})=>p(q,0)[0]>p(n,0)[0])
  sides.sort((a,b)=>p(a.q,0)[1]-p(b.q,0)[1])
  for(const {q,n,i} of sides){
-  poly([p(q,b.H),p(n,b.H),p(n,H),p(q,H)],i%2?'#a8aaa4':'#c3c4bd',P.ink,.12*s)
-  for(const f of [.28,.72]){const pt=(z,t)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z);poly([pt(H-2,f-.12),pt(H-2,f+.12),pt(H-1,f+.12),pt(H-1,f-.12)],'#415361','#e1e2db',.08*s)}
+  poly([p(q,b.H),p(n,b.H),p(n,H),p(q,H)],i%2?'#94382c':'#d24a32',P.ink,.12*s)
+  const mid=(t,z)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z)
+  poly([mid(.22,b.H),mid(.78,b.H),mid(.78,H),mid(.22,H)],'#58616a')
+  for(const f of [.35,.65]){const pt=(z,t)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z);poly([pt(H-2,f-.12),pt(H-2,f+.12),pt(H-1,f+.12),pt(H-1,f-.12)],'#415361','#e1e2db',.08*s)}
  }
  poly(ring.map(q=>p(q,H)),P.snow,'#4e5657',.18*s)
- const Q=p([cx,cy],H);line([Q,[Q[0],Q[1]-.65*s]],'#40464b',.15*s)
+ const Q=p([cx,cy],H);line([Q,[Q[0],Q[1]-3.2*s]],'#40464b',.15*s)
 }

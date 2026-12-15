@@ -121,6 +121,9 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
+ const apron=[[119.25,121.15],[120.7,130],[123.5,148.2-16.4*8.2/28.7]]
+ lines.push({id:-113989789,k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

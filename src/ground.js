@@ -53,6 +53,49 @@ export function ground(a,data,trees){
   }
  }
  recreation(a,data)
+ if(intersects(a.bounds,[109,118,144,146])){
+  // Flared forecourt spanning all four doors, narrowing at the street.
+  poly([[109.9,118.6],[128.6,123.7],[127.6,127.2],[126.5,132],[127.5,139],[119,141.5],[117,132],[111,127]].map(proj),P.road,P.stone,.16*s)
+  if(s>1){
+   const [u,v]=point(136,133)
+   add(v,()=>{
+    const stone='#90775c'
+    ellipse(u,v,1.15*s,.42*s,P.shadow+'88')
+    box(u-.8*s,v-.34*s,1.6*s,.34*s,stone)
+    box(u-.46*s,v-2.2*s,.92*s,1.9*s,'#b49772')
+    box(u-.64*s,v-2.42*s,1.28*s,.28*s,stone)
+    poly([[-.41,-2.42],[-.34,-3.6],[0,-3.84],[.31,-3.56],[.46,-2.42]].map(([x,y])=>[u+x*s,v+y*s]),'#695949')
+    ellipse(u,v-3.98*s,.23*s,.28*s,stone)
+   })
+  }
+ }
+ if(intersects(a.bounds,[-68,103,-5,157])){
+  const pad=(x,y,w,d,col)=>poly([[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(proj),col,P.stone,.12*s)
+  const path=ps=>line(ps.map(proj),mix(P.pave,P.snow,.36),1.45*s)
+  poly([[-34,125.9],[-10,126.3],[-7,125],[-7,129],[-24,131],[-24,129],[-34,129]].map(proj),'#83a7a0',P.pave,.42*s)
+  path([[-42,123],[-42,139],[-43,140],[-47,140],[-48,139],[-48,134],[-47,133],[-42,132],[-24,131]])
+  pad(-26,133,14,6,'#cec9b6')
+  for(const [x,y] of [[-48,117],[-51,121]]){
+   pad(x,y,3.5,4,'#edb746')
+   line([[x,y],[x+3.5,y+4]].map(proj),'#ffe090',.16*s)
+  }
+  for(const [x,y] of [[-37,137],[-56,146]]){
+   poly(Array.from({length:16},(_,i)=>point(x+3.8*Math.cos(i*Math.PI/8),y+3.6*Math.sin(i*Math.PI/8))),'#dcc399',P.pave,.2*s)
+   if(s<.9)continue
+   const pt=(dx,dy,z)=>point(x+dx,y+dy,z)
+   add(pt(0,0,0)[1],()=>{
+    for(const d of [-1,1])line([pt(d*1.6,-.9,0),pt(d*1.6,0,2.4),pt(d*1.6,.9,0)],'#98502a',.19*s)
+    line([pt(-1.6,0,2.4),pt(1.6,0,2.4)],'#cd482e',.23*s)
+    for(const d of [-.5,.5])line([pt(d,0,2.4),pt(d,0,.54)],P.ink,.07*s)
+    line([pt(-.56,0,.54),pt(.56,0,.54)],'#ed9c26',.33*s)
+   })
+  }
+  for(const y of [142,144])line([[-46,y],[-44,y]].map(proj),'#9d5736',.48*s)
+  for(const ps of [[[-65,107],[-63,154],[-36,155]], [[-8,130],[-8,141],[-32,141]]]){
+   line(ps.map(proj),'#416556',.86*s)
+   line(ps.map(proj),P.snow,.34*s)
+  }
+ }
  const lines=data.lines.filter(near).map(l=>{
   if(l.profile)return {...l,path:l.profile.map(p=>point(...p,329))}
   let pts=[]
@@ -281,6 +324,8 @@ export function ground(a,data,trees){
  }
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine)=>{
+  if(X>109&&X<129&&Y>118&&Y<144)return
+  if(X>-52&&X<-10&&Y>116&&Y<141)return
   const clearance=data.furnitureClearance
   const radius=H*(pine?.26:.38)
   if(clearance&&!clearance.tree([X,Y],radius)){
