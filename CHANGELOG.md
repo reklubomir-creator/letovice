@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.4.2 · 15. 12. 2026
+
+- Srozumitelné rozlišení prázdného radaru a výpadku dat.
+
 ## 1.4.1 · 15. 12. 2026
 
 - Zpřesnění věží, gotických pilířů a barokního štítu podle fotografií; sjednocení fasády a krytiny kláštera a kostela.
