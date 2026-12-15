@@ -1,4 +1,4 @@
-import {stands,number as standNumber} from './square-stops.js'
+import {stands,terminalStands,number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows} from './advent.js'
 import {hm,findLiveRun} from './traffic.js'
@@ -222,7 +222,7 @@ function bind(M){
   body.replaceChildren()
   if(rows===undefined)element('p',body,M.noData?'Jízdní řády nejsou dostupné.':'Načítám jízdní řády…')
   else if(rows===null)element('p',body,'Pro dnešek není uložen platný jízdní řád.')
-  else if(!rows.length)element('p',body,'V příštích 24 hodinách tu není uveden odjezd.')
+  else if(!rows.length)element('p',body,n===110?'Výstupní stanoviště – bez plánovaných odjezdů.':'V příštích 24 hodinách tu není uveden odjezd.')
   else for(const row of rows){
    const item=element('p',body)
    element('strong',item,(row.tomorrow?'Zítra ':'')+hm(row.time)+' · '+row.line)
@@ -230,12 +230,12 @@ function bind(M){
   }
  }
  function showStand(n){
-  open('stand','Stanoviště '+standNumber(n),'Letovice, náměstí')
+  open('stand','Stanoviště '+standNumber(n),n>=100?'Letovice, železniční stanice':'Letovice, náměstí')
   board={n,body:element('div',panel,null,'connection-list')}
   updateStand()
   element('small',panel,'Plánované odjezdy bez živého zpoždění. Stanoviště podle schématu IDS JMK.')
   const link=element('a',panel,'Schéma zastávek IDS JMK','row')
-  link.href='https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
+  link.href=n>=100?'https://content.idsjmk.cz/mapa/Uzel-Letovicezelst.pdf':'https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
   link.target='_blank';link.rel='noopener'
  }
  setInterval(updateStand,15000)
@@ -346,7 +346,7 @@ function bind(M){
   if(block||M.waiting){block=false;return}
   if(M.z>1){
    let best=0,dist=Math.max(9,1.35*M.z)
-   for(const [n,sx,sy] of stands){
+   for(const [n,sx,sy] of [...stands,...terminalStands]){
     const [u,v]=M.screen(sx,sy,3.15),bottom=M.screen(sx,sy)[1]
     const d=Math.hypot(x-u,y-clamp(y,v,bottom))
     if(d<dist){best=n;dist=d}
