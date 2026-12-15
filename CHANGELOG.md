@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.6 · 15. 12. 2026
+
+- Vylepšené panelové domy: rozlišení deskových a kompaktních vyšších bloků podle skutečného půdorysu a evidované výšky v podlažích, více vstupních sekcí na dlouhých fasádách, svislé schodišťové pásy, rytmus lodžií, jednodušší štítové stěny, sokl a lem ploché střechy. Fasádní detaily jsou stylizované, nikoli ověřené fotografie každého domu. Mapa a její původní rozsah beze změny.
+
 ## 1.7.5 · 15. 12. 2026
 
 - Původní neoříznutá regionální mapa a kamera z verze 1.6.3, současně zachovány úpravy staveb z verze 1.7.1: identifikované bytové domy, garáže, hospodářské objekty a drobné sakrální stavby. Obnovena původní data bez katastrálního filtru a bez závislosti sestavení na stahování hranice. Verze dat brání načtení starého oříznutého výřezu z cache.

@@ -5,9 +5,19 @@ const blockColors=['#d0cdc3','#d8cdbb','#d4d8d0','#ded5c7','#c7ccd1'], garageCol
 export function buildingProfile(b){
  const {id,k,l,roof}=b
  const area=Math.abs(b.rings[0].reduce((sum,p,i,r)=>sum+p[0]*r[(i+1)%r.length][1]-p[1]*r[(i+1)%r.length][0],0))/2
- if(blocks.has(id)||k==='apartments'||k==='dormitory'){
+ if(blocks.has(id)||k==='apartments'||k==='dormitory'||(k==='residential'&&l>=4)){
   const levels=l||(k==='dormitory'?3:4)
-  return {kind:'apartments',levels,H:levels*2.85+.65,color:blockColors[Math.abs(id)%blockColors.length],roofColor:'#67737b',flat:blocks.has(id)||!roof.length}
+  // Use footprint orientation, not the axis-aligned bounding box, to identify compact blocks.
+  const ring=b.rings[0],edge=ring.reduce((best,p,i)=>{
+   const q=ring[(i+1)%ring.length],dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)
+   return len>best.len?{dx,dy,len}:best
+  },{dx:1,dy:0,len:0})
+  const dx=edge.dx/(edge.len||1),dy=edge.dy/(edge.len||1)
+  const u=ring.map(p=>p[0]*dx+p[1]*dy),v=ring.map(p=>-p[0]*dy+p[1]*dx)
+  const a=Math.max(...u)-Math.min(...u),bwidth=Math.max(...v)-Math.min(...v)
+  const short=Math.min(a,bwidth),long=Math.max(a,bwidth)
+  const subtype=levels>=5&&short>=10&&long/short<1.85?'tower':'slab'
+  return {kind:'apartments',subtype,levels,H:levels*2.85+.65,color:blockColors[Math.abs(id)%blockColors.length],roofColor:'#67737b',flat:blocks.has(id)||levels>=4||!roof.length,long,short}
  }
  if(k==='garage'||k==='garages'){
   const levels=l>1&&area>220?l:1

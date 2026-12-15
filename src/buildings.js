@@ -165,38 +165,52 @@ function facade(a,b,f){
   c.restore();return
  }
  if(kind==='apartments'){
-  const hw=h/levels,n=Math.max(1,Math.round(len/3.15)),pitch=L/n
-  const concrete=mix(shaded,P.stone,.38),accent=mix(shaded,'#818f91',.36)
-  box(0,-h,L,.25*s,concrete)
-  box(0,-.43*s,L,.43*s,concrete)
-  const slab=(b.id%3===0?2:3)
+  const hw=h/levels,tower=b.profile?.subtype==='tower',longFace=len>=(b.profile?.long||len)*.6
+  const blankEnd=!tower&&!longFace&&len<18
+  const n=Math.max(1,Math.round(len/(tower?2.75:3.05))),pitch=L/n
+  const concrete=mix(shaded,P.stone,.36),accent=mix(shaded,'#818f91',.44),baseColor=mix(shaded,P.shadow,.46)
+  const sections=tower?1:Math.max(1,Math.round(len/17)),sectionWidth=L/sections
+  box(0,-h,L,.32*s,mix(concrete,P.ink,.38))
+  box(0,-Math.min(hw*.24,.65*s),L,Math.min(hw*.24,.65*s),baseColor)
+  if(blankEnd){
+   // Narrow gable ends of slab blocks are quieter than the main facades.
+   if(b.id%3===0)for(let k=0;k<levels;k++){
+    const W=Math.min(1.05*s,L*.24)
+    box(L*.5-W/2,-hw*(k+.78),W,hw*.38,mix(P.water,P.ink,.58))
+   }
+   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.14))
+   c.restore();return
+  }
   for(let j=0;j<n;j++){
-   const X=pitch*(j+.5),balcony=len>=11&&n>=3&&j%slab===slab-1
-   const entrance=len>=7&&j===Math.floor(n/2)
-   if(balcony)box(X-pitch*.46,-h+.28*s,pitch*.92,h-.7*s,accent)
+   const X=pitch*(j+.5),section=Math.min(sections-1,Math.floor(X/sectionWidth))
+   const centre=(section+.5)*sectionWidth
+   const stair=n>=3&&Math.abs(X-centre)<=pitch*.5
+   const balcony=!stair&&len>=10&&n>=3&&(tower?j%3===1:j%3===2)
+   if(stair)box(X-pitch*.37,-h+.32*s,pitch*.74,h-.75*s,mix(shaded,accent,.55))
+   if(balcony)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
    for(let k=0;k<levels;k++){
-    const top=-hw*(k+.78),hi=hw*.52,W=Math.min(pitch*.67,1.75*s),left=X-W/2
+    const top=-hw*(k+.79),hi=hw*(stair?.40:.51),W=Math.min(pitch*(stair?.52:.69),(stair?1.15:1.86)*s),left=X-W/2
     const lit=rng()<(.15+.40*a.t)
-    if(k===0&&entrance){
-     const dw=Math.min(pitch*.75,1.6*s)
+    if(k===0&&stair){
+     const dw=Math.min(pitch*.72,1.75*s)
      box(X-dw/2,-hw*.82,dw,hw*.82,mix(P.dark,concrete,.22))
-     if(s>1){box(X-dw*.42,-hw*.73,dw*.84,hw*.43,mix(P.water,P.ink,.48));box(X-.055*s,-hw*.8,.11*s,hw*.8,concrete)}
+     if(s>1){box(X-dw*.42,-hw*.73,dw*.84,hw*.42,mix(P.water,P.ink,.48));box(X-.055*s,-hw*.8,.11*s,hw*.8,concrete);box(X-dw*.68,-hw*.85,dw*1.36,.15*s,P.snow)}
      continue
     }
     box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
     box(left,top,W,hi,lit?P.gold:mix(P.water,P.ink,.62))
     if(s>1.2)box(X-.055*s,top,.11*s,hi,concrete)
     if(balcony&&k>0){
-     const bw=Math.min(pitch*.89,2.75*s),base=top+hi+.07*s
-     box(X-bw/2,base-hw*.32,bw,hw*.32,mix(accent,P.ink,.23))
+     const bw=Math.min(pitch*.91,2.75*s),base=top+hi+.07*s
+     box(X-bw/2,base-hw*.32,bw,hw*.32,mix(accent,P.ink,.31))
      if(s>1.15)for(let q=1;q<4;q++)box(X-bw/2+bw*q/4,base-hw*.30,.055*s,hw*.29,concrete)
-     box(X-bw/2-.08*s,base,bw+.16*s,.16*s,concrete)
-     box(X-bw/2-.08*s,base-.035*s,bw+.16*s,.065*s,P.snow)
+     box(X-bw/2-.08*s,base,bw+.16*s,.19*s,concrete)
+     box(X-bw/2-.08*s,base-.035*s,bw+.16*s,.075*s,P.snow)
     }
    }
-   if(s>1.5&&j>0)box(j*pitch,-h+.3*s,.045*s,h-.8*s,mix(shaded,P.ink,.15))
   }
-  if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.05*s,mix(shaded,P.ink,.15))
+  if(s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
+  if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.15))
   c.restore();return
  }
  if(kind==='small-sacred'){
@@ -542,6 +556,11 @@ function drawRoof(a,b){
   for(let j=0;j<rings.length;j++){
    let ps=b.flat[j]
    poly(ps,j===0?P.snow:P.shade,roof,Math.min(2,s*.32))
+   if(j===0&&kind==='apartments'){
+    // Flat roofs have a perimeter coping; no pitched roof or decorative chimneys.
+    line([...ps,ps[0]],mix(roof,P.ink,.28),Math.max(.7,s*.36))
+    if(s>1.1)line([...ps,ps[0]],mix(P.snow,roof,.36),Math.max(.45,s*.15))
+   }
    if(s>1.8&&rings[j].length>5){
     line(ps,P.bright,.19*s)
    }
@@ -730,7 +749,7 @@ export function buildings(a,city){
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'||profile?.flat?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'||profile?.flat?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue

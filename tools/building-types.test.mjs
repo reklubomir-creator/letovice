@@ -23,3 +23,12 @@ test('small chapel is not assigned monumental church model; house stays generic'
  assert.ok(buildingProfile(b).H<5)
  assert.equal(buildingProfile({...b,k:'house'}),null)
 })
+
+test('compact and elongated apartment blocks remain distinct at all bearings',()=>{
+ const make=(w,h)=>({id:42,k:'apartments',l:5,roof:[],rings:[[[0,0],[w,0],[w,h],[0,h]]]})
+ assert.equal(buildingProfile(make(15,15)).subtype,'tower')
+ assert.equal(buildingProfile(make(45,12)).subtype,'slab')
+ const b=make(45,12);b.rings=b.rings.map(r=>r.map(([x,y])=>[(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2]))
+ assert.equal(buildingProfile(b).subtype,'slab')
+ assert.equal(buildingProfile({...make(15,15),k:'residential'}).levels,5)
+})
