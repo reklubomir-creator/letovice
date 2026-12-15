@@ -146,7 +146,13 @@ export function winterLife(M,airport){
   if(route){
    const margin=Math.min(2,route.len*.1),offset=Math.max(0,route.len-2*margin-12)/3.8
    const p=skaterPose(route,time+offset)
-   if(p)add(p.x,p.y,()=>skater(M,p,time))
+   if(p){
+    const [u,v]=M.screen(p.x,p.y),s=Math.max(M.z,5)
+    if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45)queue.push({p:[p.x,p.y],draw:()=>{
+     M.c.save();M.clipStatic?.(u,v,u-2*s-3,v-3*s-3,u+2*s+3,v+2*s+3)
+     skater(M,p,time);M.c.restore()
+    }})
+   }
   }
   if(M.z<1.38||!M.config.snow)return queue
   for(const [i,s] of sites.slopes.entries()){

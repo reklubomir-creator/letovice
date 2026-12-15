@@ -86,11 +86,19 @@ function shellFuel(a){
  })
 }
 // Two-bay touchless wash opposite Prazska 558/85; approximate footprint from street photo.
-function prazskaWash(a){
+function prazskaWash(a,data){
  const {point,poly,line,s,add,visible,c}=a,x=58,y=-1393
  const C=.40,S=.916515
  // Road-facing edge sets one horizontal foundation, not a separate elevation for every corner.
- const world=(u,v)=>[x+C*u+S*v,y+S*u-C*v]
+ const world=(u,v)=>[x+C*u*1.35+S*v*1.25,y+S*u*1.35-C*v*1.25]
+ // Find the nearest actual Pražská road segment rather than guessing a connection.
+ let access=null,best=Infinity
+ for(const l of data.lines.filter(l=>l.name==='Pražská'&&mainRoad(l)))for(let i=1;i<l.pts.length;i++){
+  const A=l.pts[i-1],B=l.pts[i],dx=B[0]-A[0],dy=B[1]-A[1]
+  const t=clamp(((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy||1),0,1)
+  const q=[A[0]+t*dx,A[1]+t*dy],d=Math.hypot(q[0]-x,q[1]-y)
+  if(d<best){best=d;access=q}
+ }
  const base=a.cam.height(...world(0,-7.6))
  const p=(u,v,h=0)=>point(...world(u,v),h,base)
  const [X,Y]=p(0,0);if(!visible(X,Y,35*s))return
@@ -104,6 +112,11 @@ function prazskaWash(a){
  add(Y,()=>{
   // Level the visible apron and join its rear edge to the uphill terrain.
   poly(rect(0,-1.2,8.2,6.4),'#777a7b')
+  if(access&&best<75){
+   const A=world(-4,-7.6),B=world(4,-7.6),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1
+   const Q=[access[0]-dx/L*4,access[1]-dy/L*4],R=[access[0]+dx/L*4,access[1]+dy/L*4]
+   poly([p(-4,-7.6),p(4,-7.6),point(...R),point(...Q)],'#777a7b')
+  }
   const rear=[-8.2,8.2].map(u=>point(...world(u,5.2)))
   poly([p(-8.2,5.2),p(8.2,5.2),rear[1],rear[0]],'#929493','#777e82',.08*s)
   block(0,4.7,8,.35,1.1,'#929493','#b4b5b2')
@@ -128,7 +141,7 @@ function prazskaWash(a){
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
- prazskaWash(a)
+ prazskaWash(a,data)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
@@ -505,6 +518,9 @@ export function ground(a,data,trees){
  }
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine)=>{
+  // No trunks or crowns within the wash apron and its road approach.
+  const wx=X-58,wy=Y+1393,wu=.40*wx+.916515*wy,wv=.916515*wx-.40*wy
+  if(Math.abs(wu)<15+H*.4&&wv>-32-H*.4&&wv<9+H*.4)return
   if(X>104&&X<129&&Y>118&&Y<148||X>130&&X<150&&Y>94&&Y<112)return
   if(X>-52&&X<-10&&Y>116&&Y<141)return
   const clearance=data.furnitureClearance

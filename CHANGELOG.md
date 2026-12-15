@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.53 · 15. 12. 2026
+
+- Bruslař používá pixelové zakrytí statickou geometrií. Myčka zvětšena o 35 % na délku a 25 % na šířku, doplněn příjezd k nejbližšímu úseku Pražské a odstraněny kolidující stromy.
+
 ## 1.7.52 · 15. 12. 2026
 
 - Bezkontaktní myčka naproti Pražské 85 má vodorovný základ podle příjezdu, zpevněnou plochu a zadní napojení do svahu. Vodorovné střechy i u obou čerpacích stanic.
