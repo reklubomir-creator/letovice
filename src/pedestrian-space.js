@@ -41,14 +41,14 @@ export function pedestrianClearance(data){
  const school=(data.buildings||[]).find(b=>b.id===55935891)
  const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)
- for(const p of data.trees||[])circle(p,.65,8,3,'tree')
- for(const p of data.forestPoints||[]){const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.65,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
+ for(const p of data.trees||[])circle(p,1.05,8,3,'tree')
+ for(const p of data.forestPoints||[]){const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.95,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
  for(const l of data.lines||[])if(l.k==='wall')for(let i=1;i<l.pts.length;i++){
   const a=l.pts[i-1],b=l.pts[i],n=Math.max(1,Math.ceil(distance(a,b)/.45))
   for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
  }
  for(const [k,x,y] of data.props||[])if(k!=='crossing')circle([x,y],k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45,k)
- for(const {p,h} of data.transport?.lamps||[])circle(p,.32,h,.45,'lamp')
+ for(const {p,h} of data.transport?.lamps||[])circle(p,.65,h,.65,'lamp')
  const sq=data.square||{}
  for(const p of sq.trees||[]){const h=p[0]<-40&&p[1]>2?8:3.3+Math.abs(p[0])%1.3;circle(p,.7,h,h*.4,'tree')}
  for(const p of sq.benches||[])circle([p[0]+.9,p[1]+.1],1.2,.8,1.3,'bench')
@@ -88,8 +88,8 @@ export function pedestrianClearance(data){
   for(const o of nearby){
    if(Math.abs(o.p[0]-p[0])>35||Math.abs(o.p[1]-p[1])>35)continue
    const [x,y]=M.screen(...o.p),H=o.h*s,W=o.w*s
-   if(y<=v+.15*s||top>=y||v<=y-H||right<x-W||left>x+W)continue
-   const bottom=o.kind==='tree'?y-H*.22:y
+   if(y<v-.35*s||top>=y||v<=y-H||right<x-W||left>x+W)continue
+   const bottom=y
    if(top<bottom&&v>y-H)return true
   }
   return false
