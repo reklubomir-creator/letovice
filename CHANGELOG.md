@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.13 · 15. 12. 2026
+
+- Světla vozidel se kreslí jen na viditelném čele bez záře přes karoserii, zachován přední světelný kužel.
+- Závory jsou umístěny podle skutečných příjezdových úseků silnic; posunutá stopčára odpovídá poloze závory. Lampy a koruny stromů respektují ochranné odstupy od komunikací a přejezdové technologie.
+- Sjednocen odstín pruhu S2 s existujícím testem, ostatní úpravy verze 1.7.12 zachovány.
+
 ## 1.7.12 · 15. 12. 2026
 
 - Panelové domy: společná podélná osa a pravidelný rastr oken pro dlouhé fasády, shodné osy schodišť a vchodů; adresně ověřené vchody na Komenského zůstávají na původní straně. Ostatní vchody jsou schematické.

@@ -50,7 +50,7 @@ export function segmentCross(a,b,c,d){
  if(t<0||t>1||f<0||f>1)return null
  return [a[0]+t*u[0],a[1]+t*u[1]]
 }
-export function transportDetails(lines,props=[]){
+export function transportDetails(lines,props=[],buildings=[],zones=[]){
  const roads=lines.filter(isRoad),water=lines.filter(isWater),motor=roads.filter(l=>motorKinds.has(l.k)&&!l.bridge&&l.id!==roadId)
  const find=index(motor),crossings=[]
  for(const rail of lines.filter(l=>l.k==='rail'&&!l.bridge))for(let i=1;i<rail.pts.length;i++){
@@ -77,20 +77,82 @@ export function transportDetails(lines,props=[]){
   }
   return best?{x:best.q[0],y:best.q[1],angle:best.angle,w:best.w}:{x,y,angle:t,w:5}
  })
- return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,...streetFurniture(lines,crossings)}
+ // Locate each barrier against the actual approaching road rather than
+ // extending the tangent at the rail intersection through a bend.
+ const railFind=index(lines.filter(l=>l.k==='rail'&&!l.bridge))
+ const clearRoad=(p,margin)=>clearOfLines(p,roadFind,margin)
+ for(const z of crossings){
+  z.approaches={}
+  const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
+  const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
+  for(const sign of [-1,1]){
+   let chosen=null
+   for(let extra=0;extra<=8&&!chosen;extra+=.5){
+    const u=sign*(spread+3.3+extra),mid=world(u,0)
+    let best=null
+    for(const e of roadFind(mid,14)){
+     const q=segmentCross(e.a,e.b,world(u,-12),world(u,12))
+     if(!q||Math.abs(Math.cos(nearest(q,e).angle-z.angle))<.55)continue
+     const v=-(q[0]-z.x)*si+(q[1]-z.y)*co
+     if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:e.l.w}
+    }
+    if(!best)continue
+    for(let edge=.75;edge<=3.75;edge+=.5){
+     const offset=best.w/2+edge,v=best.v-sign*offset,base=world(u,v),signal=world(u+sign*.85,v)
+     if(!clearRoad(base,.35)||!clearRoad(signal,.35)||!clearOfLines(base,railFind,.9)||!clearOfLines(signal,railFind,.9))continue
+     chosen={u,v,arm:offset+.15};break
+    }
+   }
+   if(chosen)z.approaches[sign]=chosen
+  }
+ }
+ return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,...streetFurniture(lines,crossings,buildings,zones)}
 }
 
+const crossingSpread=z=>Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*Math.cos(z.angle)+(q[1]-z.y)*Math.sin(z.angle))))
+export function gateOffset(z,sign){return Math.abs(z.approaches?.[sign]?.u??(crossingSpread(z)+3.3))}
 export function gateGeometry(z,sign,closed){
- const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
- const u=sign*(spread+3.3),v=-sign*(z.w/2+.5)
+ const co=Math.cos(z.angle),si=Math.sin(z.angle),approach=z.approaches?.[sign]
+ const u=sign*gateOffset(z,sign),v=approach?.v??(-sign*(z.w/2+.75))
  const world=(a,b,h=0)=>[z.x+a*co-b*si,z.y+a*si+b*co,h]
- const arm=z.w/2+.65,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
- return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.65,v,2.4),signalBase:world(u+sign*.65,v)}
+ const arm=approach?.arm??(z.w/2+.9),theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
+ return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.85,v,2.4),signalBase:world(u+sign*.85,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
-function streetFurniture(lines,crossings){
- const motor=lines.filter(l=>motorKinds.has(l.k)),find=index(motor),railFind=index(lines.filter(l=>l.k==='rail')),waterFind=index(lines.filter(isWater))
- const clear=(p,search,margin)=>![...search(p,12)].some(e=>e.l.pavement?.some(r=>pointIn(p,r[0])&&!r.slice(1).some(h=>pointIn(p,h)))||nearest(p,e).d<e.l.w/2+margin)
+function clearOfLines(p,search,margin){
+ return ![...search(p,Math.max(16,margin+10))].some(e=>{
+  if(nearest(p,e).d<e.l.w/2+margin)return true
+  return e.l.pavement?.some(r=>pointIn(p,r[0])&&!r.slice(1).some(h=>pointIn(p,h))||r.some(ring=>ring.some((a,i)=>nearest(p,{a,b:ring[(i+1)%ring.length]}).d<margin)))
+ })
+}
+function polygonIndex(polygons){
+ const cells=new Map(),size=32
+ for(const z of polygons){
+  const b=z.b||bounds(z.rings[0])
+  for(let x=Math.floor(b[0]/size);x<=Math.floor(b[2]/size);x++)for(let y=Math.floor(b[1]/size);y<=Math.floor(b[3]/size);y++){
+   const k=x+','+y;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(z)
+  }
+ }
+ return (p,margin=0)=>{
+  const candidates=new Set()
+  for(let x=Math.floor((p[0]-margin)/size);x<=Math.floor((p[0]+margin)/size);x++)for(let y=Math.floor((p[1]-margin)/size);y<=Math.floor((p[1]+margin)/size);y++)for(const z of cells.get(x+','+y)||[])candidates.add(z)
+  return ![...candidates].some(z=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(h=>pointIn(p,h))||margin>0&&z.rings.some(r=>r.some((a,i)=>nearest(p,{a,b:r[(i+1)%r.length]}).d<margin)))
+ }
+}
+export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[]){
+ const motor=index(lines.filter(l=>motorKinds.has(l.k))),rail=index(lines.filter(l=>l.k==='rail')),water=index(lines.filter(isWater))
+ const solids=polygonIndex([...buildings,...zones.filter(z=>['parking','water','swimming_pool','bus_station'].includes(z.k))])
+ const points=crossings.flatMap(z=>[-1,1].flatMap(sign=>{const g=gateGeometry(z,sign,1);return [g.base,g.signalBase,g.tip]}))
+ const lampIndex=index(lamps.map(l=>({pts:[l.p,l.p],w:0})))
+ const nearGate=(p,margin)=>points.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<margin)
+ return {
+  lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.4)&&!nearGate(p,4),
+  tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,.35)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
+ }
+}
+function streetFurniture(lines,crossings,buildings,zones){
+ const motor=lines.filter(l=>motorKinds.has(l.k)),waterFind=index(lines.filter(isWater))
+ const clearance=furnitureClearance(lines,crossings,buildings,zones)
  const lamps=[],used=new Map(),cell=10
  function reserve(p){
   const x=Math.floor(p[0]/cell),y=Math.floor(p[1]/cell)
@@ -103,10 +165,12 @@ function streetFurniture(lines,crossings){
   for(let i=0;i<n;i++){
    const [x,y,dx,dy]=along(l,(i+.5)*l.len/n)
    if(Math.hypot(x+215,y+56)<23)continue
-   for(const side of [1,-1]){
-    const p=[x-dy*side*(l.w/2+1.45),y+dx*side*(l.w/2+1.45)]
-    if(!clear(p,find,.65)||!clear(p,railFind,1)||!clear(p,waterFind,.7)||crossings.some(z=>Math.hypot(z.x-p[0],z.y-p[1])<10)||!reserve(p))continue
-    lamps.push({p,h:l.w>6?5.25:4.15,id:l.id,name:l.name});break
+   let placed=false
+   for(const offset of [2.05,2.65,3.25])for(const side of [1,-1]){
+    if(placed)break
+    const p=[x-dy*side*(l.w/2+offset),y+dx*side*(l.w/2+offset)]
+    if(!clearance.lamp(p)||!reserve(p))continue
+    lamps.push({p,h:l.w>6?5.25:4.15,id:l.id,name:l.name});placed=true
    }
   }
  }

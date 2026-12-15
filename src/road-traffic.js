@@ -1,5 +1,5 @@
 import {along,clamp} from './geo.js'
-import {segmentCross} from './topology.js'
+import {segmentCross,gateOffset} from './topology.js'
 // Compute longitudinal stop lines once for each route. Only actual crossings
 // of the road axis qualify; passing near the crossing is insufficient.
 export function routeGates(path,crossings){
@@ -7,7 +7,6 @@ export function routeGates(path,crossings){
  for(let k=0;k<crossings.length;k++){
   const z=crossings[k],co=Math.cos(z.angle),si=Math.sin(z.angle),w=z.w/2+1.5
   const p=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
-  const spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
   for(let i=1;i<path.pts.length;i++){
    const a=path.pts[i-1],b=path.pts[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)
    const cosine=(dx*co+dy*si)/(len||1)
@@ -15,7 +14,7 @@ export function routeGates(path,crossings){
    const q=segmentCross(a,b,p(0,-w),p(0,w))
    if(!q)continue
    const at=path.d[i-1]+Math.hypot(q[0]-a[0],q[1]-a[1]),dir=Math.sign(cosine)
-   const gate=at-(spread+3.3)/Math.abs(cosine)
+   const gate=at-gateOffset(z,-dir)/Math.abs(cosine)
    if(gate<0||out.some(g=>g.k===k&&Math.abs(g.at-at)<2))continue
    out.push({k,dir,gate,at})
   }

@@ -5,7 +5,7 @@ import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
-import {parkedVehicles,parkingOccupancy,vehicleLampEnds} from './vehicle-life.js'
+import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -221,12 +221,15 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  if(z>.40&&!extra.parked){
   for(let v of [-1,1])for(let u of [-1,1]){
    if(u*L<lo||u*L>hi||u===1&&!ends.front||u===-1&&!ends.rear)continue
-   const [X,Y]=p(u*L,W*v*.70,semi||truck||still?.82:train?H*.385:ambulance?1.02:H*.385)
+   const edge=p(u*L,W,0)[0]-p(u*L,-W,0)[0]
+   if(!vehicleEndVisible(u,edge))continue
+   const h=semi||truck||still?.82:train?H*.385:ambulance?1.02:H*.385
+   const [X,Y]=p(u*L,W*v*.70,h)
    const R=clamp(z*.27,.75,3.75)
-   if(M.t>.2)haze(c,X,Y,R*(u===1?5:3.2),u===1?'#ffe4a59c':'#ff33366e')
-   rect(c,X-R/2,Y-R/2,R*1.65,R*1.48,u===1?'#fff9dc':'#ff403c')
+   // No screen-space halo over the body. The forward ground beam remains.
+   rect(c,X-R/2,Y-R/2,R*1.45,R*1.18,u===1?'#fff9dc':'#ff403c')
   }
-  if(train&&ends.front){const [x,y]=p(L,0,H*.83),R=clamp(z*.23,.8,3);rect(c,x-R/2,y-R/2,R,R,'#fff9dc')}
+  if(train&&ends.front&&hi>=L&&vehicleEndVisible(1,p(L,W,0)[0]-p(L,-W,0)[0])){const [x,y]=p(L,0,H*.83),R=clamp(z*.23,.8,3);rect(c,x-R/2,y-R/2,R,R,'#fff9dc')}
  }
  if(masked)c.restore()
  }

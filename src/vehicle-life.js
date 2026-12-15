@@ -58,3 +58,7 @@ export function emergencyTrips(day,hour,routeIds){
 export function vehicleLampEnds({train=false,engine=false,tail=false,parked=false}={}){
  return {front:!parked&&(!train||engine),rear:!parked&&(!train||tail)}
 }
+
+// The outward end normal must point towards the camera. The projected
+// lateral edge changes sign when the map rotates; edge-on faces are hidden.
+export function vehicleEndVisible(end,projectedEdge){return end*projectedEdge<-.05}

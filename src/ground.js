@@ -266,6 +266,13 @@ export function ground(a,data,trees){
  }
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine)=>{
+  const clearance=data.furnitureClearance
+  const radius=H*(pine?.26:.38)
+  if(clearance&&!clearance.tree([X,Y],radius)){
+   // Keep small roadside greenery only if its reduced crown still fits.
+   H=Math.min(H,3.5)
+   if(!clearance.tree([X,Y],H*(pine?.26:.38)))return
+  }
   let [x,y]=point(X,Y),b=H*s
   if(!visible(x,y,b))return
   if(s<.6){if(seed%3===0)box(x-b*.26,y-b*.56,b*.54,b*.61,P.needle+'b0');return}
@@ -323,7 +330,7 @@ export function ground(a,data,trees){
   for(let [X,Y,n] of [[-49,-10,0],[-54,-5,1],[-45,-6,2],[-19,10,1],[-6,9,0],[6,-1,2],[13,-4,0],[32,9,1]]){
    on([X,Y],(x,y)=>{glow(x,y,5*s,'#ffbf63',.5);hut(a,x,y,s*5.25,false,n)})
   }
-  for(let p of [[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]])on(p,(x,y)=>lamp(a,x,y,4.8*s))
+  for(let p of [[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]])if(!data.furnitureClearance||data.furnitureClearance.lamp(p))on(p,(x,y)=>lamp(a,x,y,4.8*s))
   on(sq.nativityApprox,(x,y)=>hut(a,x,y,s*5.95,true))
   for(let p of [[-20,-6],[-39,4],[24,-3]])on(p,(x,y)=>snowman(a,x,y,2.65*s))
   on([-21.43,3.34],(x,y)=>{box(x-.81*s,y-s*2,s*1.62,2*s,P.stone);box(x-s,y-s*2.15,s*2,.3*s,P.snow);box(x-.45*s,y-s*3.9,.9*s,s*1.8,P.spruce);ellipse(x,y-4.1*s,.37*s,.44*s,P.spruce)})
