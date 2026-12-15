@@ -19,29 +19,36 @@ export function recreation(a,data){
  const ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,vx=(D[0]-A[0])/W,vy=(D[1]-A[1])/W
  const p=(u,v,h=0)=>point(A[0]+u*ux+v*vx,A[1]+u*uy+v*vy,h)
  // Paved rim, blue open spiral slide and a small straight yellow slide.
- const deck=[p(-3,-3),p(L+3,-3),p(L+3,W+3),p(-3,W+3)]
+ const deck=[p(-8,-4),p(L+2,-4),p(L+2,W+4),p(-8,W+4)]
  poly(deck,mix(P.pave,P.snow,.62))
  poly([p(0,0),p(L,0),p(L,W),p(0,W)],P.water,P.ice,s*.5)
  add(p(0,W)[1],()=>{
-  const blue='#4f9bd0',light='#b2e0fa',dark='#36749f'
-  const pts=[],radius=4.8,cx=-3,cy=W*.5
-  for(let j=0;j<=56;j++){
-   const f=j/56,t=Math.PI*.5+f*Math.PI*2.15
-   pts.push([cx+radius*Math.cos(t),cy+radius*Math.sin(t),5.5-f*4.25])
+  const blue='#d5eff8',light='#f3fcff',dark='#4297c9'
+  // The open chute enters from the north deck, loops over the eastern end and exits into the water.
+  const pts=[],radius=5.1,cx=-1.7,cy=W*.68
+  for(let j=0;j<=12;j++){const f=j/12;pts.push([cx+radius*.42*(1-f),-3+(cy-radius+3)*f,5.6-.7*f])}
+  for(let j=1;j<=60;j++){
+   const f=j/60,t=-Math.PI*.5-f*Math.PI*1.65
+   pts.push([cx+radius*Math.cos(t),cy+radius*Math.sin(t),4.9-f*3.65])
   }
-  const end=pts.at(-1);for(let j=1;j<=8;j++){const f=j/8;pts.push([end[0]+(2.6-end[0])*f,end[1]+(W*.62-end[1])*f,end[2]*(1-f)+.3*f])}
-  for(let j=0;j<57;j+=10){const [u,v,h]=pts[j];line([p(u,v,0),p(u,v,h)],dark,.23*s)}
+  const end=pts.at(-1);for(let j=1;j<=10;j++){const f=j/10;pts.push([end[0]+(4.4-end[0])*f,end[1]+(W*.65-end[1])*f,end[2]*(1-f)+.35*f])}
+  for(let j=4;j<pts.length-6;j+=12){const [u,v,h]=pts[j];line([p(u,v,0),p(u,v,h)],dark,.45*s)}
   for(let j=1;j<pts.length;j++){
-   const a=pts[j-1],b=pts[j],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=-dy/d*.53,ny=dx/d*.53
+   const a=pts[j-1],b=pts[j],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=-dy/d*.69,ny=dx/d*.69
    poly([p(a[0]+nx,a[1]+ny,a[2]),p(b[0]+nx,b[1]+ny,b[2]),p(b[0]-nx,b[1]-ny,b[2]),p(a[0]-nx,a[1]-ny,a[2])],blue)
-   for(const side of [-1,1])line([p(a[0]+side*nx,a[1]+side*ny,a[2]+.35),p(b[0]+side*nx,b[1]+side*ny,b[2]+.35)],side===1?light:dark,.16*s)
+   for(const side of [-1,1])line([p(a[0]+side*nx,a[1]+side*ny,a[2]+.42),p(b[0]+side*nx,b[1]+side*ny,b[2]+.42)],side===1?light:dark,.25*s)
   }
   const [u,v,h]=pts[0]
-  for(let k=0;k<12;k++){let f=k/12;line([p(u-3+3*f,v-.5,h*f),p(u-3+3*f,v+.5,h*f)],dark,.19*s)}
-  for(const sign of [-1,1])line([p(u-3,v+sign*.5),p(u,v+sign*.5,h+.5)],dark,.17*s)
+  for(let k=0;k<=18;k++){let f=k/18;line([p(u-4+4*f,v-.65,h*f),p(u-4+4*f,v+.65,h*f)],dark,.23*s)}
+  for(const sign of [-1,1])line([p(u-4,v+sign*.65,.8),p(u,v+sign*.65,h+.8)],dark,.21*s)
+  poly([p(u-1,v-.9,h),p(u+1,v-.9,h),p(u+1,v+.9,h),p(u-1,v+.9,h)],dark,light,.12*s)
   const yellow=[[L-2,W*.2,2.1],[L-3,W*.2,1.7],[L-4.5,W*.2,.45],[L-5.7,W*.2,.2]]
   for(let j=1;j<yellow.length;j++){const [x,y,z]=yellow[j-1],[X,Y,Z]=yellow[j];poly([p(x,y-.55,z),p(X,Y-.55,Z),p(X,Y+.55,Z),p(x,y+.55,z)],'#f5cd55','#d7a93e',.12*s)}
-  line([p(L-2,W*.2,0),p(L-2,W*.2,2.3)],dark,.18*s)
+  for(let k=0;k<=7;k++){const f=k/7;line([p(L+.3-2.3*f,W*.2-.58,2.1*f),p(L+.3-2.3*f,W*.2+.58,2.1*f)],dark,.22*s)}
+  for(const side of [-1,1])line([p(L+.3,W*.2+side*.6,.5),p(L-2,W*.2+side*.6,2.8)],dark,.2*s)
+  for(const v of [0,W])for(const u of [L*.27,L*.76]){
+   const side=v===0?-1:1;line([p(u-1.6,v+side*2,.55),p(u+1.6,v+side*2,.55)],'#88694f',.48*s);for(const d of [-1.25,1.25])line([p(u+d,v+side*2),p(u+d,v+side*2,.55)],dark,.15*s)
+  }
   line([p(L*.7,W*.55,0),p(L*.7,W*.55,2)],'#438aa8',.18*s)
   const [mx,my]=p(L*.7,W*.55,2);ellipse(mx,my,.9*s,.35*s,'#cd5748')
  })

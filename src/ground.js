@@ -6,7 +6,7 @@ import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const zoneOrder=['farmland','residential','industrial','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
+const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
 export function ground(a,data,trees){
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
@@ -14,7 +14,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const col=wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -24,6 +24,10 @@ export function ground(a,data,trees){
   c.fillStyle=col;c.fill('evenodd')
   if(wet||court||k==='parking'||k==='farmland'){
    c.lineWidth=wet?Math.max(s*.83,1):Math.max(s*.22,.6);c.strokeStyle=wet?P.ice:court?P.bright:P.shade+'60';c.stroke()
+  }
+  if(z.id===-20408&&s>.65){
+   const ring=z.rings[0],A=ring[0],B=ring[1],D=ring[3],p=(u,v)=>point(A[0]+u*(B[0]-A[0])+v*(D[0]-A[0]),A[1]+u*(B[1]-A[1])+v*(D[1]-A[1]))
+   for(let j=1;j<=4;j++)line([p(.51,j/5),p(.96,j/5)],mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
   }
   if(wet){
    c.save();c.clip('evenodd')

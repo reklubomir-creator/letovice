@@ -241,3 +241,14 @@ test('Školky, supermarkety, koupaliště a letiště lze vybrat a vyhledat',()=
  assert.equal(search.lookup(null,byId.letiste.x+34,byId.letiste.y+94,2).id,'letiste')
  assert.equal(search.search('letiste')[0].id,'letiste')
 })
+
+
+test('Lokální korekce Bytexu a Nádražní',()=>{
+ for(const id of [113988768,113990187,113989522,113989552,113989770])assert.ok(!data.buildings.some(b=>b.id===id))
+ assert.ok(data.buildings.some(b=>b.id===113989948))
+ assert.ok(data.buildings.some(b=>b.id===113989080))
+ assert.equal(search.lookup(0,16,-179,8).id,'bytex')
+ assert.equal(search.lookup(113989948,-25,-210.6,8).id,'elim')
+ assert.equal(search.lookup(0,-158.5,-226,8).id,'parking-nadrazni')
+ assert.equal(search.lookup(0,475,-797,8).id,'bazen')
+})

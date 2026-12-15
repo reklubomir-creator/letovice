@@ -61,9 +61,20 @@ export function along({pts,d,len},at){
  return [a[0]+(at-d[l])*dx,a[1]+(at-d[l])*dy,dx,dy]
 }
 export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,residential:5.2,unclassified:4.7,living_street:4.4,service:3.3,cycleway:2.5,track:2.7,footway:1.75,steps:1.9,path:1.25,bridleway:1.7,pedestrian:4,platform:3.3,rail:3,river:9.5,stream:1.65,canal:3,weir:1.8,dam:6,wall:.65}
+// Local corrections to the historical OSM snapshot (December 2026).
+export const removedBytexIds=[113988768,113990187,113989522,113989552]
+export const nadrazniParkingId=-20408
+export const bytexGroundId=-13705
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
- const buildings=city.buildings.map(([id,k,l,r,roof])=>{
+ // Reuse the former footprints as clickable cleared ground; keep ELIM and the street-side businesses.
+ for(const [id,, ,r] of city.buildings)if(removedBytexIds.includes(id)){
+  const rings=r.map(coords);zones.push({id:bytexGroundId,k:'cleared',rings,b:bounds(rings[0])})
+ }
+ // Small parking lot between no. 8 and the next building to the south; set back from the road.
+ const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
+ zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
+ const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   const rings=r.map(coords),b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   return {id,k,l,rings,roof,b,x,y}
  })

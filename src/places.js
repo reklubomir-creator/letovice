@@ -1,4 +1,4 @@
-import {tree,along,norm,pointIn} from './geo.js'
+import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
  ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi radnicí a řekou najdeš také sochu T. G. Masaryka.','strom trhy betlém jarmark centrum'],
  ['zamek','Zámek Letovice',73,386,7,8,[282549739,282983784,1193193124,1193193125],'Nad údolím Svitavy','Obytná křídla zámku obklopují nádvoří. U nižšího dvora hledej válcovou věž s cimbuřím. Otoč mapu kompasem a uvidíš ji z druhé strany.','hrad zamecky areal'],
@@ -17,7 +17,10 @@ export const places=[
  ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Okrový dům se zdobeným průčelím a obloukovými okny stojí na západní straně řeky.','zus'],
  ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
  ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Na západ od zámeckého parku, za železniční tratí, leží fotbalové hřiště.','fotbal stadion sportoviste'],
- ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén s modrým tobogánem, žlutou skluzavkou a vodním hřibem. Kousek dál jsou tenisové kurty.','plovarna bazen'],
+ ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén 50 × 20 m se světlým otevřeným spirálovým tobogánem na modrých podpěrách, žlutou skluzavkou a červeným vodním hřibem. V areálu je občerstvení a dětské hřiště.','plovarna bazen'],
+ ['bytex','Bývalý Bytex – plánovaný kulturní dům',16,-179,8,0,[],'Českobratrská · záměr města','V roce 2026 byly zbourány dva rozsáhlé objekty bývalého Bytexu a bývalý Dům dětí a mládeže. Na části uvolněné plochy město plánuje nový kulturní dům; zvažuje také byty, obchody a stezku podél Svitavy. Podoba a termín stavby zatím nejsou definitivní. ELIM a část zástavby zůstávají.','fabrika bytex kulturni centrum demolice ddm'],
+ ['elim','ELIM – Fabrika',-25,-210.6,10,5,[113989948],'Českobratrská 1160/3c','V zachované části bývalého Bytexu působí nezisková organizace ELIM Letovice a volnočasové aktivity pro děti a mládež.','elim fabrika klub'],
+ ['parking-nadrazni','Parkoviště u Nádražní 8',-158.5,-226,12,0,[],'Nádražní · vedle č. 204/8','Malé parkoviště u Nádražní ulice. Rozměry a značení jsou v mapě orientační.','parkoviste nadrazni'],
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
  ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],
@@ -81,6 +84,9 @@ export function makeSearch(data,index){
     const hits=addrs.filter(p=>p.x>=b.b[0]&&p.x<=b.b[2]&&p.y>=b.b[1]&&p.y<=b.b[3]&&pointIn([p.x,p.y],b.rings[0]))
     if(hits.length)return hits.sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
    }
+  }
+  if(!id){
+   for(const zone of data.zones)if((zone.id===bytexGroundId||zone.id===nadrazniParkingId)&&pointIn([x,y],zone.rings[0]))return zone.id===bytexGroundId?byId.bytex:byId['parking-nadrazni']
   }
   const pool=data.zones.find(q=>q.id===50997662)
   if(pool&&pointIn([x,y],pool.rings[0]))return byId.bazen

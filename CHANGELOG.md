@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.14 · 15. 12. 2026
+
+- Koupaliště: světle modrý otevřený tobogán s modrými sloupy, širší nástupní prostor, schody a lavičky podle veřejných fotografií. Bytex: místní korekce starých půdorysů po demolici, zachovaný ELIM, klikatelné informace o plánovaném kulturním domě. Nádražní 204/8: orientační malé parkoviště místo zastaralého objektu. Přesná geometrie demolice a parkoviště není geodeticky ověřena.
+
 ## 1.5.13 · 15. 12. 2026
 
 - Klepnutí na pojmenované objekty zobrazí detail a značku. Doplněna čtyři pracoviště MŠ, Albert, PENNY, dvě prodejny COOP a letiště LKLETO. Stylizované fasády pro Albert, PENNY a COOP Pražská, půdorysy zachovány. Koupaliště má modrý spirálový tobogán, žlutou skluzavku a vodní hřib. Travnatá dráha letiště podle VFR příručky; poloha atrakcí a fasády orientační.
