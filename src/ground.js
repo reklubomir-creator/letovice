@@ -70,9 +70,44 @@ function shellFuel(a){
   poly([[X-.65*s,Y],[X,Y-.7*s],[X+.65*s,Y],[X+.45*s,Y+.48*s],[X-.45*s,Y+.48*s]],'#f7c82b','#d63428',.16*s)
  })
 }
+// Two-bay touchless wash opposite Prazska 558/85; approximate footprint from street photo.
+function prazskaWash(a){
+ const {point,poly,line,s,add,visible,c}=a,x=58,y=-1393
+ const [X,Y]=point(x,y);if(!visible(X,Y,35*s))return
+ const C=.40,S=.916515
+ const p=(u,v,h=0)=>point(x+C*u+S*v,y+S*u-C*v,h)
+ const rect=(u,v,w,d,h=0)=>[p(u-w,v-d,h),p(u+w,v-d,h),p(u+w,v+d,h),p(u-w,v+d,h)]
+ const block=(u,v,w,d,h,col,top)=>{
+  const lo=rect(u,v,w,d),hi=rect(u,v,w,d,h)
+  for(let i=0;i<4;i++){const j=(i+1)%4;poly([lo[i],lo[j],hi[j],hi[i]],col)}
+  poly(hi,top)
+ }
+ // Keep the forecourt open towards the road, retaining wall uphill.
+ add(Y,()=>{
+  poly(rect(0,-2,7.8,5.6),'#777a7b')
+  block(0,4.7,8,.35,1.8,'#929493','#b4b5b2')
+  for(const u of [-7,0,7])for(const v of [-3.1,3.8])block(u,v,.18,.18,3.3,'#dc3b29','#ef6044')
+  for(const u of [-7,0,7]){
+   poly([p(u,-.2,.25),p(u,3.6,.25),p(u,3.6,2.85),p(u,-.2,2.85)],'#aab1b4','#777e82',.08*s)
+  }
+  block(0,2.7,.7,.45,2.25,'#555b60','#c4c6c7')
+  for(const u of [-3.5,3.5]){
+   line([p(u,-2.8,.03),p(u,3.2,.03)],'#555c60',.13*s)
+   line([p(u,3.4,2.8),p(u,1.1,3.05),p(u,0,3.05)],'#c6c9ca',.1*s)
+  }
+  const lo=rect(0,.35,7.35,3.65,3.3),hi=rect(0,.35,7.35,3.65,3.85)
+  for(let i=0;i<4;i++){const j=(i+1)%4;poly([lo[i],lo[j],hi[j],hi[i]],i%2?'#e3422f':'#e2e4e3')}
+  poly(hi,'#c7cdd0','#e4e6e5',.1*s)
+  if(s>2.5){
+   const A=p(-6.5,-3.31,3.57),B=p(6.5,-3.31,3.57)
+   c.save();c.translate(...A);c.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));c.font='bold '+Math.max(3,.34*s)+'px sans-serif';c.fillStyle='#c93223';c.textBaseline='middle';c.fillText('BEZKONTAKTNÍ MYČKA',0,0,Math.hypot(B[0]-A[0],B[1]-A[1]));c.restore()
+  }
+ })
+}
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
+ prazskaWash(a)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
