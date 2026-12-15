@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.52 · 15. 12. 2026
+
+- Bezkontaktní myčka naproti Pražské 85 má vodorovný základ podle příjezdu, zpevněnou plochu a zadní napojení do svahu. Vodorovné střechy i u obou čerpacích stanic.
+
 ## 1.7.51 · 15. 12. 2026
 
 - Komíny zahrnuty do hloubkové masky podle skutečných rozměrů kresby. Opraven chybný zápis úpravy Pražské v geo.js, který blokoval testy a nasazení.

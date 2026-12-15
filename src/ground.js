@@ -30,7 +30,8 @@ function prazskaFuel(a){
  const {point,poly,line,s,add,visible}=a,x=-60.5,y=-1520.5
  const [u,v]=point(x,y);if(!visible(u,v,25*s))return
  const angle=-.39,C=Math.cos(angle),S=Math.sin(angle)
- const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h)
+ const base=a.cam.height(x,y)
+ const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
  const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
  const block=(u,v,w,d,h,col,top)=>{
   const low=rect(u,v,w,d,0),high=rect(u,v,w,d,h)
@@ -53,7 +54,8 @@ function shellFuel(a){
  const {point,poly,line,s,add,visible}=a,x=-128,y=-1775
  const [u,v]=point(x,y);if(!visible(u,v,40*s))return
  const C=.49,S=.872
- const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h)
+ const base=a.cam.height(x,y)
+ const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
  const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
  const block=(u,v,w,d,h,col,top)=>{
   const lo=rect(u,v,w,d,0),hi=rect(u,v,w,d,h)
@@ -86,19 +88,25 @@ function shellFuel(a){
 // Two-bay touchless wash opposite Prazska 558/85; approximate footprint from street photo.
 function prazskaWash(a){
  const {point,poly,line,s,add,visible,c}=a,x=58,y=-1393
- const [X,Y]=point(x,y);if(!visible(X,Y,35*s))return
  const C=.40,S=.916515
- const p=(u,v,h=0)=>point(x+C*u+S*v,y+S*u-C*v,h)
+ // Road-facing edge sets one horizontal foundation, not a separate elevation for every corner.
+ const world=(u,v)=>[x+C*u+S*v,y+S*u-C*v]
+ const base=a.cam.height(...world(0,-7.6))
+ const p=(u,v,h=0)=>point(...world(u,v),h,base)
+ const [X,Y]=p(0,0);if(!visible(X,Y,35*s))return
  const rect=(u,v,w,d,h=0)=>[p(u-w,v-d,h),p(u+w,v-d,h),p(u+w,v+d,h),p(u-w,v+d,h)]
  const block=(u,v,w,d,h,col,top)=>{
   const lo=rect(u,v,w,d),hi=rect(u,v,w,d,h)
-  for(let i=0;i<4;i++){const j=(i+1)%4;poly([lo[i],lo[j],hi[j],hi[i]],col)}
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(lo[j][0]<lo[i][0])poly([lo[i],lo[j],hi[j],hi[i]],col)}
   poly(hi,top)
  }
  // Keep the forecourt open towards the road, retaining wall uphill.
  add(Y,()=>{
-  poly(rect(0,-2,7.8,5.6),'#777a7b')
-  block(0,4.7,8,.35,1.8,'#929493','#b4b5b2')
+  // Level the visible apron and join its rear edge to the uphill terrain.
+  poly(rect(0,-1.2,8.2,6.4),'#777a7b')
+  const rear=[-8.2,8.2].map(u=>point(...world(u,5.2)))
+  poly([p(-8.2,5.2),p(8.2,5.2),rear[1],rear[0]],'#929493','#777e82',.08*s)
+  block(0,4.7,8,.35,1.1,'#929493','#b4b5b2')
   for(const u of [-7,0,7])for(const v of [-3.1,3.8])block(u,v,.18,.18,3.3,'#dc3b29','#ef6044')
   for(const u of [-7,0,7]){
    poly([p(u,-.2,.25),p(u,3.6,.25),p(u,3.6,2.85),p(u,-.2,2.85)],'#aab1b4','#777e82',.08*s)
@@ -109,7 +117,7 @@ function prazskaWash(a){
    line([p(u,3.4,2.8),p(u,1.1,3.05),p(u,0,3.05)],'#c6c9ca',.1*s)
   }
   const lo=rect(0,.35,7.35,3.65,3.3),hi=rect(0,.35,7.35,3.65,3.85)
-  for(let i=0;i<4;i++){const j=(i+1)%4;poly([lo[i],lo[j],hi[j],hi[i]],i%2?'#e3422f':'#e2e4e3')}
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(lo[j][0]<lo[i][0])poly([lo[i],lo[j],hi[j],hi[i]],i%2?'#e3422f':'#e2e4e3')}
   poly(hi,'#c7cdd0','#e4e6e5',.1*s)
   if(s>2.5){
    const A=p(-6.5,-3.31,3.57),B=p(6.5,-3.31,3.57)
