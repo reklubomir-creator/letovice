@@ -1,14 +1,15 @@
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
-import {pedestrianClearance,walkerRadius,clearWalkSegments,roomFor,stepWalker} from './pedestrian-space.js'
+import {pedestrianClearance,walkerRadius,roomFor,marketStalls} from './pedestrian-space.js'
+import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
-import {random,along,clamp,distancePath,viewBounds,intersects,tree} from './geo.js'
+import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
 const mod=(a,b)=>(a%b+b)%b
@@ -280,7 +281,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
 function routes(data){
  let walk=[]
  for(let l of data.lines){
-  if(l.len>18&&['footway','pedestrian','cycleway','steps','path'].includes(l.k))walk.push(l)
+  if(l.len>1&&['footway','pedestrian','cycleway','steps','path'].includes(l.k))walk.push(l)
  }
  return {walk}
 }
@@ -304,17 +305,31 @@ export function animate(M){
   }
   return hit
  }
- const clearance=pedestrianClearance(data),walkCache=new WeakMap(),agents=new Map()
+ const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
+ let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
   [[-6,-6],[-5,4],[22,9],[31,8]], [[-54,-1],[-50,-3],[-40,-2],[-39,4]], [[-9,15],[-23,12],[-40,9],[-61,6]],
   [[-27,-4],[-20,-1],[-20,6]], [[5,4],[16,5],[27,7]]
- ].map(distancePath)
+ ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
+ const network=[...roads.walk,...festiveWalks]
+ const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
+  .concat(marketStalls.map(([x,y],i)=>({id:'stall'+i,x,y,reach:12})))
+ const graphAt=(p,r,accessible)=>{
+  const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
+  if(!graphs.has(key)){
+   const area=[x*size-margin,y*size-margin,(x+1)*size+margin,(y+1)*size+margin]
+   graphs.set(key,walkingGraph(network,area,r,clearance.safe,accessible,destinations))
+   if(graphs.size>18)graphs.delete(graphs.keys().next().value)
+  }
+  return graphs.get(key)
+ }
  function update(){
   const {spec}=M.view
   const b=viewBounds(M.cam,spec.u,spec.v,spec.w/spec.s,spec.h/spec.s,30)
 
-  foot=roads.walk.filter(l=>intersects(b,l.b))
+  walkBounds=[b[0]-80,b[1]-80,b[2]+80,b[3]+80]
+  foot=roads.walk.filter(l=>l.len>18&&intersects(b,l.b))
   visibleParking=parked.filter(p=>p.x>=b[0]&&p.x<=b[2]&&p.y>=b[1]&&p.y<=b[3])
   labels=[]
   const ls=data.lines.filter(l=>l.name&&intersects(b,l.b)&&['primary','secondary','tertiary','residential','unclassified','living_street','river','pedestrian','service','footway'].includes(l.k)).sort((a,b)=>b.w-a.w||b.len-a.len)
@@ -347,44 +362,53 @@ export function animate(M){
   if(traffic)traffic(parkedDraws)
   else for(const item of parkedDraws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
   if(s<1.38)return
-  const wanted=[],occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
-  const get=(key,l,i,speed,stillPoint=null)=>{
-   const profile=pedestrianProfile(i,l?.k!=='steps',!!stillPoint),r=walkerRadius(profile)
+  const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
+  let budget=2
+  const get=(key,l,i,speed,fraction)=>{
    let a=agents.get(key)
-   if(!a){
-    if(stillPoint){if(!clearance.safe(stillPoint,r))return;a={p:stillPoint,still:true}}
-    else {
-     let cache=walkCache.get(l);if(!cache){cache=new Map();walkCache.set(l,cache)}
-     if(!cache.has(r))cache.set(r,clearWalkSegments(l,r,clearance.safe))
-     const parts=cache.get(r);if(!parts.length)return
-     const route=parts.reduce((best,p)=>p.len>best.len?p:best,parts[0])
-     const d=mod(i*31.21,route.len),p=along(route,d).slice(0,2)
-     a={route,d,p,dir:i%2?1:-1,wait:0}
-    }
-    Object.assign(a,{i,profile,r,speed:speed*profile.speed});agents.set(key,a)
+   if(a){
+    if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
+    return
    }
-   wanted.push(a)
+   if(agents.has(key)||budget<=0)return
+   const anchor=along(l,l.len*fraction).slice(0,2)
+   if(!inside(anchor,walkBounds))return
+   budget--
+   const profile=pedestrianProfile(i,l.k!=='steps'),r=walkerRadius(profile),graph=graphAt(anchor,r,profile.type==='stroller'||profile.type==='cane')
+   const ids=graph.sources.get(l)||[]
+   let node=-1,dd=Infinity
+   for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd){dd=d;node=id}}
+   if(node<0){agents.set(key,null);return}
+   const roll=random(i*13421+991)
+   a={i,profile,r,speed:speed*profile.speed,graph,node,p:graph.nodes[node].p.slice(),heading:[1,0],roll,recent:[],wait:0,dwell:0,minDistance:l.id<=-70000&&l.id>-70100?12:24,seen:time}
+   if(!planTrip(a)){agents.set(key,null);return}
+   agents.set(key,a);wanted.add(a)
   }
-  for(const [x,y,n] of [[-48,-7,4],[-50,-6,5],[-29,-6,6],[-24,-8,3],[-22,9,7],[-34,-6,2],[5,1,1],[-20,6,9]])get('still'+n,null,n,0,[x,y])
-  for(const [j,l] of festiveWalks.entries())for(let i=0;i<3;i++)get('square'+j+':'+i,l,67+j*11+i*7,.67+(i+j)%3*.23)
-  for(const l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)get('path'+l.id+':'+l.pts[0].join(',')+':'+i,l,l.id+i*5,1.02+i%4*.11)
+  for(const [j,l] of festiveWalks.entries())if(intersects(walkBounds,l.b))for(let i=0;i<2;i++)get('square'+j+':'+i,l,67+j*11+i*7,.75+(i+j)%3*.16,(i+.5)/2)
+  for(const l of foot){const n=Math.min(12,Math.ceil(l.len/65));for(let i=0;i<n;i++)get('path'+l.id+':'+l.pts[0].join(',')+':'+i,l,l.id+i*5,1.02+i%4*.11,(i+.5)/n)}
+  // An agent can continue along other streets after leaving its spawn path.
+  for(const [key,a] of agents){
+   if(!a)continue
+   if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
+   else if(time-a.seen>150)agents.delete(key)
+  }
+  if(agents.size>700)for(const [key,a] of agents){if(!a||!wanted.has(a)){agents.delete(key);if(agents.size<=500)break}}
   const active=[]
-  // Give existing positions priority; new walkers enter only at free positions.
-  for(const a of wanted.sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
+  for(const a of [...wanted].sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
    if(roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
    else a.active=false
   }
-  for(const a of active)stepWalker(a,dt,active.filter(b=>b!==a).concat(occupied),clearance.safe)
+  if(config.motion)for(const a of active)advanceTrip(a,dt,active.filter(b=>b!==a).concat(occupied),clearance.safe)
   const people=[]
   for(const a of active){
    const [u,v]=M.screen(...a.p)
    if(u<0||u>M.w||v<0||v>M.h+26||M.obscured(u,v)||clearance.occluded(M,a.p,u,v,a.profile))continue
-   let heading=[1,0]
-   if(a.route){const [, ,dx,dy]=along(a.route,a.d),B=M.screen(a.p[0]+dx*a.dir,a.p[1]+dy*a.dir),L=Math.hypot(B[0]-u,B[1]-v)||1;heading=[(B[0]-u)/L,(B[1]-v)/L]}
+   const B=M.screen(a.p[0]+a.heading[0],a.p[1]+a.heading[1]),L=Math.hypot(B[0]-u,B[1]-v)||1
+   const heading=[(B[0]-u)/L,(B[1]-v)/L]
    people.push({u,v,a,heading})
   }
   people.sort((a,b)=>a.v-b.v)
-  for(const {u,v,a,heading} of people)person(M,u,v,a.i,time,a.still||a.wait>0,heading,a.profile)
+  for(const {u,v,a,heading} of people)person(M,u,v,a.i,time,!config.motion||a.dwell>0||a.wait>0||a.finished,heading,a.profile)
  }
  function burst(x,y,n=48){
   for(let i=0;i<n;i++){
