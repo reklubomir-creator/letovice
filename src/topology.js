@@ -1,4 +1,4 @@
-import {clamp,bounds,along,pointIn} from './geo.js'
+import {clamp,bounds,along,pointIn,geo} from './geo.js'
 import {railLift,roadId} from './bridge.js'
 const roadKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway'])
 const motorKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track'])
@@ -64,6 +64,10 @@ export function transportDetails(lines,props=[]){
    else crossings.push({x:p[0],y:p[1],angle,w:e.l.w,points:[p]})
   }
  }
+ // P6815: Tyršova, u fotbalového hřiště. Official crossing inventory coordinates.
+ const [px,py]=geo([16+34/60+12.98788/3600,49+32/60+33.70650/3600])
+ const p6815=crossings.filter(z=>Math.hypot(z.x-px,z.y-py)<20).sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py))[0]
+ if(p6815){p6815.number='P6815';p6815.armLights=true}
  const roadFind=index(motor)
  const zebras=props.filter(p=>p[0]==='crossing').map(([,x,y,t])=>{
   let best=null

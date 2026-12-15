@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {crossingState,crossingLights,crossingTrackRange,crossingTrainWindow} from '../src/crossing.js'
-import {gateGeometry} from '../src/topology.js'
+import {gateGeometry,transportDetails} from '../src/topology.js'
+import {geo,cityData} from '../src/geo.js'
+import {readFileSync} from 'node:fs'
 const w=[[100,120]]
 test('Czech crossing animation: blackout, warning, lowering, passage, lifting, warning, blackout, white',()=>{
  const state=t=>crossingState(w,t)
@@ -39,4 +41,15 @@ test('Track matching and full consist clearance, in both directions',()=>{
  assert.ok(Math.abs(b-18.57)<.001)
  const open=gateGeometry(z,1,0),mid=gateGeometry(z,1,.5),closed=gateGeometry(z,1,1)
  assert.ok(open.tip[2]>mid.tip[2]&&mid.tip[2]>closed.tip[2])
+})
+
+test('Only the mapped Tyršova crossing P6815 has active barrier LEDs',()=>{
+ const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
+ const data=cityData(read('city'),read('square'))
+ const {crossings}=transportDetails(data.lines,data.props)
+ const led=crossings.filter(z=>z.armLights)
+ assert.equal(led.length,1)
+ assert.equal(led[0].number,'P6815')
+ const [x,y]=geo([16.5702744,49.5426961])
+ assert.ok(Math.hypot(led[0].x-x,led[0].y-y)<20)
 })

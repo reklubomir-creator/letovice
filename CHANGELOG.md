@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.10 · 15. 12. 2026
+
+- P6815 (Tyršova, u fotbalového hřiště): červené LED pásky v bílých polích pohyblivých závor, společně blikající po celou dobu výstrahy, i při sklápění a zdvihání. Identifikace podle souřadnic v seznamu přejezdů Správy železnic, podoba LED podle referenčních fotografií českých aktivních břeven a místního pozorování uživatele. Počet a velikost pásků jsou stylizované, nikoli ověřené na konkrétním břevně. Ostatní přejezdy beze změny.
+
 ## 1.7.9 · 15. 12. 2026
 
 - Přejezdové výstražníky: dvě střídavá červená světla a středové spodní bílé; zhasnutí bílé, výstraha, plynulé sklopení, průjezd celé soupravy, zdvižení, konec výstrahy a návrat bílé. Auta i autobusy čekají od začátku červené až do jejího vypnutí. Fáze vycházejí z polohy vlaku podle jízdního řádu, nikoli z živého zabezpečovacího zařízení; časy jsou zvoleny pro animaci mapy. Blízké průjezdy více vlaků se slučují.

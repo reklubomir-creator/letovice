@@ -184,6 +184,17 @@ function drawGates(M,z,state,now){
    const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
    stroke(p(i/10),p((i+1)/10),i%2?'#c83235':'#fff5df',.23)
   }
+  // Active LED strips in the white fields of the P6815 barrier arms.
+  // They flash together from the beginning until the end of the red warning.
+  if(z.armLights){
+   const lit=lights.redLeft
+   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
+   for(let i=0;i<10;i+=2){
+    const a=p((i+.18)/10),b=p((i+.82)/10)
+    if(lit){stroke(a,b,'rgba(255,35,45,.28)',.92);stroke(a,b,'#ff2839',.48);stroke(a,b,'#ff9990',.18)}
+    else stroke(a,b,'#713c42',.14)
+   }
+  }
   stroke(screen(g.signalBase),sig,'#413e4c',.19)
   // Two alternating upper red lamps and one central lower white lamp.
   const unit=Math.max(2.2,s*.64)
