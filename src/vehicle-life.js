@@ -40,6 +40,14 @@ export function parkedVehicles(data){
   }
   const add=(u,v,a)=>addWorld(u*co-v*si,u*si+v*co,a)
   const width=top-bot
+  if(z.id===283440873){
+   // One row along the wall. Keep the entrances and the turning end open.
+   for(let d=7;d<60;d+=2.9){
+    if(Math.abs(d-46)<3.3)continue
+    addWorld(259.8+.876*d+1.54,-260.3-.482*d+2.8,Math.atan2(.876,.482))
+   }
+   continue
+  }
   if(z.id===985142071){
    for(const [x,from,to] of stationParkingRows)for(let y=from;y<=to;y+=2.65)addWorld(x,y,0)
    continue
@@ -60,6 +68,7 @@ export function parkingOccupancy(car,hour){
  const residential=car.residentialParking||[282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172].includes(car.lot)
  const pool=[47157571,69728059,69728098].includes(car.lot),day=hour>=7&&hour<19
  const evening=hour>=18||hour<7
+ if(car.lot===283440873)return car.occupancy<(day?.36:.09)
  if(car.depot)return car.occupancy<(evening?.98:.56)
  if(car.stationParking||car.lot===985142071)return car.occupancy<(hour>=6&&hour<18?.96:.30)
  return car.occupancy<(pool?.16:residential?(evening?.98:.56):day?.67:.30)

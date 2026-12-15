@@ -129,6 +129,13 @@ export function cityData(city,sq){
  lines.push({id:-113989790,k:'service',name:'',bridge:0,w:3.7,b:bounds(yard),...distancePath(yard)})
  const walk=[[126.8,127.6],[124.1,128],[121.5,135.5],[123,138],[137.8,134.5],[143.1,136.8]]
  lines.push({id:-113989791,k:'footway',name:'',bridge:0,w:1.55,b:bounds(walk),...distancePath(walk)})
+ const cemetery=zones.find(z=>z.id===47198373)
+ if(cemetery){
+  const [a,b,c,d,e]=cemetery.rings[0]
+  // Break the perimeter at the mapped paths and the two service entrances.
+  const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
+  walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
+ }
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

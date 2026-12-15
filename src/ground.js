@@ -1,3 +1,4 @@
+import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp} from './geo.js'
 import {spruce,deciduous,lamp,snowman,worldHut,decoratedCone,garland} from './winter.js'
@@ -52,6 +53,8 @@ export function ground(a,data,trees){
    if(k==='football'){c.beginPath();c.ellipse(x,y,8*s,4.6*s,0,0,6.284);c.strokeStyle=P.bright;c.lineWidth=Math.max(.6,s*.13);c.stroke()}
   }
  }
+ const burial=data.zones.find(z=>z.id===47198373)
+ if(burial&&near(burial))drawCemetery(a,data,burial)
  recreation(a,data)
  if(intersects(a.bounds,[99,73,155,151])){
   // Wide apron against the neighbouring wall, with a triangular lawn to the east.
@@ -375,6 +378,9 @@ export function ground(a,data,trees){
   add(y,()=>pine?spruce(a,x,y,b,seed):deciduous(a,x,y,b,seed))
  }
  const B=a.bounds
+ if(burial&&intersects(B,[103,-410,340,-205])){
+  for(const [x,y] of cemeteryLayout(data,burial).trees)if(inside([x,y],B))plant(x,y,6+Math.abs(Math.floor(x))%4,Math.floor(x*93),false)
+ }
  // Forest samples sorted by y with a 9 m jitter band.
  for(let i=0;i<trees.length;i+=2){
   let Y=trees[i+1],X=trees[i]

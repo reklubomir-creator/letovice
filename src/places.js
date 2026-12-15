@@ -39,6 +39,7 @@ export const places=[
  ['coop-albina','COOP Jednota – Albína Krejčího',513.7,231.3,9,7,[273805369],'Albína Krejčího 840/2','Prodejna potravin.','coop jednota potraviny obchod'],
  ['coop-prazska','COOP Jednota – Pražská',126,-746.9,10,4,[113989527],'Pražská 807/48','Prodejna s oranžovou fasádou a krytým vstupem.','coop jednota potraviny obchod'],
  ['letiste','Letiště Letovice (LKLETO)',1758.3,1.48,2.1,0,[],'Sportovní letiště · Písečná','Veřejná plocha pro sportovní létání. Travnatá dráha 16/34, podle VFR příručky. Model je orientační, nikoli navigační.','letiste lkleto letecky klub letadla draha aeroklub'],
+ ['hrbitov','Hřbitov Letovice',218,-310,4.2,0,[],'Pod Kostelem · nad Pražskou','Parkoviště leží u jihovýchodního vstupu. Řady hrobů jsou zakreslené orientačně.','hrbitov letovice pohrebiste pod kostelem'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
@@ -89,6 +90,8 @@ export function makeSearch(data,index){
   if(!id){
    for(const zone of data.zones)if((zone.id===bytexGroundId||zone.id===nadrazniParkingId)&&pointIn([x,y],zone.rings[0]))return zone.id===bytexGroundId?byId.bytex:byId['parking-nadrazni']
   }
+  const cemetery=data.zones.find(q=>q.id===47198373)
+  if(!id&&cemetery&&pointIn([x,y],cemetery.rings[0]))return byId.hrbitov
   const pool=data.zones.find(q=>q.id===50997662)
   if(pool&&pointIn([x,y],pool.rings[0]))return byId.bazen
   const a=20*Math.PI/180,dx=x-byId.letiste.x,dy=y-byId.letiste.y
