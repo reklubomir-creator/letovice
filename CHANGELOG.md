@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.3 · 15. 12. 2026
+
+- Fortna (OSM 283440818) jako samostatné kryté schodiště: terénní sklon, schody, opěrná zeď, otevřené sloupové pole, tmavá střecha a obloukové portály. Klášterní průjezd graficky v krátkém jihozápadním křídle. Doladění jehlanu, římsy a rozety věže sv. Prokopa podle fotografií. Rozměry detailů jsou odhadem.
+
 ## 1.5.2 · 15. 12. 2026
 
 - Tři řady oken hlavní budovy kláštera při zachování výšky; větší rozestupy oken. Souvislé oblouky kostelních oken, odlišné věžní otvory, výraznější barokní cibulová báň a hodiny. Širší přízemní okna Bártovy bez nápisů. Vizuální shoda vyžaduje kontrolu v prohlížeči.

@@ -101,6 +101,17 @@ function roundTower(a,x,y,R,H,castle){
  }else poly([[x-R*1.17,Y],[x,Y-4*s],[x+R*1.17,Y]],P.ink,P.snow,.31*s)
  for(let i=3;i<H/s-1;i+=4)box(x-s*.56,Y+i*s,s*.82,1.45*s,P.dark)
 }
+// The southern extension of the west wing contains the passage.
+// Match the actual outer-ring edges, not the camera-facing direction.
+export function monasteryGate(p,q){
+ const matches=(a,b)=>Math.hypot(p[0]-a[0],p[1]-a[1])<.2&&Math.hypot(q[0]-b[0],q[1]-b[1])<.2
+ const ends=[[344.3,204.9],[361.2,248.3]],back=[[367.2,234.2],[370.8,244.5]]
+ for(const [a,b,t] of [[...ends,.88],[...back,.5]]){
+  if(matches(a,b))return 1-t
+  if(matches(b,a))return t
+ }
+ return null
+}
 function facade(a,b,f){
  let {s,P,c,glow,line,box,poly,spark,ellipse}=a
  let {color,levels,kind,H,roof,rng,trim}=b
@@ -130,10 +141,12 @@ function facade(a,b,f){
  }
  if(kind==='tower'){c.restore();return}
  const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:kind==='monastery'?4.15:2.86)))
- const pitch=(L-s*.68)/columns,hw=h/levels,door=church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
+ const pitch=(L-s*.68)/columns,hw=h/levels,door=f.gate!=null?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
+ const gateX=f.gate==null?null:L*f.gate,gateW=Math.min(4.5*s,L*.55)
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
+   if(k===0&&gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9)continue
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
    let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
    let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
@@ -171,12 +184,20 @@ function facade(a,b,f){
    }
   }
  }
+ if(gateX!=null){
+  const w=gateW/2,hg=Math.min(hw*1.04,3.55*s),spring=hg*.69
+  const arch=(r,H)=>[[gateX-r,0],[gateX-r,-spring],[gateX-r*.87,-H*.89],[gateX-r*.5,-H*.98],[gateX,-H],[gateX+r*.5,-H*.98],[gateX+r*.87,-H*.89],[gateX+r,-spring],[gateX+r,0]]
+  poly(arch(w+.24*s,hg+.19*s),mix(trim,P.stone,.35),P.ink,.12*s)
+  poly(arch(w,hg),'#343538')
+  poly([[gateX-w,0],[gateX+w,0],[gateX+w*.62,-.52*s],[gateX-w*.62,-.52*s]],mix(P.stone,P.shadow,.46))
+  line([[gateX-w,-spring],[gateX-w,0]],P.stone,.13*s)
+ }
  if(kind==='church'&&s>1.15&&len>5){
   for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix('#b99a69',shaded,.3),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
  }
  if(len>6&&s>=1.55){
   let x=L*.5
-  if(!church&&kind!=='bartova'&&(b.centre||b.spec||b.id%6===0)){
+  if(!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    for(let j=0;j<n;j++)garland(a,j*L/n,-hw*.94,(j+1)*L/n,-hw*.94,Math.min(s*.84,hw*.18),Math.max(4,Math.floor(len/n*1.38)))
   }
@@ -218,7 +239,7 @@ function facade(a,b,f){
     if(kind==='station')clock(a,L*.2,-hw,1.1*s)
    }
   }
-  if((kind==='town'||kind==='monastery'||kind==='castle')&&len>16)wreath(a,x,-hw*1.07,1.05*s)
+  if((kind==='town'||kind==='monastery'||kind==='castle')&&len>16&&f.gate==null)wreath(a,x,-hw*1.07,1.05*s)
  }
  c.restore()
 }
@@ -248,13 +269,22 @@ function towerMesh(a,b){
    for(const z of [H,top-5.3,top-.25])line([p(0,z),p(1,z)],P.wall,.36*s)
    const opening=church?[[.31,top-5.2],[.69,top-5.2],[.69,top-2.2],[.5,top-1.35],[.31,top-2.2]]:[[.32,top-6],[.68,top-6],[.68,top-3.15],[.59,top-2.85],[.41,top-2.85],[.32,top-3.15]]
    poly(opening.map(([f,z])=>p(f,z)),P.dark,P.bark,.15*s)
-   if(church){const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.9*s,.9*s,'#b99a69');a.ellipse(q[0],q[1],.68*s,.68*s,P.dark)}
+   if(church){
+    for(let n=0;n<6;n++){const f=n/6+.015;line([p(f,top-.7),p(f+.075,top-1.05),p(f+.15,top-.7)],'#c4b8a0',.13*s)}
+    const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.9*s,.9*s,'#b78d70');a.ellipse(q[0],q[1],.67*s,.67*s,'#775347')
+    for(let n=0;n<5;n++){const t=n*Math.PI*2/5;a.ellipse(q[0]+Math.cos(t)*.36*s,q[1]+Math.sin(t)*.36*s,.15*s,.15*s,P.dark)}
+   }
    else {const q=p(.5,top-1.25);clock(a,q[0],q[1],1.02*s)}
   })
  }
  if(church){
-  const tip=world(0,0,top+14.2)
-  for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],tip],i%2?P.needle:P.spruce)
+  const eaves=ring((R+.18)*Math.SQRT2,top+.15),foot=ring(R*.72*Math.SQRT2,top+.45),tip=world(0,0,top+12.6)
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4
+   face([crown[i],crown[j],eaves[j],eaves[i]],'#c0bba9')
+   face([eaves[i],eaves[j],foot[j],foot[i]],'#53635b')
+   face([foot[i],foot[j],tip],i%2?'#365d54':'#50796b')
+  }
  }else{
   const layers=[[R*Math.SQRT2,top],[3.45,top+.45],[2.65,top+1.25],[3.55,top+2.0],[3.85,top+2.9],[3.25,top+3.9],[1.65,top+5.0],[1.05,top+5.8],[1.05,top+7.4],[1.65,top+7.65],[1.5,top+8.55],[.75,top+9.4],[.1,top+10.6]]
   const start=ring(layers[0][0],layers[0][1],8)
@@ -267,7 +297,7 @@ function towerMesh(a,b){
  faces.sort((u,v)=>u.depth-v.depth)
  return ()=>{
   for(const f of faces)a.paint(f.key,()=>{poly(f.vs,f.col,P.ink,.12*s);f.detail?.()})
-  const [x,y]=point(cx,cy,top+(church?14.2:10.6),base)
+  const [x,y]=point(cx,cy,top+(church?12.6:10.6),base)
   line([[x,y],[x,y-2.4*s]],P.gold,.25*s);line([[x-.65*s,y-1.6*s],[x+.65*s,y-1.6*s]],P.gold,.25*s)
  }
 }
@@ -387,6 +417,70 @@ function drawRoof(a,b){
   }
  }
 }
+// Historic covered stairway. The axis follows OSM 283440818, with an
+// inclined roof and floor sampled from the terrain, not house storeys.
+export const FORTNA_ID=283440818
+function fortna(a,b){
+ const {s,P,cam,point,poly,line,add,zbuf}=a
+ const lo=[196.4,-82.35],hi=[241.6,-117.7]
+ const L=Math.hypot(hi[0]-lo[0],hi[1]-lo[1]),ux=(hi[0]-lo[0])/L,uy=(hi[1]-lo[1])/L
+ const half=2.15,low=cam.height(...lo),high=cam.height(...hi),faces=[]
+ const w=(t,v,z)=>{
+  const x=lo[0]+ux*t-uy*v,y=lo[1]+uy*t+ux*v,base=low+(high-low)*t/L
+  return [...point(x,y,z,base),(base-329)*.68*s+z*s*UP]
+ }
+ const face=(ps,color,edge=P.ink)=>{
+  const vs=ps.map(p=>w(...p)),key=zbuf?.face(b.id,vs)
+  faces.push({vs,key,color,edge,depth:vs.reduce((n,p)=>n+p[1]+p[2],0)/vs.length})
+ }
+ const side=(t0,t1,v,z0,z1,col)=>face([[t0,v,z0],[t1,v,z0],[t1,v,z1],[t0,v,z1]],col)
+ const floor=.35,wall=2.85,ridge=3.65
+ // Retaining plinth follows the actual hillside below the open arcade.
+ for(let i=0;i<Math.ceil(L/3);i++){
+  const t0=i*3,t1=Math.min(L,t0+3)
+  for(const v of [-half,half]){
+   const x=lo[0]+ux*(t0+t1)/2-uy*v,y=lo[1]+uy*(t0+t1)/2+ux*v
+   const base=low+(high-low)*(t0+t1)/2/L
+   side(t0,t1,v,Math.min(-.2,cam.height(x,y)-base),floor,'#85827b')
+  }
+ }
+ // Stair treads across the full width; the open south-east side shows the steps.
+ const n=Math.max(16,Math.round(L/.7)),rise=(high-low)/n
+ for(let i=0;i<n;i++){
+  const t=i*L/n,u=(i+1)*L/n
+  face([[t,-half,floor],[u,-half,floor-rise],[u,half,floor-rise],[t,half,floor]],i%2?'#a29d91':'#b0a99b')
+  face([[u,-half,floor-rise],[u,half,floor-rise],[u,half,floor],[u,-half,floor]],'#77736c')
+ }
+ side(0,L,-half,floor,wall,'#ddd8ca')
+ side(0,L,half,floor,floor+.46,'#bbb5a5')
+ for(let t=0;t<L;t+=3.15){
+  const u=Math.min(L,t+.48)
+  side(t,u,half,floor+.46,wall,'#eee9df')
+  side(t,u,half-.23,floor+.46,wall,'#c7c3b9')
+  face([[u,half-.23,floor+.46],[u,half,floor+.46],[u,half,wall],[u,half-.23,wall]],'#b8b3a6')
+  if(s>1.8)side(t+.08,Math.min(u,t+.36),half+.015,1.35,1.94,'#795d49')
+ }
+ // Slate roof, two planes with restrained strips of snow.
+ for(const v of [-1,1]){
+  const edge=v*(half+.18),mid=v*(half+.18)*.58
+  face([[0,edge,wall],[L,edge,wall],[L,0,ridge],[0,0,ridge]],v<0?'#505358':'#41454b')
+  face([[0,edge,wall+.015],[L,edge,wall+.015],[L,mid,wall+(ridge-wall)*.42+.015],[0,mid,wall+(ridge-wall)*.42+.015]],mix(P.snow,P.shade,.25))
+ }
+ // Both end portals: masonry panels around a genuine open arch.
+ for(const t of [0,L]){
+  const z=4.15,opening=1.55,shoulder=2.22,top=2.73
+  face([[t,-half,floor],[t,-opening,floor],[t,-opening,shoulder],[t,-half,z-.35]],'#eee9df')
+  face([[t,opening,floor],[t,half,floor],[t,half,z-.35],[t,opening,shoulder]],'#eee9df')
+  face([[t,-half,z-.35],[t,-opening,shoulder],[t,-.85,top-.12],[t,0,top],[t,.85,top-.12],[t,opening,shoulder],[t,half,z-.35],[t,1.5,z-.15],[t,0,z],[t,-1.5,z-.15]],'#e4dfd4')
+  for(const v of [-1,1])face([[t,v*half,floor],[t,v*(half+.38),floor],[t,v*(half+.38),z-.1],[t,v*half,z-.1]],'#93979a')
+  face([[t,-1.22,3.02],[t,1.22,3.02],[t,1.22,3.67],[t,0,3.82],[t,-1.22,3.67]],'#c7b9a2')
+ }
+ faces.sort((u,v)=>u.depth-v.depth)
+ add(Math.max(w(0,0,0)[1],w(L,0,0)[1]),()=>{
+  for(const f of faces)a.paint(f.key,()=>poly(f.vs,f.color,f.edge,.10*s))
+  if(!zbuf)a.hits.push([b.id,[w(0,-half,wall),w(L,-half,wall),w(L,half,wall),w(0,half,wall)],Math.max(w(0,0,0)[1],w(L,0,0)[1])])
+ })
+}
 export function buildings(a,city){
  const {P,point,visible,s,cam,add,poly,box,line}=a
  if(s>=1.15&&typeof Path2D==='function')a.zbuf=makeDepth(a.w,a.h)
@@ -424,6 +518,7 @@ export function buildings(a,city){
    })
    continue
   }
+  if(id===FORTNA_ID){fortna(a,b);continue}
   const rng=random(Math.imul(166561,id)),spec=special.get(id),centre=Math.abs(x)<160&&Math.abs(y)<82
   let outbuilding=['barn','shed','garage','hut'].includes(k)
   let levels=spec?.[2]||l||(outbuilding?1:(centre||size>23?2:1))
@@ -445,7 +540,7 @@ export function buildings(a,city){
     if(B[0]-A[0]<.16)continue
     let len=Math.hypot(p[0]-q[0],p[1]-q[1])
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&Math.max(p[0],q[0])<345
-    faces.push({A,B,len,j,entry,key:(A[1]+B[1])*.5})
+    faces.push({A,B,len,j,entry,gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
