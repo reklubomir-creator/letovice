@@ -1,7 +1,7 @@
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp} from './geo.js'
-import {spruce,deciduous,lamp,snowman,hut,garland} from './winter.js'
-import {marketStalls,marketLamps,marketSnowmen,marketPines,marketStatue} from './pedestrian-space.js'
+import {spruce,deciduous,lamp,snowman,worldHut,decoratedCone,garland} from './winter.js'
+import {marketStalls,marketLamps,marketSnowmen,marketPines,marketStatue,marketCones,marketBearing} from './pedestrian-space.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
@@ -343,10 +343,11 @@ export function ground(a,data,trees){
  if(s>.45){
   const on=([X,Y],fn)=>{const [x,y]=point(X,Y);add(y,()=>fn(x,y));shadow(x,y,2.4*s,1.2*s)}
   for(let [X,Y,n] of marketStalls){
-   on([X,Y],(x,y)=>{glow(x,y,5*s,'#ffbf63',.5);hut(a,x,y,s*5.25,false,n)})
+   on([X,Y],(x,y)=>{glow(x,y,5*s,'#ffbf63',.5);worldHut(a,X,Y,5.25,marketBearing,false,n)})
   }
   for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p))on(p,(x,y)=>lamp(a,x,y,4.8*s))
-  on(sq.nativityApprox,(x,y)=>hut(a,x,y,s*5.95,true))
+  on(sq.nativityApprox,()=>worldHut(a,...sq.nativityApprox,5.95,marketBearing,true))
+  for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
   for(let p of marketSnowmen)on(p,(x,y)=>snowman(a,x,y,2.65*s))
   on(marketStatue,(x,y)=>{box(x-.81*s,y-s*2,s*1.62,2*s,P.stone);box(x-s,y-s*2.15,s*2,.3*s,P.snow);box(x-.45*s,y-s*3.9,.9*s,s*1.8,P.spruce);ellipse(x,y-4.1*s,.37*s,.44*s,P.spruce)})
  }
@@ -354,6 +355,6 @@ export function ground(a,data,trees){
   plant(X,Y,6.8+Math.abs(X)%3,X*137,true)
  }
  const [tx,ty]=proj(sq.xmasTree)
- shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#ffb629',.51)
+ shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#b7e9ff',.28)
  add(ty+.4*s,()=>spruce(a,tx,ty,21.5*s,1214,true))
 }
