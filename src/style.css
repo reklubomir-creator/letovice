@@ -226,3 +226,10 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 .future-marker.intent:after{border-top-color:#b4c8eb}
 #panel .row small{display:block;color:#b8c9e6;font-size:.72rem;margin-left:auto}
 @media(max-height:575px){#tools div:nth-child(2){grid-template-columns:repeat(2,1fr)}}
+
+/* Transit rows remain readable on narrow displays. */
+#panel .transit-row span{min-width:0;overflow-wrap:anywhere}
+#panel .transit-row small{margin:3px 0 0}
+#panel .transit-row i{flex:none;color:var(--gold)}
+#panel .transit-row svg{width:18px;height:18px}
+#panel .connection-list>small{margin:10px 0 6px}

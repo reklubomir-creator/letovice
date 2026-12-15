@@ -1,6 +1,6 @@
 import {aircraftPanel} from './air.js'
 import {calendar,windows} from './advent.js'
-import {hm} from './traffic.js'
+import {hm,findLiveRun} from './traffic.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
@@ -23,7 +23,7 @@ const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config)
 function bind(M){
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
- let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false
+ let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  const futureLayer=$('futureLayer'),futureToggle=$('futureToggle')
  const futureMarkers=futureProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
  function element(tag,parent,txt,cls){
@@ -38,8 +38,10 @@ function bind(M){
  }
  function close(){
   M.arrived=null
-  type='';panel.hidden=true;panel.replaceChildren();M.pin=null;clicked=null;M.update()
-  for(let id of ['sky','settings','light','air'])$(id).setAttribute('aria-expanded','false')
+  type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
+  for(let id of ['sky','settings','air','transit'])$(id).setAttribute('aria-expanded','false')
+  $('transit').title='Zobrazit jízdní řády a aktuální spoje'
+  $('transit').setAttribute('aria-label',$('transit').title)
  }
  function open(kind,title,sub){
   close();done();section=null;type=kind;panel.hidden=false;panel.className=kind==='place'?'glass place':'glass'
@@ -48,7 +50,12 @@ function bind(M){
   element('h2',panel,title)
   panel.scrollTop=0
   if(kind==='sky')$('sky').setAttribute('aria-expanded','true')
-  if(['settings','light'].includes(kind))$(kind).setAttribute('aria-expanded','true')
+  if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
+  if(['connections','transit'].includes(kind)){
+   $('transit').setAttribute('aria-expanded','true')
+   $('transit').title='Skrýt jízdní řády a aktuální spoje'
+   $('transit').setAttribute('aria-label',$('transit').title)
+  }
  }
  function action(label,fn,ic,primary=false){
   if(!section)section=element('div',panel,null,'buttons')
@@ -97,10 +104,7 @@ function bind(M){
  }
  function mode(){
   syncFuture()
-  $('light').innerHTML=icon(M.t>.49?'moon':'sun')
-  $('snow').setAttribute('aria-pressed',config.snow)
   M.refreshWeather?.()
-  $('snow').setAttribute('aria-label',$('snow').title)
   save();M.update()
  }
  function toggle(k){config[k]=!config[k];mode()}
@@ -110,7 +114,7 @@ function bind(M){
    let b=element('button',panel,v,'row')
    b.setAttribute('aria-current',k===config.time)
    if(k===config.time)b.append(' ✓')
-   b.onclick=()=>{config.time=k;M.light();mode();close();toast(v)}
+   b.onclick=()=>{config.time=k;M.light();mode();settings();toast(v)}
   }
  }
  const days=calendar(windows,index.addrs)
@@ -148,19 +152,55 @@ function bind(M){
   else if(v.next)para((v.t>=v.next[1]?'Stojí ve stanici · ':'Další zastávka · ')+M.stopNames[v.next[0]]+' · '+hm(v.next[1]))
   else para('Pokračuje za hranici zobrazené oblasti.')
   small('Odhad podle jízdního řádu IDS JMK. Zpoždění a skutečné nasazení vozů nejsou k dispozici.')
+  action('Zobrazit na mapě',()=>focusRun(v),'pin',true)
   action('Další spoje',connections,'bus')
  }
- function connections(){
-  open('transit','Vlaky a autobusy','IDS JMK · podle jízdního řádu')
-  if(!M.upcoming){para(M.noData?'Jízdní řády nejsou dostupné.':'Načítám jízdní řády…');return}
-  const live=M.live.filter(v=>!v.empty)
-  if(!live.length)para('Právě tu není žádný naplánovaný spoj.')
-  for(const v of live)element('button',panel,v.line+' → '+v.dest,'row').onclick=()=>{M.fly(...v.xy.slice(0,2),8);vehicleInfo(v)}
-  const soon=M.upcoming().slice(0,5)
-  if(soon.length)small('Nejbližší příjezdy do oblasti')
-  for(const v of soon)para(hm(v.start)+' · '+v.line+' → '+v.dest)
-  small('Jízdní řády od 11. 12. 2026 do 30. 4. 2027. Polohy jsou vypočítané bez GPS. Přejezdy na okraj mapy mimo jízdní řád jsou ilustrační.')
+ function focusRun(reference){
+  const v=findLiveRun(M.live,reference)
+  if(!v){toast('Tento spoj už není v zobrazené oblasti.');refreshConnections(true);return}
+  close()
+  M.focusVehicle=v
+  M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0}
+  M.fly(v.xy[0],v.xy[1],Math.max(8,M.z),v.focusUp||0)
+  M.update()
+  toast((v.train?'Vlak ':'Autobus ')+v.line+' / '+v.num+' · '+v.dest)
  }
+ function refreshConnections(force=false){
+  if(type!=='connections'||!connectionBody)return
+  const body=connectionBody
+  if(!M.upcoming){
+   const msg=M.noData?'Jízdní řády nejsou dostupné.':'Načítám jízdní řády…'
+   if(force||connectionKey!==msg){connectionKey=msg;body.replaceChildren();element('p',body,msg)}
+   return
+  }
+  const live=(M.live||[]).filter(v=>!v.empty&&v.xy).sort((a,b)=>a.line.localeCompare(b.line,'cs',{numeric:true})||String(a.num).localeCompare(String(b.num),'cs',{numeric:true}))
+  const soon=M.upcoming().slice(0,5)
+  const keyOf=v=>[v.serviceDay,v.line,v.num,v.start,v.dest].join('|')
+  const key=JSON.stringify([live.map(keyOf),soon.map(keyOf)])
+  if(!force&&key===connectionKey)return
+  connectionKey=key
+  body.replaceChildren()
+  element('small',body,'Aktuální spoje · '+live.length)
+  if(!live.length)element('p',body,'Právě tu není žádný naplánovaný spoj.')
+  for(const v of live){
+   const b=element('button',body,null,'row transit-row')
+   b.type='button'
+   const text=element('span',b,(v.train?'Vlak ':'Bus ')+v.line+' → '+v.dest)
+   element('small',text,'Spoj '+v.num)
+   const marker=element('i',b);marker.innerHTML=icon('pin');marker.setAttribute('aria-hidden','true')
+   b.title='Najít konkrétní spoj na mapě'
+   b.onclick=()=>focusRun(v)
+  }
+  if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
+  for(const v of soon)element('p',body,hm(v.start)+' · '+v.line+' → '+v.dest)
+  element('small',body,'Jízdní řády od 11. 12. 2026 do 30. 4. 2027. Polohy jsou vypočítané bez GPS. Přejezdy na okraj mapy mimo jízdní řád jsou ilustrační.')
+ }
+ function connections(){
+  open('connections','Vlaky a autobusy','IDS JMK · podle jízdního řádu')
+  connectionBody=element('div',panel,null,'connection-list')
+  refreshConnections(true)
+ }
+ setInterval(refreshConnections,5000)
  function settings(){
   open('settings','Nastavení mapy')
   if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar
@@ -299,8 +339,7 @@ function bind(M){
  $('settings').onclick=()=>type==='settings'?close():settings()
  futureToggle.onclick=()=>{setFuture(!config.future);if(config.future)futureList();else toast('Současnost 2026')}
  $('about').onclick=()=>type==='about'?close():about()
- $('light').onclick=()=>type==='light'?close():light()
- $('snow').onclick=()=>{toggle('snow');toast(config.snow?'Srážky zapnuté':'Srážky vypnuté');if(type==='settings')settings()}
+ $('transit').onclick=()=>['connections','transit'].includes(type)?close():connections()
  $('share').onclick=share
  function fullLabel(){
   const active=!!(document.fullscreenElement||document.webkitFullscreenElement||$('world').classList.contains('clean'))

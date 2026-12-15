@@ -45,6 +45,11 @@ export function position(run,len){
  if(t>run.exit)return len+(t-run.exit)*14
  return last+(len-last)*clamp((t-departure)/Math.max(1,run.exit-departure),0,1)
 }
+// A timetable row can outlive a simulation frame. Resolve its exact service
+// against the current frame, never another vehicle on the same line.
+export function findLiveRun(live,reference){
+ return (live||[]).find(v=>v.trip===reference.trip&&v.serviceDay===reference.serviceDay&&Array.isArray(v.xy)&&v.xy.slice(0,2).every(Number.isFinite))||null
+}
 export function movement(M,data,vehicle){
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null
@@ -124,19 +129,26 @@ export function movement(M,data,vehicle){
    if(!run.train){
     const key='bus:'+tripIds.get(run.trip)+':'+run.serviceDay
     enqueue(key,run.trip[4],l,t=>position({...run,t},l.len),run.t,5.2,18,(d,st)=>{
-     run.xy=along(l,d);run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
+     run.xy=along(l,d);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
      vehicle(M,l,d,1,1,false,true,true,run)
     })
     continue
    }
    const at=position(run,l.len)
-   if(at<=l.len){run.xy=along(l,at);M.live.push(run)}
+   // If the front has crossed the map edge, locate the first remaining coach.
+   const focusAt=at<=l.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=l.len)
+   if(focusAt!=null&&focusAt>=0){run.xy=along(l,focusAt);run.focusUp=0;M.live.push(run)}
    const coaches=[]
    for(let j=count-1;j>=0;j--){const d=at-j*18;if(d<0||d>l.len)continue;const [x,y]=along(l,d);coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})}
    for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))vehicle(M,l,d,1,1,true,j===0,false,run)
   }
   if(step>0)advanceRoad(items,closed,step)
   for(const v of items)if(v.state.d<=v.l.len)v.draw(v.state.d,v.state)
+  if(M.focusVehicle){
+   const v=findLiveRun(M.live,M.focusVehicle)
+   if(v)M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0}
+   else {M.focusVehicle=null;M.pin=null}
+  }
   for(const k of states.keys())if(!seen.has(k))states.delete(k)
   if(M.z>1)for(const z of M.data.transport?.crossings||[]){
    const [x,y]=M.screen(z.x,z.y)

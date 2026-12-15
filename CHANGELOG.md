@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.6.1 · 15. 12. 2026
+
+- Ovládání denní doby a srážek pouze v nastavení. Nové tlačítko dopravy otevírá a zavírá aktuální spoje a jízdní řády; seznam se obnovuje po pěti sekundách. Klepnutí na aktivní spoj vyhledá přesný spoj v aktuálním snímku, zavře panel, přiblíží mapu a pohyblivou značkou označí jeho vypočtenou polohu. Plánované spoje bez polohy jsou jen informativní. Budoucí vrstva z 1.6.0 zachována.
+
 ## 1.6.0 · 15. 12. 2026 · Future Update
 
 - Přepínání současnosti a budoucnosti, samostatná renderovací vrstva, sdílené odkazy s režimem a sedm klikacích záměrů s původními zdroji. Kulturní centrum podle principů vítězné studie z roku 2021 je orientačně modelováno na části vyčištěných půdorysů Bytexu; ELIM zůstává. Komenského, lesopark, náměstí, hala, škola a lávka mají informační značky, nikoli neověřené půdorysy. Budoucí režim neznamená schválenou konečnou podobu ani konkrétní rok. Doprava i počasí využívají dosavadní data.
