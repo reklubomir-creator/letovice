@@ -341,13 +341,13 @@ export function animate(M){
    const stamp=Math.floor(Date.now()/60000)
    if(stamp!==parkingStamp){parkingStamp=stamp;parkingHour=Number(parkingClock.format(new Date()))}
    const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
-   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],draw:()=>vehicle(M,p.path,5,1,p.color,false,false,false,null,false,{parked:true})})
+   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,5,1,p.color,false,false,!!p.depot,null,false,{parked:true})})
   }
   parkedDraws.push(...winter(time))
   if(traffic)traffic(parkedDraws)
   else for(const item of parkedDraws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
   if(s<1.38)return
-  const wanted=[],occupied=parkedDraws.map(o=>({p:o.p,r:1.15}))
+  const wanted=[],occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
   const get=(key,l,i,speed,stillPoint=null)=>{
    const profile=pedestrianProfile(i,l?.k!=='steps',!!stillPoint),r=walkerRadius(profile)
    let a=agents.get(key)
@@ -367,12 +367,11 @@ export function animate(M){
   }
   for(const [x,y,n] of [[-48,-7,4],[-50,-6,5],[-29,-6,6],[-24,-8,3],[-22,9,7],[-34,-6,2],[5,1,1],[-20,6,9]])get('still'+n,null,n,0,[x,y])
   for(const [j,l] of festiveWalks.entries())for(let i=0;i<3;i++)get('square'+j+':'+i,l,67+j*11+i*7,.67+(i+j)%3*.23)
-  for(const l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)get('path'+l.id+':'+i,l,l.id+i*5,1.02+i%4*.11)
+  for(const l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)get('path'+l.id+':'+l.pts[0].join(',')+':'+i,l,l.id+i*5,1.02+i%4*.11)
   const active=[]
   // Give existing positions priority; new walkers enter only at free positions.
   for(const a of wanted.sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
    if(roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
-   else if(a.active&&!a.still&&roomFor(a.p,a.r,active)){active.push(a)}
    else a.active=false
   }
   for(const a of active)stepWalker(a,dt,active.filter(b=>b!==a).concat(occupied),clearance.safe)
