@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Naše město ve vánoční atmosféře · verze 1.3.1
+Naše město ve vánoční atmosféře · verze 1.3.2
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
