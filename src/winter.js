@@ -26,17 +26,17 @@ export function spruce(a,x,y,H,seed,festive=false){
   if(festive){
    for(let m=0;m<Math.round(4+p*10);m++){
     const f=m/(3+p*10)*1.78-.9,X=x+f*R,Y=b+R*(.02-.27*f*f)-H*.012
-    spark(X,Y,Math.max(1,H*(.009+.004*r())),m%4?'#ffcd49':'#fffbdd',m%2===0)
+    spark(X,Y,Math.max(1,H*(.009+.004*r())),m%4?'#d8f6ff':'#a6dcff',m%2===0)
    }
    for(let m=0;m<2+p*4;m++){
     const f=r()*1.6-.8,X=x+f*R,Y=b-H*(.024+r()*.045),B=H*(.011+.009*r())
     ellipse(X,Y,B*1.12,B*1.17,P.dark)
-    ellipse(X,Y-.15*B,B,B,['#e42839','#fbd05c','#bde3ff','#f34430','#fffaf6'][(j+m)%5])
+    ellipse(X,Y-.15*B,B,B,['#bde3ff','#8ebdde','#dce9ef','#a9c5d5','#fffaf6'][(j+m)%5])
     box(X-.54*B,Y-.9*B,B*.65,B*.63,'#fff9ca')
    }
   }
  }
- if(festive){star(a,x,top,H*.095);glow(x,y-H*.43,H*.6,'#ffb430',.06);spark(x,top,H*.03,'#fff7c0')}
+ if(festive){star(a,x,top,H*.065,'#d7f5ff');glow(x,y-H*.43,H*.6,'#a8dcff',.06);spark(x,top,H*.025,'#e6faff')}
 }
 export function deciduous(a,x,y,H,seed){
  const {line,box,ellipse,P}=a,r=random(seed),R=H*(.27+r()*.13)
@@ -130,4 +130,45 @@ export function wreath(a,x,y,r){
   if(i%3===0)a.spark(X,Y,r*.16,i%2?'#ffcb59':'#fe2c38',false)
  }
  a.poly([[x-r*.66,y-r*1.44],[x+r*.69,y-r*.75],[x+r*.67,y-r*1.43],[x-r*.66,y-r*.79]],'#e7152e')
+}
+
+// Real world geometry: front is +v; back and sides never face the viewer artificially.
+export function worldHut(a,X,Y,w,bearing,beth=false,shade=0){
+ const {point,poly,line,spark,P,s,cam}=a,co=Math.cos(bearing),si=Math.sin(bearing)
+ const p=(u,v,h=0)=>point(X+co*u-si*v,Y+si*u+co*v,h)
+ const W=w*.47,D=w*.34,H=w*.43,R=w*.67
+ const corners=[[-W,-D],[W,-D],[W,D],[-W,D]]
+ const depth=(u,v)=>{const [x,y]=p(u,v);return y}
+ const faces=[]
+ for(let i=0;i<4;i++){
+  const A=corners[i],B=corners[(i+1)%4],u=(A[0]+B[0])/2,v=(A[1]+B[1])/2
+  if(depth(u,v)<depth(0,0)-.01)continue
+  faces.push({d:depth(u,v),draw:()=>{
+   poly([p(...A,0),p(...B,0),p(...B,H),p(...A,H)],i===2?'#9c633e':'#65442e',P.ink,.14*s)
+   if(i===2){
+    poly([p(-W*.83,D,.25*H),p(W*.83,D,.25*H),p(W*.83,D,.88*H),p(-W*.83,D,.88*H)],beth?'#594b3d':'#f0bc72')
+    if(!beth)poly([p(-W,D,.12*H),p(W,D,.12*H),p(W,D,.4*H),p(-W,D,.4*H)],'#85502f')
+    for(let j=0;j<(beth?3:1);j++){
+     const u=(j-(beth?1:0))*W*.52,[x,y]=p(u,D+.04,H*.57)
+     a.ellipse(x,y-.13*s,.17*s,.20*s,'#f3d0a6');a.box(x-.20*s,y,.4*s,.44*s,['#64849a','#b64737','#e9d8bd'][j])
+    }
+    for(let j=0;j<6;j++){const [x,y]=p(-W+2*W*j/5,D,H+.03);spark(x,y,.10*s,'#dcf6ff',false)}
+   }
+   for(const U of [A,B])line([p(...U,0),p(...U,H)],'#6b482d',.13*s)
+  }})
+ }
+ faces.sort((a,b)=>a.d-b.d).forEach(f=>f.draw())
+ for(const side of [-1,1]){
+  const v=side*(D+.14)
+  if(depth(0,v)>=depth(0,0)-.01)poly([p(-W-.15,v,H),p(W+.15,v,H),p(W+.15,0,R),p(-W-.15,0,R)],side===1?'#e4e6e5':'#c3cad0',P.ink,.12*s)
+ }
+ for(const side of [-1,1])if(depth(side*W,0)>=depth(0,0)-.01)poly([p(side*(W+.15),-D-.14,H),p(side*(W+.15),D+.14,H),p(side*(W+.15),0,R)],'#77523c',P.ink,.1*s)
+ if(beth){const [x,y]=p(0,D,R);spark(x,y,.24*s,'#e6faff',false)}
+}
+export function decoratedCone(a,X,Y,seed){
+ const {point,poly,ellipse,line,s}=a,r=random(seed),[x,y]=point(X,Y),H=2.1*s,W=.53*s
+ ellipse(x,y,W,W*.33,'#62715d')
+ poly([[x-W,y-.11*s],[x,y-H],[x+W,y-.11*s]],'#fffaf1','#d6d4ce',.06*s)
+ for(let j=0;j<8;j++){const f=.2+r()*.65,u=(r()-.5)*2*W*(1-f),v=y-H*f;ellipse(x+u,v,.09*s,.08*s,j%3?'#8a5a35':'#b73f36')}
+ line([[x-.11*s,y-H-.17*s],[x+.11*s,y-H+.05*s],[x+.13*s,y-H-.2*s]],'#d24d42',.09*s)
 }
