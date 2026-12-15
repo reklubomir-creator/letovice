@@ -84,6 +84,20 @@ export function createMap(raw,config,ready,fail){
   tween=null;dirty=true
  }
  M.turn(0)
+ // Desktop rotation controls reuse the existing camera and preserve the map centre.
+ const rotation=document.createElement('div')
+ rotation.id='desktopRotation'
+ rotation.className='glass'
+ rotation.setAttribute('role','group')
+ rotation.setAttribute('aria-label','Otáčení mapy')
+ for(const [delta,caption,symbol] of [[-1,'Otočit mapu doleva','↶'],[1,'Otočit mapu doprava','↷']]){
+  const button=document.createElement('button')
+  button.type='button';button.title=caption;button.setAttribute('aria-label',caption)
+  button.textContent=symbol
+  button.addEventListener('click',()=>{M.onBeforeMove();M.turn(M.q+delta);M.onMove()})
+  rotation.append(button)
+ }
+ city.parentElement.append(rotation)
  M.fly=(x,y,z=M.z,up=0,animate=true)=>{
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
