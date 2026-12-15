@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.21 · 15. 12. 2026
+
+- Krátké štítové stěny paneláků bez oken, včetně mapovaných domů; zachovány známé vstupy a okna na dlouhých stěnách.
+- Různorodější chodci: proporce, zimní oblečení, animace nohou, děti, kočárky a hole. Kočárky nevyužívají schody, pomůcky i rychlost jsou stabilní pro každou postavu.
+- Regresní testy fasád a profilů chodců.
+
 ## 1.7.20 · 15. 12. 2026
 
 - Sídliště: samostatné řady kolmého parkování na Družstevní, Průchodní a Komenského podle dodaných leteckých snímků z 30. 7. 2024. Polohy jsou odhadnuté z uliční geometrie, s mezerami pro průjezdy a zeleň.
