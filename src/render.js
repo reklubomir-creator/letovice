@@ -5,10 +5,11 @@ import {ground} from './ground.js'
 import {buildings} from './buildings.js'
 import {camera,cityData,terrain} from './geo.js'
 import {withFuture} from './future.js'
+import {prepareBuildingTypes} from './building-types.js'
 export function init({city,sq,reg,local,forest}){
  let trees=new Int16Array(forest.slice(0))
  for(let j=2;j<trees.length;j++)trees[j]+=trees[j-2]
- const data=cityData(city,sq),height=terrain(reg,local)
+ const data=prepareBuildingTypes(cityData(city,sq)),height=terrain(reg,local)
  data.transport=transportDetails(data.lines,data.props)
  fitRails(data.lines,data.tracks.map(track=>alignment(track,height)))
  return {data,futureData:withFuture(data),trees,height}
