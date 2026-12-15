@@ -7,7 +7,7 @@ import {panel,faceView,approachNormal} from './oriented-props.js'
 import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {emergencyTrips} from './vehicle-life.js'
-import {along,coords,distancePath,clamp,random} from './geo.js'
+import {along,coords,distancePath,clamp,random,geo} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
  const [date,t]=prague.format(ms).split(' ')
@@ -56,7 +56,56 @@ export function position(run,len){
 export function findLiveRun(live,reference){
  return (live||[]).find(v=>v.trip===reference.trip&&v.serviceDay===reference.serviceDay&&Array.isArray(v.xy)&&v.xy.slice(0,2).every(Number.isFinite))||null
 }
+// Official Brno/KORDIS stream. Keep schedule fallback on disconnect or stale observations.
+function connectKordis(M){
+ const fixes=new Map();let socket,retry,stopped=false;
+ const endpoint='wss://gis.brno.cz/ags4/rest/services/stream_kordis_26/StreamServer/subscribe';
+ function connect(){
+  if(stopped||typeof WebSocket==='undefined')return;
+  M.gpsStatus='connecting';
+  try{socket=new WebSocket(endpoint)}catch{M.gpsStatus='offline';retry=setTimeout(connect,15000);return}
+  socket.onopen=()=>{M.gpsStatus='connected';M.update()};
+  socket.onmessage=e=>{try{
+   const msg=JSON.parse(e.data),a=msg.attributes||msg.feature?.attributes||msg;
+   const v=Object.fromEntries(Object.entries(a).map(([k,v])=>[k.toLowerCase(),v]));
+   const lat=Number(v.lat),lon=Number(v.lon),type=Number(v.vtype),id=v.id;
+   if(id==null||![3,5].includes(type)||!Number.isFinite(lat)||!Number.isFinite(lon))return;
+   if(Math.abs(lat-49.54668)>.08||Math.abs(lon-16.574317)>.12){fixes.delete(String(id));return}
+   if(v.isinactive===true||v.isinactive===1){fixes.delete(String(id));return}
+   const stamp=typeof v.lastupdate==='number'?v.lastupdate:Date.parse(v.lastupdate);
+   if(!Number.isFinite(stamp)||Date.now()-stamp>120000||stamp>Date.now()+30000)return;
+   fixes.set(String(id),{id:String(id),line:String(v.linename??''),train:type===5,xy:geo([lon,lat]),bearing:v.bearing==null?NaN:Number(v.bearing),delay:Number(v.delay)||0,stamp});
+   M.gpsStatus='live';
+  }catch{}};
+  socket.onerror=()=>{M.gpsStatus='offline'};
+  socket.onclose=()=>{M.gpsStatus='offline';if(!stopped)retry=setTimeout(connect,15000)};
+ }
+ connect();if(typeof window!=='undefined')window.addEventListener('pagehide',()=>{stopped=true;clearTimeout(retry);socket?.close()},{once:true});
+ return ()=>{const now=Date.now();for(const [id,f] of fixes)if(now-f.stamp>90000)fixes.delete(id);return [...fixes.values()]};
+}
+function matchKordis(runs,fixes,pathFor){
+ const candidates=[];
+ for(const run of runs){const path=pathFor(run);if(!path?.pts?.length)continue;
+  for(const f of fixes){if(f.train!==run.train||f.line.toUpperCase()!==String(run.line).toUpperCase())continue;
+   let best=null;
+   for(let i=1;i<path.pts.length;i++){const a=path.pts[i-1],b=path.pts[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)continue;
+    const t=clamp(((f.xy[0]-a[0])*dx+(f.xy[1]-a[1])*dy)/(len*len),0,1),dist=Math.hypot(f.xy[0]-a[0]-t*dx,f.xy[1]-a[1]-t*dy);
+    if(dist>(run.train?65:45))continue;
+    const bearing=Math.atan2(dx,-dy)*180/Math.PI,angle=Number.isFinite(f.bearing)?Math.abs(((bearing-f.bearing+540)%360)-180):0;
+    if(angle>100)continue;
+    const at=path.d[i-1]+t*(path.d[i]-path.d[i-1]),score=dist+angle*.2+Math.abs(at-position(run,path.len))*.025;
+    if(!best||score<best.score)best={run,f,at,score};
+   }
+   if(best)candidates.push(best);
+  }
+ }
+ const used=new Set(),matched=new Map();
+ for(const c of candidates.sort((a,b)=>a.score-b.score)){if(used.has(c.f.id)||matched.has(c.run.trip))continue;used.add(c.f.id);matched.set(c.run.trip,c)}
+ return matched;
+}
+
 export function movement(M,data,vehicle){
+ const gps=connectKordis(M);let fixes=new Map();
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null
  const trainStates=new Map(),pendingRoad=new Map()
@@ -74,7 +123,7 @@ export function movement(M,data,vehicle){
  }
  function targetFor(run,lane){
   const base=trainPath(run.trip[4]),track=trainPath(run.trip[4],lane)
-  return time=>position({...run,t:time},base.len)*track.len/base.len
+  return time=>{const fix=fixes.get(run.trip);return (fix?clamp(fix.at+position({...run,t:time},base.len)-position(run,base.len),0,base.len):position({...run,t:time},base.len))*track.len/base.len}
  }
  const matchLane=laneMatcher(M.data?.lines)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
@@ -124,6 +173,7 @@ export function movement(M,data,vehicle){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
    live=scheduled(data,day,sec,0,1800,1800)
    signalRuns=scheduled(data,day,sec,20,0,20).filter(r=>r.train)
+   fixes=matchKordis(live,gps(),run=>run.train?trainPath(run.trip[4]):road(run.trip[4]))
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
     key=day*24+hour;cars=[]
@@ -222,8 +272,10 @@ export function movement(M,data,vehicle){
     }
     const bay=bays.get(run.trip)
     if(bay)l=bay.path
-    enqueue(key,bay?run.trip:run.trip[4],l,t=>position({...run,trip:bay?.trip||run.trip,t},l.len),run.t,5.2,18,(d,st)=>{
-     run.xy=along(l,d);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
+    const fix=fixes.get(run.trip),baseRoad=road(run.trip[4]);
+    const offset=fix&&!bay?fix.at-position(run,baseRoad.len):0;
+    enqueue(key,bay?run.trip:run.trip[4],l,t=>Math.max(0,position({...run,trip:bay?.trip||run.trip,t},l.len)+offset),run.t,5.2,18,(d,st)=>{
+     run.xy=along(l,d);run.gpsFix=fix&&!bay?fix.f:null;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
      vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18})
     })
     continue
@@ -232,7 +284,7 @@ export function movement(M,data,vehicle){
    if(!state||state.done)continue
    const track=trainPath(run.trip[4],state.track),{at,count}=state
    const focusAt=at<=track.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=track.len)
-   if(focusAt!=null&&focusAt>=0){run.xy=along(track,focusAt);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-state.time));run.next=run.trip[7].find(m=>m[2]>=state.time);M.live.push(run)}
+   if(focusAt!=null&&focusAt>=0){run.xy=along(track,focusAt);run.gpsFix=fixes.get(run.trip)?.f||null;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-state.time));run.next=run.trip[7].find(m=>m[2]>=state.time);M.live.push(run)}
    if(walk){
     // Keep the crossing clear along the actual curve, including between cars.
     const head=Math.min(track.len,Math.max(at,targetFor(run,state.track)(state.time+7)))
