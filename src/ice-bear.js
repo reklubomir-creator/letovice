@@ -9,7 +9,7 @@ export function bearStep(time){
 }
 export function drawBear(M,{p,jump,wave}){
  const {c,z}=M,[x,y]=M.screen(...p)
- if(M.obscured(x,y))return
+ 
  const snow='#fffefa',shade='#c6d9e8',ink='#263245',red='#c33342'
  const oval=(x,y,w,h,col,angle=0)=>{
   c.beginPath();c.ellipse(x,y,w,h,angle,0,Math.PI*2);c.fillStyle=col;c.fill()

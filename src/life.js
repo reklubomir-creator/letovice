@@ -46,7 +46,7 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  const oval=(X,Y,rx,ry,color)=>{c.beginPath();c.ellipse(x+X*s,y-Y*s,Math.max(.5,rx*s),Math.max(.5,ry*s),0,0,Math.PI*2);c.fillStyle=color;c.fill()}
  const point=(u,v,h=0)=>[dx*u-dy*v,-dy*u-dx*v+h]
  const stroller=profile.type==='stroller',cane=profile.type==='cane'
- c.save();c.lineCap='round';c.lineJoin='round'
+ c.save();M.clipStatic?.(x,y,x-8*s,y-12*s,x+8*s,y+3*s);c.lineCap='round';c.lineJoin='round'
  oval(0,.1,2.1,.65,'#15183455')
  // Separate legs, shoes, shoulders, sleeves, head and winter accessories.
  for(const k of [-1,1]){
@@ -94,9 +94,11 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
  const [x,y]=screen(X,Y,lift)
- if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z||M.obscured(x,y))return
+ if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z)return
  const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
  const L=train?8.7:still?5.2:ambulance?2.95:semi?8.1:truck?4.05:2.13,W=train?1.54:still||truck||ambulance?1.21:.99,H=train?3.7:still?3.05:ambulance?2.65:semi?3.95:truck?3.3:i%5===0?1.83:1.48
+ c.save()
+ M.clipStatic?.(x,y,x-(L+W+16)*z,y-(H+L+W+4)*z,x+(L+W+16)*z,y+(L+W+4)*z)
  const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
@@ -283,6 +285,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }
  if(masked)c.restore()
  }
+ c.restore()
 }
 function routes(data){
  let walk=[]
@@ -381,7 +384,7 @@ export function animate(M){
    const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
    if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
     occupied.push(bear)
-    if(!clearance.occluded(M,bear.p,u,v,{height:1.28}))queue(bear.p,()=>drawBear(M,bear))
+    queue(bear.p,()=>{c.save();M.clipStatic?.(u,v,u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
    }
   }
   let budget=2
@@ -429,7 +432,7 @@ export function animate(M){
   for(const a of active){
    const [u,v]=M.screen(...a.p)
    if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
-   if(u<0||u>M.w||v<0||v>M.h+26||M.obscured(u,v)||clearance.occluded(M,a.p,u,v,a.profile))continue
+   if(u<0||u>M.w||v<0||v>M.h+26)continue
    const B=M.screen(a.p[0]+a.heading[0],a.p[1]+a.heading[1]),L=Math.hypot(B[0]-u,B[1]-v)||1
    const heading=[(B[0]-u)/L,(B[1]-v)/L]
    queue(a.p,()=>person(M,u,v,a.i,time,!config.motion||a.dwell>0||a.wait>0||a.finished,heading,a.profile))

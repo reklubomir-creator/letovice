@@ -23,5 +23,9 @@ export function render(ctx,spec){
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)
  const {hits,lights,smoke,water}=a
- return {canvas,hits,lights,smoke,water,spec,picks:a.zbuf?.picks()}
+ const picks=a.zbuf?.picks()
+ if(a.zbuf)for(const {y,ps} of a.occluders||[])a.zbuf.face(0,ps.map(([x,v])=>[x,v,y-v]))
+ // Keep the building pick grid separate from vegetation and street furniture.
+ const depth=a.zbuf?.levels
+ return {canvas,hits,lights,smoke,water,spec,picks,depth}
 }

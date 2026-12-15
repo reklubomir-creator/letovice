@@ -65,6 +65,31 @@ export function createMap(raw,config,ready,fail){
   let cell=prev.cells.get((X>>6)*10000+(Y>>6))
   return !!cell?.some(([,pts,front])=>front>Y+.42*prev.spec.s&&pointIn([X,Y],pts))
  }
+ // Clip only the pixels behind static geometry; never discard an entire sprite
+ // merely because its centre projects onto a facade.
+ M.clipStatic=(x,y,left,top,right,bottom,groundAt)=>{
+  const V=M.view,D=V?.depth
+  if(!D||!V.k)return
+  const {w,h}=V.spec,k=V.k
+  const x0=Math.max(0,Math.floor((left-V.x)/k)),x1=Math.min(w,Math.ceil((right-V.x)/k))
+  const y0=Math.max(0,Math.floor((top-V.y)/k)),y1=Math.min(h,Math.ceil((bottom-V.y)/k))
+  const p=new Path2D()
+  p.rect(left,top,Math.max(0,x0*k+V.x-left),bottom-top)
+  p.rect(x1*k+V.x,top,Math.max(0,right-x1*k-V.x),bottom-top)
+  p.rect(left,top,right-left,Math.max(0,y0*k+V.y-top))
+  p.rect(left,y1*k+V.y,right-left,Math.max(0,bottom-y1*k-V.y))
+  for(let j=y0;j<y1;j++){
+   let start=-1
+   for(let i=x0;i<=x1;i++){
+    const sx=V.x+(i+.5)*k,sy=V.y+(j+.5)*k
+    const front=groundAt?groundAt(sx,sy):y
+    const visible=i<x1&&D[j*w+i]+j+.5<=(front-V.y)/k+.12*V.spec.s
+    if(visible&&start<0)start=i
+    if(!visible&&start>=0){p.rect(V.x+start*k,V.y+j*k,(i-start)*k,k);start=-1}
+   }
+  }
+  M.c.clip(p)
+ }
  M.hit=(x,y)=>{
   if(!M.view||!prev)return
   const p=M.bake(x,y)

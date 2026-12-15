@@ -59,5 +59,5 @@ export function makeDepth(w,h){
   for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)hit[(y>>1)*stride+(x>>1)]=ids[owners[y*w+x]]
   return {hit,stride}
  }
- return {face,finish,paint,picks,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
+ return {face,finish,paint,picks,levels,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
 }

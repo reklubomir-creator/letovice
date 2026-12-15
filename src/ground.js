@@ -380,12 +380,21 @@ export function ground(a,data,trees){
    const [x,y]=proj(p),H=h*s
    if(!visible(x,y,s*10))continue
    glow(x,y,6*s,'#ffb040',.2+.22*a.t);add(y,()=>lamp(a,x,y,H))
+   ;(a.occluders??=[]).push({y,ps:[[x-H*.032,y],[x-H*.032,y-H*.9],[x-H*.13,y-H*.9],[x-H*.13,y-H*1.1],[x+H*.13,y-H*1.1],[x+H*.13,y-H*.9],[x+H*.032,y-H*.9],[x+H*.032,y]]})
    const prev=last.get(id)
    if(prev&&name==='Masarykovo náměstí'&&Math.hypot(prev[0]-x,prev[1]-y)<s*40)add((y+prev[1])/2,()=>garland(a,x,y-H*.88,prev[0],prev[1]-H*.88,s*1.6,22))
    last.set(id,[x,y])
   }
  }
  const sprites=new Map()
+ const occlude=(y,ps)=>(a.occluders??=[]).push({y,ps})
+ const treeMask=(x,y,H,pine,festive=false)=>{
+  const W=H*(festive?.345:pine?.255:.35)
+  const trunk=Math.max(.5,H*.035)
+  occlude(y,[[x-trunk,y],[x-trunk,y-H*.55],[x+trunk,y-H*.55],[x+trunk,y]])
+  if(pine)occlude(y,[[x,y-H],[x-W*.45,y-H*.52],[x-W*.72,y-H*.32],[x-W,y-H*.12],[x+W,y-H*.12],[x+W*.72,y-H*.32],[x+W*.45,y-H*.52]])
+  else occlude(y,Array.from({length:16},(_,i)=>[x+Math.cos(i*Math.PI/8)*W,y-H*.59+Math.sin(i*Math.PI/8)*H*.34]))
+ }
  const plant=(X,Y,H,seed,pine)=>{
   if(X>104&&X<129&&Y>118&&Y<148||X>130&&X<150&&Y>94&&Y<112)return
   if(X>-52&&X<-10&&Y>116&&Y<141)return
@@ -400,6 +409,7 @@ export function ground(a,data,trees){
   if(!visible(x,y,b))return
   if(s<.6){if(seed%3===0)box(x-b*.26,y-b*.56,b*.54,b*.61,P.needle+'b0');return}
   if(!pine&&H>7&&Math.abs(X)<60&&Math.abs(Y)<25)b*=.7
+  if(s>=1.15)treeMask(x,y,b,pine)
   // Small-scale trees share pixel sprites within this frame.
   if(s<3.6){
    let R=Math.ceil(b*.6)+2,K=R*2+2,key=R*2+Number(pine)
@@ -464,7 +474,11 @@ export function ground(a,data,trees){
  }
  if(s>.45){
   const on=([X,Y],fn)=>{const [x,y]=point(X,Y);add(y,()=>fn(x,y));shadow(x,y,2.4*s,1.2*s)}
-  for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p))on(p,(x,y)=>lamp(a,x,y,4.8*s))
+  for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p)){
+   on(p,(x,y)=>lamp(a,x,y,4.8*s))
+   const [x,y]=point(...p),H=4.8*s
+   occlude(y,[[x-H*.032,y],[x-H*.032,y-H*.9],[x-H*.13,y-H*.9],[x-H*.13,y-H*1.1],[x+H*.13,y-H*1.1],[x+H*.13,y-H*.9],[x+H*.032,y-H*.9],[x+H*.032,y]])
+  }
   on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
   for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
   for(let p of marketSnowmen)on(p,(x,y)=>snowman(a,x,y,2.65*s))
@@ -475,5 +489,6 @@ export function ground(a,data,trees){
  }
  const [tx,ty]=proj(sq.xmasTree)
  shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#b7e9ff',.28)
+ treeMask(tx,ty,21.5*s,true,true)
  add(ty+.4*s,()=>spruce(a,tx,ty,21.5*s,1214,true))
 }
