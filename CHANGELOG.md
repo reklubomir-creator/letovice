@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.51 · 15. 12. 2026
+
+- Komíny zahrnuty do hloubkové masky podle skutečných rozměrů kresby. Opraven chybný zápis úpravy Pražské v geo.js, který blokoval testy a nasazení.
+
 ## 1.7.50 · 15. 12. 2026
 
 - Pixelové masky stromů a lamp vycházejí z vykreslených neprůhledných částí, bez stínů a světelných efektů. Zpřesněno zakrytí chodců a vozidel.

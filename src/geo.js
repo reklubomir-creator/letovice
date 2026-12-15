@@ -110,23 +110,7 @@ function estateParkingZone([a,b],i){
 }
 // Adjust only close, parallel sidewalks. Preserve junctions, bridges,
  // surveyed pavement edges and intervening cycle tracks.
-export function // Pražská near the fire station: fill the paved merge between the two one-way axes.
- // Keep routing axes unchanged; the merge is a surface, not an additional traffic route.
- const forkA=lines.find(l=>l.id===39116457),forkB=lines.find(l=>l.id===1370663848)
- if(forkA&&forkB){
-  const ring=[]
-  for(let d=0;d<=36;d+=3){
-   const [x,y,dx,dy]=along(forkA,forkA.len-d)
-   ring.push([x-dy*2.15,y+dx*2.15])
-  }
-  for(let d=36;d>=0;d-=3){
-   const [x,y,dx,dy]=along(forkB,d)
-   ring.push([x-dy*2.15,y+dx*2.15])
-  }
-  const pts=[prazskaFork,[prazskaFork[0]+1,prazskaFork[1]+2]]
-  lines.push({id:-1370663842,k:'primary',name:'',bridge:0,w:8,pavement:[[ring]],b:bounds(ring),...distancePath(pts)})
- }
- alignSidewalks(lines){
+export function alignSidewalks(lines){
  const roads=lines.filter(l=>!l.bridge&&['primary','secondary','tertiary','residential','unclassified','living_street','trunk'].includes(l.k))
  const barriers=lines.filter(l=>['cycleway','rail','wall','row','stream','river'].includes(l.k))
  const counts=new Map()
@@ -232,6 +216,22 @@ export function cityData(city,sq){
    return [x-dy*r,y+dx*r]
   })
   approach.pavement=[[[...edge(1),...edge(-1).reverse()]]]
+ }
+ // Pražská near the fire station: fill the paved merge between the two one-way axes.
+ // Keep routing axes unchanged; the merge is a surface, not an additional traffic route.
+ const forkA=lines.find(l=>l.id===39116457),forkB=lines.find(l=>l.id===1370663848)
+ if(forkA&&forkB){
+  const ring=[]
+  for(let d=0;d<=36;d+=3){
+   const [x,y,dx,dy]=along(forkA,forkA.len-d)
+   ring.push([x-dy*2.15,y+dx*2.15])
+  }
+  for(let d=36;d>=0;d-=3){
+   const [x,y,dx,dy]=along(forkB,d)
+   ring.push([x-dy*2.15,y+dx*2.15])
+  }
+  const pts=[prazskaFork,[prazskaFork[0]+1,prazskaFork[1]+2]]
+  lines.push({id:-1370663842,k:'primary',name:'',bridge:0,w:8,pavement:[[ring]],b:bounds(ring),...distancePath(pts)})
  }
  alignSidewalks(lines)
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.

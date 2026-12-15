@@ -933,7 +933,16 @@ function drawRoof(a,b){
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
    if(peaks.length&&b.id%5!==1){
-    const [[x,y]]=peaks[0],S=Math.max(1,s)
+    const [[x,y,z]]=peaks[0],S=Math.max(1,s)
+    // Chimney extends above the roof mesh: register its painted rectangles separately.
+    const chimneyBox=(X,Y,W,H)=>{
+     X=Math.round(X);Y=Math.round(Y);W=Math.max(1,Math.round(W));H=Math.max(1,Math.round(H))
+     ;(a.occluders??=[]).push({y:y+z,ps:[[X,Y],[X+W,Y],[X+W,Y+H],[X,Y+H]]})
+    }
+    chimneyBox(x-S*.52,y-S*1.82,S*1.03,S*2.3)
+    chimneyBox(x-S*.43,y-S*1.7,S*.57,S*2)
+    chimneyBox(x-S*.71,y-S*2,S*1.44,S*.51)
+    chimneyBox(x-S*.75,y-S*2.27,S*1.53,S*.36)
     box(x-S*.52,y-S*1.82,S*1.03,S*2.3,P.ink)
     box(x-S*.43,y-S*1.7,S*.57,S*2,'#ac6046')
     box(x-S*.71,y-S*2,S*1.44,S*.51,P.bark)
