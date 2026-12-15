@@ -30,6 +30,9 @@ export function createMap(raw,config,ready,fail){
   update(){dirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
  data.transport=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ const forest=new Int16Array(raw.forest.slice(0))
+ data.forestPoints=[]
+ for(let i=0;i<forest.length;i+=2){if(i){forest[i]+=forest[i-2];forest[i+1]+=forest[i-1]}data.forestPoints.push([forest[i],forest[i+1]])}
  M.light=()=>{
   M.t=({den:0,vecer:.55,noc:1})[config.time]??localLight()
   dirty=true
