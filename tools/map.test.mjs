@@ -222,3 +222,11 @@ test('Klepnutí zvedá skupinu, při vypnutých animacích zůstává na hladin�
  assert.equal(M.scatter(...p),true)
  run(7);run(25)
 })
+
+import {special,bartovaRoof} from '../src/buildings.js'
+test('Bártova 78/2 – výslovná oprava chybné výšky budovy',()=>{
+ const b=data.buildings.find(b=>b.id===113988425)
+ assert.ok(b);assert.equal(b.l,6)
+ assert.equal(special.get(b.id)[2],2);assert.equal(special.get(b.id)[3],7.2)
+ const [xyz,faces]=bartovaRoof(b.rings[0]);assert.equal(xyz.length,b.rings[0].length*3);assert.ok(faces.length)
+})
