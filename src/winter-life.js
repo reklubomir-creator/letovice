@@ -70,11 +70,11 @@ export function winterSites(data,height,airport){
  }
  return {slopes,groups}
 }
-function painter(M,x,y,dx,dy){
- const c=M.c
- const p=(u,v,h=0)=>M.screen(x+dx*u-dy*v,y+dy*u+dx*v,h)
- const line=(a,b,color,width=.09)=>{c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...b));c.strokeStyle=color;c.lineWidth=Math.max(.65,width*M.z);c.lineCap='round';c.stroke()}
- const dot=(u,v,h,r,col)=>{const [X,Y]=p(u,v,h);c.beginPath();c.arc(X,Y,Math.max(.7,r*M.z),0,Math.PI*2);c.fillStyle=col;c.fill()}
+function painter(M,x,y,dx,dy,minScale=0){
+ const c=M.c,z=Math.max(M.z,minScale),factor=z/M.z,origin=M.screen(x,y)
+ const p=(u,v,h=0)=>{const [X,Y]=M.screen(x+dx*u-dy*v,y+dy*u+dx*v,h);return [origin[0]+(X-origin[0])*factor,origin[1]+(Y-origin[1])*factor]}
+ const line=(a,b,color,width=.09)=>{c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...b));c.strokeStyle=color;c.lineWidth=Math.max(.65,width*z);c.lineCap='round';c.stroke()}
+ const dot=(u,v,h,r,col)=>{const [X,Y]=p(u,v,h);c.beginPath();c.arc(X,Y,Math.max(.7,r*z),0,Math.PI*2);c.fillStyle=col;c.fill()}
  const poly=(ps,col)=>{c.beginPath();for(const a of ps)c.lineTo(...p(...a));c.closePath();c.fillStyle=col;c.fill()}
  return {p,line,dot,poly}
 }
@@ -110,7 +110,7 @@ function sled(M,x,y,dx,dy,t,i,bob){
  child(M,x,y,dx,dy,t,i,'sit')
 }
 function skater(M,p,t){
- const {line,dot,poly}=painter(M,p.x,p.y,p.dx,p.dy),stride=Math.sin(t*5.7)
+ const {line,dot,poly}=painter(M,p.x,p.y,p.dx,p.dy,5),stride=Math.sin(t*5.7)
  // Two inline skates, each with three wheels, and two Nordic poles.
  for(const sign of [-1,1]){
   const u=sign*stride*.25,v=sign*(.16+.10*Math.abs(stride))
@@ -128,14 +128,19 @@ export function winterLife(M,airport){
  M.winterSites=sites
  return time=>{
   const queue=[]
-  if(M.z<1.38)return queue
   const add=(x,y,draw)=>{
    const [u,v]=M.screen(x,y)
    if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45&&!M.obscured?.(u,v))queue.push({p:[x,y],draw})
   }
   // An evergreen character: independent of time of day and weather.
-  if(route){const p=skaterPose(route,time);if(p)add(p.x,p.y,()=>skater(M,p,time))}
-  if(!M.config.snow)return queue
+  // Start close to J. Haška, then continuously traverse the entire route in both directions.
+  // Render the skater at every zoom, independently of the snow and children detail level.
+  if(route){
+   const margin=Math.min(2,route.len*.1),offset=Math.max(0,route.len-2*margin-12)/3.8
+   const p=skaterPose(route,time+offset)
+   if(p)add(p.x,p.y,()=>skater(M,p,time))
+  }
+  if(M.z<1.38||!M.config.snow)return queue
   for(const [i,s] of sites.slopes.entries()){
    for(let j=0;j<3;j++){
     const down=s.length/4.7+1.5,up=s.length/1.35+2,phase=mod(time+j*(down+up)/3+i*8,down+up)

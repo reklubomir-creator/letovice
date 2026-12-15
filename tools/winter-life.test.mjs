@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {distancePath,bounds,cityData} from '../src/geo.js'
-import {winterSites,skaterPose,skaterRoute} from '../src/winter-life.js'
+import {winterSites,skaterPose,skaterRoute,winterLife} from '../src/winter-life.js'
 const zone=(id,k,r)=>({id,k,rings:[r],b:bounds(r)})
 const field=zone(1,'meadow',[[-70,-70],[70,-70],[70,70],[-70,70]])
 const data={zones:[field],buildings:[],lines:[],trees:[]}
@@ -30,4 +30,20 @@ test('Komenského cycleway extends continuously from Průchodní to J. Haška',(
  assert.ok(l.len-distancePath(l.pts.slice(0,2)).len>235)
  const p=skaterPose(l,(l.len-4)/3.8)
  assert.ok(p.x<560)
+})
+
+
+test('Permanent skater is drawn at every zoom, without snow, and keeps moving',()=>{
+ const l={id:1450109699,k:'cycleway',...distancePath([[0,0],[100,0],[100,100]])}
+ const M={data:{lines:[l],zones:[],buildings:[],trees:[]},height:()=>340,config:{snow:false},z:.22,w:1000,h:1000,screen:(x,y,h=0)=>[x+300,y+300-h],obscured:()=>false}
+ const draw=winterLife(M)
+ for(const zoom of [.22,.5,1.37,1.38,4,22]){
+  M.z=zoom
+  assert.equal(draw(0).length,1)
+  assert.equal(draw(1).length,1)
+  assert.ok(Math.hypot(draw(0)[0].p[0]-draw(1)[0].p[0],draw(0)[0].p[1]-draw(1)[0].p[1])>3.7)
+ }
+ assert.deepEqual(draw(0)[0].p,[100,86])
+ M.obscured=()=>true
+ assert.equal(draw(1).length,0)
 })

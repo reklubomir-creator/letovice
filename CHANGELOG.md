@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.18 · 15. 12. 2026
+
+- Stálý bruslař se vykresluje při všech úrovních přiblížení, bez ohledu na sněžení; minimální zobrazovací velikost zajišťuje viditelnost. Po otevření mapy začíná poblíž J. Haška a nepřetržitě se vrací po celé cyklostezce. Globální ruční vypnutí animací nadále respektuje.
+- Regresní test vykreslovací fronty a pohybu při šesti úrovních přiblížení, včetně vypnutého sněžení.
+
 ## 1.7.17 · 15. 12. 2026
 
 - Prodloužení stávající cyklostezky od Průchodní podél Komenského až k ulici J. Haška podle místní informace; průběh odvozen z uliční geometrie, nikoli z geodetického zaměření.
