@@ -3,6 +3,7 @@ import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
 import {pedestrianClearance,walkerRadius,roomFor,marketStalls} from './pedestrian-space.js'
 import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
+import {buildingEntrances} from './pedestrian-entrances.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
@@ -319,7 +320,7 @@ export function animate(M){
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
   if(!graphs.has(key)){
    const area=[x*size-margin,y*size-margin,(x+1)*size+margin,(y+1)*size+margin]
-   graphs.set(key,walkingGraph(network,area,r,clearance.safe,accessible,destinations))
+   graphs.set(key,walkingGraph(network,area,r,clearance.safe,accessible,destinations,buildingEntrances(data.buildings,area,r)))
    if(graphs.size>18)graphs.delete(graphs.keys().next().value)
   }
   return graphs.get(key)
@@ -380,6 +381,7 @@ export function animate(M){
    for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd){dd=d;node=id}}
    if(node<0){agents.set(key,null);return}
    const roll=random(i*13421+991)
+   if(roll()<.55){let best=35;for(const id of graph.doorNodes){const p=graph.nodes[id].p,d=Math.hypot(p[0]-anchor[0],p[1]-anchor[1]);if(d<best){best=d;node=id}}}
    a={i,profile,r,speed:speed*profile.speed,graph,node,p:graph.nodes[node].p.slice(),heading:[1,0],roll,recent:[],wait:0,dwell:0,minDistance:l.id<=-70000&&l.id>-70100?12:24,seen:time}
    if(!planTrip(a)){agents.set(key,null);return}
    agents.set(key,a);wanted.add(a)
@@ -402,6 +404,7 @@ export function animate(M){
   const people=[]
   for(const a of active){
    const [u,v]=M.screen(...a.p)
+   if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
    if(u<0||u>M.w||v<0||v>M.h+26||M.obscured(u,v)||clearance.occluded(M,a.p,u,v,a.profile))continue
    const B=M.screen(a.p[0]+a.heading[0],a.p[1]+a.heading[1]),L=Math.hypot(B[0]-u,B[1]-v)||1
    const heading=[(B[0]-u)/L,(B[1]-v)/L]
