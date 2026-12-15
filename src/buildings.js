@@ -10,7 +10,8 @@ const shops={
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
  113990326:[5,'DELIKAS','#a83c58','#ffacb4']
 }
-const special=new Map([
+export const special=new Map([
+ [113988425,['#c4c9cc','#575552',2,7.2,'bartova']],
  [113990252,['#e8c99e','#a34a34',2,7.8,'ice']],
  [113990097,['#f6deb7','#804632',2,7.1,'wine']],
  [113988674,['#f1dea9','#9c5035',2,7.4,'bread']],
@@ -110,8 +111,8 @@ function facade(a,b,f){
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(dx<2||s<.48||len<1.6){c.restore();return}
- box(0,-s*.7,L,s*.7,mix(shaded,P.stone,.58))
- if(s>.98){
+ box(0,-s*.7,L,s*.7,kind==='bartova'?'#754c38':mix(shaded,P.stone,.58))
+ if(s>.98&&kind!=='bartova'){
   box(0,-h,L,s*.38,mix(shaded,P.dark,.47))
   box(0,-h+s*.43,L,s*.22,trim)
   for(let j=1;j<levels;j++){
@@ -169,7 +170,7 @@ function facade(a,b,f){
  }
  if(len>6&&s>=1.55){
   let x=L*.5
-  if(!church&&(b.centre||b.spec||b.id%6===0)){
+  if(!church&&kind!=='bartova'&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    for(let j=0;j<n;j++)garland(a,j*L/n,-hw*.94,(j+1)*L/n,-hw*.94,Math.min(s*.84,hw*.18),Math.max(4,Math.floor(len/n*1.38)))
   }
@@ -215,6 +216,55 @@ function facade(a,b,f){
  }
  c.restore()
 }
+
+export function bartovaRoof(ring){
+ const low=Math.min(...ring.map(([x,y])=>x-.14*y))
+ return [ring.flatMap(([x,y])=>[x*10,y*10,Math.min(13,Math.max(0,(x-.14*y-low)*.75))]),[ring.map((_,i)=>i)]]
+}
+function towerMesh(a,b){
+ const {kind,base,H,id}=b,{s,point,P,zbuf,poly,line}=a
+ const church=kind==='church',cx=church?262.5:344.6,cy=church?-127.8:197.0
+ const ux=church?.955:.933,uy=church?-.296:-.36
+ const R=church?3.6:3.0,top=church?24:19.5,faces=[]
+ const world=(u,v,z)=>[cx+u*ux-v*uy,cy+u*uy+v*ux,z]
+ const vertex=([x,y,z])=>[...point(x,y,z,base),(base-329)*.68*s+z*s*UP]
+ const ring=(r,z,n=4)=>Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n+Math.PI/4;return world(Math.cos(t)*r,Math.sin(t)*r,z)})
+ function face(ps,col,detail){
+  const vs=ps.map(vertex),key=zbuf?.face(id,vs)
+  faces.push({vs,key,col,detail,depth:vs.reduce((sum,p)=>sum+p[1]+p[2],0)/vs.length})
+ }
+ const bottom=ring(R*Math.SQRT2,0),crown=ring(R*Math.SQRT2,top)
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4
+  const shade=mix(church?'#f5f0e2':'#f3e7bf',P.shadow,.16+.15*(i%2)+.08*a.t)
+  face([bottom[i],bottom[j],crown[j],crown[i]],shade,()=>{
+   const p=(f,z)=>vertex([bottom[i][0]+(bottom[j][0]-bottom[i][0])*f,bottom[i][1]+(bottom[j][1]-bottom[i][1])*f,z])
+   for(const z of [H,top-5.3,top-.25])line([p(0,z),p(1,z)],P.wall,.36*s)
+   poly([p(.39,top-4.9),p(.61,top-4.9),p(.61,top-2.4),p(.5,top-1.85),p(.39,top-2.4)],P.dark,P.bark,.15*s)
+   if(church){const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.72*s,.72*s,P.dark)}
+   else {const q=p(.5,top-1.1);clock(a,q[0],q[1],.8*s)}
+  })
+ }
+ if(church){
+  const tip=world(0,0,top+14.2)
+  for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],tip],i%2?P.needle:P.spruce)
+ }else{
+  const layers=[[R*Math.SQRT2,top],[3.25,top+.7],[3.75,top+2.1],[3.3,top+3.6],[1.55,top+5.0],[.7,top+6.1],[.7,top+7.7],[1.55,top+8.1],[1.65,top+9],[.1,top+10.6]]
+  const start=ring(layers[0][0],layers[0][1],8)
+  for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],start[(i*2+2)%8],start[(i*2+1)%8],start[i*2]],P.needle)
+  for(let k=1;k<layers.length;k++){
+   const prev=ring(...layers[k-1],8),next=ring(...layers[k],8)
+   for(let i=0;i<8;i++){const j=(i+1)%8;face([prev[i],prev[j],next[j],next[i]],mix(P.needle,P.leaf,.16+.38*(i%3)/2))}
+  }
+ }
+ faces.sort((u,v)=>u.depth-v.depth)
+ return ()=>{
+  for(const f of faces)a.paint(f.key,()=>{poly(f.vs,f.col,P.ink,.12*s);f.detail?.()})
+  const [x,y]=point(cx,cy,top+(church?14.2:10.6),base)
+  line([[x,y],[x,y-2.4*s]],P.gold,.25*s);line([[x-.65*s,y-1.6*s],[x+.65*s,y-1.6*s]],P.gold,.25*s)
+ }
+}
+
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
  const zh=(base-329)*.68*s,wall=H*s*UP
@@ -229,7 +279,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?.24:kind==='church'?.68:kind==='chapel'?.48:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='church'?.68:kind==='chapel'?.48:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
   let z=H+Math.min(8.7,xyz[i+2]*r*.1)
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -242,6 +292,10 @@ function surfaces(a,b){
 }
 function drawRoof(a,b){
  const {s,c,poly,P,line,box,point}=a,{rings,base,H,rng,roof,kind}=b
+ if(kind==='bartova'&&b.order){
+  for(const {ps,key3d} of b.order)a.paint(key3d,()=>poly(ps,mix(roof,P.snow,.66),roof,.25*s))
+  return
+ }
  if(b.flat){
   a.paint(b.roofKey,()=>{
   for(let j=0;j<rings.length;j++){
@@ -265,11 +319,11 @@ function drawRoof(a,b){
    if(l<1||ps.length<3)return
    c.save();c.clip()
    const tail=ps.slice(2).reverse(),K=tail[0],L=tail.at(-1),q=[]
-   const cap=kind==='town'?.22:kind==='castle'?.41:.175+rng()*.26
+   const cap=(kind==='church'||kind==='chapel')?.55:kind==='town'?.22:kind==='castle'?.41:.175+rng()*.26
    const n=clamp(Math.round(l/(.69*s)),3,55)
    for(let j=0;j<=n;j++){
     const f=j/n,u=xy(A,B,f),v=xy(K,L,f)
-    let m=(f<.1||f>.9)?.7:cap+.22*(rng()-.5)+.095*Math.sin(f*13)
+    let m=(f<.1||f>.9)?.7:cap+((kind==='church'||kind==='chapel')?.06:.22)*(rng()-.5)+.045*Math.sin(f*13)
     q.push(xy(u,v,1-m))
    }
    poly([A,B,...q.reverse()],col)
@@ -363,14 +417,14 @@ export function buildings(a,city){
    })
    continue
   }
-  const rng=random(Math.imul(166561,id)),spec=special.get(id)||((l===6&&pointIn([259.27,-64.51],rings[0]))?['#c4c9cc','#575552',2,7.2,'bartova']:null),centre=Math.abs(x)<160&&Math.abs(y)<82
+  const rng=random(Math.imul(166561,id)),spec=special.get(id),centre=Math.abs(x)<160&&Math.abs(y)<82
   let outbuilding=['barn','shed','garage','hut'].includes(k)
   let levels=spec?.[2]||l||(outbuilding?1:(centre||size>23?2:1))
   let H=spec?.[3]||(outbuilding?3.2:levels*3.23+.72)
   let color=spec?.[0]||plaster[Math.floor(rng()*plaster.length)]
   let roof=mix(spec?.[1]||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
@@ -389,6 +443,7 @@ export function buildings(a,city){
   }
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
+  const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   add(sort,()=>{
    for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
@@ -405,38 +460,7 @@ export function buildings(a,city){
      a.c.restore()
     }
    }
-   if(kind==='church'||kind==='chapel'){
-    let [u,v]=kind==='church'?point(261.4,-127.9,0,base):point(344.65,196.6,0,base)
-    if(kind==='church'){
-     let [u1,v1]=point(269,-144,19.1,base)
-     spire(a,u1,v1,.49*s,'onion')
-    }
-    // Tower walls follow the camera projection rather than a fixed screen silhouette.
-    const tx=kind==='church'?261.4:344.65,ty=kind==='church'?-127.9:196.6
-    const R=kind==='church'?3.5:3.1,th=kind==='church'?23:19
-    const ring=[[tx-R,ty-R],[tx+R,ty-R],[tx+R,ty+R],[tx-R,ty+R]]
-    const bottom=ring.map(p=>point(...p,0,base)),top=ring.map(p=>point(...p,th,base))
-    for(let i=0;i<4;i++){
-     const j=(i+1)%4,A=bottom[j],B=bottom[i]
-     if(B[0]<=A[0])continue
-     const f={A,B,len:R*2,j:i,entry:false}
-     facade(a,{...b,H:th,levels:1,kind:'tower',spec:null},f)
-     for(const z of [th-1,th-6]){
-      line([point(...ring[j],z,base),point(...ring[i],z,base)],P.wall,.4*s)
-     }
-     const [wx,wy]=point((ring[i][0]+ring[j][0])/2,(ring[i][1]+ring[j][1])/2,th-3,base)
-     if(kind==='chapel')clock(a,wx,wy,1.0*s)
-     else {a.ellipse(wx,wy,.65*s,1.15*s,P.dark)}
-    }
-    poly(top,P.wall,P.ink,.2*s)
-    const [sx,sy]=point(tx,ty,th,base)
-    if(kind==='church'){
-     const tip=point(tx,ty,th+15,base)
-     for(let i=0;i<4;i++){const j=(i+1)%4;if(top[i][0]<top[j][0])poly([top[i],top[j],tip],i%2?P.needle:P.spruce,P.ink,.18*s)}
-     line([tip,[tip[0],tip[1]-2*s]],P.gold,.25*s)
-    }else spire(a,sx,sy,s*.85,'onion')
-    a.hits.push([id,[[u-5*s,v],[u-5*s,v-s*33],[u+5*s,v-s*33],[u+5*s,v]],v])
-   }
+   tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
     let top=ground.map(([u,v])=>[u,v-s*UP*H])
     a.hits.push([id,top,front])
