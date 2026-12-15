@@ -22,6 +22,18 @@ try{
 }catch{}
 const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config))}catch{}}
 function bind(M){
+ const gpsBadge=document.createElement('button');gpsBadge.type='button';gpsBadge.className='glass';gpsBadge.style.cssText='position:fixed;left:12px;bottom:48px;z-index:20;padding:8px 11px;text-align:left;font-size:12px;max-width:65vw;white-space:normal';
+ gpsBadge.onclick=()=>connections();document.querySelector('#world').append(gpsBadge);
+ const gpsTime=t=>t?new Date(t).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Prague'}):'dosud žádná';
+ function gpsSummary(){
+  const live=M.live||[],n=live.filter(v=>v.gpsFix&&Date.now()-v.gpsFix.stamp<=90000).length;
+  const fresh=M.gpsLastData&&Date.now()-M.gpsLastData<=90000;
+  const state=fresh?'příjem GPS dat':M.gpsStatus==='connecting'?'připojování':M.gpsStatus==='connected'?'čekám na data':'GPS nedostupná / zastaralá';
+  return {state,n,total:live.length,mode:n?(n===live.length?'GPS':'GPS + jízdní řád'):'jízdní řád',last:gpsTime(M.gpsLastLocal),source:gpsTime(M.gpsLastData)};
+ }
+ function updateGpsBadge(){const g=gpsSummary();gpsBadge.textContent='Doprava: '+g.mode+' · '+g.n+'/'+g.total+' GPS | poslední GPS v okolí: '+g.last;gpsBadge.title=g.state+' · poslední data serveru: '+g.source}
+ setInterval(updateGpsBadge,1000);updateGpsBadge();
+
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
@@ -179,7 +191,7 @@ function bind(M){
   const live=(M.live||[]).filter(v=>!v.empty&&v.xy).sort((a,b)=>a.line.localeCompare(b.line,'cs',{numeric:true})||String(a.num).localeCompare(String(b.num),'cs',{numeric:true}))
   const soon=M.upcoming().slice(0,5)
   const keyOf=v=>[v.serviceDay,v.line,v.num,v.start,v.dest,v.gpsFix?.stamp].join('|')
-  const key=JSON.stringify([live.map(keyOf),soon.map(keyOf)])
+  const key=JSON.stringify([live.map(keyOf),soon.map(keyOf),gpsSummary()])
   if(!force&&key===connectionKey)return
   connectionKey=key
   body.replaceChildren()
@@ -196,10 +208,10 @@ function bind(M){
   }
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)element('p',body,hm(v.start)+' · '+v.line+' → '+v.dest)
-  element('small',body,'Jízdní řády od 11. 12. 2026 do 30. 4. 2027. Polohy jsou vypočítané bez GPS. Přejezdy na okraj mapy mimo jízdní řád jsou ilustrační.')
+  const g=gpsSummary();element('p',body,'Zdroj: '+g.mode+' · '+g.n+'/'+g.total+' spojů s GPS');element('small',body,'Server: '+g.state+' · poslední aktualizace: '+g.source+' · okolí Letovic: '+g.last);element('small',body,'Nepřiřazené spoje jsou simulované podle jízdního řádu. GPS polohy jsou korigovány na trasu.')
  }
  function connections(){
-  open('connections','Vlaky a autobusy','IDS JMK · podle jízdního řádu')
+  open('connections','Vlaky a autobusy','IDS JMK · GPS a jízdní řády')
   connectionBody=element('div',panel,null,'connection-list')
   refreshConnections(true)
  }
