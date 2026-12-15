@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12233d">
+<meta name="description" content="Projdi se zasněženými Letovicemi. Najdi svůj dům, místní obchody a památky na interaktivní pixelartové mapě.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Vánoční Letovice · Naše město v kouzlu Vánoc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="world">
+ <canvas id="city" tabindex="0" aria-label="Interaktivní mapa Letovic. Posouvej šipkami, přibližuj klávesami plus a minus. Klávesou Home se vrátíš na náměstí."></canvas>
+ <canvas id="weather" aria-hidden="true"></canvas>
+ <div id="vignette"></div>
+
+ <div id="busy"><span></span></div>
+ <header>
+  <button id="brand" class="glass" title="Na vánoční strom" aria-label="Vánoční Letovice, návrat na náměstí"><span data-px="tree"></span><span><strong>Vánoční Letovice</strong><small>Naše město v kouzlu Vánoc</small></span></button>
+  <div id="finder">
+   <form role="search" class="glass" id="searchbar">
+    <i data-icon="search"></i><input id="query" type="text" aria-label="Hledat ulici, adresu nebo místo" aria-controls="results" aria-autocomplete="list" aria-expanded="false" placeholder="Hledat ulici, adresu nebo místo…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <kbd>/</kbd><button type="button" aria-label="Zavřít hledání" id="clear" data-icon="close"></button>
+   </form>
+   <div id="results" role="listbox" aria-label="Nalezená místa" class="glass" hidden></div>
+  </div>
+  <button class="glass" id="sky"><i data-icon="cloud"></i><span><b>Počasí</b><small>Letovice</small></span></button>
+ </header>
+ <aside id="tools">
+  <div class="glass"><button data-icon="plus" id="zoomIn" title="Přiblížit"></button><button data-icon="minus" id="zoomOut" title="Oddálit"></button></div>
+  <div class="glass">
+   <button id="light" data-icon="moon" title="Denní doba"></button>
+   <button id="snow" data-icon="snow" title="Sněžení"></button>
+   <button id="air" data-icon="plane" title="Letadla nad Letovicemi"></button>
+   <button id="settings" data-icon="settings" title="Nastavení mapy"></button>
+  </div>
+  <div class="glass">
+   <button data-icon="share" id="share" title="Sdílet toto místo"></button>
+   <button data-icon="full" id="full" title="Celá obrazovka"></button>
+  </div>
+ </aside>
+ <button class="glass" id="compass" title="Otočit mapu o 90°" aria-label="Otočit mapu o 90°"><svg width="38" height="38" viewBox="0 0 40 40"><path fill="#f35f5b" d="M20 6 26 20H14Z"/><path fill="#fff5dc" d="M20 34 14 20H26Z"/><path d="M20 6V34L26 20Z" fill="#192844" opacity=".29"/><circle cx="20" cy="20" r="2" fill="#15243c"/></svg></button>
+ <nav id="shortcuts" class="glass" aria-label="Oblíbená místa">
+ <button data-place="namesti"><span data-px="tree"></span>Náměstí</button>
+ <button data-place="zamek"><span data-px="zam"></span>Zámek</button>
+ <button data-place="kostel"><span data-px="kost"></span>Kostel</button>
+ <button data-place="vlak"><span data-px="rail"></span>Nádraží</button>
+ <button data-place="prehrada"><span data-px="lake"></span>Přehrada</button>
+ </nav>
+ <div id="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button id="about">© ČÚZK · v__VERSION__ <i data-icon="info"></i></button></div>
+ <section id="panel" class="glass" hidden aria-live="polite"></section>
+ <div id="toast" class="glass" hidden role="status"></div>
+ <div id="loading"><span data-px="tree"></span><strong>Vánoční Letovice</strong><p id="status">Rozsvěcím město…</p><progress id="progress" max="7" value="0"></progress></div>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

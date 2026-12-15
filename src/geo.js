@@ -1,0 +1,93 @@
+// Místní rovinné souřadnice v metrech. Osa x na východ, y na jih.
+export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+export const geo=([lng,lat])=>[(lng-16.574317)*72360,(49.546680-lat)*111230]
+export const wgs=([x,y])=>[16.574317+x/72360,49.546680-y/111230]
+export const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9/]+/g,' ').trim()
+export function random(seed){
+ let x=seed|0
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)|0;return (x>>>0)/4294967296}
+}
+export const tree=geo([16.5739492,49.5467587])
+export const home=[tree[0],tree[1]]
+export function grid(bytes,w,x0,y0,step){
+ const a=new Int16Array(bytes.slice(0)),h=a.length/w
+ for(let i=0;i<a.length;i++) if(i%w)a[i]+=a[i-1]
+ return (x,y)=>{
+  const u=clamp((x-x0)/step,0,w-1.00001),v=clamp((y-y0)/step,0,h-1.00001)
+  const j=u|0,k=v|0,i=k*w+j,p=u-j,q=v-k
+  return ((a[i]*(1-p)+a[i+1]*p)*(1-q)+(a[i+w]*(1-p)+a[i+w+1]*p)*q)*.25
+ }
+}
+export function terrain(reg,local){
+ const broad=grid(reg,1146,-5900,-7850,10),fine=grid(local,581,-1600,-1600,5)
+ return (x,y)=>{
+  const e=Math.min(x+1600,1300-x,1600-Math.abs(y))
+  if(e<0)return broad(x,y)
+  if(e>40)return fine(x,y)
+  return broad(x,y)*(1-e/40)+fine(x,y)*e/40
+ }
+}
+export const TILT=.58, UP=.89
+export function camera(height,q=0){
+ const ang=2.69+q*Math.PI/2,C=Math.cos(ang),S=Math.sin(ang)
+ function proj(x,y,z=0,level=height(x,y)){return [C*x+S*y,(-S*x+C*y)*TILT-(level-329)*.68-z*UP]}
+ function inverse(u,v){
+  let x=0,y=0,d=v/TILT
+  for(let i=0;i<8;i++){x=C*u-S*d;y=S*u+C*d;d=(v+(height(x,y)-329)*.68)/TILT}
+  return [x,y]
+ }
+ return {proj,inverse,C,S,height,q}
+}
+export function coords(a){
+ const pts=[]
+ for(let i=0;i<a.length;i+=2)pts.push([a[i]/10,a[i+1]/10])
+ return pts
+}
+export function bounds(pts){
+ let x=1e8,y=1e8,X=-1e8,Y=-1e8
+ for(const [a,b] of pts){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}
+ return [x,y,X,Y]
+}
+export function distancePath(pts){
+ const d=[0]
+ for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))
+ return {pts,d,len:d[d.length-1]}
+}
+export function along({pts,d,len},at){
+ let l=0,r=d.length-1
+ at=clamp(at,0,len)
+ while(l+1<r){const m=(l+r)>>1;if(at<d[m])r=m;else l=m}
+ const a=pts[l],b=pts[r],h=d[r]-d[l]||1,dx=(b[0]-a[0])/h,dy=(b[1]-a[1])/h
+ return [a[0]+(at-d[l])*dx,a[1]+(at-d[l])*dy,dx,dy]
+}
+export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,residential:5.2,unclassified:4.7,living_street:4.4,service:3.3,cycleway:2.5,track:2.7,footway:1.75,steps:1.9,path:1.25,bridleway:1.7,pedestrian:4,platform:3.3,rail:3,river:9.5,stream:1.65,canal:3,weir:1.8,dam:6,wall:.65}
+export function cityData(city,sq){
+ const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
+ const buildings=city.buildings.map(([id,k,l,r,roof])=>{
+  const rings=r.map(coords),b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
+  return {id,k,l,rings,roof,b,x,y}
+ })
+ const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
+  const pts=coords(a),detail=city.details?.[id]
+  return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
+ })
+ const square={}
+ for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
+ return {buildings,zones,lines,square,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
+}
+export function viewBounds(cam,u,v,w,h,d=45){
+ const pts=[]
+ for(let i=0;i<5;i++) for(let j=0;j<5;j++)if(!i||!j||i===4||j===4)pts.push(cam.inverse(u+(i/4-.5)*w,v+(j/4-.5)*h))
+ const [x,y,X,Y]=bounds(pts)
+ return [x-d,y-d,X+d,Y+d]
+}
+export const intersects=([x,y,X,Y],b)=>x<=b[2]&&X>=b[0]&&y<=b[3]&&Y>=b[1]
+export const inside=([x,y],b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]
+export function pointIn([x,y],ps){
+ let a=false
+ for(let i=0,j=ps.length-1;i<ps.length;j=i++){
+  const p=ps[i],q=ps[j]
+  if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])a=!a
+ }
+ return a
+}

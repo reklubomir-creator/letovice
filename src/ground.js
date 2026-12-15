@@ -1,0 +1,279 @@
+import {railLift,viaduct,spans,roadId} from './bridge.js'
+import {random,along,intersects,inside,clamp} from './geo.js'
+import {spruce,deciduous,lamp,snowman,hut,garland} from './winter.js'
+import {mix} from './palette.js'
+import {surface,artist} from './paint.js'
+const foot=['path','footway','steps','track','cycleway','pedestrian']
+const zoneOrder=['farmland','residential','industrial','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
+export function ground(a,data,trees){
+ const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
+ const near=z=>intersects(a.bounds,z.b)
+ const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
+ const proj=([x,y])=>point(x,y)
+ for(const z of zones){
+  const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
+  const col=wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  c.beginPath()
+  for(let ring of z.rings){
+   let f=true
+   for(const [x,y] of ring){let [X,Y]=point(x,y);if(f)c.moveTo(X,Y);else c.lineTo(X,Y);f=false}
+   c.closePath()
+  }
+  c.fillStyle=col;c.fill('evenodd')
+  if(wet||court||k==='parking'||k==='farmland'){
+   c.lineWidth=wet?Math.max(s*.83,1):Math.max(s*.22,.6);c.strokeStyle=wet?P.ice:court?P.bright:P.shade+'60';c.stroke()
+  }
+  if(wet){
+   c.save();c.clip('evenodd')
+   const r=random(z.id)
+   for(let j=0;j<Math.min(2600,Math.abs((z.b[2]-z.b[0])*(z.b[3]-z.b[1]))*s);j++){
+    let X=r()*w,Y=r()*h,L=1+r()*s*2
+    box(X,Y,L,.6,r()>.5?P.water2+'ad':P.deep+'96')
+    if(j%18===0&&c.isPointInPath(X,Y,'evenodd'))a.water.push([X,Y,L])
+   }
+   c.restore()
+  }
+  if(court&&z.rings[0].length>=4&&s>.6){
+   let A=z.rings[0].map(proj),[x,y]=proj([(z.b[0]+z.b[2])/2,(z.b[1]+z.b[3])/2])
+   poly(A,'#ffffff00',P.bright,1)
+   if(A.length===4){
+    let [u,v,p,q]=A
+    if(Math.hypot(u[0]-v[0],u[1]-v[1])<Math.hypot(v[0]-p[0],v[1]-p[1]))[u,v,p,q]=[v,p,q,u]
+    line([[(u[0]+v[0])/2,(u[1]+v[1])/2],[(p[0]+q[0])/2,(p[1]+q[1])/2]],P.bright,1)
+   }
+   if(k==='football'){c.beginPath();c.ellipse(x,y,8*s,4.6*s,0,0,6.284);c.strokeStyle=P.bright;c.lineWidth=Math.max(.6,s*.13);c.stroke()}
+  }
+ }
+ const lines=data.lines.filter(near).map(l=>{
+  if(l.profile)return {...l,path:l.profile.map(p=>point(...p,329))}
+  let pts=[]
+  const project=(x,y)=>point(x,y,l.k==='rail'?railLift(x,y):0)
+  for(let i=1;i<l.pts.length;i++){
+   let A=l.pts[i-1],B=l.pts[i],n=Math.min(300,Math.max(1,Math.ceil((l.d[i]-l.d[i-1])/12)))
+   for(let j=0;j<n;j++){let t=j/n;pts.push(project(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t))}
+  }
+  pts.push(project(...l.pts.at(-1)))
+  return {...l,path:pts}
+ })
+ const at=(l,dist,side=0)=>{
+  let [x,y,dx,dy]=along(l,dist)
+  if(l.profile){
+   const [u,v,z]=l.profile[Math.round(clamp(dist/l.len,0,1)*(l.profile.length-1))]
+   return point(u-dy*side,v+dx*side,z,329)
+  }
+  return point(x-dy*side,y+dx*side)
+ }
+ const water=lines.filter(l=>['stream','river','canal'].includes(l.k))
+ // Waterway centrelines continue below reservoirs. Clip these channel strokes
+ // to the land so that the surface is continuous even at the dam.
+ const lakes=zones.filter(z=>z.k==='water')
+ if(lakes.length){
+  c.save();c.beginPath();c.rect(0,0,w,h)
+  for(const z of lakes)for(const ring of z.rings){
+   c.moveTo(...proj(ring[0]))
+   for(let j=1;j<ring.length;j++)c.lineTo(...proj(ring[j]))
+   c.closePath()
+  }
+  c.clip('evenodd')
+ }
+ for(const l of water){
+  let W=l.w*s
+  line(l.path,P.snow,W+2.7*s);line(l.path,P.edge,W+1.15*s);line(l.path,P.ice,W+.5*s)
+  line(l.path,P.deep,W);line(l.path,P.water,W*.81)
+  if(l.k!=='river'||s<.32)continue
+  let r=random(l.id)
+  for(let j=0;j<l.len;j+=Math.max(.7,1.8/s)){
+   let [X,Y]=at(l,j)
+   if(!visible(X,Y,7*s))continue
+   for(let n=0;n<3;n++){
+    let [x,y]=at(l,j,(r()-.5)*l.w*.79),L=(r()*1.7+.3)*s
+    box(x-L/2,y,L,.13*s,r()>.25?P.water2:P.deep)
+    if(n===1&&r()>.72)a.water.push([x,y,L])
+   }
+   if(j%27<1.6){
+    let [x,y]=at(l,j,1)
+    for(let i=0;i<8;i++)box(x+(r()-.72)*s*1.6,y+(i-4)*s*.43,(.28+r()*1.7)*s,.16*s,i%3?'#ffc669aa':'#fff1c8b0')
+   }
+  }
+ }
+ if(lakes.length)c.restore()
+ const dry=lines.filter(l=>!water.includes(l)&&!['wall','row'].includes(l.k)&&(!foot.includes(l.k)||s>.34))
+ const road=(l,pass)=>{
+  const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
+  if(spans.includes(l.id))return
+  if(l.pavement){
+   for(const rings of l.pavement){
+    c.beginPath()
+    for(const ring of rings){
+     c.moveTo(...proj(ring[0]))
+     for(let i=1;i<ring.length;i++)c.lineTo(...proj(ring[i]))
+     c.closePath()
+    }
+    if(pass===0){c.strokeStyle=P.edge;c.lineWidth=.34*s;c.stroke()}
+    else{
+     c.fillStyle=k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+     c.fill('evenodd')
+     if(major&&s>1){c.save();c.clip('evenodd');line(path,P.snow+'b0',.18*s,[2.8*s,3.8*s]);c.restore()}
+    }
+   }
+   return
+  }
+  if(k==='platform'&&s<.5)return
+  if(pass===0){
+   if(l.bridge){c.lineCap='butt';line(path,P.dark,W+2.1*s)}
+   line(path,rail?P.edge:walk?P.shade+'ba':P.snow,W+(walk?.5:2.1)*s)
+   if(!walk&&!rail)line(path,P.edge,W+.48*s);c.lineCap='round'
+   return
+  }
+  if(rail){
+   line(path,P.stone,W)
+   if(s>1.3)line(path,P.bark,W*.83,[.34*s,.62*s])
+   line(path,P.dark,W*.59);line(path,P.shade,W*.48);line(path,P.edge,W*.38)
+  }else if(walk){
+   line(path,l.bridge?P.wall:k==='track'?P.pave:P.snow,W)
+   if(k==='steps')line(path,P.shade,W,[.18*s,.42*s])
+  }else{
+   line(path,k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
+   if(major&&s>1)line(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])
+   if(major&&s>2){for(let side of [-.32,.32]){
+    const p=l.pts.map((_,i)=>at(l,l.d[i],side*l.w))
+    line(p,P.edge+'4d',.25*s)
+   }}
+  }
+  if(l.bridge&&s>.9){
+   for(let sign of [-1,1]){
+    let pts=[]
+    for(let j=0;j<=l.len+.8;j+=1.3){
+     const [x,y]=at(l,j,sign*(l.w*.5+.35))
+     line([[x,y],[x,y-s*1.16]],P.ink,.21*s);pts.push([x,y-s*1.16])
+    }
+    if(pts.length>1){line(pts,P.ink,.39*s);line(pts.map(([x,y])=>[x,y-s*.12]),P.snow,.16*s)}
+    if(!rail&&pts.length>4)for(let [x,y] of [pts[0],pts.at(-1)])add(y,()=>lamp(a,x,y+s,s*4.5))
+   }
+  }
+ }
+ // Draw the embankment below both track beds.
+ for(const l of dry)if(l.k==='rail'&&!l.bridge){
+  for(let j=1;j<l.path.length;j++){
+   const A=l.path[j-1],B=l.path[j]
+   const [x,y]=point(-215,-56)
+   if(Math.hypot(A[0]-x,A[1]-y)>s*96)continue
+   const D=cam.inverse((A[0]-a.ox)/s,(A[1]-a.oy)/s)
+   const R=railLift(...D)
+   if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
+  }
+ }
+ for(let bridge of [0,1])for(let pass of [0,1])for(let l of dry)if(l.bridge===bridge)road(l,pass)
+ viaduct(a)
+ if(s>1)for(const [k,x,y,t]of data.props){
+  let [u,v]=point(x,y)
+  if(!visible(u,v,10*s))continue
+  if(k==='crossing'){
+   for(let j=-3;j<=3;j++){
+    const p=(a,b)=>point(x+a*Math.cos(t)-b*Math.sin(t),y+a*Math.sin(t)+b*Math.cos(t))
+    line([p(-1.6,j*.85),p(1.6,j*.85)],P.snow,.41*s)
+   }
+  }else add(v,()=>{
+   if(k==='bus_stop'){
+    box(u,v-3*s,.16*s,3*s,P.ink);box(u-.59*s,v-3.1*s,1.3*s,1.28*s,'#27579f')
+    box(u-.4*s,v-2.95*s,.9*s,.72*s,'#fffada');box(u-.3*s,v-2.8*s,.7*s,.27*s,P.ink)
+   }else if(k==='bench'||k==='shelter'){
+    let h=k==='bench'?.78:2.6
+    for(let i of [-1,1])box(u+i*s,v-h*s,.18*s,h*s,P.ink)
+    box(u-1.3*s,v-h*s,2.7*s,.58*s,P.bark);box(u-1.3*s,v-h*s,2.7*s,.18*s,P.snow)
+   }else if(k==='post_box'){
+    box(u,v-1.6*s,.18*s,1.6*s,P.ink);box(u-.33*s,v-1.65*s,.8*s,.85*s,'#f77c32');box(u-.27*s,v-1.43*s,.66*s,.15*s,P.ink)
+   }else {box(u,v-4*s,.16*s,4*s,P.ink);a.spark(u,v-4*s,.65*s)}
+  })
+ }
+ if(s>1)for(let l of lines){
+  if(l.k==='wall'){line(l.path,P.stone,s);line(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
+  if(l.pavement||l.id===roadId||l.w<4.4||['river','dam'].includes(l.k)||l.bridge||l.len<14)continue
+  let n=Math.max(1,Math.round(l.len/26)),last=null
+  for(let i=0;i<n;i++){
+   const d=(i+.4)*l.len/n
+   const [px,py]=along(l,d)
+   if(Math.hypot(px+215,py+56)<23)continue
+   let [x,y]=at(l,d,l.w*.5+1.21)
+   if(!visible(x,y,s*10))continue
+   let H=(l.w>6?5.25:4.15)*s
+   glow(x,y,6*s,'#ffb040',.2+.22*a.t)
+   add(y,()=>lamp(a,x,y,H))
+   if(last&&l.name==='Masarykovo náměstí'&&Math.hypot(last[0]-x,last[1]-y)<s*40){
+    let [lx,ly]=last
+    add((y+ly)/2,()=>garland(a,x,y-H*.88,lx,ly-H*.88,s*1.6,22))
+   }
+   last=[x,y]
+  }
+ }
+ const sprites=new Map()
+ const plant=(X,Y,H,seed,pine)=>{
+  let [x,y]=point(X,Y),b=H*s
+  if(!visible(x,y,b))return
+  if(s<.6){if(seed%3===0)box(x-b*.26,y-b*.56,b*.54,b*.61,P.needle+'b0');return}
+  if(!pine&&H>7&&Math.abs(X)<60&&Math.abs(Y)<25)b*=.7
+  // Small-scale trees share pixel sprites within this frame.
+  if(s<3.6){
+   let R=Math.ceil(b*.6)+2,K=R*2+2,key=R*2+Number(pine)
+   let sprite=sprites.get(key)
+   if(!sprite){
+    sprite=surface(K,K+R)
+    const brush=artist(sprite,cam,{w:K,h:K+R,u:0,v:0,s,t:a.t},true)
+    brush.shadow(R,K,b*.35,b*.148)
+    if(pine)spruce(brush,R,K,b,seed)
+    else deciduous(brush,R,K,b,seed)
+    sprites.set(key,sprite)
+   }
+   const draw=()=>c.drawImage(sprite,Math.round(x)-R,Math.round(y)-K)
+   if(s<1.1)draw()
+   else add(y,draw)
+   return
+  }
+  shadow(x,y,b*.35,b*.148)
+  add(y,()=>pine?spruce(a,x,y,b,seed):deciduous(a,x,y,b,seed))
+ }
+ const B=a.bounds
+ // Forest samples sorted by y with a 9 m jitter band.
+ for(let i=0;i<trees.length;i+=2){
+  let Y=trees[i+1],X=trees[i]
+  if(Y>B[3]+10)break
+  if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2])continue
+  let n=(Math.imul(X,593)+Math.imul(Y,1171))>>>0
+  plant(X,Y,5+n%8,n,n%5<3)
+ }
+ for(let [X,Y] of data.trees)if(inside([X,Y],B))plant(X,Y,8,X*117|0,false)
+ if(!intersects(B,[-95,-45,60,55]))return
+ const sq=data.square
+ poly(sq.square.map(proj),mix(P.pave,P.snow,.48),P.snow,s*.65)
+ if(s>1){
+  c.save();c.clip()
+  for(let j=-15;j<=12;j+=1.65)line([point(-66,j-8),point(45,j+5)],P.shade+'61',.11*s)
+  for(let j=-62;j<47;j+=1.65)line([point(j,-25),point(j-5,21)],P.shade+'45',.08*s)
+  for(let j=-60;j<46;j+=8.25)line([point(j,-25),point(j-5,21)],P.snow,.46*s)
+  c.restore()
+ }
+ poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
+ for(let r of sq.beds)poly(r.map(proj),P.park,P.snow,s*.55)
+ for(let [x,y] of sq.trees)plant(x,y,x<-40&&y>2?8:3.3+Math.abs(x)%1.3,x*300|0,false)
+ for(let [X,Y] of sq.benches){
+  let [x,y]=point(X,Y),[u,v]=point(X+1.8,Y+.2)
+  shadow(x,y,s,s*.3)
+  add(y,()=>{line([[x,y],[u,v]],P.bark,s*.72);line([[x,y-.35*s],[u,v-.35*s]],P.snow,s*.4)})
+ }
+ if(s>.45){
+  const on=([X,Y],fn)=>{const [x,y]=point(X,Y);add(y,()=>fn(x,y));shadow(x,y,2.4*s,1.2*s)}
+  for(let [X,Y,n] of [[-49,-10,0],[-54,-5,1],[-45,-6,2],[-19,10,1],[-6,9,0],[6,-1,2],[13,-4,0],[32,9,1]]){
+   on([X,Y],(x,y)=>{glow(x,y,5*s,'#ffbf63',.5);hut(a,x,y,s*5.25,false,n)})
+  }
+  for(let p of [[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]])on(p,(x,y)=>lamp(a,x,y,4.8*s))
+  on(sq.nativityApprox,(x,y)=>hut(a,x,y,s*5.95,true))
+  for(let p of [[-20,-6],[-39,4],[24,-3]])on(p,(x,y)=>snowman(a,x,y,2.65*s))
+  on([-21.43,3.34],(x,y)=>{box(x-.81*s,y-s*2,s*1.62,2*s,P.stone);box(x-s,y-s*2.15,s*2,.3*s,P.snow);box(x-.45*s,y-s*3.9,.9*s,s*1.8,P.spruce);ellipse(x,y-4.1*s,.37*s,.44*s,P.spruce)})
+ }
+ for(let [X,Y] of [[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]]){
+  plant(X,Y,6.8+Math.abs(X)%3,X*137,true)
+ }
+ const [tx,ty]=proj(sq.xmasTree)
+ shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#ffb629',.51)
+ add(ty+.4*s,()=>spruce(a,tx,ty,21.5*s,1214,true))
+}

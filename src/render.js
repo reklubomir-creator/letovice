@@ -1,0 +1,21 @@
+import {alignment,fitRails} from './rail.js'
+import {surface,artist,relief,finish} from './paint.js'
+import {ground} from './ground.js'
+import {buildings} from './buildings.js'
+import {camera,cityData,terrain} from './geo.js'
+export function init({city,sq,reg,local,forest}){
+ let trees=new Int16Array(forest.slice(0))
+ for(let j=2;j<trees.length;j++)trees[j]+=trees[j-2]
+ const data=cityData(city,sq),height=terrain(reg,local)
+ fitRails(data.lines,data.tracks.map(track=>alignment(track,height)))
+ return {data,trees,height}
+}
+export function render(ctx,spec){
+ const canvas=surface(spec.w,spec.h),a=artist(canvas,camera(ctx.height,spec.q),spec)
+ relief(a);ground(a,ctx.data,ctx.trees);buildings(a,ctx.data)
+ a.objects.sort((a,b)=>a.y-b.y)
+ for(let o of a.objects)o.draw()
+ if(!spec.preview)finish(a)
+ const {hits,lights,smoke,water}=a
+ return {canvas,hits,lights,smoke,water,spec,picks:a.zbuf?.picks()}
+}

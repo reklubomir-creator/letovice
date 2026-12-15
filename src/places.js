@@ -1,0 +1,77 @@
+import {tree,along,norm,pointIn} from './geo.js'
+export const places=[
+ ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi radnicí a řekou najdeš také sochu T. G. Masaryka.','strom trhy betlém jarmark centrum'],
+ ['zamek','Zámek Letovice',73,386,7,8,[282549739,282983784,1193193124,1193193125],'Nad údolím Svitavy','Obytná křídla zámku obklopují nádvoří. U nižšího dvora hledej válcovou věž s cimbuřím. Otoč mapu kompasem a uvidíš ji z druhé strany.','hrad zamecky areal'],
+ ['kostel','Kostel sv. Prokopa',261,-138,9,13,[283440785],'Nad Podkostelním náměstím','Poznávacím znamením je vysoká hranolová zvonice se zelenou špicí. Nad střechou lodi vykukuje ještě drobná věžička.','svaty prokop fara'],
+ ['vlak','Vlakové nádraží',-231,-1043,6,6,[273611448],'Nádražní 256/9','Stanici Letovice najdeš severně od centra. Koleje vedou údolím Svitavy směrem k Brnu a České Třebové. Jízdy na mapě jsou animované.','zeleznicni stanice vlaky nadrazi'],
+ ['prehrada','Letovická přehrada',-1366,-920,2.1,0,[],'Vodní nádrž Letovice','Nádrž na Křetínce se rozkládá západně od města. Oddal si mapu a sleduj její členité břehy směrem ke Křetínu.','kretinka prehrada hraz voda'],
+ ['radnice','Radnice',-25,24,11,7,[113989407],'Masarykovo náměstí 210/19','Městský úřad stojí na jižní straně náměstí. Nad vstupem hledej erb a malý štít s nápisem Radnice.','mestsky urad'],
+ ['klaster','Klášter Milosrdných bratří',369,207,6.6,9,[113989518,282549737],'Kostel sv. Václava','Klášterní křídla s vnitřním dvorem navazují na kostel sv. Václava. Jeho barokní věž zakončuje zelená cibulová báň. V areálu sídlí nemocnice.','kostel svateho vaclava'],
+ ['nemocnice','Nemocnice Letovice',394,215,7,5,[113988467],'Areál kláštera','Nemocnice Milosrdných bratří sousedí s kostelem sv. Václava a stojí na svahu nad městem.','lecebna'],
+ ['autobus','Autobusové nádraží',-202,-1152,6,2,[432451779],'U železniční stanice','Autobusový terminál leží severně od nádražní budovy. Řady nástupišť směřují šikmo k Nádražní ulici.','autobusy terminal bus'],
+ ['park','Zámecký park',122,503,3.8,1,[],'Pod zámkem','Cesty se mezi stromy klikatí po svahu pod zámeckým areálem. Přiblížením uvidíš pěšiny i menší zákoutí.','zahrada'],
+ ['soutok','Soutok Svitavy a Křetínky',305.7,1261,6,0,[],'Jižně od centra','Křetínka přitéká od přehrady. Za železniční zastávkou se její voda spojuje se Svitavou.','reka řeky svitava kretinka'],
+ ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. V sousedství školy jsou sportovní hřiště.','zs komenskeho'],
+ ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí.','stredni skola mss stredni skola stavebni'],
+ ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Okrový dům se zdobeným průčelím a obloukovými okny stojí na západní straně řeky.','zus'],
+ ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'U Tyršovy ulice','U knihovny najdeš také turistické informační centrum a malý park.','infocentrum mks'],
+ ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Na západ od zámeckého parku, za železniční tratí, leží fotbalové hřiště.','fotbal stadion sportoviste'],
+ ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén leží v severovýchodní části města. Kousek dál jsou tenisové kurty.','plovarna bazen'],
+ ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
+ ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
+ ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],
+ ['komin','Komín Tylexu',326.51,949.43,5.5,35,[11540140264],'Areál Tylex · 82 m','Vysoký průmyslový komín stojí u textilního areálu mezi řekou a Zámeckou ulicí.','tylex telex tovarna'],
+ ['zmrzlina','Zmrzlina Letovice',-171,-24,15,3,[113990252],'Masarykovo náměstí 201/33','Na průčelí hledej pruhovanou markýzu a zmrzlinový kornout. Okénko je sezónní.','zmrzlinove okenko'],
+ ['pivoteka','SALENAtéka Letovice',111,-837,16,3,[113990097],'Pražská 419/58','Pivotéka a vinotéka na Pražské. V mapě ji poznáš podle výlohy s lahvemi.','pivoteka vinoteka pivo'],
+ ['pekarna','Moravec – pekárny',88,-27,15,3,[113988674],'Masarykovo náměstí 149/10','Prodejna pečiva na náměstí. Za výlohou se zlatým nápisem najdeš stylizované bochníky.','pekarna pecivo'],
+ ['delikas','Delikas',-144,-56,15,3,[113990326],'Masarykovo náměstí 163/40','Cukrárna a snack bar na náměstí. Podívej se na výlohu se zákusky.','cukrarna snack bar'],
+ ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
+].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
+export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
+export function makeSearch(data,index){
+ let streets=new Map(),addrs=[]
+ for(let l of data.lines){
+  if(!l.name||!['trunk','primary','secondary','tertiary','residential','service','unclassified','living_street','pedestrian','footway'].includes(l.k))continue
+  if(!streets.has(norm(l.name))||streets.get(norm(l.name)).len<l.len){
+   let [x,y]=along(l,l.len/2)
+   streets.set(norm(l.name),{kind:'street',x,y,len:l.len,z:4.7,up:0,name:l.name,sub:'Ulice'})
+  }
+ }
+ for(const [st,no,part,u,v] of index.addresses){
+  let x=u/10,y=v/10
+  if(st&&!streets.has(norm(st)))streets.set(norm(st),{kind:'street',x,y,z:5,name:st,sub:'Ulice',len:0})
+  addrs.push({kind:'address',x,y,name:(st||part)+' '+no,number:no.replace(/^ev[.]/,''),alias:part+' Letovice',z:12,up:4,sub:part==='Letovice'?part:'Letovice · '+part})
+ }
+ const areas=index.villages.map(([name,x,y])=>({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Část města'}))
+ for(const [name,x,y]of index.outside||[])areas.push({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Okolí Letovic'})
+ const entries=[...places,...streets.values(),...areas,...addrs].map(p=>({...p,key:norm(p.name),terms:norm([p.name,p.alias||'',p.sub].join(' '))}))
+ function search(term){
+  let str=norm(term).replace(/\s*\/\s*/g,'/').replace(/\b(nam|namesti)\b/g,'namesti')
+  if(!str)return places.slice(0,7)
+  const tokens=str.replace(/\b9 (?=kvet)/g,'').replace(/\bc (p|o|ev)\b/g,'$1').split(' ').filter(x=>!['cp','co','cislo','popisne','p','o'].includes(x)||str.length===1)
+  if(!tokens.length)return []
+  const numbers=tokens.filter(x=>/^\d/.test(x)),words=tokens.filter(x=>!numbers.includes(x))
+  const primary=new Map([['zamek','zamek'],['nadrazi','vlak'],['skola','skola'],['kostel','kostel'],['namesti','namesti'],['masarykovo namesti','namesti'],['prehrada','prehrada']]).get(str)
+  const found=[]
+  for(let p of entries){
+   if(numbers.length&&(!p.number||!numbers.every(n=>p.number.startsWith(n)||p.number.split('/').some(v=>v.startsWith(n)))))continue
+   if(!words.every(w=>p.terms.includes(w)))continue
+   const score=(primary&&p.id===primary?1200:0)+(p.key===str?1000:0)+(p.key.startsWith(str)?140:0)+(p.kind==='place'?65:p.kind==='street'?55:p.kind==='area'?45:0)+(p.key.includes(words.join(' '))?35:0)+(numbers.length&&numbers.every(n=>p.number===n||p.number.split('/').includes(n))?230:0)
+   found.push({score,p})
+  }
+  return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
+ }
+ function lookup(id,x,y,z){
+  const pl=places.find(p=>p.ids.includes(id))
+  if(pl)return pl
+  if(id){
+   const b=data.buildings.find(b=>b.id===id)
+   if(b){
+    const hits=addrs.filter(p=>p.x>=b.b[0]&&p.x<=b.b[2]&&p.y>=b.b[1]&&p.y<=b.b[3]&&pointIn([p.x,p.y],b.rings[0]))
+    if(hits.length)return hits.sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
+   }
+  }
+  return places.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
+ }
+ return {search,lookup,streets,addrs}
+}

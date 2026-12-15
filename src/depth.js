@@ -1,0 +1,63 @@
+// Orthographic visibility for adjoining buildings. At equal projected (x,y)
+// the point with greater projected elevation is in front. Scan each polygon
+// into the shared buffer and clip its texture to its visible spans.
+export function makeDepth(w,h){
+ const levels=new Float32Array(w*h).fill(-Infinity),owners=new Int32Array(w*h)
+ let paths=[null],ids=[0],counter=0
+ function face(building,vertices){
+  let low=h,high=0,left=w,right=0
+  for(const [x,y] of vertices){if(y<low)low=y;if(y>high)high=y;if(x<left)left=x;if(x>right)right=x}
+  if(high<0||low>=h||left>=w||right<0||vertices.length<3)return 0
+  const key=++counter
+  ids[key]=building
+  const crossings=[]
+  for(let row=Math.max(0,Math.ceil(low-.5)),end=Math.min(h,Math.ceil(high-.5));row<end;row++){
+   const y=row+.5
+   crossings.length=0
+   let A=vertices.at(-1)
+   for(const B of vertices){
+    if((A[1]>y)!==(B[1]>y)){
+     const t=(y-A[1])/(B[1]-A[1])
+     crossings.push([A[0]+(B[0]-A[0])*t,A[2]+(B[2]-A[2])*t])
+    }
+    A=B
+   }
+   if(crossings.length===2&&crossings[1][0]<crossings[0][0])crossings.reverse()
+   else if(crossings.length>2)crossings.sort((a,b)=>a[0]-b[0])
+   for(let j=0;j+1<crossings.length;j+=2){
+    let [x,z]=crossings[j],[X,Z]=crossings[j+1],step=(Z-z)/(X-x||1)
+    let from=Math.max(0,Math.ceil(x-.5)),to=Math.min(w,Math.ceil(X-.5))
+    z+=(from+.5-x)*step
+    for(let i=row*w+from,last=row*w+to;i<last;i++,z+=step){
+     if(z>=levels[i]){levels[i]=z;owners[i]=key}
+    }
+   }
+  }
+  return key
+ }
+ function finish(){
+  for(let y=0;y<h;y++){
+   let start=y*w
+   for(let x=0;x<w;){
+    const first=x,id=owners[start+x++]
+    while(x<w&&owners[start+x]===id)x++
+    if(!id)continue
+    if(!paths[id])paths[id]=new Path2D()
+    paths[id].rect(first,y,x-first,1)
+   }
+  }
+ }
+ function paint(c,k,draw){
+  if(k===undefined){draw();return}
+  if(!paths[k])return
+  c.save();c.clip(paths[k]);draw();c.restore()
+ }
+ // Compressed pick grid at two-pixel intervals, avoiding transferring a
+ // full-resolution buffer and thousands of wall paths to the main thread.
+ function picks(){
+  const stride=Math.ceil(w/2),hit=new Int32Array(stride*Math.ceil(h/2))
+  for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)hit[(y>>1)*stride+(x>>1)]=ids[owners[y*w+x]]
+  return {hit,stride}
+ }
+ return {face,finish,paint,picks,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
+}

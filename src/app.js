@@ -1,0 +1,293 @@
+import {aircraftPanel} from './air.js'
+import {calendar,windows} from './advent.js'
+import {hm} from './traffic.js'
+import {load,createMap} from './map.js'
+import {pixel,icon} from './icons.js'
+const $=id=>document.getElementById(id)
+for(let e of document.querySelectorAll('[data-px]'))e.innerHTML=pixel(e.dataset.px)
+for(let e of document.querySelectorAll('[data-icon]')){e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)}
+const fail=e=>{console.error(e);$('status').textContent='Mapu se nepodařilo načíst. '+e.message;$('loading').hidden=false}
+import {makeSearch,places,byId} from './places.js'
+import {animate} from './life.js'
+import {weather} from './weather.js'
+import {tree,wgs,geo,clamp} from './geo.js'
+const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real'}
+const times={auto:'Podle času v Letovicích',den:'Den',vecer:'Soumrak',noc:'Noc'}
+try{
+ const cfg=JSON.parse(localStorage.getItem('vl.options.1.1')||'{}')
+ for(const k in config)if(typeof cfg[k]===typeof config[k])config[k]=cfg[k]
+ if(!Object.hasOwn(times,config.time))config.time='auto'
+}catch{}
+const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config))}catch{}}
+function bind(M){
+ animate(M)
+ const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
+ let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false
+ function element(tag,parent,txt,cls){
+  let e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e
+ }
+ function toast(s){
+  $('toast').hidden=false;$('toast').textContent=s;clearTimeout(timer)
+  timer=setTimeout(()=>$('toast').hidden=true,2800)
+ }
+ function done(){
+  results.hidden=true;finder.classList.remove('open');query.blur();query.value='';query.setAttribute('aria-expanded','false');query.removeAttribute('aria-activedescendant')
+ }
+ function close(){
+  M.arrived=null
+  type='';panel.hidden=true;panel.replaceChildren();M.pin=null;clicked=null;M.update()
+  for(let id of ['sky','settings','light','air'])$(id).setAttribute('aria-expanded','false')
+ }
+ function open(kind,title,sub){
+  close();done();section=null;type=kind;panel.hidden=false;panel.className=kind==='place'?'glass place':'glass'
+  let x=element('button',panel,null,'close');x.innerHTML=icon('close');x.setAttribute('aria-label','Zavřít');x.onclick=close
+  if(sub)element('span',panel,sub,'meta')
+  element('h2',panel,title)
+  panel.scrollTop=0
+  if(kind==='sky')$('sky').setAttribute('aria-expanded','true')
+  if(['settings','light'].includes(kind))$(kind).setAttribute('aria-expanded','true')
+ }
+ function action(label,fn,ic,primary=false){
+  if(!section)section=element('div',panel,null,'buttons')
+  const b=element('button',section,null,'btn'+(primary?' main':''))
+  if(ic)b.innerHTML=icon(ic)
+  element('span',b,label);b.onclick=fn
+ }
+ const para=t=>element('p',panel,t),small=t=>element('small',panel,t)
+ aircraftPanel(M,{open,close,element,panel,active:()=>type==='air'})
+ weather(M,{open,close,para,small,action,icon,panel,mode,active:()=>type==='sky'})
+ function mode(){
+  $('light').innerHTML=icon(M.t>.49?'moon':'sun')
+  $('snow').setAttribute('aria-pressed',config.snow)
+  M.refreshWeather?.()
+  $('snow').setAttribute('aria-label',$('snow').title)
+  save();M.update()
+ }
+ function toggle(k){config[k]=!config[k];mode()}
+ function light(){
+  open('light','Denní doba','Osvětlení města')
+  for(const [k,v] of Object.entries(times)){
+   let b=element('button',panel,v,'row')
+   b.setAttribute('aria-current',k===config.time)
+   if(k===config.time)b.append(' ✓')
+   b.onclick=()=>{config.time=k;M.light();mode();close();toast(v)}
+  }
+ }
+ const days=calendar(windows,index.addrs)
+ function showCalendar(){
+  open('advent','Adventní okna','Prosinec v Letovicích')
+  const grid=element('div',panel,null,'days')
+  for(let day=1;day<=24;day++){
+   const item=days.get(day),b=element('button',grid,String(day))
+   b.disabled=!item;b.setAttribute('aria-label',day+'. prosince')
+   b.onclick=()=>{
+    close()
+    const {house:p,photo,alt}=item
+    M.fly(p.x,p.y,14,4)
+    M.arrived=()=>{
+     open('place',day+'. prosince',p.name)
+     M.pin=clicked=p
+     const img=element('img',panel,null,'window-photo')
+     img.alt=alt;img.onerror=()=>{img.remove();para('Fotografii se nepodařilo načíst.')}
+     img.src='./okna/'+photo
+     action('Zpět na kalendář',showCalendar)
+     M.update()
+    }
+   }
+  }
+ }
+ if(days.size){
+  const b=element('button',document.getElementById('shortcuts'),'Adventní okna')
+  b.onclick=showCalendar
+ }
+ function vehicleInfo(v){
+  const company=v.train?'České dráhy':['271','272'].includes(v.line)&&['101','102'].includes(v.num)?'DOPAZ':/^2(54|55|7[1-7])$/.test(v.line)?'ČSAD Tišnov':'IDS JMK'
+  open('transit',v.empty?'Přejezd mimo linku':v.line+' → '+v.dest,(v.train?'Vlak ':'Autobus ')+v.line+' / '+v.num+' · '+company)
+  if(v.empty)para('Ilustrační přejezd před spojem nebo po dojezdu na konečnou.')
+  else if(v.t>v.end&&v.trip[9])para('Konečná · '+M.stopNames[v.trip[7].at(-1)[0]]+' · příjezd '+hm(v.end))
+  else if(v.next)para((v.t>=v.next[1]?'Stojí ve stanici · ':'Další zastávka · ')+M.stopNames[v.next[0]]+' · '+hm(v.next[1]))
+  else para('Pokračuje za hranici zobrazené oblasti.')
+  small('Odhad podle jízdního řádu IDS JMK. Zpoždění a skutečné nasazení vozů nejsou k dispozici.')
+  action('Další spoje',connections,'bus')
+ }
+ function connections(){
+  open('transit','Vlaky a autobusy','IDS JMK · podle jízdního řádu')
+  if(!M.upcoming){para(M.noData?'Jízdní řády nejsou dostupné.':'Načítám jízdní řády…');return}
+  const live=M.live.filter(v=>!v.empty)
+  if(!live.length)para('Právě tu není žádný naplánovaný spoj.')
+  for(const v of live)element('button',panel,v.line+' → '+v.dest,'row').onclick=()=>{M.fly(...v.xy.slice(0,2),8);vehicleInfo(v)}
+  const soon=M.upcoming().slice(0,5)
+  if(soon.length)small('Nejbližší příjezdy do oblasti')
+  for(const v of soon)para(hm(v.start)+' · '+v.line+' → '+v.dest)
+  small('Jízdní řády od 11. 12. 2026 do 30. 4. 2027. Polohy jsou vypočítané bez GPS. Přejezdy na okraj mapy mimo jízdní řád jsou ilustrační.')
+ }
+ function settings(){
+  open('settings','Nastavení mapy')
+  if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar
+  element('button',panel,'Vlaky a autobusy','row').onclick=connections
+  for(let [k,label] of [['labels','Názvy ulic'],['districts','Části města a okolní obce'],['snow','Srážky'],['motion','Pohyb a animace']]){
+   const b=element('button',panel,label,'row')
+   b.setAttribute('aria-pressed',config[k])
+   b.onclick=()=>{toggle(k);b.setAttribute('aria-pressed',config[k])}
+  }
+  element('button',panel,'Denní doba · '+(config.time==='auto'?'Automaticky':times[config.time]),'row').onclick=light
+  element('button',panel,'Otočit mapu o 90°','row').onclick=()=>{M.turn();close()}
+  element('button',panel,'O mapě a zdrojích','row').onclick=about
+  small('Posouvej myší nebo prstem. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
+ }
+ function about(){
+  open('about','Vánoční Letovice','Naše město v kouzlu Vánoc · v'+version)
+  para('Ulice, domy a vodní toky vycházejí z mapových dat. Tvary střech a vzhled fasád jsou výtvarnou interpretací. Sníh, stromy, výzdoba, tržiště a provoz jsou ilustrativní.')
+  para('Poloha vánočního stromu je odhad podle plánu obnovy náměstí. Výšky čerpáme z modelu reliéfu ČÚZK. Mapa neslouží k navigaci.')
+  small('Podklady a licence').innerHTML='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© přispěvatelé OpenStreetMap</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a><br>Upravené výřezy DMR 5G a Ortofota ČR © ČÚZK, Zeměměřický úřad · <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a><br><br><a href="./sources.html" target="_blank" rel="noopener">Zdroje, úpravy a data ke stažení</a>'
+  action('Zpět na mapu',close,null,true)
+ }
+ function link(){
+  const [lon,lat]=wgs(clicked?[clicked.x,clicked.y]:M.world())
+  const target=clicked?.id?'&misto='+clicked.id:clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
+  return location.origin+location.pathname+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target
+ }
+ async function share(){
+  let url=link()
+  if(navigator.share){try{await navigator.share({title:'Vánoční Letovice',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Odkaz na místo je zkopírovaný.')}
+  catch{
+   open('link','Odkaz na místo');let i=element('input',panel)
+   i.readOnly=true;i.value=url;i.style.width='100%';i.focus();i.select()
+   para('Zkopíruj vybraný odkaz.')
+  }
+ }
+ function info(p,pin=false){
+  if(!p)return
+  open('place',p.name,p.sub)
+  clicked=p
+  if(p.text)para(p.text)
+  const [lon,lat]=wgs([p.x,p.y])
+  small(Math.round(M.height(p.x,p.y))+' m n. m. · '+lat.toFixed(5)+'° N, '+lon.toFixed(5)+'° E')
+  action('Přiblížit',()=>{close();M.fly(p.x,p.y,Math.min(22,Math.max(M.z*1.3,p.z*1.27)),p.up||0);M.pin=p;clicked=p},'plus')
+  action('Sdílet',share,'share')
+  if(pin)M.pin=p
+ }
+ function go(p,show=false){
+  if(!p)return
+  done();close()
+  const z=p.id==='namesti'?M.homeZoom():p.z*(M.w<650&&p.kind==='place'?.72:1)
+  if(['pekarna','delikas'].includes(p.id))M.turn(2)
+  if(['zmrzlina','pivoteka'].includes(p.id))M.turn(0)
+  M.fly(p.x,p.y,z,p.up||0)
+  if(show)info(p,true)
+ }
+ function restore(){
+  const h=new URLSearchParams(location.hash.slice(1)),p=(h.get('map')||'').split(',').map(Number)
+  if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651)return
+  const [x,y]=geo([p[1],p[0]])
+  const address=h.get('adresa')
+  const target=Object.hasOwn(byId,h.get('misto'))?byId[h.get('misto')]:address&&index.addrs.find(a=>[Math.round(a.x*10),Math.round(a.y*10)].join(',')===address)
+  close()
+  M.turn(p[3]%4)
+  if(target){
+   M.fly(target.x,target.y,p[2],target.up||0,false)
+   info(target,true)
+  }else M.fly(x,y,p[2],0,false)
+ }
+ addEventListener('hashchange',restore)
+ restore()
+ function search(){
+  close();finder.classList.add('open');results.hidden=false;query.setAttribute('aria-expanded','true')
+  results.replaceChildren();selected=-1;found=index.search(query.value)
+  if(!found.length)element('p',results,'Žádná shoda. Zkus název ulice nebo číslo domu.')
+  for(let [i,p] of found.entries()){
+   const b=element('button',results);b.type='button';b.setAttribute('role','option');b.id='opt'+i
+   b.innerHTML=icon('pin')
+   const text=element('span',b,p.name)
+   element('small',text,p.sub)
+   b.onclick=()=>go(p,true)
+  }
+  results.scrollTop=0
+ }
+ query.onfocus=query.oninput=search
+ $('searchbar').onsubmit=e=>{e.preventDefault();go(found[Math.max(0,selected)],true)}
+ $('clear').onclick=done
+ query.onkeydown=e=>{
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&found.length){
+   e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+found.length)%found.length
+   for(let [i,b] of [...results.children].entries())b.setAttribute('aria-selected',i===selected)
+   query.setAttribute('aria-activedescendant','opt'+selected);$('opt'+selected).scrollIntoView({block:'nearest'})
+  }
+ }
+ document.addEventListener('pointerdown',e=>{if(!finder.contains(e.target)&&!results.hidden)done()})
+ M.onBeforeMove=()=>{block=!!type;close();done()}
+ M.onMove=()=>{if(type==='place')close();M.pin=null;clicked=null}
+ M.onTap=(x,y)=>{
+  if(block||M.waiting){block=false;return}
+  const vehicle=M.vehicleAt(x,y);if(vehicle){vehicleInfo(vehicle);return}
+  if(M.scatter?.(x,y))return
+  for(const [X,Y,msg] of [[-20,-6,'Nesahej mi na mrkev!'],[-39,4,'Je mi teplo. Vypni sluníčko!'],[24,-3,'Tady hlídám kašnu až do oblevy.']]){
+   const [u,v]=M.screen(X,Y,1.36)
+   if(M.z>3&&Math.hypot(x-u,y-v)<Math.max(11,M.z*1.2)){toast(msg);M.celebrate(x,y);return}
+  }
+  const [u,v]=M.screen(...tree)
+  if(M.z>2&&Math.abs(u-x)<M.z*4.9&&y<v+2&&y>v-M.z*21){M.blizzard();M.celebrate(x,y);info(byId.namesti);return}
+  const [X,Y]=M.world(x,y)
+  let p=index.lookup(M.hit(x,y),X,Y,M.z)
+  if(!p&&X>-63&&X<43&&Y>-18&&Y<17)p=byId.namesti
+  if(p)info(p)
+ }
+ const shortcuts=[...document.querySelectorAll('[data-place]')]
+ M.onDraw=()=>{
+
+  let [x,y]=M.world()
+  for(let e of shortcuts){
+   const p=byId[e.dataset.place]
+   e.setAttribute('aria-current',Math.hypot(p.x-x,p.y-y)<(p.id==='prehrada'?600:85))
+  }
+ }
+ for(let e of shortcuts)e.onclick=()=>go(byId[e.dataset.place])
+ $('brand').onclick=()=>{M.turn(0);go(byId.namesti)}
+ $('zoomIn').onclick=()=>M.zoom(1.4)
+ $('zoomOut').onclick=()=>M.zoom(1/1.4)
+ $('compass').onclick=()=>{M.turn();close()}
+ $('settings').onclick=()=>type==='settings'?close():settings()
+ $('about').onclick=()=>type==='about'?close():about()
+ $('light').onclick=()=>type==='light'?close():light()
+ $('snow').onclick=()=>{toggle('snow');toast(config.snow?'Srážky zapnuté':'Srážky vypnuté');if(type==='settings')settings()}
+ $('share').onclick=share
+ function fullLabel(){
+  const active=!!(document.fullscreenElement||document.webkitFullscreenElement||$('world').classList.contains('clean'))
+  const label=active?'Ukončit celou obrazovku':'Celá obrazovka'
+  $('full').title=label;$('full').setAttribute('aria-label',label)
+ }
+ document.addEventListener('fullscreenchange',fullLabel)
+ document.addEventListener('webkitfullscreenchange',fullLabel)
+ $('full').onclick=async()=>{
+  close()
+  if($('world').classList.contains('clean')){
+   $('world').classList.remove('clean');fullLabel();return
+  }
+  const root=document.documentElement
+  try{
+   if(document.fullscreenElement)return await document.exitFullscreen()
+   if(document.webkitFullscreenElement)return document.webkitExitFullscreen()
+   if(document.fullscreenEnabled&&root.requestFullscreen)return await root.requestFullscreen()
+   if(document.webkitFullscreenEnabled&&root.webkitRequestFullscreen)return root.webkitRequestFullscreen()
+  }catch{}
+  const only=$('world').classList.toggle('clean');fullLabel()
+  if(only)toast('Ovládání obnovíš stejným tlačítkem.')
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){done();close();$('world').classList.remove('clean');fullLabel();return}
+  if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
+  const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]
+  if(move){e.preventDefault();M.move(...move)}
+  if(e.key==='Home')go(byId.namesti)
+  if(e.key==='+'||e.key==='=')M.zoom(1.33)
+  if(e.key==='-')M.zoom(.75)
+  if(e.key==='/'){e.preventDefault();query.focus()}
+ })
+ mode()
+}
+try{
+ const raw=await load(()=>$('progress').value++)
+ const M=createMap(raw,config,()=>{$('progress').value=7;$('loading').hidden=true},fail)
+ bind(M)
+}catch(e){fail(e)}

@@ -1,0 +1,9 @@
+numpy
+scipy
+rasterio
+pyproj
+shapely>=2.0
+requests
+py_straight_skeleton
+pillow
+networkx

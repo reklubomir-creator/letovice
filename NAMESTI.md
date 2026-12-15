@@ -1,0 +1,19 @@
+# Masarykovo náměstí v Letovicích
+
+Doporučený bod stromu je **49.546759° N, 16.573949° E** na východním okraji severozápadního travnatého ostrůvku. Jde o výpočet polohy projektovaného základu, s odhadem nejistoty 1–2 m. Skutečné osazení v prosinci 2026 nikdo v terénu nezaměřil v rámci této práce. Dřevěný betlém je podle fotografie u západní hrany stejného trávníku. Odhad je **49.546760° N, 16.573833° E**. Jeho polohu lze sezónně změnit.
+
+Radnice s delší zadní přístavbou k jihu je OSM way 113989407. Severní průčelí má šířku zhruba 31 metrů. Těžiště domu s přístavbou je dále od náměstí, než je střed průčelí, pro přiblížení je vhodnější adresní bod 49.546460° N, 16.573975° E. Před radnicí už není průjezd a parkoviště zakreslené v OSM 360974610 a 636800033. Náměstí je vydlážděná pěší plocha a příjezd je podél severní hrany. Západní okraj je nábřeží s lávkou přes Svitavu, na východě plocha s vodními tryskami a přechod přes silnici. Výšková kóta u stromu je podle podkladu zhruba 329,6 m n. m.
+
+## Postup
+
+1. Odečet značky pro osazení vánočního stromu v plánu IO13/02 z 03/2022, zhotoveném pro veřejnou zakázku města Letovice.
+2. Afinní transformace do Ortofota ČR na 26 párech shodných bodů, zejména rohy trávníků, lavičky a stromy. Výsledek na podkladu s měřítkem 15 px/m vychází na pixel [545,369] při středu výřezu [600,300] odpovídajícím 16.5740° E a 49.5468° N. Průměrná absolutní odchylka na použitých orientačních bodech je přibližně 0,25 m na osu. Větší nejistotu způsobuje rozdíl návrhu a skutečného provedení.
+3. Porovnání polohy na reálné fotografii z titulní stránky Letovického zpravodaje. Strom má světlé řetězy, stříbrné a světle modré koule a bílou svítící hvězdu.
+
+## Zdroje
+
+- [Město Letovice, zakázka na rekonstrukci II. etapy](https://stavebnionline.cz/Profily/profil.asp?Typ=2&ID=202&IDZak=12366), příloha č. 6 Projektová dokumentace včetně VV, IO13_MOBILIAR/IO13_02_SITUACE.pdf, Ing. arch. Jana Kašťánková. Ověřený bod základu. Výkres se nešíří.
+- [Ortofoto ČR © ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ručně překreslené a zjednodušené prvky do WGS84. V data/square.json je pořadí [zeměpisná délka, zeměpisná šířka].
+- [Letovický zpravodaj, leden 2025, titulní strana](https://www.mksletovice.cz/file/3555157#page=1). Fotografie stromu a betléma. Další [zimní fotografie, strana 4](https://www.moravskykras.eu/wp-content/uploads/2024/12/DMO_noviny_11_2024_A4_FINAL_nahled.pdf#page=4).
+- [Sebranice, 18. listopadu 2026](https://www.sebranice.eu/obecni-urad/novinky/573-vanocni-strom-v-letovicich). Letošní vánoční smrk pochází ze Sebranic.
+- [ČT24 o odstranění parkování před radnicí](https://ct24.ceskatelevize.cz/clanek/regiony/masarykovo-namesti-v-letovicich-prochazi-rekonstrukci-dostane-novou-dlazbu-zelen-i-vodni-prvek-6614).

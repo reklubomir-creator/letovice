@@ -1,0 +1,49 @@
+# Historie Vánočních Letovic
+
+## 1.3.0 · 15. 12. 2026
+
+Kachny u mostu přes Svitavu na Masarykově náměstí. Hejna sama vzlétají, krouží a přistávají. Klepnutí na plovoucí kachnu zvedne její skupinku. Počet a pohyb jsou ilustrativní.
+
+## 1.2.1 · 15. 12. 2026
+
+Zakrytí silničních vozidel zahrnuje i oba navazující náspy u České.
+
+## 1.2.0 · 15. 12. 2026
+
+- Železniční most nad II/365 mezi Českou a náměstím. Postupné zakrývání silničních vozidel pod mostem.
+- Průběžná izometrická projekce při otáčení dvěma prsty. Stejná osa a výškový profil pro podvozky i koleje. Čísla linek na boku vozů.
+- Úprava povrchu silnic podle půdorysů. Přidáno 31 názvů okolních sídel a hledání podle názvu.
+- Přehled oblohy s odkazem na Flightradar24 a podporou veřejných poloh ADS-B.
+
+## 1.1.0 · 15. 12. 2026
+
+- Oprava půdorysů a viditelnosti fasád a střech podle hloubky. Nový komín Tylexu, čtyři výlohy, přechody, zastávky a mobiliář.
+- Otáčení dvěma prsty, uložení úhlu do odkazu, přepínače ulic a částí města.
+- Průjezdní trasy aut, odhad intenzit, místní kalendář IDS JMK, průjezd vlaků obloukem a karty vozidel.
+- Počasí Open-Meteo a volitelné vánoční sněžení.
+- Odebrána hra s dárky. Připraven skrytý kalendář s navigací k domu a fotografií.
+
+## 1.0.0 · 15. 12. 2026
+
+První veřejné vydání po testech. Samostatný archiv zdrojů, dat, testů a sestavení. Připravené nasazení z GitHub Actions. Stav repozitáře, DNS a certifikátu se ověřuje samostatně.
+
+- Sdílený odkaz na adresu znovu otevře kartu domu. Vyhledávání rozlišuje čísla v názvu ulice a evidenční čísla.
+- Při přesunu do vzdálené části města zůstane do překreslení vidět poslední celá mapa.
+- Opravené překrytí toku na hladině přehrady, přepínání pohybu, dotykové ovládání na šířku, poloha zámeckého dárku a klikání na věže a střechy.
+
+## 0.9.0 · 15. 12. 2026
+
+První veřejný náhled na samostatné adrese. Komprese dat, kreslení v samostatném vlákně s náhradním postupem, výběr detailu podle přiblížení. Oprava opakovaného dekódování terénu.
+
+## Vývojové milníky
+
+Čísla 0.2.0 až 0.8.0 označují části společného vývoje. Samostatné balíčky těchto verzí nebyly vydány.
+
+- **0.8.0** přidává Vánoční poklad Letovic, 24 dárků, nápovědy, závěrečnou oslavu a uložení postupu.
+- **0.7.0** umožňuje hledat adresy, otevírat karty míst, přepínat názvy, otáčet mapu, sdílet výřez a skrýt ovládání.
+- **0.6.0** rozhýbává vlaky, auta, chodce, vločky, odlesky, kouř a světla. Mění osvětlení podle polohy slunce v Letovicích.
+- **0.5.0** přidává zasněžené střechy, osvětlení, strom, betlém, sněhuláky a stánky.
+- **0.4.0** rozlišuje dominanty podle fotografií. Popis předloh obsahuje ARCHITEKTURA.md.
+- **0.3.0** staví prostorové budovy z půdorysů. Doplňuje střechy, okna, komíny, nábřeží, překlenutí toků a zeleň.
+- **0.2.0** zavádí uložený výřez OSM, reliéf DMR 5G, adresy a aktualizaci pěší plochy.
+- **0.1.0** je výchozí dodaný prototyp. Nová verze zachovává námět a název, datové zpracování a vykreslování vznikly znovu.

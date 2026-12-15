@@ -1,2 +1,77 @@
-# letovice
-Vánoční Letovice – interaktivní izometrická mapa města
+# Vánoční Letovice
+
+Naše město v kouzlu Vánoc · verze 1.3.0
+
+Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
+
+## Spuštění a kontrola
+
+Pro sestavení stačí Node.js 22 s npm a Python 3.10 nebo novější. Python při sestavení vytváří archiv zdrojů pomocí standardní knihovny. V systému Windows má být Python dostupný pod příkazem python.
+
+```sh
+npm test
+npm run build
+python3 -m http.server 8080 --directory dist --bind 127.0.0.1
+```
+
+Otevřete http://127.0.0.1:8080/ přes HTTP. Modulové skripty a načítání lokálních dat vyžadují webový server. Složka dist je výstup a při novém sestavení se nahradí.
+
+Pro verzi s leteckým radarem spusťte `npm run hosted` a pro místní náhled `npm run dev` s Node 24. Serverová část v dist/server/index.js používá statické soubory v dist/client. Dotaz /api/obloha načítá výhradně okolí Letovic z [adsb.lol](https://www.adsb.lol/) pod ODbL 1.0. Hlášení se obnovují při otevřeném panelu přibližně po 30 sekundách. Při výpadku, překročení limitu nebo při čistě statickém nasazení zůstává odkaz na Flightradar24. Radar neslouží k navigaci.
+
+## Nasazení
+
+Veřejný web má [vlastní adresu hostingu](https://vanocni-letovice.lyricalearth.chatgpt.site/). Pro letovice.lubarek.cz je nutné dokončit ověření DNS a HTTPS u aktivního hostingu. Projekt sám DNS nezapisuje.
+
+Soubor `.github/workflows/pages.yml` spouští testy, sestavení a nasazení na GitHub Pages z větve main. V novém veřejném repozitáři vyberte v Settings → Pages jako zdroj GitHub Actions. V případě potřeby spusťte workflow ručně v Actions. Projekt podporuje i adresu pod cestou /letovice/.
+
+Pro první nahrání z rozbaleného archivu lze použít `node tools/github.mjs` s nainstalovaným Gitem a GitHub CLI přihlášeným na reklubomir-creator s oprávněním k repozitářům, workflows a Pages. Skript vytvoří veřejný reklubomir-creator/letovice, nahraje vybrané soubory a požádá o Pages. Pokud už cíl existuje nebo se existence nedá ověřit, zápis se neprovede. Po přerušení po založení repozitáře zkontrolujte poslední dokončený krok, aby nedošlo k přepsání dřívější práce. Skript nemění nastavení vlastní domény. Při použití GitHub Pages jako druhého hostingu stránka na původní adrese nebude automaticky přebírat změny z GitHubu.
+
+## Ovládání
+
+Táhněte myší či prstem, použijte kolečko nebo dva prsty. Fungují i šipky, plus, minus a Home. Lomítko otevře hledání a Escape zavře nabídku. Klikněte na kompas pro čtvrtotáčku, na strom pro zasněžení nebo na dům pro jeho kartu, je-li známá adresa. Najít lze i „Masarykovo nam. 19“, „9. kvetna 725/51“ a „Kochov 1“. Sdílení uloží souřadnice, měřítko a otočení do fragmentu URL. Pokud prohlížeč nepovolí celou obrazovku, aplikace skryje ovládací prvky.
+
+Dvěma prsty lze mapu plynule otáčet a měnit měřítko. Nabídka Nastavení mapy obsahuje zvlášť názvy ulic a částí města i přehled spojů. Klepněte na autobus nebo kterýkoliv vůz vlaku pro podrobnosti.
+
+## Adventní okna
+
+Dokud je pole windows v src/advent.js prázdné, kalendář je skrytý. Po souhlasu s publikací adresy a snímku vložte fotografii bez EXIF do src/okna a do pole přidejte objekt s číslem day od 1 do 24, přesnou adresou address, případně částí obce part podle vyhledávače, názvem souboru photo a popisem alt. Fotografie mohou být JPG, PNG nebo WebP. Každý zveřejněný soubor bude také ve zdrojovém archivu. Neobsazené dny jsou neaktivní.
+
+## Doprava a počasí
+
+[Zpracované ulice](ULICE.md) obsahují automatickou kontrolu dostupných značek OSM. Směrový graf používá jednosměrky. Autobusy mezi zastávkami přednostně využívají úseky relací dané linky. GTFS neobsahuje přesné tvary tras, včetně nájezdů k hranici. Koleje vycházejí ze dvou průběžných linií OSM. Každý vůz používá polohu obou podvozků. Chybí dispečerské informace, výluky mimo import, řazení, skutečné oběhy a GPS. Pohyb mezi časovými body se interpoluje. Fotograficky přesné polepy ani skutečné vypravení nejsou zaručeny. Před začátkem a po ukončení místního spoje je vložen ilustrační přejezd od hranice či k hranici výřezu. Při opakovaném průjezdu přes hranici se sleduje souvislá část trasy obsluhující Letovice.
+
+Před spuštěním mobility.py stáhněte [GTFS IDS JMK](https://kordis-jmk.cz/gtfs/gtfs.zip) do gtfs.zip. Import zohledňuje výjimky kalendáře. Data před skončením platnosti znovu sestavte s aktuálním výřezem. Po expiraci se spoje neopakují. Regresní test s konkrétním spojem je vázán na původní období. Automobily jsou modelované podle třídy silnice, historického poměru intenzit, hodiny a dne v týdnu. Není simulováno úplné řízení křižovatek ani vzájemné vyhýbání.
+
+## Jak mapa vzniká
+
+- `src/geo.js` převádí WGS84 na místní metry a promítá je s výškou terénu. Svislá složka reliéfu je pro čitelnost zmenšená. Výšky v kartách jsou interpolované, zaokrouhlené v metrech Bpv.
+- `src/map.js` řídí ovládání a mezipaměť pohledu. `worker.js` vytváří snímky v OffscreenCanvas. Když funkce chybí, probíhá vykreslení na hlavním vlákně.
+- `src/render.js` skládá terén, povrchy, mosty a stavby. Barvy v `palette.js`, vegetaci a dekorace ve `winter.js` a jejich umístění v `ground.js` lze měnit bez nového importu. Další období budou vyžadovat i úpravu sněhu na střechách v `buildings.js` a počasí v `life.js`.
+- `src/places.js` obsahuje 26 míst a vazby na OSM. `src/app.js` obsluhuje nabídky a odkazy.
+- Pro aktualizaci verze změňte package.json a doplňte CHANGELOG.md. Sestavení vloží číslo do rozhraní i názvu archivu.
+
+## Data a licence
+
+Výřez zahrnuje správní území Letovic i okolí. Celkem 7 237 půdorysů, 6 394 vypočtených střešních sítí, 3 191 linií a 2 467 adresních bodů uvnitř obce. Adresní body se mohou lišit od aktuálního stavu. Záznamy se stejnou adresou mohou být na různých souřadnicích. Zeleň, vzhled střech, fasád, počet podlaží tam, kde chybí, a sezónní prvky jsou výtvarnou interpretací. Spoje používají plán IDS JMK. Ostatní silniční provoz je simulovaný. Mapa je určena k prohlížení.
+
+- [© přispěvatelé OpenStreetMap](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Odvozená databáze v data/city.json, data/search.json a data/trees.bin se poskytuje pod stejnou licencí. Formát popisuje src/sources.html a dekodér v src/geo.js. U stromů se sčítají rozdíly dvojic celočíselných souřadnic v metrech, int16 little-endian.
+- Upravený DMR 5G a Ortofoto ČR © ČÚZK, Zeměměřický úřad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Výškové mřížky data/valley.bin a data/relief.bin obsahují po řádcích rozdíly výšek v jednotkách 0,25 m, int16 little-endian. První sloupec je absolutní. Rozměry a počátky obsahuje tools/terrain.py. Pěší plocha náměstí je přepsána ručně v data/square.json. Zobrazení vynechává dva dřívější průjezdy a starou parkovou plochu OSM.
+- [Odhad stanoviště stromu](NAMESTI.md) vychází z projektu a fotografií. [Fotografické předlohy](ARCHITEKTURA.md) sloužily k návrhu vlastních modelů. Cizí fotografie nejsou součástí webu.
+
+## Volitelná aktualizace geodat
+
+Běžné nasazení pracuje s přiloženými daty. Pro přípravu nového výřezu použijte samostatnou pracovní kopii a prostředí s balíčky z tools/requirements.txt. Soubor tools/download.py popisuje původní jednorázový import. Pro opakovaný import používejte lokální výřez z regionální kopie OSM ve formátu XML v raw/osm-*.osm. Do raw/admin.osm patří úplná relace 441762, do raw/terrain.tif georeferencovaný výřez DMR podle parametrů v download.py. Nikdy nezveřejňujte surové soubory s metadaty uživatelů OSM.
+
+```sh
+python3 tools/prepare.py
+python3 tools/refine.py
+python3 tools/mobility.py gtfs.zip
+python3 tools/clearance.py
+python3 tools/terrain.py
+python3 tools/trees.py
+python3 tools/compare.py
+npm test
+npm run build
+```
+
+Při změně dat prověřte identifikátory budov, navazující úseky silnice, přiřazení adventních oken a shodu centra s nejnovějším ortofotem. Test compare.py porovnává výřez se zdrojem, neposuzuje přesnost zdroje vůči terénu.
