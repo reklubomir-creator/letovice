@@ -64,7 +64,8 @@ test('Vazby staveb a památek',()=>{
  assert.ok(data.buildings.length>=7000)
  for(const p of places)for(const id of p.ids){
   if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43]);else assert.ok(data.buildings.some(b=>b.id===id),p.name)
-  assert.equal(search.lookup(id,p.x,p.y,8).id,p.id)
+  const picked=search.lookup(id,p.x,p.y,8)
+  assert.ok(picked.id===p.id||picked.ids.includes(id)&&picked.name.includes(p.name),p.name)
  }
  assert.ok(data.buildings.filter(b=>b.roof.length).length>=6200)
 })
@@ -229,4 +230,14 @@ test('Bártova 78/2 – výslovná oprava chybné výšky budovy',()=>{
  assert.ok(b);assert.equal(b.l,6)
  assert.equal(special.get(b.id)[2],2);assert.equal(special.get(b.id)[3],7.2)
  const [xyz,faces]=bartovaRoof(b.rings[0]);assert.equal(xyz.length,b.rings[0].length*3);assert.ok(faces.length)
+})
+
+test('Školky, supermarkety, koupaliště a letiště lze vybrat a vyhledat',()=>{
+ for(const id of ['ms-tyrsova','ms-komenskeho','ms-capkova','ms-trebetinska','albert','penny','coop-albina','coop-prazska']){
+  const p=byId[id],b=data.buildings.find(b=>b.id===p.ids[0]);assert.ok(b);assert.ok(pointIn([p.x,p.y],b.rings[0]),id);assert.ok(search.lookup(b.id,p.x,p.y,8).name.includes(p.name),id)
+ }
+ assert.equal(search.lookup(null,byId.bazen.x,byId.bazen.y,5).id,'bazen')
+ assert.equal(search.lookup(null,byId.letiste.x,byId.letiste.y+100,2),undefined)
+ assert.equal(search.lookup(null,byId.letiste.x+34,byId.letiste.y+94,2).id,'letiste')
+ assert.equal(search.search('letiste')[0].id,'letiste')
 })
