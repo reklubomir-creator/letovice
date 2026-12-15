@@ -1,7 +1,7 @@
-import {terrain,camera,cityData,tree,clamp,pointIn,scopePoint} from './geo.js'
+import {terrain,camera,cityData,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {transportDetails} from './topology.js'
-// Each published data set has a unique directory, independent of browser/CDN caches.
+// Isolate restored datasets from cached releases with a smaller map extent.
 export const datasetUrl=(name,version=new URL(import.meta.url).searchParams.get('v'))=>
  './data/'+(version?encodeURIComponent(version)+'/':'')+name
 export const read=async(name,onload)=>{
@@ -69,7 +69,7 @@ export function createMap(raw,config,ready,fail){
   return roofAt(p)
  }
  function clampCam(){
-  let p=M.world(),[x,y]=data.scope?scopePoint(data.scope,p):[clamp(p[0],-5630,5300),clamp(p[1],-7540,3800)]
+  let p=M.world(),x=clamp(p[0],-5630,5300),y=clamp(p[1],-7540,3800)
   if(Math.abs(x-p[0])>.01||Math.abs(y-p[1])>.01)[M.u,M.v]=M.cam.proj(x,y)
  }
  M.turn=(q=M.q+1)=>{
@@ -82,7 +82,6 @@ export function createMap(raw,config,ready,fail){
  }
  M.turn(0)
  M.fly=(x,y,z=M.z,up=0,animate=true)=>{
-  ;[x,y]=scopePoint(data.scope,[x,y])
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
   z=clamp(z,.22,22)

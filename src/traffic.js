@@ -1,7 +1,7 @@
 import {alignment} from './rail.js'
 import {gateGeometry,crossingClosed} from './topology.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
-import {along,coords,distancePath,clamp,random,inScope} from './geo.js'
+import {along,coords,distancePath,clamp,random} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
  const [date,t]=prague.format(ms).split(' ')
@@ -129,14 +129,14 @@ export function movement(M,data,vehicle){
    if(!run.train){
     const key='bus:'+tripIds.get(run.trip)+':'+run.serviceDay
     enqueue(key,run.trip[4],l,t=>position({...run,t},l.len),run.t,5.2,18,(d,st)=>{
-     run.xy=along(l,d);if(!inScope(M.data.scope,run.xy))return;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
+     run.xy=along(l,d);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
      vehicle(M,l,d,1,1,false,true,true,run)
     })
     continue
    }
    const at=position(run,l.len)
    // If the front has crossed the map edge, locate the first remaining coach.
-   const focusAt=Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=l.len&&inScope(M.data.scope,along(l,d)))
+   const focusAt=at<=l.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=l.len)
    if(focusAt!=null&&focusAt>=0){run.xy=along(l,focusAt);run.focusUp=0;M.live.push(run)}
    const coaches=[]
    for(let j=count-1;j>=0;j--){const d=at-j*18;if(d<0||d>l.len)continue;const [x,y]=along(l,d);coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})}

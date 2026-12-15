@@ -1,20 +1,8 @@
 # Historie Vánočních Letovic
 
-## 1.7.3 · 15. 12. 2026
+## 1.7.4 · 15. 12. 2026 · Návrat k 1.6.3
 
-- Mapová data se načítají z adresáře s číslem verze, včetně komprimovaných souborů a jejich nekomprimované alternativy. Aktualizace tak nepřebírá starý katastrální výřez z cache. Správní území Letovic (20 katastrů) zůstává stejné jako ve verzi 1.7.2. Staré adresy jsou zachovány pro dříve otevřené klienty.
-
-## 1.7.2 · 15. 12. 2026
-
-- Mapa zahrnuje celé správní území města Letovice (RÚIAN 581917), tedy všech 20 jeho katastrálních území včetně místních částí. Sestavení ověřuje počet a příslušnost katastrů a spojuje jejich hranice. Samostatné okolní obce nejsou zahrnuty. Obnoven širší rozsah oddálení. Úpravy typologie staveb z 1.7.1 zůstávají zachovány.
-
-## 1.7.1 · 15. 12. 2026
-
-- Samostatný model bytových domů: 24 konkrétních objektů identifikovaných podle půdorysů, podlaží a adres v mapových datech; další objekty s typem apartments/dormitory. Ploché střechy u identifikovaných bloků, pravidelné fasádní moduly, vstupy, stylizované lodžie a tlumené barvy. Garáže mají nízké tělo, vrata na straně odhadnuté z okolních komunikací a bez obytných oken nebo komínů. Kůlny a hospodářské objekty bez obytných detailů. Obecné kaple a kostely už nepřebírají věže a průčelí letovických památek. Ruční korekce známých památek zachovány. Barvy, lodžie a orientace vrat jsou interpretace, nikoliv fotogrammetrické ověření.
-
-## 1.7.0 · 15. 12. 2026
-
-- Publikovaná mapa omezená na katastrální území Letovice (RÚIAN 680711, přibližně 7,78 km²). Sestavení ořezává zástavbu, komunikace, plochy, adresy a lesní vzorky podle hranice ČÚZK poskytované službou AOPK; regionální originály zůstávají v repozitáři. Doprava si ponechává úplné trasy pro výpočet polohy, ale zobrazuje pouze vozidla v katastru. Hledání, zkratky a posun kamery omezeny na katastr. Terén mimo hranici zůstává neutrálním pozadím. Sestavení vyžaduje Python Shapely a dostupnost veřejného zdroje hranice.
+- Obnoven celý zdrojový strom verze 1.6.3 z doby před ořezáváním mapy, včetně původních regionálních dat a podoby budov. Odstraněny všechny pozdější zásahy do rozsahu, kamery a typologie staveb. Jedinou technickou odlišností je nové číslo verze a samostatná adresa dat pro ochranu před starým výřezem v cache. Historie Git zůstává zachována.
 
 ## 1.6.3 · 15. 12. 2026
 
