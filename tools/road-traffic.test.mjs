@@ -57,7 +57,7 @@ test('Pražská: both separate carriageways leave the sidewalk clear',()=>{
   const l=lines.find(l=>l.id===id),route=match(distancePath(l.pts))
   for(let d=20;d<route.len-20;d+=3){
    const [x,y,dx,dy]=along(route,d),p=[x-2.5*dy,y+2.5*dx]
-   assert.equal(laneOffset(route,d),0)
+   if(Math.hypot(x-91.5,y+265.2)>28)assert.equal(laneOffset(route,d),0)
    assert.ok(clearance.inRoad([x,y]))
    assert.ok(!roadOverlap(roadPose(route,d,5.2,1.21),walkerBox(p,.48)))
   }
@@ -90,5 +90,30 @@ test('One vehicle waits before an obstructed corner and resumes',()=>{
  for(const degree of [45,55,60,70,80,90]){
   const t=degree*Math.PI/180
   checkPassing([[0,0],[30,0],[30+30*Math.cos(t),30*Math.sin(t)]],l=>l,[2.13,2.13])
+ }
+})
+
+import {transportDetails} from '../src/topology.js'
+import {coords} from '../src/geo.js'
+test('Pražská zebra retains two lanes through the fork on actual routes',()=>{
+ const city=cityData(JSON.parse(readFileSync(new URL('../data/city.json',import.meta.url))),{})
+ const match=laneMatcher(city.lines)
+ const z=transportDetails(city.lines,city.props).zebras.filter(p=>Math.hypot(p.x-91.5,p.y+265.2)<1)
+ assert.deepEqual(z.map(p=>p.w),[8])
+ const paths=JSON.parse(readFileSync(new URL('../data/traffic.json',import.meta.url))).paths
+ const directions=new Map()
+ for(const path of paths){
+  const pts=coords(path),i=pts.findIndex(([x,y])=>x===91.5&&y===-265.2)
+  if(i<1||!pts[i+1])continue
+  const sign=Math.sign(pts[i+1][1]-pts[i-1][1])
+  if(!directions.has(sign)){
+   const r=match(distancePath(pts))
+   directions.set(sign,(d,h)=>roadPose(r,r.d[i]+sign*d,h,1.25))
+  }
+ }
+ for(const h of [2.13,5.2,8.1])for(let d=-15;d<=40;d+=.5){
+  const a=directions.get(1)(d,8.1)
+  for(let j=-17;j<=17;j+=.5)
+   assert.ok(!roadOverlap(a,directions.get(-1)(d+j,h)),[h,d,j].join(','))
  }
 })

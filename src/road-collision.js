@@ -1,4 +1,4 @@
-import {along,clamp} from './geo.js'
+import {along,clamp,prazskaFork,forkRun} from './geo.js'
 // A separately mapped single lane already follows the centre of traffic.
 export function laneMatcher(lines=[]){
  const cells=new Map(),key=(x,y)=>Math.floor(x/24)+':'+Math.floor(y/24)
@@ -38,6 +38,13 @@ export function laneMatcher(lines=[]){
    if(last&&last[1]===lo)last[1]=hi
    else route.centered.push([lo,hi])
   }
+  for(const lane of route.lanes){
+   if(lane[2]!==0)continue
+   for(const at of lane.slice(0,2)){
+    const [x,y]=along(route,at)
+    if(Math.hypot(x-prazskaFork[0],y-prazskaFork[1])<.2)lane.fork=at
+   }
+  }
   return route
  }
 }
@@ -55,6 +62,9 @@ export function laneOffset(route,d){
  // the centreline itself diverges, so taper inside its first/last metres.
  const prev=lanes[lo-1]?.[2]??target,next=lanes[lo+1]?.[2]??target
  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)}
+ // Finish the lateral shift at 25 m, leaving clearance at the kerb.
+ const fork=lanes[lo].fork
+ if(fork!=null&&Math.abs(d-fork)<forkRun)return 2*Math.max(0,1-Math.abs(d-fork)/25)
  if(target===0)return Math.max(prev*smooth(1-(d-a)/16),next*smooth(1-(b-d)/16))
  return Math.min(target,prev?prev+(target-prev)*smooth((d-a)/20):target,
   next?next+(target-next)*smooth((b-d)/20):target)
@@ -69,7 +79,16 @@ export function roadPose(l,at,half,width=1){
  // endpoints. Limit the adjustment on hairpins and at turnarounds.
  const mx=(A[0]+B[0])/2-x,my=(A[1]+B[1])/2-y
  const k=at>=chord&&at+chord<=l.len&&d>chord?Math.min(.5,.75/(Math.hypot(mx,my)||1)):0
- return {x:x+mx*k-dy*offset,y:y+my*k+dx*offset,dx,dy,half,width}
+ const pose={x:x+mx*k-dy*offset,y:y+my*k+dx*offset,dx,dy,half,width}
+ // Long vehicles follow the corrected lane tangent across the fork.
+ if(Math.abs(x-prazskaFork[0])<20&&Math.abs(y-prazskaFork[1])<36&&
+    l.lanes?.some(lane=>Math.abs(at-lane.fork)<forkRun+chord)){
+  const a=laneOffset(l,at-chord),b=laneOffset(l,at+chord)
+  const vx=B[0]-B[3]*b-A[0]+A[3]*a,vy=B[1]+B[2]*b-A[1]-A[2]*a
+  const length=Math.hypot(vx,vy)
+  if(length>.01){pose.dx=vx/length;pose.dy=vy/length}
+ }
+ return pose
 }
 // Separating-axis test for two oriented ground-plane rectangles.
 export function roadOverlap(a,b,gap=.20){
@@ -142,3 +161,4 @@ export function collisionLimitedRoad(active,walkers=[]){
   index.put(v,pose(v,safe))
  }
 }
+

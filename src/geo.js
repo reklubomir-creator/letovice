@@ -49,6 +49,8 @@ export function bounds(pts){
  for(const [a,b] of pts){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}
  return [x,y,X,Y]
 }
+// Pražská: the two mapped axes diverge by 6.09 m over 41.7 m.
+export const prazskaFork=[91.5,-265.2],forkRun=27.4
 export function distancePath(pts){
  const d=[0]
  for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))
@@ -183,6 +185,13 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // Keep both lanes paved until their centre lines are four metres apart.
+ const trunk=lines.find(l=>l.id===1370663842)
+ if(trunk){
+  const [x,y]=prazskaFork,t=forkRun/Math.hypot(16.1,38.4)
+  const pts=[[x+16.1*t,y+38.4*t],...trunk.pts]
+  Object.assign(trunk,distancePath(pts),{b:bounds(pts)})
+ }
  // Pražská: taper the extra lane over the approach to PENNY.
  const approach=lines.find(l=>l.id===299638891)
  if(approach&&!approach.pavement&&approach.len>30){
@@ -220,7 +229,9 @@ export function cityData(city,sq){
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
  if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
- const props=(city.props||[]).filter(([k,x,y])=>!(k==='bus_stop'&&x>=-157&&x<-155&&y>-50&&y<-37))
+ // The source has a crossing for each direction at the same node.
+ const props=(city.props||[]).filter(([k,x,y,angle])=>
+  !(trunk&&k==='crossing'&&Math.hypot(x-prazskaFork[0],y-prazskaFork[1])<.2&&angle>0)&&!(k==='bus_stop'&&x>=-157&&x<-155&&y>-50&&y<-37))
  if(zones.some(z=>z.id===69728111)){
   for(const [n,x,y] of stands)props.push(['bus_stop',x,y,0,n])
   const bay=lines.find(l=>l.id===1168439642)
@@ -247,3 +258,4 @@ export function pointIn([x,y],ps){
  }
  return a
 }
+
