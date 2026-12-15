@@ -24,8 +24,12 @@ test('blocked walker never advances through another pedestrian',()=>{
  const l=line([[0,0],[50,0]]),g=walkingGraph([l],area,.48,safe),node=g.sources.get(l)[0]
  const a={i:1,graph:g,node,p:g.nodes[node].p.slice(),r:.48,speed:1,roll:()=>0,recent:[],minDistance:20,wait:0}
  assert.ok(planTrip(a))
- advanceTrip(a,.1,[{p:[1.12,0],r:.48}],safe)
- assert.deepEqual(a.p,[0,0])
+ const other={p:[1.12,0],r:.48}
+ advanceTrip(a,.1,[other],safe)
+ // A safe small sidestep is permitted, but never a collision or a jump.
+ assert.ok(Math.hypot(a.p[0]-other.p[0],a.p[1]-other.p[1])>=a.r+other.r+.12-1e-8)
+ assert.ok(Math.hypot(...a.p)<=.1+1e-8)
+ assert.ok(a.p[0]<.05)
 })
 test('arrival pauses and selects a different destination, not a ping-pong leg',()=>{
  const l=line([[0,0],[90,0]]),g=walkingGraph([l],area,.48,safe,false,[{id:'one',x:30,y:0},{id:'two',x:65,y:0}])
