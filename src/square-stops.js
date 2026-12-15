@@ -3,7 +3,32 @@
 export const stands=[
  [1,-139.8,-14.2],[2,-152,-18.9],[3,-163.8,-23.45],[4,-175.6,-28],[5,-167.6,-51.7]
 ]
-export const number=n=>String(n).padStart(2,'0')
+
+// Terminal IDs are offset by 100 to avoid collisions with the square.
+export const terminalStands=[
+ [101,-215.14,-1139.93],[102,-205.16,-1157.14],[103,-195.55,-1173.88],
+ [104,-208.77,-1128.36],[105,-199.11,-1144.35],[106,-189.91,-1161.03],
+ [107,-221.2,-1153.1],[108,-211.58,-1170.15],[109,-202.38,-1185.93],
+ [110,-225,-1123],[111,-221,-1100],[112,-220.81,-1083.37]
+]
+// Current GTFS stop suffixes differ from public platform numbers.
+// Match the actual scheduled line and direction instead of assuming suffix=platform.
+export function terminalStandOf(id,line,dest=''){
+ const m=/^U12736Z(\d+)$/.exec(id);if(!m)return;
+ const z=Number(m[1]);
+ if(z>=50||/^[SR]/.test(line))return;
+ if(line==='277')return 101;
+ if(line==='254')return z===11?107:102;
+ if(line==='255')return 103;
+ if(line==='271')return z===13?104:111;
+ if(line==='273')return 105;
+ if(line==='276')return 106;
+ if(line==='274')return 108;
+ if(line==='275')return 109;
+ if(line==='272')return 112;
+}
+
+export const number=n=>String(n>=100?n-100:n).padStart(2,'0')
 const groups={1:1,2:1,9:1,15:2,8:2,13:3,14:3,16:4,17:4,11:5,12:5,3:5,4:5,5:5,6:5,7:5,18:5,19:5}
 export function standOf(id){
  const match=/^U12707Z(\d+)$/.exec(id)
@@ -14,7 +39,7 @@ export function departures(data,stand,day,sec){
  if(day<start||day>=Date.parse(data.end)/86400000)return null
  for(const [line,num,dest,calendar,,,,marks,,last] of data.services){
   for(const [i,[id,,time]] of marks.entries()){
-   if(standOf(id)!==stand||last&&i===marks.length-1||dest==='Letovice, náměstí')continue
+   if((stand>=100?terminalStandOf(id,line,dest):standOf(id))!==stand||last&&i===marks.length-1||stand<100&&dest==='Letovice, náměstí')continue
    for(let delta=-1;delta<=1;delta++){
     const wait=delta*86400+time-sec
     if(wait<0||wait>=86400||data.days[calendar][day-start+delta]!=='1')continue
