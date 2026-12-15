@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.22 · 15. 12. 2026
+
+- Chodci mají průchozí úseky a odstupy v metrech, kočárky širší rezervu; při střetu čekají nebo se otočí.
+- Stánky, stromy, lavičky, lampy a další prvky náměstí se používají jako překážky. Překrytí za statickými objekty je konzervativní, nikoli přesná pixelová maska.
+
 ## 1.7.21 · 15. 12. 2026
 
 - Krátké štítové stěny paneláků bez oken, včetně mapovaných domů; zachovány známé vstupy a okna na dlouhých stěnách.
