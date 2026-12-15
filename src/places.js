@@ -1,6 +1,6 @@
 import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
- ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi radnicí a řekou najdeš také sochu T. G. Masaryka.','strom trhy betlém jarmark centrum'],
+ ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi stromem a cestou u řeky stojí otevřený betlém s dřevěnými postavami otočenými k radnici.','strom trhy betlém centrum'],
  ['zamek','Zámek Letovice',73,386,7,8,[282549739,282983784,1193193124,1193193125],'Nad údolím Svitavy','Obytná křídla zámku obklopují nádvoří. U nižšího dvora hledej válcovou věž s cimbuřím. Otoč mapu kompasem a uvidíš ji z druhé strany.','hrad zamecky areal'],
  ['kostel','Farní kostel sv. Prokopa',261,-138,9,13,[283440785],'Nad Podkostelním náměstím','Gotický kostel s pozdějšími barokními úpravami, hranolovou věží, opěrnými pilíři a krytým schodištěm z města.','svaty prokop fara'],
  ['vlak','Vlakové nádraží',-231,-1043,6,6,[273611448],'Nádražní 256/9','Stanici Letovice najdeš severně od centra. Koleje vedou údolím Svitavy směrem k Brnu a České Třebové. Jízdy na mapě jsou animované.','zeleznicni stanice vlaky nadrazi'],

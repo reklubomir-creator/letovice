@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {distancePath} from '../src/geo.js'
-import {pedestrianClearance,marketStalls,clearWalkSegments,walkerRadius,roomFor,stepWalker} from '../src/pedestrian-space.js'
+import {pedestrianClearance,clearWalkSegments,walkerRadius,roomFor,stepWalker} from '../src/pedestrian-space.js'
 test('market props, mapped trees and buildings reserve real ground',()=>{
- const c=pedestrianClearance({square:{square:[],trees:[[10,10]],benches:[],beds:[]},buildings:[{rings:[[[0,0],[4,0],[4,4],[0,4]]]}]})
- assert.equal(c.safe(marketStalls[0],.48),false)
+ const c=pedestrianClearance({square:{square:[],nativityApprox:[-37.5,-9.6],trees:[[10,10]],benches:[],beds:[]},buildings:[{rings:[[[0,0],[4,0],[4,4],[0,4]]]}]})
+ assert.equal(c.safe([-49,-10],.48),true)
+ assert.equal(c.safe([-37.5,-9.6],.48),false)
  assert.equal(c.safe([10,10],.48),false)
  assert.equal(c.safe([2,2],.48),false)
  assert.equal(c.safe([20,20],.48),true)

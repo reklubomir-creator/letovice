@@ -123,7 +123,12 @@ export function cityData(city,sq){
  })
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
- lines.push({id:-113989789,k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
+ // One continuous paved surface. The centreline remains for routing only.
+ const forecourt=[[109.9,118.6],[128.6,123.7],[127.6,127.2],[123.9,126.1],
+  [123.1,126.2],[122.5,126.8],[118.9,138.3],[118.8,139.5],[119.1,140.5],
+  [119.9,141.4],[121.1,141.9],[123.2,142.1],[124,143.37],[107.1,148.2],
+  [98.6,147.9],[99.1,146],[100.8,145.5],[101.7,144.5],[105.5,130.9]]
+ lines.push({id:-113989789,pavement:[[forecourt]],k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
  // East access from the street to the rear drill yard.
  const yard=[[143.1,136.8],[144.1,131.4],[147.8,117],[148.3,112],[146.2,108.2],[141,105.6],[130.4,102.8]]
  lines.push({id:-113989790,k:'service',name:'',bridge:0,w:3.7,b:bounds(yard),...distancePath(yard)})
@@ -141,6 +146,7 @@ export function cityData(city,sq){
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
+ if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
  return {buildings,zones,lines,square,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
 }
 export function viewBounds(cam,u,v,w,h,d=45){

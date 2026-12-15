@@ -132,38 +132,87 @@ export function wreath(a,x,y,r){
  a.poly([[x-r*.66,y-r*1.44],[x+r*.69,y-r*.75],[x+r*.67,y-r*1.43],[x-r*.66,y-r*.79]],'#e7152e')
 }
 
-// Real world geometry: front is +v; back and sides never face the viewer artificially.
-export function worldHut(a,X,Y,w,bearing,beth=false,shade=0){
- const {point,poly,line,spark,P,s,cam}=a,co=Math.cos(bearing),si=Math.sin(bearing)
- const p=(u,v,h=0)=>point(X+co*u-si*v,Y+si*u+co*v,h)
- const W=w*.47,D=w*.34,H=w*.43,R=w*.67
- const corners=[[-W,-D],[W,-D],[W,D],[-W,D]]
- const depth=(u,v)=>{const [x,y]=p(u,v);return y}
- const faces=[]
+// +Y is south. The carved faces look towards the town hall.
+export function nativity(a,X,Y){
+ const {point,poly,line,s,cam,P,spark}=a,base=cam.height(X,Y)
+ const p=(x,y,z=0)=>point(X+x,Y+y,z,base)
+ const wood='#895231',light='#c18b56',cream='#eee1c8',dark='#462e27'
+ const beam=(A,B,w,col=wood)=>line([p(...A),p(...B)],col,w*s)
+ const draw=(pts,col)=>poly(pts.map(q=>p(...q)),col)
+ const objects=[],put=(x,y,fn)=>objects.push({depth:-cam.S*x+cam.C*y,fn})
+ const rng=random(2612)
+ draw([[-1.85,-1.85],[1.85,-1.85],[1.85,1.85],[-1.85,1.85]],'#b69966')
+ if(s>2)for(let i=0;i<95;i++){
+  const x=rng()*3.4-1.7,y=rng()*3.4-1.7
+  beam([x,y],[x+rng()*.3-.15,y+rng()*.3-.15],.045,i%2?'#ead095':'#917047')
+ }
+ const corners=[[-1.9,-1.9],[1.9,-1.9],[1.9,1.9],[-1.9,1.9]]
  for(let i=0;i<4;i++){
-  const A=corners[i],B=corners[(i+1)%4],u=(A[0]+B[0])/2,v=(A[1]+B[1])/2
-  if(depth(u,v)<depth(0,0)-.01)continue
-  faces.push({d:depth(u,v),draw:()=>{
-   poly([p(...A,0),p(...B,0),p(...B,H),p(...A,H)],i===2?'#9c633e':'#65442e',P.ink,.14*s)
-   if(i===2){
-    poly([p(-W*.83,D,.25*H),p(W*.83,D,.25*H),p(W*.83,D,.88*H),p(-W*.83,D,.88*H)],beth?'#594b3d':'#f0bc72')
-    if(!beth)poly([p(-W,D,.12*H),p(W,D,.12*H),p(W,D,.4*H),p(-W,D,.4*H)],'#85502f')
-    for(let j=0;j<(beth?3:1);j++){
-     const u=(j-(beth?1:0))*W*.52,[x,y]=p(u,D+.04,H*.57)
-     a.ellipse(x,y-.13*s,.17*s,.20*s,'#f3d0a6');a.box(x-.20*s,y,.4*s,.44*s,['#64849a','#b64737','#e9d8bd'][j])
-    }
-    for(let j=0;j<6;j++){const [x,y]=p(-W+2*W*j/5,D,H+.03);spark(x,y,.10*s,'#dcf6ff',false)}
+  const A=corners[i],B=corners[(i+1)%4]
+  put(...A,()=>beam([...A,0],[...A,2.7],.16,light))
+  if(i===2)continue
+  const q=(t,h)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,h]
+  put(...q(.5,0).slice(0,2),()=>{
+   for(let j=1;j<16;j++)beam(q(j/16,.08),q(j/16,.67),.11,light)
+   for(const h of [.14,.58])beam(q(0,h),q(1,h),.085)
+  })
+ }
+ // Faceted wooden solids, back faces hidden at every camera angle.
+ function solid(x,y,levels,color){
+  const ring=([z,w,d])=>Array.from({length:10},(_,i)=>[x+w*Math.cos(i*.62831853),y+d*Math.sin(i*.62831853),z])
+  let bottom=ring(levels[0])
+  for(const level of levels.slice(1)){
+   const top=ring(level)
+   for(let i=0;i<10;i++){
+    const j=(i+1)%10
+    if(p(...bottom[i])[0]>p(...bottom[j])[0])draw([bottom[i],bottom[j],top[j],top[i]],mix(color,dark,(i%4)*.1))
    }
-   for(const U of [A,B])line([p(...U,0),p(...U,H)],'#6b482d',.13*s)
-  }})
+   bottom=top
+  }
+  draw(bottom,color)
  }
- faces.sort((a,b)=>a.d-b.d).forEach(f=>f.draw())
- for(const side of [-1,1]){
-  const v=side*(D+.14)
-  if(depth(0,v)>=depth(0,0)-.01)poly([p(-W-.15,v,H),p(W+.15,v,H),p(W+.15,0,R),p(-W-.15,0,R)],side===1?'#e4e6e5':'#c3cad0',P.ink,.12*s)
+ function figure(x,y,mary){
+  put(x,y,()=>{
+   const h=mary?1.32:1.55
+   solid(x,y,[[.05,.34,.26],[.84,.28,.24],[h-.14,.35,.26],[h,.23,.21]],mary?'#af7046':'#935636')
+   solid(x,y,[[h-.15,.27,.25],[h+.25,.29,.26],[h+.45,.19,.19],[h+.5,.08,.08]],mary?cream:'#945934')
+   if(cam.C>0){
+    const face=(u,z,d=.266)=>[x+u,y+d,z]
+    for(const k of [-1,1])beam(face(.22*k,.1),face(.18*k,h),.064,cream)
+    solid(x,y+.21,[[h,.12,.07],[h+.22,.19,.11],[h+.34,.12,.07]],'#dda673')
+    for(const k of [-1,1])beam(face(k*.077,h+.2,.32),face(k*.077,h+.22,.32),.041,dark)
+    if(!mary)draw([face(-.18,h+.1,.33),face(.18,h+.1,.33),face(.13,h-.08,.33),face(0,h-.2,.33),face(-.14,h-.1,.33)],dark)
+    else for(const k of [-1,1]){
+     beam(face(.23*k,.78),face(.04*k,.92,.35),.12,cream)
+     beam(face(.04*k,.9,.35),face(0,1.12,.34),.085,light)
+    }
+   }
+  })
  }
- for(const side of [-1,1])if(depth(side*W,0)>=depth(0,0)-.01)poly([p(side*(W+.15),-D-.14,H),p(side*(W+.15),D+.14,H),p(side*(W+.15),0,R)],'#77523c',P.ink,.1*s)
- if(beth){const [x,y]=p(0,D,R);spark(x,y,.24*s,'#e6faff',false)}
+ figure(-.78,.22,false);figure(.68,.24,true)
+ put(0,1.06,()=>{
+  for(const y of [.65,1.45])for(const k of [-1,1])beam([-.27*k,y,.04],[.27*k,y,.43],.08)
+  draw([[-.31,.53,.42],[.31,.53,.42],[.31,1.56,.42],[-.31,1.56,.42]],dark)
+  for(const k of [-1,1])beam([k*.31,.53,.43],[k*.31,1.56,.43],.09,light)
+  solid(0,.68,[[.43,.13,.13],[.56,.15,.15],[.65,.08,.08]],light)
+  solid(0,1.16,[[.43,.27,.37],[.57,.23,.32]],'#faf7eb')
+ })
+ put(1.09,1,()=>{
+  solid(1.09,1,[[.06,.17,.27],[.43,.23,.38],[.61,.14,.26]],wood)
+  solid(1.09,1.38,[[.09,.1,.11],[.31,.16,.17],[.44,.11,.11]],light)
+ })
+ objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.fn())
+ for(let i=0;i<4;i++){
+  const A=corners[i],B=corners[(i+1)%4]
+  beam([...A,2.68],[...B,2.68],.15,wood)
+ }
+ for(const k of [-1,1]){
+  const x=k*2.15
+  if(p(x,0,2.72)[1]>p(0,0,3.55)[1])poly([p(x,-2.14,2.72),p(x,2.14,2.72),p(0,2.14,3.55),p(0,-2.14,3.55)],mix('#465063',P.snow,k>0?.48:.68),dark,.08*s)
+  const v=cam.C>0?2.14:-2.14
+  beam([x,v,2.72],[0,v,3.55],.13,light)
+ }
+ if(cam.C>0)for(let i=-6;i<=6;i++)spark(...p(i*.29,1.9,2.59),s*.065,'#ffe7a4',false)
 }
 export function decoratedCone(a,X,Y,seed){
  const {point,poly,ellipse,line,s}=a,r=random(seed),[x,y]=point(X,Y),H=2.1*s,W=.53*s

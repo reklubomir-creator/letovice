@@ -2,7 +2,7 @@ import {laneOffset} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
-import {pedestrianClearance,walkerRadius,roomFor,marketStalls} from './pedestrian-space.js'
+import {pedestrianClearance,walkerRadius,roomFor} from './pedestrian-space.js'
 import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
 import {buildingEntrances} from './pedestrian-entrances.js'
 import {coach} from './rail.js'
@@ -316,7 +316,6 @@ export function animate(M){
  ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
  const network=[...roads.walk,...festiveWalks]
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
-  .concat(marketStalls.map(([x,y],i)=>({id:'stall'+i,x,y,reach:12})))
  const graphAt=(p,r,accessible)=>{
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
   if(!graphs.has(key)){

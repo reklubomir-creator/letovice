@@ -1,8 +1,8 @@
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp} from './geo.js'
-import {spruce,deciduous,lamp,snowman,worldHut,decoratedCone,garland} from './winter.js'
-import {marketStalls,marketLamps,marketSnowmen,marketPines,marketStatue,marketCones,marketBearing} from './pedestrian-space.js'
+import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
+import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
@@ -59,7 +59,6 @@ export function ground(a,data,trees){
  if(intersects(a.bounds,[99,73,155,151])){
   // Wide apron against the neighbouring wall, with a triangular lawn to the east.
   const pad=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
-  pad([[109.9,118.6],[128.6,123.7],[127.6,127.2],[123,126],[119.6,138.9],[121,144.3],[104.2,148],[105.5,130.9]],P.road)
   pad([[127.6,127.2],[138.6,130.4],[141.4,130.6],[140.2,134.8],[123,138],[121.1,136.6],[124,126.2]],mix(P.park,P.snow,.32))
   pad([[130.2,102],[133.6,91.8],[149.8,96.3],[146.8,109],[143.6,113.4],[132.4,110.2],[127.6,111]],mix(P.road,P.pave,.42))
   pad([[114,96.9],[119,80],[135,84],[130.2,102]],P.park)
@@ -187,6 +186,11 @@ export function ground(a,data,trees){
      c.moveTo(...proj(ring[0]))
      for(let i=1;i<ring.length;i++)c.lineTo(...proj(ring[i]))
      c.closePath()
+    }
+    if(l.id===-113989789){
+     if(pass===0){c.lineWidth=.25*s;c.strokeStyle=P.stone;c.stroke()}
+     else{c.fillStyle=P.road;c.fill()}
+     continue
     }
     if(pass===0){c.strokeStyle=P.edge;c.lineWidth=.34*s;c.stroke()}
     else{
@@ -410,11 +414,8 @@ export function ground(a,data,trees){
  }
  if(s>.45){
   const on=([X,Y],fn)=>{const [x,y]=point(X,Y);add(y,()=>fn(x,y));shadow(x,y,2.4*s,1.2*s)}
-  for(let [X,Y,n] of marketStalls){
-   on([X,Y],(x,y)=>{glow(x,y,5*s,'#ffbf63',.5);worldHut(a,X,Y,5.25,marketBearing,false,n)})
-  }
   for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p))on(p,(x,y)=>lamp(a,x,y,4.8*s))
-  on(sq.nativityApprox,()=>worldHut(a,...sq.nativityApprox,5.95,marketBearing,true))
+  on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
   for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
   for(let p of marketSnowmen)on(p,(x,y)=>snowman(a,x,y,2.65*s))
   on(marketStatue,(x,y)=>{box(x-.81*s,y-s*2,s*1.62,2*s,P.stone);box(x-s,y-s*2.15,s*2,.3*s,P.snow);box(x-.45*s,y-s*3.9,.9*s,s*1.8,P.spruce);ellipse(x,y-4.1*s,.37*s,.44*s,P.spruce)})
