@@ -82,13 +82,13 @@ export function createMap(raw,config,ready,fail){
   ;[x,y]=scopePoint(data.scope,[x,y])
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
-  z=clamp(z,data.scope? .42:.22,22)
+  z=clamp(z,.22,22)
   if(animate&&config.motion&&dist<Math.max(1.1*M.w,950))tween={start:performance.now(),u,v,z,from:[M.u,M.v,M.z]}
   else {tween=null;M.u=u;M.v=v;M.z=z;clampCam()}
   dirty=true
  }
  M.zoom=(by,x=M.w/2,y=M.h/2)=>{
-  let old=M.z,z=clamp(old*by,data.scope ? .42 : .22,22)
+  let old=M.z,z=clamp(old*by,.22,22)
   M.u+=(x-M.w/2)*(1/old-1/z);M.v+=(y-M.h/2)*(1/old-1/z)
   M.z=z;tween=null;clampCam();dirty=true
  }
@@ -233,7 +233,7 @@ export function createMap(raw,config,ready,fail){
    if(g[2]>8&&drag[2]>8){
     const focus=anchor.point
     const da=Math.atan2(Math.sin(g[3]-anchor.angle),Math.cos(g[3]-anchor.angle))
-    M.z=clamp(anchor.z*g[2]/Math.max(8,anchor.span),data.scope ? .42 : .22,22)
+    M.z=clamp(anchor.z*g[2]/Math.max(8,anchor.span),.22,22)
     if(shifting||Math.abs(da)>.024){shifting=true;M.turn(anchor.q-da*2/Math.PI)}
     const [u,v]=M.cam.proj(...focus)
     M.u=u-(g[0]-M.w/2)/M.z;M.v=v-(g[1]-M.h/2)/M.z

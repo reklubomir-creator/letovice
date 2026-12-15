@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.2 · 15. 12. 2026
+
+- Mapa zahrnuje celé správní území města Letovice (RÚIAN 581917), tedy všech 20 jeho katastrálních území včetně místních částí. Sestavení ověřuje počet a příslušnost katastrů a spojuje jejich hranice. Samostatné okolní obce nejsou zahrnuty. Obnoven širší rozsah oddálení. Úpravy typologie staveb z 1.7.1 zůstávají zachovány.
+
 ## 1.7.1 · 15. 12. 2026
 
 - Samostatný model bytových domů: 24 konkrétních objektů identifikovaných podle půdorysů, podlaží a adres v mapových datech; další objekty s typem apartments/dormitory. Ploché střechy u identifikovaných bloků, pravidelné fasádní moduly, vstupy, stylizované lodžie a tlumené barvy. Garáže mají nízké tělo, vrata na straně odhadnuté z okolních komunikací a bez obytných oken nebo komínů. Kůlny a hospodářské objekty bez obytných detailů. Obecné kaple a kostely už nepřebírají věže a průčelí letovických památek. Ruční korekce známých památek zachovány. Barvy, lodžie a orientace vrat jsou interpretace, nikoliv fotogrammetrické ověření.

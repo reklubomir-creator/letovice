@@ -1,4 +1,4 @@
-"""Publish only cadastral territory Letovice (RUIAN code 680711).
+"""Publish the entire municipality of Letovice (RUIAN municipality code 581917).
 Original regional data remain intact for future edits and timetable chainage.
 Uses the public CUZK boundary layer distributed by AOPK."""
 import json, math, sys, time, urllib.parse, urllib.request
@@ -11,23 +11,28 @@ from shapely.prepared import prep
 
 root=Path(sys.argv[1])
 url='https://gis.nature.cz/arcgis/rest/services/Aplikace/SpravCleneni/MapServer/2/query'
-params=dict(where='KOD_KU=680711',outFields='KOD_KU,NAZEV_KU',returnGeometry='true',outSR=4326,f='geojson')
+municipality=581917
+params=dict(where=f'KOD_LAU2={municipality}',outFields='KOD_KU,NAZEV_KU,KOD_LAU2',returnGeometry='true',outSR=4326,f='geojson')
 def download():
  for attempt in range(3):
   try:
    req=urllib.request.Request(url+'?'+urllib.parse.urlencode(params),headers={'User-Agent':'VanocniLetovice/1.7 (public cadastral boundary)'})
    with urllib.request.urlopen(req,timeout=30) as res: result=json.load(res)
    features=result.get('features',[])
-   if len(features)!=1 or int(features[0]['properties']['KOD_KU'])!=680711:raise ValueError('Unexpected cadastral feature')
-   return shape(features[0]['geometry'])
+   codes={int(f['properties']['KOD_KU']) for f in features}
+   groups={int(f['properties']['KOD_LAU2']) for f in features}
+   if len(features)!=20 or len(codes)!=20 or 680711 not in codes or groups!={municipality}:
+    raise ValueError('Incomplete municipality coverage: '+str(sorted(codes)))
+   print('Municipality cadastral areas:',', '.join(sorted(f['properties']['NAZEV_KU'] for f in features)),flush=True)
+   return S.union_all([shape(f['geometry']).buffer(0) for f in features])
   except Exception as e:
    print('Boundary request:',e,flush=True)
    if attempt==2:raise
    time.sleep(2)
 def local(x,y,z=None):return ((x-16.574317)*72360,(49.546680-y)*111230)
 boundary=transform(local,download()).buffer(0).simplify(.35,preserve_topology=True)
-assert 7_000_000<boundary.area<8_600_000 and boundary.covers(Point(0,0)),boundary.area
-print('Katastr 680711:',boundary.area/1e6,'km2',boundary.bounds,flush=True)
+assert 48_000_000<boundary.area<60_000_000 and boundary.covers(Point(0,0)),boundary.area
+print('Letovice municipality 581917:',boundary.area/1e6,'km2',boundary.bounds,flush=True)
 prepared=prep(boundary)
 def in_scope(x,y):return prepared.covers(Point(x,y))
 def parts(g,kind):
