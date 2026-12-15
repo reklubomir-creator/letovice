@@ -25,6 +25,7 @@ export const places=[
  ['elim','ELIM – Fabrika',-25,-210.6,10,5,[113989948],'Českobratrská 1160/3c','V zachované části bývalého Bytexu působí nezisková organizace ELIM Letovice a volnočasové aktivity pro děti a mládež.','elim fabrika klub'],
  ['prazska-truck','Odstavné parkoviště kamionů a autobusů',-111,-1552,9,0,[],'Pražská','Kamiony a autobusy stojí převážně po obvodu zpevněné plochy, s volným středem pro manévrování.','kamiony autobusy parking'],
  ['shell-prazska','Shell – Pražská 84b',-115.6,-1798.2,15,4,[260571535],'Pražská 1050/84b','Čerpací stanice Shell s otevřeným žlutočerveným přístřeškem, prodejnou a mycím boxem.','shell benzinka cerpaci stanice palivo'],
+ ['prazska-wash','Bezkontaktní myčka',58,-1393,15,3,[],'Pražská · naproti 558/85','Dvouboxová bezkontaktní myčka s červenými sloupy a světlým přístřeškem. Poloha a rozměry jsou orientační podle dodané fotografie.','mycka automycka bezkontaktni wash'],
  ['prazska-fuel','Samoobslužná čerpací stanice',-60.5,-1520.5,12,4,[],'Pražská','Otevřený přístřešek s modrým lemem, červenými sloupy a samoobslužnými stojany.','cerpacka benzinka palivo'],
  ['parking-nadrazni','Parkoviště u Nádražní 8',-158.5,-226,12,0,[],'Nádražní · vedle č. 204/8','Malé parkoviště u Nádražní ulice. Rozměry a značení jsou v mapě orientační.','parkoviste nadrazni'],
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
