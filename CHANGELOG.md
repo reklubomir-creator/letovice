@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.23 · 15. 12. 2026
+
+- Čtyři kolmé řady u autobusového nádraží podle dodaných ortofot z 30. 7. 2024; odstavná plocha s autobusy je orientační.
+- Sídliště večer a v noci téměř plné, nádraží zaplněné zejména přes den. Obsazenost je simulace.
+- Kolize chodců v celé mapě, včetně lesní vrstvy, zdí, pouličního mobiliáře a odstavených vozidel; zachován průchod pod školou.
+
 ## 1.7.22 · 15. 12. 2026
 
 - Chodci mají průchozí úseky a odstupy v metrech, kočárky širší rezervu; při střetu čekají nebo se otočí.
