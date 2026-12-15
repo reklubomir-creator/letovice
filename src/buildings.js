@@ -3,6 +3,7 @@ import {buildingProfile,roofGeometry} from './building-types.js'
 import {UP,clamp,random,intersects,pointIn} from './geo.js'
 import {mix} from './palette.js'
 import {garland,wreath} from './winter.js'
+import {clockHands} from './clock-time.js'
 const plaster=['#e6b486','#f4e3bf','#ec9992','#f9ce87','#d1d9ca','#bbadaf','#fae2cf','#dfafa1','#f5d69c','#d29c7b','#9abcbf','#efd4b1']
 const tiles=['#ad5144','#bc543f','#8b4744','#98403d','#ad5144','#75505b','#555169','#8a4550']
 const shops={
@@ -42,7 +43,10 @@ function clock(a,x,y,R){
  const {ellipse,line,P}=a
  ellipse(x,y,R,R,P.dark);ellipse(x,y,.86*R,.86*R,'#fff6c2')
  for(let j=0;j<12;j++)ellipse(x+Math.sin(j*.5236)*R*.7,y+Math.cos(j*.5236)*R*.7,.075*R,.075*R,P.ink)
- line([[x-.4*R,y-.22*R],[x,y],[x+.26*R,y-.54*R]],P.ink,R*.146)
+ const {short,long}=clockHands(a.clockMinute)
+ line([[x+short[0]*R,y-short[1]*R],[x,y]],P.ink,R*.15)
+ line([[x,y],[x+long[0]*R,y-long[1]*R]],P.ink,R*.10)
+ ellipse(x,y,.075*R,.075*R,P.ink)
 }
 function spire(a,x,y,s,kind){
  const {P,poly,line,box,ellipse,spark}=a
@@ -511,7 +515,9 @@ function towerMesh(a,b){
      const t=n*Math.PI/6
      line([dial(.64*Math.sin(t),.64*Math.cos(t)),dial(.77*Math.sin(t),.77*Math.cos(t))],P.ink,.065*s)
     }
-    line([dial(-.4,.22),dial(0,0),dial(.26,.54)],P.ink,.085*s)
+    const {short,long}=clockHands(a.clockMinute)
+    line([dial(...short),dial(0,0)],P.ink,.10*s)
+    line([dial(0,0),dial(...long)],P.ink,.065*s)
    }
   })
  }
