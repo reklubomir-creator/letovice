@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.3.4 · 15. 12. 2026
+
+- Aktualizace regresního testu vyhledávání podle nových názvů obou kostelů.
+
 ## 1.3.3 · 15. 12. 2026
 
 - Odstranění podtitulu z názvu aplikace.
