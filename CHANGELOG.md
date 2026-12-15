@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.7 · 15. 12. 2026
+
+- Konkrétní oprava 11 dříve nerozpoznaných čtyřpodlažních bytových bloků na Albína Krejčího (795–797), Družstevní (865–867), Komenského (846, 868, 889, 892) a J. Haška (781), podle adres a údajů z registru RÚIAN. Plochá střecha je vynucena před výpočtem střešních ploch; původní sedlová geometrie se nepoužije. Tři nižší bytové domy mají doplněný počet podlaží a zachovávají původní tvar střechy. U všech garáží plochá střecha, navíc 10 neoznačených boxů přiřazeno podle sousedství a shodných půdorysů. Zdroj podlaží: veřejné výpisy RÚIAN (Peníze.cz, Kurzy.cz, CleanWhale); tvar střech a garážové kandidáty je nutné vizuálně ověřit. Rozsah mapy beze změny. Regresní testy na konkrétních OSM identifikátorech.
+
 ## 1.7.6 · 15. 12. 2026
 
 - Vylepšené panelové domy: rozlišení deskových a kompaktních vyšších bloků podle skutečného půdorysu a evidované výšky v podlažích, více vstupních sekcí na dlouhých fasádách, svislé schodišťové pásy, rytmus lodžií, jednodušší štítové stěny, sokl a lem ploché střechy. Fasádní detaily jsou stylizované, nikoli ověřené fotografie každého domu. Mapa a její původní rozsah beze změny.

@@ -1,5 +1,5 @@
 import {makeDepth} from './depth.js'
-import {buildingProfile} from './building-types.js'
+import {buildingProfile,roofGeometry} from './building-types.js'
 import {UP,clamp,random,intersects,pointIn} from './geo.js'
 import {mix} from './palette.js'
 import {garland,wreath} from './winter.js'
@@ -529,7 +529,7 @@ function surfaces(a,b){
    f.key3d=zbuf.face(b.id,[[...A,zh],[...B,zh],[B[0],B[1]-wall,zh+wall],[A[0],A[1]-wall,zh+wall]])
   }
  }
- if(!b.roofData.length||s<.64){
+ if(b.profile?.flat||!b.roofData.length||s<.64){
   b.flat=rings.map(r=>r.map(([x,y])=>point(x,y,H,base)))
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
@@ -556,7 +556,7 @@ function drawRoof(a,b){
   for(let j=0;j<rings.length;j++){
    let ps=b.flat[j]
    poly(ps,j===0?P.snow:P.shade,roof,Math.min(2,s*.32))
-   if(j===0&&kind==='apartments'){
+   if(j===0&&(kind==='apartments'||kind==='garage')){
     // Flat roofs have a perimeter coping; no pitched roof or decorative chimneys.
     line([...ps,ps[0]],mix(roof,P.ink,.28),Math.max(.7,s*.36))
     if(s>1.1)line([...ps,ps[0]],mix(P.snow,roof,.36),Math.max(.45,s*.15))
@@ -749,7 +749,7 @@ export function buildings(a,city){
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'||profile?.flat?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
