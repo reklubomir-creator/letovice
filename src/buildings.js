@@ -1,4 +1,5 @@
 import {makeDepth} from './depth.js'
+import {buildingProfile} from './building-types.js'
 import {UP,clamp,random,intersects,pointIn} from './geo.js'
 import {mix} from './palette.js'
 import {garland,wreath} from './winter.js'
@@ -137,6 +138,73 @@ function facade(a,b,f){
    box(X-signW/2,-h+.85*s,signW,signH,brand[0])
    c.fillStyle=brand[1];c.font='bold '+Math.max(3,.83*s)+'px sans-serif';c.textAlign='center';c.fillText(brand[2],X,-h+1.63*s,signW*.88)
    if(kind==='penny')for(let j of [-1,1])box(X+j*W*.55-.13*s,-2.7*s,.26*s,2.7*s,brand[0])
+  }
+  c.restore();return
+ }
+ if(kind==='garage'||kind==='utility'){
+  box(0,-.26*s,L,.26*s,mix(shaded,P.stone,.52))
+  box(0,-h,L,.18*s,mix(shaded,P.ink,.4))
+  if(kind==='garage'&&b.doorEdges?.has(f.j)){
+   const n=Math.max(1,Math.round(len/3.15)),pitch=L/n
+   for(let j=0;j<n;j++){
+    const W=Math.min(pitch*.86,2.65*s),X=pitch*(j+.5),Hh=Math.min(h*.83,2.08*s*UP),left=X-W/2
+    const colors=['#65716e','#7c827c','#8b7765','#777c84','#a19b8b']
+    const door=mix(colors[Math.abs(b.id+j)%colors.length],P.shadow,.2+.22*a.t)
+    box(left-.11*s,-Hh-.12*s,W+.22*s,Hh+.12*s,mix(shaded,P.ink,.52))
+    box(left,-Hh,W,Hh,door)
+    if(s>1.3){
+     for(let k=1;k<5;k++)box(left,-Hh+Hh*k/5,W,.065*s,mix(door,P.ink,.4))
+     box(X-.045*s,-Hh,.09*s,Hh,mix(door,P.ink,.48))
+     box(X+.13*s,-Hh*.37,.24*s,.08*s,P.dark)
+    }
+   }
+  }else if(kind==='utility'&&f.len>=3&&f.j===0){
+   const W=Math.min(L*.5,1.7*s)
+   box((L-W)/2,-Math.min(h*.75,1.9*s),W,Math.min(h*.75,1.9*s),P.bark)
+  }
+  c.restore();return
+ }
+ if(kind==='apartments'){
+  const hw=h/levels,n=Math.max(1,Math.round(len/3.15)),pitch=L/n
+  const concrete=mix(shaded,P.stone,.38),accent=mix(shaded,'#818f91',.36)
+  box(0,-h,L,.25*s,concrete)
+  box(0,-.43*s,L,.43*s,concrete)
+  const slab=(b.id%3===0?2:3)
+  for(let j=0;j<n;j++){
+   const X=pitch*(j+.5),balcony=len>=11&&n>=3&&j%slab===slab-1
+   const entrance=len>=7&&j===Math.floor(n/2)
+   if(balcony)box(X-pitch*.46,-h+.28*s,pitch*.92,h-.7*s,accent)
+   for(let k=0;k<levels;k++){
+    const top=-hw*(k+.78),hi=hw*.52,W=Math.min(pitch*.67,1.75*s),left=X-W/2
+    const lit=rng()<(.15+.40*a.t)
+    if(k===0&&entrance){
+     const dw=Math.min(pitch*.75,1.6*s)
+     box(X-dw/2,-hw*.82,dw,hw*.82,mix(P.dark,concrete,.22))
+     if(s>1){box(X-dw*.42,-hw*.73,dw*.84,hw*.43,mix(P.water,P.ink,.48));box(X-.055*s,-hw*.8,.11*s,hw*.8,concrete)}
+     continue
+    }
+    box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
+    box(left,top,W,hi,lit?P.gold:mix(P.water,P.ink,.62))
+    if(s>1.2)box(X-.055*s,top,.11*s,hi,concrete)
+    if(balcony&&k>0){
+     const bw=Math.min(pitch*.89,2.75*s),base=top+hi+.07*s
+     box(X-bw/2,base-hw*.32,bw,hw*.32,mix(accent,P.ink,.23))
+     if(s>1.15)for(let q=1;q<4;q++)box(X-bw/2+bw*q/4,base-hw*.30,.055*s,hw*.29,concrete)
+     box(X-bw/2-.08*s,base,bw+.16*s,.16*s,concrete)
+     box(X-bw/2-.08*s,base-.035*s,bw+.16*s,.065*s,P.snow)
+    }
+   }
+   if(s>1.5&&j>0)box(j*pitch,-h+.3*s,.045*s,h-.8*s,mix(shaded,P.ink,.15))
+  }
+  if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.05*s,mix(shaded,P.ink,.15))
+  c.restore();return
+ }
+ if(kind==='small-sacred'){
+  box(0,-.35*s,L,.35*s,mix(shaded,P.stone,.45))
+  const n=Math.max(1,Math.floor(len/3.4)),pitch=L/n
+  for(let j=0;j<n;j++){
+   const X=pitch*(j+.5),door=f.j===0&&j===Math.floor(n/2),W=Math.min(pitch*.58,(door?1.05:.7)*s),bottom=door?0:-h*.35,top=bottom-Math.min(h*.55,(door?1.9:1.1)*s*UP)
+   poly([[X-W/2,bottom],[X-W/2,top+W*.45],[X,top],[X+W/2,top+W*.45],[X+W/2,bottom]],door?P.bark:P.dark)
   }
   c.restore();return
  }
@@ -515,7 +583,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&kind!=='church'&&kind!=='chapel'&&kind!=='town'){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['church','chapel','town','garage','utility','apartments','small-sacred'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -524,7 +592,7 @@ function drawRoof(a,b){
    }
    })
   }
-  if(s>1.05&&kind!=='church'&&kind!=='chapel'){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -656,13 +724,13 @@ export function buildings(a,city){
   }
   if(id===FORTNA_ID){fortna(a,b);continue}
   const rng=random(Math.imul(166561,id)),spec=special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
-  let outbuilding=['barn','shed','garage','hut'].includes(k)
-  let levels=spec?.[2]||l||(outbuilding?1:(centre||size>23?2:1))
-  let H=spec?.[3]||(outbuilding?3.2:levels*3.23+.72)
-  let color=spec?.[0]||plaster[Math.floor(rng()*plaster.length)]
-  let roof=mix(spec?.[1]||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
-  const kind=spec?.[4]||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  const profile=spec?null:(b.profile||buildingProfile(b))
+  let levels=spec?.[2]||profile?.levels||l||(centre||size>23?2:1)
+  let H=spec?.[3]||profile?.H||(levels*3.23+.72)
+  let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
+  let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
+  const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
+  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'||profile?.flat?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue

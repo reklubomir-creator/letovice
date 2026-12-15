@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.5 · 15. 12. 2026
+
+- Původní neoříznutá regionální mapa a kamera z verze 1.6.3, současně zachovány úpravy staveb z verze 1.7.1: identifikované bytové domy, garáže, hospodářské objekty a drobné sakrální stavby. Obnovena původní data bez katastrálního filtru a bez závislosti sestavení na stahování hranice. Verze dat brání načtení starého oříznutého výřezu z cache.
+
 ## 1.7.4 · 15. 12. 2026 · Návrat k 1.6.3
 
 - Obnoven celý zdrojový strom verze 1.6.3 z doby před ořezáváním mapy, včetně původních regionálních dat a podoby budov. Odstraněny všechny pozdější zásahy do rozsahu, kamery a typologie staveb. Jedinou technickou odlišností je nové číslo verze a samostatná adresa dat pro ochranu před starým výřezem v cache. Historie Git zůstává zachována.
