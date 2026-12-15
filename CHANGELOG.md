@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.1 · 15. 12. 2026
+
+- Oprava Bártovy dle OSM ID 113988425, nízká střecha a regresní test. Věže ve společném hloubkovém vykreslení; verzování modulů proti staré cache.
+
 ## 1.5.0 · 15. 12. 2026
 
 - Prostorové věže kostelů a korekce výšky domu Bártova 78/2 podle fotografií.
