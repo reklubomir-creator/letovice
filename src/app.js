@@ -3,6 +3,7 @@ import {calendar,windows} from './advent.js'
 import {hm} from './traffic.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
+import {futureProjects,futureById,futureHit} from './future.js'
 const $=id=>document.getElementById(id)
 for(let e of document.querySelectorAll('[data-px]'))e.innerHTML=pixel(e.dataset.px)
 for(let e of document.querySelectorAll('[data-icon]')){e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)}
@@ -11,7 +12,7 @@ import {makeSearch,places,byId} from './places.js'
 import {animate} from './life.js'
 import {weather} from './weather.js'
 import {tree,wgs,geo,clamp} from './geo.js'
-const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real'}
+const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real',future:false}
 const times={auto:'Podle času v Letovicích',den:'Den',vecer:'Soumrak',noc:'Noc'}
 try{
  const cfg=JSON.parse(localStorage.getItem('vl.options.1.1')||'{}')
@@ -23,6 +24,8 @@ function bind(M){
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false
+ const futureLayer=$('futureLayer'),futureToggle=$('futureToggle')
+ const futureMarkers=futureProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
  function element(tag,parent,txt,cls){
   let e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e
  }
@@ -56,7 +59,44 @@ function bind(M){
  const para=t=>element('p',panel,t),small=t=>element('small',panel,t)
  aircraftPanel(M,{open,close,element,panel,active:()=>type==='air'})
  weather(M,{open,close,para,small,action,icon,panel,mode,active:()=>type==='sky'})
+ function syncFuture(){
+  futureToggle.textContent=config.future?'Vize':'2026'
+  futureToggle.title=config.future?'Budoucnost – přepnout na současnost':'Současnost 2026 – přepnout na budoucnost'
+  futureToggle.setAttribute('aria-label',futureToggle.title)
+  futureToggle.setAttribute('aria-pressed',String(config.future))
+  if(!config.future)futureLayer.hidden=true
+ }
+ function setFuture(active){
+  close();done();config.future=!!active;futureLayer.hidden=true;mode()
+ }
+ function drawFutureMarkers(){
+  futureLayer.hidden=!config.future||M.waiting||!M.view?.spec.future
+  if(futureLayer.hidden)return
+  const used=[]
+  for(const [p,b] of futureMarkers){
+   const [x,y]=M.screen(p.x,p.y,p.up)
+   const show=x>60&&x<M.w-60&&y>95&&y<M.h-95&&!used.some(([u,v])=>Math.abs(u-x)<120&&Math.abs(v-y)<34)
+   b.hidden=!show
+   if(show){used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'}
+  }
+ }
+ function futureInfo(p){
+  open('place',p.name,p.sub);clicked=p;M.pin=p
+  para(p.text)
+  for(const [label,url] of p.links){const s=small('');const a=element('a',s,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+  action('Přiblížit',()=>{M.fly(p.x,p.y,p.z,p.up);M.pin=p},'plus')
+  action('Všechny projekty',futureList)
+  action('Sdílet',share,'share');M.update()
+ }
+ function futureList(){
+  if(!config.future)setFuture(true)
+  open('future','Letovice budoucnosti','Studie, připravované stavby a záměry')
+  para('Nejde o předpověď konkrétního roku. Modelované objekty jsou orientační, ostatní projekty mají informační značku.')
+  for(const p of futureProjects){const b=element('button',panel,p.name,'row');element('small',b,p.sub);b.onclick=()=>{M.fly(p.x,p.y,p.z,p.up);futureInfo(p)}}
+  action('Zpět do současnosti',()=>{setFuture(false);toast('Současnost 2026')},null,true)
+ }
  function mode(){
+  syncFuture()
   $('light').innerHTML=icon(M.t>.49?'moon':'sun')
   $('snow').setAttribute('aria-pressed',config.snow)
   M.refreshWeather?.()
@@ -125,6 +165,8 @@ function bind(M){
   open('settings','Nastavení mapy')
   if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar
   element('button',panel,'Vlaky a autobusy','row').onclick=connections
+  element('button',panel,'Letovice budoucnosti · projekty','row').onclick=futureList
+  if(config.future)element('button',panel,'Přepnout na současnost 2026','row').onclick=()=>setFuture(false)
   for(let [k,label] of [['labels','Názvy ulic'],['districts','Části města a okolní obce'],['snow','Srážky'],['motion','Pohyb a animace']]){
    const b=element('button',panel,label,'row')
    b.setAttribute('aria-pressed',config[k])
@@ -144,8 +186,8 @@ function bind(M){
  }
  function link(){
   const [lon,lat]=wgs(clicked?[clicked.x,clicked.y]:M.world())
-  const target=clicked?.id?'&misto='+clicked.id:clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
-  return location.origin+location.pathname+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target
+  const target=clicked?.kind==='future'?'&projekt='+clicked.id:clicked?.id?'&misto='+clicked.id:clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
+  return location.origin+location.pathname+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
  }
  async function share(){
   let url=link()
@@ -181,11 +223,14 @@ function bind(M){
   const h=new URLSearchParams(location.hash.slice(1)),p=(h.get('map')||'').split(',').map(Number)
   if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651)return
   const [x,y]=geo([p[1],p[0]])
+  if(h.has('era'))config.future=h.get('era')==='future'
+  const project=config.future&&Object.hasOwn(futureById,h.get('projekt'))?futureById[h.get('projekt')]:null
+  syncFuture()
   const address=h.get('adresa')
   const target=Object.hasOwn(byId,h.get('misto'))?byId[h.get('misto')]:address&&index.addrs.find(a=>[Math.round(a.x*10),Math.round(a.y*10)].join(',')===address)
   close()
   M.turn(p[3]%4)
-  if(target){
+  if(project){M.fly(project.x,project.y,p[2],project.up,false);futureInfo(project)}else if(target){
    M.fly(target.x,target.y,p[2],target.up||0,false)
    info(target,true)
   }else M.fly(x,y,p[2],0,false)
@@ -216,7 +261,7 @@ function bind(M){
   }
  }
  document.addEventListener('pointerdown',e=>{if(!finder.contains(e.target)&&!results.hidden)done()})
- M.onBeforeMove=()=>{block=!!type;close();done()}
+ M.onBeforeMove=()=>{block=!!type;futureLayer.hidden=true;close();done()}
  M.onMove=()=>{if(type==='place')close();M.pin=null;clicked=null}
  M.onTap=(x,y)=>{
   if(block||M.waiting){block=false;return}
@@ -229,12 +274,16 @@ function bind(M){
   const [u,v]=M.screen(...tree)
   if(M.z>2&&Math.abs(u-x)<M.z*4.9&&y<v+2&&y>v-M.z*21){M.blizzard();M.celebrate(x,y);info(byId.namesti);return}
   const [X,Y]=M.world(x,y)
-  let p=index.lookup(M.hit(x,y),X,Y,M.z)
+  const hit=M.hit(x,y)
+  const project=config.future&&futureHit(hit)
+  if(project){futureInfo(project);return}
+  let p=index.lookup(hit,X,Y,M.z)
   if(!p&&X>-63&&X<43&&Y>-18&&Y<17)p=byId.namesti
   if(p)info(p,true)
  }
  const shortcuts=[...document.querySelectorAll('[data-place]')]
  M.onDraw=()=>{
+  drawFutureMarkers()
 
   let [x,y]=M.world()
   for(let e of shortcuts){
@@ -248,6 +297,7 @@ function bind(M){
  $('zoomOut').onclick=()=>M.zoom(1/1.4)
  $('compass').onclick=()=>{M.turn();close()}
  $('settings').onclick=()=>type==='settings'?close():settings()
+ futureToggle.onclick=()=>{setFuture(!config.future);if(config.future)futureList();else toast('Současnost 2026')}
  $('about').onclick=()=>type==='about'?close():about()
  $('light').onclick=()=>type==='light'?close():light()
  $('snow').onclick=()=>{toggle('snow');toast(config.snow?'Srážky zapnuté':'Srážky vypnuté');if(type==='settings')settings()}

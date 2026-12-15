@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.6.0 · 15. 12. 2026 · Future Update
+
+- Přepínání současnosti a budoucnosti, samostatná renderovací vrstva, sdílené odkazy s režimem a sedm klikacích záměrů s původními zdroji. Kulturní centrum podle principů vítězné studie z roku 2021 je orientačně modelováno na části vyčištěných půdorysů Bytexu; ELIM zůstává. Komenského, lesopark, náměstí, hala, škola a lávka mají informační značky, nikoli neověřené půdorysy. Budoucí režim neznamená schválenou konečnou podobu ani konkrétní rok. Doprava i počasí využívají dosavadní data.
+
 ## 1.5.14 · 15. 12. 2026
 
 - Koupaliště: světle modrý otevřený tobogán s modrými sloupy, širší nástupní prostor, schody a lavičky podle veřejných fotografií. Bytex: místní korekce starých půdorysů po demolici, zachovaný ELIM, klikatelné informace o plánovaném kulturním domě. Nádražní 204/8: orientační malé parkoviště místo zastaralého objektu. Přesná geometrie demolice a parkoviště není geodeticky ověřena.

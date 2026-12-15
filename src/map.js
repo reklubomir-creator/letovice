@@ -98,7 +98,7 @@ export function createMap(raw,config,ready,fail){
   if(res.spec.preview){
    // A gesture frame has its own complete camera pose. Project moving objects
    // through the same pose and keep the latest touch target for the next job.
-   if(shifting&&M.w===res.spec.width&&M.h===res.spec.height){
+   if(shifting&&res.spec.future===!!config.future&&M.w===res.spec.width&&M.h===res.spec.height){
     const target={u:M.u,v:M.v,z:M.z,q:M.q,cam:M.cam,view:M.view}
     const k=res.spec.zoom/s
     Object.assign(M,{u,v,q,z:res.spec.zoom,cam:camera(height,q)})
@@ -112,7 +112,7 @@ export function createMap(raw,config,ready,fail){
    dirty=true
    return
   }
-  if(q!==M.q||t!==M.t||Math.abs(u-M.u)*s>w*.74||Math.abs(v-M.v)*s>h*.74){res.bitmap.close?.();dirty=true;return}
+  if(res.spec.future!==!!config.future||q!==M.q||t!==M.t||Math.abs(u-M.u)*s>w*.74||Math.abs(v-M.v)*s>h*.74){res.bitmap.close?.();dirty=true;return}
   prev?.bitmap?.close?.()
   prev=res
   prev.cells=new Map()
@@ -149,17 +149,18 @@ export function createMap(raw,config,ready,fail){
  function redraw(now){
   const {u,v,w,h,z,t,q,ratio}=M
   const S=prev?.spec
-  let need=!S||q!==S.q||t!==S.t
+  const future=!!config.future
+  let need=!S||q!==S.q||t!==S.t||future!==S.future
   // Retain the last complete view while a distant jump or rotation is rendering.
-  M.waiting=!!S&&(q!==S.q||Math.abs(S.u-u)*z>w*.76||Math.abs(S.v-v)*z>h*.76||z/S.s*S.w<w*.61)
+  M.waiting=!!S&&(future!==S.future||q!==S.q||Math.abs(S.u-u)*z>w*.76||Math.abs(S.v-v)*z>h*.76||z/S.s*S.w<w*.61)
   if(shifting&&S){
    // At most one frame in flight. Drop superseded requests, never warp a
    // baked view: walls remain vertical even at intermediate bearings.
    M.waiting=true
    if(!building&&!backup?.loading){
     const scale=ratio*Math.min(.87,940/Math.max(w,h))
-    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q}
-    if(!lastPreview||['q','u','v','s','w','h','t'].some(k=>lastPreview[k]!==spec[k])){
+    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future}
+    if(!lastPreview||['q','u','v','s','w','h','t','future'].some(k=>lastPreview[k]!==spec[k])){
      lastPreview=spec;building=true
      if(worker)worker.postMessage(spec)
      else try{backup(spec)}catch(e){fail(e)}
@@ -181,7 +182,7 @@ export function createMap(raw,config,ready,fail){
   }
   if(need&&!shifting&&!building&&!backup?.loading&&(!tween||!prev)&&(!prev||now-panTime>54||Math.abs(u-S.u)*z>w*.22||Math.abs(v-S.v)*z>h*.22)){
    building=true
-   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q}
+   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future}
    if(worker)worker.postMessage(spec)
    else try{backup(spec)}catch(e){fail(e)}
    setTimeout(()=>{if(building&&!shifting)busy.style.display='block'},190)

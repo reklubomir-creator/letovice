@@ -4,17 +4,19 @@ import {surface,artist,relief,finish} from './paint.js'
 import {ground} from './ground.js'
 import {buildings} from './buildings.js'
 import {camera,cityData,terrain} from './geo.js'
+import {withFuture} from './future.js'
 export function init({city,sq,reg,local,forest}){
  let trees=new Int16Array(forest.slice(0))
  for(let j=2;j<trees.length;j++)trees[j]+=trees[j-2]
  const data=cityData(city,sq),height=terrain(reg,local)
  data.transport=transportDetails(data.lines,data.props)
  fitRails(data.lines,data.tracks.map(track=>alignment(track,height)))
- return {data,trees,height}
+ return {data,futureData:withFuture(data),trees,height}
 }
 export function render(ctx,spec){
  const canvas=surface(spec.w,spec.h),a=artist(canvas,camera(ctx.height,spec.q),spec)
- relief(a);ground(a,ctx.data,ctx.trees);buildings(a,ctx.data)
+ const data=spec.future?ctx.futureData:ctx.data
+ relief(a);ground(a,data,ctx.trees);buildings(a,data)
  a.objects.sort((a,b)=>a.y-b.y)
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)

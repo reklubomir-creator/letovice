@@ -655,7 +655,7 @@ export function buildings(a,city){
    continue
   }
   if(id===FORTNA_ID){fortna(a,b);continue}
-  const rng=random(Math.imul(166561,id)),spec=special.get(id),centre=Math.abs(x)<160&&Math.abs(y)<82
+  const rng=random(Math.imul(166561,id)),spec=special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   let outbuilding=['barn','shed','garage','hut'].includes(k)
   let levels=spec?.[2]||l||(outbuilding?1:(centre||size>23?2:1))
   let H=spec?.[3]||(outbuilding?3.2:levels*3.23+.72)

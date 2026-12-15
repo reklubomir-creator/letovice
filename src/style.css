@@ -211,3 +211,18 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 .flight strong{display:block;color:#9cf4e4}
 @media(max-height:575px){#tools{align-items:flex-end}#tools div:nth-child(2){grid-template-columns:repeat(2,1fr)}}
 @media(min-height:576px) and (max-height:700px){#tools{top:53%;gap:6px}#tools button{height:38px}}
+
+/* Future mode is opt-in. The live map keeps the same traffic and weather. */
+#futureToggle{font-weight:750;font-size:.73rem;letter-spacing:.015em}
+#tools #futureToggle[aria-pressed=false]{color:#e6edf9}
+#tools #futureToggle[aria-pressed=true]{color:#ffd47d;background:#60482088}
+#futureLayer{position:absolute;inset:0;pointer-events:none}
+#futureLayer[hidden],.clean #futureLayer,.future-marker[hidden]{display:none!important}
+.future-marker{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;max-width:180px;padding:5px 9px;border-radius:8px;color:#fff4db;background:#182a46ed;border:1px solid #e8b966;font-size:.75rem;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #14253c80;cursor:pointer}
+.future-marker:after{content:'';position:absolute;top:100%;left:50%;border:5px solid transparent;border-top-color:#e8b966;margin-left:-5px}
+.future-marker.approved,.future-marker.contract{border-color:#85d7b6;color:#d9ffec}
+.future-marker.approved:after,.future-marker.contract:after{border-top-color:#85d7b6}
+.future-marker.intent{border-style:dashed;border-color:#b4c8eb}
+.future-marker.intent:after{border-top-color:#b4c8eb}
+#panel .row small{display:block;color:#b8c9e6;font-size:.72rem;margin-left:auto}
+@media(max-height:575px){#tools div:nth-child(2){grid-template-columns:repeat(2,1fr)}}
