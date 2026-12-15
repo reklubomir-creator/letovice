@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.9 · 15. 12. 2026
+
+- Spojení vrstev vodních toků a krátkých návazností komunikací, přechody podle osy vozovky, hrany nástupišť, ilustrativní závory na geometricky odvozených úrovňových přejezdech mimo mosty. Radar: CORS prostředník pro statický hosting, kontrola stáří dat a omezení dotazů; dostupnost externí služby není garantována.
+
 ## 1.5.8 · 15. 12. 2026
 
 - Hodiny klášterního kostela posunuty pod přesah střechy a promítnuty do roviny stěn věže; horní hrana oken mírně snížena kvůli odstupu od ciferníků.

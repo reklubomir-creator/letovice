@@ -26,6 +26,12 @@ jobs:
           curl -sS --max-time 20 -D /tmp/adsb-headers -o /tmp/adsb-body -H 'Origin: https://reklubomir-creator.github.io' 'https://api.adsb.lol/v2/point/49.5467/16.5743/15'
           cat /tmp/adsb-headers
           node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/adsb-body","utf8")); console.log({keys:Object.keys(d),now:d.now,aircraft:Array.isArray(d.ac)?d.ac.length:null})'
+      - name: Diagnostika veřejného CORS prostředníka
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 20 -D /tmp/proxy-headers -o /tmp/proxy-body -H 'Origin: https://reklubomir-creator.github.io' 'https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15'
+          cat /tmp/proxy-headers
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/proxy-body","utf8")); console.log({keys:Object.keys(d),now:d.now,aircraft:Array.isArray(d.ac)?d.ac.length:null}); if(!Array.isArray(d.ac))process.exit(1)'
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5

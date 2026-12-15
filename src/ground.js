@@ -64,6 +64,7 @@ export function ground(a,data,trees){
   return point(x-dy*side,y+dx*side)
  }
  const water=lines.filter(l=>['stream','river','canal'].includes(l.k))
+ const details=data.transport||{roadJoins:[],waterJoins:[],crossings:[],zebras:[]}
  // Waterway centrelines continue below reservoirs. Clip these channel strokes
  // to the land so that the surface is continuous even at the dam.
  const lakes=zones.filter(z=>z.k==='water')
@@ -76,10 +77,16 @@ export function ground(a,data,trees){
   }
   c.clip('evenodd')
  }
+ // Draw each bank/surface pass for the entire network before the next.
+ const waterLinks=details.waterJoins.filter(j=>intersects(a.bounds,j.bounds))
+ for(const [color,extra,factor] of [[P.snow,2.7,1],[P.edge,1.15,1],[P.ice,.5,1],[P.deep,0,1],[P.water,0,.81]]){
+  for(const l of water)line(l.path,color,(l.w*factor+extra)*s)
+  for(const j of waterLinks){
+   const W=Math.min(j.l.w,j.other.w)
+   line([proj(j.a),proj(j.b)],color,(W*factor+extra)*s)
+  }
+ }
  for(const l of water){
-  let W=l.w*s
-  line(l.path,P.snow,W+2.7*s);line(l.path,P.edge,W+1.15*s);line(l.path,P.ice,W+.5*s)
-  line(l.path,P.deep,W);line(l.path,P.water,W*.81)
   if(l.k!=='river'||s<.32)continue
   let r=random(l.id)
   for(let j=0;j<l.len;j+=Math.max(.7,1.8/s)){
@@ -118,7 +125,20 @@ export function ground(a,data,trees){
    }
    return
   }
-  if(k==='platform'&&s<.5)return
+  if(k==='platform'){
+   if(s<.5)return
+   if(pass===0){line(path,P.edge,W+.4*s);return}
+   const side=sign=>l.pts.map((_,i)=>at(l,l.d[i],sign*l.w*.5))
+   line(path,P.stone,W);line(path,mix(P.pave,P.snow,.32),W*.84)
+   if(s>.85){
+    for(const sign of [-1,1]){
+     line(side(sign),P.wall,.23*s)
+     line(l.pts.map((_,i)=>at(l,l.d[i],sign*l.w*.36)),'#d7bd76',.14*s)
+    }
+    for(let d=2;d<l.len-1;d+=3.8)line([at(l,d,-l.w*.3),at(l,d,l.w*.3)],P.shade+'65',.08*s)
+   }
+   return
+  }
   if(pass===0){
    if(l.bridge){c.lineCap='butt';line(path,P.dark,W+2.1*s)}
    line(path,rail?P.edge:walk?P.shade+'ba':P.snow,W+(walk?.5:2.1)*s)
@@ -163,17 +183,71 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- for(let bridge of [0,1])for(let pass of [0,1])for(let l of dry)if(l.bridge===bridge)road(l,pass)
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds))
+ const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ for(let bridge of [0,1]){
+  const list=dry.filter(l=>l.bridge===bridge)
+  const links=roadLinks.filter(j=>j.l.bridge===bridge&&(!foot.includes(j.l.k)||s>.34)&&(!foot.includes(j.other.k)||s>.34))
+  for(const l of list)road(l,0)
+  for(const j of links)line([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.48)*s)
+  for(const l of list.filter(l=>foot.includes(l.k)))road(l,1)
+  for(const l of list.filter(l=>!foot.includes(l.k)&&l.k!=='rail'))road(l,1)
+  for(const j of links){
+   const narrow=j.l.w<=j.other.w?j.l:j.other
+   const wide=narrow===j.l?j.other:j.l
+   const A=proj(j.a),B=proj(j.b),W=Math.min(j.l.w,j.other.w)
+   line([A,B],roadColor(narrow),W*s)
+   if(roadColor(wide)!==roadColor(narrow))line([proj(j.l===wide?j.a:j.b),proj(j.l===wide?j.a:j.b)],roadColor(wide),W*s*.8)
+  }
+  for(const l of list.filter(l=>l.k==='rail'))road(l,1)
+ }
  viaduct(a)
+ // Zebra bars are measured along the actual road axis and span its carriageway.
+ if(s>.85)for(const z of details.zebras){
+  if(!visible(...point(z.x,z.y),s*10))continue
+  const p=(u,v)=>point(z.x+u*Math.cos(z.angle)-v*Math.sin(z.angle),z.y+u*Math.sin(z.angle)+v*Math.cos(z.angle))
+  const half=Math.max(.7,z.w/2-.28),count=Math.max(2,Math.floor(half*2/.68))
+  for(let i=0;i<count;i++){
+   const v=-half+(i+.5)*2*half/count,hw=Math.min(.21,half/count*.7)
+   poly([p(-1.45,v-hw),p(1.45,v-hw),p(1.45,v+hw),p(-1.45,v+hw)],mix(P.snow,'#ffffff',.4))
+  }
+ }
+ // The level-crossing equipment is illustrative, not live railway signalling.
+ if(s>.65)for(const z of details.crossings){
+  if(!visible(...point(z.x,z.y),s*18))continue
+  const co=Math.cos(z.angle),si=Math.sin(z.angle)
+  const p=(u,v,h=0)=>point(z.x+u*co-v*si,z.y+u*si+v*co,h)
+  const spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
+  const length=spread+1.7
+  poly([p(-length,-z.w/2),p(length,-z.w/2),p(length,z.w/2),p(-length,z.w/2)],P.stone)
+  for(const l of dry.filter(l=>l.k==='rail'&&!l.bridge&&intersects(l.b,[z.x-18,z.y-18,z.x+18,z.y+18]))){
+   c.save();a.path([p(-length,-z.w/2),p(length,-z.w/2),p(length,z.w/2),p(-length,z.w/2)]);c.clip()
+   line(l.path,P.dark,l.w*s*.59);line(l.path,P.stone,l.w*s*.36);c.restore()
+  }
+  if(s<1)continue
+  for(const sign of [-1,1]){
+   const u=sign*(length+1.1),v=sign*(z.w/2+.6),origin=p(u,v)
+   add(origin[1],()=>{
+    const post=p(u,v,1.05),tip=p(u,v-sign*.62,3.8)
+    line([origin,post],P.ink,.38*s);line([origin,post],P.wall,.24*s)
+    line([post,tip],P.ink,.34*s)
+    for(let i=0;i<8;i++){
+     const a=i/8,b=(i+1)/8
+     line([[post[0]+(tip[0]-post[0])*a,post[1]+(tip[1]-post[1])*a],[post[0]+(tip[0]-post[0])*b,post[1]+(tip[1]-post[1])*b]],i%2?'#be3438':'#fff4e0',.23*s)
+    }
+    const pole=p(u+sign*.45,v,2.65)
+    line([p(u+sign*.45,v),pole],P.ink,.19*s)
+    box(pole[0]-.43*s,pole[1]-.22*s,.86*s,.48*s,P.dark)
+    ellipse(pole[0]-.21*s,pole[1],.13*s,.13*s,'#7a3335')
+    ellipse(pole[0]+.21*s,pole[1],.13*s,.13*s,'#7a3335')
+   })
+  }
+ }
  if(s>1)for(const [k,x,y,t]of data.props){
   let [u,v]=point(x,y)
   if(!visible(u,v,10*s))continue
-  if(k==='crossing'){
-   for(let j=-3;j<=3;j++){
-    const p=(a,b)=>point(x+a*Math.cos(t)-b*Math.sin(t),y+a*Math.sin(t)+b*Math.cos(t))
-    line([p(-1.6,j*.85),p(1.6,j*.85)],P.snow,.41*s)
-   }
-  }else add(v,()=>{
+  if(k==='crossing')continue
+  else add(v,()=>{
    if(k==='bus_stop'){
     box(u,v-3*s,.16*s,3*s,P.ink);box(u-.59*s,v-3.1*s,1.3*s,1.28*s,'#27579f')
     box(u-.4*s,v-2.95*s,.9*s,.72*s,'#fffada');box(u-.3*s,v-2.8*s,.7*s,.27*s,P.ink)

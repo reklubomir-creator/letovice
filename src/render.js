@@ -1,4 +1,5 @@
 import {alignment,fitRails} from './rail.js'
+import {transportDetails} from './topology.js'
 import {surface,artist,relief,finish} from './paint.js'
 import {ground} from './ground.js'
 import {buildings} from './buildings.js'
@@ -7,6 +8,7 @@ export function init({city,sq,reg,local,forest}){
  let trees=new Int16Array(forest.slice(0))
  for(let j=2;j<trees.length;j++)trees[j]+=trees[j-2]
  const data=cityData(city,sq),height=terrain(reg,local)
+ data.transport=transportDetails(data.lines,data.props)
  fitRails(data.lines,data.tracks.map(track=>alignment(track,height)))
  return {data,trees,height}
 }

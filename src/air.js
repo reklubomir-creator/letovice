@@ -27,7 +27,7 @@ function radar(canvas,flights){
   }
  }
 }
-function publicFeed(data,now){
+export function publicFeed(data,now){
  const stamp=data.now<1e12?data.now*1000:data.now
  if(!Array.isArray(data.ac)||!Number.isFinite(stamp)||Math.abs(stamp-now)>90000)throw Error('Stale feed')
  const flights=[]
@@ -42,7 +42,7 @@ function publicFeed(data,now){
 }
 export function aircraftPanel(M,{open,close,active,panel,element,small}){
  const button=document.getElementById('air')
- let last=null,retry=0,pending=false
+ let last=null,retry=0,pending=false,failed=false
  const link=(where,title,url)=>{const a=element('a',where,title);a.href=url;a.rel='noopener noreferrer';a.target='_blank'}
  function show(){
   open('air','Letadla nad Letovicemi','Okolí do '+radius+' km · sever nahoře')
@@ -55,7 +55,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    if(!box.isConnected)return
    box.replaceChildren()
    const now=Date.now()
-   if(!last||Math.abs(last.time-now)>90000){
+   if(failed||!last||Math.abs(last.time-now)>90000){
     element('p',box,pending?'Načítám hlášené polohy…':'Aktuální letecká data jsou dočasně nedostupná.')
     return
    }
@@ -75,7 +75,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   async function refresh(){
    if(!box.isConnected||document.hidden)return
    if(!pending&&Date.now()>=retry){
-    pending=true;retry=Date.now()+30000;draw()
+    pending=true;retry=Date.now()+60000;draw()
     try{
      let data
      try{
@@ -84,12 +84,19 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
       data=await r.json()
       if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
      }catch{
-      const r=await fetch('https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',signal:AbortSignal.timeout(8500)})
-      if(!r.ok)throw Error()
+      // GitHub Pages has no API runtime. The fixed public query goes through
+      // a CORS proxy, with no visitor coordinates, cookies or API keys.
+      const r=await fetch('https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
+      if(!r.ok){
+       const after=r.headers.get('Retry-After'),delay=after?(Number(after)*1000||Date.parse(after)-Date.now()):0
+       retry=Date.now()+Math.max(r.status===429?300000:60000,Number.isFinite(delay)?delay:0)
+       throw Error('Feed unavailable')
+      }
       data=publicFeed(await r.json(),Date.now())
      }
-     last=data
-    }catch{retry=Date.now()+60000}
+     if(Math.abs(data.time-Date.now())>90000)throw Error('Stale feed')
+     last=data;failed=false
+    }catch{failed=true;retry=Math.max(retry,Date.now()+60000)}
     finally{pending=false}
    }
    draw()

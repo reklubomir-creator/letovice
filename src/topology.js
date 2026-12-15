@@ -1,0 +1,75 @@
+import {clamp,bounds} from './geo.js'
+import {railLift,roadId} from './bridge.js'
+const roadKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway'])
+const motorKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track'])
+export const isRoad=l=>roadKinds.has(l.k)
+const isWater=l=>['river','stream','canal'].includes(l.k)
+const cell=32
+function index(lines){
+ const cells=new Map()
+ for(const l of lines)for(let i=1;i<l.pts.length;i++){
+  const a=l.pts[i-1],b=l.pts[i],e={l,a,b},B=bounds([a,b])
+  for(let x=Math.floor(B[0]/cell);x<=Math.floor(B[2]/cell);x++)for(let y=Math.floor(B[1]/cell);y<=Math.floor(B[3]/cell);y++){
+   const k=x+','+y
+   if(!cells.has(k))cells.set(k,[])
+   cells.get(k).push(e)
+  }
+ }
+ return (p,r=0)=>{
+  const out=new Set()
+  for(let x=Math.floor((p[0]-r)/cell);x<=Math.floor((p[0]+r)/cell);x++)for(let y=Math.floor((p[1]-r)/cell);y<=Math.floor((p[1]+r)/cell);y++)for(const e of cells.get(x+','+y)||[])out.add(e)
+  return out
+ }
+}
+function nearest(p,e){
+ const [x,y]=e.a,dx=e.b[0]-x,dy=e.b[1]-y
+ const f=clamp(((p[0]-x)*dx+(p[1]-y)*dy)/(dx*dx+dy*dy||1),0,1)
+ const q=[x+f*dx,y+f*dy]
+ return {q,d:Math.hypot(p[0]-q[0],p[1]-q[1]),angle:Math.atan2(dy,dx)}
+}
+function joins(lines,limit){
+ const find=index(lines),out=[]
+ for(const l of lines)for(const p of [l.pts[0],l.pts.at(-1)]){
+  let best=null
+  for(const e of find(p,limit)){
+   if(e.l===l||e.l.bridge!==l.bridge)continue
+   const n=nearest(p,e)
+   if(n.d>limit||best&&n.d>=best.d)continue
+   best={...n,other:e.l}
+  }
+  if(best)out.push({a:p,b:best.q,l,other:best.other,bounds:bounds([p,best.q])})
+ }
+ return out
+}
+export function segmentCross(a,b,c,d){
+ const u=[b[0]-a[0],b[1]-a[1]],v=[d[0]-c[0],d[1]-c[1]],den=u[0]*v[1]-u[1]*v[0]
+ if(Math.abs(den)<1e-8)return null
+ const x=c[0]-a[0],y=c[1]-a[1],t=(x*v[1]-y*v[0])/den,f=(x*u[1]-y*u[0])/den
+ if(t<0||t>1||f<0||f>1)return null
+ return [a[0]+t*u[0],a[1]+t*u[1]]
+}
+export function transportDetails(lines,props=[]){
+ const roads=lines.filter(isRoad),water=lines.filter(isWater),motor=roads.filter(l=>motorKinds.has(l.k)&&!l.bridge&&l.id!==roadId)
+ const find=index(motor),crossings=[]
+ for(const rail of lines.filter(l=>l.k==='rail'&&!l.bridge))for(let i=1;i<rail.pts.length;i++){
+  const a=rail.pts[i-1],b=rail.pts[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+  for(const e of find(mid,Math.hypot(b[0]-a[0],b[1]-a[1])/2)){
+   const p=segmentCross(e.a,e.b,a,b)
+   if(!p||railLift(...p)>.35)continue
+   const angle=Math.atan2(e.b[1]-e.a[1],e.b[0]-e.a[0])
+   let old=crossings.find(c=>Math.hypot(c.x-p[0],c.y-p[1])<11&&Math.abs(Math.sin(c.angle-angle))<.45)
+   if(old){if(old.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<.4))continue;old.points.push(p);old.x=old.points.reduce((n,q)=>n+q[0],0)/old.points.length;old.y=old.points.reduce((n,q)=>n+q[1],0)/old.points.length}
+   else crossings.push({x:p[0],y:p[1],angle,w:e.l.w,points:[p]})
+  }
+ }
+ const roadFind=index(motor)
+ const zebras=props.filter(p=>p[0]==='crossing').map(([,x,y,t])=>{
+  let best=null
+  for(const e of roadFind([x,y],6)){
+   const n=nearest([x,y],e)
+   if(n.d<=Math.max(3,e.l.w/2)&&(!best||n.d<best.d))best={...n,w:e.l.w}
+  }
+  return best?{x:best.q[0],y:best.q[1],angle:best.angle,w:best.w}:{x,y,angle:t,w:5}
+ })
+ return {roadJoins:joins(roads,1.2),waterJoins:joins(water,2),crossings,zebras}
+}
