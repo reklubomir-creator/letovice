@@ -335,7 +335,7 @@ function towerMesh(a,b){
   face([bottom[i],bottom[j],crown[j],crown[i]],shade,()=>{
    const p=(f,z)=>vertex([bottom[i][0]+(bottom[j][0]-bottom[i][0])*f,bottom[i][1]+(bottom[j][1]-bottom[i][1])*f,z])
    for(const z of (church?[H,top-5.3,top-.25]:[top-6.8,top-.25]))line([p(0,z),p(1,z)],P.wall,.32*s)
-   const opening=church?[[.31,top-5.2],[.69,top-5.2],[.69,top-2.2],[.5,top-1.35],[.31,top-2.2]]:[[.32,top-6],[.68,top-6],[.68,top-3.15],[.59,top-2.85],[.41,top-2.85],[.32,top-3.15]]
+   const opening=church?[[.31,top-5.2],[.69,top-5.2],[.69,top-2.2],[.5,top-1.35],[.31,top-2.2]]:[[.32,top-6],[.68,top-6],[.68,top-3.65],[.59,top-3.35],[.41,top-3.35],[.32,top-3.65]]
    poly(opening.map(([f,z])=>p(f,z)),P.dark,P.bark,.15*s)
    if(church){
     for(let n=0;n<6;n++){const f=n/6+.015;line([p(f,top-.7),p(f+.075,top-1.05),p(f+.15,top-.7)],'#c4b8a0',.13*s)}
@@ -344,8 +344,17 @@ function towerMesh(a,b){
    }
    else {
     for(const f of [.045,.89])poly([p(f,top-6.8),p(f+.065,top-6.8),p(f+.065,top-.3),p(f,top-.3)],mix('#ded7c3',shade,.2))
-    if(s>1.3)for(let z=top-5.8;z<top-3.1;z+=.36)line([p(.34,z),p(.66,z)],'#594b40',.08*s)
-    const q=p(.5,top-1.18);clock(a,q[0],q[1],.79*s)
+    if(s>1.3)for(let z=top-5.8;z<top-3.6;z+=.36)line([p(.34,z),p(.66,z)],'#594b40',.08*s)
+    // Place the dial below the projecting roof and project it onto the wall.
+    const dialZ=top-2.12,dialR=.66
+    const dial=(u,v)=>p(.5+u*dialR/(2*R),dialZ+v*dialR)
+    const circle=(r)=>Array.from({length:32},(_,n)=>{const t=n*Math.PI/16;return dial(r*Math.cos(t),r*Math.sin(t))})
+    poly(circle(1),'#64594c');poly(circle(.86),'#f4edda')
+    for(let n=0;n<12;n++){
+     const t=n*Math.PI/6
+     line([dial(.64*Math.sin(t),.64*Math.cos(t)),dial(.77*Math.sin(t),.77*Math.cos(t))],P.ink,.065*s)
+    }
+    line([dial(-.4,.22),dial(0,0),dial(.26,.54)],P.ink,.085*s)
    }
   })
  }

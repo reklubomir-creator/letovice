@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.8 · 15. 12. 2026
+
+- Hodiny klášterního kostela posunuty pod přesah střechy a promítnuty do roviny stěn věže; horní hrana oken mírně snížena kvůli odstupu od ciferníků.
+
 ## 1.5.7 · 15. 12. 2026
 
 - Zděná část věže klášterního kostela zvýšena o 2 modelové metry podle fotografie (23 → 25 m). Poloha, šířka, profil báně a průčelí zachovány.
