@@ -1,0 +1,29 @@
+import {buildingProfile} from './building-types.js'
+import {apartmentFacadeLayout} from './buildings.js'
+import {pointIn,intersects} from './geo.js'
+export function buildingEntrances(buildings,area,r){
+ const result=[]
+ for(const b of buildings){
+  if(!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
+  const profile=buildingProfile(b)
+  if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
+  const ring=b.rings[0]
+  for(let j=0;j<ring.length;j++){
+   const p=ring[j],q=ring[(j+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
+   if(L<3||L>60)continue
+   let fs=[]
+   if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
+   else if(b.id===113989789||b.id===282549737){if(j===3)fs=[.5]}
+   else if(b.id===283440785){if(Math.min(p[0],q[0])<239)fs=[.5]}
+   else if([113988594,570907968,113989527].includes(b.id)){if(L>10)fs=[.5]}
+   else if(L>5){const heavy=[113989492,55935891,432451779].includes(b.id),n=Math.max(1,Math.floor((L-.6)/(heavy?3.2:b.id===282549739?3.45:b.id===113989518?4.15:2.86)));fs=[(.34+(L-.68)*(Math.floor(n/2)+.5)/n)/L]}
+   for(const f of fs){
+    const door=[q[0]+dx*f,q[1]+dy*f],nx=-dy/L,ny=dx/L
+    const sign=pointIn([door[0]+nx*.22,door[1]+ny*.22],ring)?-1:1
+    const normal=[nx*sign,ny*sign],d=r+.18
+    result.push({id:'door:'+b.id+':'+j+':'+f,door,p:[door[0]+normal[0]*d,door[1]+normal[1]*d],normal})
+   }
+  }
+ }
+ return result
+}
