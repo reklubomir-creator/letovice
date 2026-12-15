@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.17 · 15. 12. 2026
+
+- Prodloužení stávající cyklostezky od Průchodní podél Komenského až k ulici J. Haška podle místní informace; průběh odvozen z uliční geometrie, nikoli z geodetického zaměření.
+- Bruslař používá celou prodlouženou trasu. Regresní test návaznosti a koncového bodu.
+
 ## 1.7.16 · 15. 12. 2026
 
 - Zimní skupinky dětí staví sněhuláky, koulují se a střídají jízdu na saních a bobech s návratem pěšky. Svahy vybírá digitální výškový model na otevřených plochách s odstupy od překážek a s dojezdem.

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {distancePath,bounds} from '../src/geo.js'
+import {distancePath,bounds,cityData} from '../src/geo.js'
 import {winterSites,skaterPose,skaterRoute} from '../src/winter-life.js'
 const zone=(id,k,r)=>({id,k,rings:[r],b:bounds(r)})
 const field=zone(1,'meadow',[[-70,-70],[70,-70],[70,70],[-70,70]])
@@ -19,4 +19,15 @@ test('Skater follows exact cycleway and reverses without teleporting',()=>{
  const l={id:1450109699,k:'cycleway',...distancePath([[0,0],[100,0],[100,100]])}
  assert.equal(skaterRoute({lines:[l]}),l)
  for(let t=0;t<220;t+=.1){const p=skaterPose(l,t),q=skaterPose(l,t+.1);assert.ok(p.d>=2&&p.d<=198);assert.ok(Math.hypot(p.x-q.x,p.y-q.y)<.381);assert.ok(p.y===0||p.x===100)}
+})
+
+test('Komenského cycleway extends continuously from Průchodní to J. Haška',()=>{
+ const original=[12147,2671,7899,3148]
+ const data=cityData({zones:[],buildings:[],lines:[[1450109699,'cycleway','',0,original]],tracks:[],trees:[]},{})
+ const l=skaterRoute(data)
+ assert.deepEqual(l.pts.slice(0,2),[[1214.7,267.1],[789.9,314.8]])
+ assert.deepEqual(l.pts.at(-1),[554.7,344.5])
+ assert.ok(l.len-distancePath(l.pts.slice(0,2)).len>235)
+ const p=skaterPose(l,(l.len-4)/3.8)
+ assert.ok(p.x<560)
 })
