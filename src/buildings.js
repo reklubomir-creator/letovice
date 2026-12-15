@@ -142,8 +142,9 @@ export function apartmentFacadeLayout(b,j){
  const start=project(e.q),end=project(e.p),delta=end-start
  const local=u=>(u-start)/delta,inside=f=>f*e.len>.65&&(1-f)*e.len>.65
  const points=(a,z,step)=>{const n=Math.max(1,Math.round((z-a)/step));return Array.from({length:n},(_,i)=>a+(z-a)*(i+.5)/n)}
- const windows=parallel&&!tower?points(min,max,2.65).map(local).filter(inside).sort((a,b)=>a-b):points(0,1,1/Math.max(1,Math.round(e.len/2.65)))
- const blank=!tower&&!parallel&&e.len<18&&!mapped
+ const cross=ring.map(p=>-p[0]*ay+p[1]*ax),width=Math.max(...cross)-Math.min(...cross)
+ const blank=!parallel&&(!tower||span>width*1.25)
+ const windows=blank?[]:parallel&&!tower?points(min,max,2.65).map(local).filter(inside).sort((a,b)=>a-b):points(0,1,1/Math.max(1,Math.round(e.len/2.65)))
  let doors=[],stairs=[]
  if(mapped){
   doors=komenskehoEntrances(b.id,j)
@@ -235,15 +236,7 @@ function facade(a,b,f){
   const sections=tower?1:Math.max(1,Math.round(len/17)),sectionWidth=L/sections
   box(0,-h,L,.32*s,mix(concrete,P.ink,.38))
   box(0,-Math.min(hw*.24,.65*s),L,Math.min(hw*.24,.65*s),baseColor)
-  if(blankEnd){
-   // Narrow gable ends of slab blocks are quieter than the main facades.
-   if(b.id%3===0)for(let k=0;k<levels;k++){
-    const W=Math.min(1.05*s,L*.24)
-    box(L*.5-W/2,-hw*(k+.78),W,hw*.38,mix(P.water,P.ink,.58))
-   }
-   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.14))
-   c.restore();return
-  }
+  // Windowless end walls retain only concrete seams and any mapped entrance.
   for(let j=0;j<n;j++){
    const X=layout.windows[j]*L
    const stair=stairSlots.some(e=>Math.abs(X-e)<=pitch*.5)
@@ -273,7 +266,7 @@ function facade(a,b,f){
     box(X-W*.4,-D*.88,W*.8,D*.48,mix(P.water,P.ink,.3))
     if(s>.85){box(X-.065*s,-D,.13*s,D,concrete);box(X-W*.7,-D-.2*s,W*1.4,.15*s,P.snow)}
    }
-   if(s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
+   if(!blankEnd&&s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.15))
   c.restore();return
  }
