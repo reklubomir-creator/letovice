@@ -154,7 +154,7 @@ function bind(M){
   else if(v.t>v.end&&v.trip[9])para('Konečná · '+M.stopNames[v.trip[7].at(-1)[0]]+' · příjezd '+hm(v.end))
   else if(v.next)para((v.t>=v.next[1]?'Stojí ve stanici · ':'Další zastávka · ')+M.stopNames[v.next[0]]+' · '+hm(v.next[1]))
   else para('Pokračuje za hranici zobrazené oblasti.')
-  small('Odhad podle jízdního řádu IDS JMK. Zpoždění a skutečné nasazení vozů nejsou k dispozici.')
+  small(v.gpsFix?'Poloha korigovaná GPS IDS JMK · zpoždění '+v.gpsFix.delay+' min · aktualizace '+new Date(v.gpsFix.stamp).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Prague'}):'Simulace podle jízdního řádu IDS JMK. Živá GPS poloha tohoto spoje není dostupná.')
   action('Zobrazit na mapě',()=>focusRun(v),'pin',true)
   action('Další spoje',connections,'bus')
  }
@@ -178,7 +178,7 @@ function bind(M){
   }
   const live=(M.live||[]).filter(v=>!v.empty&&v.xy).sort((a,b)=>a.line.localeCompare(b.line,'cs',{numeric:true})||String(a.num).localeCompare(String(b.num),'cs',{numeric:true}))
   const soon=M.upcoming().slice(0,5)
-  const keyOf=v=>[v.serviceDay,v.line,v.num,v.start,v.dest].join('|')
+  const keyOf=v=>[v.serviceDay,v.line,v.num,v.start,v.dest,v.gpsFix?.stamp].join('|')
   const key=JSON.stringify([live.map(keyOf),soon.map(keyOf)])
   if(!force&&key===connectionKey)return
   connectionKey=key
@@ -189,7 +189,7 @@ function bind(M){
    const b=element('button',body,null,'row transit-row')
    b.type='button'
    const text=element('span',b,(v.train?'Vlak ':'Bus ')+v.line+' → '+v.dest)
-   element('small',text,'Spoj '+v.num)
+   element('small',text,'Spoj '+v.num+(v.gpsFix?' · GPS':' · simulace'))
    const marker=element('i',b);marker.innerHTML=icon('pin');marker.setAttribute('aria-hidden','true')
    b.title='Najít konkrétní spoj na mapě'
    b.onclick=()=>focusRun(v)
