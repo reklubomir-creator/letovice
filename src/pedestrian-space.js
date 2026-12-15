@@ -1,0 +1,97 @@
+import {along,clamp,distancePath,pointIn,bounds} from './geo.js'
+// Shared with the static renderer; all dimensions and positions are local metres.
+export const marketStalls=[[-49,-10,0],[-54,-5,1],[-45,-6,2],[-19,10,1],[-6,9,0],[6,-1,2],[13,-4,0],[32,9,1]]
+export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]]
+export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]]
+export const marketPines=[[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]]
+export const marketStatue=[-21.43,3.34]
+const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+function segmentDistance(p,a,b){
+ const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+ return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)
+}
+export function pedestrianClearance(data){
+ const cells=new Map(),cell=16,visual=[]
+ const key=(x,y)=>x+':'+y
+ const insert=(o,b)=>{
+  for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++)for(let y=Math.floor(b[1]/cell);y<=Math.floor(b[3]/cell);y++){
+   const k=key(x,y);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(o)
+  }
+ }
+ const circle=(p,r,h=0,w=r,kind='solid')=>{
+  if(!p)return
+  const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h)visual.push(o)
+ }
+ const polygon=rings=>{if(rings?.[0]?.length>2)insert({rings},bounds(rings[0]))}
+ for(const b of data.buildings||[])polygon(b.rings)
+ for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)
+ for(const p of data.trees||[])circle(p,.65,8,3,'tree')
+ for(const [k,x,y] of data.props||[])if(k!=='crossing')circle([x,y],k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45,k)
+ for(const {p,h} of data.transport?.lamps||[])circle(p,.32,h,.45,'lamp')
+ const sq=data.square||{}
+ for(const p of sq.trees||[]){const h=p[0]<-40&&p[1]>2?8:3.3+Math.abs(p[0])%1.3;circle(p,.7,h,h*.4,'tree')}
+ for(const p of sq.benches||[])circle([p[0]+.9,p[1]+.1],1.2,.8,1.3,'bench')
+ for(const r of sq.beds||[])polygon([r])
+ if(sq.water)polygon([sq.water])
+ if(sq.square){
+  for(const p of marketStalls)circle(p,3.05,5.25*.93,3.1,'hut')
+  for(const p of marketLamps)circle(p,.4,4.8,.55,'lamp')
+  for(const p of marketSnowmen)circle(p,.85,2.65,.9,'snowman')
+  for(const p of marketPines){const h=6.8+Math.abs(p[0])%3;circle(p,.8,h,h*.255,'pine')}
+  circle(sq.xmasTree,3.4,21.5,7.5,'pine')
+  circle(sq.nativityApprox,3.4,5.95*.95,3.5,'hut')
+  circle(marketStatue,1.2,4.2,1.0,'statue')
+ }
+ function safe(p,r=.5){
+  const found=new Set()
+  for(let x=Math.floor((p[0]-r)/cell);x<=Math.floor((p[0]+r)/cell);x++)for(let y=Math.floor((p[1]-r)/cell);y<=Math.floor((p[1]+r)/cell);y++){
+   for(const o of cells.get(key(x,y))||[]){
+    if(found.has(o))continue;found.add(o)
+    if(o.p){if(distance(p,o.p)<r+o.r)return false}
+    else if((pointIn(p,o.rings[0])&&!o.rings.slice(1).some(q=>pointIn(p,q)))||o.rings.some(q=>q.some((a,i)=>segmentDistance(p,a,q[(i+1)%q.length])<r)))return false
+   }
+  }
+  return true
+ }
+ // The baked static scenery is below the animated canvas. Conservatively
+ // suppress a sprite when it is behind a foreground object, not when in front.
+ function occluded(M,p,u,v,profile){
+  const s=M.z,scale=clamp(s*.224,.64,4.35)*profile.height
+  const top=v-10.5*scale,left=u-(profile.type==='stroller'?6:2.5)*scale,right=u+(profile.type==='stroller'?6:2.5)*scale
+  for(const o of visual){
+   if(Math.abs(o.p[0]-p[0])>35||Math.abs(o.p[1]-p[1])>35)continue
+   const [x,y]=M.screen(...o.p),H=o.h*s,W=o.w*s
+   if(y<=v+.15*s||top>=y||v<=y-H||right<x-W||left>x+W)continue
+   const bottom=o.kind==='tree'?y-H*.22:y
+   if(top<bottom&&v>y-H)return true
+  }
+  return false
+ }
+ return {safe,occluded}
+}
+export const walkerRadius=profile=>profile.type==='stroller'?1.05:profile.type==='cane'?.56:profile.type==='child'?.36:.48
+export function clearWalkSegments(l,r,safe){
+ const parts=[];let run=[]
+ const n=Math.max(1,Math.ceil(l.len/.35))
+ const flush=()=>{if(run.length>1){const p=distancePath(run);if(p.len>3)parts.push(p)}run=[]}
+ for(let i=0;i<=n;i++){
+  const p=along(l,l.len*i/n).slice(0,2)
+  if(safe(p,r)&&(!run.length||safe([(p[0]+run.at(-1)[0])/2,(p[1]+run.at(-1)[1])/2],r)))run.push(p)
+  else flush()
+ }
+ flush();return parts
+}
+export function roomFor(p,r,others){
+ return others.every(o=>distance(p,o.p)>=r+o.r+.12)
+}
+// Keep the previous pose when blocked, then turn around after a short wait.
+// Never advance through another pedestrian to catch up with wall-clock time.
+export function stepWalker(a,dt,others,safe){
+ if(a.still||!a.route)return
+ const step=Math.min(.18,Math.max(0,dt))*a.speed
+ let d=a.d+a.dir*step,dir=a.dir
+ if(d<0||d>a.route.len){dir=-dir;d=clamp(d,0,a.route.len)}
+ const p=along(a.route,d).slice(0,2)
+ if(safe(p,a.r)&&roomFor(p,a.r,others)){a.d=d;a.dir=dir;a.p=p;a.wait=0}
+ else {a.wait=(a.wait||0)+Math.max(0,dt);if(a.wait>1.8){a.dir=-a.dir;a.wait=0}}
+}
