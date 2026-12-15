@@ -20,12 +20,40 @@ export function indicatorEvents(route){
   if(prev&&d-prev.d<12&&prev.side===side){if(Math.abs(angle)>prev.angle){prev.d=d;prev.angle=Math.abs(angle)}}
   else events.push({d,side,angle:Math.abs(angle)})
  }
- return events
+ // Podkostelní náměstí: the four actual OSM arcs form the circulating lane.
+ // Match the route to those arcs and detect the transition onto an exit road.
+ const arcs=route.roundaboutArcs||[]
+ if(!arcs.length)return events
+ const on=(d)=>{
+  const [x,y]=along(route,d)
+  return arcs.some(l=>l.pts.slice(1).some((b,i)=>{
+   const a=l.pts[i],dx=b[0]-a[0],dy=b[1]-a[1]
+   const t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)))
+   return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)<1.5
+  }))
+ }
+ // Restrict expensive matching to the neighbourhood of the roundabout.
+ const ranges=[]
+ for(let i=1;i<route.pts.length;i++){
+  const a=route.pts[i-1],b=route.pts[i]
+  if(Math.min(a[0],b[0])>215||Math.max(a[0],b[0])<150||Math.min(a[1],b[1])>-5||Math.max(a[1],b[1])<-65)continue
+  const lo=route.d[i-1],hi=route.d[i]
+  for(let d=lo;d<hi;d+=.75){
+   if(!on(d))continue
+   const last=ranges.at(-1)
+   if(last&&d-last[1]<2)last[1]=d
+   else ranges.push([d,d])
+  }
+ }
+ const valid=ranges.filter(([a,b])=>b-a>=4)
+ const outside=events.filter(e=>!valid.some(([a,b])=>e.d>=a-12&&e.d<=b+10))
+ for(const [a,b] of valid)if(b<route.len-3)outside.push({d:b,side:1,angle:1,lead:Math.min(10,Math.max(3,(b-a)*.65)),roundabout:true})
+ return outside.sort((a,b)=>a.d-b.d)
 }
 const cache=new WeakMap()
 export function turnIndicator(route,at,now=0,speed=10){
  if(!cache.has(route))cache.set(route,indicatorEvents(route))
  const lead=Math.max(12,Math.min(45,speed*3))
- const e=cache.get(route).find(e=>at>=e.d-lead&&at<=e.d+5)
+ const e=cache.get(route).find(e=>at>=e.d-(e.lead??lead)&&at<=e.d+(e.roundabout?3:5))
  return e&&Math.floor(now/375)%2===0?e.side:0
 }

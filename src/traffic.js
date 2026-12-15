@@ -77,8 +77,10 @@ export function movement(M,data,vehicle){
   return time=>position({...run,t:time},base.len)*track.len/base.len
  }
  const matchLane=laneMatcher(M.data?.lines)
+ const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
+ const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return matchLane(l)}
  const road=id=>{
-  if(!paths.has(id))paths.set(id,matchLane(distancePath(coords(data.paths[id]))))
+  if(!paths.has(id))paths.set(id,markRoad(distancePath(coords(data.paths[id]))))
   return paths.get(id)
  }
  const bays=new WeakMap()
@@ -215,7 +217,7 @@ export function movement(M,data,vehicle){
     const key='bus:'+tripIds.get(run.trip)+':'+run.serviceDay
     if(!bays.has(run.trip)){
      const route=bayRoute(run.trip,l,distancePath)
-     if(route)matchLane(route.path)
+     if(route)markRoad(route.path)
      bays.set(run.trip,route)
     }
     const bay=bays.get(run.trip)

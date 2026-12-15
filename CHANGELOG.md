@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.55 · 15. 12. 2026
+
+- Pravá směrovka při výjezdu z kruhového objezdu na Podkostelním náměstí podle čtyř mapovaných oblouků; bez směrovky při vjezdu a průjezdu.
+
 ## 1.7.54 · 15. 12. 2026
 
 - Směrovky silničních vozidel podle geometrie plánované trasy, s předstihem a automatickým vypnutím. Přidán test levého a pravého odbočení.
