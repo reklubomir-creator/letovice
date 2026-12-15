@@ -1,4 +1,5 @@
 import {along,clamp} from './geo.js'
+import {collisionLimitedRoad} from './road-collision.js'
 import {segmentCross,gateOffset} from './topology.js'
 // Compute longitudinal stop lines once for each route. Only actual crossings
 // of the road axis qualify; passing near the crossing is insufficient.
@@ -53,6 +54,7 @@ export function advanceRoad(items,closed,dt){
    leader=v
   }
  }
+ collisionLimitedRoad(active)
  for(const v of active){
   const st=v.state,delta=Math.max(0,v.next-v.from)
   // Advance virtual time only as far as the actual travelled distance permits.

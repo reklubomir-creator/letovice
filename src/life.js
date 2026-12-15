@@ -292,14 +292,15 @@ export function animate(M){
   ref=spec
  }
  function move(time){
-  const s=M.z
+  const s=M.z,parkedDraws=[]
   if(s>.65){
    const stamp=Math.floor(Date.now()/60000)
    if(stamp!==parkingStamp){parkingStamp=stamp;parkingHour=Number(parkingClock.format(new Date()))}
    const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
-   for(const {p} of occupied.sort((a,b)=>a.depth-b.depth))vehicle(M,p.path,5,1,p.color,false,false,false,null,false,{parked:true})
+   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],draw:()=>vehicle(M,p.path,5,1,p.color,false,false,false,null,false,{parked:true})})
   }
-  traffic?.()
+  if(traffic)traffic(parkedDraws)
+  else for(const item of parkedDraws)item.draw()
   let people=[]
   if(s<1.38)return
   const go=(l,i,speed)=>{

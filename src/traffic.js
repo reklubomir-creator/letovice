@@ -1,4 +1,6 @@
-import {alignment} from './rail.js'
+import {alignment,coach} from './rail.js'
+import {roadPose,roadIndex} from './road-collision.js'
+import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
 import {gateGeometry} from './topology.js'
 import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
@@ -55,15 +57,22 @@ export function findLiveRun(live,reference){
 export function movement(M,data,vehicle){
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null
- function trainPath(id){
-  // Use the identical geometry as the visible railway, including through
-  // stations where the timetable adds projected stop points.
-  if(!rails.has(id)){
-   const raw=data.paths[id],reverse=raw[1]<0
-   const track=M.data.tracks[reverse?0:1]
-   rails.set(id,alignment(reverse?distancePath(track.pts.slice().reverse()):track,M.height))
+ const trainStates=new Map(),pendingRoad=new Map()
+ const runKey=run=>tripIds.get(run.trip)+':'+run.serviceDay
+ const reverseOf=run=>data.paths[run.trip[4]][1]<0
+ const preferredOf=run=>reverseOf(run)?0:1
+ const countOf=run=>run.line==='R19'?5:run.line==='S2'?4:2
+ function trainPath(id,lane){
+  const reverse=data.paths[id][1]<0,trackId=lane??(reverse?0:1),key=trackId+':'+reverse
+  if(!rails.has(key)){
+   const track=M.data.tracks[trackId]
+   rails.set(key,alignment(reverse?distancePath(track.pts.slice().reverse()):track,M.height))
   }
-  return rails.get(id)
+  return rails.get(key)
+ }
+ function targetFor(run,lane){
+  const base=trainPath(run.trip[4]),track=trainPath(run.trip[4],lane)
+  return time=>position({...run,t:time},base.len)*track.len/base.len
  }
  const road=id=>{
   if(!paths.has(id))paths.set(id,distancePath(coords(data.paths[id])))
@@ -72,12 +81,14 @@ export function movement(M,data,vehicle){
  let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
  let emergencyRoutes
  const crossingRanges=new Map(),crossingWindows=new WeakMap()
- function windowsFor(run,crossings){
-  if(crossingWindows.has(run.trip))return crossingWindows.get(run.trip)
-  const track=trainPath(run.trip[4]),count=run.line==='R19'?5:run.line==='S2'?4:2
+ function windowsFor(run,crossings,lane){
+  let cache=crossingWindows.get(run.trip)
+  if(!cache){cache=new Map();crossingWindows.set(run.trip,cache)}
+  if(cache.has(lane))return cache.get(lane)
+  const track=trainPath(run.trip[4],lane),count=countOf(run)
   if(!crossingRanges.has(track))crossingRanges.set(track,crossings.map(z=>crossingTrackRange(z,track)))
-  const windows=crossingRanges.get(track).map(range=>crossingTrainWindow(range,count,t=>position({...run,t},track.len),run.enter,run.exit))
-  crossingWindows.set(run.trip,windows);return windows
+  const windows=crossingRanges.get(track).map(range=>crossingTrainWindow(range,count,targetFor(run,lane),run.enter,run.exit))
+  cache.set(lane,windows);return windows
  }
  function hourly(d,h){
   const r=random((d*24+h)*13179)
@@ -100,11 +111,11 @@ export function movement(M,data,vehicle){
  }
  M.upcoming=()=>scheduled(data,day,sec,7200).filter(v=>v.end>=v.t&&v.start>v.t).sort((a,b)=>a.start-a.t-b.start+b.t)
  M.stopNames=data.stops
- return ()=>{
+ return (parkedDraws=[])=>{
   if(M.config.motion)now=Date.now()
   if(stamp!==Math.floor(now/1000)){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
-   live=scheduled(data,day,sec,0,1800)
+   live=scheduled(data,day,sec,0,1800,1800)
    signalRuns=scheduled(data,day,sec,20,0,20).filter(r=>r.train)
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
@@ -115,27 +126,74 @@ export function movement(M,data,vehicle){
   M.vehicleHits=[];M.live=[]
   const time=Math.floor(sec)+now%1000/1000,absolute=day*86400+time
   const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
-  if(dt>15)states.clear()
+  if(dt>15){states.clear();trainStates.clear();pendingRoad.clear()}
   previousFrame=now
   const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[]
+  const draws=[]
+  const depth=([x,y])=>-M.cam.S*x+M.cam.C*y
+  const queue=(p,draw)=>draws.push({depth:depth(p),draw})
+  for(const item of parkedDraws)queue(item.p,item.draw)
+  const trainRuns=live.filter(r=>r.train)
+  const activeKeys=new Set(trainRuns.map(runKey))
+  for(const [k,s] of trainStates)if(!activeKeys.has(k))trainStates.delete(k)
+  // Existing reservations move first, front to back in each direction.
+  for(const s of [...trainStates.values()].sort((a,b)=>b.at-a.at)){
+   if(s.done)continue
+   const run=trainRuns.find(r=>runKey(r)===s.key)
+   if(!run)continue
+   const track=trainPath(run.trip[4],s.track)
+   advanceTrain(s,[...trainStates.values()].filter(o=>o!==s&&!o.done),targetFor(run,s.track),step,track.len)
+   if(s.at>track.len+trainLength(s.count))s.done=true
+  }
+  // Prefer a free parallel track when the normal track is occupied.
+  for(const run of trainRuns.sort((a,b)=>a.enter-b.enter)){
+   const k=runKey(run)
+   if(trainStates.has(k))continue
+   const preferred=preferredOf(run),reverse=reverseOf(run),count=countOf(run)
+   const lengths=[0,1].map(i=>trainPath(run.trip[4],i).len)
+   const t=Math.floor(run.t)+now%1000/1000,desired=targetFor(run,preferred)(t)
+   if(desired>lengths[preferred]+trainLength(count))continue
+   const reserved=[...trainStates.values()].filter(o=>!o.done),predict=targetFor(run,preferred)
+   const avoid=reserved.some(o=>{
+    if(o.track!==preferred||o.reverse!==reverse)return false
+    const other=trainRuns.find(r=>runKey(r)===o.key)
+    if(!other)return false
+    const target=targetFor(other,o.track)
+    return forecastConflict(dt=>predict(t+dt),count,dt=>Math.max(o.at,target(o.time+dt)),o.count,Math.min(600,Math.max(0,run.exit-t+60)))
+   })
+   const choice=chooseTrack(reserved,preferred,reverse,desired,count,lengths,avoid)
+   if(!choice)continue
+   const target=targetFor(run,choice.track)
+   trainStates.set(k,{key:k,track:choice.track,reverse,count,at:choice.at,time:choice.at>=target(t)-.001?t:timeAtPosition(target,run.enter,t,choice.at)})
+  }
   const windows=crossings.map(()=>[])
-  for(const run of signalRuns){
-   const t=Math.floor(run.t)+now%1000/1000
-   windowsFor(run,crossings).forEach((w,k)=>{if(w)windows[k].push([w[0]-t,w[1]-t])})
+  const trainSignals=new Map(signalRuns.map(run=>[runKey(run),run]))
+  for(const run of trainRuns)if(trainStates.has(runKey(run)))trainSignals.set(runKey(run),run)
+  for(const [k,run] of trainSignals){
+   const state=trainStates.get(k)
+   if(state?.done)continue
+   const t=state?.time??(Math.floor(run.t)+now%1000/1000),lane=state?.track??preferredOf(run)
+   windowsFor(run,crossings,lane).forEach((w,k)=>{if(w)windows[k].push([w[0]-t,w[1]-t])})
   }
   const signals=windows.map(w=>crossingState(w,0)),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
-  const items=[],seen=new Set()
+  const items=[],seen=new Set(),spawnIndex=roadIndex()
+  for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width))
   function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw){
    if(!gates.has(pathId))gates.set(pathId,routeGates(l,crossings))
    let state=states.get(id)
-   if(!state){
-    const d=target(initialTime)
-    if(d>l.len)return
-    state={time:initialTime,d,speed:maxSpeed};states.set(id,state)
-   }
+   const width=half>=2.95?1.21:.99
    seen.add(id)
+   if(!state){
+    const start=pendingRoad.get(id)??initialTime
+    const d=target(start)
+    if(d>l.len){pendingRoad.delete(id);return}
+    if(!spawnIndex.free(roadPose(l,d,half,width),id)){pendingRoad.set(id,start);return}
+    pendingRoad.delete(id)
+    state={time:start,d,speed:maxSpeed,l,half,width};states.set(id,state)
+    spawnIndex.put(id,roadPose(l,d,half,width))
+   }
    if(state.d>l.len)return
-   items.push({state,gates:gates.get(pathId),target,half,maxSpeed,draw,l})
+   items.push({state,gates:gates.get(pathId),target,half,width,maxSpeed,draw,l})
   }
   for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
@@ -144,7 +202,7 @@ export function movement(M,data,vehicle){
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now}))
   }
   for(const run of live){
-   const l=run.train?trainPath(run.trip[4]):road(run.trip[4]),count=run.train?(run.line==='R19'?5:run.line==='S2'?4:2):1
+   const l=run.train?null:road(run.trip[4])
    run.t=Math.floor(run.t)+now%1000/1000
    if(!run.train){
     const key='bus:'+tripIds.get(run.trip)+':'+run.serviceDay
@@ -154,31 +212,35 @@ export function movement(M,data,vehicle){
     })
     continue
    }
-   const at=position(run,l.len)
-   // If the front has crossed the map edge, locate the first remaining coach.
-   const focusAt=at<=l.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=l.len)
-   if(focusAt!=null&&focusAt>=0){run.xy=along(l,focusAt);run.focusUp=0;M.live.push(run)}
-   const coaches=[]
-   for(let j=count-1;j>=0;j--){const d=at-j*18;if(d<0||d>l.len)continue;const [x,y]=along(l,d);coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})}
-   for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))vehicle(M,l,d,1,1,true,j===0,false,run,false,{tail:j===count-1})
+   const state=trainStates.get(runKey(run))
+   if(!state||state.done)continue
+   const track=trainPath(run.trip[4],state.track),{at,count}=state
+   const focusAt=at<=track.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=track.len)
+   if(focusAt!=null&&focusAt>=0){run.xy=along(track,focusAt);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-state.time));run.next=run.trip[7].find(m=>m[2]>=state.time);M.live.push(run)}
+   for(let j=count-1;j>=0;j--){
+    const d=at-j*18;if(d<0||d>track.len)continue
+    queue(coach(track,d).point(0),()=>vehicle(M,track,d,1,1,true,j===0,false,run,false,{tail:j===count-1}))
+   }
   }
   if(step>0)advanceRoad(items,closed,step)
-  for(const v of items)if(v.state.d<=v.l.len)v.draw(v.state.d,v.state)
+  for(const v of items)if(v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
+  if(M.z>1)for(const [k,z] of crossings.entries()){
+   const [x,y]=M.screen(z.x,z.y)
+   if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
+   drawGates(M,z,signals[k],now,queue)
+  }
+  for(const o of draws.sort((a,b)=>a.depth-b.depth))o.draw()
   if(M.focusVehicle){
    const v=findLiveRun(M.live,M.focusVehicle)
    if(v)M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0}
    else {M.focusVehicle=null;M.pin=null}
   }
   for(const k of states.keys())if(!seen.has(k))states.delete(k)
-  if(M.z>1)for(const [k,z] of crossings.entries()){
-   const [x,y]=M.screen(z.x,z.y)
-   if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
-   drawGates(M,z,signals[k],now)
-  }
+  for(const k of pendingRoad.keys())if(!seen.has(k))pendingRoad.delete(k)
  }
 }
 
-function drawGates(M,z,state,now){
+function drawGates(M,z,state,now,queue){
  const lights=crossingLights(state.mode,now)
  const c=M.c,s=M.z
  const stroke=(a,b,col,w)=>{c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=Math.max(.7,w*s);c.lineCap='round';c.stroke()}
@@ -187,23 +249,19 @@ function drawGates(M,z,state,now){
   const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
   const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
-  stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)
-  stroke(h,tip,'#523c45',.32)
-  for(let i=0;i<10;i++){
-   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
+  queue(g.base,()=>{stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)})
+  const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
+  const ground=f=>[g.hinge[0]+(g.tip[0]-g.hinge[0])*f,g.hinge[1]+(g.tip[1]-g.hinge[1])*f]
+  for(let i=0;i<10;i++)queue(ground((i+.5)/10),()=>{
+   stroke(p(i/10),p((i+1)/10),'#523c45',.32)
    stroke(p(i/10),p((i+1)/10),i%2?'#c83235':'#fff5df',.23)
-  }
-  // Active LED strips in the white fields of the P6815 barrier arms.
-  // They flash together from the beginning until the end of the red warning.
-  if(z.armLights){
-   const lit=lights.redLeft
-   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
-   for(let i=0;i<10;i+=2){
+   if(z.armLights&&i%2===0){
     const a=p((i+.18)/10),b=p((i+.82)/10)
-    if(lit){stroke(a,b,'rgba(255,35,45,.28)',.92);stroke(a,b,'#ff2839',.48);stroke(a,b,'#ff9990',.18)}
+    if(lights.redLeft){stroke(a,b,'rgba(255,35,45,.28)',.92);stroke(a,b,'#ff2839',.48);stroke(a,b,'#ff9990',.18)}
     else stroke(a,b,'#713c42',.14)
    }
-  }
+  })
+  queue(g.signalBase,()=>{
   stroke(screen(g.signalBase),sig,'#413e4c',.19)
   // Two alternating upper red lamps and one central lower white lamp.
   const unit=Math.max(2.2,s*.64)
@@ -215,5 +273,6 @@ function drawGates(M,z,state,now){
   lamp(-.52,0,'#ff3035','#693037',lights.redLeft)
   lamp(.52,0,'#ff3035','#693037',lights.redRight)
   lamp(0,.82,'#fffdf3','#66666d',lights.white)
+  })
  }
 }

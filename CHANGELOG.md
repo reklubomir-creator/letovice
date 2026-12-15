@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.14 · 15. 12. 2026
+
+- Simulované rezervace obou průběžných kolejí, čekání za soupravou a při obsazení přednostně druhá kolej; bez přeskakování mezi kolejemi během jízdy. Přejezdy využívají čas a kolej skutečně kreslené soupravy.
+- Kolize silničních vozidel kontrolovány po celé trase pomocí orientovaných půdorysů a průběžné kontroly pohybu, včetně společných úseků a křižovatek; vozidlo nevznikne uvnitř jiného.
+- Pohyblivá doprava a jednotlivé části přejezdu se kreslí ve společném prostorovém pořadí podle natočení mapy.
+
 ## 1.7.13 · 15. 12. 2026
 
 - Světla vozidel se kreslí jen na viditelném čele bez záře přes karoserii, zachován přední světelný kužel.
