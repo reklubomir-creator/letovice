@@ -9,7 +9,7 @@ test('long apartment walls share entrance axes and cover their full length',()=>
  assert.ok(a.doors.every((x,i)=>Math.abs(x+c.doors[i]-1)<1e-8))
  assert.equal(a.windows.length,c.windows.length)
  assert.ok(a.windows.length>=18&&a.windows[0]<.05&&a.windows.at(-1)>.95)
- assert.ok(apartmentFacadeLayout(b,1).blank)
+ for(const j of [1,3]){const end=apartmentFacadeLayout(b,j);assert.ok(end.blank);assert.deepEqual(end.windows,[])}
 })
 test('segmented slab wall keeps common grid and does not invent extra doors',()=>{
  const b={id:123456,rings:[[[0,0],[20,0],[51,0],[51,12],[0,12]]],profile:{subtype:'slab'}}
@@ -20,4 +20,9 @@ test('S2 Moravia has red front and doors, R19 keeps blue scheme',()=>{
  assert.equal(livery({line:'S2'}).nose,'#c9283c')
  assert.equal(livery({line:'S2'}).door,'#cb243a')
  assert.equal(livery({line:'R19'}).stripe,'#1767a8')
+})
+
+test('mapped slab ends are windowless even with a long gable and known entrances',()=>{
+ const b={id:849119749,rings:[[[0,0],[60,0],[60,20],[0,20]]],profile:{subtype:'slab'}}
+ for(const j of [1,3]){const e=apartmentFacadeLayout(b,j);assert.equal(e.blank,true);assert.deepEqual(e.windows,[])}
 })
