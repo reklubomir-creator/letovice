@@ -22,7 +22,7 @@ const special=new Map([
  [1193193124,['#fae3c2','#bc5136',2,8,'arcade']],
  [113989518,['#f6ebce','#53485e',2,10.2,'monastery']],
  [282549737,['#fff3db','#494958',2,13,'chapel']],
- [283440785,['#fff5cd','#c35336',1,12.4,'church']],
+ [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
  [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
  [113989492,['#fff6df','#726375',4,13.8,'school']],
@@ -42,7 +42,7 @@ function clock(a,x,y,R){
 function spire(a,x,y,s,kind){
  const {P,poly,line,box,ellipse,spark}=a
  const b=kind==='onion'
- let H=(b?10.4:12.8)*s,R=(b?3.3:4.7)*s
+ let H=(b?10.4:12.8)*s,R=(b?3.3:3.7)*s
  if(b){
   box(x-R*.29,y-H*.88,R*.58,H*.85,P.ink)
   for(let i of [-1,1])box(x+i*R*.22,y-H*.79,R*.1,H*.33,P.leaf)
@@ -64,13 +64,13 @@ function spire(a,x,y,s,kind){
 }
 function belfry(a,x,y,S,onion){
  const {box,poly,P,line,ellipse,glow}=a
- const h=(onion?19:22)*S,w=(onion?5.5:7.8)*S,Y=y-h,L=x-w*.61,R=x+w*.58,M=x+.23*w
+ const h=(onion?19:22)*S,w=(onion?6.5:8.8)*S,Y=y-h,L=x-w*.61,R=x+w*.58,M=x+.23*w
  const g=onion?1.8:1.35
  if(onion){
   poly([[L-4*S,Y+8*S],[L-3*S,Y+5*S],[L-S,Y+4*S],[L,Y+2*S],[R,Y+2*S],[R+S,Y+4*S],[R+3*S,Y+5*S],[R+4*S,Y+8*S]],'#ffe0bb',P.ink)
  }
- poly([[L,y],[L,Y],[M,Y+S*g],[M,y+S]],'#ffdea6',P.ink)
- poly([[R,y-.3*S],[R,Y-.18*S],[M,Y+S*g],[M,y+S]],'#b78b7a',P.ink)
+ poly([[L,y],[L,Y],[M,Y+S*g],[M,y+S]],onion?'#f4e5cb':'#f5f0e2',P.ink)
+ poly([[R,y-.3*S],[R,Y-.18*S],[M,Y+S*g],[M,y+S]],onion?'#b8a18b':'#bcb8ad',P.ink)
  for(let j of [0,5.6,13]){
   line([[L-S*.24,Y+j*S],[M,Y+S*(j+g)],[R+.24*S,Y+(j-.18)*S]],P.wall,.7*S)
   line([[L-S*.22,Y+(j-.26)*S],[M,Y+S*(j+g-.26)],[R+.24*S,Y+(j-.42)*S]],P.snow,.35*S)
@@ -134,8 +134,8 @@ function facade(a,b,f){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
-   let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:church?1.95:1.38)*s)
-   let hi=hw*(isDoor?.75:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
+   let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:1.38)*s)
+   let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
    let left=X-wid/2,lit=rng()<(.21+.50*a.t+(b.centre?.18:0))||isArch||isDoor
    if(s<1.32){box(left,top,wid,hi,lit?P.gold:P.dark);continue}
    let F=s*.22
@@ -164,9 +164,12 @@ function facade(a,b,f){
    }
   }
  }
+ if(kind==='church'&&s>1.15&&len>5){
+  for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix(shaded,P.stone,.35),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
+ }
  if(len>6&&s>=1.55){
   let x=L*.5
-  if(b.centre||b.spec||b.id%6===0){
+  if(!church&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    for(let j=0;j<n;j++)garland(a,j*L/n,-hw*.94,(j+1)*L/n,-hw*.94,Math.min(s*.84,hw*.18),Math.max(4,Math.floor(len/n*1.38)))
   }
