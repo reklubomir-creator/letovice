@@ -189,6 +189,61 @@ export function passageOutline(L,h,opening,s){
  const x=L*opening.t,w=Math.min(opening.width*s/2,x*.9,(L-x)*.9),z=Math.min(opening.height*s*UP,h*.8)
  return [[0,0],[x-w,0],[x-w,-z],[x+w,-z],[x+w,0],[L,0],[L,-h],[0,-h]]
 }
+// Wrap the recessed shop around the short bevel between the two frontages.
+// Project the same interior through each visible face's depth mask.
+function wineArcade(a,b,f){
+ const {c,s,point,poly,line,ellipse}=a
+ const [nw,n,e,,,,,,,,w]=b.rings[0]
+ const P=([x,y],z=0)=>point(x,y,z,b.base)
+ const between=(p,q,t)=>p.map((x,i)=>x+(q[i]-x)*t)
+ const start=between(e,n,.29)
+ const fronts=[[start,n,[0,.48,1]],[n,nw,[0,1]],[nw,w,[0,.18,.36,.59,.79,.99]]]
+ const [left,right,piers]=fronts.find((_,i)=>[1,0,10][i]===f.j)
+ const foot=t=>between(left,right,t)
+ const rim=[]
+ for(let i=1;i<piers.length;i++)for(let j=0;j<=16;j++){
+  const t=j/16
+  rim.push(P(foot(piers[i-1]+(piers[i]-piers[i-1])*t),2.65+.47*4*t*(1-t)))
+ }
+ c.save()
+ c.beginPath();c.moveTo(...P(left));c.lineTo(...P(right))
+ for(const p of rim.reverse())c.lineTo(...p)
+ c.closePath();c.clip()
+ c.fillStyle='#433b3b';c.fillRect(0,0,a.w,a.h)
+ const corner=[57.65,22.15],end=[56.24,43.25],door=[start[0],22.12]
+ const floor=[start,n,nw,w,end,corner,door]
+ poly(floor.map(p=>P(p)),'#9b9090')
+ const walls=[[door,corner,4],[corner,end,13]]
+ for(const [p,q,count] of walls){
+  const at=(t,z)=>P(between(p,q,t),z)
+  for(let i=0;i<count;i++){
+   const u=i/count,v=(i+1)/count
+   const panel=(lo,hi,col)=>poly([at(u,lo),at(v,lo),at(v,hi),at(u,hi)],col)
+   panel(0,3.3,'#574944')
+   panel(.18,2.77,i%3?'#293542':'#384b54')
+   panel(2.2,2.3,'#b4aea2')
+   if(i===1)panel(1.13,1.27,'#ab3937')
+   else if(i%3===0)panel(.41,.82,'#425c47')
+   line([at(u,0),at(u,2.8)],'#d0c8b9',.105*s)
+   const outside=p===door?[start,n]:[nw,w]
+   line([at(u,0),P(between(...outside,u))],'#746d72',.04*s)
+  }
+ }
+ line(rim,'#463738',.26*s)
+ c.restore()
+ // Round columns stay vertical and retain their diameter at oblique angles.
+ for(const t of piers){
+  const [x,y]=P(foot(t)),r=.205*s,h=2.76*UP*s
+  const metal=(f.j===0||f.j===10&&t===0||f.j===1&&t===1)
+  ellipse(x,y,r*1.65,r*.52,'#463b3b80')
+  for(const [u,width,col] of [[-1,2,'#78787a'],[-.95,1.5,metal?'#9ea6ad':'#d5d3cb'],[-.66,.53,'#fff9e9']]){
+   c.fillStyle=col;c.fillRect(x+u*r,y-h,width*r,h)
+  }
+  c.fillStyle='#595959';c.fillRect(x-r,y-.34*s,2*r,.34*s)
+  ellipse(x,y,r,r*.3,'#555459')
+ }
+}
+
 function facade(a,b,f){
  let {s,P,c,glow,line,box,poly,spark,ellipse}=a
  let {color,levels,kind,H,roof,rng,trim}=b
@@ -200,7 +255,7 @@ function facade(a,b,f){
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
- if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&(f.j===1||f.j===10))){
+ if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
   const pane=(x,y,w,d,col=oak)=>{
    box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
@@ -290,22 +345,13 @@ function facade(a,b,f){
      if(z<7)box(x-w/2,y+d*.63,w,.075*s,white)
     }
    }
-   box(0,-2.79*s,L,2.79*s,'#53443e')
-   const piers=[.02,.18,.33,.6,.79,.985]
-   for(let i=1;i<piers.length;i++){
-    const left=piers[i-1]*L,right=piers[i]*L,w=right-left
-    pane((left+right)/2,-2.54*s,w-.36*s,2.35*s,'#c7c3b9')
-    if(i>2)for(let j=1;j<4;j++)box(left+w*j/4,-2.54*s,.08*s,2.35*s,white)
-    const curve=Array.from({length:13},(_,j)=>[left+w*j/12,(-2.39-.37*Math.sin(Math.PI*j/12))*s])
-    poly([[left,-2.81*s],[right,-2.81*s],...curve.reverse()],'#ce9f94')
-   }
-   for(const u of piers){
-    box(u*L-.16*s,-2.67*s,.32*s,2.67*s,'#b0a698')
-    box(u*L-.16*s,-2.67*s,.21*s,2.67*s,white)
-   }
-   box(.23*L,-3.49*s,.27*L,.7*s,'#273d32')
+   box(.23*L,-3.58*s,.27*L,.7*s,'#273d32')
    c.fillStyle='#ffcb9c';c.textAlign='center';c.font='bold '+s*.49+'px sans-serif'
    c.fillText('VESELÁ VINOTÉKA',.365*L,-2.96*s,.26*L)
+  }else if(f.j===0){
+   box(0,-h,L,h,'#c5988d')
+   for(const z of [5.82,8.85])pane(L/2,-z*s,L*.76,1.8*s,white)
+   for(const z of [6.59,9.42])box(0,-z*s,L,.17*s,white)
   }else{
    box(0,-h,L*.24,h,'#ebe6dc')
    for(let j=0;j<6;j++)pane(L*.12,-h+(.32+1.5*j)*s,L*.19,1.32*s,white)
@@ -313,9 +359,9 @@ function facade(a,b,f){
    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=glass;c.fill();c.strokeStyle=white;c.lineWidth=.11*s;c.stroke()
    box(x-.05*s,y-r,.1*s,2*r,white);box(x-r,y-.05*s,2*r,.1*s,white)
    pane(x,-2.3*s,3.3*s,2.25*s,white)
-   box(x-1.94*s,-3.05*s,3.88*s,.63*s,'#4e303a')
+   box(x-1.94*s,-3.54*s,3.88*s,.63*s,'#4e303a')
    c.fillStyle=trim;c.textAlign='center';c.font='bold '+s*.45+'px sans-serif'
-   c.fillText('VINOTÉKA',x,-2.56*s,3.52*s)
+   c.fillText('VINOTÉKA',x,-3.05*s,3.52*s)
   }
   c.restore();return
  }
@@ -1053,7 +1099,10 @@ export function buildings(a,city){
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
-    for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
+   for(const f of faces)a.paint(f.key3d,()=>{
+    facade(a,b,f)
+    if(kind==='mas11'&&s>=1.15&&[0,1,10].includes(f.j))wineArcade(a,b,f)
+   })
    drawRoof(a,b)
    if(b.wing==='office')fireStationTower(a,b)
    if(kind==='mas7')cornerBalconies(a,b)
