@@ -183,6 +183,16 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // Pražská: taper the extra lane over the approach to PENNY.
+ const approach=lines.find(l=>l.id===299638891)
+ if(approach&&!approach.pavement&&approach.len>30){
+  const edge=side=>[0,approach.d[1],approach.len-26,approach.len-18,approach.len-8,approach.len].map(d=>{
+   const [x,y,dx,dy]=along(approach,d),t=clamp((approach.len-d)/26,0,1)
+   const r=side*(4+.8*t*t*(3-2*t))
+   return [x-dy*r,y+dx*r]
+  })
+  approach.pavement=[[[...edge(1),...edge(-1).reverse()]]]
+ }
  alignSidewalks(lines)
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]

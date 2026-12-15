@@ -1,4 +1,4 @@
-import {laneOffset} from './road-collision.js'
+import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
@@ -87,7 +87,10 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  let [X,Y]=along(l,at)
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
- else if(!extra.parked){const offset=laneOffset(l,at);X-=ty*offset;Y+=tx*offset}
+ else if(!extra.parked){
+  const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13)
+  X=pose.x;Y=pose.y;tx=pose.dx;ty=pose.dy
+ }
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
  const [x,y]=screen(X,Y,lift)
  if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z||M.obscured(x,y))return

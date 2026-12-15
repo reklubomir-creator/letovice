@@ -64,3 +64,31 @@ test('Pražská: both separate carriageways leave the sidewalk clear',()=>{
  }
  assert.equal(laneOffset(match(distancePath([[0,0],[12,0]])),6),1.35)
 })
+
+import {collisionLimitedRoad} from '../src/road-collision.js'
+function checkPassing(pts,match,halves){
+ const pair=[pts,[...pts].reverse()].map((path,i)=>({
+  l:match(distancePath(path)),half:halves[i],width:halves[i]>2.2?1.21:.99,nextSpeed:10,from:0
+ }))
+ for(let i=0;i<Math.ceil(pair[0].l.len*4);i++){
+  for(const v of pair)v.next=Math.min(v.from+.5,v.l.len)
+  collisionLimitedRoad(pair)
+  for(const v of pair)v.from=v.next
+  const [a,b]=pair.map(v=>roadPose(v.l,v.from,v.half,v.width))
+  assert.ok(!roadOverlap(a,b))
+  if(pair.every(v=>v.from>=v.l.len))return
+ }
+ assert.fail('Oncoming vehicles did not clear the road')
+}
+test('Pražská at PENNY: two-way traffic clears the taper and bends',()=>{
+ const city=cityData(JSON.parse(readFileSync(new URL('../data/city.json',import.meta.url))),{})
+ const match=laneMatcher(city.lines)
+ const pts=[299638891,299638893].flatMap((id,i)=>city.lines.find(l=>l.id===id).pts.slice(i?1:0))
+ for(const halves of [[2.13,2.13],[2.13,8.1],[5.2,5.2],[8.1,8.1]])checkPassing(pts,match,halves)
+})
+test('One vehicle waits before an obstructed corner and resumes',()=>{
+ for(const degree of [45,55,60,70,80,90]){
+  const t=degree*Math.PI/180
+  checkPassing([[0,0],[30,0],[30+30*Math.cos(t),30*Math.sin(t)]],l=>l,[2.13,2.13])
+ }
+})
