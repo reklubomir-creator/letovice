@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.0 · 15. 12. 2026
+
+- Prostorové věže kostelů a korekce výšky domu Bártova 78/2 podle fotografií.
+
 ## 1.4.2 · 15. 12. 2026
 
 - Srozumitelné rozlišení prázdného radaru a výpadku dat.
