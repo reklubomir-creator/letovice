@@ -282,10 +282,11 @@ export function animate(M){
     c.strokeStyle='#162441dc';c.lineWidth=4;c.strokeText(name,u,v+5);c.fillStyle=part?'#ffe5a1':'white';c.fillText(name,u,v+5)
    }
   }
-  if(config.labels&&z>1.2){
+  if(config.labels&&z>.65){
    c.save();c.font='700 13px system-ui';c.textAlign='center';c.lineJoin='round'
-   for(const id of ['kostel','vaclav']){
-    const p=byId[id], [x,y]=M.screen(p.x,p.y,25)
+   for(const id of ['kostel','vaclav','letiste']){
+    if(id!=='letiste'&&z<=1.2)continue
+    const p=byId[id], [x,y]=M.screen(p.x,p.y,id==='letiste'?0:25)
     const v=y-12,W=c.measureText(p.name).width/2+5
     if(x-W<4||x+W>w-4||v<80||v>h-15)continue
     c.strokeStyle='#162441';c.lineWidth=4;c.strokeText(p.name,x,v)

@@ -15,9 +15,9 @@ export const places=[
  ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. V sousedství školy jsou sportovní hřiště.','zs komenskeho'],
  ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí.','stredni skola mss stredni skola stavebni'],
  ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Okrový dům se zdobeným průčelím a obloukovými okny stojí na západní straně řeky.','zus'],
- ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'U Tyršovy ulice','U knihovny najdeš také turistické informační centrum a malý park.','infocentrum mks'],
+ ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
  ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Na západ od zámeckého parku, za železniční tratí, leží fotbalové hřiště.','fotbal stadion sportoviste'],
- ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén leží v severovýchodní části města. Kousek dál jsou tenisové kurty.','plovarna bazen'],
+ ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén s modrým tobogánem, žlutou skluzavkou a vodním hřibem. Kousek dál jsou tenisové kurty.','plovarna bazen'],
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
  ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],
@@ -26,6 +26,15 @@ export const places=[
  ['pivoteka','SALENAtéka Letovice',111,-837,16,3,[113990097],'Pražská 419/58','Pivotéka a vinotéka na Pražské. V mapě ji poznáš podle výlohy s lahvemi.','pivoteka vinoteka pivo'],
  ['pekarna','Moravec – pekárny',88,-27,15,3,[113988674],'Masarykovo náměstí 149/10','Prodejna pečiva na náměstí. Za výlohou se zlatým nápisem najdeš stylizované bochníky.','pekarna pecivo'],
  ['delikas','Delikas',-144,-56,15,3,[113990326],'Masarykovo náměstí 163/40','Cukrárna a snack bar na náměstí. Podívej se na výlohu se zákusky.','cukrarna snack bar'],
+ ['ms-tyrsova','Mateřská škola – Tyršova',-165.2,70.2,10,7,[113989454],'Tyršova 336/2','Pracoviště Mateřské školy Letovice ve společné budově s městskou knihovnou a infocentrem.','ms skolka materska skola tyrsova'],
+ ['ms-komenskeho','Mateřská škola – Komenského',664.5,227.3,9,7,[55935890],'Komenského 671/11','Pracoviště Mateřské školy Letovice.','ms skolka materska skola komenskeho'],
+ ['ms-capkova','Mateřská škola – Čapkova',-23.2,115.8,9,4,[113989971],'Čapkova 802/10','Pracoviště Mateřské školy Letovice.','ms skolka materska skola capkova'],
+ ['ms-trebetinska','Mateřská škola – Třebětínská',916.4,-1377.8,9,7,[394959882],'Třebětínská 28/19','Pracoviště Mateřské školy Letovice v Třebětíně.','ms skolka materska skola trebetin'],
+ ['albert','Albert supermarket',86.7,-85.4,8,5,[113988594],'Českobratrská 1028/2a','Prodejna na této adrese byla podle investora otevřena 1. listopadu 2025. Vzhled je stylizovaný podle dostupných podkladů.','potraviny supermarket obchod'],
+ ['penny','PENNY Market',34.6,-475.4,7,5,[570907968],'Pražská 1120/25','Supermarket s červeným značením a krytým prostorem pro nákupní vozíky.','potraviny supermarket obchod kik'],
+ ['coop-albina','COOP Jednota – Albína Krejčího',513.7,231.3,9,7,[273805369],'Albína Krejčího 840/2','Prodejna potravin.','coop jednota potraviny obchod'],
+ ['coop-prazska','COOP Jednota – Pražská',126,-746.9,10,4,[113989527],'Pražská 807/48','Prodejna s oranžovou fasádou a krytým vstupem.','coop jednota potraviny obchod'],
+ ['letiste','Letiště Letovice (LKLETO)',1758.3,1.48,2.1,0,[],'Sportovní letiště · Písečná','Veřejná plocha pro sportovní létání. Travnatá dráha 16/34, podle VFR příručky. Model je orientační, nikoli navigační.','letiste lkleto letecky klub letadla draha aeroklub'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
@@ -63,8 +72,9 @@ export function makeSearch(data,index){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
-  const pl=places.find(p=>p.ids.includes(id))
-  if(pl)return pl
+  const matches=places.filter(p=>p.ids.includes(id))
+  if(matches.length>1)return {...matches[0],name:matches.map(p=>p.name).join(' / '),text:'Společná budova: '+matches.map(p=>p.name).join(', ')+'. '+matches[0].text}
+  if(matches.length)return matches[0]
   if(id){
    const b=data.buildings.find(b=>b.id===id)
    if(b){
@@ -72,6 +82,10 @@ export function makeSearch(data,index){
     if(hits.length)return hits.sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
    }
   }
+  const pool=data.zones.find(q=>q.id===50997662)
+  if(pool&&pointIn([x,y],pool.rings[0]))return byId.bazen
+  const a=20*Math.PI/180,dx=x-byId.letiste.x,dy=y-byId.letiste.y
+  if(!id&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=235&&Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=20)return byId.letiste
   return places.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
  }
  return {search,lookup,streets,addrs}

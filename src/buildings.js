@@ -11,6 +11,9 @@ const shops={
  113990326:[5,'DELIKAS','#a83c58','#ffacb4']
 }
 export const special=new Map([
+ [113988594,['#e7e8e4','#687783',1,5.3,'albert']],
+ [570907968,['#d5d3cf','#a84e38',1,5.8,'penny']],
+ [113989527,['#e8a36f','#536451',1,3.8,'coop']],
  [113988425,['#c4c9cc','#575552',2,7.2,'bartova']],
  [113990252,['#e8c99e','#a34a34',2,7.8,'ice']],
  [113990097,['#f6deb7','#804632',2,7.1,'wine']],
@@ -122,6 +125,21 @@ function facade(a,b,f){
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(dx<2||s<.48||len<1.6){c.restore();return}
+ if(['albert','penny','coop'].includes(kind)){
+  const brand=kind==='albert'?['#2165a7','#f7d746','albert']:kind==='penny'?['#bf2329','#fff1d2','PENNY']:['#e47b28','#fff8e9','coop']
+  box(0,-h,L,.72*s,brand[0])
+  if(len>10){
+   const X=L*.5,W=Math.min(L*.58,8*s)
+   box(X-W/2,-2.7*s,W,2.7*s,'#344e62')
+   for(let j=1;j<4;j++)box(X-W/2+j*W/4,-2.7*s,.13*s,2.7*s,'#b8c5c6')
+   box(X-W*.65,-3.15*s,W*1.3,.46*s,brand[0])
+   const signW=Math.min(L*.8,7.2*s),signH=1.05*s
+   box(X-signW/2,-h+.85*s,signW,signH,brand[0])
+   c.fillStyle=brand[1];c.font='bold '+Math.max(3,.83*s)+'px sans-serif';c.textAlign='center';c.fillText(brand[2],X,-h+1.63*s,signW*.88)
+   if(kind==='penny')for(let j of [-1,1])box(X+j*W*.55-.13*s,-2.7*s,.26*s,2.7*s,brand[0])
+  }
+  c.restore();return
+ }
  box(0,-s*.7,L,s*.7,kind==='bartova'?'#754c38':mix(shaded,P.stone,.58))
  if(kind==='chapel'){
   // Photo reference: the west-facing front has a single axial portal and
@@ -644,7 +662,7 @@ export function buildings(a,city){
   let color=spec?.[0]||plaster[Math.floor(rng()*plaster.length)]
   let roof=mix(spec?.[1]||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):kind==='albert'?[]:b.roof,color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue

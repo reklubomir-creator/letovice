@@ -231,7 +231,7 @@ function bind(M){
   const [X,Y]=M.world(x,y)
   let p=index.lookup(M.hit(x,y),X,Y,M.z)
   if(!p&&X>-63&&X<43&&Y>-18&&Y<17)p=byId.namesti
-  if(p)info(p)
+  if(p)info(p,true)
  }
  const shortcuts=[...document.querySelectorAll('[data-place]')]
  M.onDraw=()=>{
