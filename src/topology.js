@@ -64,11 +64,41 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    else crossings.push({x:p[0],y:p[1],angle,w:e.l.w,points:[p]})
   }
  }
- // P6815: Tyršova, u fotbalového hřiště. Official crossing inventory coordinates.
- const [px,py]=geo([16+34/60+12.98788/3600,49+32/60+33.70650/3600])
- const p6815=crossings.filter(z=>Math.hypot(z.x-px,z.y-py)<20).sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py))[0]
- if(p6815){p6815.number='P6815';p6815.armLights=true}
+ // Official Správa železnic inventory (2021), matched by coordinates, never guessed.
+ const inventory=[
+  [6812,30,51.68512,35,6.36523],[6813,31,15.97262,35,2.17009],
+  [6814,32,8.82415,34,35.95286],[6815,32,33.70650,34,12.98788],
+  [6816,33,54.41828,33,57.20601],[6817,35,21.65675,32,34.45213],
+  [6818,35,29.34524,32,27.15220],[6819,35,38.79827,32,18.10289],
+  [6820,36,4.31635,31,57.73888],[6821,36,15.26495,31,52.79405],
+  [6822,36,47.32938,31,53.57236]
+ ]
+ for(const [id,latm,lats,lonm,lons] of inventory){
+  const [px,py]=geo([16+lonm/60+lons/3600,49+latm/60+lats/3600])
+  const z=crossings.filter(z=>Math.hypot(z.x-px,z.y-py)<20).sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py))[0]
+  if(z){z.number='P'+id;if(id===6815)z.armLights=true}
+ }
  const roadFind=index(motor)
+ const propFind=index(roads)
+ const propHeadings=new Map()
+ for(const [k,x,y,t] of props){
+  if(!['bus_stop','bench','shelter','post_box'].includes(k))continue
+  let best=null
+  for(const e of propFind([x,y],24)){
+   if(k==='bus_stop'&&!motorKinds.has(e.l.k))continue
+   const n=nearest([x,y],e)
+   if(!best||n.d<best.d)best=n
+  }
+  let nx=Math.cos(t||0),ny=Math.sin(t||0)
+  if(best){
+   const dx=Math.cos(best.angle),dy=Math.sin(best.angle),side=(x-best.q[0])*(-dy)+(y-best.q[1])*dx>=0?1:-1
+   // Stop signs face traffic coming along the adjacent lane; benches face the path.
+   if(k==='bus_stop'){nx=-side*dx;ny=-side*dy}
+   else {nx=side*dy;ny=-side*dx}
+  }
+  propHeadings.set(k+':'+x+':'+y,[nx,ny])
+ }
+
  const zebras=props.filter(p=>p[0]==='crossing').map(([,x,y,t])=>{
   let best=null
   for(const e of roadFind([x,y],6)){
@@ -106,7 +136,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    if(chosen)z.approaches[sign]=chosen
   }
  }
- return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,...streetFurniture(lines,crossings,buildings,zones)}
+ return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,propHeadings,...streetFurniture(lines,crossings,buildings,zones)}
 }
 
 const crossingSpread=z=>Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*Math.cos(z.angle)+(q[1]-z.y)*Math.sin(z.angle))))

@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.15 · 15. 12. 2026
+
+- Výstražníky mají pevnou orientaci podle příjezdu, prostorovou boční stěnu, šedou zadní stranu bez světel a štítek s evidenčním číslem ověřeným podle souřadnic.
+- Zastávkové označníky, lavičky, přístřešky a poštovní schránky používají pevné osy odvozené od okolní komunikace; neotáčejí se za kamerou.
+- Přidány regresní testy pohledu na čelo, zadní stranu a hranu výstražníku.
+
 ## 1.7.14 · 15. 12. 2026
 
 - Simulované rezervace obou průběžných kolejí, čekání za soupravou a při obsazení přednostně druhá kolej; bez přeskakování mezi kolejemi během jízdy. Přejezdy využívají čas a kolej skutečně kreslené soupravy.

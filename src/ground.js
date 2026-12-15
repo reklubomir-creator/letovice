@@ -4,6 +4,7 @@ import {spruce,deciduous,lamp,snowman,hut,garland} from './winter.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
+import {panel} from './oriented-props.js'
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
@@ -239,15 +240,28 @@ export function ground(a,data,trees){
   if(!visible(u,v,10*s))continue
   if(k==='crossing')continue
   else add(v,()=>{
+   const [nx,ny]=details.propHeadings?.get(k+':'+x+':'+y)||[Math.cos(t||0),Math.sin(t||0)]
+   const pole=(h)=>line([point(x,y),point(x,y,h)],P.ink,.16*s)
+   const plate=(h,W,H,D,front,back)=>panel(c,point,cam,x,y,h,nx,ny,W,H,D,front,back)
+   const solid=col=>(ctx,w,h)=>{ctx.fillStyle=col;ctx.fillRect(-w,-h,2*w,2*h)}
    if(k==='bus_stop'){
-    box(u,v-3*s,.16*s,3*s,P.ink);box(u-.59*s,v-3.1*s,1.3*s,1.28*s,'#27579f')
-    box(u-.4*s,v-2.95*s,.9*s,.72*s,'#fffada');box(u-.3*s,v-2.8*s,.7*s,.27*s,P.ink)
+    pole(2.8)
+    plate(2.8,1.05,1.05,.10,(ctx,w,h)=>{
+     solid('#27579f')(ctx,w,h);ctx.fillStyle='#fffada';ctx.fillRect(-w*.72,-h*.65,w*1.44,h*1.13)
+     ctx.fillStyle=P.ink;ctx.fillRect(-w*.5,-h*.34,w,h*.4)
+    },solid('#8d9198'))
    }else if(k==='bench'||k==='shelter'){
-    let h=k==='bench'?.78:2.6
-    for(let i of [-1,1])box(u+i*s,v-h*s,.18*s,h*s,P.ink)
-    box(u-1.3*s,v-h*s,2.7*s,.58*s,P.bark);box(u-1.3*s,v-h*s,2.7*s,.18*s,P.snow)
+    const shelter=k==='shelter',h=shelter?2.6:.78,half=shelter?1.35:1.05
+    const at=(u,v,z)=>point(x+ny*u+nx*v,y-nx*u+ny*v,z)
+    for(const i of [-half,half])line([at(i,-.23,0),at(i,-.23,h)],P.ink,.16*s)
+    if(!shelter)poly([at(-half,-.26,.46),at(half,-.26,.46),at(half,.36,.46),at(-half,.36,.46)],P.bark)
+    plate(shelter?1.3:.73,half*2,shelter?2.4:.38,.09,solid(shelter?'#7993a5':P.bark),solid(shelter?'#667d8c':P.bark))
+    if(shelter)poly([at(-half-.15,-.48,h),at(half+.15,-.48,h),at(half+.15,.65,h),at(-half-.15,.65,h)],P.snow)
    }else if(k==='post_box'){
-    box(u,v-1.6*s,.18*s,1.6*s,P.ink);box(u-.33*s,v-1.65*s,.8*s,.85*s,'#f77c32');box(u-.27*s,v-1.43*s,.66*s,.15*s,P.ink)
+    pole(1.3)
+    plate(1.3,.8,.85,.25,(ctx,w,h)=>{
+     solid('#f77c32')(ctx,w,h);ctx.fillStyle=P.ink;ctx.fillRect(-w*.78,-h*.2,w*1.56,h*.28)
+    },solid('#c76b2c'))
    }else {box(u,v-4*s,.16*s,4*s,P.ink);a.spark(u,v-4*s,.65*s)}
   })
  }

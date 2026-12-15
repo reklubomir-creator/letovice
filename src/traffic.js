@@ -2,6 +2,7 @@ import {alignment,coach} from './rail.js'
 import {roadPose,roadIndex} from './road-collision.js'
 import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
 import {gateGeometry} from './topology.js'
+import {panel,faceView,approachNormal} from './oriented-props.js'
 import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {emergencyTrips} from './vehicle-life.js'
@@ -249,13 +250,14 @@ function drawGates(M,z,state,now,queue){
   const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
   const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
+  const [nx,ny]=approachNormal(z.angle,sign),frontVisible=faceView(M.cam,nx,ny)>0
   queue(g.base,()=>{stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)})
   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
   const ground=f=>[g.hinge[0]+(g.tip[0]-g.hinge[0])*f,g.hinge[1]+(g.tip[1]-g.hinge[1])*f]
   for(let i=0;i<10;i++)queue(ground((i+.5)/10),()=>{
    stroke(p(i/10),p((i+1)/10),'#523c45',.32)
    stroke(p(i/10),p((i+1)/10),i%2?'#c83235':'#fff5df',.23)
-   if(z.armLights&&i%2===0){
+   if(z.armLights&&frontVisible&&i%2===0){
     const a=p((i+.18)/10),b=p((i+.82)/10)
     if(lights.redLeft){stroke(a,b,'rgba(255,35,45,.28)',.92);stroke(a,b,'#ff2839',.48);stroke(a,b,'#ff9990',.18)}
     else stroke(a,b,'#713c42',.14)
@@ -263,16 +265,26 @@ function drawGates(M,z,state,now,queue){
   })
   queue(g.signalBase,()=>{
   stroke(screen(g.signalBase),sig,'#413e4c',.19)
-  // Two alternating upper red lamps and one central lower white lamp.
-  const unit=Math.max(2.2,s*.64)
-  c.fillStyle='#eee9dd';c.fillRect(sig[0]-1.12*unit,sig[1]-.55*unit,2.24*unit,1.9*unit)
-  c.fillStyle='#242238';c.fillRect(sig[0]-unit,sig[1]-.43*unit,2*unit,1.65*unit)
-  const lamp=(dx,dy,on,off,active)=>{
-   c.beginPath();c.arc(sig[0]+dx*unit,sig[1]+dy*unit,.33*unit,0,Math.PI*2);c.fillStyle=active?on:off;c.fill()
-  }
-  lamp(-.52,0,'#ff3035','#693037',lights.redLeft)
-  lamp(.52,0,'#ff3035','#693037',lights.redRight)
-  lamp(0,.82,'#fffdf3','#66666d',lights.white)
+  // Face points towards approaching drivers. Rear never displays a lamp.
+  const unit=Math.max(2.2/s,.64)
+  panel(c,M.screen,M.cam,...g.signal,nx,ny,2.24*unit,1.9*unit,.15,(ctx,w,h)=>{
+   ctx.fillStyle='#eee9dd';ctx.fillRect(-w,-h,2*w,2*h)
+   ctx.fillStyle='#242238';ctx.fillRect(-w+.12*unit,-h+.12*unit,2*w-.24*unit,2*h-.24*unit)
+   const lamp=(dx,dy,on,off,active)=>{
+    ctx.beginPath();ctx.arc(dx*unit,dy*unit,.30*unit,0,Math.PI*2);ctx.fillStyle=active?on:off;ctx.fill()
+   }
+   lamp(-.52,-.30,'#ff3035','#693037',lights.redLeft)
+   lamp(.52,-.30,'#ff3035','#693037',lights.redRight)
+   lamp(0,.45,'#fffdf3','#66666d',lights.white)
+  },(ctx,w,h)=>{
+   ctx.fillStyle='#858990';ctx.fillRect(-w,-h,2*w,2*h)
+   ctx.fillStyle='#a2a4a8';ctx.fillRect(-w+.08*unit,-h+.08*unit,2*w-.16*unit,2*h-.16*unit)
+   if(z.number){
+    ctx.fillStyle='#f8f8f3';ctx.fillRect(-.83*unit,.12*unit,1.66*unit,.47*unit)
+    ctx.fillStyle='#30343a';ctx.font='bold '+(.33*unit)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+    ctx.fillText(z.number,0,.36*unit)
+   }
+  })
   })
  }
 }
