@@ -1,5 +1,6 @@
 import {terrain,camera,cityData,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
+import {transportDetails} from './topology.js'
 export const read=async(name,onload)=>{
  const zipped=typeof DecompressionStream!=='undefined'&&name!=='square.json'
  let res=await fetch('./data/'+name+(zipped?'.gz':''))
@@ -25,6 +26,7 @@ export function createMap(raw,config,ready,fail){
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
   update(){dirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
+ data.transport=transportDetails(data.lines,data.props)
  M.light=()=>{
   M.t=({den:0,vecer:.55,noc:1})[config.time]??localLight()
   dirty=true

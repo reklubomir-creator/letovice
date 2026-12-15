@@ -3,7 +3,8 @@ import {random,along,intersects,inside,clamp} from './geo.js'
 import {spruce,deciduous,lamp,snowman,hut,garland} from './winter.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
-const foot=['path','footway','steps','track','cycleway','pedestrian']
+const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
+const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const zoneOrder=['farmland','residential','industrial','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
 export function ground(a,data,trees){
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
@@ -160,7 +161,7 @@ export function ground(a,data,trees){
     line(p,P.edge+'4d',.25*s)
    }}
   }
-  if(l.bridge&&s>.9){
+  if(l.bridge&&s>.9&&details.guardedBridges?.has(l.id)){
    for(let sign of [-1,1]){
     let pts=[]
     for(let j=0;j<=l.len+.8;j+=1.3){
@@ -168,7 +169,7 @@ export function ground(a,data,trees){
      line([[x,y],[x,y-s*1.16]],P.ink,.21*s);pts.push([x,y-s*1.16])
     }
     if(pts.length>1){line(pts,P.ink,.39*s);line(pts.map(([x,y])=>[x,y-s*.12]),P.snow,.16*s)}
-    if(!rail&&pts.length>4)for(let [x,y] of [pts[0],pts.at(-1)])add(y,()=>lamp(a,x,y+s,s*4.5))
+
    }
   }
  }
@@ -187,18 +188,16 @@ export function ground(a,data,trees){
  const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  for(let bridge of [0,1]){
   const list=dry.filter(l=>l.bridge===bridge)
-  const links=roadLinks.filter(j=>j.l.bridge===bridge&&(!foot.includes(j.l.k)||s>.34)&&(!foot.includes(j.other.k)||s>.34))
+  const links=roadLinks.filter(j=>j.l.bridge===bridge&&(!foot.includes(j.l.k)||s>.34)&&(!foot.includes(j.other.k)||s>.34)&&Math.hypot(j.a[0]-j.b[0],j.a[1]-j.b[1])>.18)
   for(const l of list)road(l,0)
   for(const j of links)line([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.48)*s)
   for(const l of list.filter(l=>foot.includes(l.k)))road(l,1)
-  for(const l of list.filter(l=>!foot.includes(l.k)&&l.k!=='rail'))road(l,1)
+  for(const l of list.filter(l=>l.k==='service'||l.k==='platform'))road(l,1)
   for(const j of links){
    const narrow=j.l.w<=j.other.w?j.l:j.other
-   const wide=narrow===j.l?j.other:j.l
-   const A=proj(j.a),B=proj(j.b),W=Math.min(j.l.w,j.other.w)
-   line([A,B],roadColor(narrow),W*s)
-   if(roadColor(wide)!==roadColor(narrow))line([proj(j.l===wide?j.a:j.b),proj(j.l===wide?j.a:j.b)],roadColor(wide),W*s*.8)
+   c.lineCap='butt';line([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
+  for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
  }
  viaduct(a)
@@ -212,35 +211,21 @@ export function ground(a,data,trees){
    poly([p(-1.45,v-hw),p(1.45,v-hw),p(1.45,v+hw),p(-1.45,v+hw)],mix(P.snow,'#ffffff',.4))
   }
  }
- // The level-crossing equipment is illustrative, not live railway signalling.
+ // The dynamic arms are rendered in traffic.js.
  if(s>.65)for(const z of details.crossings){
   if(!visible(...point(z.x,z.y),s*18))continue
   const co=Math.cos(z.angle),si=Math.sin(z.angle)
-  const p=(u,v,h=0)=>point(z.x+u*co-v*si,z.y+u*si+v*co,h)
+  const p=(u,v)=>point(z.x+u*co-v*si,z.y+u*si+v*co)
   const spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
-  const length=spread+1.7
-  poly([p(-length,-z.w/2),p(length,-z.w/2),p(length,z.w/2),p(-length,z.w/2)],P.stone)
+  const length=spread+2.25,deck=[p(-length,-z.w/2),p(length,-z.w/2),p(length,z.w/2),p(-length,z.w/2)]
+  poly(deck,mix(P.road,P.stone,.24))
   for(const l of dry.filter(l=>l.k==='rail'&&!l.bridge&&intersects(l.b,[z.x-18,z.y-18,z.x+18,z.y+18]))){
-   c.save();a.path([p(-length,-z.w/2),p(length,-z.w/2),p(length,z.w/2),p(-length,z.w/2)]);c.clip()
-   line(l.path,P.dark,l.w*s*.59);line(l.path,P.stone,l.w*s*.36);c.restore()
-  }
-  if(s<1)continue
-  for(const sign of [-1,1]){
-   const u=sign*(length+1.1),v=sign*(z.w/2+.6),origin=p(u,v)
-   add(origin[1],()=>{
-    const post=p(u,v,1.05),tip=p(u,v-sign*.62,3.8)
-    line([origin,post],P.ink,.38*s);line([origin,post],P.wall,.24*s)
-    line([post,tip],P.ink,.34*s)
-    for(let i=0;i<8;i++){
-     const a=i/8,b=(i+1)/8
-     line([[post[0]+(tip[0]-post[0])*a,post[1]+(tip[1]-post[1])*a],[post[0]+(tip[0]-post[0])*b,post[1]+(tip[1]-post[1])*b]],i%2?'#be3438':'#fff4e0',.23*s)
-    }
-    const pole=p(u+sign*.45,v,2.65)
-    line([p(u+sign*.45,v),pole],P.ink,.19*s)
-    box(pole[0]-.43*s,pole[1]-.22*s,.86*s,.48*s,P.dark)
-    ellipse(pole[0]-.21*s,pole[1],.13*s,.13*s,'#7a3335')
-    ellipse(pole[0]+.21*s,pole[1],.13*s,.13*s,'#7a3335')
-   })
+   c.save();a.path(deck);c.clip()
+   for(const side of [-.72,.72]){
+    const rail=l.pts.map((_,i)=>at(l,l.d[i],side))
+    line(rail,P.dark,.25*s);line(rail,P.wall,.11*s)
+   }
+   c.restore()
   }
  }
  if(s>1)for(const [k,x,y,t]of data.props){
@@ -260,24 +245,17 @@ export function ground(a,data,trees){
    }else {box(u,v-4*s,.16*s,4*s,P.ink);a.spark(u,v-4*s,.65*s)}
   })
  }
- if(s>1)for(let l of lines){
-  if(l.k==='wall'){line(l.path,P.stone,s);line(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
-  if(l.pavement||l.id===roadId||l.w<4.4||['river','dam'].includes(l.k)||l.bridge||l.len<14)continue
-  let n=Math.max(1,Math.round(l.len/26)),last=null
-  for(let i=0;i<n;i++){
-   const d=(i+.4)*l.len/n
-   const [px,py]=along(l,d)
-   if(Math.hypot(px+215,py+56)<23)continue
-   let [x,y]=at(l,d,l.w*.5+1.21)
+ if(s>1){
+  for(const l of lines)if(l.k==='wall'){line(l.path,P.stone,s);line(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
+  const last=new Map()
+  for(const {p,h,id,name} of details.lamps||[]){
+   if(!inside(p,a.bounds))continue
+   const [x,y]=proj(p),H=h*s
    if(!visible(x,y,s*10))continue
-   let H=(l.w>6?5.25:4.15)*s
-   glow(x,y,6*s,'#ffb040',.2+.22*a.t)
-   add(y,()=>lamp(a,x,y,H))
-   if(last&&l.name==='Masarykovo náměstí'&&Math.hypot(last[0]-x,last[1]-y)<s*40){
-    let [lx,ly]=last
-    add((y+ly)/2,()=>garland(a,x,y-H*.88,lx,ly-H*.88,s*1.6,22))
-   }
-   last=[x,y]
+   glow(x,y,6*s,'#ffb040',.2+.22*a.t);add(y,()=>lamp(a,x,y,H))
+   const prev=last.get(id)
+   if(prev&&name==='Masarykovo náměstí'&&Math.hypot(prev[0]-x,prev[1]-y)<s*40)add((y+prev[1])/2,()=>garland(a,x,y-H*.88,prev[0],prev[1]-H*.88,s*1.6,22))
+   last.set(id,[x,y])
   }
  }
  const sprites=new Map()

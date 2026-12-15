@@ -1,4 +1,4 @@
-import {clamp,bounds} from './geo.js'
+import {clamp,bounds,along,pointIn} from './geo.js'
 import {railLift,roadId} from './bridge.js'
 const roadKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway'])
 const motorKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track'])
@@ -27,14 +27,16 @@ function nearest(p,e){
  const q=[x+f*dx,y+f*dy]
  return {q,d:Math.hypot(p[0]-q[0],p[1]-q[1]),angle:Math.atan2(dy,dx)}
 }
-function joins(lines,limit){
+function joins(lines,limit,roads=false){
  const find=index(lines),out=[]
  for(const l of lines)for(const p of [l.pts[0],l.pts.at(-1)]){
   let best=null
   for(const e of find(p,limit)){
    if(e.l===l||e.l.bridge!==l.bridge)continue
+   if(roads&&motorKinds.has(l.k)!==motorKinds.has(e.l.k))continue
    const n=nearest(p,e)
    if(n.d>limit||best&&n.d>=best.d)continue
+   if(roads&&n.d>.18){const q=p===l.pts[0]?l.pts[1]:l.pts.at(-2),dx=p[0]-q[0],dy=p[1]-q[1];if((dx*(n.q[0]-p[0])+dy*(n.q[1]-p[1]))/(Math.hypot(dx,dy)*n.d||1)<.45)continue}
    best={...n,other:e.l}
   }
   if(best)out.push({a:p,b:best.q,l,other:best.other,bounds:bounds([p,best.q])})
@@ -71,5 +73,45 @@ export function transportDetails(lines,props=[]){
   }
   return best?{x:best.q[0],y:best.q[1],angle:best.angle,w:best.w}:{x,y,angle:t,w:5}
  })
- return {roadJoins:joins(roads,1.2),waterJoins:joins(water,2),crossings,zebras}
+ return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,...streetFurniture(lines,crossings)}
+}
+
+export function gateGeometry(z,sign,closed){
+ const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
+ const u=sign*(spread+3.3),v=-sign*(z.w/2+.5)
+ const world=(a,b,h=0)=>[z.x+a*co-b*si,z.y+a*si+b*co,h]
+ const arm=z.w/2+.65,theta=closed?0:Math.PI*.47
+ return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.65,v,2.4),signalBase:world(u+sign*.65,v)}
+}
+export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
+function streetFurniture(lines,crossings){
+ const motor=lines.filter(l=>motorKinds.has(l.k)),find=index(motor),railFind=index(lines.filter(l=>l.k==='rail')),waterFind=index(lines.filter(isWater))
+ const clear=(p,search,margin)=>![...search(p,12)].some(e=>e.l.pavement?.some(r=>pointIn(p,r[0])&&!r.slice(1).some(h=>pointIn(p,h)))||nearest(p,e).d<e.l.w/2+margin)
+ const lamps=[],used=new Map(),cell=10
+ function reserve(p){
+  const x=Math.floor(p[0]/cell),y=Math.floor(p[1]/cell)
+  for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)if((used.get(i+','+j)||[]).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<10))return false
+  const k=x+','+y;if(!used.has(k))used.set(k,[]);used.get(k).push(p);return true
+ }
+ for(const l of motor.slice().sort((a,b)=>b.w-a.w||a.id-b.id)){
+  if(l.bridge||l.id===roadId||l.pavement||l.w<4.4||!l.d||l.len<14)continue
+  let n=Math.max(1,Math.round(l.len/27))
+  for(let i=0;i<n;i++){
+   const [x,y,dx,dy]=along(l,(i+.5)*l.len/n)
+   if(Math.hypot(x+215,y+56)<23)continue
+   for(const side of [1,-1]){
+    const p=[x-dy*side*(l.w/2+1.45),y+dx*side*(l.w/2+1.45)]
+    if(!clear(p,find,.65)||!clear(p,railFind,1)||!clear(p,waterFind,.7)||crossings.some(z=>Math.hypot(z.x-p[0],z.y-p[1])<10)||!reserve(p))continue
+    lamps.push({p,h:l.w>6?5.25:4.15,id:l.id,name:l.name});break
+   }
+  }
+ }
+ const guardedBridges=new Set()
+ for(const l of lines.filter(l=>l.bridge&&motorKinds.has(l.k)&&l.len>=8)){
+  for(let i=1;i<l.pts.length;i++){
+   const a=l.pts[i-1],b=l.pts[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+   if([...waterFind(mid,Math.hypot(b[0]-a[0],b[1]-a[1])/2+5)].some(e=>e.l.w>=4&&segmentCross(a,b,e.a,e.b))){guardedBridges.add(l.id);break}
+  }
+ }
+ return {lamps,guardedBridges}
 }

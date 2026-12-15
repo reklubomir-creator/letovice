@@ -1,4 +1,5 @@
 import {alignment} from './rail.js'
+import {gateGeometry,crossingClosed} from './topology.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
@@ -86,6 +87,11 @@ export function movement(M,data,vehicle){
    }
   }
   M.vehicleHits=[];M.live=[]
+  const trainPoints=[]
+  for(const run of live.filter(r=>r.train)){
+   const track=trainPath(run.trip[4]),at=position(run,track.len),count=run.line==='R19'?5:run.line==='S2'?4:2
+   for(let j=0;j<count;j++){const d=at-j*18;if(d>=0&&d<=track.len)trainPoints.push(along(track,d))}
+  }
   const time=Math.floor(sec)+now%1000/1000
   for(const {id,start,speed,color,truck}of cars){
    const d=(time-start)*speed
@@ -108,5 +114,31 @@ export function movement(M,data,vehicle){
    for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))
     vehicle(M,l,d,1,1,run.train,j===0,!run.train,run)
   }
+  if(M.z>1)for(const z of M.data.transport?.crossings||[]){
+   const [x,y]=M.screen(z.x,z.y)
+   if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
+   drawGates(M,z,crossingClosed(z,trainPoints),now)
+  }
+ }
+}
+
+function drawGates(M,z,closed,now){
+ const c=M.c,s=M.z
+ const stroke=(a,b,col,w)=>{c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=Math.max(.7,w*s);c.lineCap='round';c.stroke()}
+ const dot=(p,r,col)=>{c.beginPath();c.arc(...p,Math.max(1,r*s),0,Math.PI*2);c.fillStyle=col;c.fill()}
+ const screen=p=>M.screen(...p)
+ for(const sign of [-1,1]){
+  const g=gateGeometry(z,sign,closed),base=screen(g.base)
+  if(M.obscured?.(...base))continue
+  const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
+  stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)
+  stroke(h,tip,'#523c45',.32)
+  for(let i=0;i<10;i++){
+   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
+   stroke(p(i/10),p((i+1)/10),i%2?'#c83235':'#fff5df',.23)
+  }
+  stroke(screen(g.signalBase),sig,'#413e4c',.19)
+  c.fillStyle='#242238';c.fillRect(sig[0]-.48*s,sig[1]-.23*s,.96*s,.46*s)
+  for(let i=0;i<2;i++)dot([sig[0]+(i-.5)*.49*s,sig[1]],.15,closed&&Math.floor(now/500)%2===i?'#ff3035':'#693037')
  }
 }
