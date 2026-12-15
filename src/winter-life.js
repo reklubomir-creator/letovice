@@ -1,4 +1,4 @@
-import {along,clamp,pointIn,intersects,random} from './geo.js'
+import {along,clamp,pointIn,intersects,random,distancePath,bounds} from './geo.js'
 const open=new Set(['grass','park','meadow','pitch','football'])
 const blocked=new Set(['water','swimming_pool','parking','wood','scrub','industrial','cemetery','allotments','garden','hospital','school','bus_station','track'])
 const routes=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway','rail','river','stream','canal','wall','platform'])
@@ -11,7 +11,15 @@ function segmentDistance(p,a,b){
 }
 const inPolygon=(p,z)=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(r=>pointIn(p,r))
 const edgeDistance=(p,z)=>Math.min(...z.rings.flatMap(r=>r.map((a,i)=>segmentDistance(p,a,r[(i+1)%r.length]))))
-export function skaterRoute(data){return data.lines.find(l=>l.id===1450109699&&l.k==='cycleway')||null}
+export function skaterRoute(data){
+ const l=data.lines.find(l=>l.id===1450109699&&l.k==='cycleway')
+ if(!l)return null
+ // Turn on the cycleway beside the airport access road, before continuing towards Písečná.
+ const i=l.pts.findIndex(p=>Math.hypot(p[0]-1885.8,p[1]-314.2)<.3)
+ if(i<0||i===0)return l
+ const pts=l.pts.slice(i)
+ return {...l,b:bounds(pts),...distancePath(pts)}
+}
 export function skaterPose(l,t){
  const margin=Math.min(2,l.len*.1),length=l.len-2*margin
  if(length<=0)return null
@@ -133,7 +141,7 @@ export function winterLife(M,airport){
    if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45&&!M.obscured?.(u,v))queue.push({p:[x,y],draw})
   }
   // An evergreen character: independent of time of day and weather.
-  // Start close to J. Haška, then continuously traverse the entire route in both directions.
+  // Start close to J. Haška, then continuously traverse the airport–J. Haška section in both directions.
   // Render the skater at every zoom, independently of the snow and children detail level.
   if(route){
    const margin=Math.min(2,route.len*.1),offset=Math.max(0,route.len-2*margin-12)/3.8

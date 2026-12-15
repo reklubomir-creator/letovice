@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {distancePath,bounds,cityData} from '../src/geo.js'
 import {winterSites,skaterPose,skaterRoute,winterLife} from '../src/winter-life.js'
 const zone=(id,k,r)=>({id,k,rings:[r],b:bounds(r)})
@@ -46,4 +47,19 @@ test('Permanent skater is drawn at every zoom, without snow, and keeps moving',(
  assert.deepEqual(draw(0)[0].p,[100,86])
  M.obscured=()=>true
  assert.equal(draw(1).length,0)
+})
+
+
+test('Actual cycleway is single along Komenského and the side path is retained',()=>{
+ const raw=JSON.parse(readFileSync(new URL('../data/city.json',import.meta.url)))
+ const data=cityData(raw,{})
+ const cycle=data.lines.find(l=>l.id===1450109699)
+ assert.deepEqual(cycle.pts.slice(-2),[[671.2,334.4],[549.6,349.6]])
+ assert.deepEqual(data.lines.find(l=>l.id===1287059506).pts,[[671.2,334.4],[681.2,415.6]])
+ assert.ok(data.lines.some(l=>l.id===-55935891))
+ const route=skaterRoute(data)
+ assert.deepEqual(route.pts[0],[1885.8,314.2])
+ assert.deepEqual(route.pts.at(-1),[549.6,349.6])
+ assert.ok(route.len<cycle.len)
+ for(let t=0;t<route.len*4/3.8;t+=.5){const p=skaterPose(route,t);assert.ok(p.x<=1885.8&&p.x>=549.6)}
 })

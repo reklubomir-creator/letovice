@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.19 · 15. 12. 2026
+
+- Bruslař se otáčí na cyklostezce u příjezdu k letišti a dál směrem na Písečnou nepokračuje; stále jezdí až k J. Haška a zpět.
+- Na Komenského je společná stezka vedena po původní geometrii chodníku, jeho souběžný úsek se nekreslí podruhé. Odbočka mezi domy a průchod pod školou jsou zachovány.
+- Regresní test skutečných mapových dat, společné geometrie a hranic trasy bruslaře.
+
 ## 1.7.18 · 15. 12. 2026
 
 - Stálý bruslař se vykresluje při všech úrovních přiblížení, bez ohledu na sněžení; minimální zobrazovací velikost zajišťuje viditelnost. Po otevření mapy začíná poblíž J. Haška a nepřetržitě se vrací po celé cyklostezce. Globální ruční vypnutí animací nadále respektuje.

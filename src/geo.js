@@ -78,13 +78,19 @@ export function cityData(city,sq){
   const rings=r.map(coords),b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   return {id,k,l,rings,roof,b,x,y}
  })
+ const sharedWalk=city.lines.find(l=>l[0]===1287059506&&l[1]==='footway')
+ const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
-  const pts=coords(a),detail=city.details?.[id]
+  let pts=coords(a)
+  const detail=city.details?.[id]
   // Completed cycleway west from Průchodní to J. Haška, on the south side of Komenského.
   // Local report, December 2026; alignment estimated from the existing endpoint and street geometry.
   if(id===1450109699&&k==='cycleway'&&Math.hypot(pts.at(-1)[0]-789.9,pts.at(-1)[1]-314.8)<.2){
-   pts.push([751,319.8],[705,326],[689.6,328],[656.5,332],[608,338.1],[554.7,344.5])
+   // Reuse the mapped sidewalk alignment as a single shared path, not a second parallel path.
+   pts.push([751,319.8],[705,326],[689.6,328],...(sharedPts?[sharedPts[1],sharedPts[0]]:[[656.5,332],[608,338.1],[554.7,344.5]]))
   }
+  // Retain the perpendicular footpath to the housing estate; its longitudinal part is now the shared cycleway.
+  if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
