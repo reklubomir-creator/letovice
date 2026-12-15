@@ -171,13 +171,14 @@ function polygonIndex(polygons){
 }
 export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[]){
  const motor=index(lines.filter(l=>motorKinds.has(l.k))),rail=index(lines.filter(l=>l.k==='rail')),water=index(lines.filter(isWater))
+ const walks=index(lines.filter(l=>['footway','path','pedestrian','cycleway','steps','bridleway'].includes(l.k)))
  const solids=polygonIndex([...buildings,...zones.filter(z=>['parking','water','swimming_pool','bus_station'].includes(z.k))])
  const points=crossings.flatMap(z=>[-1,1].flatMap(sign=>{const g=gateGeometry(z,sign,1);return [g.base,g.signalBase,g.tip]}))
  const lampIndex=index(lamps.map(l=>({pts:[l.p,l.p],w:0})))
  const nearGate=(p,margin)=>points.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<margin)
  return {
-  lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.4)&&!nearGate(p,4),
-  tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,.35)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
+  lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.75)&&clearOfLines(p,walks,.65)&&!nearGate(p,4),
+  tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,r+.45)&&clearOfLines(p,walks,.95)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
  }
 }
 function streetFurniture(lines,crossings,buildings,zones){
