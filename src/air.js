@@ -56,7 +56,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    box.replaceChildren()
    const now=Date.now()
    if(!last||Math.abs(last.time-now)>90000){
-    element('p',box,pending?'Načítám hlášené polohy…':'Polohy teď nejsou dostupné. Zkus otevřít Flightradar24.')
+    element('p',box,pending?'Načítám hlášené polohy…':'Aktuální letecká data jsou dočasně nedostupná.')
     return
    }
    const flights=last.flights.filter(f=>now-f.time<90000)
@@ -64,7 +64,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    canvas.width=canvas.height=480;canvas.setAttribute('aria-label','Polohy letadel v okolí Letovic')
    radar(canvas,flights)
    element('small',box,'Hlášení v '+clock(last.time)+' · pouze zachycené civilní lety')
-   if(!flights.length)element('p',box,'V okruhu 25 km teď nemáme hlášený žádný let.')
+   if(!flights.length)element('p',box,'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
    for(const f of flights){
     const row=element('div',box,null,'flight')
     const name=element('strong',row,[f.name||'Let bez označení',f.model].filter(Boolean).join(' · '))
