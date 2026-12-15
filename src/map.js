@@ -156,7 +156,8 @@ export function createMap(raw,config,ready,fail){
   const {u,v,w,h,z,t,q,ratio}=M
   const S=prev?.spec
   const future=!!config.future
-  let need=!S||q!==S.q||t!==S.t||future!==S.future
+  const clockMinute=Math.floor(Date.now()/60000)
+  let need=!S||q!==S.q||t!==S.t||future!==S.future||clockMinute!==S.clockMinute
   // Retain the last complete view while a distant jump or rotation is rendering.
   M.waiting=!!S&&(future!==S.future||q!==S.q||Math.abs(S.u-u)*z>w*.76||Math.abs(S.v-v)*z>h*.76||z/S.s*S.w<w*.61)
   if(shifting&&S){
@@ -165,8 +166,8 @@ export function createMap(raw,config,ready,fail){
    M.waiting=true
    if(!building&&!backup?.loading){
     const scale=ratio*Math.min(.87,940/Math.max(w,h))
-    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future}
-    if(!lastPreview||['q','u','v','s','w','h','t','future'].some(k=>lastPreview[k]!==spec[k])){
+    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future,clockMinute}
+    if(!lastPreview||['q','u','v','s','w','h','t','future','clockMinute'].some(k=>lastPreview[k]!==spec[k])){
      lastPreview=spec;building=true
      if(worker)worker.postMessage(spec)
      else try{backup(spec)}catch(e){fail(e)}
@@ -188,16 +189,18 @@ export function createMap(raw,config,ready,fail){
   }
   if(need&&!shifting&&!building&&!backup?.loading&&(!tween||!prev)&&(!prev||now-panTime>54||Math.abs(u-S.u)*z>w*.22||Math.abs(v-S.v)*z>h*.22)){
    building=true
-   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future}
+   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future,clockMinute}
    if(worker)worker.postMessage(spec)
    else try{backup(spec)}catch(e){fail(e)}
    setTimeout(()=>{if(building&&!shifting)busy.style.display='block'},190)
   }else if(need&&!building&&!shifting)dirty=true
  }
- let seconds=0,lastDraw=0,lastPreview=null
+ let seconds=0,lastDraw=0,lastPreview=null,clockMinuteSeen=Math.floor(Date.now()/60000)
  function loop(now){
   frame=requestAnimationFrame(loop)
   if(document.hidden)return
+  const minute=Math.floor(Date.now()/60000)
+  if(minute!==clockMinuteSeen){clockMinuteSeen=minute;dirty=true}
   if(tween){
    const f=Math.min(1,(now-tween.start)/320),m=1-(1-f)**3
    M.u=tween.from[0]*(1-m)+tween.u*m;M.v=tween.from[1]*(1-m)+tween.v*m;M.z=tween.from[2]*(1-m)+tween.z*m
