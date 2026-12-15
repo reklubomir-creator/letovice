@@ -1,4 +1,5 @@
 import {clock} from './weather.js'
+import {aircraftName,airlineName,textField,routeLookup} from './air-info.js'
 const flightMap='https://www.flightradar24.com/49.55,16.57/11'
 const radius=25
 // Set the URL after deploying a dedicated relay.
@@ -38,13 +39,14 @@ export function publicFeed(data,now){
   const x=(a.lon-16.574317)*72.36,y=(49.54668-a.lat)*111.23
   if(Math.hypot(x,y)>radius)continue
   const clean=t=>typeof t==='string'?t.trim().replace(/[^A-Z0-9-]/g,'').slice(0,10):''
-  flights.push({x,y,course:a.track,speed:Math.round(a.gs*1.852),alt:Math.round(a.alt_baro*.3048),name:clean(a.flight),model:clean(a.t),time:stamp-1000*a.seen_pos})
+  flights.push({x,y,course:a.track,speed:Math.round(a.gs*1.852),alt:Math.round(a.alt_baro*.3048),name:clean(a.flight),model:clean(a.t),description:textField(a.desc),registration:clean(a.r),time:stamp-1000*a.seen_pos})
  }
  return {time:stamp,flights:flights.sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))}
 }
 export function aircraftPanel(M,{open,close,active,panel,element,small}){
  const button=document.getElementById('air')
  let last=null,retry=0,pending=false,failed=false
+ const lookup=routeLookup()
  const link=(where,title,url)=>{const a=element('a',where,title);a.href=url;a.rel='noopener noreferrer';a.target='_blank'}
  function show(){
   open('air','Letadla nad Letovicemi','Okolí do '+radius+' km · sever nahoře')
@@ -53,6 +55,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   const footer=element('div',panel,null,'air-links')
   link(footer,'Flightradar24 ↗',flightMap)
   link(footer,'ADS-B · adsb.lol ↗','https://www.adsb.lol/')
+  link(footer,'Trasy · VRS ↗','https://github.com/vradarserver/standing-data')
   function draw(){
    if(!box.isConnected)return
    box.replaceChildren()
@@ -72,7 +75,14 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    if(!flights.length)element('p',box,failed?'V posledním čerstvém hlášení nebylo zachyceno žádné letadlo.':'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
    for(const f of flights){
     const row=element('div',box,null,'flight')
-    const name=element('strong',row,[f.name||'Let bez označení',f.model].filter(Boolean).join(' · '))
+    element('strong',row,[f.name||'Let bez označení',airlineName(f)].filter(Boolean).join(' · '))
+    element('small',row,[aircraftName(f),f.model&&aircraftName(f)!==f.model?'('+f.model+')':'',f.registration?'· '+f.registration:''].filter(Boolean).join(' '))
+    const route=lookup(f.name,draw)
+    if(route.value){
+     element('div',row,route.value.origin+' → '+route.value.destination)
+     if(route.value.via.length)element('small',row,'Přes: '+route.value.via.join(', '))
+     element('small',row,'Trasa z databáze VRS · dnešní let není ověřen')
+    }else element('small',row,route.pending?'Zjišťuji trasu…':'Trasa není dostupná')
     if(f.name)link(row,'Flightradar24 ↗','https://www.flightradar24.com/data/flights/'+encodeURIComponent(f.name.toLowerCase()))
     element('small',row,format(f.alt)+' m n. m. · '+format(f.speed)+' km/h · '+Math.round(Math.hypot(f.x,f.y))+' km od centra')
    }

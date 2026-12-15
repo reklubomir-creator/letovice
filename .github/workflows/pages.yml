@@ -32,6 +32,12 @@ jobs:
           curl -sS --max-time 20 -D /tmp/proxy-headers -o /tmp/proxy-body -H 'Origin: https://reklubomir-creator.github.io' 'https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15'
           cat /tmp/proxy-headers
           node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/proxy-body","utf8")); console.log({keys:Object.keys(d),now:d.now,aircraft:Array.isArray(d.ac)?d.ac.length:null}); if(!Array.isArray(d.ac))process.exit(1)'
+      - name: Diagnostika databáze tras VRS
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 15 -D /tmp/vrs-headers -o /tmp/vrs-body -H 'Origin: https://reklubomir-creator.github.io' 'https://vrs-standing-data.adsb.lol/routes/IT/ITY110.json'
+          cat /tmp/vrs-headers
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/vrs-body","utf8")); console.log({callsign:d.callsign,airports:d._airports?.length})'
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5

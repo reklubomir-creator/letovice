@@ -8,7 +8,7 @@ export function nearby(data,now){
   const x=(a.lon-16.574317)*72.36,y=(49.54668-a.lat)*111.23
   if(Math.hypot(x,y)>25)continue
   const clean=t=>typeof t==='string'?t.trim().replace(/[^A-Z0-9-]/g,'').slice(0,10):''
-  flights.push({x,y,course:a.track,speed:Math.round(a.gs*1.852),alt:Math.round(a.alt_baro*.3048),name:clean(a.flight),model:clean(a.t),time:data.now-1000*a.seen_pos})
+  flights.push({x,y,course:a.track,speed:Math.round(a.gs*1.852),alt:Math.round(a.alt_baro*.3048),name:clean(a.flight),model:clean(a.t),description:typeof a.desc==='string'?a.desc.trim().slice(0,100):'',registration:clean(a.r),time:data.now-1000*a.seen_pos})
  }
  return {time:data.now,flights:flights.sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))}
 }

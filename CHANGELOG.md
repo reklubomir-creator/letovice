@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.12 · 15. 12. 2026
+
+- Radar: čitelné názvy typů letadel a leteckých společností, registrace pokud je hlášena, samostatné asynchronní vyhledávání databázové trasy VRS s cache. Trasy nejsou vydávány za potvrzené dnešní lety; nedostupný lookup neovlivní živé polohy.
+
 ## 1.5.11 · 15. 12. 2026
 
 - Auta, nákladní auta a autobusy čekají před sklopenými závorami podle skutečné trasy, tvoří fronty a po otevření zrychlují. Autobusy zachovávají virtuální čas jízdního řádu s odhadovaným zpožděním. Červenobílá regionální vozidla IDS JMK a Moravia S2, modrobílá ČD na R19/S22; import uchovává agenturu GTFS, pokud nejde jen o organizátora. Skutečné nasazení jednotlivých vozidel není známo.
