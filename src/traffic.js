@@ -206,7 +206,7 @@ export function movement(M,data,vehicle){
    const age=time-start
    if(age<0)continue
    const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
-   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now}))
+   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
   }
   for(const run of live){
    let l=run.train?null:road(run.trip[4])
@@ -222,7 +222,7 @@ export function movement(M,data,vehicle){
     if(bay)l=bay.path
     enqueue(key,bay?run.trip:run.trip[4],l,t=>position({...run,trip:bay?.trip||run.trip,t},l.len),run.t,5.2,18,(d,st)=>{
      run.xy=along(l,d);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time);M.live.push(run)
-     vehicle(M,l,d,1,1,false,true,true,run)
+     vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18})
     })
     continue
    }

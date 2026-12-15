@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.54 · 15. 12. 2026
+
+- Směrovky silničních vozidel podle geometrie plánované trasy, s předstihem a automatickým vypnutím. Přidán test levého a pravého odbočení.
+
 ## 1.7.53 · 15. 12. 2026
 
 - Bruslař používá pixelové zakrytí statickou geometrií. Myčka zvětšena o 35 % na délku a 25 % na šířku, doplněn příjezd k nejbližšímu úseku Pražské a odstraněny kolidující stromy.

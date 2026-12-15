@@ -1,3 +1,4 @@
+import {turnIndicator} from './indicators.js'
 import {bearStep,drawBear} from './ice-bear.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
@@ -271,6 +272,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   }
  }
  if(z>.40&&!extra.parked){
+  const indicator=train?0:turnIndicator(l,at,extra.now??Date.now(),extra.speed??10)
   for(let v of [-1,1])for(let u of [-1,1]){
    if(u*L<lo||u*L>hi||u===1&&!ends.front||u===-1&&!ends.rear)continue
    const edge=p(u*L,W,0)[0]-p(u*L,-W,0)[0]
@@ -280,6 +282,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    const R=clamp(z*.27,.75,3.75)
    // No screen-space halo over the body. The forward ground beam remains.
    rect(c,X-R/2,Y-R/2,R*1.45,R*1.18,u===1?'#fff9dc':'#ff403c')
+   if(indicator===v){const [I,J]=p(u*L,W*v*.94,h);rect(c,I-R*.48,J-R*.48,R*1.08,R*.98,'#ffb52e')}
   }
   if(train&&ends.front&&hi>=L&&vehicleEndVisible(1,p(L,W,0)[0]-p(L,-W,0)[0])){const [x,y]=p(L,0,H*.83),R=clamp(z*.23,.8,3);rect(c,x-R/2,y-R/2,R,R,'#fff9dc')}
  }
