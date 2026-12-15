@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.4 · 15. 12. 2026
+
+- Klášterní kostel sv. Václava podle dodané fotografie: odsazená věž, štíhlejší měděná báň s lucernou, prostorově ukotvený zvlněný barokní štít, samostatný dřevěný vstupní portál, vyšší střecha a menší okna lodi. Proporce jsou odhadem z fotografie; půdorys OSM zůstává.
+
 ## 1.5.3 · 15. 12. 2026
 
 - Fortna (OSM 283440818) jako samostatné kryté schodiště: terénní sklon, schody, opěrná zeď, otevřené sloupové pole, tmavá střecha a obloukové portály. Klášterní průjezd graficky v krátkém jihozápadním křídle. Doladění jehlanu, římsy a rozety věže sv. Prokopa podle fotografií. Rozměry detailů jsou odhadem.
