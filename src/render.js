@@ -17,6 +17,10 @@ export function render(ctx,spec){
  const canvas=surface(spec.w,spec.h),a=artist(canvas,camera(ctx.height,spec.q),spec)
  const data=spec.future?ctx.futureData:ctx.data
  relief(a);ground(a,data,ctx.trees);buildings(a,data)
+ if(data.scope)for(const poly of data.scope)for(const ring of poly){
+  const pts=ring.map(p=>a.point(...p))
+  a.line([...pts,pts[0]],'#8b9db4',Math.max(1,a.s*.4),[5,5])
+ }
  a.objects.sort((a,b)=>a.y-b.y)
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)

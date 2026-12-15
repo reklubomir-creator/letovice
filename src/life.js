@@ -1,4 +1,5 @@
 import {byId} from './places.js'
+import {inScope} from './geo.js'
 import {ducks} from './ducks.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
@@ -42,6 +43,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
  else {X-=ty*1.35;Y+=tx*1.35}
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
+ if(!inScope(M.data.scope,[X,Y]))return
  const [x,y]=screen(X,Y,lift)
  if(x< -14*z||x>M.w+14*z||y< -9*z||y>M.h+11*z||M.obscured(x,y))return
  const L=train?8.7:still?5.2:truck?4.05:2.13,W=train?1.54:still||truck?1.21:.99,H=train?3.7:still?2.89:truck?3:1.55
@@ -286,7 +288,8 @@ export function animate(M){
    c.save();c.font='700 13px system-ui';c.textAlign='center';c.lineJoin='round'
    for(const id of ['kostel','vaclav','letiste']){
     if(id!=='letiste'&&z<=1.2)continue
-    const p=byId[id], [x,y]=M.screen(p.x,p.y,id==='letiste'?0:25)
+    const p=byId[id];if(!inScope(M.data.scope,[p.x,p.y]))continue
+    const [x,y]=M.screen(p.x,p.y,id==='letiste'?0:25)
     const v=y-12,W=c.measureText(p.name).width/2+5
     if(x-W<4||x+W>w-4||v<80||v>h-15)continue
     c.strokeStyle='#162441';c.lineWidth=4;c.strokeText(p.name,x,v)

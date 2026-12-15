@@ -84,7 +84,8 @@ export function cityData(city,sq){
  })
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
- return {buildings,zones,lines,square,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
+ const scope=city.scope?.map(poly=>poly.map(coords))
+ return {buildings,zones,lines,square,scope,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
 }
 export function viewBounds(cam,u,v,w,h,d=45){
  const pts=[]
@@ -101,4 +102,20 @@ export function pointIn([x,y],ps){
   if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])a=!a
  }
  return a
+}
+
+// Scope is optional in the original regional source and required in the public build.
+export function inScope(scope,p){
+ return !scope||scope.some(([outer,...holes])=>pointIn(p,outer)&&!holes.some(r=>pointIn(p,r)))
+}
+export function scopePoint(scope,p){
+ if(inScope(scope,p))return p
+ let best=Infinity,result=p
+ for(const poly of scope)for(const ring of poly)for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length],dx=b[0]-a[0],dy=b[1]-a[1]
+  const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+  const q=[a[0]+t*dx,a[1]+t*dy],d=(q[0]-p[0])**2+(q[1]-p[1])**2
+  if(d<best){best=d;result=q}
+ }
+ return result
 }

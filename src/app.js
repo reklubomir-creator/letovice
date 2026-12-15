@@ -11,7 +11,7 @@ const fail=e=>{console.error(e);$('status').textContent='Mapu se nepodařilo na�
 import {makeSearch,places,byId} from './places.js'
 import {animate} from './life.js'
 import {weather} from './weather.js'
-import {tree,wgs,geo,clamp} from './geo.js'
+import {tree,wgs,geo,clamp,inScope} from './geo.js'
 const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real',future:false}
 const times={auto:'Podle času v Letovicích',den:'Den',vecer:'Soumrak',noc:'Noc'}
 try{
@@ -25,7 +25,8 @@ function bind(M){
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  const futureLayer=$('futureLayer'),futureToggle=$('futureToggle'),projectsToggle=$('projectsToggle')
- const futureMarkers=futureProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
+ const scopedProjects=futureProjects.filter(p=>inScope(M.data.scope,[p.x,p.y]))
+ const futureMarkers=scopedProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
  function element(tag,parent,txt,cls){
   let e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e
  }
@@ -101,7 +102,7 @@ function bind(M){
   if(!config.future)setFuture(true)
   open('future','Letovice budoucnosti','Studie, připravované stavby a záměry')
   para('Nejde o předpověď konkrétního roku. Modelované objekty jsou orientační, ostatní projekty mají informační značku.')
-  for(const p of futureProjects){const b=element('button',panel,p.name,'row');element('small',b,p.sub);b.onclick=()=>{M.fly(p.x,p.y,p.z,p.up);futureInfo(p)}}
+  for(const p of scopedProjects){const b=element('button',panel,p.name,'row');element('small',b,p.sub);b.onclick=()=>{M.fly(p.x,p.y,p.z,p.up);futureInfo(p)}}
   action('Zpět do současnosti',()=>{setFuture(false);toast('Současnost 2026')},null,true)
  }
  function mode(){
@@ -253,7 +254,7 @@ function bind(M){
   if(pin)M.pin=p
  }
  function go(p,show=false){
-  if(!p)return
+  if(!p||!inScope(M.data.scope,[p.x,p.y]))return
   done();close()
   const z=p.id==='namesti'?M.homeZoom():p.z*(M.w<650&&p.kind==='place'?.72:1)
   if(['pekarna','delikas'].includes(p.id))M.turn(2)
@@ -316,6 +317,7 @@ function bind(M){
   const [u,v]=M.screen(...tree)
   if(M.z>2&&Math.abs(u-x)<M.z*4.9&&y<v+2&&y>v-M.z*21){M.blizzard();M.celebrate(x,y);info(byId.namesti);return}
   const [X,Y]=M.world(x,y)
+  if(!inScope(M.data.scope,[X,Y]))return
   const hit=M.hit(x,y)
   const project=config.future&&futureHit(hit)
   if(project){futureInfo(project);return}
@@ -323,7 +325,7 @@ function bind(M){
   if(!p&&X>-63&&X<43&&Y>-18&&Y<17)p=byId.namesti
   if(p)info(p,true)
  }
- const shortcuts=[...document.querySelectorAll('[data-place]')]
+ const shortcuts=[...document.querySelectorAll('[data-place]')].filter(e=>{const p=byId[e.dataset.place];if(inScope(M.data.scope,[p.x,p.y]))return true;e.hidden=true;return false})
  M.onDraw=()=>{
   drawFutureMarkers()
 

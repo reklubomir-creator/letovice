@@ -1,4 +1,4 @@
-import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
+import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId,inScope} from './geo.js'
 export const places=[
  ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi radnicí a řekou najdeš také sochu T. G. Masaryka.','strom trhy betlém jarmark centrum'],
  ['zamek','Zámek Letovice',73,386,7,8,[282549739,282983784,1193193124,1193193125],'Nad údolím Svitavy','Obytná křídla zámku obklopují nádvoří. U nižšího dvora hledej válcovou věž s cimbuřím. Otoč mapu kompasem a uvidíš ji z druhé strany.','hrad zamecky areal'],
@@ -42,6 +42,7 @@ export const places=[
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
 export function makeSearch(data,index){
+ const localPlaces=places.filter(p=>inScope(data.scope,[p.x,p.y]))
  let streets=new Map(),addrs=[]
  for(let l of data.lines){
   if(!l.name||!['trunk','primary','secondary','tertiary','residential','service','unclassified','living_street','pedestrian','footway'].includes(l.k))continue
@@ -57,10 +58,10 @@ export function makeSearch(data,index){
  }
  const areas=index.villages.map(([name,x,y])=>({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Část města'}))
  for(const [name,x,y]of index.outside||[])areas.push({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Okolí Letovic'})
- const entries=[...places,...streets.values(),...areas,...addrs].map(p=>({...p,key:norm(p.name),terms:norm([p.name,p.alias||'',p.sub].join(' '))}))
+ const entries=[...localPlaces,...streets.values(),...areas,...addrs].map(p=>({...p,key:norm(p.name),terms:norm([p.name,p.alias||'',p.sub].join(' '))}))
  function search(term){
   let str=norm(term).replace(/\s*\/\s*/g,'/').replace(/\b(nam|namesti)\b/g,'namesti')
-  if(!str)return places.slice(0,7)
+  if(!str)return localPlaces.slice(0,7)
   const tokens=str.replace(/\b9 (?=kvet)/g,'').replace(/\bc (p|o|ev)\b/g,'$1').split(' ').filter(x=>!['cp','co','cislo','popisne','p','o'].includes(x)||str.length===1)
   if(!tokens.length)return []
   const numbers=tokens.filter(x=>/^\d/.test(x)),words=tokens.filter(x=>!numbers.includes(x))
@@ -75,7 +76,8 @@ export function makeSearch(data,index){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
-  const matches=places.filter(p=>p.ids.includes(id))
+  if(!inScope(data.scope,[x,y]))return
+  const matches=localPlaces.filter(p=>p.ids.includes(id))
   if(matches.length>1)return {...matches[0],name:matches.map(p=>p.name).join(' / '),text:'Společná budova: '+matches.map(p=>p.name).join(', ')+'. '+matches[0].text}
   if(matches.length)return matches[0]
   if(id){
@@ -92,7 +94,7 @@ export function makeSearch(data,index){
   if(pool&&pointIn([x,y],pool.rings[0]))return byId.bazen
   const a=20*Math.PI/180,dx=x-byId.letiste.x,dy=y-byId.letiste.y
   if(!id&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=235&&Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=20)return byId.letiste
-  return places.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
+  return localPlaces.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
  }
  return {search,lookup,streets,addrs}
 }

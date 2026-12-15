@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.0 · 15. 12. 2026
+
+- Publikovaná mapa omezená na katastrální území Letovice (RÚIAN 680711, přibližně 7,78 km²). Sestavení ořezává zástavbu, komunikace, plochy, adresy a lesní vzorky podle hranice ČÚZK poskytované službou AOPK; regionální originály zůstávají v repozitáři. Doprava si ponechává úplné trasy pro výpočet polohy, ale zobrazuje pouze vozidla v katastru. Hledání, zkratky a posun kamery omezeny na katastr. Terén mimo hranici zůstává neutrálním pozadím. Sestavení vyžaduje Python Shapely a dostupnost veřejného zdroje hranice.
+
 ## 1.6.3 · 15. 12. 2026
 
 - Oprava chyby při načítání mapy: modul počasí už nepřistupuje k odstraněnému tlačítku srážek. Přidán regresní test aktualizace počasí bez tlačítka sněžení v liště.

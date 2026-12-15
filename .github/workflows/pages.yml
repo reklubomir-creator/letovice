@@ -39,6 +39,7 @@ jobs:
           cat /tmp/vrs-headers
           node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/vrs-body","utf8")); console.log({callsign:d.callsign,airports:d._airports?.length})'
       - run: npm test
+      - run: python3 -m pip install 'shapely>=2.0,<3'
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
