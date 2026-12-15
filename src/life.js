@@ -1,3 +1,4 @@
+import {bearStep,drawBear} from './ice-bear.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
@@ -376,6 +377,13 @@ export function animate(M){
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
+  if(inside([-171,-24],walkBounds)){
+   const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
+   if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
+    occupied.push(bear)
+    if(!clearance.occluded(M,bear.p,u,v,{height:1.28}))queue(bear.p,()=>drawBear(M,bear))
+   }
+  }
   let budget=2
   const get=(key,l,i,speed,fraction)=>{
    let a=agents.get(key)
@@ -548,3 +556,4 @@ export function animate(M){
   particles=particles.filter(q=>q.age<1.4)
  }
 }
+
