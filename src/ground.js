@@ -1,3 +1,4 @@
+import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp} from './geo.js'
@@ -42,6 +43,7 @@ export function ground(a,data,trees){
    }
    c.restore()
   }
+  if(z.id===47198367){drawTyrsova(a,z);continue}
   if(court&&z.rings[0].length>=4&&s>.6){
    let A=z.rings[0].map(proj),[x,y]=proj([(z.b[0]+z.b[2])/2,(z.b[1]+z.b[3])/2])
    poly(A,'#ffffff00',P.bright,1)
@@ -382,6 +384,17 @@ export function ground(a,data,trees){
   add(y,()=>pine?spruce(a,x,y,b,seed):deciduous(a,x,y,b,seed))
  }
  const B=a.bounds
+ const stadium=zones.find(z=>z.id===47198367)
+ if(stadium){
+  const at=fieldAxes(stadium.rings[0])
+  for(const v of [-52,-44,-36,-28,-20,-12,28,37,46,54]){
+   const [x,y]=at(41,v)
+   plant(x,y,9+Math.abs(v)%4,7400+v,false)
+  }
+  for(const [x,y] of [[-176,366],[-173,377],[-171,388],[-170,400],[-169,411],[-169,421],[-154,389],[-145,395],[-136,403],[-129,413],[-134,432]]){
+   plant(x,y,8,Math.abs(x*47+y),false)
+  }
+ }
  if(burial&&intersects(B,[103,-410,340,-205])){
   for(const [x,y] of cemeteryLayout(data,burial).trees)if(inside([x,y],B))plant(x,y,6+Math.abs(Math.floor(x))%4,Math.floor(x*93),false)
  }

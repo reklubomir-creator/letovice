@@ -17,7 +17,9 @@ export const places=[
  ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí.','stredni skola mss stredni skola stavebni'],
  ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Okrový dům se zdobeným průčelím a obloukovými okny stojí na západní straně řeky.','zus'],
  ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
- ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Na západ od zámeckého parku, za železniční tratí, leží fotbalové hřiště.','fotbal stadion sportoviste'],
+ ['letokruh','SVČ Letokruh',-193.9,412.4,8,5,[113989461],'Tyršova','Středisko volného času u severní branky fotbalového hřiště.','svc letokruh tyrsova'],
+ ['skola-tyrsova','Masarykova střední škola – Tyršova',-186.8,379.7,7,5,[113988941],'U SVČ Letokruh','Budova Masarykovy střední školy severně od hřiště.','masarykova stredni skola tyrsova'],
+ ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Krytá tribuna stojí u železniční trati. Severní branka je na straně SVČ Letokruh.','fotbal stadion sportoviste'],
  ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén 50 × 20 m se světlým otevřeným spirálovým tobogánem na modrých podpěrách, žlutou skluzavkou a červeným vodním hřibem. V areálu je občerstvení a dětské hřiště.','plovarna bazen'],
  ['bytex','Bývalý Bytex – plánovaný kulturní dům',16,-179,8,0,[],'Českobratrská · záměr města','V roce 2026 byly zbourány dva rozsáhlé objekty bývalého Bytexu a bývalý Dům dětí a mládeže. Na části uvolněné plochy město plánuje nový kulturní dům; zvažuje také byty, obchody a stezku podél Svitavy. Podoba a termín stavby zatím nejsou definitivní. ELIM a část zástavby zůstávají.','fabrika bytex kulturni centrum demolice ddm'],
  ['elim','ELIM – Fabrika',-25,-210.6,10,5,[113989948],'Českobratrská 1160/3c','V zachované části bývalého Bytexu působí nezisková organizace ELIM Letovice a volnočasové aktivity pro děti a mládež.','elim fabrika klub'],
@@ -90,6 +92,8 @@ export function makeSearch(data,index){
   if(!id){
    for(const zone of data.zones)if((zone.id===bytexGroundId||zone.id===nadrazniParkingId)&&pointIn([x,y],zone.rings[0]))return zone.id===bytexGroundId?byId.bytex:byId['parking-nadrazni']
   }
+  const pitch=data.zones.find(z=>z.id===47198367)
+  if(!id&&pitch&&pointIn([x,y],pitch.rings[0]))return byId.sport
   const cemetery=data.zones.find(q=>q.id===47198373)
   if(!id&&cemetery&&pointIn([x,y],cemetery.rings[0]))return byId.hrbitov
   const pool=data.zones.find(q=>q.id===50997662)
