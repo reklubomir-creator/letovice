@@ -1,3 +1,4 @@
+import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
@@ -279,6 +280,17 @@ export function animate(M){
     seen.add(name);used.push([u,v,W])
     c.strokeStyle='#162441dc';c.lineWidth=4;c.strokeText(name,u,v+5);c.fillStyle=part?'#ffe5a1':'white';c.fillText(name,u,v+5)
    }
+  }
+  if(config.labels&&z>1.2){
+   c.save();c.font='700 13px system-ui';c.textAlign='center';c.lineJoin='round'
+   for(const id of ['kostel','vaclav']){
+    const p=byId[id], [x,y]=M.screen(p.x,p.y,25)
+    const v=y-12,W=c.measureText(p.name).width/2+5
+    if(x-W<4||x+W>w-4||v<80||v>h-15)continue
+    c.strokeStyle='#162441';c.lineWidth=4;c.strokeText(p.name,x,v)
+    c.fillStyle='#ffe5a1';c.fillText(p.name,x,v)
+   }
+   c.restore()
   }
   if(M.pin){
    const [x,y]=M.screen(M.pin.x,M.pin.y,M.pin.up||0)
