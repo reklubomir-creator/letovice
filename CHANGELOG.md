@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.7 · 15. 12. 2026
+
+- Zděná část věže klášterního kostela zvýšena o 2 modelové metry podle fotografie (23 → 25 m). Poloha, šířka, profil báně a průčelí zachovány.
+
 ## 1.5.6 · 15. 12. 2026
 
 - Přepracované průčelí klášterního kostela: vyšší zaoblený štít, samostatný spodní trojúhelný fronton, členění pilastry, římsami a středním rizalitem. Poloha věže z verze 1.5.5 zůstává. Rozměry jsou odhadem z fotografie.

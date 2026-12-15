@@ -306,7 +306,7 @@ export function bartovaRoof(ring){
 function towerMesh(a,b){
  const {kind,base,H,id}=b,{s,point,P,zbuf,poly,line}=a
  const church=kind==='church'
- const R=church?3.6:2.65,top=church?24:23.0,faces=[]
+ const R=church?3.6:2.65,top=church?24:25.0,faces=[]
  let cx=262.5,cy=-127.8,ux=.955,uy=-.296
  if(!church){
   // Use the same entrance edge as the portal and Baroque gable.
