@@ -24,7 +24,7 @@ export function routeGates(path,crossings){
 }
 // Persistent route progress. Virtual travel time is paused by a queue; buses
 // retain their stop dwell times and never jump to the published timetable.
-export function advanceRoad(items,closed,dt){
+export function advanceRoad(items,closed,dt,walkers=[]){
  const active=[]
  for(const v of items){
   const st=v.state,from=st.d,desired=Math.max(from,v.target(st.time+dt))
@@ -54,7 +54,7 @@ export function advanceRoad(items,closed,dt){
    leader=v
   }
  }
- collisionLimitedRoad(active)
+ collisionLimitedRoad(active,walkers)
  for(const v of active){
   const st=v.state,delta=Math.max(0,v.next-v.from)
   // Advance virtual time only as far as the actual travelled distance permits.

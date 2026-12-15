@@ -31,3 +31,17 @@ test('Regional and carrier liveries are distinct',()=>{
  assert.equal(livery({line:'273'}).operator,'ČSAD Tišnov')
  assert.equal(livery({line:'X',operator:'RegioJet'}).base,'#f5cf25')
 })
+
+import {roadPose,walkerBox,roadOverlap} from '../src/road-collision.js'
+test('Road traffic yields to a pedestrian even across a long frame and resumes',()=>{
+ for(const half of [2.13,4.05,5.2,8.1]){
+  const state={d:80,time:0,speed:14},walker={p:[0,1.35],r:.7}
+  const item={state,l:route,half,width:1.21,maxSpeed:14,gates:[],target:t=>80+14*t}
+  advanceRoad([item],new Set(),3,[walker])
+  assert.ok(state.d>80&&state.d<100-half)
+  assert.ok(!roadOverlap(roadPose(route,state.d,half,1.21),walkerBox(walker.p,walker.r)))
+  walker.p=[0,5]
+  for(let i=0;i<60;i++)advanceRoad([item],new Set(),.1,[walker])
+  assert.ok(state.d>100+half)
+ }
+})

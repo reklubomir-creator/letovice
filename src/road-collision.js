@@ -26,9 +26,13 @@ export function roadIndex(){
  function free(p,id){for(const k of keys(p))for(const other of cells.get(k)||[])if(other!==id&&roadOverlap(p,entries.get(other).p))return false;return true}
  return {put,remove,free}
 }
-export function collisionLimitedRoad(active){
+export function walkerBox([x,y],r){
+ return {x,y,half:r,width:r,dx:1,dy:0}
+}
+export function collisionLimitedRoad(active,walkers=[]){
  const index=roadIndex(),pose=(v,d)=>roadPose(v.l,d,v.half,v.width||1)
  const vehicles=active.filter(v=>v.l)
+ for(const w of walkers)index.put(w,walkerBox(w.p,w.r))
  for(const v of vehicles)index.put(v,pose(v,v.from))
  // Vehicles already in motion get priority over a vehicle trying to enter.
  for(const v of vehicles.sort((a,b)=>b.nextSpeed-a.nextSpeed||b.from-a.from)){

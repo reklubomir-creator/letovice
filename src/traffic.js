@@ -1,5 +1,5 @@
 import {alignment,coach} from './rail.js'
-import {roadPose,roadIndex} from './road-collision.js'
+import {roadPose,roadIndex,walkerBox} from './road-collision.js'
 import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
 import {gateGeometry} from './topology.js'
 import {panel,faceView,approachNormal} from './oriented-props.js'
@@ -112,7 +112,7 @@ export function movement(M,data,vehicle){
  }
  M.upcoming=()=>scheduled(data,day,sec,7200).filter(v=>v.end>=v.t&&v.start>v.t).sort((a,b)=>a.start-a.t-b.start+b.t)
  M.stopNames=data.stops
- return (parkedDraws=[])=>{
+ return (parkedDraws=[],walkers=[],walk=null)=>{
   if(M.config.motion)now=Date.now()
   if(stamp!==Math.floor(now/1000)){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
@@ -179,6 +179,8 @@ export function movement(M,data,vehicle){
   const signals=windows.map(w=>crossingState(w,0)),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
   const items=[],seen=new Set(),spawnIndex=roadIndex()
   for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width))
+  for(const w of walkers)spawnIndex.put(w,walkerBox(w.p,w.r))
+  const bodies=walk?roadIndex():null,approach=walk?roadIndex():null
   function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw){
    if(!gates.has(pathId))gates.set(pathId,routeGates(l,crossings))
    let state=states.get(id)
@@ -218,18 +220,30 @@ export function movement(M,data,vehicle){
    const track=trainPath(run.trip[4],state.track),{at,count}=state
    const focusAt=at<=track.len?at:Array.from({length:count},(_,j)=>at-j*18).find(d=>d>=0&&d<=track.len)
    if(focusAt!=null&&focusAt>=0){run.xy=along(track,focusAt);run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-state.time));run.next=run.trip[7].find(m=>m[2]>=state.time);M.live.push(run)}
+   if(walk){
+    // Keep the crossing clear along the actual curve, including between cars.
+    const head=Math.min(track.len,Math.max(at,targetFor(run,state.track)(state.time+7)))
+    const start=Math.max(0,at-(count-1)*18-9)
+    for(let d=start;d<=head+3;d+=3){
+     const c=coach(track,Math.min(d,head)),[x,y]=c.point(0)
+     approach.put({}, {x,y,dx:c.dx,dy:c.dy,half:2,width:1.75})
+    }
+   }
    for(let j=count-1;j>=0;j--){
     const d=at-j*18;if(d<0||d>track.len)continue
-    queue(coach(track,d).point(0),()=>vehicle(M,track,d,1,1,true,j===0,false,run,false,{tail:j===count-1}))
+    const carriage=coach(track,d),center=carriage.point(0)
+    bodies?.put({}, {x:center[0],y:center[1],dx:carriage.dx,dy:carriage.dy,half:8.7,width:1.54})
+    queue(center,()=>vehicle(M,track,d,1,1,true,j===0,false,run,false,{tail:j===count-1}))
    }
   }
-  if(step>0)advanceRoad(items,closed,step)
-  for(const v of items)if(v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
+  if(step>0)advanceRoad(items,closed,step,walkers)
+  for(const v of items)if(v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
   if(M.z>1)for(const [k,z] of crossings.entries()){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
    drawGates(M,z,signals[k],now,queue)
   }
+  if(walk)walk(queue,(p,r)=>bodies.free(walkerBox(p,r)),(p,r)=>approach.free(walkerBox(p,r)))
   for(const o of draws.sort((a,b)=>a.depth-b.depth))o.draw()
   if(M.focusVehicle){
    const v=findLiveRun(M.live,M.focusVehicle)

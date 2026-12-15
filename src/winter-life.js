@@ -153,7 +153,9 @@ export function winterLife(M,airport){
    for(let j=0;j<3;j++){
     const down=s.length/4.7+1.5,up=s.length/1.35+2,phase=mod(time+j*(down+up)/3+i*8,down+up)
     const descending=phase<down,f=descending?Math.pow(clamp(phase/down,0,1),1.35):1-clamp((phase-down)/up,0,1)
-    const d=f*s.length,side=descending?(j-1)*.65:3
+    // Ease onto the return path at the bottom and back to the sled lane at the top.
+    const lane=(j-1)*.65,t=clamp(Math.min(phase-down,down+up-phase)/1.5,0,1)
+    const d=f*s.length,side=lane+(3-lane)*t*t*(3-2*t)
     const x=s.x+s.dx*d-s.dy*side,y=s.y+s.dy*d+s.dx*side
     add(x,y,()=>{if(descending)sled(M,x,y,s.dx,s.dy,time,i+j,j%2===1);else{
      child(M,x,y,-s.dx,-s.dy,time,i+j)

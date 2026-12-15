@@ -360,9 +360,14 @@ export function animate(M){
    for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,5,1,p.color,false,false,!!p.depot,null,false,{parked:true})})
   }
   parkedDraws.push(...winter(time))
-  if(traffic)traffic(parkedDraws)
-  else for(const item of parkedDraws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
-  if(s<1.38)return
+  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
+  if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null)
+  else {
+   const draws=parkedDraws.slice()
+   if(s>=1.38)walk((p,draw)=>draws.push({p,draw}),()=>true,()=>true)
+   for(const item of draws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
+  }
+  function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
   let budget=2
   const get=(key,l,i,speed,fraction)=>{
@@ -397,21 +402,24 @@ export function animate(M){
   if(agents.size>700)for(const [key,a] of agents){if(!a||!wanted.has(a)){agents.delete(key);if(agents.size<=500)break}}
   const active=[]
   for(const a of [...wanted].sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
-   if(roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
+   if(free(a.p,a.r)&&roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
    else a.active=false
   }
-  if(config.motion)for(const a of active)advanceTrip(a,dt,active.filter(b=>b!==a).concat(occupied),clearance.safe)
-  const people=[]
+  if(config.motion)for(const a of active){
+   // A walker already on the tracks must be able to leave.
+   const exiting=!clearTrack(a.p,a.r)
+   advanceTrip(a,dt,active.filter(b=>b!==a).concat(occupied),
+    (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&clearance.safe(p,r))
+  }
   for(const a of active){
    const [u,v]=M.screen(...a.p)
    if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
    if(u<0||u>M.w||v<0||v>M.h+26||M.obscured(u,v)||clearance.occluded(M,a.p,u,v,a.profile))continue
    const B=M.screen(a.p[0]+a.heading[0],a.p[1]+a.heading[1]),L=Math.hypot(B[0]-u,B[1]-v)||1
    const heading=[(B[0]-u)/L,(B[1]-v)/L]
-   people.push({u,v,a,heading})
+   queue(a.p,()=>person(M,u,v,a.i,time,!config.motion||a.dwell>0||a.wait>0||a.finished,heading,a.profile))
   }
-  people.sort((a,b)=>a.v-b.v)
-  for(const {u,v,a,heading} of people)person(M,u,v,a.i,time,!config.motion||a.dwell>0||a.wait>0||a.finished,heading,a.profile)
+  }
  }
  function burst(x,y,n=48){
   for(let i=0;i<n;i++){
