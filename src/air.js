@@ -1,6 +1,8 @@
 import {clock} from './weather.js'
 const flightMap='https://www.flightradar24.com/49.55,16.57/11'
 const radius=25
+// Set the URL after deploying a dedicated relay.
+const ownRadar=''
 const format=n=>n.toLocaleString('cs-CZ')
 function radar(canvas,flights){
  const c=canvas.getContext('2d')
@@ -55,8 +57,10 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    if(!box.isConnected)return
    box.replaceChildren()
    const now=Date.now()
-   if(failed||!last||Math.abs(last.time-now)>90000){
+   if(!last||Math.abs(last.time-now)>90000){
     element('p',box,pending?'Načítám hlášené polohy…':'Aktuální letecká data jsou dočasně nedostupná.')
+    if(last)element('small',box,'Poslední úspěšné hlášení: '+clock(last.time)+' (již neaktuální)')
+    if(retry>now&&!pending)element('small',box,'Další pokus v '+clock(retry))
     return
    }
    const flights=last.flights.filter(f=>now-f.time<90000)
@@ -64,7 +68,8 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    canvas.width=canvas.height=480;canvas.setAttribute('aria-label','Polohy letadel v okolí Letovic')
    radar(canvas,flights)
    element('small',box,'Hlášení v '+clock(last.time)+' · pouze zachycené civilní lety')
-   if(!flights.length)element('p',box,'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
+   if(failed)element('small',box,'Aktualizace se nezdařila; zobrazeno poslední čerstvé hlášení.')
+   if(!flights.length)element('p',box,failed?'V posledním čerstvém hlášení nebylo zachyceno žádné letadlo.':'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
    for(const f of flights){
     const row=element('div',box,null,'flight')
     const name=element('strong',row,[f.name||'Let bez označení',f.model].filter(Boolean).join(' · '))
@@ -79,17 +84,18 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
     try{
      let data
      try{
-      const r=await fetch('./api/obloha',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
+      const r=await fetch(ownRadar||'./api/obloha',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
       if(!r.ok)throw Error()
       data=await r.json()
       if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
      }catch{
+      if(ownRadar)throw Error('Configured relay unavailable')
       // GitHub Pages has no API runtime. The fixed public query goes through
       // a CORS proxy, with no visitor coordinates, cookies or API keys.
       const r=await fetch('https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
       if(!r.ok){
        const after=r.headers.get('Retry-After'),delay=after?(Number(after)*1000||Date.parse(after)-Date.now()):0
-       retry=Date.now()+Math.max(r.status===429?300000:60000,Number.isFinite(delay)?delay:0)
+       retry=Date.now()+Math.max(r.status===429?600000:60000,Number.isFinite(delay)?delay:0)
        throw Error('Feed unavailable')
       }
       data=publicFeed(await r.json(),Date.now())
