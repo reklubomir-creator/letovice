@@ -145,7 +145,22 @@ function facade(a,b,f){
   }
   if(f.entry){
    const X=L/2
-   for(const x of [.55*s,L-.9*s]){box(x,-h+.55*s,.48*s,h-1.6*s,cornice)}
+   // The photographed facade has a central shallow risalit, pilasters,
+   // a strong continuous cornice and a smaller triangular pediment.
+   const plinth=mix('#ada38d',shaded,.24),light=mix('#f4efdc',shaded,.25)
+   const W=L*.55,left=X-W/2,right=X+W/2
+   box(left,-h,W,h-.95*s,light)
+   for(const x of [.035*L,.965*L,left,right]){
+    const w=.43*s
+    box(x-w/2,-h+.8*s,w,h-1.85*s,cornice)
+    box(x-w*.77,-h+.42*s,w*1.54,.48*s,trim)
+    box(x-w*.72,-1.45*s,w*1.44,.45*s,plinth)
+    box(x+w/2-.08*s,-h+.9*s,.08*s,h-2.0*s,stone)
+   }
+   box(0,-h+.05*s,L,.25*s,stone)
+   box(0,-h-.06*s,L,.18*s,trim)
+   box(0,-h+.36*s,L,.18*s,cornice)
+   box(left-.25*s,-h+.58*s,W+.5*s,.22*s,trim)
    arch(X,2.2,0,4.35,1.0,stone)
    arch(X,1.84,.12,4.0,.9,'#694033')
    if(s>1.4){
@@ -154,7 +169,8 @@ function facade(a,b,f){
     for(const dir of [-1,1])box(X+dir*.16*s-.045*s,-1.64*s,.09*s,.15*s,'#b7945c')
    }
    box(X-1.22*s,-.12*s,2.44*s,.16*s,cornice)
-   window(X,6.85,1.12,2.65)
+   window(X,6.65,1.16,2.72)
+   box(X-.79*s,-6.61*s*UP,1.58*s,.14*s,stone)
   }else if(len>18){
    // Four high, small round-headed windows on the exposed nave side.
    for(let j=0;j<4;j++)window(L*(j+.65)/4.3,8.05,1.18,2.85)
@@ -365,16 +381,35 @@ function chapelGable(a,b){
  const p=rings[0][3],q=rings[0][0],L=Math.hypot(p[0]-q[0],p[1]-q[1])
  const A=point(...q,0,base),B=point(...p,0,base)
  if(B[0]-A[0]<.16)return null
- const v=(f,z)=>{const [x,y]=xy(q,p,f);return [...point(x-.04,y+.015,z,base),(base-329)*.68*s+z*s*UP]}
- const profile=[[0,0],[0,.28],[.15,.42],[.25,1.15],[.29,2.0],[.32,3.55],[.39,4.75],[.46,5.3],[.54,5.3],[.61,4.75],[.68,3.55],[.71,2.0],[.75,1.15],[.85,.42],[1,.28],[1,0]]
+ // Both pediments lie on the entrance facade, independent of camera angle.
+ const nx=(p[1]-q[1])/L,ny=-(p[0]-q[0])/L
+ const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2
+ const gx=rings[0].reduce((sum,v)=>sum+v[0],0)/rings[0].length
+ const gy=rings[0].reduce((sum,v)=>sum+v[1],0)/rings[0].length
+ const sign=(gx-mx)*nx+(gy-my)*ny>0?-1:1
+ const v=(f,z,d=.12)=>{const [x,y]=xy(q,p,f);return [...point(x+nx*d*sign,y+ny*d*sign,z,base),(base-329)*.68*s+z*s*UP]}
+ // Low outer shoulders, curved Baroque sides and a rounded high centre.
+ const profile=[[0,0],[0,.58],[.12,.58],[.18,.81],[.22,1.36],[.25,2.13],[.28,3.04],[.32,4.0],[.36,4.86],[.41,5.55],[.46,5.92],[.5,6.02],[.54,5.92],[.59,5.55],[.64,4.86],[.68,4.0],[.72,3.04],[.75,2.13],[.78,1.36],[.82,.81],[.88,.58],[1,.58],[1,0]]
  const vs=profile.map(([f,z])=>v(f,H+z)),key=zbuf?.face(id,vs)
- return ()=>a.paint(key,()=>{
-  poly(vs,b.color,P.ink,.12*s)
-  line(vs.slice(1,-1),'#648076',.31*s)
-  const f=.5,arch=[[f-.035,1.55],[f-.035,2.78],[f-.025,3.07],[f,3.24],[f+.025,3.07],[f+.035,2.78],[f+.035,1.55]]
-  poly(arch.map(([u,z])=>v(u,H+z)),'#aa8b64')
-  line([v(0,H+.05),v(.23,H+.05),v(.38,H+1.05),v(.5,H+1.55),v(.62,H+1.05),v(.77,H+.05),v(1,H+.05)],'#617a70',.28*s)
- })
+ const lower=[[.18,.02],[.18,.30],[.23,.30],[.5,1.65],[.77,.30],[.82,.30],[.82,.02]]
+ const ped=lower.map(([f,z])=>v(f,H+z,.34)),pedKey=zbuf?.face(id,ped)
+ const trim=mix('#e5dfcb',P.shadow,.16+.15*a.t),metal=mix('#57796c',P.shadow,.12)
+ return ()=>{
+  a.paint(key,()=>{
+   poly(vs,b.color,P.ink,.09*s)
+   line(vs.slice(1,-1),metal,.33*s)
+   line(profile.slice(1,-1).map(([f,z])=>v(f,H+z-.15)),trim,.19*s)
+   const f=.5,arch=[[f-.033,2.7],[f-.033,4.03],[f-.026,4.34],[f,4.52],[f+.026,4.34],[f+.033,4.03],[f+.033,2.7]]
+   poly(arch.map(([u,z])=>v(u,H+z)),'#9b7956',trim,.12*s)
+   line([v(0,H+.05),v(1,H+.05)],trim,.31*s)
+  })
+  a.paint(pedKey,()=>{
+   poly(ped,trim,P.ink,.07*s)
+   poly([[.25,.25],[.5,1.38],[.75,.25]].map(([f,z])=>v(f,H+z,.34)),b.color)
+   line(ped.slice(1,-1),metal,.30*s)
+   line([v(.18,H+.02,.34),v(.82,H+.02,.34)],trim,.24*s)
+  })
+ }
 }
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
