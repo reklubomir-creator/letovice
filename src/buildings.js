@@ -20,8 +20,8 @@ const special=new Map([
  [282549739,['#f6d69d','#c35130',3,13,'castle']],
  [282983784,['#ffe7ca','#bb5137',2,8,'arcade']],
  [1193193124,['#fae3c2','#bc5136',2,8,'arcade']],
- [113989518,['#f6ebce','#53485e',2,10.2,'monastery']],
- [282549737,['#fff3db','#494958',2,13,'chapel']],
+ [113989518,['#f3e7bf','#55534f',2,10.2,'monastery']],
+ [282549737,['#f3e7bf','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
  [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
@@ -42,7 +42,7 @@ function clock(a,x,y,R){
 function spire(a,x,y,s,kind){
  const {P,poly,line,box,ellipse,spark}=a
  const b=kind==='onion'
- let H=(b?10.4:12.8)*s,R=(b?3.3:3.7)*s
+ let H=(b?10.4:15.5)*s,R=(b?3.9:3.3)*s
  if(b){
   box(x-R*.29,y-H*.88,R*.58,H*.85,P.ink)
   for(let i of [-1,1])box(x+i*R*.22,y-H*.79,R*.1,H*.33,P.leaf)
@@ -64,7 +64,7 @@ function spire(a,x,y,s,kind){
 }
 function belfry(a,x,y,S,onion){
  const {box,poly,P,line,ellipse,glow}=a
- const h=(onion?19:22)*S,w=(onion?6.5:8.8)*S,Y=y-h,L=x-w*.61,R=x+w*.58,M=x+.23*w
+ const h=(onion?19:22)*S,w=(onion?6.5:7.8)*S,Y=y-h,L=x-w*.61,R=x+w*.58,M=x+.23*w
  const g=onion?1.8:1.35
  if(onion){
   poly([[L-4*S,Y+8*S],[L-3*S,Y+5*S],[L-S,Y+4*S],[L,Y+2*S],[R,Y+2*S],[R+S,Y+4*S],[R+3*S,Y+5*S],[R+4*S,Y+8*S]],'#ffe0bb',P.ink)
@@ -79,8 +79,8 @@ function belfry(a,x,y,S,onion){
   poly([[X-S*A*.52,Y+4.6*S],[X-S*A*.52,Y+2.6*S],[X,Y+1.79*S],[X+S*A*.52,Y+2.6*S],[X+S*A*.52,Y+4.6*S]],P.dark,P.bark,.23*S)
   box(X,Y+2.8*S,.1*S,1.48*S,'#aa7247')
  }
- if(onion)clock(a,(L+M)/2,Y+8.05*S,S*1.52)
- else {ellipse((L+M)/2,Y+8.6*S,1.18*S,1.55*S,P.ink);ellipse((L+M)/2,Y+8.6*S,.8*S,1.16*S,'#ffb051')}
+ if(onion){clock(a,(L+M)/2,Y+1.05*S,S*1.1);clock(a,(R+M)/2,Y+1.4*S,S*.8)}
+ else {ellipse((L+M)/2,Y+11.6*S,1.18*S,1.18*S,P.ink);ellipse((L+M)/2,Y+11.6*S,.8*S,.8*S,'#804e3e');for(let j=0;j<6;j++){let X=L+(M-L)*(j+.5)/6;line([[X-.3*S,Y+1.3*S],[X,Y+.9*S],[X+.3*S,Y+1.3*S]],'#d2c9b8',.22*S)}}
  glow((L+M)/2,y-2*S,10*S,'#ffae46',.52)
  spire(a,x,Y+.46*S,S,onion?'onion':'spire')
 }
@@ -165,7 +165,7 @@ function facade(a,b,f){
   }
  }
  if(kind==='church'&&s>1.15&&len>5){
-  for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix(shaded,P.stone,.35),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
+  for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix('#b99a69',shaded,.3),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
  }
  if(len>6&&s>=1.55){
   let x=L*.5
@@ -392,10 +392,23 @@ export function buildings(a,city){
   add(sort,()=>{
    for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
+   if(kind==='chapel'){
+    // Baroque front, attached to the existing OSM church footprint.
+    const f=faces.find(f=>f.entry&&f.len>5)
+    if(f){
+     const [x,y]=xy(f.A,f.B,.5),L=Math.min(f.len*.48,5.6)*s,h=H*s*UP
+     const m=(f.B[1]-f.A[1])/(f.B[0]-f.A[0])
+     a.c.save();a.c.transform(1,m,0,1,x,y-h)
+     poly([[-L,0],[-L,-s],[-L*.72,-1.7*s],[-L*.53,-3.6*s],[-L*.32,-4.8*s],[L*.32,-4.8*s],[L*.53,-3.6*s],[L*.72,-1.7*s],[L,-s],[L,0]],b.color,P.ink,.25*s)
+     line([[-L,0],[-L,-s],[-L*.72,-1.7*s],[-L*.53,-3.6*s],[-L*.32,-4.8*s],[L*.32,-4.8*s],[L*.53,-3.6*s],[L*.72,-1.7*s],[L,-s],[L,0]],P.snow,.3*s)
+     a.ellipse(0,-2.4*s,.55*s,.9*s,P.dark)
+     a.c.restore()
+    }
+   }
    if(kind==='church'||kind==='chapel'){
     let [u,v]=kind==='church'?point(261.4,-127.9,0,base):point(344.65,196.6,0,base)
     if(kind==='church'){
-     let [u1,v1]=point(269,-144,17.1,base)
+     let [u1,v1]=point(269,-144,19.1,base)
      spire(a,u1,v1,.49*s,'onion')
     }
     belfry(a,u,v,s,kind==='chapel')
