@@ -133,7 +133,7 @@ export function schoolPassage(id,p,q){
  if(len<2.8)return null
  for(const [x,y] of [[587.5,289.1],[588.7,294.9]]){
   const t=((x-p[0])*dx+(y-p[1])*dy)/(len*len)
-  if(t>0&&t<1&&Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy)<.12)
+  if(t>0&&t<1&&Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy)<.5)
    return {t:1-t,width:2.4,height:2.65}
  }
  return null
