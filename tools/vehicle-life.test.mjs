@@ -2,10 +2,20 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {parkedVehicles,parkingFootprint,parkingOccupancy,emergencyTrips,vehicleLampEnds} from '../src/vehicle-life.js'
+import {parkedVehicles,parkingFootprint,parkingOccupancy,emergencyTrips,vehicleLampEnds,stationDepotBays} from '../src/vehicle-life.js'
 test('Parked cars stay on mapped parking polygons',()=>{
  const json=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),data=cityData(json('city'),json('square'))
- const cars=parkedVehicles(data)
+ const vehicles=parkedVehicles(data),cars=vehicles.filter(c=>!c.depot)
+ const buses=vehicles.filter(c=>c.depot)
+ assert.ok(buses.length>0)
+ for(const bus of buses){
+  assert.ok(stationDepotBays.some(([x,y])=>x===bus.x&&y===bus.y))
+  const dx=Math.cos(bus.angle),dy=Math.sin(bus.angle)
+  for(const u of [-5,0,5])for(const v of [-1.2,0,1.2]){
+   const p=[bus.x+dx*u-dy*v,bus.y+dy*u+dx*v]
+   assert.ok(!data.buildings.some(b=>pointIn(p,b.rings[0])&&!b.rings.slice(1).some(h=>pointIn(p,h))))
+  }
+ }
  assert.ok(cars.length>20)
  assert.ok(new Set(cars.map(c=>c.lot)).size>10)
  for(const c of cars){
