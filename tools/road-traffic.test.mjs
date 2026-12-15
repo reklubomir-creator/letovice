@@ -45,3 +45,22 @@ test('Road traffic yields to a pedestrian even across a long frame and resumes',
   assert.ok(state.d>100+half)
  }
 })
+
+import {laneMatcher,laneOffset} from '../src/road-collision.js'
+import {pedestrianClearance} from '../src/pedestrian-space.js'
+import {cityData,along} from '../src/geo.js'
+import {readFileSync} from 'node:fs'
+test('Pražská: both separate carriageways leave the sidewalk clear',()=>{
+ const {lines}=cityData(JSON.parse(readFileSync(new URL('../data/city.json',import.meta.url))),{})
+ const match=laneMatcher(lines),clearance=pedestrianClearance({lines})
+ for(const id of [39116457,1370663848]){
+  const l=lines.find(l=>l.id===id),route=match(distancePath(l.pts))
+  for(let d=20;d<route.len-20;d+=3){
+   const [x,y,dx,dy]=along(route,d),p=[x-2.5*dy,y+2.5*dx]
+   assert.equal(laneOffset(route,d),0)
+   assert.ok(clearance.inRoad([x,y]))
+   assert.ok(!roadOverlap(roadPose(route,d,5.2,1.21),walkerBox(p,.48)))
+  }
+ }
+ assert.equal(laneOffset(match(distancePath([[0,0],[12,0]])),6),1.35)
+})

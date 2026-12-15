@@ -1,3 +1,4 @@
+import {laneOffset} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
 import {winterLife} from './winter-life.js'
@@ -86,7 +87,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  let [X,Y]=along(l,at)
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
- else if(!extra.parked){X-=ty*1.35;Y+=tx*1.35}
+ else if(!extra.parked){const offset=laneOffset(l,at);X-=ty*offset;Y+=tx*offset}
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
  const [x,y]=screen(X,Y,lift)
  if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z||M.obscured(x,y))return
@@ -320,7 +321,11 @@ export function animate(M){
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
   if(!graphs.has(key)){
    const area=[x*size-margin,y*size-margin,(x+1)*size+margin,(y+1)*size+margin]
-   graphs.set(key,walkingGraph(network,area,r,clearance.safe,accessible,destinations,buildingEntrances(data.buildings,area,r)))
+   const graph=walkingGraph(network,area,r,clearance.safe,accessible,destinations,buildingEntrances(data.buildings,area,r))
+   // Keep crossing links, but never schedule a dwell in a traffic lane.
+   for(const id of graph.targets)if(clearance.inRoad(graph.nodes[id].p))graph.targets.delete(id)
+   graph.doorNodes=graph.doorNodes.filter(id=>graph.targets.has(id))
+   graphs.set(key,graph)
    if(graphs.size>18)graphs.delete(graphs.keys().next().value)
   }
   return graphs.get(key)
@@ -383,7 +388,7 @@ export function animate(M){
    const profile=pedestrianProfile(i,l.k!=='steps'),r=walkerRadius(profile),graph=graphAt(anchor,r,profile.type==='stroller'||profile.type==='cane')
    const ids=graph.sources.get(l)||[]
    let node=-1,dd=Infinity
-   for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd){dd=d;node=id}}
+   for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd&&!clearance.inRoad(n.p)){dd=d;node=id}}
    if(node<0){agents.set(key,null);return}
    const roll=random(i*13421+991)
    if(roll()<.55){let best=35;for(const id of graph.doorNodes){const p=graph.nodes[id].p,d=Math.hypot(p[0]-anchor[0],p[1]-anchor[1]);if(d<best){best=d;node=id}}}

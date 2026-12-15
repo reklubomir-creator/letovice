@@ -1,5 +1,5 @@
 import {alignment,coach} from './rail.js'
-import {roadPose,roadIndex,walkerBox} from './road-collision.js'
+import {roadPose,roadIndex,walkerBox,laneMatcher} from './road-collision.js'
 import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
 import {gateGeometry} from './topology.js'
 import {panel,faceView,approachNormal} from './oriented-props.js'
@@ -75,8 +75,9 @@ export function movement(M,data,vehicle){
   const base=trainPath(run.trip[4]),track=trainPath(run.trip[4],lane)
   return time=>position({...run,t:time},base.len)*track.len/base.len
  }
+ const matchLane=laneMatcher(M.data?.lines)
  const road=id=>{
-  if(!paths.has(id))paths.set(id,distancePath(coords(data.paths[id])))
+  if(!paths.has(id))paths.set(id,matchLane(distancePath(coords(data.paths[id]))))
   return paths.get(id)
  }
  let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
