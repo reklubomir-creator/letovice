@@ -39,7 +39,7 @@ export function parkedVehicles(data){
    for(let v=bot+15;v<=top-12;v+=13)rows.push(v,v+4.9)
    for(const v of rows)for(let u=lo+1.35;u<=hi-1.35;u+=2.8)add(u,v,axis+Math.PI/2)
   }
-  if(!slots.length)add((lo+hi)/2,(bot+top)/2,axis)
+  if(!slots.length&&!z.rowParking)add((lo+hi)/2,(bot+top)/2,axis)
  }
  return all
 }
