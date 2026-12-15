@@ -215,9 +215,9 @@ function bind(M){
    b.onclick=()=>{toggle(k);b.setAttribute('aria-pressed',config[k])}
   }
   element('button',panel,'Denní doba · '+(config.time==='auto'?'Automaticky':times[config.time]),'row').onclick=light
-  element('button',panel,'Otočit mapu o 90°','row').onclick=()=>{M.turn();close()}
+  element('button',panel,'Otočit mapu o 5°','row').onclick=()=>{M.turn();close()}
   element('button',panel,'O mapě a zdrojích','row').onclick=about
-  small('Posouvej myší nebo prstem. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
+  small('Posouvej myší nebo prstem. Na počítači podrž šipku otáčení nebo použij Shift a kolečko myši. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
  }
  function about(){
   open('about','Vánoční Letovice','Verze '+version)

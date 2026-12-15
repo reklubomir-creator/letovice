@@ -122,8 +122,13 @@ export function cityData(city,sq){
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
- const apron=[[119.25,121.15],[120.7,130],[123.5,148.2-16.4*8.2/28.7]]
+ const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
  lines.push({id:-113989789,k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
+ // East access from the street to the rear drill yard.
+ const yard=[[143.1,136.8],[144.1,131.4],[147.8,117],[148.3,112],[146.2,108.2],[141,105.6],[130.4,102.8]]
+ lines.push({id:-113989790,k:'service',name:'',bridge:0,w:3.7,b:bounds(yard),...distancePath(yard)})
+ const walk=[[126.8,127.6],[124.1,128],[121.5,135.5],[123,138],[137.8,134.5],[143.1,136.8]]
+ lines.push({id:-113989791,k:'footway',name:'',bridge:0,w:1.55,b:bounds(walk),...distancePath(walk)})
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

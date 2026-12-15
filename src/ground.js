@@ -53,11 +53,28 @@ export function ground(a,data,trees){
   }
  }
  recreation(a,data)
- if(intersects(a.bounds,[109,118,144,146])){
-  // Flared forecourt spanning all four doors, narrowing at the street.
-  poly([[109.9,118.6],[128.6,123.7],[127.6,127.2],[126.5,132],[127.5,139],[119,141.5],[117,132],[111,127]].map(proj),P.road,P.stone,.16*s)
+ if(intersects(a.bounds,[99,73,155,151])){
+  // Wide apron against the neighbouring wall, with a triangular lawn to the east.
+  const pad=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
+  pad([[109.9,118.6],[128.6,123.7],[127.6,127.2],[123,126],[119.6,138.9],[121,144.3],[104.2,148],[105.5,130.9]],P.road)
+  pad([[127.6,127.2],[138.6,130.4],[141.4,130.6],[140.2,134.8],[123,138],[121.1,136.6],[124,126.2]],mix(P.park,P.snow,.32))
+  pad([[130.2,102],[133.6,91.8],[149.8,96.3],[146.8,109],[143.6,113.4],[132.4,110.2],[127.6,111]],mix(P.road,P.pave,.42))
+  pad([[114,96.9],[119,80],[135,84],[130.2,102]],P.park)
   if(s>1){
-   const [u,v]=point(136,133)
+   for(let j=0;j<3;j++){
+    const x=121+j*3.55,y=98+j*1.03
+    for(let i=0;i<6;i++){
+     const u=x+i*.35,v=y-i*1.19
+     line([[u,v],[u+2.55,v+.73]].map(proj),'#875f45',.42*s)
+    }
+   }
+   for(const [x,y,h] of [[119,81,8],[125,82,9],[132,83,10],[138,85,9],[145,87,9],[151,92,8],[153,101,8],[126,91,7]]){
+    const [u,v]=point(x,y)
+    add(v,()=>deciduous(a,u,v,h*s,x*41))
+   }
+  }
+  if(s>1){
+   const [u,v]=point(136.8,132.5)
    add(v,()=>{
     const stone='#90775c'
     ellipse(u,v,1.15*s,.42*s,P.shadow+'88')
@@ -324,7 +341,7 @@ export function ground(a,data,trees){
  }
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine)=>{
-  if(X>109&&X<129&&Y>118&&Y<144)return
+  if(X>104&&X<129&&Y>118&&Y<148||X>130&&X<150&&Y>94&&Y<112)return
   if(X>-52&&X<-10&&Y>116&&Y<141)return
   const clearance=data.furnitureClearance
   const radius=H*(pine?.26:.38)

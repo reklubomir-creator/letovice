@@ -245,3 +245,7 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #desktopRotation button{width:44px;height:44px;font-size:29px;line-height:1;border-radius:10px;color:#ffda81}
 #desktopRotation button:hover{background:#ffffff1b}
 .clean #desktopRotation{display:none}
+
+#desktopRotation button{touch-action:none;user-select:none;-webkit-user-select:none}
+#desktopRotation .bearing{width:48px;color:#fff;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+#desktopRotation button:active{background:#ffda8133}

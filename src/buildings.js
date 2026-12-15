@@ -652,6 +652,22 @@ function drawRoof(a,b){
   for(let j=0;j<rings.length;j++){
    let ps=b.flat[j]
    poly(ps,j===0?P.snow:P.shade,roof,Math.min(2,s*.32))
+   if(b.wing&&j===0){
+    const top=pts=>pts.map(([x,y])=>point(x,y,H,base))
+    const hall=b.wing==='hall'
+    poly(ps,mix(hall?'#444954':'#c4c6c6',P.snow,hall?.23:.53),roof,.18*s)
+    const rear=hall?[[116.4,97.9],[130.2,102],[127.6,111],[113.35,107.6]]:[[132.4,110.2],[143.6,113.4],[142.25,118.1],[131,114.9]]
+    poly(top(rear),mix('#b83f31',P.snow,.16),'#864037',.15*s)
+    if(s>1.3){
+     for(let i=1;i<14;i++){
+      const blend=(a,b)=>a.map((v,k)=>v+(b[k]-v)*i/14)
+      line(top([blend(rear[0],rear[1]),blend(rear[3],rear[2])]),'#712b263d',.065*s)
+     }
+     if(!hall)for(const [x,y] of [[132,118],[135,119],[138,120],[134,124]]){
+      poly(top([[x,y],[x+.95,y+.27],[x+.7,y+1.1],[x-.25,y+.83]]),'#58616a',P.snow,.14*s)
+     }
+    }
+   }
    if(j===0&&(kind==='apartments'||kind==='garage')){
     // Flat roofs have a perimeter coping; no pitched roof or decorative chimneys.
     line([...ps,ps[0]],mix(roof,P.ink,.28),Math.max(.7,s*.36))
@@ -911,17 +927,17 @@ export function buildings(a,city){
  }
 }
 
-// Approximate hose-drying tower from the dated SDH photo, fixed to the east wing.
+// Approximate hose-drying tower from the dated SDH photo, at the junction of the two wings.
 function fireStationTower(a,b){
- const {point,poly,line,s,P}=a,base=b.base,cx=138.5,cy=118.0,H=12.8
- const ring=[[cx-2.0,cy-2.0],[cx+2.0,cy-2.0],[cx+2.0,cy+2.0],[cx-2.0,cy+2.0]]
+ const {point,poly,line,s,P}=a,base=b.base,cx=128.9,cy=115.6,H=12.8
+ const ring=[[cx-1.42,cy-2.48],[cx+2.48,cy-1.42],[cx+1.42,cy+2.48],[cx-2.48,cy+1.42]]
  const p=(q,z)=>point(q[0],q[1],z,base)
  const sides=ring.map((q,i)=>({q,n:ring[(i+1)%4],i})).filter(({q,n})=>p(q,0)[0]>p(n,0)[0])
  sides.sort((a,b)=>p(a.q,0)[1]-p(b.q,0)[1])
  for(const {q,n,i} of sides){
-  poly([p(q,b.H),p(n,b.H),p(n,H),p(q,H)],i%2?'#94382c':'#d24a32',P.ink,.12*s)
+  poly([p(q,4.4),p(n,4.4),p(n,H),p(q,H)],i%2?'#94382c':'#d24a32',P.ink,.12*s)
   const mid=(t,z)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z)
-  poly([mid(.22,b.H),mid(.78,b.H),mid(.78,H),mid(.22,H)],'#58616a')
+  poly([mid(.22,4.4),mid(.78,4.4),mid(.78,H),mid(.22,H)],'#58616a')
   for(const f of [.35,.65]){const pt=(z,t)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z);poly([pt(H-2,f-.12),pt(H-2,f+.12),pt(H-1,f+.12),pt(H-1,f-.12)],'#415361','#e1e2db',.08*s)}
  }
  poly(ring.map(q=>p(q,H)),P.snow,'#4e5657',.18*s)

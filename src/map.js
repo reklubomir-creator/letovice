@@ -75,9 +75,14 @@ export function createMap(raw,config,ready,fail){
   let p=M.world(),x=clamp(p[0],-5630,5300),y=clamp(p[1],-7540,3800)
   if(Math.abs(x-p[0])>.01||Math.abs(y-p[1])>.01)[M.u,M.v]=M.cam.proj(x,y)
  }
- M.turn=(q=M.q+1)=>{
+ const angle=document.createElement('button')
+ angle.type='button';angle.className='bearing'
+ angle.title='Vrátit původní natočení mapy'
+ angle.setAttribute('aria-label',angle.title)
+ M.turn=(q=M.q+5/90)=>{
   const p=M.world()
   M.q=((q%4)+4)%4
+  angle.textContent=(Math.round((4-M.q)*90)%360)+'°'
   M.cam=camera(M.height,M.q)
   ;[M.u,M.v]=M.cam.proj(...p)
   document.querySelector('#compass svg').style.transform='rotate('+(-2.69-M.q*Math.PI/2)+'rad)'
@@ -90,13 +95,42 @@ export function createMap(raw,config,ready,fail){
  rotation.className='glass'
  rotation.setAttribute('role','group')
  rotation.setAttribute('aria-label','Otáčení mapy')
- for(const [delta,caption,symbol] of [[-1,'Otočit mapu doleva','↶'],[1,'Otočit mapu doprava','↷']]){
-  const button=document.createElement('button')
-  button.type='button';button.title=caption;button.setAttribute('aria-label',caption)
-  button.textContent=symbol
-  button.addEventListener('click',()=>{M.onBeforeMove();M.turn(M.q+delta);M.onMove()})
-  rotation.append(button)
+ let held=null,repeat=0,wheelEnd=0
+ function stopSpin(){
+  if(!held&&!wheelEnd)return
+  cancelAnimationFrame(repeat);clearTimeout(wheelEnd)
+  held=null;wheelEnd=0;shifting=false;dirty=true
  }
+ function rotateBy(degrees){
+  M.turn(M.q+degrees/90);M.onMove()
+ }
+ angle.onclick=()=>{stopSpin();M.onBeforeMove();M.turn(0);M.onMove()}
+ for(const [delta,caption,symbol] of [[1,'Otočit mapu doleva','↶'],[-1,'Otočit mapu doprava','↷']]){
+  const button=document.createElement('button')
+  button.type='button';button.title=caption+' o 5° · podržením plynule'
+  button.setAttribute('aria-label',caption);button.textContent=symbol
+  button.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return
+   stopSpin();M.onBeforeMove()
+   button.setPointerCapture(e.pointerId)
+   held=button
+   rotateBy(delta*5)
+   let last=performance.now()+240
+   function spin(now){
+    if(held!==button)return
+    if(now>last){
+     shifting=true;rotateBy(delta*Math.min(64,now-last)*.036);last=now
+    }
+    repeat=requestAnimationFrame(spin)
+   }
+   repeat=requestAnimationFrame(spin)
+  }
+  button.onlostpointercapture=button.onpointercancel=button.onpointerup=()=>{if(held===button)stopSpin()}
+  button.onclick=e=>{if(e.detail===0){M.onBeforeMove();rotateBy(delta*5)}}
+  rotation.append(button)
+  if(delta===1)rotation.append(angle)
+ }
+ window.addEventListener('blur',stopSpin)
  city.parentElement.append(rotation)
  M.fly=(x,y,z=M.z,up=0,animate=true)=>{
   const [u,v]=M.cam.proj(x,y,up)
@@ -278,6 +312,14 @@ export function createMap(raw,config,ready,fail){
  }
  city.onpointercancel=city.onlostpointercapture=city.onpointerup=release
  city.addEventListener('wheel',e=>{
+  if(e.shiftKey){
+   e.preventDefault()
+   if(!wheelEnd){stopSpin();M.onBeforeMove()}
+   shifting=true
+   rotateBy(-clamp((e.deltaY||e.deltaX)*(e.deltaMode===0?.04:1),-5,5))
+   clearTimeout(wheelEnd);wheelEnd=setTimeout(stopSpin,160)
+   return
+  }
   e.preventDefault();M.onBeforeMove();M.zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?.06:.0022),-.55,.55)),e.clientX,e.clientY);panTime=performance.now()
  },{passive:false})
  M.move=(dx,dy)=>{tween=null;M.u+=dx/M.z;M.v+=dy/M.z;clampCam();M.onMove();dirty=true}
