@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.3.4
+Verze 1.4.0
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
@@ -16,7 +16,7 @@ python3 -m http.server 8080 --directory dist --bind 127.0.0.1
 
 Otevřete http://127.0.0.1:8080/ přes HTTP. Modulové skripty a načítání lokálních dat vyžadují webový server. Složka dist je výstup a při novém sestavení se nahradí.
 
-Pro verzi s leteckým radarem spusťte `npm run hosted` a pro místní náhled `npm run dev` s Node 24. Serverová část v dist/server/index.js používá statické soubory v dist/client. Dotaz /api/obloha načítá výhradně okolí Letovic z [adsb.lol](https://www.adsb.lol/) pod ODbL 1.0. Hlášení se obnovují při otevřeném panelu přibližně po 30 sekundách. Při výpadku, překročení limitu nebo při čistě statickém nasazení zůstává odkaz na Flightradar24. Radar neslouží k navigaci.
+Pro verzi s leteckým radarem spusťte `npm run hosted` a pro místní náhled `npm run dev` s Node 24. Serverová část v dist/server/index.js používá statické soubory v dist/client. Dotaz /api/obloha načítá výhradně okolí Letovic z [adsb.lol](https://www.adsb.lol/) pod ODbL 1.0. Hlášení se obnovují při otevřeném panelu přibližně po 30 sekundách. Při výpadku, překročení limitu nebo pokud prohlížeč nepovolí přímý dotaz ADS-B.lol zůstává odkaz na Flightradar24. Radar neslouží k navigaci.
 
 ## Nasazení
 
