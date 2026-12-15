@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.11 · 15. 12. 2026
+
+- Celodenní přední a zadní osvětlení silničních vozidel, za šera a v noci světelné kužely a měkká záře; vlaky svítí na skutečném čele a konci soupravy, nikoli na každém voze. Ve tmě osvětlené interiéry.
+- Zaparkovaná auta na existujících parkovacích plochách z OSM včetně místní korekce Nádražní 8; orientace podle půdorysů, volné uličky, kontrola hranic a komunikací. Obsazenost je stylizovaná dle denní doby, nikoli reálná.
+- Příležitostná simulovaná vozidla IZS (policie, sanitka, hasiči), s vypnutým nebo zapnutým modrým / modročerveným majákem. Nejde o skutečné zásahy; vozidla nadále respektují přejezdové výstrahy.
+
 ## 1.7.10 · 15. 12. 2026
 
 - P6815 (Tyršova, u fotbalového hřiště): červené LED pásky v bílých polích pohyblivých závor, společně blikající po celou dobu výstrahy, i při sklápění a zdvihání. Identifikace podle souřadnic v seznamu přejezdů Správy železnic, podoba LED podle referenčních fotografií českých aktivních břeven a místního pozorování uživatele. Počet a velikost pásků jsou stylizované, nikoli ověřené na konkrétním břevně. Ostatní přejezdy beze změny.

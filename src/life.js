@@ -5,6 +5,7 @@ import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
+import {parkedVehicles,parkingOccupancy,vehicleLampEnds} from './vehicle-life.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,tree} from './geo.js'
 const cars=['#ba333b','#dce5eb','#3e547e','#398579','#9f3851','#f4bd45']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -32,7 +33,7 @@ function person(M,x,y,seed,time,freeze=false){
  b(-1.65,9.7,3.25,2.48,'#342534');b(-1.13+dir*.54,9.4,2.55,2.14,'#ffc586')
  b(-1.9,10.4,3.85,1.6,coats[(seed+3)%8]);b(-1.8,9.6,3.75,.65,'#fff1c8');b(-.5,11.3,1.15,1.1,'#ffeece')
 }
-function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false){
+function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false,extra={}){
  const {c,z,screen}=M
  const half=train?6.6:still?3.7:truck?2.7:1.35
  const A=along(l,at-half),B=along(l,at+half),d=Math.hypot(B[0]-A[0],B[1]-A[1])||1
@@ -40,21 +41,22 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  let [X,Y]=along(l,at)
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
- else {X-=ty*1.35;Y+=tx*1.35}
+ else if(!extra.parked){X-=ty*1.35;Y+=tx*1.35}
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
  const [x,y]=screen(X,Y,lift)
  if(x< -14*z||x>M.w+14*z||y< -9*z||y>M.h+11*z||M.obscured(x,y))return
- const L=train?8.7:still?5.2:truck?4.05:2.13,W=train?1.54:still||truck?1.21:.99,H=train?3.7:still?2.89:truck?3:1.55
- const limits=train?[[-L,L]]:exposed(X,Y,tx,ty,L)
+ const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
+ const L=train?8.7:still?5.2:ambulance?2.95:truck?4.05:2.13,W=train?1.54:still||truck||ambulance?1.21:.99,H=train?3.7:still?2.89:ambulance?2.65:truck?3:1.55
+ const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
- const masked=!train&&maskFarSide(M,X+tx*mid,Y+ty*mid)
+ const masked=!train&&!extra.parked&&maskFarSide(M,X+tx*mid,Y+ty*mid)
  const lv=M.height(X,Y),p=(u,v,h)=>{
   u=clamp(u,lo,hi)
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:cars[i%cars.length]
+ const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?'#e4e9ef':cars[i%cars.length]
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
   for(let m=0;m<4;m++){
@@ -67,7 +69,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     for(let j=0;j<n;j++){
      let f=(j+.12)/n,g=(j+.88)/n
      let pt=(t,h)=>p(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,h)
-     path(c,[pt(f,z0+.1),pt(f,z1-.11),pt(g,z1-.11),pt(g,z0+.1)],(train||still)&&j%3?'#ffc658':'#34445c')
+     path(c,[pt(f,z0+.1),pt(f,z1-.11),pt(g,z1-.11),pt(g,z0+.1)],(train||still)&&M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34445c')
     }
    }
   }
@@ -80,13 +82,39 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   }
   if(!engine)path(c,[p(L,.8,1),p(9.55,.8,1),p(9.55,.8,2.9),p(L,.8,2.9)],dark,dark)
  }
+ const ends=vehicleLampEnds({train,engine,tail:extra.tail,parked:extra.parked})
+ if(ends.front&&hi>=L&&M.t>.20&&z>.65){
+  const reach=train?15:9,spread=train?3.5:2.8
+  const world=(u,v)=>screen(X+tx*u-ty*v,Y+ty*u+tx*v)
+  const start=world(L,0),end=world(L+reach,0)
+  const g=c.createLinearGradient(...start,...end)
+  g.addColorStop(0,'rgba(255,235,174,'+(.34*M.t)+')');g.addColorStop(1,'rgba(255,235,174,0)')
+  path(c,[world(L,-W*.75),world(L+reach,-spread),world(L+reach,spread),world(L,W*.75)],g)
+ }
  body(.18,H*.59,L,W,hue,hue)
  if(paint){
   body(.18,.48,L,W,paint.lower,paint.lower)
   body(.50,H*.32,L,W,paint.stripe,paint.base)
  }
  body(H*.58,H,(train||still)?L*.99:L*.61,W*.92,paint?paint.base:hue,paint?paint.roof:hue,train?8:still?6:1)
- if(truck)body(.59,3.05,L*.77,W,white,white)
+ if(truck&&!fire)body(.59,3.05,L*.77,W,white,white)
+ if(ambulance)body(.65,H,L*.83,W,hue,'#fff6b8',1)
+ if(fire)body(.62,H,L*.78,W,'#b52e35','#d33a39',2)
+ if(kind){
+  const stripe=police?'#285db4':ambulance?'#4a9b52':'#f1ede4'
+  const side=p(0,W,H*.8)[1]>p(0,-W,H*.8)[1]?1:-1
+  path(c,[p(-L*.92,side*W,.72),p(L*.92,side*W,.72),p(L*.92,side*W,.98),p(-L*.92,side*W,.98)],stripe)
+  const A=p(L*.45,-W*.8,H+.12),B=p(L*.45,W*.8,H+.12)
+  c.beginPath();c.moveTo(...A);c.lineTo(...B);c.strokeStyle='#253c76';c.lineWidth=Math.max(1,z*.45);c.stroke()
+  if(extra.active){
+   const phase=Math.floor((extra.now||0)/130)%6
+   if(phase!==2&&phase!==5){
+    const blue=phase<3,pt=blue?A:B,color=blue||ambulance?'#438fff':'#ff424c',R=clamp(z*.4,1.3,5)
+    haze(c,...pt,R*(M.t>.3?5:2.5),color+'99')
+    rect(c,pt[0]-R/2,pt[1]-R/2,R,R,color)
+   }
+  }
+ }
  if(run&&lo<=0&&hi>=0){
   let a=p(-L,0,H*.52),b=p(L,0,H*.52)
   M.vehicleHits.push({a,b,run})
@@ -106,14 +134,15 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    }
   }
  }
- if(z>1.25){
+ if(z>.40&&!extra.parked){
   for(let v of [-1,1])for(let u of [-1,1]){
-   if(u*L<lo||u*L>hi)continue
-   let [X,Y]=p(u*L,W*v*.64,H*.385)
-   const R=clamp(z*.26,.85,3.75)
-   rect(c,X-R,Y-R,R*1.65,R*1.48,u===1?'#fff5b4':'#ff5337')
-   if(u===1&&M.t>.38)haze(c,X,Y,R*4,'#ffda7890')
+   if(u*L<lo||u*L>hi||u===1&&!ends.front||u===-1&&!ends.rear)continue
+   const [X,Y]=p(u*L,W*v*.64,H*.385)
+   const R=clamp(z*.27,.75,3.75)
+   if(M.t>.2)haze(c,X,Y,R*(u===1?5:3.2),u===1?'#ffe4a59c':'#ff33366e')
+   rect(c,X-R/2,Y-R/2,R*1.65,R*1.48,u===1?'#fff9dc':'#ff403c')
   }
+  if(train&&ends.front){const [x,y]=p(L,0,H*.83),R=clamp(z*.23,.8,3);rect(c,x-R/2,y-R/2,R,R,'#fff9dc')}
  }
  if(masked)c.restore()
  }
@@ -130,7 +159,9 @@ export function animate(M){
  const r=random(1111)
  let flakes=Array.from({length:360},()=>[r(),r(),r(),r()*200]),particles=[],finale=0,flurry=0
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
- const roads=routes(data),flock=ducks(M)
+ const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data)
+ const parkingClock=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',hour:'numeric',hourCycle:'h23'})
+ let parkingHour=Number(parkingClock.format(new Date())),parkingStamp=0,visibleParking=[]
  let traffic
  read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
  M.vehicleAt=(x,y)=>{
@@ -153,6 +184,7 @@ export function animate(M){
   const b=viewBounds(M.cam,spec.u,spec.v,spec.w/spec.s,spec.h/spec.s,30)
 
   foot=roads.walk.filter(l=>intersects(b,l.b))
+  visibleParking=parked.filter(p=>p.x>=b[0]&&p.x<=b[2]&&p.y>=b[1]&&p.y<=b[3])
   labels=[]
   const ls=data.lines.filter(l=>l.name&&intersects(b,l.b)&&['primary','secondary','tertiary','residential','unclassified','living_street','river','pedestrian','service','footway'].includes(l.k)).sort((a,b)=>b.w-a.w||b.len-a.len)
   for(const l of ls){
@@ -174,6 +206,12 @@ export function animate(M){
  }
  function move(time){
   const s=M.z
+  if(s>.65){
+   const stamp=Math.floor(Date.now()/60000)
+   if(stamp!==parkingStamp){parkingStamp=stamp;parkingHour=Number(parkingClock.format(new Date()))}
+   const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
+   for(const {p} of occupied.sort((a,b)=>a.depth-b.depth))vehicle(M,p.path,5,1,p.color,false,false,false,null,false,{parked:true})
+  }
   traffic?.()
   let people=[]
   if(s<1.38)return

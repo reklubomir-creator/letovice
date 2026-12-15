@@ -2,6 +2,7 @@ import {alignment} from './rail.js'
 import {gateGeometry} from './topology.js'
 import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
+import {emergencyTrips} from './vehicle-life.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
@@ -69,6 +70,7 @@ export function movement(M,data,vehicle){
   return paths.get(id)
  }
  let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
+ let emergencyRoutes
  const crossingRanges=new Map(),crossingWindows=new WeakMap()
  function windowsFor(run,crossings){
   if(crossingWindows.has(run.trip))return crossingWindows.get(run.trip)
@@ -87,6 +89,11 @@ export function movement(M,data,vehicle){
     const truck=r()<(group===2?.18:.09)
     cars.push({id,start,speed:(group===2?13.4:10.1)*(.87+.16*r()),color:Math.floor(r()*600),truck})
    }
+  }
+  if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
+  for(const e of emergencyTrips(d,h,emergencyRoutes)){
+   const start=h*3600+e.minute*60+(d-day)*86400
+   cars.push({id:e.id,start,speed:e.speed,color:0,truck:e.kind==='fire',kind:e.kind,active:e.active})
   }
  }
  M.upcoming=()=>scheduled(data,day,sec,7200).filter(v=>v.end>=v.t&&v.start>v.t).sort((a,b)=>a.start-a.t-b.start+b.t)
@@ -128,11 +135,11 @@ export function movement(M,data,vehicle){
    if(state.d>l.len)return
    items.push({state,gates:gates.get(pathId),target,half,maxSpeed,draw,l})
   }
-  for(const {id,start,speed,color,truck}of cars){
+  for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
    if(age<0)continue
    const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
-   enqueue(key,id,l,t=>Math.max(0,t*speed),age,truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck))
+   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now}))
   }
   for(const run of live){
    const l=run.train?trainPath(run.trip[4]):road(run.trip[4]),count=run.train?(run.line==='R19'?5:run.line==='S2'?4:2):1
@@ -151,7 +158,7 @@ export function movement(M,data,vehicle){
    if(focusAt!=null&&focusAt>=0){run.xy=along(l,focusAt);run.focusUp=0;M.live.push(run)}
    const coaches=[]
    for(let j=count-1;j>=0;j--){const d=at-j*18;if(d<0||d>l.len)continue;const [x,y]=along(l,d);coaches.push({j,d,depth:-M.cam.S*x+M.cam.C*y})}
-   for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))vehicle(M,l,d,1,1,true,j===0,false,run)
+   for(const {j,d}of coaches.sort((a,b)=>a.depth-b.depth))vehicle(M,l,d,1,1,true,j===0,false,run,false,{tail:j===count-1})
   }
   if(step>0)advanceRoad(items,closed,step)
   for(const v of items)if(v.state.d<=v.l.len)v.draw(v.state.d,v.state)
