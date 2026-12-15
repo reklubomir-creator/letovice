@@ -116,16 +116,45 @@ export function monasteryGate(p,q){
  }
  return null
 }
+// Komenského: entrance positions matched to the address points in data/search.json.
+const komenskehoDoors=new Map([
+ [849119749,[10,.526]],[849119750,[10,.488]],[849119752,[11,.506]],[849119751,[11,.482]],
+ [1484771677,[11,.676]],[1484771678,[11,.515]],[1484771882,[7,.471]],[1484771883,[3,.465]],
+ [282549743,[13,.878,.451,.122]],[55936016,[5,.8,.5,.205]],[55935883,[10,.86,.51,.21]]
+])
+export function komenskehoEntrances(id,j){
+ const row=komenskehoDoors.get(id)
+ return row?.[0]===j?row.slice(1).map(t=>1-t):[]
+}
+// The two existing footway endpoints meet the opposite walls of the school.
+export function schoolPassage(id,p,q){
+ if(id!==55935891)return null
+ const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)
+ if(len<2.8)return null
+ for(const [x,y] of [[587.5,289.1],[588.7,294.9]]){
+  const t=((x-p[0])*dx+(y-p[1])*dy)/(len*len)
+  if(t>0&&t<1&&Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy)<.12)
+   return {t:1-t,width:2.4,height:2.65}
+ }
+ return null
+}
+// A concave wall polygon omits the opening down to ground level.
+export function passageOutline(L,h,opening,s){
+ if(!opening)return [[0,0],[L,0],[L,-h],[0,-h]]
+ const x=L*opening.t,w=Math.min(opening.width*s/2,x*.9,(L-x)*.9),z=Math.min(opening.height*s*UP,h*.8)
+ return [[0,0],[x-w,0],[x-w,-z],[x+w,-z],[x+w,0],[L,0],[L,-h],[0,-h]]
+}
 function facade(a,b,f){
  let {s,P,c,glow,line,box,poly,spark,ellipse}=a
  let {color,levels,kind,H,roof,rng,trim}=b
  let {A,B,len}=f
  const dx=B[0]-A[0],dy=B[1]-A[1],L=len*s,h=H*s*UP,heavy=['school','primary','bus'].includes(kind),church=kind==='church'||kind==='chapel'
  let shaded=mix(color,P.shadow,clamp(.015+.44*(1-dx/L)+.14*a.t+(dy<0?.09:0),.04,.7))
- const fac=[[0,0],[L,0],[L,-h],[0,-h]],slope=dy/L
+ const fac=passageOutline(L,h,f.passage,s),slope=dy/L,estate=komenskehoDoors.has(b.id)
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
- if(dx<2||s<.48||len<1.6){c.restore();return}
+ if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
+ if(dx<(estate?.65:2)||s<(estate?.35:.48)||len<1.6){c.restore();return}
  if(['albert','penny','coop'].includes(kind)){
   const brand=kind==='albert'?['#2165a7','#f7d746','albert']:kind==='penny'?['#bf2329','#fff1d2','PENNY']:['#e47b28','#fff8e9','coop']
   box(0,-h,L,.72*s,brand[0])
@@ -166,8 +195,8 @@ function facade(a,b,f){
  }
  if(kind==='apartments'){
   const hw=h/levels,tower=b.profile?.subtype==='tower',longFace=len>=(b.profile?.long||len)*.6
-  const blankEnd=!tower&&!longFace&&len<18
-  const n=Math.max(1,Math.round(len/(tower?2.75:3.05))),pitch=L/n
+  const blankEnd=!estate&&!tower&&!longFace&&len<18
+  const n=Math.max(1,Math.round(len/(estate?2.65:tower?2.75:3.05))),pitch=L/n,entrances=komenskehoEntrances(b.id,f.j).map(t=>t*L)
   const concrete=mix(shaded,P.stone,.36),accent=mix(shaded,'#818f91',.44),baseColor=mix(shaded,P.shadow,.46)
   const sections=tower?1:Math.max(1,Math.round(len/17)),sectionWidth=L/sections
   box(0,-h,L,.32*s,mix(concrete,P.ink,.38))
@@ -184,21 +213,22 @@ function facade(a,b,f){
   for(let j=0;j<n;j++){
    const X=pitch*(j+.5),section=Math.min(sections-1,Math.floor(X/sectionWidth))
    const centre=(section+.5)*sectionWidth
-   const stair=n>=3&&Math.abs(X-centre)<=pitch*.5
+   const stair=estate?entrances.some(e=>Math.abs(X-e)<=pitch*.5):n>=3&&Math.abs(X-centre)<=pitch*.5
    const balcony=!stair&&len>=10&&n>=3&&(tower?j%3===1:j%3===2)
    if(stair)box(X-pitch*.37,-h+.32*s,pitch*.74,h-.75*s,mix(shaded,accent,.55))
    if(balcony)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
    for(let k=0;k<levels;k++){
     const top=-hw*(k+.79),hi=hw*(stair?.40:.51),W=Math.min(pitch*(stair?.52:.69),(stair?1.15:1.86)*s),left=X-W/2
     const lit=rng()<(.15+.40*a.t)
-    if(k===0&&stair){
+    if(k===0&&estate&&entrances.some(e=>Math.abs(X-e)<pitch*.6))continue
+     if(k===0&&stair){
      const dw=Math.min(pitch*.72,1.75*s)
      box(X-dw/2,-hw*.82,dw,hw*.82,mix(P.dark,concrete,.22))
      if(s>1){box(X-dw*.42,-hw*.73,dw*.84,hw*.42,mix(P.water,P.ink,.48));box(X-.055*s,-hw*.8,.11*s,hw*.8,concrete);box(X-dw*.68,-hw*.85,dw*1.36,.15*s,P.snow)}
      continue
     }
     box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
-    box(left,top,W,hi,lit?P.gold:mix(P.water,P.ink,.62))
+    box(left,top,W,hi,lit?P.gold:estate?'#344b60':mix(P.water,P.ink,.62))
     if(s>1.2)box(X-.055*s,top,.11*s,hi,concrete)
     if(balcony&&k>0){
      const bw=Math.min(pitch*.91,2.75*s),base=top+hi+.07*s
@@ -209,7 +239,14 @@ function facade(a,b,f){
     }
    }
   }
-  if(s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
+  if(estate)for(const X of entrances){
+    const W=Math.min(1.75*s,2*X*.85,2*(L-X)*.85),D=Math.min(hw*.89,2.25*s*UP)
+    box(X-W*.56,-D-.12*s,W*1.12,D+.12*s,mix(concrete,P.ink,.3))
+    box(X-W/2,-D,W,D,'#344b60')
+    box(X-W*.4,-D*.88,W*.8,D*.48,mix(P.water,P.ink,.3))
+    if(s>.85){box(X-.065*s,-D,.13*s,D,concrete);box(X-W*.7,-D-.2*s,W*1.4,.15*s,P.snow)}
+   }
+   if(s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.15))
   c.restore();return
  }
@@ -296,12 +333,12 @@ function facade(a,b,f){
  }
  if(kind==='tower'){c.restore();return}
  const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:kind==='monastery'?4.15:2.86)))
- const pitch=(L-s*.68)/columns,hw=h/levels,door=f.gate!=null?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
+ const pitch=(L-s*.68)/columns,hw=h/levels,door=f.gate!=null||f.passage?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
  const gateX=f.gate==null?null:L*f.gate,gateW=Math.min(4.5*s,L*.55)
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
-   if(k===0&&gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9)continue
+   if(k===0&&(gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9||f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.9)*s))continue
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
    let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
    let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
@@ -526,7 +563,8 @@ function surfaces(a,b){
  if(zbuf){
   for(const f of b.faces){
    const {A,B}=f
-   f.key3d=zbuf.face(b.id,[[...A,zh],[...B,zh],[B[0],B[1]-wall,zh+wall],[A[0],A[1]-wall,zh+wall]])
+   const L=f.len*s
+   f.key3d=zbuf.face(b.id,passageOutline(L,wall,f.passage,s).map(([x,y])=>[A[0]+(B[0]-A[0])*x/L,A[1]+(B[1]-A[1])*x/L+y,zh-y]))
   }
  }
  if(b.profile?.flat||!b.roofData.length||s<.64){
@@ -763,7 +801,7 @@ export function buildings(a,city){
     if(B[0]-A[0]<.16)continue
     let len=Math.hypot(p[0]-q[0],p[1]-q[1])
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
-    faces.push({A,B,len,j,entry,gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
+    faces.push({A,B,len,j,entry,passage:schoolPassage(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
@@ -771,7 +809,9 @@ export function buildings(a,city){
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):null
   add(sort,()=>{
-   for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
+   // Restore the snowy walkway in the opening after the footprint shadow.
+    if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
+    for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
    gable?.()
    tower?.()

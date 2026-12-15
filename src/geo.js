@@ -82,6 +82,9 @@ export function cityData(city,sq){
   const pts=coords(a),detail=city.details?.[id]
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
+ const passagePts=[[587.5,289.1],[588.7,294.9]]
+ lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
  return {buildings,zones,lines,square,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
