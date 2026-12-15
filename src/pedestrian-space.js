@@ -5,6 +5,9 @@ export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]]
 export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]]
 export const marketPines=[[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]]
 export const marketStatue=[-21.43,3.34]
+export const marketCones=[[-9,-3],[-5,-2],[-1,-1],[3,0],[-7,1],[-3,2],[1,3],[5,4],[9,4]]
+// Estimated from the photos: a single fixed world bearing toward the square.
+export const marketBearing=0.12
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 function segmentDistance(p,a,b){
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
@@ -44,6 +47,7 @@ export function pedestrianClearance(data){
   for(const p of marketStalls)circle(p,3.05,5.25*.93,3.1,'hut')
   for(const p of marketLamps)circle(p,.4,4.8,.55,'lamp')
   for(const p of marketSnowmen)circle(p,.85,2.65,.9,'snowman')
+  for(const p of marketCones)circle(p,.60,2.1,.65,'decoration')
   for(const p of marketPines){const h=6.8+Math.abs(p[0])%3;circle(p,.8,h,h*.255,'pine')}
   circle(sq.xmasTree,3.4,21.5,7.5,'pine')
   circle(sq.nativityApprox,3.4,5.95*.95,3.5,'hut')
