@@ -1,5 +1,13 @@
 # Historie Vánočních Letovic
 
+## 1.5.6 · 15. 12. 2026
+
+- Přepracované průčelí klášterního kostela: vyšší zaoblený štít, samostatný spodní trojúhelný fronton, členění pilastry, římsami a středním rizalitem. Poloha věže z verze 1.5.5 zůstává. Rozměry jsou odhadem z fotografie.
+
+## 1.5.5 · 15. 12. 2026
+
+- Poloha věže odvozená ze vstupního průčelí.
+
 ## 1.5.4 · 15. 12. 2026
 
 - Klášterní kostel sv. Václava podle dodané fotografie: odsazená věž, štíhlejší měděná báň s lucernou, prostorově ukotvený zvlněný barokní štít, samostatný dřevěný vstupní portál, vyšší střecha a menší okna lodi. Proporce jsou odhadem z fotografie; půdorys OSM zůstává.
