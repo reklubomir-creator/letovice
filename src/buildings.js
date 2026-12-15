@@ -21,8 +21,8 @@ export const special=new Map([
  [282549739,['#f6d69d','#c35130',3,13,'castle']],
  [282983784,['#ffe7ca','#bb5137',2,8,'arcade']],
  [1193193124,['#fae3c2','#bc5136',2,8,'arcade']],
- [113989518,['#f3e7bf','#55534f',3,10.2,'monastery']],
- [282549737,['#f3e7bf','#55534f',1,13,'chapel']],
+ [113989518,['#eee9d6','#55534f',3,10.2,'monastery']],
+ [282549737,['#eee9d6','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
  [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
@@ -123,6 +123,45 @@ function facade(a,b,f){
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(dx<2||s<.48||len<1.6){c.restore();return}
  box(0,-s*.7,L,s*.7,kind==='bartova'?'#754c38':mix(shaded,P.stone,.58))
+ if(kind==='chapel'){
+  // Photo reference: the west-facing front has a single axial portal and
+  // a narrow upper window; nave windows occupy only the upper wall.
+  const stone=mix('#b1a895',shaded,.3),cornice=mix('#e2dcc8',shaded,.3)
+  box(0,-1.05*s,L,1.05*s,stone)
+  box(0,-h,L,.32*s,cornice)
+  box(0,-h+.44*s,L,.17*s,trim)
+  const arch=(x,w,z,height,round,col)=>{
+   const y=-z*s*UP,top=y-height*s*UP,R=w*s/2,spring=top+round*s*UP
+   poly([[x-R,y],[x-R,spring],[x-R*.83,top+round*s*UP*.36],[x-R*.46,top+round*s*UP*.1],[x,top],[x+R*.46,top+round*s*UP*.1],[x+R*.83,top+round*s*UP*.36],[x+R,spring],[x+R,y]],col)
+  }
+  const window=(x,z,w,hi)=>{
+   arch(x,w+.32,z,hi+.15,.65,trim)
+   arch(x,w,z+.08,hi-.08,.55,P.dark)
+   if(s>1.5){
+    line([[x,-(z+.17)*s*UP],[x,-(z+hi-.46)*s*UP]],P.bark,.09*s)
+    for(const f of [.33,.66])box(x-w*s*.47,-(z+hi*f)*s*UP,w*s*.94,.08*s,P.bark)
+    box(x-(w+.3)*s/2,-z*s*UP,(w+.3)*s,.15*s,cornice)
+   }
+  }
+  if(f.entry){
+   const X=L/2
+   for(const x of [.55*s,L-.9*s]){box(x,-h+.55*s,.48*s,h-1.6*s,cornice)}
+   arch(X,2.2,0,4.35,1.0,stone)
+   arch(X,1.84,.12,4.0,.9,'#694033')
+   if(s>1.4){
+    line([[X,-.12*s],[X,-3.22*s*UP]],'#352b29',.09*s)
+    for(const dir of [-1,1])for(let n=0;n<3;n++)line([[X+dir*.1*s,-(.65+n*.87)*s*UP],[X+dir*.77*s,-(.9+n*.87)*s*UP]],'#89604a',.085*s)
+    for(const dir of [-1,1])box(X+dir*.16*s-.045*s,-1.64*s,.09*s,.15*s,'#b7945c')
+   }
+   box(X-1.22*s,-.12*s,2.44*s,.16*s,cornice)
+   window(X,6.85,1.12,2.65)
+  }else if(len>18){
+   // Four high, small round-headed windows on the exposed nave side.
+   for(let j=0;j<4;j++)window(L*(j+.65)/4.3,8.05,1.18,2.85)
+   for(let j=0;j<=4;j++){const x=Math.min(L-.25*s,Math.max(0,L*j/4-.18*s));box(x,-h+.63*s,.33*s,h-1.68*s,cornice)}
+  }
+  c.restore();return
+ }
  if(s>.98&&kind!=='bartova'){
   box(0,-h,L,s*.38,mix(shaded,P.dark,.47))
   box(0,-h+s*.43,L,s*.22,trim)
@@ -250,9 +289,9 @@ export function bartovaRoof(ring){
 }
 function towerMesh(a,b){
  const {kind,base,H,id}=b,{s,point,P,zbuf,poly,line}=a
- const church=kind==='church',cx=church?262.5:344.6,cy=church?-127.8:197.0
+ const church=kind==='church',cx=church?262.5:349.1,cy=church?-127.8:195.2
  const ux=church?.955:.933,uy=church?-.296:-.36
- const R=church?3.6:3.0,top=church?24:19.5,faces=[]
+ const R=church?3.6:2.65,top=church?24:23.0,faces=[]
  const world=(u,v,z)=>[cx+u*ux-v*uy,cy+u*uy+v*ux,z]
  const vertex=([x,y,z])=>[...point(x,y,z,base),(base-329)*.68*s+z*s*UP]
  const ring=(r,z,n=4)=>Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n+Math.PI/4;return world(Math.cos(t)*r,Math.sin(t)*r,z)})
@@ -260,13 +299,13 @@ function towerMesh(a,b){
   const vs=ps.map(vertex),key=zbuf?.face(id,vs)
   faces.push({vs,key,col,detail,depth:vs.reduce((sum,p)=>sum+p[1]+p[2],0)/vs.length})
  }
- const bottom=ring(R*Math.SQRT2,0),crown=ring(R*Math.SQRT2,top)
+ const bottom=ring(R*Math.SQRT2,church?0:H-.15),crown=ring(R*Math.SQRT2,top)
  for(let i=0;i<4;i++){
   const j=(i+1)%4
   const shade=mix(church?'#f5f0e2':'#f3e7bf',P.shadow,.16+.15*(i%2)+.08*a.t)
   face([bottom[i],bottom[j],crown[j],crown[i]],shade,()=>{
    const p=(f,z)=>vertex([bottom[i][0]+(bottom[j][0]-bottom[i][0])*f,bottom[i][1]+(bottom[j][1]-bottom[i][1])*f,z])
-   for(const z of [H,top-5.3,top-.25])line([p(0,z),p(1,z)],P.wall,.36*s)
+   for(const z of (church?[H,top-5.3,top-.25]:[top-6.8,top-.25]))line([p(0,z),p(1,z)],P.wall,.32*s)
    const opening=church?[[.31,top-5.2],[.69,top-5.2],[.69,top-2.2],[.5,top-1.35],[.31,top-2.2]]:[[.32,top-6],[.68,top-6],[.68,top-3.15],[.59,top-2.85],[.41,top-2.85],[.32,top-3.15]]
    poly(opening.map(([f,z])=>p(f,z)),P.dark,P.bark,.15*s)
    if(church){
@@ -274,7 +313,11 @@ function towerMesh(a,b){
     const q=p(.5,top-9.2);a.ellipse(q[0],q[1],.9*s,.9*s,'#b78d70');a.ellipse(q[0],q[1],.67*s,.67*s,'#775347')
     for(let n=0;n<5;n++){const t=n*Math.PI*2/5;a.ellipse(q[0]+Math.cos(t)*.36*s,q[1]+Math.sin(t)*.36*s,.15*s,.15*s,P.dark)}
    }
-   else {const q=p(.5,top-1.25);clock(a,q[0],q[1],1.02*s)}
+   else {
+    for(const f of [.045,.89])poly([p(f,top-6.8),p(f+.065,top-6.8),p(f+.065,top-.3),p(f,top-.3)],mix('#ded7c3',shade,.2))
+    if(s>1.3)for(let z=top-5.8;z<top-3.1;z+=.36)line([p(.34,z),p(.66,z)],'#594b40',.08*s)
+    const q=p(.5,top-1.18);clock(a,q[0],q[1],.79*s)
+   }
   })
  }
  if(church){
@@ -286,12 +329,12 @@ function towerMesh(a,b){
    face([foot[i],foot[j],tip],i%2?'#365d54':'#50796b')
   }
  }else{
-  const layers=[[R*Math.SQRT2,top],[3.45,top+.45],[2.65,top+1.25],[3.55,top+2.0],[3.85,top+2.9],[3.25,top+3.9],[1.65,top+5.0],[1.05,top+5.8],[1.05,top+7.4],[1.65,top+7.65],[1.5,top+8.55],[.75,top+9.4],[.1,top+10.6]]
+  const layers=[[R*Math.SQRT2,top],[3.1,top+.38],[1.8,top+1.45],[1.65,top+2.05],[2.8,top+2.65],[3.05,top+3.3],[2.65,top+4.0],[1.45,top+4.8],[.96,top+5.6],[.96,top+8.2],[1.55,top+8.48],[1.22,top+9.05],[.65,top+10.05],[.1,top+10.6]]
   const start=ring(layers[0][0],layers[0][1],8)
   for(let i=0;i<4;i++)face([crown[i],crown[(i+1)%4],start[(i*2+2)%8],start[(i*2+1)%8],start[i*2]],P.needle)
   for(let k=1;k<layers.length;k++){
    const prev=ring(...layers[k-1],8),next=ring(...layers[k],8)
-   for(let i=0;i<8;i++){const j=(i+1)%8;face([prev[i],prev[j],next[j],next[i]],mix(P.needle,P.leaf,.16+.38*(i%3)/2))}
+   for(let i=0;i<8;i++){const j=(i+1)%8;face([prev[i],prev[j],next[j],next[i]],mix('#518579','#9fbc9f',.10+.35*(i%3)/2))}
   }
  }
  faces.sort((u,v)=>u.depth-v.depth)
@@ -302,6 +345,24 @@ function towerMesh(a,b){
  }
 }
 
+// The shaped Baroque gable is a world-space surface on the actual
+// western end of the church, so it remains aligned at every camera angle.
+function chapelGable(a,b){
+ const {s,point,P,zbuf,poly,line}=a,{rings,base,H,id}=b
+ const p=rings[0][3],q=rings[0][0],L=Math.hypot(p[0]-q[0],p[1]-q[1])
+ const A=point(...q,0,base),B=point(...p,0,base)
+ if(B[0]-A[0]<.16)return null
+ const v=(f,z)=>{const [x,y]=xy(q,p,f);return [...point(x-.04,y+.015,z,base),(base-329)*.68*s+z*s*UP]}
+ const profile=[[0,0],[0,.28],[.15,.42],[.25,1.15],[.29,2.0],[.32,3.55],[.39,4.75],[.46,5.3],[.54,5.3],[.61,4.75],[.68,3.55],[.71,2.0],[.75,1.15],[.85,.42],[1,.28],[1,0]]
+ const vs=profile.map(([f,z])=>v(f,H+z)),key=zbuf?.face(id,vs)
+ return ()=>a.paint(key,()=>{
+  poly(vs,b.color,P.ink,.12*s)
+  line(vs.slice(1,-1),'#648076',.31*s)
+  const f=.5,arch=[[f-.035,1.55],[f-.035,2.78],[f-.025,3.07],[f,3.24],[f+.025,3.07],[f+.035,2.78],[f+.035,1.55]]
+  poly(arch.map(([u,z])=>v(u,H+z)),'#aa8b64')
+  line([v(0,H+.05),v(.23,H+.05),v(.38,H+1.05),v(.5,H+1.55),v(.62,H+1.05),v(.77,H+.05),v(1,H+.05)],'#617a70',.28*s)
+ })
+}
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
  const zh=(base-329)*.68*s,wall=H*s*UP
@@ -316,7 +377,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='church'?.68:kind==='chapel'?.48:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
   let z=H+Math.min(8.7,xyz[i+2]*r*.1)
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -539,29 +600,18 @@ export function buildings(a,city){
     const p=ring[j],q=ring[(j+1)%ring.length],A=point(...q,0,base),B=point(...p,0,base)
     if(B[0]-A[0]<.16)continue
     let len=Math.hypot(p[0]-q[0],p[1]-q[1])
-    const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&Math.max(p[0],q[0])<345
+    const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
     faces.push({A,B,len,j,entry,gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
+  const gable=kind==='chapel'?chapelGable(a,b):null
   add(sort,()=>{
    for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
-   if(kind==='chapel'){
-    // Baroque front, attached to the existing OSM church footprint.
-    const f=faces.find(f=>f.entry&&f.len>5)
-    if(f){
-     const [x,y]=xy(f.A,f.B,.5),L=Math.min(f.len*.48,5.6)*s,h=H*s*UP
-     const m=(f.B[1]-f.A[1])/(f.B[0]-f.A[0])
-     a.c.save();a.c.transform(1,m,0,1,x,y-h)
-     poly([[-L,0],[-L,-s],[-L*.72,-1.7*s],[-L*.53,-3.6*s],[-L*.32,-4.8*s],[L*.32,-4.8*s],[L*.53,-3.6*s],[L*.72,-1.7*s],[L,-s],[L,0]],b.color,P.ink,.25*s)
-     line([[-L,0],[-L,-s],[-L*.72,-1.7*s],[-L*.53,-3.6*s],[-L*.32,-4.8*s],[L*.32,-4.8*s],[L*.53,-3.6*s],[L*.72,-1.7*s],[L,-s],[L,0]],P.snow,.3*s)
-     a.ellipse(0,-2.4*s,.55*s,.9*s,P.dark)
-     a.c.restore()
-    }
-   }
+   gable?.()
    tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
     let top=ground.map(([u,v])=>[u,v-s*UP*H])
