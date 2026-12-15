@@ -39,7 +39,7 @@ export function artist(canvas,cam,spec,alpha=false){
  function add(y,draw){objects.push({y,draw})}
  const visible=(x,y,r=0)=>x>=-r&&x<=w+r&&y>=-r&&y<=h+r
  c.lineJoin='round';c.lineCap='round'
- return {c,P,cam,w,h,s,t,u,v,ox,oy,box,point,path,line,poly,ellipse,glow,spark,shadow,visible,lights,smoke,objects,hits,water,mask,add,
+ return {c,P,cam,w,h,s,t,u,v,ox,oy,box,point,path,line,poly,ellipse,glow,spark,shadow,visible,lights,smoke,objects,hits,water,mask,add,clockMinute:spec.clockMinute??Math.floor(Date.now()/60000),
   bounds:viewBounds(cam,u,v,w/s,h/s,150)}
 }
 export function relief(a){
