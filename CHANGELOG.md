@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.6.3 · 15. 12. 2026
+
+- Oprava chyby při načítání mapy: modul počasí už nepřistupuje k odstraněnému tlačítku srážek. Přidán regresní test aktualizace počasí bez tlačítka sněžení v liště.
+
 ## 1.6.2 · 15. 12. 2026
 
 - V režimu Vize se pod přepínačem objeví tlačítko Projekty, kterým lze přímo otevřít a zavřít seznam budoucích staveb. Přepnutí do Vize už automaticky nezakrývá mapu seznamem. V současnosti je tlačítko skryto; funguje také při obnovení uloženého režimu a sdíleného odkazu.

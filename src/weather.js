@@ -22,10 +22,7 @@ export function weather(M,ui){
   button.querySelector('small').textContent=p?p.name:fetching?'Načítám…':'Bez dat'
   button.querySelector('i').innerHTML=ui.icon(!p?'cloud':p.snow?'snow':p.rain?'rain':p.weather_code<2?(M.t>.5?'moon':'sun'):'cloud')
   button.title=p?'Letovice · '+p.name+' · '+clock(p.time*1000):'Počasí v Letovicích'
-  const manual=M.config.weather==='winter'
-  const label=M.config.snow?(manual?'Vypnout sněžení':'Vypnout srážky'):(manual?'Zapnout sněžení':'Zapnout srážky')
-  const s=document.getElementById('snow')
-  s.title=label;s.setAttribute('aria-label',label)
+  // Precipitation is controlled in Settings, not by a toolbar element.
   M.update()
  }
  async function refresh(force=false){
