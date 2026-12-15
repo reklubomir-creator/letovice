@@ -80,7 +80,7 @@ export function gateGeometry(z,sign,closed){
  const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*co+(q[1]-z.y)*si)))
  const u=sign*(spread+3.3),v=-sign*(z.w/2+.5)
  const world=(a,b,h=0)=>[z.x+a*co-b*si,z.y+a*si+b*co,h]
- const arm=z.w/2+.65,theta=closed?0:Math.PI*.47
+ const arm=z.w/2+.65,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
  return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.65,v,2.4),signalBase:world(u+sign*.65,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}

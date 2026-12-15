@@ -1,5 +1,6 @@
 import {alignment} from './rail.js'
-import {gateGeometry,crossingClosed} from './topology.js'
+import {gateGeometry} from './topology.js'
+import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
@@ -13,7 +14,7 @@ const week=[.18,.12,.1,.12,.27,.87,1.67,1.93,1.51,1.31,1.36,1.39,1.37,1.45,1.65,
 export function intensity(day,h){
  return (day+4)%7%6===0?(.16+1.12*Math.exp(-((h-14)**2)/42)):week[h]
 }
-export function scheduled(data,day,sec,lookahead=0,grace=0){
+export function scheduled(data,day,sec,lookahead=0,grace=0,trainGrace=0){
  let out=[]
  for(let a=-1;a<=1;a++){
   const t=sec-a*86400,i=day+a-Date.parse(data.start)/86400000
@@ -25,7 +26,7 @@ export function scheduled(data,day,sec,lookahead=0,grace=0){
    const start=marks.length>1&&first?marks[0][2]:marks[0][1]
    const end=marks.length>1&&last?marks.at(-1)[1]:marks.at(-1)[2]
    const enter=trip[5]+start-marks[0][1],exit=trip[6]+end-marks.at(-1)[2]
-   if(t<enter-lookahead||t>exit+16+(train?0:grace))continue
+   if(t<enter-lookahead||t>exit+16+(train?trainGrace:grace))continue
    const empty=first&&t<start-90||last&&t>end+90
    out.push({trip,t,line,num,dest,train,empty,enter,exit,next:marks.find(m=>m[2]>=t),start,end,operator:trip[10]||'',serviceDay:day+a})
   }
@@ -67,7 +68,15 @@ export function movement(M,data,vehicle){
   if(!paths.has(id))paths.set(id,distancePath(coords(data.paths[id])))
   return paths.get(id)
  }
- let cars=[],key,live=[],stamp,now=Date.now(),day,sec
+ let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
+ const crossingRanges=new Map(),crossingWindows=new WeakMap()
+ function windowsFor(run,crossings){
+  if(crossingWindows.has(run.trip))return crossingWindows.get(run.trip)
+  const track=trainPath(run.trip[4]),count=run.line==='R19'?5:run.line==='S2'?4:2
+  if(!crossingRanges.has(track))crossingRanges.set(track,crossings.map(z=>crossingTrackRange(z,track)))
+  const windows=crossingRanges.get(track).map(range=>crossingTrainWindow(range,count,t=>position({...run,t},track.len),run.enter,run.exit))
+  crossingWindows.set(run.trip,windows);return windows
+ }
  function hourly(d,h){
   const r=random((d*24+h)*13179)
   for(const [id,daily,group]of data.drives){
@@ -87,6 +96,7 @@ export function movement(M,data,vehicle){
   if(stamp!==Math.floor(now/1000)){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
    live=scheduled(data,day,sec,0,1800)
+   signalRuns=scheduled(data,day,sec,20,0,20).filter(r=>r.train)
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
     key=day*24+hour;cars=[]
@@ -94,16 +104,17 @@ export function movement(M,data,vehicle){
    }
   }
   M.vehicleHits=[];M.live=[]
-  const trainPoints=[]
-  for(const run of live.filter(r=>r.train)){
-   const track=trainPath(run.trip[4]),at=position(run,track.len),count=run.line==='R19'?5:run.line==='S2'?4:2
-   for(let j=0;j<count;j++){const d=at-j*18;if(d>=0&&d<=track.len)trainPoints.push(along(track,d))}
-  }
   const time=Math.floor(sec)+now%1000/1000,absolute=day*86400+time
   const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
   if(dt>15)states.clear()
   previousFrame=now
-  const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[],closed=new Set(crossings.map((z,k)=>crossingClosed(z,trainPoints)?k:-1).filter(k=>k>=0))
+  const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[]
+  const windows=crossings.map(()=>[])
+  for(const run of signalRuns){
+   const t=Math.floor(run.t)+now%1000/1000
+   windowsFor(run,crossings).forEach((w,k)=>{if(w)windows[k].push([w[0]-t,w[1]-t])})
+  }
+  const signals=windows.map(w=>crossingState(w,0)),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
   const items=[],seen=new Set()
   function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw){
    if(!gates.has(pathId))gates.set(pathId,routeGates(l,crossings))
@@ -150,21 +161,21 @@ export function movement(M,data,vehicle){
    else {M.focusVehicle=null;M.pin=null}
   }
   for(const k of states.keys())if(!seen.has(k))states.delete(k)
-  if(M.z>1)for(const z of M.data.transport?.crossings||[]){
+  if(M.z>1)for(const [k,z] of crossings.entries()){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
-   drawGates(M,z,crossingClosed(z,trainPoints),now)
+   drawGates(M,z,signals[k],now)
   }
  }
 }
 
-function drawGates(M,z,closed,now){
+function drawGates(M,z,state,now){
+ const lights=crossingLights(state.mode,now)
  const c=M.c,s=M.z
  const stroke=(a,b,col,w)=>{c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=Math.max(.7,w*s);c.lineCap='round';c.stroke()}
- const dot=(p,r,col)=>{c.beginPath();c.arc(...p,Math.max(1,r*s),0,Math.PI*2);c.fillStyle=col;c.fill()}
  const screen=p=>M.screen(...p)
  for(const sign of [-1,1]){
-  const g=gateGeometry(z,sign,closed),base=screen(g.base)
+  const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
   const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
   stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)
@@ -174,7 +185,15 @@ function drawGates(M,z,closed,now){
    stroke(p(i/10),p((i+1)/10),i%2?'#c83235':'#fff5df',.23)
   }
   stroke(screen(g.signalBase),sig,'#413e4c',.19)
-  c.fillStyle='#242238';c.fillRect(sig[0]-.48*s,sig[1]-.23*s,.96*s,.46*s)
-  for(let i=0;i<2;i++)dot([sig[0]+(i-.5)*.49*s,sig[1]],.15,closed&&Math.floor(now/500)%2===i?'#ff3035':'#693037')
+  // Two alternating upper red lamps and one central lower white lamp.
+  const unit=Math.max(2.2,s*.64)
+  c.fillStyle='#eee9dd';c.fillRect(sig[0]-1.12*unit,sig[1]-.55*unit,2.24*unit,1.9*unit)
+  c.fillStyle='#242238';c.fillRect(sig[0]-unit,sig[1]-.43*unit,2*unit,1.65*unit)
+  const lamp=(dx,dy,on,off,active)=>{
+   c.beginPath();c.arc(sig[0]+dx*unit,sig[1]+dy*unit,.33*unit,0,Math.PI*2);c.fillStyle=active?on:off;c.fill()
+  }
+  lamp(-.52,0,'#ff3035','#693037',lights.redLeft)
+  lamp(.52,0,'#ff3035','#693037',lights.redRight)
+  lamp(0,.82,'#fffdf3','#66666d',lights.white)
  }
 }

@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.9 · 15. 12. 2026
+
+- Přejezdové výstražníky: dvě střídavá červená světla a středové spodní bílé; zhasnutí bílé, výstraha, plynulé sklopení, průjezd celé soupravy, zdvižení, konec výstrahy a návrat bílé. Auta i autobusy čekají od začátku červené až do jejího vypnutí. Fáze vycházejí z polohy vlaku podle jízdního řádu, nikoli z živého zabezpečovacího zařízení; časy jsou zvoleny pro animaci mapy. Blízké průjezdy více vlaků se slučují.
+
 ## 1.7.8 · 15. 12. 2026
 
 - Komenského mezi Družstevní a J. Haška: jedenáct bytových bloků má kontrastnější okna i na kratších fasádách, vchody podle adresních bodů (u dlouhých bloků orientační rozmístění). Půdorysy, střechy a podlaží zůstávají.
