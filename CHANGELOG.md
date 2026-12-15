@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.5.13 · 15. 12. 2026
+
+- Klepnutí na pojmenované objekty zobrazí detail a značku. Doplněna čtyři pracoviště MŠ, Albert, PENNY, dvě prodejny COOP a letiště LKLETO. Stylizované fasády pro Albert, PENNY a COOP Pražská, půdorysy zachovány. Koupaliště má modrý spirálový tobogán, žlutou skluzavku a vodní hřib. Travnatá dráha letiště podle VFR příručky; poloha atrakcí a fasády orientační.
+
 ## 1.5.12 · 15. 12. 2026
 
 - Radar: čitelné názvy typů letadel a leteckých společností, registrace pokud je hlášena, samostatné asynchronní vyhledávání databázové trasy VRS s cache. Trasy nejsou vydávány za potvrzené dnešní lety; nedostupný lookup neovlivní živé polohy.

@@ -3,6 +3,7 @@ import {random,along,intersects,inside,clamp} from './geo.js'
 import {spruce,deciduous,lamp,snowman,hut,garland} from './winter.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
+import {recreation} from './recreation.js'
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const zoneOrder=['farmland','residential','industrial','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
@@ -45,6 +46,7 @@ export function ground(a,data,trees){
    if(k==='football'){c.beginPath();c.ellipse(x,y,8*s,4.6*s,0,0,6.284);c.strokeStyle=P.bright;c.lineWidth=Math.max(.6,s*.13);c.stroke()}
   }
  }
+ recreation(a,data)
  const lines=data.lines.filter(near).map(l=>{
   if(l.profile)return {...l,path:l.profile.map(p=>point(...p,329))}
   let pts=[]
