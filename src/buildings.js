@@ -1064,7 +1064,7 @@ export function buildings(a,city){
  for(let b of parts()){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
-  let base=cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
+  let base=id===113988580?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
   if(!visible(X,Y,(size+42)*s))continue
 
   if(id===1193193125||id===640382215){
