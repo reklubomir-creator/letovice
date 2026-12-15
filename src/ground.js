@@ -9,6 +9,19 @@ import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
 import {panel} from './oriented-props.js'
+// Rasterize the very same opaque sprite geometry used for painting; light halos
+// and ground shadows must not hide walkers. Store depth at the object's feet.
+function spriteMask(a,x,y,H,draw){
+ const left=Math.floor(x-H*.85-4),top=Math.floor(y-H*1.35-4)
+ const w=Math.ceil(H*1.7+10),h=Math.ceil(H*1.45+10)
+ if(w<1||h<1)return
+ const canvas=surface(w,h),brush=artist(canvas,a.cam,{w,h,u:0,v:0,s:a.s,t:a.t},true)
+ brush.glow=()=>{};brush.shadow=()=>{}
+ brush.spark=(X,Y,R,col='#ffde75')=>brush.box(X-R*.55,Y-R*.55,R*1.14,R*1.14,col)
+ draw(brush,x-left,y-top)
+ const rgba=brush.c.getImageData(0,0,w,h).data
+ ;(a.spriteMasks??=[]).push({left,top,w,h,y,rgba})
+}
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
@@ -170,6 +183,7 @@ export function ground(a,data,trees){
    }
    for(const [x,y,h] of [[119,81,8],[125,82,9],[132,83,10],[138,85,9],[145,87,9],[151,92,8],[153,101,8],[126,91,7]]){
     const [u,v]=point(x,y)
+    spriteMask(a,u,v,h*s,(b,X,Y)=>deciduous(b,X,Y,h*s,x*41))
     add(v,()=>deciduous(a,u,v,h*s,x*41))
    }
   }
@@ -475,21 +489,13 @@ export function ground(a,data,trees){
    const [x,y]=proj(p),H=h*s
    if(!visible(x,y,s*10))continue
    glow(x,y,6*s,'#ffb040',.2+.22*a.t);add(y,()=>lamp(a,x,y,H))
-   ;(a.occluders??=[]).push({y,ps:[[x-H*.032,y],[x-H*.032,y-H*.9],[x-H*.13,y-H*.9],[x-H*.13,y-H*1.1],[x+H*.13,y-H*1.1],[x+H*.13,y-H*.9],[x+H*.032,y-H*.9],[x+H*.032,y]]})
+   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
    const prev=last.get(id)
    if(prev&&name==='Masarykovo náměstí'&&Math.hypot(prev[0]-x,prev[1]-y)<s*40)add((y+prev[1])/2,()=>garland(a,x,y-H*.88,prev[0],prev[1]-H*.88,s*1.6,22))
    last.set(id,[x,y])
   }
  }
  const sprites=new Map()
- const occlude=(y,ps)=>(a.occluders??=[]).push({y,ps})
- const treeMask=(x,y,H,pine,festive=false)=>{
-  const W=H*(festive?.345:pine?.255:.35)
-  const trunk=Math.max(.5,H*.035)
-  occlude(y,[[x-trunk,y],[x-trunk,y-H*.55],[x+trunk,y-H*.55],[x+trunk,y]])
-  if(pine)occlude(y,[[x,y-H],[x-W*.38,y-H*.62],[x-W*.68,y-H*.40],[x-W*1.03,y-H*.055],[x+W*1.03,y-H*.055],[x+W*.68,y-H*.40],[x+W*.38,y-H*.62]])
-  else occlude(y,Array.from({length:16},(_,i)=>[x+Math.cos(i*Math.PI/8)*W,y-H*.59+Math.sin(i*Math.PI/8)*H*.34]))
- }
  const plant=(X,Y,H,seed,pine)=>{
   if(X>104&&X<129&&Y>118&&Y<148||X>130&&X<150&&Y>94&&Y<112)return
   if(X>-52&&X<-10&&Y>116&&Y<141)return
@@ -504,7 +510,6 @@ export function ground(a,data,trees){
   if(!visible(x,y,b))return
   if(s<.6){if(seed%3===0)box(x-b*.26,y-b*.56,b*.54,b*.61,P.needle+'b0');return}
   if(!pine&&H>7&&Math.abs(X)<60&&Math.abs(Y)<25)b*=.7
-  treeMask(x,y,b,pine)
   // Small-scale trees share pixel sprites within this frame.
   if(s<3.6){
    let R=Math.ceil(b*.6)+2,K=R*2+2,key=R*2+Number(pine)
@@ -512,16 +517,21 @@ export function ground(a,data,trees){
    if(!sprite){
     sprite=surface(K,K+R)
     const brush=artist(sprite,cam,{w:K,h:K+R,u:0,v:0,s,t:a.t},true)
-    brush.shadow(R,K,b*.35,b*.148)
+    // Shadow is drawn separately and never contributes to the opaque mask.
     if(pine)spruce(brush,R,K,b,seed)
     else deciduous(brush,R,K,b,seed)
     sprites.set(key,sprite)
    }
-   const draw=()=>c.drawImage(sprite,Math.round(x)-R,Math.round(y)-K)
+   const left=Math.round(x)-R,top=Math.round(y)-K
+   if(!sprite.maskPixels)sprite.maskPixels=sprite.getContext('2d').getImageData(0,0,sprite.width,sprite.height).data
+   ;(a.spriteMasks??=[]).push({left,top,w:sprite.width,h:sprite.height,y,rgba:sprite.maskPixels})
+   shadow(x,y,b*.35,b*.148)
+   const draw=()=>c.drawImage(sprite,left,top)
    if(s<1.1)draw()
    else add(y,draw)
    return
   }
+  spriteMask(a,x,y,b,(brush,X,Y)=>pine?spruce(brush,X,Y,b,seed):deciduous(brush,X,Y,b,seed))
   shadow(x,y,b*.35,b*.148)
   add(y,()=>pine?spruce(a,x,y,b,seed):deciduous(a,x,y,b,seed))
  }
@@ -572,7 +582,7 @@ export function ground(a,data,trees){
   for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p)){
    on(p,(x,y)=>lamp(a,x,y,4.8*s))
    const [x,y]=point(...p),H=4.8*s
-   occlude(y,[[x-H*.032,y],[x-H*.032,y-H*.9],[x-H*.13,y-H*.9],[x-H*.13,y-H*1.1],[x+H*.13,y-H*1.1],[x+H*.13,y-H*.9],[x+H*.032,y-H*.9],[x+H*.032,y]])
+   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
   }
   on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
   for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
@@ -584,6 +594,6 @@ export function ground(a,data,trees){
  }
  const [tx,ty]=proj(sq.xmasTree)
  shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#b7e9ff',.28)
- treeMask(tx,ty,21.5*s,true,true)
+ spriteMask(a,tx,ty,21.5*s,(b,X,Y)=>spruce(b,X,Y,21.5*s,1214,true))
  add(ty+.4*s,()=>spruce(a,tx,ty,21.5*s,1214,true))
 }

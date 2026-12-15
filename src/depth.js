@@ -59,5 +59,14 @@ export function makeDepth(w,h){
   for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)hit[(y>>1)*stride+(x>>1)]=ids[owners[y*w+x]]
   return {hit,stride}
  }
- return {face,finish,paint,picks,levels,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
+ function sprite({left,top,w:sw,h:sh,y,rgba}){
+  for(let j=Math.max(0,-top);j<Math.min(sh,h-top);j++){
+   for(let i=Math.max(0,-left);i<Math.min(sw,w-left);i++){
+    if(rgba[(j*sw+i)*4+3]<128)continue
+    const row=top+j,k=row*w+left+i,z=y-row-.5
+    if(z>levels[k])levels[k]=z
+   }
+  }
+ }
+ return {face,finish,paint,picks,levels,sprite,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
 }

@@ -83,7 +83,7 @@ export function createMap(raw,config,ready,fail){
    for(let i=x0;i<=x1;i++){
     const sx=V.x+(i+.5)*k,sy=V.y+(j+.5)*k
     const front=groundAt?groundAt(sx,sy):y
-    const visible=i<x1&&D[j*w+i]+j+.5<=(front-V.y)/k+.12*V.spec.s
+    const visible=i<x1&&D[j*w+i]+j+.5<=(front-V.y)/k+.015*V.spec.s
     if(visible&&start<0)start=i
     if(!visible&&start>=0){p.rect(V.x+start*k,V.y+j*k,(i-start)*k,k);start=-1}
    }

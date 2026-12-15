@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.7.50 · 15. 12. 2026
+
+- Pixelové masky stromů a lamp vycházejí z vykreslených neprůhledných částí, bez stínů a světelných efektů. Zpřesněno zakrytí chodců a vozidel.
+
 ## 1.7.26 · 15. 12. 2026
 
 - Chodci mohou začínat a končit u modelovaných vchodů, pokud existuje krátké průchozí napojení na chodník; uvnitř budovy se nevykreslují. Vstupy bez přesné dokumentace jsou odvozené z fasád.
