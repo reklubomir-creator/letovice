@@ -7,7 +7,7 @@ import {livery} from './livery.js'
 import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds} from './vehicle-life.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,tree} from './geo.js'
-const cars=['#ba333b','#dce5eb','#3e547e','#398579','#9f3851','#f4bd45']
+const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
 const mod=(a,b)=>(a%b+b)%b
 function path(c,ps,fill,stroke,width=1){
@@ -35,7 +35,7 @@ function person(M,x,y,seed,time,freeze=false){
 }
 function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false,extra={}){
  const {c,z,screen}=M
- const half=train?6.6:still?3.7:truck?2.7:1.35
+ const semi=extra.kind==='semi',half=train?6.6:still?3.7:semi?6.2:truck?2.7:1.35
  const A=along(l,at-half),B=along(l,at+half),d=Math.hypot(B[0]-A[0],B[1]-A[1])||1
  let tx=(B[0]-A[0])/d,ty=(B[1]-A[1])/d
  let [X,Y]=along(l,at)
@@ -44,9 +44,9 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  else if(!extra.parked){X-=ty*1.35;Y+=tx*1.35}
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:0
  const [x,y]=screen(X,Y,lift)
- if(x< -14*z||x>M.w+14*z||y< -9*z||y>M.h+11*z||M.obscured(x,y))return
+ if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z||M.obscured(x,y))return
  const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
- const L=train?8.7:still?5.2:ambulance?2.95:truck?4.05:2.13,W=train?1.54:still||truck||ambulance?1.21:.99,H=train?3.7:still?2.89:ambulance?2.65:truck?3:1.55
+ const L=train?8.7:still?5.2:ambulance?2.95:semi?8.1:truck?4.05:2.13,W=train?1.54:still||truck||ambulance?1.21:.99,H=train?3.7:still?3.05:ambulance?2.65:semi?3.95:truck?3.3:i%5===0?1.83:1.48
  const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
@@ -91,16 +91,100 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   g.addColorStop(0,'rgba(255,235,174,'+(.34*M.t)+')');g.addColorStop(1,'rgba(255,235,174,0)')
   path(c,[world(L,-W*.75),world(L+reach,-spread),world(L+reach,spread),world(L,W*.75)],g)
  }
- body(.18,H*.59,L,W,hue,hue)
- if(paint){
-  body(.18,.48,L,W,paint.lower,paint.lower)
-  body(.50,H*.32,L,W,paint.stripe,paint.base)
+ // Separate the chassis, cab and cargo. Tapered cross-sections give cars
+ // real windscreens, bonnets and boots instead of stacked rectangular boxes.
+ const face=(ps,color,edge=null)=>path(c,ps.map(q=>p(...q)),color,edge,Math.max(.4,z*.12))
+ const line3=(a,b,color,width=.09)=>{c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...b));c.strokeStyle=color;c.lineWidth=Math.max(.55,z*width);c.stroke()}
+ const shape=(rows,color,roof=color,glass=false)=>{
+  // rows: [longitudinal position, half-width, lower height, upper height]
+   const top=rows.map(([u,w,a,h])=>[u,w,h])
+  for(const sign of [-1,1]){
+   for(let j=1;j<rows.length;j++){
+    const [u,w,a,h]=rows[j-1],[v,ww,aa,hh]=rows[j]
+    const A=[u,w*sign,a],B=[v,ww*sign,aa]
+    if((p(...B)[0]-p(...A)[0])*sign<0)continue
+    face([A,B,[v,ww*sign,hh],[u,w*sign,h]],glass?'#344a60':color,dark)
+   }
+  }
+  for(const j of [0,rows.length-1]){
+   const [u,w,a,h]=rows[j],A=[u,-w,a],B=[u,w,a]
+   if((p(...B)[0]-p(...A)[0])*(j===0?-1:1)>0)continue
+   face([A,B,[u,w,h],[u,-w,h]],glass?'#40546a':color,dark)
+  }
+  for(let j=1;j<top.length;j++){
+   const [u,w,h]=top[j-1],[v,ww,hh]=top[j]
+   face([[u,-w,h],[u,w,h],[v,ww,hh],[v,-ww,hh]],glass&&Math.abs(h-hh)>.18?'#40566d':roof,dark)
+  }
  }
- body(H*.58,H,(train||still)?L*.99:L*.61,W*.92,paint?paint.base:hue,paint?paint.roof:hue,train?8:still?6:1)
- if(truck&&!fire)body(.59,3.05,L*.77,W,white,white)
- if(ambulance)body(.65,H,L*.83,W,hue,'#fff6b8',1)
- if(fire)body(.62,H,L*.78,W,'#b52e35','#d33a39',2)
- if(kind){
+ const block=(a,b,w,low,high,col,top=col)=>shape([[a,w,low,high],[b,w,low,high]],col,top)
+ const wheel=(u,r)=>{
+  if(u-r<lo||u+r>hi)return
+  for(const sign of [-1,1]){
+   const v=sign*W*.92,points=Array.from({length:12},(_,k)=>[u+Math.cos(k*Math.PI/6)*r,v,r+.04+Math.sin(k*Math.PI/6)*r])
+   face(points,'#19212b')
+   if(z>1.3)face(points.map(q=>[u+(q[0]-u)*.43,v,r+.04+(q[2]-r-.04)*.43]),'#a9b0b4')
+  }
+ }
+ if(!train){
+  const axles=semi?[-6.3,-5.15,-4,2.65,5.9]:truck?[-2.65,-1.7,2.6]:still?[-3.4,3.25]:ambulance?[-1.85,1.8]:[-1.35,1.35]
+  for(const u of axles)wheel(u,truck||still?.49:.32)
+ }
+ if(paint){
+  body(.38,H*.73,L,W,paint.base,paint.base)
+  body(.39,.73,L,W,paint.lower,paint.lower)
+  body(.76,1.08,L,W,paint.stripe,paint.stripe)
+  body(H*.72,H*.91,L*.98,W*.96,paint.upper,paint.roof,0)
+  block(-L*.92,L*.92,W*.89,H*.91,H,paint.roof)
+  for(const side of [-1,1]){
+   const v=side*W*1.003
+   if((p(L,v,1)[0]-p(-L,v,1)[0])*side<0)continue
+   const n=train?8:6
+   for(let j=0;j<n;j++){
+    const a=-L+.44+(2*L-.88)*j/n,b=-L+.44+(2*L-.88)*(j+.80)/n
+    const door=train?(j===1||j===6):(j===1||j===4)
+    if(door){
+     face([[a,v,.62],[b,v,.62],[b,v,H*.88],[a,v,H*.88]],paint.door||paint.stripe)
+     face([[a+.12,v,H*.5],[b-.12,v,H*.5],[b-.12,v,H*.83],[a+.12,v,H*.83]],'#314454')
+     line3([(a+b)/2,v,.65],[(a+b)/2,v,H*.87],dark)
+    }else face([[a,v,H*.45],[b,v,H*.45],[b,v,H*.82],[a,v,H*.82]],M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34485d')
+   }
+  }
+  for(const end of [-1,1]){
+   if(train&&!(end===1?engine:extra.tail))continue
+   const u=end*L
+   if((p(u,W,1)[0]-p(u,-W,1)[0])*end>0)continue
+   face([[u,-W*.92,.8],[u,W*.92,.8],[u,W*.92,H*.91],[u,-W*.92,H*.91]],paint.nose||paint.base)
+   face([[u,-W*.83,H*.48],[u,W*.83,H*.48],[u,W*.73,H*.86],[u,-W*.73,H*.86]],'#263a4d',dark)
+  }
+  if(train){
+   block(-2.2,2.2,W*.62,H,H+.16,'#7c8790')
+   if(!engine&&!extra.tail){line3([-1.5,0,H+.13],[.1,0,H+.83],'#596575',.15);line3([.1,0,H+.83],[1.5,0,H+.13],'#596575',.15);line3([.1,-.68,H+.83],[.1,.68,H+.83],'#596575',.12)}
+  }else block(-1.9,1.7,W*.62,H,H+.17,'#b7bfc5')
+ }else if(truck&&!fire){
+  const split=semi?3.45:1.45
+  block(-L+.12,L-.14,W*.86,.43,.84,'#303a43')
+  block(-L,split-.27,W,.92,H,i%3===0?'#b9bdbe':i%3===1?'#e7e5df':'#8c9295','#dce1e2')
+  const cabStart=split,cabEnd=L
+  shape([[cabStart,W*.96,.67,H*.87],[cabEnd-.23,W*.96,.67,H*.87],[cabEnd,W*.89,.64,H*.70]],hue,hue)
+  for(const side of [-1,1])if((p(L,side*W,1)[0]-p(-L,side*W,1)[0])*side>=0)face([[cabStart+.18,side*W*.97,H*.46],[cabEnd-.26,side*W*.97,H*.46],[cabEnd-.28,side*W*.97,H*.75],[cabStart+.18,side*W*.97,H*.75]],'#344a60')
+  if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.83,H*.43],[L,W*.83,H*.43],[L,W*.83,H*.68],[L,-W*.83,H*.68]],'#354b61',dark)
+  if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.64,.77],[L,W*.64,.77],[L,W*.64,1.26],[L,-W*.64,1.26]],'#30363b')
+  for(const side of [-1,1]){line3([-L+.25,side*W,.98],[split-.45,side*W,.98],'#8b9297');if(z>2)line3([L-.4,side*W,H*.58],[L-.4,side*W*1.19,H*.58],dark,.12)}
+  if(semi){block(split-.25,split+.05,W*.52,.55,1.08,'#353a40');for(let u=-L+.7;u<split-.65;u+=1.2)if(z>2)for(const side of [-1,1])line3([u,side*W,1.03],[u,side*W,H-.12],'#a2a7aa',.045)}
+ }else if(ambulance||fire){
+  body(.43,H*.6,L,W,hue,hue)
+  block(-L+.08,L*.25,W,.62,H,fire?'#b52e35':hue,fire?'#d33a39':'#fff6b8')
+  shape([[L*.26,W*.94,.65,H*.92],[L*.76,W*.94,.65,H*.92],[L,W*.9,.52,H*.65]],hue,hue)
+  if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.8,H*.35],[L,W*.8,H*.35],[L,W*.8,H*.60],[L,-W*.8,H*.60]],'#344a60',dark)
+ }else{
+  const rear=i%4===0?-L*.90:-L*.64,roofBack=i%4===0?-L*.72:-L*.30
+  shape([[-L,W*.83,.34,H*.55],[-L*.75,W,.30,H*.58],[L*.72,W,.30,H*.54],[L,W*.83,.34,H*.49]],hue,hue)
+  shape([[rear,W*.82,H*.55,H*.60],[roofBack,W*.80,H*.56,H],[L*.18,W*.79,H*.54,H],[L*.59,W*.84,H*.53,H*.58]],'#34495d',hue,true)
+  for(const side of [-1,1]){line3([0,side*W*.81,H*.58],[0,side*W*.81,H*.99],dark,.11);line3([-L*.7,side*W,.65],[L*.55,side*W,.65],hue,.1)}
+  if(z>1.3&&p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.57,.36],[L,W*.57,.36],[L,W*.57,.50],[L,-W*.57,.50]],'#303840')
+ }
+
+ if(kind&&kind!=='semi'){
   const stripe=police?'#285db4':ambulance?'#4a9b52':'#f1ede4'
   const side=p(0,W,H*.8)[1]>p(0,-W,H*.8)[1]?1:-1
   path(c,[p(-L*.92,side*W,.72),p(L*.92,side*W,.72),p(L*.92,side*W,.98),p(-L*.92,side*W,.98)],stripe)
@@ -137,7 +221,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  if(z>.40&&!extra.parked){
   for(let v of [-1,1])for(let u of [-1,1]){
    if(u*L<lo||u*L>hi||u===1&&!ends.front||u===-1&&!ends.rear)continue
-   const [X,Y]=p(u*L,W*v*.64,H*.385)
+   const [X,Y]=p(u*L,W*v*.70,semi||truck||still?.82:train?H*.385:ambulance?1.02:H*.385)
    const R=clamp(z*.27,.75,3.75)
    if(M.t>.2)haze(c,X,Y,R*(u===1?5:3.2),u===1?'#ffe4a59c':'#ff33366e')
    rect(c,X-R/2,Y-R/2,R*1.65,R*1.48,u===1?'#fff9dc':'#ff403c')

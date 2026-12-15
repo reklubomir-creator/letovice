@@ -87,7 +87,9 @@ export function movement(M,data,vehicle){
    for(let j=0;j<n;j++){
     const start=(h+(j+.1+.8*r())/n)*3600+(d-day)*86400
     const truck=r()<(group===2?.18:.09)
-    cars.push({id,start,speed:(group===2?13.4:10.1)*(.87+.16*r()),color:Math.floor(r()*600),truck})
+    const speed=(group===2?13.4:10.1)*(.87+.16*r()),color=Math.floor(r()*600)
+    const kind=truck&&group===2&&color%3===0?'semi':undefined
+    cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind})
    }
   }
   if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
@@ -139,7 +141,7 @@ export function movement(M,data,vehicle){
    const age=time-start
    if(age<0)continue
    const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
-   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now}))
+   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now}))
   }
   for(const run of live){
    const l=run.train?trainPath(run.trip[4]):road(run.trip[4]),count=run.train?(run.line==='R19'?5:run.line==='S2'?4:2):1

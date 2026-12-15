@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.12 · 15. 12. 2026
+
+- Panelové domy: společná podélná osa a pravidelný rastr oken pro dlouhé fasády, shodné osy schodišť a vchodů; adresně ověřené vchody na Komenského zůstávají na původní straně. Ostatní vchody jsou schematické.
+- Rozlišené osobní vozy, nákladní kabiny a návěsové soupravy na hlavních trasách, podvozky a kola, čelní skla a pestřejší laky. Délka kamionů započtena do zastavování před přejezdy.
+- Autobusy a vlaky mají samostatná okna, dveře, čela a střešní detaily; S2 stylizovaná dle jednotky Moravia, ostatní podle linky a dopravce. Osvětlení a jízdní řády zachovány.
+
 ## 1.7.11 · 15. 12. 2026
 
 - Celodenní přední a zadní osvětlení silničních vozidel, za šera a v noci světelné kužely a měkká záře; vlaky svítí na skutečném čele a konci soupravy, nikoli na každém voze. Ve tmě osvětlené interiéry.

@@ -126,6 +126,40 @@ export function komenskehoEntrances(id,j){
  const row=komenskehoDoors.get(id)
  return row?.[0]===j?row.slice(1).map(t=>1-t):[]
 }
+// A building-wide axis prevents each fragment of a long wall from inventing
+// a different entrance count. Fractions use the renderer's q -> p direction.
+export function apartmentFacadeLayout(b,j){
+ const ring=b.rings[0],edges=ring.map((p,i)=>{
+  const q=ring[(i+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1]
+  return {p,q,dx,dy,len:Math.hypot(dx,dy),i}
+ })
+ const axis=edges.reduce((a,e)=>e.len>a.len?e:a,edges[0]),e=edges[j]
+ if(!e||!e.len||!axis.len)return {windows:[],doors:[],stairs:[],blank:true}
+ const ax=axis.dx/axis.len,ay=axis.dy/axis.len,project=p=>p[0]*ax+p[1]*ay
+ const us=ring.map(project),min=Math.min(...us),max=Math.max(...us),span=max-min
+ const tower=b.profile?.subtype==='tower',mapped=komenskehoDoors.has(b.id)
+ const parallel=Math.abs(e.dx*ax+e.dy*ay)/e.len>.87
+ const start=project(e.q),end=project(e.p),delta=end-start
+ const local=u=>(u-start)/delta,inside=f=>f*e.len>.65&&(1-f)*e.len>.65
+ const points=(a,z,step)=>{const n=Math.max(1,Math.round((z-a)/step));return Array.from({length:n},(_,i)=>a+(z-a)*(i+.5)/n)}
+ const windows=parallel&&!tower?points(min,max,2.65).map(local).filter(inside).sort((a,b)=>a-b):points(0,1,1/Math.max(1,Math.round(e.len/2.65)))
+ const blank=!tower&&!parallel&&e.len<18&&!mapped
+ let doors=[],stairs=[]
+ if(mapped){
+  doors=komenskehoEntrances(b.id,j)
+  const row=komenskehoDoors.get(b.id),front=edges[row[0]]
+  if(front&&parallel){stairs=komenskehoEntrances(b.id,row[0]).map(f=>local(project(front.q)+f*(project(front.p)-project(front.q)))).filter(inside)}
+  else stairs=doors.slice()
+ }else if(tower){
+  if(j===axis.i)doors=[.5]
+  stairs=doors.slice()
+ }else if(parallel&&span>=5){
+  const sections=points(min,max,17)
+  stairs=sections.map(local).filter(inside)
+  doors=stairs.slice()
+ }
+ return {windows,doors,stairs,blank}
+}
 // The two existing footway endpoints meet the opposite walls of the school.
 export function schoolPassage(id,p,q){
  if(id!==55935891)return null
@@ -150,11 +184,11 @@ function facade(a,b,f){
  let {A,B,len}=f
  const dx=B[0]-A[0],dy=B[1]-A[1],L=len*s,h=H*s*UP,heavy=['school','primary','bus'].includes(kind),church=kind==='church'||kind==='chapel'
  let shaded=mix(color,P.shadow,clamp(.015+.44*(1-dx/L)+.14*a.t+(dy<0?.09:0),.04,.7))
- const fac=passageOutline(L,h,f.passage,s),slope=dy/L,estate=komenskehoDoors.has(b.id)
+ const fac=passageOutline(L,h,f.passage,s),slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
- if(dx<(estate?.65:2)||s<(estate?.35:.48)||len<1.6){c.restore();return}
+ if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(['albert','penny','coop'].includes(kind)){
   const brand=kind==='albert'?['#2165a7','#f7d746','albert']:kind==='penny'?['#bf2329','#fff1d2','PENNY']:['#e47b28','#fff8e9','coop']
   box(0,-h,L,.72*s,brand[0])
@@ -194,9 +228,9 @@ function facade(a,b,f){
   c.restore();return
  }
  if(kind==='apartments'){
-  const hw=h/levels,tower=b.profile?.subtype==='tower',longFace=len>=(b.profile?.long||len)*.6
-  const blankEnd=!estate&&!tower&&!longFace&&len<18
-  const n=Math.max(1,Math.round(len/(estate?2.65:tower?2.75:3.05))),pitch=L/n,entrances=komenskehoEntrances(b.id,f.j).map(t=>t*L)
+  const hw=h/levels,tower=b.profile?.subtype==='tower',layout=apartmentFacadeLayout(b,f.j)
+  const blankEnd=layout.blank,n=layout.windows.length,pitch=Math.min(2.65*s,L/Math.max(1,n)),entrances=layout.doors.map(t=>t*L)
+  const stairSlots=layout.stairs.map(t=>t*L)
   const concrete=mix(shaded,P.stone,.36),accent=mix(shaded,'#818f91',.44),baseColor=mix(shaded,P.shadow,.46)
   const sections=tower?1:Math.max(1,Math.round(len/17)),sectionWidth=L/sections
   box(0,-h,L,.32*s,mix(concrete,P.ink,.38))
@@ -211,22 +245,15 @@ function facade(a,b,f){
    c.restore();return
   }
   for(let j=0;j<n;j++){
-   const X=pitch*(j+.5),section=Math.min(sections-1,Math.floor(X/sectionWidth))
-   const centre=(section+.5)*sectionWidth
-   const stair=estate?entrances.some(e=>Math.abs(X-e)<=pitch*.5):n>=3&&Math.abs(X-centre)<=pitch*.5
+   const X=layout.windows[j]*L
+   const stair=stairSlots.some(e=>Math.abs(X-e)<=pitch*.5)
    const balcony=!stair&&len>=10&&n>=3&&(tower?j%3===1:j%3===2)
    if(stair)box(X-pitch*.37,-h+.32*s,pitch*.74,h-.75*s,mix(shaded,accent,.55))
    if(balcony)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
    for(let k=0;k<levels;k++){
     const top=-hw*(k+.79),hi=hw*(stair?.40:.51),W=Math.min(pitch*(stair?.52:.69),(stair?1.15:1.86)*s),left=X-W/2
     const lit=rng()<(.15+.40*a.t)
-    if(k===0&&estate&&entrances.some(e=>Math.abs(X-e)<pitch*.6))continue
-     if(k===0&&stair){
-     const dw=Math.min(pitch*.72,1.75*s)
-     box(X-dw/2,-hw*.82,dw,hw*.82,mix(P.dark,concrete,.22))
-     if(s>1){box(X-dw*.42,-hw*.73,dw*.84,hw*.42,mix(P.water,P.ink,.48));box(X-.055*s,-hw*.8,.11*s,hw*.8,concrete);box(X-dw*.68,-hw*.85,dw*1.36,.15*s,P.snow)}
-     continue
-    }
+    if(k===0&&entrances.some(e=>Math.abs(X-e)<pitch*.6))continue
     box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
     box(left,top,W,hi,lit?P.gold:estate?'#344b60':mix(P.water,P.ink,.62))
     if(s>1.2)box(X-.055*s,top,.11*s,hi,concrete)
@@ -239,7 +266,7 @@ function facade(a,b,f){
     }
    }
   }
-  if(estate)for(const X of entrances){
+  for(const X of entrances){
     const W=Math.min(1.75*s,2*X*.85,2*(L-X)*.85),D=Math.min(hw*.89,2.25*s*UP)
     box(X-W*.56,-D-.12*s,W*1.12,D+.12*s,mix(concrete,P.ink,.3))
     box(X-W/2,-D,W,D,'#344b60')
