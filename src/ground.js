@@ -1,7 +1,7 @@
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
-import {random,along,intersects,inside,clamp} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -18,7 +18,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const col=wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -26,7 +26,7 @@ export function ground(a,data,trees){
    c.closePath()
   }
   c.fillStyle=col;c.fill('evenodd')
-  if(wet||court||k==='parking'||k==='farmland'){
+  if(wet||court&&z.id!==47198367||k==='parking'||k==='farmland'){
    c.lineWidth=wet?Math.max(s*.83,1):Math.max(s*.22,.6);c.strokeStyle=wet?P.ice:court?P.bright:P.shade+'60';c.stroke()
   }
   if(z.id===-20408&&s>.65){
@@ -178,8 +178,20 @@ export function ground(a,data,trees){
  }
  if(lakes.length)c.restore()
  const dry=lines.filter(l=>!water.includes(l)&&!['wall','row'].includes(l.k)&&(!foot.includes(l.k)||s>.34))
+ // Paths are already projected. Undo vertical foreshortening for the
+ // centreline while stroking, so the pen has the same tilt as the ground.
+ const streetLine=(path,color,width,dash)=>{
+  c.save()
+  c.scale(1,TILT)
+  c.beginPath()
+  for(const [x,y] of path)c.lineTo(x,y/TILT)
+  c.strokeStyle=color;c.lineWidth=Math.max(.35,width)
+  if(dash)c.setLineDash(dash)
+  c.stroke();c.restore()
+ }
  const road=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
+  const stroke=rail||k==='platform'?line:streetLine
   if(spans.includes(l.id))return
   if(l.pavement){
    for(const rings of l.pavement){
@@ -194,20 +206,20 @@ export function ground(a,data,trees){
      else{c.fillStyle=P.road;c.fill()}
      continue
     }
-    if(pass===0){c.strokeStyle=P.edge;c.lineWidth=.34*s;c.stroke()}
+    if(pass===0){c.strokeStyle=P.edge;c.lineWidth=.22*s;c.stroke()}
     else{
      c.fillStyle=k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
      c.fill('evenodd')
-     if(major&&s>1){c.save();c.clip('evenodd');line(path,P.snow+'b0',.18*s,[2.8*s,3.8*s]);c.restore()}
+     if(major&&s>1){c.save();c.clip('evenodd');stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s]);c.restore()}
     }
    }
    return
   }
   if(k==='platform'){
    if(s<.5)return
-   if(pass===0){line(path,P.edge,W+.4*s);return}
+   if(pass===0){stroke(path,P.edge,W+.4*s);return}
    const side=sign=>l.pts.map((_,i)=>at(l,l.d[i],sign*l.w*.5))
-   line(path,P.stone,W);line(path,mix(P.pave,P.snow,.32),W*.84)
+   stroke(path,P.stone,W);stroke(path,mix(P.pave,P.snow,.32),W*.84)
    if(s>.85){
     for(const sign of [-1,1]){
      line(side(sign),P.wall,.23*s)
@@ -218,24 +230,26 @@ export function ground(a,data,trees){
    return
   }
   if(pass===0){
-   if(l.bridge){c.lineCap='butt';line(path,P.dark,W+2.1*s)}
-   line(path,rail?P.edge:walk?P.shade+'ba':P.snow,W+(walk?.5:2.1)*s)
-   if(!walk&&!rail)line(path,P.edge,W+.48*s);c.lineCap='round'
+   if(l.bridge){c.lineCap='butt';stroke(path,P.dark,W+(rail?2.1:.62)*s)}
+   if(rail)stroke(path,P.edge,W+2.1*s)
+   else if(walk)stroke(path,P.shade+'ba',W+.22*s)
+   else stroke(path,P.edge,W+.26*s)
+   c.lineCap='round'
    return
   }
   if(rail){
-   line(path,P.stone,W)
-   if(s>1.3)line(path,P.bark,W*.83,[.34*s,.62*s])
-   line(path,P.dark,W*.59);line(path,P.shade,W*.48);line(path,P.edge,W*.38)
+   stroke(path,P.stone,W)
+   if(s>1.3)stroke(path,P.bark,W*.83,[.34*s,.62*s])
+   stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)
   }else if(walk){
-   line(path,l.bridge?P.wall:k==='track'?P.pave:P.snow,W)
-   if(k==='steps')line(path,P.shade,W,[.18*s,.42*s])
+   stroke(path,l.bridge?P.wall:k==='track'?P.pave:P.snow,W)
+   if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
   }else{
-   line(path,k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
-   if(major&&s>1)line(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])
+   stroke(path,k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
+   if(major&&s>1)stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])
    if(major&&s>2){for(let side of [-.32,.32]){
     const p=l.pts.map((_,i)=>at(l,l.d[i],side*l.w))
-    line(p,P.edge+'4d',.25*s)
+    stroke(p,P.edge+'4d',.25*s)
    }}
   }
   if(l.bridge&&s>.9&&details.guardedBridges?.has(l.id)){
@@ -267,12 +281,12 @@ export function ground(a,data,trees){
   const list=dry.filter(l=>l.bridge===bridge)
   const links=roadLinks.filter(j=>j.l.bridge===bridge&&(!foot.includes(j.l.k)||s>.34)&&(!foot.includes(j.other.k)||s>.34)&&Math.hypot(j.a[0]-j.b[0],j.a[1]-j.b[1])>.18)
   for(const l of list)road(l,0)
-  for(const j of links)line([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.48)*s)
+  for(const j of links)streetLine([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.26)*s)
   for(const l of list.filter(l=>foot.includes(l.k)))road(l,1)
   for(const l of list.filter(l=>l.k==='service'||l.k==='platform'))road(l,1)
   for(const j of links){
    const narrow=j.l.w<=j.other.w?j.l:j.other
-   c.lineCap='butt';line([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
+   c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)

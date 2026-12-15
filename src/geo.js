@@ -90,6 +90,67 @@ function estateParkingZone([a,b],i){
  const ring=[p(-1.4,-2.6),p(len+1.4,-2.6),p(len+1.4,2.6),p(-1.4,2.6)]
  return {id:estateParkingId(i),k:'parking',rings:[ring],b:bounds(ring),rowParking:true,residentialParking:true}
 }
+// Adjust only close, parallel sidewalks. Preserve junctions, bridges,
+ // surveyed pavement edges and intervening cycle tracks.
+export function alignSidewalks(lines){
+ const roads=lines.filter(l=>!l.bridge&&['primary','secondary','tertiary','residential','unclassified','living_street','trunk'].includes(l.k))
+ const barriers=lines.filter(l=>['cycleway','rail','wall','row','stream','river'].includes(l.k))
+ const counts=new Map()
+ for(const l of lines)for(const p of l.pts)counts.set(String(p),(counts.get(String(p))||0)+1)
+ const near=(l,d)=>[l.b[0]-d,l.b[1]-d,l.b[2]+d,l.b[3]+d]
+ for(const l of lines){
+  if(l.k!=='footway'||l.bridge||l.len<8||l.id===1287059506)continue
+  const area=near(l,9),segments=[],paved=[]
+  for(const road of roads){
+   if(!intersects(road.b,area))continue
+   if(road.pavement)paved.push(...road.pavement)
+   const paths=road.pavement?road.pavement.map(r=>[...r[0],r[0][0]]):[road.pts]
+   for(const path of paths)for(let j=1;j<path.length;j++){
+    const [x,y]=path[j-1],[u,v]=path[j],len=Math.hypot(u-x,v-y)
+    if(len>.1&&intersects(bounds([path[j-1],path[j]]),area))
+     segments.push({x,y,len,dx:(u-x)/len,dy:(v-y)/len,w:road.pavement?0:road.w})
+   }
+  }
+  if(!segments.length)continue
+  const guards=barriers.filter(b=>intersects(b.b,area))
+  const blocked=(x,y)=>guards.some(b=>b.pts.some(([a,c],i)=>{
+   if(!i)return false
+   const dx=b.pts[i-1][0]-a,dy=b.pts[i-1][1]-c
+   const t=clamp(((x-a)*dx+(y-c)*dy)/(dx*dx+dy*dy||1),0,1)
+   return Math.hypot(x-a-dx*t,y-c-dy*t)<2.5+b.w/2
+  }))
+  const pts=[]
+  let changed=false
+  for(let i=1;i<l.pts.length;i++){
+   const A=l.pts[i-1],B=l.pts[i],len=l.d[i]-l.d[i-1],n=Math.max(1,Math.ceil(len/4))
+   const samples=[]
+   let moved=false
+   for(let j=0;j<n;j++){
+    const t=j/n,x=A[0]+(B[0]-A[0])*t,y=A[1]+(B[1]-A[1])*t
+    if(!j&&(i===1||counts.get(String(A))>1)){samples.push(A);continue}
+    let best=null,dist=Infinity
+    for(const e of segments){
+     const u=(x-e.x)*e.dx+(y-e.y)*e.dy
+     if(u<0||u>e.len)continue
+     const v=(y-e.y)*e.dx-(x-e.x)*e.dy,gap=Math.abs(v)-(e.w+l.w)/2
+     if(gap>=dist)continue
+     dist=gap;best={e,sign:Math.sign(v)}
+    }
+    if(!best||dist<.32||dist>2.25||Math.abs((B[0]-A[0])*best.e.dx+(B[1]-A[1])*best.e.dy)<.97*len||
+     blocked(x,y)||paved.some(r=>pointIn([x,y],r[0]))){samples.push([x,y]);continue}
+    const {e,sign}=best
+    const shift=Math.min(dist-.18,1.35,(2.25-dist)*2,l.d[i-1]*.3+t*len*.3,(l.len-l.d[i-1]-t*len)*.3)*sign
+    samples.push([x+e.dy*shift,y-e.dx*shift]);moved=changed=true
+   }
+   if(moved)pts.push(...samples)
+   else pts.push(A)
+  }
+  if(changed){
+   pts.push(l.pts.at(-1))
+   Object.assign(l,distancePath(pts),{b:bounds(pts)})
+  }
+ }
+}
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
@@ -121,6 +182,7 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ alignSidewalks(lines)
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
  // One continuous paved surface. The centreline remains for routing only.

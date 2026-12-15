@@ -14,9 +14,9 @@ export function drawTyrsova(a,z){
  const {point,line,poly,s,P,add,cam}=a,at=fieldAxes(z.rings[0])
  const p=(u,v,h=0)=>point(...at(u,v),h)
  const patch=(u,v,w,d,color,h=0)=>poly([p(u,v,h),p(u+w,v,h),p(u+w,v+d,h),p(u,v+d,h)],color)
- const chalk='#f6faf1',mark=pts=>line(pts.map(([u,v])=>p(u,v)),chalk,Math.max(.65,s*.15))
- const turf=mix('#527a50',P.snow,.29)
- patch(-39,-58,78,116,mix('#856348',P.snow,.43))
+ const chalk='#f6faf1',paint=mix('#667a89',P.snow,.72),mark=pts=>line(pts.map(([u,v])=>p(u,v)),paint,Math.max(.55,s*.13))
+ const turf=mix('#748b85',P.snow,.94)
+ patch(-39,-58,78,116,mix('#867c76',P.snow,.86))
  patch(-36,-55,72,110,turf)
  if(s<.42)return
  const circle=(u,v,r,start=0,end=2*Math.PI)=>mark(Array.from({length:41},(_,i)=>{
@@ -25,11 +25,11 @@ export function drawTyrsova(a,z){
  mark([[-34,-52.5],[34,-52.5],[34,52.5],[-34,52.5],[-34,-52.5]])
  mark([[-34,0],[34,0]])
  circle(0,0,9.15)
- patch(-.18,-.18,.36,.36,chalk)
+ patch(-.18,-.18,.36,.36,paint)
  for(const dir of [-1,1]){
   const end=dir*52.5
   for(const [w,d] of [[20.16,16.5],[9.16,5.5]])mark([[-w,end],[-w,end-dir*d],[w,end-dir*d],[w,end]])
-  patch(-.18,dir*41.5-.18,.36,.36,chalk)
+  patch(-.18,dir*41.5-.18,.36,.36,paint)
   const angle=Math.acos(5.5/9.15)
   circle(0,dir*41.5,9.15,-dir*Math.PI/2-angle,-dir*Math.PI/2+angle)
   const base=cam.height(...at(0,end)),g=(u,v,h)=>point(...at(u,end+dir*v),h,base)
@@ -58,7 +58,7 @@ export function drawTyrsova(a,z){
     const y=lo+len*j/Math.ceil(len/6),x=side>0?u:u+w
     line([p(x,y),p(x,y,h),p(x+side*w,y,h-.28)],'#495563',s*.18)
    }
-   poly([p(u,lo,h),p(u+w,lo,h-.28*side),p(u+w,hi,h-.28*side),p(u,hi,h)],mix('#77818b',P.snow,.55),P.ink,.14*s)
+   poly([p(u,lo,h),p(u+w,lo,h-.28*side),p(u+w,hi,h-.28*side),p(u,hi,h)],mix('#77818b',P.snow,.84),P.ink,.14*s)
   })
  }
  shelter(-42,0,39,4.7,3.9,1)
