@@ -289,9 +289,22 @@ export function bartovaRoof(ring){
 }
 function towerMesh(a,b){
  const {kind,base,H,id}=b,{s,point,P,zbuf,poly,line}=a
- const church=kind==='church',cx=church?262.5:349.1,cy=church?-127.8:195.2
- const ux=church?.955:.933,uy=church?-.296:-.36
+ const church=kind==='church'
  const R=church?3.6:2.65,top=church?24:23.0,faces=[]
+ let cx=262.5,cy=-127.8,ux=.955,uy=-.296
+ if(!church){
+  // Use the same entrance edge as the portal and Baroque gable.
+  // Position the front tower wall just behind the gable, not over the nave.
+  const outline=b.rings[0],p=outline[3],q=outline[0]
+  const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2
+  const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)
+  const gx=outline.reduce((sum,v)=>sum+v[0],0)/outline.length
+  const gy=outline.reduce((sum,v)=>sum+v[1],0)/outline.length
+  ux=-dy/L;uy=dx/L
+  if((gx-mx)*ux+(gy-my)*uy<0){ux=-ux;uy=-uy}
+  const setback=R+.45
+  cx=mx+ux*setback;cy=my+uy*setback
+ }
  const world=(u,v,z)=>[cx+u*ux-v*uy,cy+u*uy+v*ux,z]
  const vertex=([x,y,z])=>[...point(x,y,z,base),(base-329)*.68*s+z*s*UP]
  const ring=(r,z,n=4)=>Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n+Math.PI/4;return world(Math.cos(t)*r,Math.sin(t)*r,z)})
