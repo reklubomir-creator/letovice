@@ -59,7 +59,7 @@ export function findLiveRun(live,reference){
 // Official Brno/KORDIS stream. Keep schedule fallback on disconnect or stale observations.
 function connectKordis(M){
  const fixes=new Map();let socket,retry,stopped=false;
- const endpoint='wss://gis.brno.cz/ags4/rest/services/stream_kordis_26/StreamServer/subscribe';
+ const endpoint='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe';
  function connect(){
   if(stopped||typeof WebSocket==='undefined')return;
   M.gpsStatus='connecting';
@@ -70,10 +70,13 @@ function connectKordis(M){
    const v=Object.fromEntries(Object.entries(a).map(([k,v])=>[k.toLowerCase(),v]));
    const lat=Number(v.lat),lon=Number(v.lon),type=Number(v.vtype),id=v.id;
    if(id==null||![3,5].includes(type)||!Number.isFinite(lat)||!Number.isFinite(lon))return;
-   if(Math.abs(lat-49.54668)>.08||Math.abs(lon-16.574317)>.12){fixes.delete(String(id));return}
-   if(v.isinactive===true||v.isinactive===1){fixes.delete(String(id));return}
-   const stamp=typeof v.lastupdate==='number'?v.lastupdate:Date.parse(v.lastupdate);
+   if(v.isinactive===true||v.isinactive===1||v.isinactive==='1'){fixes.delete(String(id));return}
+   const raw=v.lastupdate, numeric=raw!=null&&String(raw).trim()!==''&&Number.isFinite(Number(raw))?Number(raw):NaN;
+   const stamp=Number.isFinite(numeric)?(numeric<1e12?numeric*1000:numeric):Date.parse(raw);
    if(!Number.isFinite(stamp)||Date.now()-stamp>120000||stamp>Date.now()+30000)return;
+   M.gpsLastData=Math.max(M.gpsLastData||0,stamp);M.gpsStatus='live';
+   if(Math.abs(lat-49.54668)>.08||Math.abs(lon-16.574317)>.12){fixes.delete(String(id));return}
+   M.gpsLastLocal=Math.max(M.gpsLastLocal||0,stamp);
    fixes.set(String(id),{id:String(id),line:String(v.linename??''),train:type===5,xy:geo([lon,lat]),bearing:v.bearing==null?NaN:Number(v.bearing),delay:Number(v.delay)||0,stamp});
    M.gpsStatus='live';
   }catch{}};
@@ -81,7 +84,7 @@ function connectKordis(M){
   socket.onclose=()=>{M.gpsStatus='offline';if(!stopped)retry=setTimeout(connect,15000)};
  }
  connect();if(typeof window!=='undefined')window.addEventListener('pagehide',()=>{stopped=true;clearTimeout(retry);socket?.close()},{once:true});
- return ()=>{const now=Date.now();for(const [id,f] of fixes)if(now-f.stamp>90000)fixes.delete(id);return [...fixes.values()]};
+ return ()=>{const now=Date.now();for(const [id,f] of fixes)if(now-f.stamp>90000)fixes.delete(id);M.gpsLocalCount=fixes.size;return [...fixes.values()]};
 }
 function matchKordis(runs,fixes,pathFor){
  const candidates=[];
