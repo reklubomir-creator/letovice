@@ -27,6 +27,19 @@ function radar(canvas,flights){
   }
  }
 }
+function publicFeed(data,now){
+ const stamp=data.now<1e12?data.now*1000:data.now
+ if(!Array.isArray(data.ac)||!Number.isFinite(stamp)||Math.abs(stamp-now)>90000)throw Error('Stale feed')
+ const flights=[]
+ for(const a of data.ac){
+  if((a.dbFlags&1)||a.type!=='adsb_icao'||![a.lat,a.lon,a.track,a.gs,a.alt_baro,a.seen_pos].every(Number.isFinite)||a.seen_pos<0||a.seen_pos>45||a.alt_baro<1)continue
+  const x=(a.lon-16.574317)*72.36,y=(49.54668-a.lat)*111.23
+  if(Math.hypot(x,y)>radius)continue
+  const clean=t=>typeof t==='string'?t.trim().replace(/[^A-Z0-9-]/g,'').slice(0,10):''
+  flights.push({x,y,course:a.track,speed:Math.round(a.gs*1.852),alt:Math.round(a.alt_baro*.3048),name:clean(a.flight),model:clean(a.t),time:stamp-1000*a.seen_pos})
+ }
+ return {time:stamp,flights:flights.sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))}
+}
 export function aircraftPanel(M,{open,close,active,panel,element,small}){
  const button=document.getElementById('air')
  let last=null,retry=0,pending=false
@@ -55,6 +68,7 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    for(const f of flights){
     const row=element('div',box,null,'flight')
     const name=element('strong',row,[f.name||'Let bez označení',f.model].filter(Boolean).join(' · '))
+    if(f.name)link(row,'Flightradar24 ↗','https://www.flightradar24.com/data/flights/'+encodeURIComponent(f.name.toLowerCase()))
     element('small',row,format(f.alt)+' m n. m. · '+format(f.speed)+' km/h · '+Math.round(Math.hypot(f.x,f.y))+' km od centra')
    }
   }
@@ -63,10 +77,17 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    if(!pending&&Date.now()>=retry){
     pending=true;retry=Date.now()+30000;draw()
     try{
-     const r=await fetch('./api/obloha',{cache:'no-store',credentials:'omit'})
-     if(!r.ok)throw Error()
-     const data=await r.json()
-     if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
+     let data
+     try{
+      const r=await fetch('./api/obloha',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
+      if(!r.ok)throw Error()
+      data=await r.json()
+      if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
+     }catch{
+      const r=await fetch('https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',signal:AbortSignal.timeout(8500)})
+      if(!r.ok)throw Error()
+      data=publicFeed(await r.json(),Date.now())
+     }
      last=data
     }catch{retry=Date.now()+60000}
     finally{pending=false}
