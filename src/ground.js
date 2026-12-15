@@ -12,7 +12,31 @@ import {panel} from './oriented-props.js'
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','bus_station','track','pitch','football','tennis','swimming_pool','water']
+// Self-service fuel station: open canopy, red columns, blue fascia.
+function prazskaFuel(a){
+ const {point,poly,line,s,add,visible}=a,x=-60.5,y=-1520.5
+ const [u,v]=point(x,y);if(!visible(u,v,25*s))return
+ const angle=-.39,C=Math.cos(angle),S=Math.sin(angle)
+ const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h)
+ const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
+ const block=(u,v,w,d,h,col,top)=>{
+  const low=rect(u,v,w,d,0),high=rect(u,v,w,d,h)
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(low[j][0]<low[i][0])poly([low[i],low[j],high[j],high[i]],col)}
+  poly(high,top)
+ }
+ add(v,()=>{
+  for(const u of [-5,0,5]){
+   block(u,0,.20,.20,4.7,'#c63728','#ef5439')
+   if(u!==0){block(u+.95,0,.55,.42,1.65,'#d53e2b','#1675bc');block(u+.95,0,.38,.44,1.05,'#344b61','#344b61')}
+  }
+  const low=rect(0,0,8.1,4.9,4.7),high=rect(0,0,8.1,4.9,5.15)
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(low[j][0]<low[i][0])poly([low[i],low[j],high[j],high[i]],'#0875bd','#084c86',.1*s)}
+  poly(high,'#b7c8d6','#126baa',.12*s)
+  for(const u of [-4,0,4])line([p(u,-4.9,5.17),p(u,4.9,5.17)],'#859bad',.09*s)
+ })
+}
 export function ground(a,data,trees){
+ prazskaFuel(a)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))

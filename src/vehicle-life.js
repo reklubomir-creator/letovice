@@ -26,6 +26,20 @@ export function depotBuses(data){
 export function parkedVehicles(data){
  const all=[]
  for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
+  if(z.id===985142057){
+   // Aerial reference: heavy vehicles around the perimeter, open manoeuvring yard.
+   const slots=[[-124,-1593,.74,'semi'],[-118,-1599,.74,'semi'],[-143,-1570,.86,'semi'],[-139,-1575,.86,'semi'],[-91,-1580,2.77,'semi'],[-88,-1575,2.77,'semi'],[-131,-1526,-.46,'semi'],[-128,-1519,-.46,'semi'],[-124,-1512,-.46,'semi'],[-120,-1505,-.46,'semi'],[-88,-1499,-1.98,'bus'],[-100,-1557,1.18,'car'],[-95,-1559,1.18,'car'],[-85,-1531,1.18,'car'],[-80,-1518,1.18,'car']]
+   const r=random(z.id)
+   for(const [x,y,angle,kind] of slots){
+    const dx=Math.cos(angle),dy=Math.sin(angle),L=kind==='semi'?8.1:kind==='bus'?5.2:2.4,W=kind==='car'?1.1:1.3
+    const footprint=[-L,0,L].flatMap(u=>[-W,0,W].map(v=>[x+dx*u-dy*v,y+dy*u+dx*v]))
+    if(!footprint.every(p=>inZone(p,z)))continue
+    if(data.lines.some(l=>['primary','service'].includes(l.k)&&intersects(l.b,[x-L-5,y-L-5,x+L+5,y+L+5])&&footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<(l.w||3)/2+.4))))continue
+    if(all.some(v=>Math.hypot(v.x-x,v.y-y)<(kind==='car'?3:4)))continue
+    all.push({x,y,angle,color:kind==='semi'?4:Math.floor(r()*600),occupancy:r(),lot:z.id,heavy:kind==='semi',depot:kind==='bus',truckYard:true,path:distancePath([[x-dx*10,y-dy*10],[x+dx*10,y+dy*10]]),at:10})
+   }
+   continue
+  }
   const ring=z.rings[0],b=z.b
   if(b[2]-b[0]<2||b[3]-b[1]<2)continue
   const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail'].includes(l.k))
@@ -77,6 +91,7 @@ export function parkingOccupancy(car,hour){
  const residential=car.residentialParking||[282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172].includes(car.lot)
  const pool=[47157571,69728059,69728098].includes(car.lot),day=hour>=7&&hour<19
  const evening=hour>=18||hour<7
+ if(car.truckYard)return car.occupancy<(car.heavy||car.depot?(evening?.95:.82):.35)
  if(car.lot===283440873)return car.occupancy<(day?.36:.09)
  if(car.depot)return car.occupancy<(evening?.98:.56)
  if(car.stationParking||car.lot===985142071)return car.occupancy<(hour>=6&&hour<18?.96:.30)

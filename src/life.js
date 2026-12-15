@@ -368,7 +368,7 @@ export function animate(M){
    const stamp=Math.floor(Date.now()/60000)
    if(stamp!==parkingStamp){parkingStamp=stamp;parkingHour=Number(parkingClock.format(new Date()))}
    const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
-   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,5,1,p.color,false,false,!!p.depot,null,false,{parked:true})})
+   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined})})
   }
   parkedDraws.push(...winter(time))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
