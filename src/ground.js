@@ -35,8 +35,44 @@ function prazskaFuel(a){
   for(const u of [-4,0,4])line([p(u,-4.9,5.17),p(u,4.9,5.17)],'#859bad',.09*s)
  })
 }
+// Shell Pražská 1050/84b; canopy position approximated from supplied aerial view.
+function shellFuel(a){
+ const {point,poly,line,s,add,visible}=a,x=-128,y=-1775
+ const [u,v]=point(x,y);if(!visible(u,v,40*s))return
+ const C=.49,S=.872
+ const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h)
+ const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
+ const block=(u,v,w,d,h,col,top)=>{
+  const lo=rect(u,v,w,d,0),hi=rect(u,v,w,d,h)
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(lo[j][0]<lo[i][0])poly([lo[i],lo[j],hi[j],hi[i]],col)}
+  poly(hi,top)
+ }
+ add(v,()=>{
+  for(const u of [-8,0,8])for(const v of [-4,4]){
+   block(u,v,.24,.24,4.8,'#dedede','#f3f3f3')
+   block(u+1,v,.65,.38,1.65,'#e5e5e5','#f5c52c')
+  }
+  const lo=rect(0,0,12,8,4.8),mid=rect(0,0,12,8,5.05),hi=rect(0,0,12,8,5.65)
+  for(let i=0;i<4;i++){const j=(i+1)%4;if(lo[j][0]<lo[i][0]){
+   poly([lo[i],lo[j],mid[j],mid[i]],'#dc3027')
+   poly([mid[i],mid[j],hi[j],hi[i]],'#f6c52d')
+  }}
+  poly(hi,'#d7e0e5','#f5f4ed',.12*s)
+  const ridge=[p(-12,0,6.65),p(12,0,6.65)]
+  poly([p(-12,-1.7,5.65),p(12,-1.7,5.65),ridge[1],ridge[0]],'#9baec1')
+  poly([ridge[0],ridge[1],p(12,1.7,5.65),p(-12,1.7,5.65)],'#b8c9d6')
+ })
+ const [tx,ty]=p(19,-13)
+ add(ty,()=>{
+  block(19,-13,.48,.48,6.5,'#e7e8e4','#f8f8f3')
+  block(19,-13,.85,.35,6.8,'#e9e9e6','#f5c52d')
+  const [X,Y]=p(19,-13,6.1)
+  poly([[X-.65*s,Y],[X,Y-.7*s],[X+.65*s,Y],[X+.45*s,Y+.48*s],[X-.45*s,Y+.48*s]],'#f7c82b','#d63428',.16*s)
+ })
+}
 export function ground(a,data,trees){
  prazskaFuel(a)
+ shellFuel(a)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
@@ -416,7 +452,7 @@ export function ground(a,data,trees){
   const W=H*(festive?.345:pine?.255:.35)
   const trunk=Math.max(.5,H*.035)
   occlude(y,[[x-trunk,y],[x-trunk,y-H*.55],[x+trunk,y-H*.55],[x+trunk,y]])
-  if(pine)occlude(y,[[x,y-H],[x-W*.45,y-H*.52],[x-W*.72,y-H*.32],[x-W,y-H*.12],[x+W,y-H*.12],[x+W*.72,y-H*.32],[x+W*.45,y-H*.52]])
+  if(pine)occlude(y,[[x,y-H],[x-W*.38,y-H*.62],[x-W*.68,y-H*.40],[x-W*1.03,y-H*.055],[x+W*1.03,y-H*.055],[x+W*.68,y-H*.40],[x+W*.38,y-H*.62]])
   else occlude(y,Array.from({length:16},(_,i)=>[x+Math.cos(i*Math.PI/8)*W,y-H*.59+Math.sin(i*Math.PI/8)*H*.34]))
  }
  const plant=(X,Y,H,seed,pine)=>{
@@ -433,7 +469,7 @@ export function ground(a,data,trees){
   if(!visible(x,y,b))return
   if(s<.6){if(seed%3===0)box(x-b*.26,y-b*.56,b*.54,b*.61,P.needle+'b0');return}
   if(!pine&&H>7&&Math.abs(X)<60&&Math.abs(Y)<25)b*=.7
-  if(s>=1.15)treeMask(x,y,b,pine)
+  treeMask(x,y,b,pine)
   // Small-scale trees share pixel sprites within this frame.
   if(s<3.6){
    let R=Math.ceil(b*.6)+2,K=R*2+2,key=R*2+Number(pine)
