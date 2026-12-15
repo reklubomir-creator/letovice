@@ -201,7 +201,7 @@ function facade(a,b,f){
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
- if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&f.j===1)){
+ if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&(f.j===1||f.j===10))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
   const pane=(x,y,w,d,col=oak)=>{
    box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
@@ -220,7 +220,23 @@ function facade(a,b,f){
    for(let j=1;j<=6;j++)box(0,-j*.54*s,L,.04*s,'#9b715a')
    for(const z of [3.4,3.57,H*UP-.35])box(0,-z*s,L,.11*s,trim)
    const axes=corner?[.5]:[.08,.22,.32,.5,.68,.78,.92]
-   if(!corner)box(L*.426,-h,L*.148,h-3.65*s,'#ce9e76')
+   box(0,-.52*s,L,.52*s,'#827567')
+   if(!corner){
+    box(L*.426,-h,L*.148,h-3.65*s,'#ce9e76')
+    for(const u of [.15,.37,.63,.85]){
+     box(u*L-.13*s,-h,.26*s,h-3.65*s,'#bfab93')
+     if(s>3)for(let k=0;k<8;k++){
+      const x=u*L,y=-(4.05+k*.84)*s
+      poly([[x,y-.16*s],[x+.09*s,y],[x,y+.16*s],[x-.09*s,y]],'#934c42')
+     }
+    }
+    for(const u of axes){
+     const x=u*L
+     box(x-.64*s,-7.72*s,1.28*s,.76*s,'#b79a80')
+     box(x-.55*s,-7.62*s,1.1*s,.58*s,trim)
+     if(s>3)for(let j=-1;j<=1;j++)box(x+(j*.3-.04)*s,-7.51*s,.08*s,.34*s,'#ae805e')
+    }
+   }
    for(const u of axes){
     const x=L*u
     for(const z of [6.45,9.91]){
@@ -228,15 +244,26 @@ function facade(a,b,f){
      box(x-w*.74,-z*s-.42*s,w*1.48,.33*s,'#c7ab8e')
      pane(x,-z*s,w,1.98*s)
      box(x-w*.69,-z*s+2*s,w*1.38,.14*s,trim)
-     if(corner){
-      box(x-1.42*s,-z*s+2.2*s,2.84*s,.17*s,oak)
-      for(let j=-5;j<=5;j++)box(x+j*.24*s,-z*s+1.57*s,.06*s,.67*s,P.ink)
-      box(x-1.36*s,-z*s+1.54*s,2.72*s,.075*s,P.ink)
-     }
     }
    }
-   for(const u of corner?[.5]:[.075,.62,.88])arch(u*L,1.69*s,2.07*s)
-   if(!corner)for(const u of [.25,.41])pane(u*L,-2.36*s,2.12*s,1.68*s,trim)
+   if(!corner){
+    for(const u of [.075,.62,.88]){
+     const x=u*L
+     arch(x,1.94*s,2.14*s)
+     for(let k=0;k<3;k++){
+      const w=(2.18-k*.15)*s
+      box(x-w/2,-(k+1)*.14*s,w,.14*s,['#938675','#b8ac99','#ddcbb8'][k])
+     }
+    }
+    for(const u of [.25,.41]){
+     const x=u*L,r=1.02*s,y=-1.98*s
+     c.beginPath();c.arc(x,y,r,Math.PI,2*Math.PI);c.fillStyle=glass;c.fill()
+     c.strokeStyle=white;c.lineWidth=.09*s;c.stroke()
+     pane(x,y,2*r,1.31*s,white)
+     box(x-.05*s,y-r,.1*s,r,white)
+    }
+    box(.766*L,-h,.13*s,h,'#503c35')
+   }
   }else if(kind==='mas9'){
    box(0,-.4*s,L,.4*s,'#b76043')
    for(const u of [.08,.32,.53,.9])pane(L*u,-2.14*s,2.28*s,1.72*s,u===.9?'#25588a':oak)
@@ -244,6 +271,42 @@ function facade(a,b,f){
    box(.693*L,-3.37*s,L*.24,.59*s,'#245385')
    c.fillStyle='#ffda65';c.font='bold '+s*.46+'px sans-serif';c.textAlign='center'
    c.fillText('TRAFIKA',L*.813,-2.92*s,L*.21)
+  }else if(f.j===10){
+   // Western frontage, from the glazed north corner towards the south.
+   box(0,-h,L,h,'#ce9f94')
+   if(s>3){
+    for(let x=0;x<L;x+=.6*s)box(x,-h,.033*s,h-3*s,'#dbb4a8')
+    for(let y=-h;y< -3*s;y+=.62*s)box(0,y,L,.03*s,'#dfbbae')
+   }
+   box(0,-h,L,.23*s,white)
+   box(0,-6.59*s,.61*L,.17*s,white)
+   box(0,-h,.087*L,h,white)
+   for(let j=0;j<7;j++)pane(.044*L,(-9.12+j*1.28)*s,1.12*s,1.14*s,white)
+   for(const u of [.205,.345,.48,.59,.714,.835,.94]){
+    for(const z of [5.82,8.85]){
+     const w=1.39*s,x=L*u,y=-z*s,d=(z>7?1.42:1.75)*s
+     box(x-w/2-.08*s,y-.08*s,w+.16*s,d+.16*s,white)
+     box(x-w/2,y,w,d,'#506374')
+     box(x-w/2,y+d*.31,w,.075*s,white)
+     if(z<7)box(x-w/2,y+d*.63,w,.075*s,white)
+    }
+   }
+   box(0,-2.79*s,L,2.79*s,'#53443e')
+   const piers=[.02,.18,.33,.6,.79,.985]
+   for(let i=1;i<piers.length;i++){
+    const left=piers[i-1]*L,right=piers[i]*L,w=right-left
+    pane((left+right)/2,-2.54*s,w-.36*s,2.35*s,'#c7c3b9')
+    if(i>2)for(let j=1;j<4;j++)box(left+w*j/4,-2.54*s,.08*s,2.35*s,white)
+    const curve=Array.from({length:13},(_,j)=>[left+w*j/12,(-2.39-.37*Math.sin(Math.PI*j/12))*s])
+    poly([[left,-2.81*s],[right,-2.81*s],...curve.reverse()],'#ce9f94')
+   }
+   for(const u of piers){
+    box(u*L-.16*s,-2.67*s,.32*s,2.67*s,'#b0a698')
+    box(u*L-.16*s,-2.67*s,.21*s,2.67*s,white)
+   }
+   box(.23*L,-3.49*s,.27*L,.7*s,'#273d32')
+   c.fillStyle='#ffcb9c';c.textAlign='center';c.font='bold '+s*.49+'px sans-serif'
+   c.fillText('VESELÁ VINOTÉKA',.365*L,-2.96*s,.26*L)
   }else{
    box(0,-h,L*.24,h,'#ebe6dc')
    for(let j=0;j<6;j++)pane(L*.12,-h+(.32+1.5*j)*s,L*.19,1.32*s,white)
@@ -960,6 +1023,7 @@ export function buildings(a,city){
     for(let f of faces)a.paint(f.key3d,()=>facade(a,b,f))
    drawRoof(a,b)
    if(b.wing==='office')fireStationTower(a,b)
+   if(kind==='mas7')cornerBalconies(a,b)
    gable?.()
    tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
@@ -1020,4 +1084,24 @@ function squareGable(a,b){
   a.poly(pts,'#ce9e76','#744a39',.11*a.s)
   a.poly([v(.476,0),v(.476,1.06),v(.524,1.06),v(.524,0)],'#28394c','#f4e3bf',.09*a.s)
  })
+}
+
+// Rounded iron balconies follow the bevel at the western end of no. 7.
+function cornerBalconies(a,b){
+ const {point,line,poly,s,cam}=a,[A,B]=b.rings[0].slice(3,5)
+ const dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)
+ const nx=dy/len,ny=-dx/len
+ if(-cam.S*nx+cam.C*ny<=0)return
+ const p=(u,v,h)=>point((A[0]+B[0])/2+dx*u/len+nx*v,(A[1]+B[1])/2+dy*u/len+ny*v,h,b.base)
+ const arc=(t,h)=>p(1.38*Math.cos(t),1.04*Math.sin(t),h)
+ for(const z of [4.72,8.61]){
+  const curve=h=>Array.from({length:17},(_,j)=>arc(Math.PI*j/16,h))
+  poly([...curve(z-.18),...curve(z).reverse()],'#aa7658')
+  poly(curve(z),'#e7d5bb','#795944',.08*s)
+  for(const h of [.07,.52,.86])line(curve(z+h),'#67352b',.066*s)
+  for(let j=0;j<=12;j++){
+   const t=Math.PI*j/12
+   line([arc(t,z),arc(t,z+.86)],'#67352b',.058*s)
+  }
+ }
 }
