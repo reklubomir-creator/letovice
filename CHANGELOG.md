@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.4.0 · 15. 12. 2026
+
+- Přímý záložní dotaz ADS-B.lol pro statický hosting a odkazy na lety; samostatné popisky obou kostelů.
+
 ## 1.3.4 · 15. 12. 2026
 
 - Aktualizace regresního testu vyhledávání podle nových názvů obou kostelů.
