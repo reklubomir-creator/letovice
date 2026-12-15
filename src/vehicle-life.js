@@ -30,6 +30,7 @@ export function parkedVehicles(data){
   const r=random(z.id),slots=[]
   const addWorld=(x,y,a)=>{
    const footprint=parkingFootprint(x,y,a)
+   if(z.id===37345683&&footprint.some(([u,v])=>u<-140&&v>-52))return
    if(!footprint.every(p=>inZone(p,z)))return
    if(footprint.some(p=>buildings.some(b=>inZone(p,b))))return
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return

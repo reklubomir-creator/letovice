@@ -13,6 +13,9 @@ const shops={
  113990326:[5,'DELIKAS','#a83c58','#ffacb4']
 }
 export const special=new Map([
+ [113989493,['#ead8be','#865443',3,12.4,'mas7']],
+ [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
+ [113989184,['#dca79e','#7c7472',3,10.7,'mas11']],
  [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
  [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
  [113988594,['#e7e8e4','#687783',1,5.3,'albert']],
@@ -198,6 +201,62 @@ function facade(a,b,f){
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&f.j===1)){
+  const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
+  const pane=(x,y,w,d,col=oak)=>{
+   box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
+   box(x-w/2,y,w,d,glass)
+   box(x-.045*s,y,.09*s,d,col);box(x-w/2,y+d*.29,w,.085*s,col)
+  }
+  const arch=(x,w,d)=>{
+   box(x-w/2,-d,w,d,oak)
+   c.beginPath();c.arc(x,-d,w*.5,Math.PI,2*Math.PI);c.fillStyle=oak;c.fill()
+   pane(x,-d,w*.77,d-.15*s)
+  }
+  box(0,-h,L,.21*s,trim)
+  if(kind==='mas7'){
+   const corner=f.j===2
+   box(0,-3.35*s,L,3.35*s,'#bf9074')
+   for(let j=1;j<=6;j++)box(0,-j*.54*s,L,.04*s,'#9b715a')
+   for(const z of [3.4,3.57,H*UP-.35])box(0,-z*s,L,.11*s,trim)
+   const axes=corner?[.5]:[.08,.22,.32,.5,.68,.78,.92]
+   if(!corner)box(L*.426,-h,L*.148,h-3.65*s,'#ce9e76')
+   for(const u of axes){
+    const x=L*u
+    for(const z of [6.45,9.91]){
+     const w=(u===.5?1.82:1.28)*s
+     box(x-w*.74,-z*s-.42*s,w*1.48,.33*s,'#c7ab8e')
+     pane(x,-z*s,w,1.98*s)
+     box(x-w*.69,-z*s+2*s,w*1.38,.14*s,trim)
+     if(corner){
+      box(x-1.42*s,-z*s+2.2*s,2.84*s,.17*s,oak)
+      for(let j=-5;j<=5;j++)box(x+j*.24*s,-z*s+1.57*s,.06*s,.67*s,P.ink)
+      box(x-1.36*s,-z*s+1.54*s,2.72*s,.075*s,P.ink)
+     }
+    }
+   }
+   for(const u of corner?[.5]:[.075,.62,.88])arch(u*L,1.69*s,2.07*s)
+   if(!corner)for(const u of [.25,.41])pane(u*L,-2.36*s,2.12*s,1.68*s,trim)
+  }else if(kind==='mas9'){
+   box(0,-.4*s,L,.4*s,'#b76043')
+   for(const u of [.08,.32,.53,.9])pane(L*u,-2.14*s,2.28*s,1.72*s,u===.9?'#25588a':oak)
+   for(const u of [.2,.67,.8])arch(u*L,1.45*s,2.07*s)
+   box(.693*L,-3.37*s,L*.24,.59*s,'#245385')
+   c.fillStyle='#ffda65';c.font='bold '+s*.46+'px sans-serif';c.textAlign='center'
+   c.fillText('TRAFIKA',L*.813,-2.92*s,L*.21)
+  }else{
+   box(0,-h,L*.24,h,'#ebe6dc')
+   for(let j=0;j<6;j++)pane(L*.12,-h+(.32+1.5*j)*s,L*.19,1.32*s,white)
+   const x=L*.605,y=-h*.61,r=1.36*s
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=glass;c.fill();c.strokeStyle=white;c.lineWidth=.11*s;c.stroke()
+   box(x-.05*s,y-r,.1*s,2*r,white);box(x-r,y-.05*s,2*r,.1*s,white)
+   pane(x,-2.3*s,3.3*s,2.25*s,white)
+   box(x-1.94*s,-3.05*s,3.88*s,.63*s,'#4e303a')
+   c.fillStyle=trim;c.textAlign='center';c.font='bold '+s*.45+'px sans-serif'
+   c.fillText('VINOTÉKA',x,-2.56*s,3.52*s)
+  }
+  c.restore();return
+ }
  if(['albert','penny','coop'].includes(kind)){
   const brand=kind==='albert'?['#2165a7','#f7d746','albert']:kind==='penny'?['#bf2329','#fff1d2','PENNY']:['#e47b28','#fff8e9','coop']
   box(0,-h,L,.72*s,brand[0])
@@ -541,8 +600,10 @@ function towerMesh(a,b){
     for(const f of [.045,.89])poly([p(f,top-6.8),p(f+.065,top-6.8),p(f+.065,top-.3),p(f,top-.3)],mix('#ded7c3',shade,.2))
     if(s>1.3)for(let z=top-5.8;z<top-3.6;z+=.36)line([p(.34,z),p(.66,z)],'#594b40',.08*s)
     // Place the dial below the projecting roof and project it onto the wall.
-    const dialZ=top-2.12,dialR=.66
-    const dial=(u,v)=>p(.5+u*dialR/(2*R),dialZ+v*dialR)
+    const dialZ=top-2.12,dialR=.94
+    // The winding of the tower ring runs right to left on visible walls.
+    const right=p(1,dialZ)[0]>=p(0,dialZ)[0]?1:-1
+    const dial=(u,v)=>p(.5+right*u*dialR/(2*R),dialZ+v*dialR)
     const circle=(r)=>Array.from({length:32},(_,n)=>{const t=n*Math.PI/16;return dial(r*Math.cos(t),r*Math.sin(t))})
     poly(circle(1),'#64594c');poly(circle(.86),'#f4edda')
     for(let n=0;n<12;n++){
@@ -550,8 +611,8 @@ function towerMesh(a,b){
      line([dial(.64*Math.sin(t),.64*Math.cos(t)),dial(.77*Math.sin(t),.77*Math.cos(t))],P.ink,.065*s)
     }
     const {short,long}=clockHands(a.clockMinute)
-    line([dial(...short),dial(0,0)],P.ink,.10*s)
-    line([dial(0,0),dial(...long)],P.ink,.065*s)
+    line([dial(...short),dial(0,0)],'#372218',.13*s)
+    line([dial(0,0),dial(...long)],'#192a41',.075*s)
    }
   })
  }
@@ -872,7 +933,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova','mas11'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
@@ -892,7 +953,7 @@ export function buildings(a,city){
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
-  const gable=kind==='chapel'?chapelGable(a,b):null
+  const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
@@ -944,4 +1005,19 @@ function fireStationTower(a,b){
  }
  poly(ring.map(q=>p(q,H)),P.snow,'#4e5657',.18*s)
  const Q=p([cx,cy],H);line([Q,[Q[0],Q[1]-3.2*s]],'#40464b',.15*s)
+}
+
+function squareGable(a,b){
+ const p=b.rings[0][4],q=b.rings[0][5]
+ if(!b.faces.some(f=>f.j===4))return null
+ const v=(t,h)=>{
+  const [x,y]=xy(q,p,t),z=b.H+h
+  return [...a.point(x,y,z,b.base),(b.base-329)*.68*a.s+z*a.s*UP]
+ }
+ const pts=[[.375,0],[.43,1.47],[.5,2.28],[.57,1.47],[.625,0]].map(t=>v(...t))
+ const key=a.zbuf?.face(b.id,pts)
+ return ()=>a.paint(key,()=>{
+  a.poly(pts,'#ce9e76','#744a39',.11*a.s)
+  a.poly([v(.476,0),v(.476,1.06),v(.524,1.06),v(.524,0)],'#28394c','#f4e3bf',.09*a.s)
+ })
 }

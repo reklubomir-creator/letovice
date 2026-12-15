@@ -1,3 +1,4 @@
+import {stands} from './square-stops.js'
 // Místní rovinné souřadnice v metrech. Osa x na východ, y na jih.
 export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
 export const geo=([lng,lat])=>[(lng-16.574317)*72360,(49.546680-lat)*111230]
@@ -209,7 +210,16 @@ export function cityData(city,sq){
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
  if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
- return {buildings,zones,lines,square,props:city.props||[],tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
+ const props=(city.props||[]).filter(([k,x,y])=>!(k==='bus_stop'&&x>=-157&&x<-155&&y>-50&&y<-37))
+ if(zones.some(z=>z.id===69728111)){
+  for(const [n,x,y] of stands)props.push(['bus_stop',x,y,0,n])
+  const bay=lines.find(l=>l.id===1168439642)
+  if(bay){
+   const pts=[[-191.1,-43.8],[-187,-39],[-184,-36.72],[-136,-18.24],[-131,-18.8],[-123.7,-19.3]]
+   Object.assign(bay,distancePath(pts),{w:5.8,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],[-133.6,-12.4],[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
+  }
+ }
+ return {buildings,zones,lines,square,props,tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
 }
 export function viewBounds(cam,u,v,w,h,d=45){
  const pts=[]

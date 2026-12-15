@@ -1,3 +1,4 @@
+import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
@@ -201,7 +202,7 @@ export function ground(a,data,trees){
      for(let i=1;i<ring.length;i++)c.lineTo(...proj(ring[i]))
      c.closePath()
     }
-    if(l.id===-113989789){
+    if(l.id===-113989789||l.id===1168439642){
      if(pass===0){c.lineWidth=.25*s;c.strokeStyle=P.stone;c.stroke()}
      else{c.fillStyle=P.road;c.fill()}
      continue
@@ -291,6 +292,18 @@ export function ground(a,data,trees){
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
  }
+ if(intersects(a.bounds,[-196,-54,-120,-10])&&data.zones.some(z=>z.id===69728111)){
+  const area=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
+  poly([[-184,-44],[-178,-50.6],[-168,-51.2],[-149,-49.4],[-141,-46.8],[-132,-39.1]].map(proj),P.road)
+  area([[-174,-39.7],[-159,-39.1],[-135,-35.1],[-128.4,-32.8],[-131,-30.7],[-158.5,-35.4]],P.pave)
+  if(s>1){
+   line([[-178,-47.7],[-166,-47.8],[-150,-46.4],[-139,-42.9]].map(proj),P.bright,.15*s,[.6*s,.6*s])
+   for(let i=0;i<8;i++){
+    const [x,y]=point(-153+i*2.85,-36.25+i*.49)
+    ellipse(x,y,.76*s,.49*s,'#685645');ellipse(x,y-.22*s,.64*s,.41*s,P.spruce)
+   }
+  }
+ }
  viaduct(a)
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
@@ -319,7 +332,7 @@ export function ground(a,data,trees){
    c.restore()
   }
  }
- if(s>1)for(const [k,x,y,t]of data.props){
+ if(s>1)for(const [k,x,y,t,stand]of data.props){
   let [u,v]=point(x,y)
   if(!visible(u,v,10*s))continue
   if(k==='crossing')continue
@@ -329,6 +342,16 @@ export function ground(a,data,trees){
    const plate=(h,W,H,D,front,back)=>panel(c,point,cam,x,y,h,nx,ny,W,H,D,front,back)
    const solid=col=>(ctx,w,h)=>{ctx.fillStyle=col;ctx.fillRect(-w,-h,2*w,2*h)}
    if(k==='bus_stop'){
+    if(stand){
+     pole(3.2)
+     const label=(ctx,w,h)=>{
+      solid('#194b84')(ctx,w,h)
+      ctx.fillStyle='#fffcf0';ctx.font='bold 1.1px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+      ctx.fillText(standNumber(stand),0,0,1.64)
+     }
+     plate(3.15,1.96,1.48,.13,label,label)
+     return
+    }
     pole(2.8)
     plate(2.8,1.05,1.05,.10,(ctx,w,h)=>{
      solid('#27579f')(ctx,w,h);ctx.fillStyle='#fffada';ctx.fillRect(-w*.72,-h*.65,w*1.44,h*1.13)
