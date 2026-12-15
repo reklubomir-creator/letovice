@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {transportDetails,segmentCross} from '../src/topology.js'
+import {transportDetails,segmentCross,gateGeometry,crossingClosed} from '../src/topology.js'
 import {publicFeed} from '../src/air.js'
 const l=(k,pts,bridge=0,w=5)=>({k,pts,bridge,w})
 test('Short connections and level crossings, not bridges',()=>{
@@ -19,4 +19,12 @@ test('Radar distinguishes fresh empty data from unavailable or stale data',()=>{
  assert.deepEqual(publicFeed({now,ac:[]},now).flights,[])
  assert.throws(()=>publicFeed({now:now-120000,ac:[]},now))
  assert.throws(()=>publicFeed({now},now))
+})
+
+test('Right-hand gates and pedestrian joins',()=>{
+ const z={x:0,y:0,angle:0,w:6,points:[[-2,0],[2,0]]}
+ const a=gateGeometry(z,-1,true),b=gateGeometry(z,1,true)
+ assert.ok(a.base[0]<0&&a.base[1]>0&&b.base[0]>0&&b.base[1]<0)
+ assert.ok(a.tip[1]<a.hinge[1]&&b.tip[1]>b.hinge[1]);assert.equal(a.tip[2],a.hinge[2]);assert.ok(crossingClosed(z,[[90,0]]));assert.ok(!crossingClosed(z,[[120,0]]))
+ assert.equal(transportDetails([l('residential',[[-10,0],[10,0]]),l('footway',[[0,.5],[0,8]])]).roadJoins.length,0)
 })
