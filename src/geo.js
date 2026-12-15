@@ -1,4 +1,4 @@
-import {stands} from './square-stops.js'
+import {stands,terminalStands} from './square-stops.js'
 // Místní rovinné souřadnice v metrech. Osa x na východ, y na jih.
 export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
 export const geo=([lng,lat])=>[(lng-16.574317)*72360,(49.546680-lat)*111230]
@@ -276,6 +276,8 @@ export function cityData(city,sq){
  // The source has a crossing for each direction at the same node.
  const props=(city.props||[]).filter(([k,x,y,angle])=>
   !(trunk&&k==='crossing'&&Math.hypot(x-prazskaFork[0],y-prazskaFork[1])<.2&&angle>0)&&!(k==='bus_stop'&&x>=-157&&x<-155&&y>-50&&y<-37))
+ for(let i=props.length-1;i>=0;i--){const [k,x,y]=props[i];if(k==='bus_stop'&&x>-240&&x<-175&&y>-1200&&y<-1070)props.splice(i,1)}
+ for(const [n,x,y] of terminalStands)props.push(['bus_stop',x,y,0,n])
  if(zones.some(z=>z.id===69728111)){
   for(const [n,x,y] of stands)props.push(['bus_stop',x,y,0,n])
   const bay=lines.find(l=>l.id===1168439642)
