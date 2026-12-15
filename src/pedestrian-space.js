@@ -11,7 +11,7 @@ function segmentDistance(p,a,b){
  return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)
 }
 export function pedestrianClearance(data){
- const cells=new Map(),cell=16,visual=[]
+ const cells=new Map(),cell=16,visual=new Map()
  const key=(x,y)=>x+':'+y
  const insert=(o,b)=>{
   for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++)for(let y=Math.floor(b[1]/cell);y<=Math.floor(b[3]/cell);y++){
@@ -20,12 +20,19 @@ export function pedestrianClearance(data){
  }
  const circle=(p,r,h=0,w=r,kind='solid')=>{
   if(!p)return
-  const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h)visual.push(o)
+  const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h){const k=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell));if(!visual.has(k))visual.set(k,[]);visual.get(k).push(o)}
  }
  const polygon=rings=>{if(rings?.[0]?.length>2)insert({rings},bounds(rings[0]))}
- for(const b of data.buildings||[])polygon(b.rings)
+ for(const b of data.buildings||[])if(b.id!==55935891)polygon(b.rings)
+ const school=(data.buildings||[]).find(b=>b.id===55935891)
+ const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)
  for(const p of data.trees||[])circle(p,.65,8,3,'tree')
+ for(const p of data.forestPoints||[]){const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.65,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
+ for(const l of data.lines||[])if(l.k==='wall')for(let i=1;i<l.pts.length;i++){
+  const a=l.pts[i-1],b=l.pts[i],n=Math.max(1,Math.ceil(distance(a,b)/.45))
+  for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
+ }
  for(const [k,x,y] of data.props||[])if(k!=='crossing')circle([x,y],k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45,k)
  for(const {p,h} of data.transport?.lamps||[])circle(p,.32,h,.45,'lamp')
  const sq=data.square||{}
@@ -43,6 +50,7 @@ export function pedestrianClearance(data){
   circle(marketStatue,1.2,4.2,1.0,'statue')
  }
  function safe(p,r=.5){
+  if(school&&pointIn(p,school.rings[0])&&segmentDistance(p,...passage)>Math.max(.15,.88-r))return false
   const found=new Set()
   for(let x=Math.floor((p[0]-r)/cell);x<=Math.floor((p[0]+r)/cell);x++)for(let y=Math.floor((p[1]-r)/cell);y<=Math.floor((p[1]+r)/cell);y++){
    for(const o of cells.get(key(x,y))||[]){
@@ -58,7 +66,9 @@ export function pedestrianClearance(data){
  function occluded(M,p,u,v,profile){
   const s=M.z,scale=clamp(s*.224,.64,4.35)*profile.height
   const top=v-10.5*scale,left=u-(profile.type==='stroller'?6:2.5)*scale,right=u+(profile.type==='stroller'?6:2.5)*scale
-  for(const o of visual){
+  const nearby=[]
+  for(let x=Math.floor((p[0]-35)/cell);x<=Math.floor((p[0]+35)/cell);x++)for(let y=Math.floor((p[1]-35)/cell);y<=Math.floor((p[1]+35)/cell);y++)nearby.push(...(visual.get(key(x,y))||[]))
+  for(const o of nearby){
    if(Math.abs(o.p[0]-p[0])>35||Math.abs(o.p[1]-p[1])>35)continue
    const [x,y]=M.screen(...o.p),H=o.h*s,W=o.w*s
    if(y<=v+.15*s||top>=y||v<=y-H||right<x-W||left>x+W)continue
