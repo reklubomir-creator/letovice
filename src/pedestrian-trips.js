@@ -9,7 +9,7 @@ function clearLink(a,b,r,safe){
 }
 // Local graph of actual pedestrian lines. Never join across an unmapped gap
 // longer than 1.15 m, and check the whole link against world-space obstacles.
-export function walkingGraph(lines,area,r,safe,accessible=false,places=[]){
+export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entrances=[]){
  const nodes=[],cells=new Map(),sources=new Map()
  const add=(p,l,terminal)=>{
   const id=nodes.length,n={id,p,l,terminal,width:l.w||2,edges:new Map(),goal:null}
@@ -53,16 +53,31 @@ export function walkingGraph(lines,area,r,safe,accessible=false,places=[]){
    link(n,q,1.15)
   }
  }
- const targets=new Set()
+ const targets=new Set(),doorNodes=[]
+ const walkNodes=nodes.slice()
+ for(const e of entrances){
+  if(!inside(e.p,area)||!safe(e.p,r))continue
+  let best=null,dd=7
+  for(const n of walkNodes){
+   if(!n.edges.size||n.l.k==='steps'&&accessible)continue
+   const d=dist(n.p,e.p)
+   if(d<dd&&clearLink(e.p,n.p,r,safe)){best=n;dd=d}
+  }
+  if(!best)continue
+  const l={id:e.id,k:'entrance',w:Math.max(1.2,2*r+.1)}
+  const n=add(e.p,l,true);n.goal=e.id;n.entrance=e
+  link(n,best,7)
+  if(n.edges.size){targets.add(n.id);doorNodes.push(n.id)}
+ }
  for(const place of places){
   const p=[place.x,place.y]
   if(!inside(p,area))continue
   let best=null,dd=place.reach||45
-  for(const n of nodes){if(!n.edges.size)continue;const d=dist(n.p,p);if(d<dd){best=n;dd=d}}
+  for(const n of nodes){if(!n.edges.size||n.entrance)continue;const d=dist(n.p,p);if(d<dd){best=n;dd=d}}
   if(best){best.goal=place.id;targets.add(best.id)}
  }
  for(const n of nodes)if(n.edges.size&&(n.terminal||[...n.edges.keys()].some(id=>nodes[id].l!==n.l)||n.id%31===0))targets.add(n.id)
- return {nodes,sources,targets}
+ return {nodes,sources,targets,doorNodes}
 }
 class Heap{
  constructor(){this.a=[]}
@@ -89,7 +104,7 @@ export function chooseTrip(graph,from,recent=[],roll=()=>.5,blocked=-1,min=20){
  for(const id of targets){
   const d=best.get(id),n=nodes[id]
   if(d==null||d<min||id===from||recent.some(j=>nodes[j]&&dist(nodes[j].p,n.p)<12))continue
-  const value=(n.goal?2.8:0)+Math.min(d/45,2)-Math.max(0,d-180)/130+roll()*3.5
+  const value=(n.entrance?4.1:n.goal?2.8:0)+Math.min(d/45,2)-Math.max(0,d-180)/130+roll()*3.5
   if(value>score){target=id;score=value}
  }
  if(target===null)return null
@@ -119,7 +134,7 @@ export function advanceTrip(a,dt,others,safe){
   a.p=n.p.slice();a.node=id;a.next++;a.wait=0
   if(a.next>=a.trip.path.length){
    a.recent=[...a.recent,a.trip.path[0],id].slice(-6)
-   a.trip=null;a.dwell=7+a.roll()*24
+   a.trip=null;a.dwell=n.entrance?20+a.roll()*55:7+a.roll()*24
   }
  }
  if(L<.0001){reach();return}
