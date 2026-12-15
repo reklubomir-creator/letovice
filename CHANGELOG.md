@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.3.3 · 15. 12. 2026
+
+- Odstranění podtitulu z názvu aplikace.
+
 ## 1.3.2 · 15. 12. 2026
 
 - Rozlišení farního kostela sv. Prokopa a klášterního kostela sv. Václava ve vyhledávání a kartách; úprava fasád, věží a gotických opěrných pilířů.
