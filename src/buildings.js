@@ -66,9 +66,7 @@ function belfry(a,x,y,S,onion){
  const {box,poly,P,line,ellipse,glow}=a
  const h=(onion?19:22)*S,w=(onion?6.5:7.8)*S,Y=y-h,L=x-w*.61,R=x+w*.58,M=x+.23*w
  const g=onion?1.8:1.35
- if(onion){
-  poly([[L-4*S,Y+8*S],[L-3*S,Y+5*S],[L-S,Y+4*S],[L,Y+2*S],[R,Y+2*S],[R+S,Y+4*S],[R+3*S,Y+5*S],[R+4*S,Y+8*S]],'#ffe0bb',P.ink)
- }
+ 
  poly([[L,y],[L,Y],[M,Y+S*g],[M,y+S]],onion?'#f4e5cb':'#f5f0e2',P.ink)
  poly([[R,y-.3*S],[R,Y-.18*S],[M,Y+S*g],[M,y+S]],onion?'#b8a18b':'#bcb8ad',P.ink)
  for(let j of [0,5.6,13]){
@@ -127,7 +125,9 @@ function facade(a,b,f){
   }
   if(heavy)box(0,-h/levels,L,h/levels,kind==='primary'?'#9b9097':'#828190')
   if(kind==='station')box(0,-1.22*s,L,1.22*s,'#b7593b')
+  if(kind==='bartova')box(0,-.55*s,L,.55*s,'#754c38')
  }
+ if(kind==='tower'){c.restore();return}
  const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:2.86)))
  const pitch=(L-s*.68)/columns,hw=h/levels,door=church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
  for(let j=0;j<columns;j++){
@@ -229,7 +229,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=kind==='church'?1.09:kind==='chapel'?.97:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?.24:kind==='church'?.68:kind==='chapel'?.48:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
   let z=H+Math.min(8.7,xyz[i+2]*r*.1)
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -288,7 +288,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&kind!=='church'&&kind!=='town'){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&kind!=='church'&&kind!=='chapel'&&kind!=='town'){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -363,7 +363,7 @@ export function buildings(a,city){
    })
    continue
   }
-  const rng=random(Math.imul(166561,id)),spec=special.get(id),centre=Math.abs(x)<160&&Math.abs(y)<82
+  const rng=random(Math.imul(166561,id)),spec=special.get(id)||((l===6&&pointIn([259.27,-64.51],rings[0]))?['#c4c9cc','#575552',2,7.2,'bartova']:null),centre=Math.abs(x)<160&&Math.abs(y)<82
   let outbuilding=['barn','shed','garage','hut'].includes(k)
   let levels=spec?.[2]||l||(outbuilding?1:(centre||size>23?2:1))
   let H=spec?.[3]||(outbuilding?3.2:levels*3.23+.72)
@@ -411,7 +411,30 @@ export function buildings(a,city){
      let [u1,v1]=point(269,-144,19.1,base)
      spire(a,u1,v1,.49*s,'onion')
     }
-    belfry(a,u,v,s,kind==='chapel')
+    // Tower walls follow the camera projection rather than a fixed screen silhouette.
+    const tx=kind==='church'?261.4:344.65,ty=kind==='church'?-127.9:196.6
+    const R=kind==='church'?3.5:3.1,th=kind==='church'?23:19
+    const ring=[[tx-R,ty-R],[tx+R,ty-R],[tx+R,ty+R],[tx-R,ty+R]]
+    const bottom=ring.map(p=>point(...p,0,base)),top=ring.map(p=>point(...p,th,base))
+    for(let i=0;i<4;i++){
+     const j=(i+1)%4,A=bottom[j],B=bottom[i]
+     if(B[0]<=A[0])continue
+     const f={A,B,len:R*2,j:i,entry:false}
+     facade(a,{...b,H:th,levels:1,kind:'tower',spec:null},f)
+     for(const z of [th-1,th-6]){
+      line([point(...ring[j],z,base),point(...ring[i],z,base)],P.wall,.4*s)
+     }
+     const [wx,wy]=point((ring[i][0]+ring[j][0])/2,(ring[i][1]+ring[j][1])/2,th-3,base)
+     if(kind==='chapel')clock(a,wx,wy,1.0*s)
+     else {a.ellipse(wx,wy,.65*s,1.15*s,P.dark)}
+    }
+    poly(top,P.wall,P.ink,.2*s)
+    const [sx,sy]=point(tx,ty,th,base)
+    if(kind==='church'){
+     const tip=point(tx,ty,th+15,base)
+     for(let i=0;i<4;i++){const j=(i+1)%4;if(top[i][0]<top[j][0])poly([top[i],top[j],tip],i%2?P.needle:P.spruce,P.ink,.18*s)}
+     line([tip,[tip[0],tip[1]-2*s]],P.gold,.25*s)
+    }else spire(a,sx,sy,s*.85,'onion')
     a.hits.push([id,[[u-5*s,v],[u-5*s,v-s*33],[u+5*s,v-s*33],[u+5*s,v]],v])
    }
    if(!a.zbuf&&(s>=.66||spec)){
