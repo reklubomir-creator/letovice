@@ -1,5 +1,6 @@
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
+import {winterLife} from './winter-life.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide} from './bridge.js'
 import {movement} from './traffic.js'
@@ -246,7 +247,7 @@ export function animate(M){
  const r=random(1111)
  let flakes=Array.from({length:360},()=>[r(),r(),r(),r()*200]),particles=[],finale=0,flurry=0
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
- const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data)
+ const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
  const parkingClock=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',hour:'numeric',hourCycle:'h23'})
  let parkingHour=Number(parkingClock.format(new Date())),parkingStamp=0,visibleParking=[]
  let traffic
@@ -299,8 +300,9 @@ export function animate(M){
    const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
    for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],draw:()=>vehicle(M,p.path,5,1,p.color,false,false,false,null,false,{parked:true})})
   }
+  parkedDraws.push(...winter(time))
   if(traffic)traffic(parkedDraws)
-  else for(const item of parkedDraws)item.draw()
+  else for(const item of parkedDraws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
   let people=[]
   if(s<1.38)return
   const go=(l,i,speed)=>{

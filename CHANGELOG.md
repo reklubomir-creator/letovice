@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.16 · 15. 12. 2026
+
+- Zimní skupinky dětí staví sněhuláky, koulují se a střídají jízdu na saních a bobech s návratem pěšky. Svahy vybírá digitální výškový model na otevřených plochách s odstupy od překážek a s dojezdem.
+- Stálý bruslař na cyklostezce od Komenského k letišti (OSM 1450109699), se dvěma holemi a třemi kolečky na každé brusli, plynule jezdí oběma směry nezávisle na počasí.
+- Animace se řadí podle prostorové hloubky spolu s dopravou; přidány testy svahů a trasy.
+
 ## 1.7.15 · 15. 12. 2026
 
 - Výstražníky mají pevnou orientaci podle příjezdu, prostorovou boční stěnu, šedou zadní stranu bez světel a štítek s evidenčním číslem ověřeným podle souřadnic.
