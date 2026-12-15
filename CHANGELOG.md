@@ -1,5 +1,9 @@
 # Historie Vánočních Letovic
 
+## 1.6.2 · 15. 12. 2026
+
+- V režimu Vize se pod přepínačem objeví tlačítko Projekty, kterým lze přímo otevřít a zavřít seznam budoucích staveb. Přepnutí do Vize už automaticky nezakrývá mapu seznamem. V současnosti je tlačítko skryto; funguje také při obnovení uloženého režimu a sdíleného odkazu.
+
 ## 1.6.1 · 15. 12. 2026
 
 - Ovládání denní doby a srážek pouze v nastavení. Nové tlačítko dopravy otevírá a zavírá aktuální spoje a jízdní řády; seznam se obnovuje po pěti sekundách. Klepnutí na aktivní spoj vyhledá přesný spoj v aktuálním snímku, zavře panel, přiblíží mapu a pohyblivou značkou označí jeho vypočtenou polohu. Plánované spoje bez polohy jsou jen informativní. Budoucí vrstva z 1.6.0 zachována.

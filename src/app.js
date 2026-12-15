@@ -24,7 +24,7 @@ function bind(M){
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
- const futureLayer=$('futureLayer'),futureToggle=$('futureToggle')
+ const futureLayer=$('futureLayer'),futureToggle=$('futureToggle'),projectsToggle=$('projectsToggle')
  const futureMarkers=futureProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
  function element(tag,parent,txt,cls){
   let e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e
@@ -39,7 +39,7 @@ function bind(M){
  function close(){
   M.arrived=null
   type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
-  for(let id of ['sky','settings','air','transit'])$(id).setAttribute('aria-expanded','false')
+  for(let id of ['sky','settings','air','transit','projectsToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
  }
@@ -50,6 +50,7 @@ function bind(M){
   element('h2',panel,title)
   panel.scrollTop=0
   if(kind==='sky')$('sky').setAttribute('aria-expanded','true')
+  if(kind==='future')projectsToggle.setAttribute('aria-expanded','true')
   if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
   if(['connections','transit'].includes(kind)){
    $('transit').setAttribute('aria-expanded','true')
@@ -71,6 +72,7 @@ function bind(M){
   futureToggle.title=config.future?'Budoucnost – přepnout na současnost':'Současnost 2026 – přepnout na budoucnost'
   futureToggle.setAttribute('aria-label',futureToggle.title)
   futureToggle.setAttribute('aria-pressed',String(config.future))
+  projectsToggle.hidden=!config.future
   if(!config.future)futureLayer.hidden=true
  }
  function setFuture(active){
@@ -337,7 +339,8 @@ function bind(M){
  $('zoomOut').onclick=()=>M.zoom(1/1.4)
  $('compass').onclick=()=>{M.turn();close()}
  $('settings').onclick=()=>type==='settings'?close():settings()
- futureToggle.onclick=()=>{setFuture(!config.future);if(config.future)futureList();else toast('Současnost 2026')}
+ futureToggle.onclick=()=>{setFuture(!config.future);toast(config.future?'Vize Letovic':'Současnost 2026')}
+ projectsToggle.onclick=()=>type==='future'?close():futureList()
  $('about').onclick=()=>type==='about'?close():about()
  $('transit').onclick=()=>['connections','transit'].includes(type)?close():connections()
  $('share').onclick=share

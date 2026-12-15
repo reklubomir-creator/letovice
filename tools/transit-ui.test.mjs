@@ -19,3 +19,11 @@ test('toolbar exposes transit, not duplicate weather controls',()=>{
  assert.match(app,/\['snow','Srážky'\]/)
  assert.match(app,/Denní doba · /)
 })
+
+test('future projects have a separate, initially hidden toolbar toggle',()=>{
+ const html=readFileSync('src/index.html','utf8')
+ assert.match(html,/id="futureToggle"[^>]*>2026<\/button>\s*<button id="projectsToggle"[^>]*\bhidden>Projekty<\/button>/)
+ const app=readFileSync('src/app.js','utf8')
+ assert.match(app,/projectsToggle\.hidden=!config\.future/)
+ assert.match(app,/projectsToggle\.onclick=/)
+})

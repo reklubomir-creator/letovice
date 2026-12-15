@@ -233,3 +233,8 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #panel .transit-row i{flex:none;color:var(--gold)}
 #panel .transit-row svg{width:18px;height:18px}
 #panel .connection-list>small{margin:10px 0 6px}
+
+/* Future-project shortcut sits immediately below the era switch. */
+#tools #projectsToggle{font-weight:700;font-size:.61rem;letter-spacing:-.025em;color:#ffe0a2}
+#tools #projectsToggle[aria-expanded=true]{background:#60482088;color:#fff4db}
+@media(max-height:575px){#tools #projectsToggle{grid-column:1/-1;width:100%;font-size:.72rem}}
