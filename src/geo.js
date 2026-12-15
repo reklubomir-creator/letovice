@@ -182,7 +182,20 @@ export function cityData(city,sq){
  const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
-  const rings=r.map(coords),b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
+  let rings=r.map(coords)
+  // Nádražní 167/6: trim the erroneous street-side footprint to the
+  // eastern edge of the mapped road, with a small facade clearance.
+  if(id===113988580){
+   const side=([x,y])=>x+172.9+(29.3/137.7)*(y+213.2)-4.2
+   rings=rings.map(ring=>ring.flatMap((p,i)=>{
+    const q=ring[(i+1)%ring.length],a=side(p),b=side(q),out=[]
+    if(a>=0)out.push(p)
+    if((a<0)!==(b<0)){const t=a/(a-b);out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}
+    return out
+   })).filter(ring=>ring.length>=3)
+   roof=[]
+  }
+  const b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   return {id,k,l,rings,roof,b,x,y}
  })
  const sharedWalk=city.lines.find(l=>l[0]===1287059506&&l[1]==='footway')
