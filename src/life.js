@@ -23,16 +23,57 @@ function haze(c,x,y,r,color){
  const g=c.createRadialGradient(x,y,0,x,y,r)
  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
 }
-function person(M,x,y,seed,time,freeze=false){
- const {z,c}=M,s=clamp(z*.224,.64,4.35),foot=freeze?0:Math.round(Math.sin(time*8+seed)*1.1),col=coats[seed%8],dir=seed%2?1:-1
- const b=(X,Y,W,H,col)=>rect(c,x+X*s,y-Y*s,W*s,H*s,col)
- b(-2.2,.7,5.6,1.3,'#15183466')
- if(z<2.1){b(-1,6,2,6,col);return}
- b(-1.6-foot*.6,3,1.4,3,'#132038');b(.3+foot*.6,3,1.4,3,'#152237')
- b(-2.2,6,4.4,3.8,'#242440');b(-1.8,7.3,3.6,4.3,col);b(-2,6,4,.9,'#ffdea6')
- b(-2.5,6.45,1.1,2.4,col);b(1.7,6.3,1.1,2.4,col)
- b(-1.65,9.7,3.25,2.48,'#342534');b(-1.13+dir*.54,9.4,2.55,2.14,'#ffc586')
- b(-1.9,10.4,3.85,1.6,coats[(seed+3)%8]);b(-1.8,9.6,3.75,.65,'#fff1c8');b(-.5,11.3,1.15,1.1,'#ffeece')
+// Stable variation: no flickering outfit or accessory as the frame advances.
+export function pedestrianProfile(seed,allowStroller=true,still=false){
+ const h=(Math.imul((Number(seed)|0)^0x5bd1e995,0x45d9f3b)>>>0),r=h%100
+ const type=still?'adult':r<12&&allowStroller?'stroller':r>=12&&r<22?'cane':r>=22&&r<32?'child':'adult'
+ return {type,speed:type==='cane'?.64:type==='stroller'?.82:type==='child'?.88:1,
+  height:type==='child'?.72:.90+(h%19)/100,coat:coats[(h>>>8)%coats.length],
+  trousers:['#243144','#3b3c43','#384c59','#4b4241'][(h>>>14)%4],
+  skin:['#f0c4a0','#d3a07e','#ab7759','#e2b48a'][(h>>>18)%4],hat:(h>>>22)%5,bag:((h>>>25)%4===0)}
+}
+function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianProfile(seed,true,freeze)){
+ const {z,c}=M,s=clamp(z*.224,.64,4.35)*profile.height
+ const [dx,dy]=heading,side=dx<0?-1:1,step=freeze?0:Math.sin(time*7*profile.speed+seed%100)
+ const col=profile.coat,skin=profile.skin,ink='#263043'
+ const b=(X,Y,W,H,color)=>rect(c,x+X*s,y-Y*s,W*s,H*s,color)
+ const line=(X,Y,U,V,color,w)=>{c.beginPath();c.moveTo(x+X*s,y-Y*s);c.lineTo(x+U*s,y-V*s);c.strokeStyle=color;c.lineWidth=Math.max(.65,w*s);c.stroke()}
+ const oval=(X,Y,rx,ry,color)=>{c.beginPath();c.ellipse(x+X*s,y-Y*s,Math.max(.5,rx*s),Math.max(.5,ry*s),0,0,Math.PI*2);c.fillStyle=color;c.fill()}
+ const point=(u,v,h=0)=>[dx*u-dy*v,-dy*u-dx*v+h]
+ const stroller=profile.type==='stroller',cane=profile.type==='cane'
+ c.save();c.lineCap='round';c.lineJoin='round'
+ oval(0,.1,2.1,.65,'#15183455')
+ // Separate legs, shoes, shoulders, sleeves, head and winter accessories.
+ for(const k of [-1,1]){
+  const X=k*.72,foot=X+k*step*.63*side
+  line(X,4.1,foot,.65,profile.trousers,1.05);line(foot,.65,foot+side*.48,.48,ink,.68)
+ }
+ line(0,4.15,0,7.3,col,2.65)
+ oval(0,7.05,1.55,1.04,col)
+ line(-.83,6.6,-1.55-step*.32,4.65,col,.92)
+ line(.83,6.6,1.55+step*.32,4.65,col,.92)
+ if(profile.bag&&!stroller&&!cane){b(-1.6-side*.45,6.9,1.4,2.5,'#746452')}
+ oval(0,8.85,1.03,1.11,skin)
+ if(profile.hat!==0){oval(0,9.42,1.15,.66,col);line(-1,9.15,1,9.15,ink,.27);if(profile.hat===3)oval(0,10.05,.32,.32,'#dcd5c6')}
+ else oval(-side*.18,9.32,1.05,.45,'#655046')
+ line(-1.05,7.8,1.05,7.8,profile.hat%2?'#ded3bf':'#8c4c48',.42)
+ if(stroller){
+  // The pram follows the path heading, including when the walker turns back.
+  const at=(u,v,h)=>point(u,v,h)
+  const seg=(a,b,color,w)=>line(...a,...b,color,w)
+  const wheel=(u,v)=>{const [X,Y]=at(u,v,.53);oval(X,Y,.52,.52,ink)}
+  for(const u of [2.4,4.9])for(const v of [-.78,.78])wheel(u,v)
+  seg(at(2.4,0,.65),at(4.9,0,.65),'#535d65',.38)
+  seg(at(2.7,0,.7),at(4.1,0,2.2),'#535d65',.45)
+  const [X,Y]=at(3.75,0,2.1);oval(X,Y,1.55,.93,'#485d70')
+  const [U,V]=at(4.4,0,2.95);oval(U,V,.91,1.05,'#667f91')
+  const handle=at(1.4,0,4.8);seg(at(2.7,0,2.3),handle,'#333d46',.38)
+  seg([side*.9,6.5],handle,col,.88)
+ }else if(cane){
+  const [X,Y]=point(1.1,1.25,.25),hand=[side*1.45,4.65]
+  line(...hand,X,Y,'#725742',.43);line(hand[0]-.36,hand[1],hand[0]+.36,hand[1],ink,.5)
+ }
+ c.restore()
 }
 function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false,extra={}){
  const {c,z,screen}=M
@@ -306,9 +347,12 @@ export function animate(M){
   let people=[]
   if(s<1.38)return
   const go=(l,i,speed)=>{
-   let d=l.len-Math.abs(mod(i*31.21+time*speed,l.len*2)-l.len)
-   let [x,y]=along(l,d),[u,v]=M.screen(x,y)
-   if(u>0&&u<M.w&&v>0&&v<M.h+26&&!M.obscured(u,v))people.push([u,v,i])
+   const profile=pedestrianProfile(i,l.k!=='steps')
+   const phase=mod(i*31.21+time*speed*profile.speed,l.len*2),dir=phase<l.len?1:-1
+   const d=l.len-Math.abs(phase-l.len),[x,y]=along(l,d),[u,v]=M.screen(x,y)
+   const A=M.screen(...along(l,Math.max(0,d-.5))),B=M.screen(...along(l,Math.min(l.len,d+.5)))
+   const du=B[0]-A[0],dv=B[1]-A[1],length=Math.hypot(du,dv)||1
+   if(u>0&&u<M.w&&v>0&&v<M.h+26&&!M.obscured(u,v))people.push([u,v,i,false,[dir*du/length,dir*dv/length],profile])
   }
   for(let l of foot)for(let i=0;i<Math.ceil(l.len/53);i++)go(l,l.id+i*5,1.02+i%4*.11)
   festiveWalks.forEach((l,j)=>{for(let i=0;i<3;i++)go(l,67+j*11+i*7,.67+(i+j)%3*.23)})
@@ -317,10 +361,10 @@ export function animate(M){
   }
   people.sort((a,b)=>a[1]-b[1])
   const [tx,ty]=M.screen(...tree)
-  for(let [x,y,n,still] of people){
+  for(let [x,y,n,still,heading,profile] of people){
    const dh=(ty-y)/s
    if(dh>-.3&&dh<21&&Math.abs(tx-x)<s*(7.5-.335*dh))continue
-   person(M,x,y,n,time,still)
+   person(M,x,y,n,time,still,heading,profile)
   }
  }
  function burst(x,y,n=48){
