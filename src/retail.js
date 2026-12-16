@@ -1,7 +1,7 @@
 // Fixed world edges, facing the forecourt. Geometry estimated from ČÚZK
 // orthophotos and Valmont's opening photo, 2026-10-09. No image assets.
 export const shopFronts=new Map([
- [570907968,[3,6]],[640382219,[1,2]],[113988594,[3]],[113989527,[11]],[273805369,[6]]
+ [570907968,[3,6]],[640382219,[2]],[113988594,[3]],[113989527,[11]],[273805369,[6]]
 ])
 export function retailRoof(b){
  const ring=b.rings[0],pts=ring.map(([x,y])=>[x,y,0])
@@ -30,22 +30,25 @@ export function retailWall(a,b,j,L,h,len){
   c.fillStyle=color;c.font='bold '+Math.max(2,H*.63)+'px sans-serif';c.textAlign='center'
   c.fillText(text,x,y+H*.75,w*.9)
  }
- const valmont=k==='retail-east'&&j===1
- const door=(x,W)=>{
+ const valmont=k==='retail-east'&&j===2
+ const door=(x,W,isValmont=false)=>{
   const top=2.48*s
-  box(x-W/2-.14*s,-top-.15*s,W+.28*s,top+.15*s,valmont?red:'#8e989e')
+  box(x-W/2-.14*s,-top-.15*s,W+.28*s,top+.15*s,isValmont?red:'#8e989e')
   box(x-W/2,-top,W,top,glass)
-  for(const u of [.04,.38,.62,.96])box(x+(u-.5)*W,-top,.13*s,top,valmont?red:'#d2dbdc')
+  for(const u of [.04,.38,.62,.96])box(x+(u-.5)*W,-top,.13*s,top,isValmont?red:'#d2dbdc')
   box(x-W/2,-top*.72,W,.09*s,'#abc3c7')
   box(x-W/2,-.12*s,W,.12*s,trim)
   box(x-W*.6,-top-.28*s,W*1.2,.19*s,'#fbedd5')
  }
  if(valmont){
-  const X=L*.70,W=7.6*s
-  door(X,W)
-  sign('TABÁK    Valmont',X,-3.22*s,W,.63*s,'#28232a',milk)
-  const boards=[['PENNY','#b3222b',milk],['KiK','#ead8be','#ac2928'],['teta','#812b27',milk],['Valmont','#302633',milk]]
-  boards.forEach(([name,bg,fg],i)=>sign(name,L*.49+(i-1.5)*2.12*s,-h+.12*s,1.99*s,1.43*s,bg,fg))
+  // The long facade continues from KiK on the adjacent building.
+  // From that shared edge: Valmont, then Teta. The short gable is blank.
+  const X=L*.21,W=Math.min(6.6*s,L*.34)
+  door(X,W,true)
+  sign('TABÁK Valmont',X,-3.22*s,W,.63*s,'#28232a',milk)
+  const T=L*.69,TW=Math.min(8*s,L*.40)
+  door(T,TW)
+  sign('teta',T,-Math.min(h-.31*s,4.11*s),TW,.93*s,'#812b27',milk)
   return
  }
  const name=k==='retail-east'?'teta':k==='penny'&&j===3?'KiK':k==='penny'?'PENNY':k==='albert'?'albert':'COOP'
