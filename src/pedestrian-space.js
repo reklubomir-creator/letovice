@@ -1,10 +1,10 @@
-import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId} from './geo.js'
+import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
 // Shared with the static renderer; all dimensions and positions are local metres.
-export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]]
-export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]]
-export const marketPines=[[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]]
+export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+export const marketPines=[[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 export const marketStatue=[-21.43,3.34]
-export const marketCones=[[-9,-3],[-5,-2],[-1,-1],[3,0],[-7,1],[-3,2],[1,3],[5,4],[9,4]]
+export const marketCones=[[-9,-3],[-5,-2],[-1,-1],[3,0],[-7,1],[-3,2],[1,3],[5,4],[9,4]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 function segmentDistance(p,a,b){
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
