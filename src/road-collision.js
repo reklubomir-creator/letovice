@@ -1,12 +1,16 @@
 import {along,clamp,prazskaFork,forkRun} from './geo.js'
 // A separately mapped single lane already follows the centre of traffic.
-export function laneMatcher(lines=[]){
+export function laneMatcher(lines=[],mappedRoads={}){
+ const manual=new Set([283082965,1370663842,1370663848,39116457,299638891,1168439642,1049820432,871719196,37200905,1582479118,1582479119,1582479120])
  const cells=new Map(),key=(x,y)=>Math.floor(x/24)+':'+Math.floor(y/24)
  for(const l of lines){
   const single=l.detail?.[0]==='1'
   if(!['primary','secondary','tertiary','residential','unclassified','trunk','service','motorway'].includes(l.k))continue
   if(!single&&!(l.w>=6.3))continue
-  const offset=single?0:Math.min(2.28,l.w/4)
+  const raw=mappedRoads[l.id]?.tags?.width
+  const measured=typeof raw==='string'&&/^\s*\d+(?:\.\d+)?\s*m?\s*$/.test(raw)?parseFloat(raw):null
+  const width=measured>=2&&measured<=20&&!manual.has(l.id)&&!l.pavement?Math.min(l.w,measured):l.w
+  const offset=single?0:Math.min(2.28,width/4)
   for(let i=1;i<l.pts.length;i++){
    const [x,y]=l.pts[i-1],[u,v]=l.pts[i],len=Math.hypot(u-x,v-y)
    if(!len)continue
