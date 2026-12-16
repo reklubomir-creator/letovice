@@ -21,36 +21,32 @@ export function compactBuildings(objects,source){
  }
  return {schema:1,source,buildings}
 }
-const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']
+
+// Extract the exact node/way shape expected by the existing signal parser.
+export function compactRailSignals(objects){
+ const nodes=objects.node||{},ways=objects.way||{}
+ const signals=new Map(Object.entries(nodes).filter(([,n])=>n.tags?.railway==='signal'&&Array.isArray(n.coord)))
+ const elements=[...signals].map(([id,n])=>({type:'node',id:Number(id),lon:n.coord[0],lat:n.coord[1],tags:n.tags}))
+ for(const [id,w] of Object.entries(ways)){
+  if(w.tags?.railway!=='rail'||!w.nodes?.some(n=>signals.has(String(n))))continue
+  if(!w.nodes.every(n=>Array.isArray(nodes[n]?.coord)))continue
+  elements.push({type:'way',id:Number(id),nodes:w.nodes,geometry:w.nodes.map(n=>({lon:nodes[n].coord[0],lat:nodes[n].coord[1]})),tags:w.tags})
+ }
+ return elements
+}
 export async function buildAttributes(){
  let result={schema:1,source:'unavailable',buildings:{}}
  if(existsSync('data/osm-attributes.json')){
   const raw=JSON.parse(readFileSync('data/osm-attributes.json','utf8'))
   if(raw.schema!==1||!raw.objects)throw Error('Invalid OSM attributes schema')
-  result={...compactBuildings(raw.objects,'local'),provider:'Lokální výřez OSM',datasetTime:raw.timestamp||null,checkedAt:new Date().toISOString()}
- }else if(process.env.GITHUB_ACTIONS==='true'){
-  const bbox='49.51027,16.49305,49.61680,16.65033'
-  const query='[out:json][timeout:15];node["entrance"]('+bbox+')->.e;(way["building"]["height"]('+bbox+');way["building"]["building:levels"]('+bbox+');way["building"]["roof:shape"]('+bbox+');way["building"]["roof:height"]('+bbox+');way(bn.e)["building"];)->.b;.b out body;.e out body;'
-  for(const endpoint of endpoints){
-   try{
-    const r=await fetch(endpoint+'?'+new URLSearchParams({data:query}),{signal:AbortSignal.timeout(22000)})
-    if(!r.ok)throw Error('HTTP '+r.status)
-    const raw=await r.json()
-    if(!Array.isArray(raw.elements)||raw.remark)throw Error('Incomplete Overpass response')
-    const objects={node:{},way:{},relation:{}}
-    for(const e of raw.elements){
-     if(e.type==='node')objects.node[e.id]={coord:[e.lon,e.lat],tags:e.tags}
-     if(e.type==='way')objects.way[e.id]={nodes:e.nodes,tags:e.tags}
-    }
-    result={...compactBuildings(objects,'overpass'),provider:endpoint,datasetTime:raw.osm3s?.timestamp_osm_base||null,checkedAt:new Date().toISOString()}
-    break
-   }catch(e){console.warn('Optional building attributes:',String(e))}
-  }
+  result={...compactBuildings(raw.objects,'local'),
+   provider:raw.provider||'Lokální výřez OSM',datasetTime:raw.timestamp||null,
+   checkedAt:raw.checkedAt||null,counts:raw.counts||{},
+   railElements:compactRailSignals(raw.objects)}
  }
- result.checkedAt??=new Date().toISOString()
  const json=JSON.stringify(result)
  writeFileSync('dist/data/building-attributes.json',json)
  writeFileSync('dist/data/building-attributes.json.gz',gzipSync(json))
- console.log('OSM building attributes:',result.source,Object.keys(result.buildings).length)
+ console.log('OSM building attributes:',result.source,Object.keys(result.buildings).length,'rail elements:',result.railElements?.length||0,'provider:',result.provider||'none','dataset:',result.datasetTime||'unknown')
  return result
 }
