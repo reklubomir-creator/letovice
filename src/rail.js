@@ -1,5 +1,5 @@
 import {along,clamp} from './geo.js'
-import {railLift} from './bridge.js'
+import {railElevation,stationBlend} from './bridge.js'
 
 // Average the centreline by travelled distance, not OSM vertex number.
 // The original chainage remains the distance used by timetable stop marks.
@@ -16,7 +16,9 @@ export function alignment(raw,height){
    x+=u;y+=v;z+=height(u,v)
   }
   x/=9;y/=9
-  pts.push([x,y]);grades.push((z/9-329)*.68/.89+railLift(x,y));d.push(at)
+  const [u,v]=along(raw,at),keep=stationBlend(u,v)
+  x=x*(1-keep)+u*keep;y=y*(1-keep)+v*keep
+  pts.push([x,y]);grades.push(railElevation(x,y,height,z/9));d.push(at)
  }
  return {pts,d,grades,len:raw.len}
 }
@@ -26,6 +28,18 @@ export function sampleRail(track,at){
  const mix=(a,b)=>a+(b-a)*f
  const a=track.pts[i],b=track.pts[i+1]
  return [mix(a[0],b[0]),mix(a[1],b[1]),mix(track.grades[i],track.grades[i+1])]
+}
+// Both rails, sleepers, ballast and depth use one centreline elevation.
+// The transverse offset is horizontal, not another terrain height query.
+export function railPoint(line,at,side,height){
+ if(line.profile?.length>1){
+  const t=clamp(at/line.len,0,1)*(line.profile.length-1)
+  const i=Math.min(line.profile.length-2,Math.floor(t)),f=t-i
+  const A=line.profile[i],B=line.profile[i+1],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1
+  return [A[0]+dx*f-dy/L*side,A[1]+dy*f+dx/L*side,A[2]+(B[2]-A[2])*f]
+ }
+ const [x,y,dx,dy]=along(line,at)
+ return [x-dy*side,y+dx*side,railElevation(x,y,height)]
 }
 // A rigid coach rests on two bogies. Its ends extrapolate the chord, including
 // the gradient, and follow the adjacent coach through a flexible connection.
