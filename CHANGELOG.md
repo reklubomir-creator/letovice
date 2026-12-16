@@ -1,3 +1,9 @@
+## 1.7.93 — Rozšíření importu atributů OSM
+
+- Samostatný import `tools/osm_attributes.py` uchovává atributy budov, vchodů, silnic, železnice, parkování, chodníků, provozoven, mobiliáře, energetiky, turistiky, vodstva a výstavby; rozlišuje ID uzlů, cest a relací a zachovává jejich vazby.
+- Import zapisuje pouze volitelný `data/osm-attributes.json`. Nemění současné půdorysy, trasy, ruční korekce ani vzhled. Bez lokálních zdrojových výřezů se data nevymýšlejí; ověření aktuálního pokrytí v Letovicích zůstává otevřené.
+- Regresní test ověřuje zachování atributů, topologie zákazů odbočení a vynechání osobních kontaktních údajů.
+
 ## 1.7.92 — Železniční návěstidla
 
 - Načítání mapovaných hlavních a předvěstních světelných návěstidel z OSM/Overpass, s týdenní lokální cache. Orientace vychází ze směru koleje; simulované návěsti reagují na pohyb vlaků, nikoli na reálné zabezpečovací zařízení. Bez dostupných mapových dat se polohy nevymýšlejí.
