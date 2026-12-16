@@ -377,3 +377,8 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 :root[data-theme=light] #osmBadge[data-state=yes]::after{background:#118446}
 :root[data-theme=light] #osmBadge[data-state=partial]::after{background:#a86800}
 @media(max-width:390px){#credits{gap:3px;font-size:10px;padding-inline:4px}#credits button{gap:3px}#credits #gpsBadge,#credits #osmBadge{padding-left:0}}
+
+#panel .poi-row{width:100%;text-align:left;justify-content:flex-start;padding:10px 6px;min-height:44px}
+#panel .poi-row span{min-width:0;overflow-wrap:anywhere}
+#panel .poi-hours{white-space:pre-wrap;overflow-wrap:anywhere}
+#panel a{overflow-wrap:anywhere}
