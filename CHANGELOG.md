@@ -1,3 +1,8 @@
+## 1.7.105-1 — Koleje na Meziříčko a Valmont
+
+- Všechny čtyři koleje u podjezdu sdílejí absolutní výšku mostovky a plynulý přechod do terénu. Příčný rozchod, pražce, lože a hloubková maska používají stejný výškový profil; zachovány mapované oblouky a výhybky. Rozměry mostu zůstávají ilustrativní.
+- Podle místní korekce je Valmont na dlouhé fasádě mezi KiK a Tetou, ne na čelním štítu. Poloha vstupu je přibližná.
+
 ## 1.7.105 — Průčelí obchodů a střechy na Pražské
 
 - Podle ortofota ČÚZK a fotografie Valmont z 9. 10. 2026 jsme upravili střechy a východní štít u PENNY. Orientace výloh je pevná, rozměry a barvy jsou přibližné.
