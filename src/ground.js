@@ -8,7 +8,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPoints,squareAccessWidth} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -744,15 +744,17 @@ export function ground(a,data,trees){
  // the regular road renderer owns the surface and its junctions (including the bridge).
  c.save();c.beginPath();for(const [i,p] of sq.square.map(proj).entries()){if(i===0)c.moveTo(...p);else c.lineTo(...p)}c.closePath();c.clip()
  const accessHalf=squareAccessWidth/2,accessFill=P.pave
- for(let i=1;i<squareAccessPoints.length;i++){
-  const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
+ for(const path of squareAccessPaths){
+ for(let i=1;i<path.length;i++){
+  const A=path[i-1],B=path[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
   const side=(t,k)=>[A[0]+dx*t+nx*k,A[1]+dy*t+ny*k]
   poly([side(0,-1),side(1,-1),side(1,1),side(0,1)].map(proj),accessFill)
  }
- for(const p of squareAccessPoints)poly(Array.from({length:12},(_,i)=>[p[0]+Math.cos(i*Math.PI/6)*accessHalf,p[1]+Math.sin(i*Math.PI/6)*accessHalf]).map(proj),accessFill)
- if(s>1)for(let i=1;i<squareAccessPoints.length;i++){
-  const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
+ for(const p of path)poly(Array.from({length:12},(_,i)=>[p[0]+Math.cos(i*Math.PI/6)*accessHalf,p[1]+Math.sin(i*Math.PI/6)*accessHalf]).map(proj),accessFill)
+ if(s>1)for(let i=1;i<path.length;i++){
+  const A=path[i-1],B=path[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
   for(let d=1.2;d<L-.5;d+=1.2){const x=A[0]+dx*d/L,y=A[1]+dy*d/L;line([[x-nx,y-ny],[x+nx,y+ny]].map(proj),P.shade+'55',.09*s)}
+ }
  }
  c.restore()
  poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
