@@ -1,5 +1,12 @@
 # Historie Vánočních Letovic
 
+## 1.7.73 · 16. 12. 2026
+
+- Školní kalendář MŠMT pro okres Blansko 2026/27 a 2027/28, víkendy, české svátky včetně pohyblivých Velikonoc.
+- Ranní a odpolední pěší špička, více dětí na skutečných pěších cestách kolem škol a školek, preference cest ke školám a od nich. MŠ má samostatný omezený prázdninový režim.
+- Zimní hry dětí pouze v denních hodinách, v době vyučování omezené; trvalý bruslař zůstává.
+- Svátky ovlivňují simulované parkování, osvětlení a silniční provoz, nikoli živá GPS a jízdní řády.
+
 ## 1.7.72 · 16. 12. 2026
 
 - Denní rytmus osvětlení oken; v hluboké noci jedno až tři vybraná okna na bytový dům. Výběr je stabilní při otáčení a překreslení.

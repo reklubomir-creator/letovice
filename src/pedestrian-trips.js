@@ -84,7 +84,7 @@ class Heap{
  push(x){let a=this.a,i=a.length;a.push(x);while(i){const p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}
  pop(){const a=this.a,root=a[0],x=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=x[0])break;a[i]=a[j];i=j}a[i]=x}return root}
 }
-export function chooseTrip(graph,from,recent=[],roll=()=>.5,blocked=-1,min=20){
+export function chooseTrip(graph,from,recent=[],roll=()=>.5,blocked=-1,min=20,goalBias=null){
  const {nodes,targets}=graph
  if(!nodes[from])return null
  const best=new Map([[from,0]]),parent=new Map(),heap=new Heap()
@@ -104,7 +104,7 @@ export function chooseTrip(graph,from,recent=[],roll=()=>.5,blocked=-1,min=20){
  for(const id of targets){
   const d=best.get(id),n=nodes[id]
   if(d==null||d<min||id===from||recent.some(j=>nodes[j]&&dist(nodes[j].p,n.p)<12))continue
-  const value=(n.entrance?4.1:n.goal?2.8:0)+Math.min(d/45,2)-Math.max(0,d-180)/130+roll()*3.5
+  const value=(n.entrance?4.1:n.goal?2.8:0)+Math.min(d/45,2)-Math.max(0,d-180)/130+roll()*3.5+(goalBias?.(n)||0)
   if(value>score){target=id;score=value}
  }
  if(target===null)return null
@@ -113,7 +113,7 @@ export function chooseTrip(graph,from,recent=[],roll=()=>.5,blocked=-1,min=20){
  return {path,goal:target,length:best.get(target)}
 }
 export function planTrip(a,blocked=-1){
- const trip=chooseTrip(a.graph,a.node,a.recent,a.roll,blocked,a.minDistance)
+ const trip=chooseTrip(a.graph,a.node,a.recent,a.roll,blocked,a.minDistance,a.goalBias)
  if(!trip)return false
  a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
  a.wait=0;a.dwell=0;return true

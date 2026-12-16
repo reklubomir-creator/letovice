@@ -1,4 +1,5 @@
 import {along,clamp,pointIn,intersects,random,distancePath,bounds} from './geo.js'
+import {activityTime,playActivity,stableRoll} from './day-rhythm.js'
 const open=new Set(['grass','park','meadow','pitch','football'])
 const blocked=new Set(['water','swimming_pool','parking','wood','scrub','industrial','cemetery','allotments','garden','hospital','school','bus_station','track'])
 const routes=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway','rail','river','stream','canal','wall','platform'])
@@ -134,7 +135,7 @@ function skater(M,p,t){
 export function winterLife(M,airport){
  const sites=winterSites(M.data,M.height,airport),route=skaterRoute(M.data)
  M.winterSites=sites
- return time=>{
+ return (time,activity=activityTime(undefined,M.config.time))=>{
   const queue=[]
   const add=(x,y,draw)=>{
    const [u,v]=M.screen(x,y)
@@ -154,8 +155,10 @@ export function winterLife(M,airport){
     }})
    }
   }
-  if(M.z<1.38||!M.config.snow)return queue
+  const play=playActivity(activity)
+  if(M.z<1.38||!M.config.snow||play<=0)return queue
   for(const [i,s] of sites.slopes.entries()){
+   if(stableRoll(i,'sled-site')>=play)continue
    for(let j=0;j<3;j++){
     const down=s.length/4.7+1.5,up=s.length/1.35+2,phase=mod(time+j*(down+up)/3+i*8,down+up)
     const descending=phase<down,f=descending?Math.pow(clamp(phase/down,0,1),1.35):1-clamp((phase-down)/up,0,1)
@@ -171,6 +174,7 @@ export function winterLife(M,airport){
    }
   }
   for(const [i,g] of sites.groups.entries()){
+   if(stableRoll(i,'play-site')>=play)continue
    if(g.kind==='snowman'){
     add(g.x,g.y,()=>snowman(M,g.x,g.y,time+i*7))
     for(let j=0;j<3;j++){

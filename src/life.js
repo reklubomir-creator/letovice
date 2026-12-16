@@ -13,7 +13,8 @@ import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
-import {activityTime,dailyCurve,stableRoll} from './day-rhythm.js'
+import {activityTime,pedestrianActivity,schoolRush,stableRoll} from './day-rhythm.js'
+import {schoolPlace,schoolNodeKind} from './school-calendar.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -326,6 +327,29 @@ export function animate(M){
  ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
  const network=[...roads.walk,...festiveWalks]
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
+ const schools=destinations.filter(schoolPlace)
+ const schoolNear=p=>{
+  let best=null,dist=125
+  for(const school of schools){
+   const d=Math.hypot(p[0]-school.x,p[1]-school.y)
+   if(d<dist){best=schoolPlace(school);dist=d}
+  }
+  return best
+ }
+ const pedestrianSlots=new WeakMap()
+ const pathSlots=l=>{
+  if(!pedestrianSlots.has(l)){
+   const n=Math.min(12,Math.ceil(l.len/65)),slots=[]
+   for(let i=0;i<n;i++){const f=(i+.5)/n;slots.push({f,kind:schoolNear(along(l,l.len*f)),extra:false})}
+   // Extra school slots only on mapped pedestrian routes near the buildings.
+   for(let i=0;i<Math.min(24,Math.ceil(l.len/12));i++){
+    const f=(i+.5)/Math.min(24,Math.ceil(l.len/12)),kind=schoolNear(along(l,l.len*f))
+    if(kind)slots.push({f,kind,extra:true})
+   }
+   pedestrianSlots.set(l,slots)
+  }
+  return pedestrianSlots.get(l)
+ }
  const graphAt=(p,r,accessible)=>{
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
   if(!graphs.has(key)){
@@ -369,13 +393,18 @@ export function animate(M){
   const s=M.z,parkedDraws=[]
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
   if(stamp!==parkingStamp){parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)}
-  const pedestrianRate=dailyCurve(activity.hour,[[0,.03],[4,.03],[6,.18],[8,.65],[12,.8],[16,1],[19,.6],[22,.13],[24,.03]])
+  const generalRate=pedestrianActivity(activity).rate
+  const allowed=(key,kind,extra,profile)=>{
+   const p=pedestrianActivity(activity,kind)
+   if(profile?.type==='child'&&(activity.hour<6||activity.hour>=21))return false
+   return stableRoll(key,'daily-pedestrian')<(extra?p.rush:p.rate)
+  }
   if(s>.65){
-   const occupied=visibleParking.filter(p=>parkingOccupancy(p,activity.hour,activity.weekend)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
+   const occupied=visibleParking.filter(p=>parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
    for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined})})
   }
-  parkedDraws.push(...winter(time))
-  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
+  parkedDraws.push(...winter(time,activity))
+  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
   if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null)
   else {
    const draws=parkedDraws.slice()
@@ -391,10 +420,10 @@ export function animate(M){
     queue(bear.p,()=>{c.save();M.clipStatic?.(u,v,u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
    }
   }
-  let budget=2
-  const get=(key,l,i,speed,fraction)=>{
-   if(stableRoll(key,'daily-pedestrian')>=pedestrianRate)return
+  let budget=generalRate>.65?4:2
+  const get=(key,l,i,speed,fraction,kind=null,extra=false)=>{
    let a=agents.get(key)
+   if(!allowed(key,kind,extra,a?.profile))return
    if(a){
     if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
     return
@@ -403,23 +432,36 @@ export function animate(M){
    const anchor=along(l,l.len*fraction).slice(0,2)
    if(!inside(anchor,walkBounds))return
    budget--
-   const profile=pedestrianProfile(i,l.k!=='steps'),r=walkerRadius(profile),graph=graphAt(anchor,r,profile.type==='stroller'||profile.type==='cane')
+   let profile=pedestrianProfile(i,l.k!=='steps')
+   const rush=schoolRush(activity,kind)
+   if(kind&&rush>0&&stableRoll(key,'school-child')<pedestrianActivity(activity,kind).childChance)
+    profile={...profile,type:'child',height:kind==='preschool'?.58:.76,speed:.88,bag:kind!=='preschool'}
+   if(profile.type==='child'&&(activity.hour<6||activity.hour>=21))return
+   const r=walkerRadius(profile),graph=graphAt(anchor,r,profile.type==='stroller'||profile.type==='cane')
    const ids=graph.sources.get(l)||[]
    let node=-1,dd=Infinity
    for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd&&!clearance.inRoad(n.p)){dd=d;node=id}}
    if(node<0){agents.set(key,null);return}
    const roll=random(i*13421+991)
    if(roll()<.55){let best=35;for(const id of graph.doorNodes){const p=graph.nodes[id].p,d=Math.hypot(p[0]-anchor[0],p[1]-anchor[1]);if(d<best){best=d;node=id}}}
-   a={i,profile,r,speed:speed*profile.speed,graph,node,p:graph.nodes[node].p.slice(),heading:[1,0],roll,recent:[],wait:0,dwell:0,minDistance:l.id<=-70000&&l.id>-70100?12:24,seen:time}
+   a={key,i,profile,r,speed:speed*profile.speed,graph,node,p:graph.nodes[node].p.slice(),heading:[1,0],roll,recent:[],wait:0,dwell:0,minDistance:l.id<=-70000&&l.id>-70100?12:24,seen:time,schoolKind:kind,extra}
+   if(kind&&rush>.2){
+    const arriving=kind==='arts'?activity.hour<16:activity.hour<9
+    a.goalBias=n=>schoolNodeKind(n)===kind?(arriving?12:-12):!arriving&&n.entrance?4:0
+   }
    if(!planTrip(a)){agents.set(key,null);return}
    agents.set(key,a);wanted.add(a)
   }
   for(const [j,l] of festiveWalks.entries())if(intersects(walkBounds,l.b))for(let i=0;i<2;i++)get('square'+j+':'+i,l,67+j*11+i*7,.75+(i+j)%3*.16,(i+.5)/2)
-  for(const l of foot){const n=Math.min(12,Math.ceil(l.len/65));for(let i=0;i<n;i++)get('path'+l.id+':'+l.pts[0].join(',')+':'+i,l,l.id+i*5,1.02+i%4*.11,(i+.5)/n)}
+  for(const l of foot){for(const [i,slot] of pathSlots(l).entries())get('path'+l.id+':'+l.pts[0].join(',')+':'+i,l,l.id+i*5,1.02+i%4*.11,slot.f,slot.kind,slot.extra)}
   // An agent can continue along other streets after leaving its spawn path.
   for(const [key,a] of agents){
    if(!a)continue
-   if(stableRoll(key,'daily-pedestrian')>=pedestrianRate){a.active=false;continue}
+   if(!allowed(key,a.schoolKind,a.extra,a.profile)){a.active=false;continue}
+   if(a.schoolKind){
+    const rush=schoolRush(activity,a.schoolKind),arriving=a.schoolKind==='arts'?activity.hour<16:activity.hour<9
+    a.goalBias=rush>.2?n=>schoolNodeKind(n)===a.schoolKind?(arriving?12:-12):!arriving&&n.entrance?4:0:undefined
+   }
    if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
    else if(time-a.seen>150)agents.delete(key)
   }

@@ -1,8 +1,9 @@
 // Illustrative daily activity, in local Prague time, not measured occupancy.
-const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'})
+import {schoolDay} from './school-calendar.js'
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23'})
 export function activityTime(epochMinute=Math.floor(Date.now()/60000),mode='auto'){
  const p=Object.fromEntries(clock.formatToParts(new Date(epochMinute*60000)).map(x=>[x.type,x.value]))
- return {hour:({den:12,vecer:18,noc:2})[mode]??(+p.hour+ +p.minute/60),weekend:['Sat','Sun'].includes(p.weekday)}
+ return {...schoolDay(p.year+'-'+p.month+'-'+p.day),hour:({den:12,vecer:18,noc:2})[mode]??(+p.hour+ +p.minute/60)}
 }
 export function dailyCurve(hour,points){
  const h=((hour%24)+24)%24
@@ -38,7 +39,8 @@ export function pickNightWindows(id,keys){
 export function litWindow(id,kind,edge,column,level,activity,light,nightSet){
  const h=activity.hour,key=edge+':'+column+':'+level
  if(kind==='apartments'&&deepNight(h))return !!nightSet?.has(key)
- const rate=windowRate(kind,h,activity.weekend,level)
+ const closed=activity.holiday||activity.weekend||!!activity.vacation&&['school','primary','arts'].includes(kind)
+ const rate=windowRate(kind,h,closed,level)
  return stableRoll(id,key,'window')<rate*(light<.1?.18:Math.min(1,.32+light))
 }
 const curves={
@@ -61,4 +63,28 @@ export function parkingRate(kind,hour,weekend=false){
   if(kind==='retail'&&hour>=8&&hour<15)rate=Math.min(.98,rate+.13)
  }
  return rate
+}
+
+export function schoolRush(activity,kind='school'){
+ const {hour:h,schoolOpen,preschoolOpen,vacation}=activity
+ if(kind==='preschool'){
+  if(!preschoolOpen)return 0
+  return dailyCurve(h,[[0,0],[6,0],[6.5,.65],[7.5,1],[8.5,.08],[11,.02],[12,.55],[13,.12],[14,.35],[15,1],[16,.95],[17,0],[24,0]])*(vacation?.35:1)
+ }
+ if(!schoolOpen)return 0
+ if(kind==='arts')return dailyCurve(h,[[0,0],[12,0],[13,.35],[15,1],[17,.85],[19,0],[24,0]])
+ return dailyCurve(h,[[0,0],[6.25,0],[7,.65],[7.75,1],[8.25,.04],[11.3,.04],[12,.65],[13,1],[14.5,.9],[15.5,.65],[16.5,.15],[17.5,0],[24,0]])
+}
+export function pedestrianActivity(activity,kind=null){
+ const h=activity.hour,off=activity.weekend||activity.holiday
+ const general=dailyCurve(h,off?[[0,.015],[6,.015],[8,.17],[10,.65],[12,.78],[16,.95],[19,.5],[22,.08],[24,.015]]:[[0,.015],[4,.015],[5.5,.18],[6.5,.72],[7.5,1],[9,.53],[12,.65],[14,.88],[16,1],[18,.7],[20,.35],[22,.08],[24,.015]])
+ const rush=kind?schoolRush(activity,kind):0
+ return {rate:Math.min(1,general+ rush*.75),rush,extra:Math.ceil(rush*5),childChance:kind==='preschool'?.45:.76}
+}
+export function playActivity(activity){
+ const h=activity.hour
+ // Outdoor children's games never run at night or during morning school rush.
+ if(h<8||h>=18)return 0
+ if(activity.schoolOpen)return dailyCurve(h,[[0,0],[12,0],[13,.2],[14,.65],[15,1],[16.5,.75],[17.5,.1],[18,0],[24,0]])
+ return dailyCurve(h,[[0,0],[8,0],[9,.4],[10,.9],[12,.7],[14,1],[16.5,.85],[17.5,.1],[18,0],[24,0]])
 }
