@@ -1,8 +1,8 @@
 # Vánoční Letovice
 
-Verze 1.7.95
+Verze 1.8.9
 
-Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
+Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
 V patičce zelená tečka u GPS znamená, že mapa přijímá aktuální polohy ze sítě IDS JMK. Červená značí čekání na data, výpadek nebo poslední hlášení starší než 90 sekund. Klepnutím na GPS se otevře přehled spojů včetně času měření a informace o případné simulaci.
 

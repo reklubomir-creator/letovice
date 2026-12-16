@@ -58,22 +58,24 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
  let fix=null,centered=false,state='off',following=true,mode='walk',last=null,candidate=null,count=0
  const messages={pending:'Čekám na povolení a zjištění polohy…',outside:'Tvoje poloha je mimo oblast mapy.',denied:'Přístup k poloze byl zamítnut. Povol ho v nastavení prohlížeče.',unsupported:'Poloha není dostupná. Otevři mapu přes HTTPS v podporovaném prohlížeči.',unavailable:'Poloha se zatím nepodařila zjistit. Zkus se přesunout na místo s lepším signálem.',off:'Sledování polohy vypnuto.'}
  function draw(){
-  if(!fix?.inside||state!=='active'){marker.hidden=true;return}
+  if(!fix?.inside||state!=='active')return
   const [x,y]=M.screen(...fix.xy)
-  if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>M.w||y<0||y>M.h){marker.hidden=true;return}
+  if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>M.w||y<0||y>M.h){if(!marker.hidden)marker.hidden=true;return}
   marker.style.left=x+'px';marker.style.top=y+'px'
-  marker.hidden=false
+  if(marker.hidden)marker.hidden=false
  }
  function onState(next){
-  const previous=state;state=next
+  if(next===state)return
+  state=next
   button.dataset.state=next
   const running=['pending','active','outside','unavailable'].includes(next)
   button.setAttribute('aria-pressed',String(running))
   button.title=next==='active'?(following?'Vypnout sledování polohy':'Znovu sledovat polohu'):running?'Vypnout zjišťování polohy':'Moje poloha'
   button.setAttribute('aria-label',button.title)
   if(next!=='active'){fix=null;marker.hidden=true;M.update()}
-  if(next!==previous&&messages[next])notify(messages[next])
+  if(messages[next])notify(messages[next])
  }
+ const flyToFix=M.fly.bind(M)
  const tracker=locationWatch(globalThis.navigator?.geolocation,next=>{
   const proposed=movementMode(mode,next,last)
   if(proposed!==mode){if(candidate===proposed)count++;else{candidate=proposed;count=1}if(count>=3){mode=proposed;count=0}}else{candidate=null;count=0}
@@ -82,18 +84,30 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
   const accuracy=next.accuracy===null?'přesnost neznámá':'± '+next.accuracy+' m'
   marker.dataset.mode=mode
   label.textContent='Já · '+({walk:'pěšky',bike:'kolo?',vehicle:'vozidlo?'})[mode]+' · '+accuracy
-  marker.setAttribute('aria-label','Moje poloha, '+accuracy)
-  if(following&&(!centered||next.accuracy===null||next.accuracy<=35)){const first=!centered;centered=true;if(first)close();M.fly(...next.xy,first?Math.max(6,M.z):M.z)}
+  marker.setAttribute('aria-label',label.textContent)
+  if(following&&(!centered||next.accuracy===null||next.accuracy<=35)){const first=!centered;centered=true;if(first)close();flyToFix(...next.xy,first?Math.max(6,M.z):M.z)}
   M.update()
  },onState)
  // Draw after the actual displayed camera pose, including rotation preview.
  const oldMove=M.onMove
- M.onMove=(...args)=>{oldMove(...args);if(tracker.active&&following){following=false;button.dataset.follow='paused';button.title='Znovu sledovat polohu';button.setAttribute('aria-label',button.title)}}
+ function pauseCamera(){
+  if(!tracker.active||!following)return
+  following=false
+  button.dataset.follow='paused'
+  button.title='Znovu sledovat polohu'
+  button.setAttribute('aria-label',button.title)
+ }
+ M.onMove=(...args)=>{oldMove(...args);pauseCamera()}
+ // Selecting a search result, shortcut or service explicitly changes the destination.
+ M.fly=(...args)=>{pauseCamera();return flyToFix(...args)}
  const oldDraw=M.onDraw,oldEffect=M.effect
  M.onDraw=(...args)=>{oldDraw(...args);draw()}
- M.effect=(...args)=>{oldEffect(...args);draw()}
+ M.effect=(time,dt,changed,now)=>{
+  oldEffect(time,dt,changed,now)
+  if(changed)draw()
+ }
  button.onclick=()=>{
-  if(tracker.active){if(!following){following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)M.fly(...fix.xy,M.z);return}tracker.stop();return}
+  if(tracker.active){if(!following){following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)flyToFix(...fix.xy,M.z);return}tracker.stop();return}
   centered=false;following=true;mode='walk';last=null;candidate=null;count=0;button.dataset.follow='active'
   if(!globalThis.isSecureContext){onState('unsupported');return}
   tracker.start()

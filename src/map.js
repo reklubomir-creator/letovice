@@ -243,7 +243,13 @@ export function createMap(raw,config,ready,fail){
   try{
    worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'})
    worker.onmessage=e=>done(e.data);worker.onerror=fallback
-   worker.postMessage({init:raw})
+   // The search index, place registry and live transport metadata stay on the main thread.
+   const {city,sq,reg,local,forest,buildingAttributes}=raw
+   const attributes=buildingAttributes&&{
+    schema:buildingAttributes.schema,buildings:buildingAttributes.buildings,
+    streetObjects:buildingAttributes.streetObjects,transport:{levels:buildingAttributes.transport?.levels}
+   }
+   worker.postMessage({init:{city,sq,reg,local,forest,buildingAttributes:attributes}})
   }catch{fallback()}
  }else fallback()
  function redraw(now){

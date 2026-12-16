@@ -535,7 +535,7 @@ function bind(M){
   para('GPS pohyb autobusů a vlaků je plynule vyrovnáván s osmivteřinovým odstupem. Nová měření již běžně nepřemisťují vozidla skokem; zpoždění spoje je nadále převzaté přímo z hlášení IDS JMK.')
   para('Kompas byl odstraněn a vlastní poloha má už jen ikonu. Otáčení zůstává dostupné gesty a v nastavení.')
   para('V nastavení lze přesunout ovládání vlevo nebo vpravo a zvolit světlý, tmavý či systémový vzhled. Volby se ukládají do prohlížeče; denní doba města zůstává samostatná.')
-  para('Ikona vlastní polohy zobrazí po povolení přístupu modrého panáčka na tvé skutečné poloze a průběžně ji aktualizuje. Dalším klepnutím sledování vypneš. Souřadnice se z této funkce nikam neodesílají ani neukládají. Přesnost závisí na zařízení; při sdílení mapového odkazu se sdílí zobrazené místo.')
+  para('Tlačítko vlastní polohy po povolení přístupu sleduje tvůj pohyb. Značka podle rychlosti odhaduje chůzi, kolo nebo vozidlo. Posunutí mapy či výběr jiného místa pozastaví kameru. Klepnutím sledování obnovíš, při aktivním sledování ho klepnutím vypneš. Souřadnice se z této funkce nikam neodesílají ani neukládají. Přesnost závisí na zařízení; při sdílení mapového odkazu se sdílí zobrazené místo.')
   para('Nad jízdním řádem je nejbližší zastávka s plánovaným a odhadovaným časem příjezdu nebo odjezdu. Přehled se aktualizuje při přechodu na další čas; pokud není hlášení, odhad se nevymýšlí.')
   para('U čísla verze najdeš GPS. Zelená tečka znamená příjem aktuálních poloh IDS JMK, červená čekání nebo výpadek. Klepnutím otevřeš spoje.')
   para('Vyber spoj nebo označník zastávky. Uvidíš jízdní řád celé trasy a při dostupném hlášení i odhad se zpožděním. Upravili jsme stanoviště na nádraží, Nádražní 6 a průjezdy kolem staveb.')
