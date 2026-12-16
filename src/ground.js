@@ -1,5 +1,6 @@
 import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
+import {pitchMarkings} from './pitch-markings.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
@@ -174,15 +175,21 @@ export function ground(a,data,trees){
    c.restore()
   }
   if(z.id===47198367){drawTyrsova(a,z);continue}
-  if(court&&z.rings[0].length>=4&&s>.6){
-   let A=z.rings[0].map(proj),[x,y]=proj([(z.b[0]+z.b[2])/2,(z.b[1]+z.b[3])/2])
-   poly(A,'#ffffff00',P.bright,1)
-   if(A.length===4){
-    let [u,v,p,q]=A
-    if(Math.hypot(u[0]-v[0],u[1]-v[1])<Math.hypot(v[0]-p[0],v[1]-p[1]))[u,v,p,q]=[v,p,q,u]
-    line([[(u[0]+v[0])/2,(u[1]+v[1])/2],[(p[0]+q[0])/2,(p[1]+q[1])/2]],P.bright,1)
+  if(court&&s>.6){
+   const marks=pitchMarkings(k,z.rings[0])
+   if(marks){
+    // Preserve the actual polygon boundary, including irregular school courts.
+    c.save();c.beginPath()
+    for(const ring of z.rings){
+     ring.forEach((p,i)=>{const [x,y]=proj(p);if(i)c.lineTo(x,y);else c.moveTo(x,y)})
+     c.closePath()
+    }
+    c.clip('evenodd')
+    const chalk=Math.max(.6,s*.13)
+    line(marks.halfway.map(proj),P.bright,chalk)
+    if(marks.circle)line(marks.circle.map(proj),P.bright,chalk)
+    c.restore()
    }
-   if(k==='football'){c.beginPath();c.ellipse(x,y,8*s,4.6*s,0,0,6.284);c.strokeStyle=P.bright;c.lineWidth=Math.max(.6,s*.13);c.stroke()}
   }
  }
  const burial=data.zones.find(z=>z.id===47198373)

@@ -1,3 +1,7 @@
+## 1.7.86 — Stabilní čáry sportovišť
+
+- Půlicí čáry obecných hřišť a tenisových kurtů se odvozují ze skutečné delší osy v mapových metrech; středový kruh fotbalových hřišť se promítá stejnou kamerou. Atletické ovály bez umělé půlicí čáry; speciální fotbalové hřiště na Tyršově zachováno.
+
 ## 1.7.85 — Vyhýbání chodců
 
 - Průběžná pravostranná chůze, plynulé míjení v rámci šířky chodníku, kontrola překážek a ustupování v úzkých průchodech. Krátké zastávky mimo skutečné cíle místo dlouhého blokování uzlů pěší sítě.
