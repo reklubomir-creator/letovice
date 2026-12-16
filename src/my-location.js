@@ -3,10 +3,10 @@ import {geo,inside} from './geo.js'
 // Same accessible region as the map camera. Never clamp a GPS fix to its edge.
 export const locationBounds=[-5630,-7540,5300,3800]
 export function locationFix(position){
- const {longitude,latitude,accuracy}=position?.coords||{}
+ const {longitude,latitude,accuracy,speed}=position?.coords||{}
  if(!Number.isFinite(longitude)||!Number.isFinite(latitude)||Math.abs(longitude)>180||Math.abs(latitude)>90)return null
  const xy=geo([longitude,latitude])
- return {xy,inside:inside(xy,locationBounds),accuracy:Number.isFinite(accuracy)&&accuracy>=0?Math.ceil(accuracy):null}
+ return {xy,inside:inside(xy,locationBounds),accuracy:Number.isFinite(accuracy)&&accuracy>=0?Math.ceil(accuracy):null,speed:Number.isFinite(speed)&&speed>=0?speed:null,time:Number.isFinite(position.timestamp)?position.timestamp:Date.now()}
 }
 export function locationWatch(geolocation,onFix,onState){
  let active=false,watch=null,generation=0
@@ -37,8 +37,25 @@ export function locationWatch(geolocation,onFix,onState){
  }
  return {start,stop,get active(){return active}}
 }
+export function movementMode(previous,fix,last){
+ if(fix.accuracy===null||fix.accuracy>35)return previous
+ let speed=fix.speed
+ if(speed===null&&last){
+  const dt=(fix.time-last.time)/1000
+  if(dt>=1&&dt<=30&&last.accuracy!==null&&last.accuracy<=35){
+   const distance=Math.hypot(fix.xy[0]-last.xy[0],fix.xy[1]-last.xy[1])
+   if(distance>Math.max(fix.accuracy,last.accuracy))speed=distance/dt
+  }
+ }
+ if(speed===null)return previous
+ if(speed>=7)return 'vehicle'
+ if(previous==='vehicle'&&speed>=3)return previous
+ if(speed>=3)return 'bike'
+ if(speed>=0.7)return 'walk'
+ return previous
+}
 export function bindMyLocation(M,{button,marker,label,notify,close}){
- let fix=null,centered=false,state='off'
+ let fix=null,centered=false,state='off',following=true,mode='walk',last=null,candidate=null,count=0
  const messages={pending:'Čekám na povolení a zjištění polohy…',outside:'Tvoje poloha je mimo oblast mapy.',denied:'Přístup k poloze byl zamítnut. Povol ho v nastavení prohlížeče.',unsupported:'Poloha není dostupná. Otevři mapu přes HTTPS v podporovaném prohlížeči.',unavailable:'Poloha se zatím nepodařila zjistit. Zkus se přesunout na místo s lepším signálem.',off:'Sledování polohy vypnuto.'}
  function draw(){
   if(!fix?.inside||state!=='active'){marker.hidden=true;return}
@@ -52,27 +69,32 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
   button.dataset.state=next
   const running=['pending','active','outside','unavailable'].includes(next)
   button.setAttribute('aria-pressed',String(running))
-  button.title=next==='active'?'Vypnout sledování polohy':running?'Vypnout zjišťování polohy':'Moje poloha'
+  button.title=next==='active'?(following?'Vypnout sledování polohy':'Znovu sledovat polohu'):running?'Vypnout zjišťování polohy':'Moje poloha'
   button.setAttribute('aria-label',button.title)
   if(next!=='active'){fix=null;marker.hidden=true;M.update()}
   if(next!==previous&&messages[next])notify(messages[next])
  }
  const tracker=locationWatch(globalThis.navigator?.geolocation,next=>{
-  fix=next
+  const proposed=movementMode(mode,next,last)
+  if(proposed!==mode){if(candidate===proposed)count++;else{candidate=proposed;count=1}if(count>=3){mode=proposed;count=0}}else{candidate=null;count=0}
+  last=next;fix=next
   if(!next.inside)return
   const accuracy=next.accuracy===null?'přesnost neznámá':'± '+next.accuracy+' m'
-  label.textContent='Já · '+accuracy
+  marker.dataset.mode=mode
+  label.textContent='Já · '+({walk:'pěšky',bike:'kolo?',vehicle:'vozidlo?'})[mode]+' · '+accuracy
   marker.setAttribute('aria-label','Moje poloha, '+accuracy)
-  if(!centered){centered=true;marker.hidden=true;close();M.fly(...next.xy,Math.max(6,M.z))}
+  if(following&&(!centered||next.accuracy===null||next.accuracy<=35)){const first=!centered;centered=true;if(first)close();M.fly(...next.xy,first?Math.max(6,M.z):M.z)}
   M.update()
  },onState)
  // Draw after the actual displayed camera pose, including rotation preview.
+ const oldMove=M.onMove
+ M.onMove=(...args)=>{oldMove(...args);if(tracker.active&&following){following=false;button.dataset.follow='paused';button.title='Znovu sledovat polohu';button.setAttribute('aria-label',button.title)}}
  const oldDraw=M.onDraw,oldEffect=M.effect
  M.onDraw=(...args)=>{oldDraw(...args);draw()}
  M.effect=(...args)=>{oldEffect(...args);draw()}
  button.onclick=()=>{
-  if(tracker.active){tracker.stop();return}
-  centered=false
+  if(tracker.active){if(!following){following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)M.fly(...fix.xy,M.z);return}tracker.stop();return}
+  centered=false;following=true;mode='walk';last=null;candidate=null;count=0;button.dataset.follow='active'
   if(!globalThis.isSecureContext){onState('unsupported');return}
   tracker.start()
  }
