@@ -21,7 +21,8 @@ export const read=async(name,onload)=>{
 }
 export async function load(onload){
  const [city,sq,reg,local,forest,index]=await Promise.all(['city.json','square.json','relief.bin','valley.bin','trees.bin','search.json'].map(n=>read(n,onload)))
- return {city,sq,reg,local,forest,index}
+ const buildingAttributes=await read('building-attributes.json',()=>{}).catch(()=>({schema:1,source:'unavailable',buildings:{}}))
+ return {city,sq,reg,local,forest,index,buildingAttributes}
 }
 export function createMap(raw,config,ready,fail){
  const city=document.querySelector('#city'),fx=document.querySelector('#weather')
@@ -31,6 +32,7 @@ export function createMap(raw,config,ready,fail){
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
   update(){dirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
+ M.osmBuildingInfo={source:raw.buildingAttributes?.source||'unavailable',count:Object.keys(raw.buildingAttributes?.buildings||{}).length}
  data.transport=transportDetails(data.lines,data.props,data.buildings,data.zones)
  const forest=new Int16Array(raw.forest.slice(0))
  data.forestPoints=[]
