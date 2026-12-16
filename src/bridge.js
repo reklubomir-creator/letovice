@@ -3,7 +3,7 @@
 export const spans=[266546731,273610421]
 export const roadId=133610016
 const cx=-215.15,cy=-55.925,cos=.9834,sin=.1817
-const halfWidth=4.65,halfSpan=6.3,deck=4.45
+const halfWidth=4.65,halfSpan=6.3,deck=4.45,approach=73
 export const cross=(x,y)=>(x-cx)*cos+(y-cy)*sin
 const longitudinal=(x,y)=>(y-cy)*cos-(x-cx)*sin
 export function railLift(x,y){
@@ -30,8 +30,8 @@ export function viaduct(a){
  for(const sign of [-1,1]){
   const y=b*sign
   // Continue the retaining wall down the approach, leaving the opening clear.
-  for(let j=0;j<20;j+=2){
-   const A=y+j*sign,B=y+(j+2)*sign
+  for(let j=0;j<approach-b;j+=2){
+   const A=y+j*sign,B=sign*Math.min(approach,b+j+2)
    poly([p(w,A,0),p(w,B,0),p(w,B,railLift(...local(w,B))),p(w,A,railLift(...local(w,A)))],P.edge)
   }
   poly([p(w,y,0),p(w,y+sign*2,0),p(w,y+sign*2,deck),p(w,y,deck)],P.stone,P.ink,.18*s)
@@ -39,16 +39,11 @@ export function viaduct(a){
  }
  poly(band(w,b,3.35,deck),P.wall,P.ink,.2*s)
  line([p(w,-b,3.48),p(w,b,3.48)],P.dark,.3*s)
- const bed=(u,v)=>p(u,v,railLift(...local(u,v)))
- const strip=(u)=>edge(p,u)
+ // The common railway renderer draws the rails and sleepers over this deck.
+ // Only the actual bridge opening has a separate flat deck; approaches use
+ // the aligned track bed, avoiding a long rectangular slab against houses.
+ const strip=(u)=>Array.from({length:9},(_,i)=>p(u,b*(i/4-1),deck))
  poly([...strip(-w),...strip(w).reverse()],P.stone,P.edge,.12*s)
- for(let u of [-2,2]){
-  for(let j=-26;j<=26;j+=.8)line([bed(u-1.28,j),bed(u+1.28,j)],P.bark,.34*s)
-  for(let x of [u-.72,u+.72]){
-   line(strip(x),P.ink,.31*s)
-   line(strip(x).map(([X,Y])=>[X,Y-.1*s]),P.shade,.12*s)
-  }
- }
  for(const u of [-w,w]){
   for(let j=-6;j<=6;j+=1.5)line([p(u,j,deck),p(u,j,deck+1)],P.ink,.13*s)
   line([p(u,-b,deck+1),p(u,b,deck+1)],P.ink,.27*s)
