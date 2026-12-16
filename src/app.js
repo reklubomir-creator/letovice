@@ -438,6 +438,12 @@ function bind(M){
   if(b.provider)element('small',body,'Zdroj: '+b.provider)
   element('small',body,'Stažení zdrojového výřezu: '+date(b.checkedAt))
   element('small',body,'Datum databáze OSM: '+date(b.datasetTime))
+  const traffic=M.osmTrafficInfo
+  if(traffic){
+   element('h3',body,'Dopravní pravidla OSM')
+   element('p',body,traffic.roads+' silničních cest · '+traffic.restrictions+' podporovaných zákazů odbočení · '+traffic.railways+' kolejových cest · '+traffic.switches+' mapovaných výhybek')
+   element('small',body,'Společné výhybky na animovaných hlavních kolejích: '+traffic.shared+'. Vedlejší koleje zatím nejsou přidělovány bez ověřené průjezdné trasy.')
+  }
   element('h3',body,'Železniční návěstidla')
   element('p',body,source(r,{osm:'OpenStreetMap přes Overpass',local:'Publikovaný výřez OSM',cache:'Uložená data OSM v prohlížeči',loading:'Načítání',unavailable:'Zdroj nedostupný'})+' · '+(r.count??0)+' modelů')
   if(r.provider)element('small',body,'Zdroj: '+r.provider)
@@ -457,6 +463,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Doprava: simulované automobily respektují jednoznačně přiřazené zákazy odbočení, jednosměrky, přístup a číselné rychlostní limity OSM. Vlaky zohledňují mapované rychlosti a společné výhybky; skutečné GPS polohy a ruční geometrie zůstávají zachovány.')
   element('button',panel,'Zdroje a stav dat OSM','row').onclick=()=>navigate(osmInfo)
   para('Budovy: dostupné výšky, podlaží, podporované tvary střech a vchody z OSM. Ruční modely mají přednost. Chybějící údaje nezakládají nové odhady.')
   const osm=M.osmBuildingInfo
