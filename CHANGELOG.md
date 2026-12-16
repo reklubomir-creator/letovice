@@ -1,3 +1,8 @@
+## 1.8.6 — Zavěšené vánoční osvětlení
+
+- Řetězy mezi lampami na Masarykově náměstí mají pevné úchyty v mapě, průvěs a vlastní hloubku pro vykreslení dopravy. Spojené lampy zůstávají stejné při otáčení i posunu pohledu. Návrhová světlá výška je přibližně 5,55 m, skutečná výška nebyla změřena.
+- Světla na fasádách zůstávají v souřadnicích fasády.
+
 ## 1.8.5 — Nábřeží Svitavy a krmení kachen
 
 - Fotograficky odvozené pobytové stupně se samostatným jemnějším schodištěm, zábradlím a večerními světly. Dva návštěvníci přicházejí z náměstí, sedají a animovaně házejí krmení; reaguje část stávajícího hejna. Scéna pouze přes den. Geometrie orientační; komunikace a mosty beze změny.
