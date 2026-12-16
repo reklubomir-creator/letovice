@@ -445,7 +445,7 @@ function bind(M){
   element('small',body,'Datum databáze OSM: '+date(r.datasetTime))
   element('p',body,'Návěsti jsou simulované. OSM není živé sledování vozidel.')
   element('h3',body,'Význam indikátoru')
-  element('p',body,'Zelená: oba rozšířené zdroje dostupné. Oranžová: částečná dostupnost, uložená data nebo načítání. Červená: rozšířené zdroje nedostupné; základní mapa zůstává funkční.')
+  element('p',body,'Zelená: oba rozšířené zdroje dostupné. Oranžová: částečná dostupnost, starší výřez (více než 14 dní), uložená data návěstidel nebo načítání. Červená: rozšířené zdroje nedostupné; základní mapa zůstává funkční.')
   const link=element('a',body,'© Přispěvatelé OpenStreetMap · ODbL 1.0');link.href='https://www.openstreetmap.org/copyright';link.target='_blank';link.rel='noopener noreferrer'
  }
  function osmInfo(){
