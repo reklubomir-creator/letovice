@@ -1,3 +1,9 @@
+## 1.7.94 — Budovy, střechy a vchody
+
+- Vykreslování využívá dostupné OSM výšky a podlaží, ploché a podporované sedlové či valbové střechy a mapované vstupy. Celková výška zahrnuje střechu. Neznámé nebo nepodporované tvary zachovávají dosavadní geometrii.
+- Známé individuální modely, ruční korekce paneláků a garáží mají přednost. Data se připravují jednou při sestavení; klient nenačítá celý OSM výřez. Při nedostupnosti zdroje zůstává dosavadní mapa funkční.
+- Vstupy využívají vazbu uzlu na půdorys a toleranci zjednodušení; bez potvrzené vazby se poloha nemění.
+
 ## 1.7.93 — Rozšíření importu atributů OSM
 
 - Samostatný import `tools/osm_attributes.py` uchovává atributy budov, vchodů, silnic, železnice, parkování, chodníků, provozoven, mobiliáře, energetiky, turistiky, vodstva a výstavby; rozlišuje ID uzlů, cest a relací a zachovává jejich vazby.
