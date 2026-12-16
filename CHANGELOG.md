@@ -1,3 +1,7 @@
+## 1.7.84 — Pevné štíty radnice a ZUŠ
+
+- Štíty s nápisem a hodinami jsou ukotveny k původním severním průčelím; zohledňují zkrácení perspektivy a překrytí střechou. Vlajky a věnec radnice zůstávají na stejném průčelí.
+
 ## 1.7.83 — Geometrie školy a plynulost mapy
 
 - Oprava téměř zdvojeného úzkého výběžku půdorysu ZŠ Komenského; průchod a vstup zachovány.

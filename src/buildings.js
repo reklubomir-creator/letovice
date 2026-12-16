@@ -757,7 +757,7 @@ function facade(a,b,f){
    }
    c.restore()
   }
-  if(kind==='town'&&len>24){
+  if(kind==='town'&&f.j===civicFrontEdge(b.id)&&len>24){
    for(let side of [-1,1]){
     let X=x+side*s*6
     line([[X,-h*.46],[X+side*1.33*s,-h*.82]],P.ink,s*.13)
@@ -774,7 +774,7 @@ function facade(a,b,f){
     if(kind==='station')clock(a,L*.2,-hw,1.1*s)
    }
   }
-  if((kind==='town'||kind==='monastery'||kind==='castle')&&len>16&&f.gate==null)wreath(a,x,-hw*1.07,1.05*s)
+  if(((kind==='town'&&f.j===civicFrontEdge(b.id))||kind==='monastery'||kind==='castle')&&len>16&&f.gate==null)wreath(a,x,-hw*1.07,1.05*s)
  }
  c.restore()
 }
@@ -903,6 +903,40 @@ function chapelGable(a,b){
    line([v(.18,H+.02,.34),v(.82,H+.02,.34)],trim,.24*s)
   })
  }
+}
+// Fixed OSM footprint edges: north frontage of the town hall and the
+// north frontage of the arts school facing Masarykovo namesti.
+export function civicFrontEdge(id){
+ return id===113989407?1:id===113988539?8:-1
+}
+export function civicGableFrame(b,s){
+ const j=civicFrontEdge(b.id)
+ const f=j<0?null:b.faces.find(f=>f.j===j)
+ if(!f||f.len<=0)return null
+ const dx=(f.B[0]-f.A[0])/(f.len*s),dy=(f.B[1]-f.A[1])/(f.len*s)
+ if(dx<=.012)return null
+ const [x,y]=xy(f.A,f.B,.5)
+ return {x,y:y-b.H*s*UP,dx,dy}
+}
+function civicGable(a,b){
+ const {s,c,poly,line,box,P,zbuf}=a
+ if(s<=.78)return null
+ const f=civicGableFrame(b,s)
+ if(!f)return null
+ const shape=[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]
+ const zh=(b.base-329)*RELIEF*s+b.H*s*UP
+ const vs=shape.map(([u,v])=>[f.x+u*s*f.dx,f.y+u*s*f.dy+v*s,zh-v*s])
+ const key=zbuf?.face(b.id,vs)
+ return ()=>a.paint(key,()=>{
+  c.save();c.transform(f.dx,f.dy,0,1,f.x,f.y)
+  poly(shape.map(([u,v])=>[u*s,v*s]),b.color,P.ink,.23*s)
+  line([[-4.8*s,-1.2*s],[0,-3.15*s],[4.8*s,-1.2*s]],P.bright,.43*s)
+  if(b.kind==='town'){
+   box(-.5*s,-2.36*s,s,s,'#d7a540')
+   c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
+  }else clock(a,0,-1.4*s,1.2*s)
+  c.restore()
+ })
 }
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
@@ -1033,20 +1067,7 @@ function drawRoof(a,b){
    }
   }
  }
- if(s>.78&&(kind==='town'||kind==='arts')){
-  const f=b.faces.find(f=>f.len>24&&f.B[0]-f.A[0]>11*s&&Math.abs(f.A[1]-f.B[1])<s*16)
-  if(f){
-   let [x,y]=xy(f.A,f.B,.5);y-=H*s*UP
-   const m=(f.B[1]-f.A[1])/(f.B[0]-f.A[0])
-   c.save();c.transform(1,m,0,1,x,y)
-   poly([[-4.8*s,0],[-4.8*s,-1.2*s],[0,-3.15*s],[4.8*s,-1.2*s],[4.8*s,0]],b.color,P.ink,.23*s)
-   line([[-5*s,-1.2*s],[0,-3.25*s],[5*s,-1.2*s]],P.bright,.43*s)
-   if(kind==='town'){
-    box(-.5*s,-2.36*s,s,s,'#d7a540');c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
-   }else clock(a,0,-1.4*s,1.2*s)
-   c.restore()
-  }
- }
+
 }
 // Historic covered stairway. The axis follows OSM 283440818, with an
 // inclined roof and floor sampled from the terrain, not house storeys.
@@ -1203,7 +1224,7 @@ export function buildings(a,city){
   surfaces(a,b)
   const canopy=kind==='primary'?schoolCanopy(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
-  const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):null
+  const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
