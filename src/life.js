@@ -15,6 +15,7 @@ import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
 import {activityTime,pedestrianActivity,schoolRush,stableRoll} from './day-rhythm.js'
 import {schoolPlace,schoolNodeKind} from './school-calendar.js'
+import {schoolPatrolActive,schoolPatrolLayout} from './school-patrol.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -65,6 +66,16 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  if(profile.hat!==0){oval(0,9.42,1.15,.66,col);line(-1,9.15,1,9.15,ink,.27);if(profile.hat===3)oval(0,10.05,.32,.32,'#dcd5c6')}
  else oval(-side*.18,9.32,1.05,.45,'#655046')
  line(-1.05,7.8,1.05,7.8,profile.hat%2?'#ded3bf':'#8c4c48',.42)
+ if(profile.police){
+  // Dark uniform, peaked cap and reflective high-visibility vest.
+  b(-1.1,7.7,2.2,2.8,'#d7e83c')
+  b(-1.1,6.65,2.2,.36,'#e6edf2')
+  b(-1.1,5.75,2.2,.36,'#e6edf2')
+  b(-.53,7.4,1.06,.5,'#24344d')
+  oval(0,9.65,1.25,.48,'#18273c')
+  b(-1.25,9.45,2.5,.23,'#18273c')
+  b(-.23,9.65,.46,.3,'#e5e9ec')
+ }
  if(stroller){
   // The pram follows the path heading, including when the walker turns back.
   const at=(u,v,h)=>point(u,v,h)
@@ -319,6 +330,8 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
+ const patrol=schoolPatrolLayout(data,parked,clearance)
+ let patrolOn=false
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -392,7 +405,11 @@ export function animate(M){
  function move(time,dt){
   const s=M.z,parkedDraws=[]
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
-  if(stamp!==parkingStamp){parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)}
+  if(stamp!==parkingStamp){
+   parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)
+   // The patrol follows actual local time, not the manual lighting preview.
+   patrolOn=schoolPatrolActive(Math.floor(Date.now()/60000))
+  }
   const generalRate=pedestrianActivity(activity).rate
   const allowed=(key,kind,extra,profile)=>{
    const p=pedestrianActivity(activity,kind)
@@ -400,8 +417,18 @@ export function animate(M){
    return stableRoll(key,'daily-pedestrian')<(extra?p.rush:p.rate)
   }
   if(s>.65){
-   const occupied=visibleParking.filter(p=>parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
-   for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined})})
+   const occupied=visibleParking.filter(p=>patrolOn&&p===patrol.car||parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
+   for(const p of occupied){
+    const police=patrolOn&&p===patrol.car
+    parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:police?'police':p.heavy?'semi':undefined,active:false})})
+   }
+  }
+  if(patrolOn&&s>=1.38)for(const [i,o] of patrol.officers.entries()){
+   if(!inside(o.p,walkBounds))continue
+   const [u,v]=M.screen(...o.p),[a,b]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
+   const length=Math.hypot(a-u,b-v)||1
+   const profile={...pedestrianProfile(820+i,false,true),type:'adult',police:true,coat:'#26364b',trousers:'#233149',height:1.04,hat:2,bag:false}
+   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,true,[(a-u)/length,(b-v)/length],profile)})
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]

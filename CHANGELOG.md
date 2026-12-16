@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.74 · 16. 12. 2026
+
+- Modelovaná ranní policejní hlídka u přechodu ZŠ Komenského ve školní dny 7:30–8:00 místního času, mimo svátky a prázdniny.
+- Policisté ve zvýrazněné uniformě stojí mimo vozovku; služební automobil bez majáků obsazuje existující vhodné parkovací stání bez zdvojení vozidla.
+- Hlídka není údajem o skutečném nasazení policie. Čas je nezávislý na ručním režimu osvětlení.
+
 ## 1.7.73 · 16. 12. 2026
 
 - Školní kalendář MŠMT pro okres Blansko 2026/27 a 2027/28, víkendy, české svátky včetně pohyblivých Velikonoc.
