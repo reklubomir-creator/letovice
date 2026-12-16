@@ -1,3 +1,7 @@
+## 1.7.77 – Kaštan u Bártovy a Albína Krejčího
+
+- Dominantní vzrostlý kaštan v cípu křižovatky, schodiště s kovovým zábradlím a návazné pěší spojení podle dodaných fotografií. Poloha a rozměry jsou orientační.
+
 ## 1.7.76 – Parkování policie u služebny
 
 - Ilustrativní auta Policie ČR stojí přímo před průčelím služebny vedle radnice, nikoli na veřejném parkovišti naproti.
