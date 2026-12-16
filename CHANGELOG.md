@@ -1,3 +1,7 @@
+## 1.7.90 — Překrývání budov a železničního viaduktu
+
+- Vyvýšené kolejové lože u Masarykova náměstí a jeho nájezdů se účastní stejného hloubkového výpočtu jako budovy. Půdorysy domů, geometrie kolejí a jejich vzhled zůstávají zachovány. Regresní test osmi úhlů kamery.
+
 ## 1.7.89 — Chodci u ZŠ Komenského
 
 - Pěší cíle školy používají pouze skutečný hlavní vchod; odstraněny automatické vstupy ve fasádách s okny. Bezpečný odstup od všech stěn včetně vnějšího okraje, výjimka pouze pro skutečný průchozí tunýlek.

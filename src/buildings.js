@@ -1245,6 +1245,7 @@ export function buildings(a,city){
    }
   })
  }
+ a.registerRailDepth?.()
  a.zbuf?.finish()
  if(s<.5)return
  for(const {posts,roof} of city.terminalShelters||[]){

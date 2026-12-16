@@ -3,6 +3,7 @@ import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {pitchMarkings} from './pitch-markings.js'
 import {flowTracks,rippleSites} from './water-life.js'
 import {forestStart} from './performance.js'
+import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
@@ -492,6 +493,13 @@ export function ground(a,data,trees){
    line(ps,P.ink,Math.max(.45,.23*s))
    if(s>1.3)line(ps.map(([x,y])=>[x,y-.08*s]),P.shade,.10*s)
   }
+ }
+ // These opaque raised track surfaces share the building depth buffer.
+ // Their colour is already painted above; masking only building pixels
+ // behind them preserves the original sleepers, rails and ballast.
+ a.registerRailDepth=()=>{
+  if(!a.zbuf)return
+  for(const l of dry)if(l.k==='rail')for(const face of railDepthFaces(l,a))a.zbuf.face(0,face)
  }
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
