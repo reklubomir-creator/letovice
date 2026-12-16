@@ -42,3 +42,10 @@ Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola arch
 - Výchozí main f50062ca91e6b0171c517d64f1ed37b0a27077bd obsahuje GPS i předchozí vyhledávací opravy. Běh #282 úspěšný. Veřejná stránka na GitHub Pages vrátila HTTP 200 s odkazy verze 1.8.8 a třemi GPS ikonami.
 - Produkční workflow reaguje na push pouze do main. Práce pokračuje v work/letovice-1.8.9. Uložena pouze tato evidence. Plán revize 2.1, str. 2, 5–6.
 - Další krok: testy a build se skutečným výřezem OSM, interaktivní zkouška kamery a GPS v publikované aplikaci, kontrola zbývajícího UI. Následuje měření výkonu před změnou.
+
+### Výsledek přejímky 1.8.8 (16. 12. 2026)
+
+- Produkce f50062c, [Actions #282](https://github.com/reklubomir-creator/letovice/actions/runs/49847498407). Všechny 237 testy prošly, sestavení v režimu CI s úplným publikovaným výřezem OSM z 15. 12. uspělo. Porovnáno s GitHub Pages po bajtech: index.html, app.js, style.css, worker.js, map.js, my-location.js a data/1.8.8/square.json – vše shodné.
+- Interaktivně na veřejné adrese, Chromium 159, 1280×800 a dotykový profil 390×844. Simulované polohy přes geolokační rozhraní prohlížeče: všechny tři ikony jednotlivě viditelné, kamera centrovala i po změně polohy, ruční posun ji pozastavil, tlačítko obnovilo, opuštění oblasti skrylo značku, návrat a vypnutí fungovaly. Jde o simulaci pohybu, fyzický iPhone a terénní jízda neověřeny.
+- Na obou profilech: panel OSM, spoje, informace, příspěvek, vnořený návrat a hledání šipkou nahoru → detail Nádražní 255/30. Žádné vodorovné přetečení testovaných panelů ani nezachycená JS výjimka. Při kontrole byl u 3 spojů pouze plán bez přiřazené GPS. Živý údaj zpoždění na vozidle nebyl při této zkoušce k dispozici. Jednotkové testy ověřily výpočet otevíracích dob, výjimek a expirace.
+- Další krok 1.8.9: srovnávací měření před/po, delší provoz, pracovní vlákno, snímky a dokumentace zálohy.
