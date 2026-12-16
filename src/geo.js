@@ -99,12 +99,16 @@ export const removedBytexIds=[113988768,113990187,113989522,113989552]
 export const nadrazniParkingId=-20408
 // User-confirmed parking beside the planted island; approximate local metres.
 export const squareParkingId=-170304
-export const squareParkingRow=[[-159.5,-32.75],[-143.25,-29.9]]
+export const squareParkingRow=[[-159.5,-33.35],[-143.25,-30.5]]
+export const squareParkingRoadId=1168439642
+export const squareParkingStep=2.85
 export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
 export const squareParkingRing=(()=>{
  const [a,b]=squareParkingRow,c=Math.cos(squareParkingAngle),s=Math.sin(squareParkingAngle)
  const p=(q,u,v)=>[q[0]+u*c-v*s,q[1]+u*s+v*c]
- return [p(a,-2.65,-1.45),p(b,2.65,-1.45),p(b,2.65,1.45),p(a,-2.65,1.45)]
+ const count=Math.floor(Math.hypot(b[0]-a[0],b[1]-a[1])/squareParkingStep)
+ const end=p(a,count*squareParkingStep,0),half=squareParkingStep/2
+ return [p(a,-half,-2.65),p(end,half,-2.65),p(end,half,2.65),p(a,-half,2.65)]
 })()
 export const bytexGroundId=-13705
 // Parking rows interpreted from the supplied aerial photos (30 July 2024).
@@ -224,7 +228,7 @@ export function cityData(city,sq){
  // Small parking lot between no. 8 and the next building to the south; set back from the road.
  const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
- zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),parallelRow:squareParkingRow})
+ zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),parallelRow:squareParkingRow,crossRow:true})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   // ZŠ Komenského: the mapped outer ring ends with a 0.5 m-wide,
@@ -370,10 +374,13 @@ export function cityData(city,sq){
  for(const [n,x,y] of terminalStands)props.push(['bus_stop',x,y,0,n])
  if(zones.some(z=>z.id===69728111)){
   for(const [n,x,y] of stands)props.push(['bus_stop',x,y,0,n])
-  const bay=lines.find(l=>l.id===1168439642)
+  const bay=lines.find(l=>l.id===squareParkingRoadId)
   if(bay){
    const pts=[[-191.1,-43.8],[-187,-39],[-184,-36.72],[-136,-18.24],[-131,-18.8],[-123.7,-19.3]]
-   Object.assign(bay,distancePath(pts),{w:5.8,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],[-133.6,-12.4],[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
+   // Locally confirmed: one traffic lane, from railway bridge towards Svitava.
+   const detail=[...(bay.detail||[])]
+   detail[0]='1';detail[4]=1
+   Object.assign(bay,distancePath(pts),{detail,w:4.5,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],[-133.6,-12.4],[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
   }
  }
  return {buildings,zones,lines,square,props,tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
