@@ -97,6 +97,15 @@ export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,re
 // Local corrections to the historical OSM snapshot (December 2026).
 export const removedBytexIds=[113988768,113990187,113989522,113989552]
 export const nadrazniParkingId=-20408
+// User-confirmed parking beside the planted island; approximate local metres.
+export const squareParkingId=-170304
+export const squareParkingRow=[[-159.5,-32.75],[-143.25,-29.9]]
+export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
+export const squareParkingRing=(()=>{
+ const [a,b]=squareParkingRow,c=Math.cos(squareParkingAngle),s=Math.sin(squareParkingAngle)
+ const p=(q,u,v)=>[q[0]+u*c-v*s,q[1]+u*s+v*c]
+ return [p(a,-2.65,-1.45),p(b,2.65,-1.45),p(b,2.65,1.45),p(a,-2.65,1.45)]
+})()
 export const bytexGroundId=-13705
 // Parking rows interpreted from the supplied aerial photos (30 July 2024).
 // Endpoints are approximate local metres; separate rows preserve driveway gaps.
@@ -215,6 +224,7 @@ export function cityData(city,sq){
  // Small parking lot between no. 8 and the next building to the south; set back from the road.
  const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
+ zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),parallelRow:squareParkingRow})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   // ZŠ Komenského: the mapped outer ring ends with a 0.5 m-wide,

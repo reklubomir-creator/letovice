@@ -8,7 +8,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -463,6 +463,11 @@ export function ground(a,data,trees){
   area([[-174,-39.7],[-159,-39.1],[-135,-35.1],[-128.4,-32.8],[-131,-30.7],[-158.5,-35.4]],P.pave)
   if(s>1){
    line([[-178,-47.7],[-166,-47.8],[-150,-46.4],[-139,-42.9]].map(proj),P.bright,.15*s,[.6*s,.6*s])
+    const [A,B]=squareParkingRow,co=Math.cos(squareParkingAngle),si=Math.sin(squareParkingAngle)
+    const p=(u,v)=>proj([A[0]+u*co-v*si,A[1]+u*si+v*co])
+    const length=Math.hypot(B[0]-A[0],B[1]-A[1]),paint=mix(P.snow,'#ffffff',.4)
+    line([p(-2.65,1.32),p(length+2.65,1.32)],paint,Math.max(.5,.10*s))
+    for(let d=-2.65;d<=length+2.7;d+=5.5)line([p(d,-1.32),p(d,1.32)],paint,Math.max(.5,.10*s))
    for(let i=0;i<8;i++){
     const [x,y]=point(-153+i*2.85,-36.25+i*.49)
     ellipse(x,y,.76*s,.49*s,'#685645');ellipse(x,y-.22*s,.64*s,.41*s,P.spruce)

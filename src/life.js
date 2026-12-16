@@ -5,6 +5,7 @@ import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
 import {bearStep,drawBear} from './ice-bear.js'
+import {beetleLayout,beetleFrame,bearDaylight} from './christmas-beetle.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
@@ -143,7 +144,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#202833',white='#eaf2fe',paint=train||still?livery(run):null,hue=kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const dark='#202833',white='#eaf2fe',paint=train||still?livery(run):null,hue=kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
  const shades=vehiclePalette(hue)
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
@@ -284,6 +285,24 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    }
    for(let u=-L+.35;u<L*.28;u+=.42)line3([u,-.4,H+.12],[u,.4,H+.12],'#c7cbce',.09)
   }
+ }else if(model==='newbeetle'){
+  // New Beetle: rounded modern bumpers, domed cabin and pronounced wheel arches.
+  shape([[-L,W*.70,.39,H*.49],[-L*.85,W*.93,.34,H*.57],[-L*.56,W,.32,H*.62],[L*.53,W,.32,H*.61],[L*.85,W*.91,.34,H*.52],[L,W*.69,.39,H*.45]],hue,hue)
+  shape([[-L*.79,W*.67,H*.52,H*.59],[-L*.56,W*.77,H*.57,H*.83],[-L*.28,W*.79,H*.58,H*.98],[0,W*.78,H*.57,H],[L*.29,W*.77,H*.54,H*.94],[L*.54,W*.74,H*.51,H*.73],[L*.72,W*.66,H*.49,H*.54]],'#34495d',hue,true)
+  const near=p(0,W,0)[1]>p(0,-W,0)[1]?1:-1
+  for(const u of [-L*.57,L*.56]){
+   const arc=Array.from({length:9},(_,j)=>[u+Math.cos(Math.PI*j/8)*.40,near*W*1.003,.35+Math.sin(Math.PI*j/8)*.39])
+   for(let j=1;j<arc.length;j++)line3(arc[j-1],arc[j],shades.roof,.12)
+  }
+  line3([-.24,near*W*.795,H*.59],[-.24,near*W*.795,H*.96],hue,.12)
+  const colors=['#ff5055','#5df49c','#58a9ff','#fff09a'],phase=M.config.motion?Math.floor((extra.now??Date.now())/330):0
+  const bulbs=[[-L*.58,near*W*.79,H*.84],[-L*.28,near*W*.80,H*.99],[0,near*W*.79,H+.025],[L*.29,near*W*.78,H*.95],[L*.54,near*W*.75,H*.74],...[-.9,-.45,0,.45,.9].map(v=>[L*v,near*W*.98,H*.49])]
+  for(let j=0;j<bulbs.length;j++){
+   const [u,v,h]=bulbs[j];if(u<lo||u>hi)continue
+   const pt=p(u,v,h),col=colors[j%4],lit=(phase+j)%4!==0,R=clamp(z*.18,.7,2.5)
+   if(lit&&M.t>.3&&z>1)haze(c,...pt,R*2.7,col+'88')
+   rect(c,pt[0]-R/2,pt[1]-R/2,R,R,lit?col:'#756d45')
+  }
  }else if(model==='van'){
   block(-L,L*.29,W,.36,H,hue)
   shape([[L*.28,W,.34,H],[L*.57,W,.34,H*.91],[L*.93,W*.91,.42,H*.56],[L,W*.88,.42,1]],hue)
@@ -396,7 +415,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
- const policeFleet=policeFleetLayout(data,parked,clearance)
+ const policeFleet=policeFleetLayout(data,parked,clearance),beetle=beetleLayout(data,parked,policeFleet.reserved)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -486,7 +505,16 @@ export function animate(M){
   }
   const police=policeFleetFrame(policeFleet),movingPolice=[]
   if(s>.65){
-   const occupied=visibleParking.filter(p=>!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
+   const festive=beetleFrame(beetle)
+   const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
+   if(festive){
+    const extra={kind:'newbeetle',parked:!festive.moving,now:Date.now()}
+    if(festive.moving&&traffic)movingPolice.push({...festive,extra})
+    else {
+     const p=along(festive.path,festive.at).slice(0,2)
+     if(inside(p,walkBounds))parkedDraws.push({p,r:2.4,draw:()=>vehicle(M,festive.path,festive.at,1,1,false,false,false,null,false,extra)})
+    }
+   }
    for(const p of occupied){
     parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined,active:false})})
    }
@@ -520,7 +548,7 @@ export function animate(M){
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
-  if(activity.hour>=8&&activity.hour<20&&inside([-171,-24],walkBounds)){
+  if(bearDaylight(activity.hour,M.t)&&inside([-171,-24],walkBounds)){
    const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
    if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
     occupied.push(bear)

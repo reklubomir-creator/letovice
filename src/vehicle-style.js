@@ -21,7 +21,7 @@ export function vehicleCabProfile(L,W,H,train){
 const shapes={
  compact:[1.78,.86,1.44,-.92,-.61],sedan:[2.13,.94,1.43,-.66,-.32],
  wagon:[2.13,.96,1.54,-.95,-.80],suv:[2.10,.99,1.79,-.88,-.66],
- van:[2.13,.99,2.24,-.98,-.9]
+ van:[2.13,.99,2.24,-.98,-.9],newbeetle:[2.05,.865,1.50,-.83,-.43]
 }
 const series=['compact','sedan','wagon','suv','sedan','van','wagon','compact']
 export function bodyClass(seed,kind){

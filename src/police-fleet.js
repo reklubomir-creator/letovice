@@ -14,7 +14,7 @@ class Heap{
  push(x){let a=this.a,i=a.length;a.push(x);while(i){const p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}
  pop(){const a=this.a,r=a[0],x=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=x[0])break;a[i]=a[j];i=j}a[i]=x}return r}
 }
-function roadPlanner(data){
+export function roadPlanner(data){
  const nodes=[],ids=new Map(),edges=[]
  const add=p=>{const k=p.map(x=>Math.round(x*10)).join(':');if(!ids.has(k)){ids.set(k,nodes.length);nodes.push({p,next:[]})}return ids.get(k)}
  for(const l of data.lines){
