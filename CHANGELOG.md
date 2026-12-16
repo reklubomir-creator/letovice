@@ -1,3 +1,11 @@
+## 1.7.98 — Kontrola kolizí a optimalizace výkonu
+
+- Kontrola shody kamery s podkladem včetně svislého rozsahu; prostorový index výběru objektů při klepnutí místo procházení všech zásahových polygonů.
+- Užší projekční oblast hloubkového maskování vozidel (včetně světel), optimalizované výpočty maxim hloubkových dlaždic a opětovné využití identických výpočtů polohy v silničním kolizním řešiči.
+- Omezený krok dopravní simulace po záseku; odstranění prázdných buněk kolizního indexu. Chodci si při dlouhém blokování mohou zvolit kratší legální alternativu namísto opakování původního cíle.
+- Ukládání šířek textových popisků a diagnostika počtu vozidel, vlaků, chodců, pěších grafů a velikosti vykreslené plochy.
+- Ruční modely, zdrojové mapové údaje a vizuální detaily zachovány. Měření na reálném zařízení zůstává nutné pro potvrzení vlivu na FPS.
+
 ## 1.7.97 — Interaktivní provozovny
 
 - Katalog pojmenovaných provozoven a veřejně přístupných míst z publikovaného OSM výřezu. Vyhledávání podle názvu, druhu, značky a dostupné adresy.
