@@ -1,3 +1,7 @@
+## 1.7.104 — Nová místa a otevírací doba
+
+- Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.
+
 ## 1.7.103 — Kontrola provozoven a zdrojů
 
 - Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.

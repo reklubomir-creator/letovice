@@ -1,3 +1,4 @@
+import {opening} from './opening.js'
 import {register} from './place-register.js'
 import {formatHours,safeWebsite} from './osm-places.js'
 import {osmStatus} from './osm-status.js'
@@ -475,6 +476,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.")
   para("Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.")
   para("U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.")
   para("Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.")
@@ -548,8 +550,15 @@ function bind(M){
    })
   }
  }
+ function refreshHours(el){
+  const r=index.catalog.byId.get(el.dataset.opening)?.registry
+  const label=opening(r)?.label||'Stav pro dnešek není ověřený.'
+  if(el.textContent!==label)el.textContent=label
+ }
+ setInterval(()=>{const el=panel.querySelector('[data-opening]');if(el)refreshHours(el)},15000)
  function info(p,pin=false){
   if(!p)return
+  if(!p.related&&p.id&&!p.registry&&index.catalog.byId.has(p.id))p=index.catalog.byId.get(p.id)
   open('place',p.name,p.sub)
   clicked=p
   if(p.text)para(p.text)
@@ -574,6 +583,11 @@ function bind(M){
    small((rec.status==='confirmed'?'Potvrzeno podle zdroje':'Neověřeno · kontrola')+' · '+rec.checked.split('-').reverse().join('. '))
    if(rec.note)para(rec.note)
    if(rec.hours&&p.id!=='sberny-dvur')para(rec.hours)
+   if(rec.schedule){
+    const stamp=element('p',panel,'','poi-hours')
+    stamp.dataset.opening=rec.id;refreshHours(stamp)
+    small('Podle rozpisu pro Letovice. Mimořádné změny mohou chybět.')
+   }
    if(rec.contact)para(rec.contact)
    const links=new Set([rec.sources.name,...(rec.sources.support||[])])
    for(const url of links){
