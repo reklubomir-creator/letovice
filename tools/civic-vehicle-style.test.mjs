@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {civicLayout,civicWalkClear} from '../src/civic-cameo.js'
-import {distancePath,bounds} from '../src/geo.js'
+import {distancePath,bounds,squareAccessPaths,squareRoadJunction,squareAccessGap} from '../src/geo.js'
 import {walkingGraph} from '../src/pedestrian-trips.js'
 import {vehiclePalette,vehicleCabProfile} from '../src/vehicle-style.js'
 test('civic group leaves a passing corridor and enters pedestrian graph clearance',()=>{
@@ -34,4 +34,21 @@ test('original vehicle shading and cab geometry retain dimensions',()=>{
   const rows=vehicleCabProfile(8.7,1.54,3.7,train)
   assert.ok(rows.every((r,i)=>Math.abs(r[0])<=8.7&&r[1]<=1.54&&r[3]<=3.7&&(!i||r[0]>rows[i-1][0])))
  }
+})
+
+test('square service corridor branches to road 365 before the bridge and preserves small-bridge approach',()=>{
+ const data=prepareCity(JSON.parse(readFileSync('data/city.json')),JSON.parse(readFileSync('data/square.json')))
+ const [side,cross]=squareAccessPaths
+ const main=data.lines.find(l=>l.id===69728072)
+ const north=data.lines.find(l=>l.id===503949245)
+ const bridgeApproach=data.lines.find(l=>l.id===708040691)
+ const same=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<.001
+ assert.ok(north.pts.some(p=>same(p,side[0])))
+ assert.ok(bridgeApproach.pts.some(p=>same(p,side.at(-1))))
+ assert.ok(side.some(p=>same(p,cross[0])))
+ assert.ok(main.pts.some(p=>same(p,squareRoadJunction)))
+ assert.ok(same(cross.at(-1),squareRoadJunction))
+ assert.ok(!same(cross.at(-1),main.pts[0]))
+ assert.equal(data.lines.filter(l=>l.policeOnly&&[-180011,-180012].includes(l.id)).length,2)
+ for(const path of squareAccessPaths)for(const p of path)assert.ok(squareAccessGap(p)<.001)
 })
