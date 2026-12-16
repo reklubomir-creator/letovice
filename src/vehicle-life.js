@@ -75,7 +75,7 @@ export function parkedVehicles(data){
   const co=Math.cos(axis),si=Math.sin(axis),uv=ring.map(([x,y])=>[x*co+y*si,-x*si+y*co])
   const lo=Math.min(...uv.map(p=>p[0])),hi=Math.max(...uv.map(p=>p[0])),bot=Math.min(...uv.map(p=>p[1])),top=Math.max(...uv.map(p=>p[1]))
   const r=random(z.id),slots=[]
-  const addWorld=(x,y,a)=>{
+  const addWorld=(x,y,a,mapped=null)=>{
    const footprint=parkingFootprint(x,y,a)
    if(z.id===37345683&&footprint.some(([u,v])=>u<-140&&v>-52))return
    if(!footprint.every(p=>inZone(p,z)))return
@@ -85,6 +85,7 @@ export function parkedVehicles(data){
    if(all.some(v=>Math.hypot(v.x-x,v.y-y)<2.65))return
    const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
    const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
+   if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
    slots.push(car);all.push(car)
   }
   const add=(u,v,a)=>addWorld(u*co-v*si,u*si+v*co,a)
@@ -100,6 +101,25 @@ export function parkedVehicles(data){
   if(z.id===985142071){
    for(const [x,from,to] of stationParkingRows)for(let y=from;y<=to;y+=2.65)addWorld(x,y,0)
    continue
+  }
+  if(z.osmSpaces?.length){
+   for(const space of z.osmSpaces)addWorld(...space.p,space.angle,space)
+   if(slots.length)continue
+  }
+  if(z.osmOrientation==='parallel'){
+   const rows=width>=9?[bot+1.35,top-1.35]:[(bot+top)/2]
+   for(const v of rows)for(let u=lo+2.7;u<=hi-2.7;u+=5.5)add(u,v,axis)
+   continue
+  }
+  if(z.osmOrientation==='diagonal'&&width>=5.6){
+   const rows=width>=11?[bot+2.65,top-2.65]:[(bot+top)/2]
+   for(const v of rows)for(let u=lo+2.65;u<=hi-2.65;u+=3.8)add(u,v,axis+Math.PI/4)
+   if(slots.length)continue
+  }
+  if(z.osmOrientation==='perpendicular'&&width>=5.2){
+   const rows=width>=10.8?[bot+2.65,top-2.65]:[(bot+top)/2]
+   for(const v of rows)for(let u=lo+1.4;u<=hi-1.4;u+=2.8)add(u,v,axis+Math.PI/2)
+   if(slots.length)continue
   }
   if(z.rowParking){for(let u=lo+1.4;u<=hi-1.35;u+=2.8)add(u,(bot+top)/2,axis+Math.PI/2)}
   else if(width<5.4){for(let u=lo+2.7;u<=hi-2.7;u+=5.5)add(u,(bot+top)/2,axis)}
