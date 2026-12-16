@@ -78,6 +78,11 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
   if(profile.crossed){line(-1.22,6.65,.85,5.75,col,.8);line(1.22,6.55,-.84,5.85,col,.8);line(-.35,6.2,.35,6.05,skin,.42)}
   if(profile.glasses){line(-.95,8.95,-.14,8.95,ink,.43);line(.14,8.95,.95,8.95,ink,.43);line(-.14,9.03,.14,9.03,ink,.19)}
  }
+ if(profile.talking){
+  const wave=Math.sin(time*3+seed)*.55
+  line(side*1.1,6.6,side*(2.15+wave),5.9+wave,col,.9)
+  oval(side*(2.15+wave),5.9+wave,.28,.3,skin)
+ }
  if(profile.police){
   // Dark uniform, peaked cap and reflective high-visibility vest.
   b(-1.1,7.7,2.2,2.8,'#d7e83c')
@@ -526,7 +531,7 @@ export function animate(M){
  ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
  const network=[...roads.walk,...festiveWalks]
  const civicHome=civicLayout(clearance,network),civicRoute=civicStroll(civicHome,clearance)
- let civicClock=0,civic=civicFrame(civicHome,civicRoute,0)
+ let civicClock=0,civic=civicFrame(civicHome,civicRoute,0),civicTalk=null,civicCooldown=12
  const walkSafe=(p,r)=>clearance.safe(p,r)&&civicWalkClear(p,r,civic)
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
  const schools=destinations.filter(schoolPlace)
@@ -637,16 +642,33 @@ export function animate(M){
   }
   // Fictional group stroll, pausing for passing pedestrians and vehicles.
   if(s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
+   const delta=config.motion?Math.min(.1,Math.max(0,dt)):0
+   const eligible=a=>a?.active&&!a.finished&&a.profile.type==='adult'&&a.dwell<=0&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!clearance.inRoad(a.p)
+   if(civicTalk){
+    civicTalk.left-=delta
+    if(civicTalk.left<=0||!eligible(civicTalk.agent)||!roomFor(civicTalk.agent.p,civicTalk.agent.r,parkedDraws)){
+     civicTalk=null;civicCooldown=16+Math.random()*18
+    }
+   }else if(delta>0){
+    civicCooldown-=delta
+    if(civicCooldown<=0){
+     const candidates=[...agents.values()].filter(a=>eligible(a)&&civic.some(o=>Math.hypot(o.p[0]-a.p[0],o.p[1]-a.p[1])<3.2)&&roomFor(a.p,a.r,civic)&&roomFor(a.p,a.r,parkedDraws))
+     if(candidates.length)civicTalk={agent:candidates[Math.floor(Math.random()*candidates.length)],left:5+Math.random()*5}
+     else civicCooldown=2
+    }
+   }
    const nearby=[...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished).map(a=>({p:a.p,r:a.r}))]
    const nextClock=civicClock+(config.motion?Math.min(.1,Math.max(0,dt)):0),next=civicFrame(civicHome,civicRoute,nextClock)
    const clear=next.every(o=>roomFor(o.p,o.r,nearby))
-   if(clear){civicClock=nextClock;civic=next}
+   if(clear&&!civicTalk){civicClock=nextClock;civic=next}
    for(const [i,o] of civic.entries()){
     if(!inside(o.p,walkBounds))continue
-    const [u,v]=M.screen(...o.p),[a,b]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1]),length=Math.hypot(a-u,b-v)||1
-    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,910+i,time,!clear||!config.motion||!o.walking,[(a-u)/length,(b-v)/length],{...o.profile,crossed:!o.walking&&o.profile.crossed})})
+    const target=civicTalk?.agent.p||[o.p[0]+o.heading[0],o.p[1]+o.heading[1]]
+    const [u,v]=M.screen(...o.p),[a,b]=M.screen(...target),length=Math.hypot(a-u,b-v)||1
+    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,910+i,time,!!civicTalk||!clear||!config.motion||!o.walking,[(a-u)/length,(b-v)/length],{...o.profile,talking:!!civicTalk&&config.motion&&(i===Math.floor(time/2)%3),crossed:!civicTalk&&!o.walking&&o.profile.crossed})})
    }
   }
+  else if(civicTalk){civicTalk=null;civicCooldown=12}
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
   if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null,movingPolice)
@@ -721,6 +743,8 @@ export function animate(M){
   if(config.motion&&dt>0)for(const a of active){
    // Preserve the exact collision checks and opposing-walker lookahead.
    const exiting=!clearTrack(a.p,a.r)
+   if(civicTalk?.agent===a&&!exiting){index.put(a);continue}
+   if(civicTalk?.agent===a){civicTalk=null;civicCooldown=12}
    advanceTrip(a,dt,index.nearby(a.p,Math.max(3.2,a.r+1),a),
     (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&walkSafe(p,r))
    index.put(a)
@@ -731,9 +755,10 @@ export function animate(M){
    const [u,v]=M.screen(...a.p)
    if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
    if(u<0||u>M.w||v<0||v>M.h+26)continue
-   const B=M.screen(a.p[0]+a.heading[0],a.p[1]+a.heading[1]),L=Math.hypot(B[0]-u,B[1]-v)||1
+   const talking=civicTalk?.agent===a, target=talking?civic[1].p:[a.p[0]+a.heading[0],a.p[1]+a.heading[1]]
+   const B=M.screen(...target),L=Math.hypot(B[0]-u,B[1]-v)||1
    const heading=[(B[0]-u)/L,(B[1]-v)/L]
-   queue(a.p,()=>person(M,u,v,a.i,time,!config.motion||a.dwell>0||a.wait>0||a.finished,heading,a.profile))
+   queue(a.p,()=>person(M,u,v,a.i,time,talking||!config.motion||a.dwell>0||a.wait>0||a.finished,heading,talking?{...a.profile,talking:config.motion&&Math.floor(time/2)%2===0}:a.profile))
   }
   }
  }
