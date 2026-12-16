@@ -6,7 +6,8 @@ import {flowTracks,rippleSites} from './water-life.js'
 import {forestStart} from './performance.js'
 import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
-import {railLift,viaduct,otherDecks,spans,roadId} from './bridge.js'
+import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
+import {railPoint} from './rail.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
@@ -261,7 +262,10 @@ export function ground(a,data,trees){
  }
  yardGround(a)
  const lines=data.lines.filter(near).map(l=>{
-  if(l.profile)return {...l,path:l.profile.map(p=>point(...p,329))}
+  if(l.k==='rail'){
+   const n=Math.max(1,Math.ceil(l.len/(s>1?2:6)))
+   return {...l,path:Array.from({length:n+1},(_,i)=>point(...railPoint(l,l.len*i/n,0,cam.height),329))}
+  }
   let pts=[]
   const project=(x,y)=>point(x,y,l.k==='rail'?railLift(x,y):0)
   for(let i=1;i<l.pts.length;i++){
@@ -274,6 +278,7 @@ export function ground(a,data,trees){
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
+  if(l.k==='rail')return point(...railPoint(l,dist,side,cam.height),329)
   let [x,y,dx,dy]=along(l,dist)
   if(l.profile){
    const t=clamp(dist/l.len,0,1)*(l.profile.length-1),i=Math.min(l.profile.length-2,Math.floor(t)),f=t-i
@@ -485,6 +490,20 @@ export function ground(a,data,trees){
  for(const l of dry.filter(l=>l.k==='rail')){
   const samples=Math.max(2,Math.ceil(l.len/(s>1.3?2:6))+1)
   const side=offset=>Array.from({length:samples},(_,i)=>at(l,l.len*i/(samples-1),offset))
+  // Repaint opaque approach ballast after the bridge faces. In this area
+  // use the actual projected width, not a screen-space thick stroke.
+  const n=Math.max(1,Math.ceil(l.len/1.5))
+  let run=[]
+  const bed=()=>{if(run.length>1){
+   const ring=half=>[...run.map(d=>at(l,d,-half)),...run.slice().reverse().map(d=>at(l,d,half))]
+   poly(ring((l.w||3)/2+.45),P.edge);poly(ring((l.w||3)/2),P.stone)
+  }run=[]}
+  for(let i=0;i<=n;i++){
+   const d=l.len*i/n,[x,y]=along(l,d)
+   if(stationBlend(x,y)>.001)run.push(d)
+   else bed()
+  }
+  bed()
   if(s>1.3){
    for(let d=.4;d<l.len;d+=.8){
     const p=at(l,d)
