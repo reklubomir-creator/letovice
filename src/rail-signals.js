@@ -57,30 +57,21 @@ export function signalAspect(s,trains){
  if(blocked||!approaching)return 'red'
  return caution&&s.yellow?'yellow':'green'
 }
-export function loadRailSignals(tracks,update){
- const set=(elements,source,meta={})=>update(parseSignals(elements,tracks),source,meta)
- let cached
- try{cached=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(cached?.elements)){set(cached.elements,'cache',{provider:cached.provider,checkedAt:cached.time,datasetTime:cached.datasetTime});if(Date.now()-cached.time<7*day)return}}catch{}
- const points=tracks.flatMap(t=>t.pts.map(wgs))
- if(!points.length){update([],'unavailable');return}
- const lons=points.map(p=>p[0]),lats=points.map(p=>p[1])
- const bbox=[Math.min(...lats)-.002,Math.min(...lons)-.002,Math.max(...lats)+.002,Math.max(...lons)+.002].map(x=>x.toFixed(5)).join(',')
- const query='[out:json][timeout:20];node["railway"="signal"]('+bbox+')->.s;way(bn.s)["railway"="rail"];out geom;.s out body;'
- ;(async()=>{
-  for(const url of endpoints){
-   try{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000)
-    let data
-    try{const r=await fetch(url+'?data='+encodeURIComponent(query),{signal:controller.signal});if(!r.ok)throw Error(r.status);data=await r.json()}finally{clearTimeout(timer)}
-    if(!Array.isArray(data.elements)||data.remark)continue
-    const meta={provider:url,checkedAt:Date.now(),datasetTime:data.osm3s?.timestamp_osm_base||null}
-    set(data.elements,'osm',meta)
-    try{localStorage.setItem(key,JSON.stringify({time:meta.checkedAt,provider:url,datasetTime:meta.datasetTime,elements:data.elements}))}catch{}
-    return
-   }catch{}
+export function loadRailSignals(tracks,update,extract){
+ if(Array.isArray(extract?.elements)){
+  const {elements,...meta}=extract
+  update(parseSignals(elements,tracks),'local',meta)
+  return
+ }
+ // No requests from every visitor: retain any previous successful browser cache.
+ try{
+  const cached=JSON.parse(localStorage.getItem(key)||'null')
+  if(Array.isArray(cached?.elements)){
+   update(parseSignals(cached.elements,tracks),'cache',{provider:cached.provider,checkedAt:cached.time,datasetTime:cached.datasetTime})
+   return
   }
-  if(!Array.isArray(cached?.elements))update([],'unavailable')
- })()
+ }catch{}
+ update([],'unavailable')
 }
 export function drawRailSignal(M,s,aspect){
  const {c}=M,z=railLift(s.x,s.y),p=M.screen(s.x,s.y,z),top=M.screen(s.x,s.y,z+s.height)
