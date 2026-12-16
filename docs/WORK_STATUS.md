@@ -23,3 +23,5 @@ V auditním nástroji potvrzen rozdíl proti produkci. Chyběly zpracované atri
 Audit os odhalil tři stejné kandidáty jako historický výstup. Patří škole a Fortně. Přidána kontrola nominální poloviční šířky cest, která umí zachytit přesah okraje i bez průniku osy. Následuje opakované měření a vizuální vyhodnocení.
 
 Výsledky zapsány do docs/AUDIT-1.8.7.md, celkem 104 vykreslení, 3 průniky pěších os, 374 kandidátů nominálních okrajů. Změněny package.json a CHANGELOG.md. Další krok: testy a sestavení vydání 1.8.7.
+
+Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola archivu. Následuje ověření Actions a bytové shody veřejného vydání.
