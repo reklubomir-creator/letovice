@@ -1,6 +1,7 @@
 import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
+import {buildAttributes} from './osm-building-data.mjs'
 const {version}=JSON.parse(readFileSync('package.json'))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
@@ -21,6 +22,7 @@ for(const x of dataFiles){
  writeFileSync('dist/data/'+x,buf)
  if(buf.length>50000)writeFileSync('dist/data/'+x+'.gz',gzipSync(buf,{level:9}))
 }
+await buildAttributes()
 // Publish restored original data under an unambiguous release path.
 mkdirSync('dist/data/'+version,{recursive:true})
 for(const x of readdirSync('dist/data',{withFileTypes:true}).filter(x=>x.isFile()))cpSync('dist/data/'+x.name,'dist/data/'+version+'/'+x.name)
