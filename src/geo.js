@@ -116,6 +116,21 @@ export const estateParkingRows=[
  [[826.2,292.5],[794,294.9]],
  [[766.6,300.5],[751.8,302]]
 ]
+// User-confirmed daytime parking between Nádražní and the station tracks.
+// Approximate rows in the spaces between the mapped service-road axes;
+// keep the through lanes and platforms free.
+export const stationForecourtRows=[
+ [[-236.8,-1151],[-241.5,-1178]],
+ [[-244.2,-1185],[-246.8,-1195]],
+ [[-244.4,-1143],[-249.6,-1175]]
+]
+export const stationForecourtId=i=>-170410-i
+function stationForecourtZone([a,b],i){
+ const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
+ const p=(u,v)=>[a[0]+u*dx-v*dy,a[1]+u*dy+v*dx]
+ const ring=[p(-2.6,-1.45),p(len+2.6,-1.45),p(len+2.6,1.45),p(-2.6,1.45)]
+ return {id:stationForecourtId(i),k:'parking',rings:[ring],b:bounds(ring),stationParking:true,stationForecourt:true,parallelRow:[a,b]}
+}
 export const estateParkingId=i=>-170200-i
 function estateParkingZone([a,b],i){
  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
@@ -188,7 +203,7 @@ export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones)if([282549820,708044390].includes(z.id))z.noAutoParking=true
- zones.push(...estateParkingRows.map(estateParkingZone))
+ zones.push(...estateParkingRows.map(estateParkingZone),...stationForecourtRows.map(stationForecourtZone))
  // Reuse the former footprints as clickable cleared ground; keep ELIM and the street-side businesses.
  for(const [id,, ,r] of city.buildings)if(removedBytexIds.includes(id)){
   const rings=r.map(coords);zones.push({id:bytexGroundId,k:'cleared',rings,b:bounds(rings[0])})
