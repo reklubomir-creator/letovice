@@ -116,7 +116,17 @@ export function planTrip(a,blocked=-1){
  const trip=chooseTrip(a.graph,a.node,a.recent,a.roll,blocked,a.minDistance,a.goalBias)
  if(!trip)return false
  a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
- a.wait=0;a.dwell=0;return true
+ a.wait=0;a.dwell=0;a.avoidSide=0;return true
+}
+// If the preferred long trip is blocked, try a short legal alternative.
+ // Do not teleport an agent back onto a graph node or into an obstacle.
+export function recoverTrip(a,blocked){
+ if(planTrip(a,blocked))return true
+ const trip=chooseTrip(a.graph,a.node,[],a.roll,blocked,1,a.goalBias)
+ if(!trip)return false
+ a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
+ a.wait=0;a.dwell=0;a.avoidSide=0
+ return true
 }
 // Follow a continuous right-hand lane in world coordinates (y points south).
 // Never snap back onto the centreline at every graph sample.
@@ -164,7 +174,7 @@ export function advanceTrip(a,dt,others,safe){
  const target=[n.p[0]-ey*lane,n.p[1]+ex*lane]
  if(dist(a.p,target)<1e-6){reach();return}
  if(move(target)){
-  a.wait=0
+  a.wait=0;a.avoidSide=0
   if(dist(a.p,target)<1e-6)reach()
   return
  }
@@ -172,11 +182,11 @@ export function advanceTrip(a,dt,others,safe){
  // for every pedestrian, regardless of seed or viewing angle.
  if(edge>.001&&limit>.025){
   const off=(a.p[0]-last.p[0])*(-ey)+(a.p[1]-last.p[1])*ex
-  for(const side of [1,-1]){
+  for(const side of a.avoidSide?[a.avoidSide,-a.avoidSide]:[1,-1]){
    const d=Math.min(step,side>0?limit-off:limit+off)
    if(d<=.005)continue
    const q=[a.p[0]-ey*side*d,a.p[1]+ex*side*d]
-   if(clear(q)){a.p=q;a.heading=[ex,ey];a.wait=0;return}
+   if(clear(q)&&(!a.avoidSide||side===a.avoidSide)){a.p=q;a.heading=[ex,ey];a.avoidSide=side;a.wait=(a.wait||0)+dt;if(a.wait>12)recoverTrip(a,id);return}
   }
  }
  // In a genuinely single-file corridor one walker yields consistently.
@@ -201,6 +211,6 @@ export function advanceTrip(a,dt,others,safe){
  // A slow person ahead is not a reason to continually replan a trip.
  if(a.wait>12){
   const old=a.trip
-  if(!planTrip(a,id)){a.trip=old;a.wait=0}
+  if(!recoverTrip(a,id)){a.trip=old;a.wait=0;a.avoidSide=0}
  }
 }
