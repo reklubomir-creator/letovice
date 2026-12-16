@@ -1,4 +1,5 @@
 import {clearDepthTiles} from './depth.js'
+import {animationDue,animationInterval} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -194,6 +195,7 @@ export function createMap(raw,config,ready,fail){
   building=false;busy.style.display='none'
   const {w,h,s,q,t,u,v}=res.spec
   if(res.spec.preview){
+   previewCost=previewCost?previewCost*.7+res.ms*.3:res.ms
    // A gesture frame has its own complete camera pose. Project moving objects
    // through the same pose and keep the latest touch target for the next job.
    if(shifting&&res.spec.future===!!config.future&&M.w===res.spec.width&&M.h===res.spec.height){
@@ -258,7 +260,7 @@ export function createMap(raw,config,ready,fail){
    // baked view: walls remain vertical even at intermediate bearings.
    M.waiting=true
    if(!building&&!backup?.loading){
-    const scale=ratio*Math.min(.87,940/Math.max(w,h))
+    const scale=ratio*Math.min(.87,940/Math.max(w,h))*clamp(Math.sqrt(65/Math.max(65,previewCost)),.68,1)
     const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future,clockMinute,activityMode}
     if(!lastPreview||['q','u','v','s','w','h','t','future','clockMinute','activityMode'].some(k=>lastPreview[k]!==spec[k])){
      lastPreview=spec;building=true
@@ -289,7 +291,9 @@ export function createMap(raw,config,ready,fail){
   }else if(need&&!building&&!shifting)dirty=true
  }
  let seconds=0,lastDraw=0,lastPreview=null,clockMinuteSeen=Math.floor(Date.now()/60000)
- let effectCost=0,drawInterval=16
+ let effectCost=0,drawInterval=1000/60,frameSpacing=0,previewCost=0
+ M.performanceStats=()=>({renderMs:M.renderMs??null,animationMs:Math.round(effectCost*10)/10,fps:config.motion&&frameSpacing>0?Math.round(1000/frameSpacing):null,targetFps:Math.round(1000/drawInterval)})
+ document.addEventListener('visibilitychange',()=>{lastDraw=0;frameSpacing=0;dirty=true})
  function loop(now){
   frame=requestAnimationFrame(loop)
   if(document.hidden)return
@@ -303,15 +307,16 @@ export function createMap(raw,config,ready,fail){
   }
   let changed=dirty
   if(changed){dirty=false;redraw(now)}
-  if(!M.waiting&&M.view&&(changed||now-lastDraw>=drawInterval)){
-   const dt=lastDraw?Math.min(.12,(now-lastDraw)/1000):0;lastDraw=now
+  if(!M.waiting&&M.view&&(changed||config.motion&&animationDue(now-lastDraw,drawInterval))){
+   const gap=lastDraw?now-lastDraw:0
+   if(gap>0&&gap<250)frameSpacing=frameSpacing?frameSpacing*.9+gap*.1:gap
+   const dt=config.motion?Math.min(.12,gap/1000):0;lastDraw=now
    if(config.motion)seconds+=dt
    const start=performance.now()
    M.effect(seconds,dt,changed,now)
    effectCost=effectCost*.9+(performance.now()-start)*.1
    // Smooth 60 Hz on capable devices, with hysteresis for busy views.
-   if(effectCost>13)drawInterval=32
-   else if(effectCost<8)drawInterval=16
+   drawInterval=animationInterval(effectCost,drawInterval)
   }
  }
  requestAnimationFrame(loop)

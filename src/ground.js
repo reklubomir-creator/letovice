@@ -2,6 +2,7 @@ import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {pitchMarkings} from './pitch-markings.js'
 import {flowTracks,rippleSites} from './water-life.js'
+import {forestStart} from './performance.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
@@ -633,7 +634,7 @@ export function ground(a,data,trees){
   for(const [x,y] of cemeteryLayout(data,burial).trees)if(inside([x,y],B))plant(x,y,6+Math.abs(Math.floor(x))%4,Math.floor(x*93),false)
  }
  // Forest samples sorted by y with a 9 m jitter band.
- for(let i=0;i<trees.length;i+=2){
+ for(let i=forestStart(trees,B[1]-10);i<trees.length;i+=2){
   let Y=trees[i+1],X=trees[i]
   if(Y>B[3]+10)break
   if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2])continue

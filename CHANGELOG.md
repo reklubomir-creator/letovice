@@ -1,3 +1,9 @@
+## 1.7.88 — Audit a optimalizace plynulosti
+
+- Prostorový index chodců a překážek zachovává přesné kolize bez porovnávání všech dvojic; denní pravděpodobnosti jsou uloženy do dočasné cache.
+- Rychlé vyhledání viditelného rozsahu lesních bodů, adaptivní náhled pouze při otáčení, tolerance časování snímků a zastavení zbytečných překreslení při vypnutých animacích.
+- Orientační diagnostika FPS, doby animace a vykreslení v informacích o mapě.
+
 ## 1.7.87 — Přirozenější animace vody
 
 - Jemné proudnice řek, potoků a kanálů sledují mapový průběh koryta; klidná voda má samostatné vlnění. Rychlost proudu je ilustrativní, nikoli živá hydrologie.

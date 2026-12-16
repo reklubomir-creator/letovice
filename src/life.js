@@ -1,5 +1,6 @@
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
+import {walkerIndex} from './performance.js'
 import {bearStep,drawBear} from './ice-bear.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
@@ -318,6 +319,7 @@ export function animate(M){
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
  const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
  let activity=activityTime(),parkingStamp='',visibleParking=[]
+ const dailyWalkRates=new Map(),dailyWalkRolls=new Map()
  let traffic
  read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
  M.vehicleAt=(x,y)=>{
@@ -407,12 +409,14 @@ export function animate(M){
   const s=M.z,parkedDraws=[]
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
   if(stamp!==parkingStamp){
-   parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)
+   parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time);dailyWalkRates.clear();dailyWalkRolls.clear()
   }
   const allowed=(key,kind,extra,profile)=>{
-   const p=pedestrianActivity(activity,kind)
+   if(!dailyWalkRates.has(kind))dailyWalkRates.set(kind,pedestrianActivity(activity,kind))
+   const p=dailyWalkRates.get(kind)
    if(profile?.type==='child'&&(activity.hour<6||activity.hour>=21))return false
-   return stableRoll(key,'daily-pedestrian')<(extra?p.rush:p.rate)
+   if(!dailyWalkRolls.has(key))dailyWalkRolls.set(key,stableRoll(key,'daily-pedestrian'))
+   return dailyWalkRolls.get(key)<(extra?p.rush:p.rate)
   }
   const police=policeFleetFrame(policeFleet),movingPolice=[]
   if(s>.65){
@@ -499,16 +503,18 @@ export function animate(M){
    else if(time-a.seen>150)agents.delete(key)
   }
   if(agents.size>700)for(const [key,a] of agents){if(!a||!wanted.has(a)){agents.delete(key);if(agents.size<=500)break}}
-  const active=[]
+  const active=[],index=walkerIndex()
+  for(const o of occupied)index.put(o)
   for(const a of [...wanted].sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
-   if(free(a.p,a.r)&&roomFor(a.p,a.r,occupied)&&roomFor(a.p,a.r,active)){active.push(a);a.active=true}
+   if(free(a.p,a.r)&&roomFor(a.p,a.r,index.nearby(a.p,a.r+.12))){active.push(a);a.active=true;index.put(a)}
    else a.active=false
   }
-  if(config.motion)for(const a of active){
-   // A walker already on the tracks must be able to leave.
+  if(config.motion&&dt>0)for(const a of active){
+   // Preserve the exact collision checks and opposing-walker lookahead.
    const exiting=!clearTrack(a.p,a.r)
-   advanceTrip(a,dt,active.filter(b=>b!==a).concat(occupied),
+   advanceTrip(a,dt,index.nearby(a.p,Math.max(3.2,a.r+1),a),
     (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&clearance.safe(p,r))
+   index.put(a)
   }
   for(const a of active){
    const [u,v]=M.screen(...a.p)
