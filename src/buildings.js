@@ -37,7 +37,7 @@ export const special=new Map([
  [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
  [113989492,['#fff6df','#726375',4,13.8,'school']],
- [55935891,['#ed9690','#953f41',2,8.6,'primary']],
+ [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
  [273611448,['#fff1d2','#504958',2,8.4,'station']],
  [432451779,['#ece6d8','#515068',1,4.7,'bus']],
  [113989971,['#ead79d','#535c61',1,4.1,'capkova']],
@@ -180,9 +180,37 @@ export function schoolPassage(id,p,q){
  for(const [x,y] of [[587.5,289.1],[588.7,294.9]]){
   const t=((x-p[0])*dx+(y-p[1])*dy)/(len*len)
   if(t>0&&t<1&&Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy)<.5)
-   return {t:1-t,width:2.4,height:2.65}
+   return {t:1-t,width:3.4,height:2.75}
  }
  return null
+}
+// Entrance on the mapped Komenského footway endpoint.
+export function schoolEntrance(id,p,q){
+ if(id!==55935891)return null
+ const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)
+ if(len<12)return null
+ const t=((538.3-p[0])*dx+(309.3-p[1])*dy)/(len*len)
+ return t>.08&&t<.92&&Math.hypot(538.3-p[0]-t*dx,309.3-p[1]-t*dy)<.35?1-t:null
+}
+function schoolCanopy(a,b){
+ const ring=b.rings[0],{s,point,P,zbuf}=a
+ for(let j=0;j<ring.length;j++){
+  const p=ring[j],q=ring[(j+1)%ring.length],t=schoolEntrance(b.id,p,q)
+  if(t===null)continue
+  const [x,y]=xy(q,p,t),len=Math.hypot(p[0]-q[0],p[1]-q[1]),ux=(p[0]-q[0])/len,uy=(p[1]-q[1])/len
+  const sign=(-uy*(539.6-x)+ux*(323.3-y))>=0?1:-1,nx=-uy*sign,ny=ux*sign
+  const zh=(b.base-329)*RELIEF*s,faces=[]
+  const v=(u,d,z)=>[...point(x+u*ux+d*nx,y+u*uy+d*ny,z,b.base),zh+z*s*UP]
+  const face=(pts,col)=>{const ps=pts.map(p=>v(...p));faces.push({ps,col,key:zbuf?.face(b.id,ps)})}
+  const prism=(u0,u1,d0,d1,z0,z1,col,top)=>{
+   const r=[[u0,d0],[u1,d0],[u1,d1],[u0,d1]]
+   face(r.map(([u,d])=>[u,d,z1]),top)
+   for(let i=0;i<4;i++){const [u,d]=r[i],[U,D]=r[(i+1)%4];face([[u,d,z0],[U,D,z0],[U,D,z1],[u,d,z1]],mix(col,P.shadow,i%2?.15:.04))}
+  }
+  prism(-4.3,4.3,0,2.1,2.9,3.35,'#c7603b',mix('#b94b2e',P.snow,.66))
+  for(const u of [-3.85,3.85])prism(u-.18,u+.18,1.65,2.02,0,2.9,'#a8a39c','#d2cdc4')
+  return ()=>{for(const f of faces)a.paint(f.key,()=>a.poly(f.ps,f.col,P.ink+'70',.075*s))}
+ }
 }
 // A concave wall polygon omits the opening down to ground level.
 export function passageOutline(L,h,opening,s){
@@ -272,6 +300,42 @@ function facade(a,b,f){
  if(f.passage||f.sloped){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='primary'){
+  const tint=clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65),tone=col=>mix(col,P.shadow,tint)
+  const frame=tone('#f2eee5'),glass=tone('#526b78'),base=tone('#a6a09e'),orange=tone('#c65c39')
+  box(0,-h*.43,L,h*.43,base)
+  box(0,-h,L,.24*s,tone('#93483b'))
+  const pane=(X,Y,W,H,cols=2,lit=false)=>{
+   box(X-W/2-.16*s,Y-.13*s,W+.32*s,H+.26*s,frame)
+   box(X-W/2,Y,W,H,lit?P.gold:glass)
+   for(let j=1;j<cols;j++)box(X-W/2+j*W/cols-.065*s,Y,.13*s,H,frame)
+   box(X-W/2,Y+H*.61,W,.12*s,frame)
+   box(X-W/2-.18*s,Y+H,W+.36*s,.12*s,frame)
+  }
+  const n=Math.max(1,Math.floor(len/3.35)),pitch=L/n
+  for(let j=0;j<n;j++){
+   const X=pitch*(j+.5),W=Math.min(pitch*.79,2.8*s)
+   pane(X,-h*.84,W,h*.30,W>2*s?3:2,litWindow(b.id,kind,f.j,j,1,a.activity,a.t))
+   if(f.schoolEntry!==null&&Math.abs(X-L*f.schoolEntry)<4.8*s)continue
+   if(f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.7)*s)continue
+   pane(X,-h*.29,Math.min(W,1.25*s),h*.13,2,false)
+  }
+  if(f.schoolEntry!==null){
+   const X=L*f.schoolEntry,W=8.6*s
+   box(X-W/2,-h*.45,W,h*.45,orange)
+   box(X-W/2+.24*s,-h*.42,W-.48*s,h*.42,base)
+   box(X-1.95*s,-h*.41,4.6*s,h*.41,frame)
+   for(let j=0;j<3;j++){
+    const u=X-1.82*s+j*1.48*s
+    box(u,-h*.37,1.36*s,h*.35,glass)
+    box(u,-h*.18,1.36*s,.09*s,frame)
+   }
+   box(X-3.85*s,-h*.42,1.55*s,h*.42,orange)
+   box(X-3.72*s,-h*.34,1.30*s,.76*s,frame)
+   if(s>2){c.fillStyle=tone('#9a4635');c.font='bold '+Math.max(3,.32*s)+'px sans-serif';c.textAlign='center';c.fillText('ZŠ',X-3.07*s,-h*.34+.32*s,1.18*s);c.fillText('Letovice',X-3.07*s,-h*.34+.63*s,1.18*s)}
+  }
+  c.restore();return
+ }
  if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
   const pane=(x,y,w,d,col=oak)=>{
@@ -885,6 +949,10 @@ function drawRoof(a,b){
      }
     }
    }
+   if(j===0&&kind==='primary'){
+    poly(ps,mix('#a65c4b',P.snow,.72),roof,.22*s)
+    line([...ps,ps[0]],mix('#974f40',P.ink,.17),Math.max(.5,.32*s))
+   }
    if(j===0&&(kind==='apartments'||kind==='garage')){
     // Flat roofs have a perimeter coping; no pitched roof or decorative chimneys.
     line([...ps,ps[0]],mix(roof,P.ink,.28),Math.max(.7,s*.36))
@@ -1096,7 +1164,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova','mas11'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova','mas11','primary'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
@@ -1126,11 +1194,12 @@ export function buildings(a,city){
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
     const passage=schoolPassage(id,p,q)
     const outline=sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s)
-    faces.push({A,B,len,j,entry,passage,sloped,outline,gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
+    faces.push({A,B,len,j,entry,passage,sloped,outline,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
+  const canopy=kind==='primary'?schoolCanopy(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):null
   add(sort,()=>{
@@ -1141,6 +1210,7 @@ export function buildings(a,city){
     if(kind==='mas11'&&s>=1.15&&[0,1,10].includes(f.j))wineArcade(a,b,f)
    })
    drawRoof(a,b)
+   canopy?.()
    if(b.wing==='office')fireStationTower(a,b)
    if(kind==='mas7')cornerBalconies(a,b)
    gable?.()
