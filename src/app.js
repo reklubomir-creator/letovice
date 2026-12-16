@@ -448,7 +448,7 @@ function bind(M){
   if(street){
    element('h3',body,'Parkování a mobiliář')
    element('p',body,street.parking+' parkovišť s údaji OSM · '+(street.placedSpaces??0)+' použitelných jednotlivých stání · '+street.furniture+' nových prvků mobiliáře')
-   element('small',body,'Prvky vynechané kvůli kolizím či duplicitám: '+street.skippedFurniture+'. Ostatní řady vozidel jsou simulované.')
+   element('small',body,'Prvky vynechané kvůli kolizím, duplicitám nebo nepodporovanému typu: '+street.skippedFurniture+'. Ostatní řady vozidel jsou simulované.')
   }
   element('h3',body,'Železniční návěstidla')
   element('p',body,source(r,{osm:'OpenStreetMap přes Overpass',local:'Publikovaný výřez OSM',cache:'Uložená data OSM v prohlížeči',loading:'Načítání',unavailable:'Zdroj nedostupný'})+' · '+(r.count??0)+' modelů')
