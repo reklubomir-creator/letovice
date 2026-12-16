@@ -170,6 +170,7 @@ export function apartmentFacadeLayout(b,j){
   stairs=sections.map(local).filter(inside)
   doors=stairs.slice()
  }
+ if(!mapped&&b.osm?.entrances){doors=b.osm.entrances[j]||[];stairs=doors.slice()}
  return {windows,doors,stairs,blank}
 }
 // The two existing footway endpoints meet the opposite walls of the school.
@@ -642,12 +643,12 @@ function facade(a,b,f){
  }
  if(kind==='tower'){c.restore();return}
  const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:kind==='monastery'?4.15:2.86)))
- const pitch=(L-s*.68)/columns,hw=h/levels,door=f.gate!=null||f.passage?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
+ const pitch=(L-s*.68)/columns,hw=h/levels,door=f.gate!=null||f.passage||b.osm?.entrances?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
  const gateX=f.gate==null?null:L*f.gate,gateW=Math.min(4.5*s,L*.55)
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
-   if(k===0&&(gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9||f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.9)*s))continue
+   if(k===0&&(gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9||f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.9)*s||f.mappedDoors?.some(d=>Math.abs(X-L*d.t)<1.2*s)))continue
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
    let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
    let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
@@ -684,6 +685,12 @@ function facade(a,b,f){
     if(heavy)for(let m of [-1,1])box(X+m*wid*.24,top,.14*s,hi,trim)
    }
   }
+ }
+ for(const d of f.mappedDoors||[]){
+  const X=L*d.t,W=Math.min(1.35*s,X*1.6,(L-X)*1.6),D=Math.min(2.15*s*UP,h*.8)
+  box(X-W*.58,d.y-D-.1*s,W*1.16,D+.1*s,trim)
+  box(X-W/2,d.y-D,W,D,P.bark)
+  if(s>1.3)box(X+W*.28,d.y-D*.42,.10*s,.10*s,P.gold)
  }
  if(gateX!=null){
   const w=gateW/2,hg=Math.min(hw*1.04,3.55*s),spring=hg*.69
@@ -942,14 +949,14 @@ function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
  const zh=(base-329)*RELIEF*s,wall=H*s*UP
  if(zbuf)for(const f of b.faces)f.key3d=zbuf.face(b.id,wallVertices(f,zh))
- if(b.profile?.flat||!b.roofData.length||s<.64){
+ if((b.osm?.flat??b.profile?.flat)||!b.roofData.length||s<.64){
   b.flat=rings.map(r=>r.map(([x,y])=>point(x,y,H,base)))
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
  const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
-  let z=H+Math.min(8.7,xyz[i+2]*r*.1)
+  let z=H+(b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
  }
  b.pts=pts
@@ -1182,8 +1189,8 @@ export function buildings(a,city){
   if(id===FORTNA_ID){fortna(a,b);continue}
   const rng=random(Math.imul(166561,id)),spec=special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   const profile=spec?null:(b.profile||buildingProfile(b))
-  let levels=spec?.[2]||profile?.levels||l||(centre||size>23?2:1)
-  let H=spec?.[3]||profile?.H||(levels*3.23+.72)
+  let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
+  let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
@@ -1218,7 +1225,8 @@ export function buildings(a,city){
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
     const passage=schoolPassage(id,p,q)
     const outline=sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s)
-    faces.push({A,B,len,j,entry,passage,sloped,outline,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
+    const mappedDoors=ring===rings[0]&&b.osm?.entrances?(b.osm.entrances[j]||[]).map(t=>({t,y:sloped?-(cam.height(q[0]+(p[0]-q[0])*t,q[1]+(p[1]-q[1])*t)-base)*RELIEF*s:0})):[]
+    faces.push({A,B,len,j,entry,passage,sloped,outline,mappedDoors,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
