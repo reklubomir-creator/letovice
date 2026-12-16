@@ -1,11 +1,13 @@
-import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 const {version}=JSON.parse(readFileSync('package.json'))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
 cpSync('src','dist',{recursive:true})
-for(const x of ['city.json','traffic.json','search.json','square.json','valley.bin','relief.bin','trees.bin']){
+const dataFiles=['city.json','traffic.json','search.json','square.json','valley.bin','relief.bin','trees.bin']
+if(existsSync('data/osm-attributes.json'))dataFiles.push('osm-attributes.json')
+for(const x of dataFiles){
  let buf=readFileSync('data/'+x)
  if(x==='traffic.json'){
   const {sha256,names,patterns,trips}=JSON.parse(readFileSync('data/timetables.json'))
