@@ -44,3 +44,12 @@ export function prepareOsmPlaces(data,source,manual){
  const all=[...places,...osm],byId=new Map(all.map(p=>[p.id,p]))
  return {all,byId,byBuilding,osm,counts}
 }
+
+// Display the source expression, translating only unambiguous day tokens.
+// This is not an opening-hours evaluator (holidays and exceptions are retained).
+export function formatHours(value){
+ if(typeof value!=='string'||!value.trim())return 'V OSM není uvedena.'
+ if(value.trim()==='24/7')return 'Nonstop (24/7)'
+ const days={Mo:'Po',Tu:'Út',We:'St',Th:'Čt',Fr:'Pá',Sa:'So',Su:'Ne'}
+ return value.replace(/"[^"]*"|\b(?:Mo|Tu|We|Th|Fr|Sa|Su)\b/g,m=>days[m]||m)
+}
