@@ -52,7 +52,8 @@ export function buildingAttributes(b,entry,protectedModel=false){
  if(t['roof:shape']==='hipped'&&b.roof?.length){mesh=b.roof;flat=false}
  const roof=mesh??b.roof
  const rawRise=roof?.[0]?.reduce((max,n,i)=>i%3===2?Math.max(max,n*.1):max,0)||0
- let rise=flat===true?0:rawRise?roofHeight??Math.min(8.7,rawRise*.735):0
+ const explicitRise=roofHeight!==null&&roofHeight<=25&&(height===null||height-roofHeight>=1.8)?roofHeight:null
+ let rise=flat===true?0:rawRise?explicitRise??Math.min(8.7,rawRise*.735):0
  // Explicit total height includes the roof; never add the roof twice.
  const wall=height!==null&&height-rise>=1.8?height-rise:null
  const entrances=mappedEntrances(b.rings[0],entry.entrances)
