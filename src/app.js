@@ -1,3 +1,4 @@
+import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows} from './advent.js'
@@ -32,7 +33,8 @@ const updateAppearance=()=>applyAppearance(document.documentElement,config,appea
 watchAppearance(appearanceMedia,updateAppearance)
 updateAppearance()
 function bind(M){
- const gpsBadge=$('gpsBadge')
+ const gpsBadge=$('gpsBadge'),osmBadge=$('osmBadge')
+ let osmKey='',osmPanelKey=''
  const formatGps=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',timeStyle:'medium',hourCycle:'h23'})
  const gpsTime=t=>t?formatGps.format(t):'—'
  function updateGpsBadge(){
@@ -43,6 +45,7 @@ function bind(M){
   if(type==='transit'&&vehicleSource)refreshTimetable()
   if(type==='stand')updateStand()
   refreshConnections()
+  updateOsmBadge()
  }
 
  animate(M)
@@ -57,7 +60,7 @@ function bind(M){
  }
  function navigate(fn){
   if(!panel.hidden){
-   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,board,expanded:['sky','settings','air','transit','gpsBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
   }else if(!results.hidden){
    panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
   }
@@ -107,7 +110,7 @@ function bind(M){
   M.arrived=null
   vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
-  for(let id of ['sky','settings','air','transit','gpsBadge','projectsToggle'])$(id).setAttribute('aria-expanded','false')
+  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
  }
@@ -123,6 +126,7 @@ function bind(M){
   element('h2',panel,title)
   panel.scrollTop=0
   if(kind==='sky')$('sky').setAttribute('aria-expanded','true')
+  if(kind==='osm')osmBadge.setAttribute('aria-expanded','true')
   if(kind==='future')projectsToggle.setAttribute('aria-expanded','true')
   if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
   if(['connections','transit'].includes(kind)){
@@ -411,9 +415,49 @@ function bind(M){
   element('button',panel,'O mapě a zdrojích','row').onclick=()=>navigate(about)
   small('Posouvej myší nebo prstem. Na počítači podrž šipku otáčení nebo použij Shift a kolečko myši. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
  }
+ function updateOsmBadge(){
+  const status=osmStatus(M.osmBuildingInfo,M.railSignalInfo)
+  if(osmKey!==status.state+status.label){
+   osmKey=status.state+status.label;osmBadge.dataset.state=status.state
+   osmBadge.title='OSM · '+status.label;osmBadge.setAttribute('aria-label',osmBadge.title)
+  }
+  if(type==='osm'){
+   const key=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo])
+   if(key!==osmPanelKey){const body=panel.querySelector('[data-osm-details]');if(body){osmDetails(body);osmPanelKey=key}}
+  }
+ }
+ function osmDetails(body){
+  body.replaceChildren()
+  const b=M.osmBuildingInfo||{},r=M.railSignalInfo||{}
+  const date=v=>{if(!v)return 'neznámý';const d=new Date(v);return Number.isFinite(+d)?d.toLocaleString('cs-CZ',{timeZone:'Europe/Prague'}):'neznámý'}
+  const source=(info,labels)=>labels[info.source]||'neznámý'
+  element('h3',body,'Základní mapové podklady')
+  element('p',body,'OpenStreetMap – uložený výřez ulic, budov a dalších objektů. Datum původního výřezu není v dostupných metadatech. Ruční korekce mají přednost. Výškový model: ČÚZK.')
+  element('h3',body,'Budovy, střechy a vchody')
+  element('p',body,source(b,{local:'Lokální výřez OSM',overpass:'OpenStreetMap přes Overpass',unavailable:'Rozšířený zdroj nedostupný – původní modely'})+' · '+(b.count??0)+' zdrojových záznamů')
+  if(b.provider)element('small',body,'Zdroj: '+b.provider)
+  element('small',body,'Kontrola při sestavení: '+date(b.checkedAt))
+  element('small',body,'Datum databáze OSM: '+date(b.datasetTime))
+  element('h3',body,'Železniční návěstidla')
+  element('p',body,source(r,{osm:'OpenStreetMap přes Overpass',cache:'Uložená data OSM v prohlížeči',loading:'Načítání',unavailable:'Zdroj nedostupný'})+' · '+(r.count??0)+' modelů')
+  if(r.provider)element('small',body,'Zdroj: '+r.provider)
+  element('small',body,'Poslední úspěšné načtení: '+date(r.checkedAt))
+  element('small',body,'Datum databáze OSM: '+date(r.datasetTime))
+  element('p',body,'Návěsti jsou simulované. OSM není živé sledování vozidel.')
+  element('h3',body,'Význam indikátoru')
+  element('p',body,'Zelená: oba rozšířené zdroje dostupné. Oranžová: částečná dostupnost, uložená data nebo načítání. Červená: rozšířené zdroje nedostupné; základní mapa zůstává funkční.')
+  const link=element('a',body,'© Přispěvatelé OpenStreetMap · ODbL 1.0');link.href='https://www.openstreetmap.org/copyright';link.target='_blank';link.rel='noopener noreferrer'
+ }
+ function osmInfo(){
+  open('osm','Mapová data OSM','Zdroje a dostupnost')
+  const body=element('div',panel);body.dataset.osmDetails=''
+  osmDetails(body);osmPanelKey=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo])
+  action('Zpět na mapu',close,null,true)
+ }
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  element('button',panel,'Zdroje a stav dat OSM','row').onclick=()=>navigate(osmInfo)
   para('Budovy: dostupné výšky, podlaží, podporované tvary střech a vchody z OSM. Ruční modely mají přednost. Chybějící údaje nezakládají nové odhady.')
   const osm=M.osmBuildingInfo
   if(osm)small('Atributy budov: '+({local:'lokální výřez OSM',overpass:'OSM / Overpass',unavailable:'zdroj nedostupný – původní modely'}[osm.source]||osm.source)+' · '+osm.count+' zdrojových záznamů.')
@@ -580,6 +624,7 @@ function bind(M){
  futureToggle.onclick=()=>{setFuture(!config.future);toast(config.future?'Vize Letovic':'Současnost 2026')}
  projectsToggle.onclick=()=>type==='future'?close():futureList()
  $('about').onclick=()=>type==='about'?close():about()
+ osmBadge.onclick=()=>type==='osm'?close():osmInfo()
  gpsBadge.onclick=$('transit').onclick=()=>['connections','transit'].includes(type)?close():connections()
  $('share').onclick=share
  function fullLabel(){
