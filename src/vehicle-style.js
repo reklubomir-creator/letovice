@@ -12,6 +12,6 @@ export function vehiclePalette(base){
  cache.set(base,value);return value
 }
 export function vehicleCabProfile(L,W,H,train){
- const end=train?.82:.94,shoulder=train?.91:.97
+ const end=train?.99:.99,shoulder=train?.91:.96
  return [[-L*end,W*.87,H*.85,H*.91],[-L*shoulder,W*.90,H*.85,H*.96],[-L*.70,W*.88,H*.85,H],[L*.70,W*.88,H*.85,H],[L*shoulder,W*.90,H*.85,H*.96],[L*end,W*.87,H*.85,H*.91]].sort((a,b)=>a[0]-b[0])
 }
