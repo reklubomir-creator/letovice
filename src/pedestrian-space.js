@@ -103,7 +103,7 @@ export function pedestrianClearance(data){
  }
  return {safe,occluded,inRoad}
 }
-export const walkerRadius=profile=>profile.type==='stroller'?1.05:profile.type==='cane'?.56:profile.type==='child'?.36:.48
+export const walkerRadius=profile=>profile.type==='stroller'?1.05:profile.type==='cane'?.56:profile.type==='child'?.36:.40
 export function clearWalkSegments(l,r,safe){
  const parts=[];let run=[]
  const n=Math.max(1,Math.ceil(l.len/.35))

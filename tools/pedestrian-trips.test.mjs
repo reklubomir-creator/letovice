@@ -41,3 +41,15 @@ test('arrival pauses and selects a different destination, not a ping-pong leg',(
  for(let i=0;i<100&&a.dwell>0;i++)advanceTrip(a,.18,[],safe)
  if(a.trip)assert.notEqual(a.trip.goal,node)
 })
+
+test('opposing adults pass on their right without stopping or overlap',()=>{
+ const l={...line([[0,0],[24,0]]),w:2.4},g=walkingGraph([l],area,.40,safe)
+ const ids=g.sources.get(l)
+ const make=(key,route)=>({key,i:key,graph:g,node:route[0],p:g.nodes[route[0]].p.slice(),r:.40,speed:1,roll:()=>0,recent:[],minDistance:20,wait:0,trip:{path:route,goal:route.at(-1)},next:1})
+ const a=make('a',ids),b=make('b',ids.slice().reverse())
+ for(let i=0;i<500&&a.trip&&b.trip;i++){
+  advanceTrip(a,.1,[b],safe);advanceTrip(b,.1,[a],safe)
+  assert.ok(Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1])>=a.r+b.r+.12-1e-8)
+ }
+ assert.ok(a.p[0]>18&&b.p[0]<6)
+})

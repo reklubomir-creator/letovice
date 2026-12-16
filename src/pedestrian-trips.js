@@ -118,6 +118,8 @@ export function planTrip(a,blocked=-1){
  a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
  a.wait=0;a.dwell=0;return true
 }
+// Follow a continuous right-hand lane in world coordinates (y points south).
+// Never snap back onto the centreline at every graph sample.
 export function advanceTrip(a,dt,others,safe){
  if(dt<=0||a.finished)return
  if(a.dwell>0){
@@ -126,38 +128,78 @@ export function advanceTrip(a,dt,others,safe){
   return
  }
  if(!a.trip){a.finished=true;return}
- const {nodes}=a.graph,id=a.trip.path[a.next],n=nodes[id]
+ const {nodes}=a.graph,path=a.trip.path,id=path[a.next],n=nodes[id]
  if(!n){a.finished=true;return}
- const dx=n.p[0]-a.p[0],dy=n.p[1]-a.p[1],L=Math.hypot(dx,dy)
+ const last=nodes[a.node],edge=dist(last.p,n.p)
  const step=Math.min(.18,dt)*a.speed
+ const ex=edge>.001?(n.p[0]-last.p[0])/edge:(a.heading?.[0]??1)
+ const ey=edge>.001?(n.p[1]-last.p[1])/edge:(a.heading?.[1]??0)
+ const limit=Math.max(0,Math.min(.85,Math.min(n.width,last.width)/2-a.r-.015))
+ const finish=a.next===path.length-1
+ const clear=p=>safe(p,a.r)&&roomFor(p,a.r,others)
+ const move=(target,scale=1)=>{
+  const dx=target[0]-a.p[0],dy=target[1]-a.p[1],d=Math.hypot(dx,dy)
+  if(d<1e-7)return true
+  const k=Math.min(1,step*scale/d),q=[a.p[0]+dx*k,a.p[1]+dy*k]
+  if(!clear(q))return false
+  a.p=q;a.heading=[dx/d,dy/d];return true
+ }
  const reach=()=>{
-  a.p=n.p.slice();a.node=id;a.next++;a.wait=0
-  if(a.next>=a.trip.path.length){
-   a.recent=[...a.recent,a.trip.path[0],id].slice(-6)
-   a.trip=null;a.dwell=n.entrance?20+a.roll()*55:7+a.roll()*24
+  a.node=id;a.next++;a.wait=0
+  if(a.next>=path.length){
+   a.recent=[...a.recent,path[0],id].slice(-6)
+   a.trip=null
+   // Ordinary graph samples and junctions are not places to stand in a queue.
+   a.dwell=n.entrance?20+a.roll()*55:n.goal?2+a.roll()*4:.18
   }
  }
- if(L<.0001){reach();return}
- const ux=dx/L,uy=dy/L,amount=Math.min(step,L)
- const p=[a.p[0]+ux*amount,a.p[1]+uy*amount]
- if(safe(p,a.r)&&roomFor(p,a.r,others)){
-  a.heading=[ux,uy];a.p=p;a.wait=0
-  if(L<=step+1e-8)reach()
+ // The right side is perpendicular to the actual edge, not to the camera.
+ // Reduce the offset if a wall, tunnel or other fixed obstacle narrows it.
+ let lane=0
+ if(edge>.001&&!(finish&&n.entrance))for(let v=limit;v>.025;v-=.04){
+  const q=[n.p[0]-ey*v,n.p[1]+ex*v]
+  const mid=[(last.p[0]+n.p[0])/2-ey*v,(last.p[1]+n.p[1])/2+ex*v]
+  if(safe(q,a.r)&&safe(mid,a.r)){lane=v;break}
+ }
+ const target=[n.p[0]-ey*lane,n.p[1]+ex*lane]
+ if(dist(a.p,target)<1e-6){reach();return}
+ if(move(target)){
+  a.wait=0
+  if(dist(a.p,target)<1e-6)reach()
   return
  }
- // A small lateral step is allowed only on a wide enough mapped path.
- // Remain in the corridor around the current edge, with no teleporting.
- const last=nodes[a.node].p,edge=dist(last,n.p),width=Math.min(n.width,nodes[a.node].width)
- if(edge>.05&&width/2-a.r>.12){
-  const ex=(n.p[0]-last[0])/edge,ey=(n.p[1]-last[1])/edge,limit=Math.min(.6,width/2-a.r)
-  for(const side of [a.i%2?1:-1,a.i%2?-1:1]){
-   const q=[a.p[0]+(-uy*side+ux*.18)*amount*.9,a.p[1]+(ux*side+uy*.18)*amount*.9]
-   const off=Math.abs((q[0]-last[0])*ey-(q[1]-last[1])*ex)
-   if(off<=limit&&dist(q,n.p)<L+.15&&safe(q,a.r)&&roomFor(q,a.r,others)){a.p=q;a.heading=[ux,uy];a.wait=0;return}
+ // Move sideways before stopping. Keep the same right-hand preference
+ // for every pedestrian, regardless of seed or viewing angle.
+ if(edge>.001&&limit>.025){
+  const off=(a.p[0]-last.p[0])*(-ey)+(a.p[1]-last.p[1])*ex
+  for(const side of [1,-1]){
+   const d=Math.min(step,side>0?limit-off:limit+off)
+   if(d<=.005)continue
+   const q=[a.p[0]-ey*side*d,a.p[1]+ex*side*d]
+   if(clear(q)){a.p=q;a.heading=[ex,ey];a.wait=0;return}
   }
  }
- a.wait+=dt
- if(a.wait>5){
+ // In a genuinely single-file corridor one walker yields consistently.
+ // Backtrack on the already traversed route rather than walking through
+ // the other person or inventing a shortcut through a building.
+ const priority=String(a.key??a.i)
+ const opposing=others.find(o=>{
+  if(!o.heading||o.dwell>0||o.finished)return false
+  const x=o.p[0]-a.p[0],y=o.p[1]-a.p[1]
+  return x*ex+y*ey>0&&Math.hypot(x,y)<2.8&&o.heading[0]*ex+o.heading[1]*ey<-.5
+ })
+ if(opposing&&priority>String(opposing.key??opposing.i)&&edge>.001){
+  const back=[last.p[0]-ey*lane,last.p[1]+ex*lane]
+  if(move(back,.8)){
+   // Preserve the intended direction for the opposing-walker test.
+   a.heading=[ex,ey]
+   if(dist(a.p,back)<1e-6&&a.next>1){a.next--;a.node=path[a.next-1]}
+   a.wait=0;return
+  }
+ }
+ a.wait=(a.wait||0)+dt
+ // A slow person ahead is not a reason to continually replan a trip.
+ if(a.wait>12){
   const old=a.trip
   if(!planTrip(a,id)){a.trip=old;a.wait=0}
  }

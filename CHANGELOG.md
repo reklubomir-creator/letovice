@@ -1,3 +1,7 @@
+## 1.7.85 — Vyhýbání chodců
+
+- Průběžná pravostranná chůze, plynulé míjení v rámci šířky chodníku, kontrola překážek a ustupování v úzkých průchodech. Krátké zastávky mimo skutečné cíle místo dlouhého blokování uzlů pěší sítě.
+
 ## 1.7.84 — Pevné štíty radnice a ZUŠ
 
 - Štíty s nápisem a hodinami jsou ukotveny k původním severním průčelím; zohledňují zkrácení perspektivy a překrytí střechou. Vlajky a věnec radnice zůstávají na stejném průčelí.
