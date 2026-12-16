@@ -2,7 +2,7 @@
 
 Verze 1.7.93
 
-Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
+Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Volitelná návěstidla se načítají přes Overpass. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
 V patičce zelená tečka u GPS znamená, že mapa přijímá aktuální polohy ze sítě IDS JMK. Červená značí čekání na data, výpadek nebo poslední hlášení starší než 90 sekund. Klepnutím na GPS se otevře přehled spojů včetně času měření a informace o případné simulaci.
 
@@ -81,6 +81,7 @@ Běžné nasazení pracuje s přiloženými daty. Pro přípravu nového výřez
 
 ```sh
 python3 tools/prepare.py
+python3 tools/osm_attributes.py
 python3 tools/refine.py
 python3 tools/mobility.py gtfs.zip
 python3 tools/clearance.py
