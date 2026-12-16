@@ -1,3 +1,7 @@
+## 1.8.1 — Dlážděný průjezd náměstím a procházka zastupitelů
+
+- Orientační obslužný koridor před radnicí a podél břehu podle dodané mapy. Policejní simulace používá tento koridor místo volného přejezdu náměstím; běžné simulované trasy se nemění. Překážky v koridoru odstraněny. Trojice vedení města se pohybuje po kontrolované pěší trase s přestávkami, výhradně jako fiktivní animace.
+
 ## 1.8.0 — Nová etapa mapy Letovic
 
 - Přechod na novou minor verzi po sérii aktualizací 1.7.x. Zachovány všechny dosavadní funkce, ruční korekce a dobrovolná podpora vývoje. Bez dalších změn chování mapy.
