@@ -312,6 +312,16 @@ export function ground(a,data,trees){
   }
  }
  if(lakes.length)c.restore()
+ // Wide paved apron at the surveyed school entrance; retain mapped walking links.
+ if(s>.4&&data.buildings.some(b=>b.id===55935891)&&visible(...point(539,316),20*s)){
+  const A=[538.3,309.3],B=[539.6,323.3],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)
+  const p=(u,v)=>proj([A[0]+dx*v-dy/L*u,A[1]+dy*v+dx/L*u])
+  poly([p(-4.6,0),p(4.6,0),p(5.3,1),p(-5.3,1)],mix(P.pave,P.snow,.45),P.edge,.14*s)
+  if(s>1.5){
+   for(let j=1;j<20;j++)line([p(-4.6-.7*j/20,j/20),p(4.6+.7*j/20,j/20)],mix(P.stone,P.snow,.65),.055*s)
+   line([p(0,0),p(0,1)],mix('#b67c65',P.snow,.55),.18*s)
+  }
+ }
  const dry=lines.filter(l=>!water.includes(l)&&!['wall','row'].includes(l.k)&&(!foot.includes(l.k)||s>.34))
  // Paths are already projected. Undo vertical foreshortening for the
  // centreline while stroking, so the pen has the same tilt as the ground.
