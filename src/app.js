@@ -444,6 +444,12 @@ function bind(M){
    element('p',body,traffic.roads+' silničních cest · '+traffic.restrictions+' podporovaných zákazů odbočení · '+traffic.railways+' kolejových cest · '+traffic.switches+' mapovaných výhybek')
    element('small',body,'Společné výhybky na animovaných hlavních kolejích: '+traffic.shared+'. Vedlejší koleje zatím nejsou přidělovány bez ověřené průjezdné trasy.')
   }
+  const street=M.osmStreetInfo
+  if(street){
+   element('h3',body,'Parkování a mobiliář')
+   element('p',body,street.parking+' parkovišť s údaji OSM · '+(street.placedSpaces??0)+' použitelných jednotlivých stání · '+street.furniture+' nových prvků mobiliáře')
+   element('small',body,'Prvky vynechané kvůli kolizím či duplicitám: '+street.skippedFurniture+'. Ostatní řady vozidel jsou simulované.')
+  }
   element('h3',body,'Železniční návěstidla')
   element('p',body,source(r,{osm:'OpenStreetMap přes Overpass',local:'Publikovaný výřez OSM',cache:'Uložená data OSM v prohlížeči',loading:'Načítání',unavailable:'Zdroj nedostupný'})+' · '+(r.count??0)+' modelů')
   if(r.provider)element('small',body,'Zdroj: '+r.provider)
@@ -463,6 +469,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Parkování: mapovaná orientace a jednotlivá stání, pokud projdou kontrolou průjezdu; koše, hydranty a stojany na kola z OSM. Ruční parkoviště mají přednost.')
   para('U radnice je stylizovaná trojice vedení města podle referenční fotografie. Jde o fiktivní scénku bez vazby na skutečnou přítomnost osob. Opraven také regresní test dopravní logiky pro trasy bez doplňkových atributů OSM.')
   para('Doprava: simulované automobily respektují jednoznačně přiřazené zákazy odbočení, jednosměrky, přístup a číselné rychlostní limity OSM; šířky zpřesňují odsazení vozidel na neupravovaných úsecích. Vlaky zohledňují mapované rychlosti a společné výhybky; skutečné GPS polohy a ruční geometrie zůstávají zachovány.')
   element('button',panel,'Zdroje a stav dat OSM','row').onclick=()=>navigate(osmInfo)
