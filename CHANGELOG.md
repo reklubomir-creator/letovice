@@ -1,3 +1,7 @@
+## 1.7.115 — Dobrovolná podpora vývoje mapy
+
+- V patičce, nastavení a informacích o mapě přibyl odkaz na dobrovolnou podporu autora. Panel nabízí QR platbu bez pevné částky, číslo účtu a samostatnou zprávu pro příjemce. Funkce mapy zůstávají zdarma; QR služba se kontaktuje až po otevření panelu.
+
 ## 1.7.114 — Vchod COOP a pěší přístup
 
 - COOP Albína Krejčího 840/2: vstup a označení přesunuty podle místní korekce na východní fasádu k parkovišti. Přesná poloha dveří v rámci fasády orientační. Pěší cíle obchodů používají stejné hrany jako vykreslené vstupy namísto náhodných fasád.
