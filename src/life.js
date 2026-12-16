@@ -1,3 +1,4 @@
+import {civicLayout} from './civic-cameo.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex} from './performance.js'
@@ -66,8 +67,14 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  if(profile.bag&&!stroller&&!cane){b(-1.6-side*.45,6.9,1.4,2.5,'#746452')}
  oval(0,8.85,1.03,1.11,skin)
  if(profile.hat!==0){oval(0,9.42,1.15,.66,col);line(-1,9.15,1,9.15,ink,.27);if(profile.hat===3)oval(0,10.05,.32,.32,'#dcd5c6')}
- else oval(-side*.18,9.32,1.05,.45,'#655046')
+ else oval(-side*.18,9.32,1.05,.45,profile.hair||'#655046')
  line(-1.05,7.8,1.05,7.8,profile.hat%2?'#ded3bf':'#8c4c48',.42)
+ if(profile.civic){
+  if(profile.longHair){oval(-.96,8.75,.28,.97,profile.hair);oval(.96,8.75,.28,.97,profile.hair)}
+  if(profile.shirt){path(c,[[x-.64*s,y-7.65*s],[x+.64*s,y-7.65*s],[x,y-4.9*s]],profile.shirt)}
+  if(profile.crossed){line(-1.22,6.65,.85,5.75,col,.8);line(1.22,6.55,-.84,5.85,col,.8);line(-.35,6.2,.35,6.05,skin,.42)}
+  if(profile.glasses){line(-.95,8.95,-.14,8.95,ink,.43);line(.14,8.95,.95,8.95,ink,.43);line(-.14,9.03,.14,9.03,ink,.19)}
+ }
  if(profile.police){
   // Dark uniform, peaked cap and reflective high-visibility vest.
   b(-1.1,7.7,2.2,2.8,'#d7e83c')
@@ -333,7 +340,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
- const policeFleet=policeFleetLayout(data,parked,clearance)
+ const policeFleet=policeFleetLayout(data,parked,clearance),civic=civicLayout(clearance)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -437,6 +444,12 @@ export function animate(M){
    const length=Math.hypot(a-u,b-v)||1
    const profile={...pedestrianProfile(820+i,false,true),type:'adult',police:true,coat:'#26364b',trousers:'#233149',height:1.04,hat:2,bag:false}
    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
+  }
+  // Permanent illustrative cameo, not a calendar of officials' whereabouts.
+  if(s>=1.38)for(const [i,o] of civic.entries()){
+   if(!inside(o.p,walkBounds)||!roomFor(o.p,o.r,parkedDraws.map(v=>({p:v.p,r:v.r||.5}))))continue
+   const [u,v]=M.screen(...o.p),sway=config.motion?Math.sin(time*.65+i*2)*.10*s:0
+   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u+sway,v,910+i,time,true,[1,0],o.profile)})
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
