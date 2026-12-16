@@ -2,7 +2,7 @@ import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -447,6 +447,20 @@ export function ground(a,data,trees){
    }
   }
  }
+ // Short concrete stairs with metal handrails, fixed to the world coordinates.
+ const cornerStairs=data.lines.find(l=>l.id===bartovaStairsId)
+ if(cornerStairs&&s>.65&&intersects(a.bounds,cornerStairs.b)){
+  const l=cornerStairs,at=(d,side,h=0)=>{const [x,y,dx,dy]=along(l,d);return point(x-dy*side,y+dx*side,h)}
+  for(let d=.12;d<l.len;d+=.34)line([at(d,-.82),at(d,.82)],P.stone,Math.max(.5,.10*s))
+  for(const side of [-.94,.94]){
+   const posts=Array.from({length:5},(_,i)=>l.len*i/4)
+   for(let i=0;i<posts.length;i++){
+    const d=posts[i],base=at(d,side),top=at(d,side,.95)
+    add(base[1],()=>{line([base,top],P.dark,.095*s)
+     if(i)line([at(posts[i-1],side,.95),top],P.dark,.12*s)})
+   }
+  }
+ }
  viaduct(a)
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
@@ -530,7 +544,8 @@ export function ground(a,data,trees){
   }
  }
  const sprites=new Map()
- const plant=(X,Y,H,seed,pine)=>{
+ const plant=(X,Y,H,seed,pine,landmark=false)=>{
+  if(!landmark&&Math.hypot(X-bartovaChestnut.p[0],Y-bartovaChestnut.p[1])<bartovaChestnut.clear)return
   // No trunks or crowns within the wash apron and its road approach.
   const wx=X-58,wy=Y+1393,wu=.40*wx+.916515*wy,wv=.916515*wx-.40*wy
   if(Math.abs(wu)<15+H*.4&&wv>-32-H*.4&&wv<9+H*.4)return
@@ -538,7 +553,7 @@ export function ground(a,data,trees){
   if(X>-52&&X<-10&&Y>116&&Y<141)return
   const clearance=data.furnitureClearance
   const radius=H*(pine?.26:.38)
-  if(clearance&&!clearance.tree([X,Y],radius)){
+  if(!landmark&&clearance&&!clearance.tree([X,Y],radius)){
    // Keep small roadside greenery only if its reduced crown still fits.
    H=Math.min(H,3.5)
    if(!clearance.tree([X,Y],H*(pine?.26:.38)))return
@@ -596,6 +611,7 @@ export function ground(a,data,trees){
   plant(X,Y,5+n%8,n,n%5<3)
  }
  for(let [X,Y] of data.trees)if(inside([X,Y],B))plant(X,Y,8,X*117|0,false)
+ if(inside(bartovaChestnut.p,B))plant(...bartovaChestnut.p,bartovaChestnut.height,473128,false,true)
  if(!intersects(B,[-95,-45,60,55]))return
  const sq=data.square
  poly(sq.square.map(proj),mix(P.pave,P.snow,.48),P.snow,s*.65)
