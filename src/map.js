@@ -20,8 +20,7 @@ export const read=async(name,onload)=>{
  return name.endsWith('json')?JSON.parse(new TextDecoder().decode(b)):b
 }
 export async function load(onload){
- const [city,sq,reg,local,forest,index]=await Promise.all(['city.json','square.json','relief.bin','valley.bin','trees.bin','search.json'].map(n=>read(n,onload)))
- const buildingAttributes=await read('building-attributes.json',()=>{}).catch(()=>({schema:1,source:'unavailable',buildings:{}}))
+ const [city,sq,reg,local,forest,index,buildingAttributes]=await Promise.all([...['city.json','square.json','relief.bin','valley.bin','trees.bin','search.json'].map(n=>read(n,onload)),read('building-attributes.json',()=>{}).catch(()=>({schema:1,source:'unavailable',buildings:{}}))])
  return {city,sq,reg,local,forest,index,buildingAttributes}
 }
 export function createMap(raw,config,ready,fail){
