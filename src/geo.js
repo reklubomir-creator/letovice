@@ -377,8 +377,8 @@ export function cityData(city,sq){
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
  // Keep furnishings out of the designated service corridor.
- square.trees=square.trees.filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
- square.benches=square.benches.filter(p=>squareAccessGap([p[0]+.9,p[1]+.1])>squareAccessWidth/2+1.3)
+ square.trees=(square.trees||[]).filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+ square.benches=(square.benches||[]).filter(p=>squareAccessGap([p[0]+.9,p[1]+.1])>squareAccessWidth/2+1.3)
  lines.push({id:-180011,k:'service',name:'',bridge:0,w:squareAccessWidth,detail:['1','paving_stones'],policeOnly:true,b:bounds(squareAccessPoints),...distancePath(squareAccessPoints)})
  if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
  // The source has a crossing for each direction at the same node.
