@@ -415,6 +415,9 @@ function bind(M){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
   para('Plynulost: prostorové vyhledávání okolních chodců, úspornější průchod lesními body a adaptivní rozlišení pouze při otáčení. Po dokončení gesta se vykreslí plný detail. Voda a půlicí čáry sportovišť sledují geometrii mapy.')
+  const sig=M.railSignalInfo
+  para('Železniční návěstidla: polohy, směr a typ se načítají z OpenStreetMap přes Overpass. Barvy jsou pouze ilustrativní simulace podle vlaků v mapě, nikoli stav zabezpečovacího zařízení Správy železnic. Chybějící polohy nevymýšlíme.')
+  if(sig)small('Návěstidla: '+({loading:'načítání',cache:'uložená OSM data',osm:'OSM data',unavailable:'zdroj nedostupný'}[sig.source]||sig.source)+' · '+sig.count+' zobrazených modelů.')
   const perf=M.performanceStats?.()
   if(perf){element('h3',panel,'Výkon na tomto zařízení');small('Poslední celý obraz: '+(perf.renderMs==null?'—':perf.renderMs+' ms')+' · animace: '+perf.animationMs+' ms/snímek · přibližně '+(perf.fps??'—')+' FPS (cíl '+perf.targetFps+'). Orientační hodnoty, nikoli benchmark.')}
   para('Opraven úzký výběžek půdorysu ZŠ Komenského; výzdoba fasád se drží uvnitř stěn. Animace využívá rychlou kontrolu viditelnosti a bezeztrátový přenos hloubkových dat z workeru. Pěší trasy se vytvářejí postupně, aby méně zatěžovaly ranní špičku.')

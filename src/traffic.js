@@ -1,3 +1,4 @@
+import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
 import {bayRoute,departures} from './square-stops.js'
 import {alignment,coach} from './rail.js'
 import {roadPose,roadIndex,walkerBox,laneMatcher} from './road-collision.js'
@@ -115,7 +116,9 @@ export function correctedPosition(run,len,time,fix){
 }
 
 export function movement(M,data,vehicle,gps=connectKordis(M)){
- let fixes=new Map()
+ let fixes=new Map(),railSignals=[]
+ M.railSignalInfo={source:'loading',count:0}
+ loadRailSignals(M.data.tracks,(signals,source)=>{railSignals=signals;M.railSignalInfo={source,count:signals.length}})
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
@@ -427,6 +430,14 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
    drawGates(M,z,signals[k],now,queue)
+  }
+  if(M.z>1.3&&railSignals.length){
+   const active=[...trainStates.values()]
+   for(const s of railSignals){
+    const [x,y]=M.screen(s.x,s.y)
+    if(x<-60||x>M.w+60||y<-60||y>M.h+60)continue
+    queue([s.x,s.y],()=>drawRailSignal(M,s,signalAspect(s,active)))
+   }
   }
   if(walk)walk(queue,(p,r)=>bodies.free(walkerBox(p,r)),(p,r)=>approach.free(walkerBox(p,r)))
   for(const o of draws.sort((a,b)=>a.depth-b.depth))o.draw()

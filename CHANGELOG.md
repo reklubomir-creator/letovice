@@ -1,3 +1,7 @@
+## 1.7.92 — Železniční návěstidla
+
+- Načítání mapovaných hlavních a předvěstních světelných návěstidel z OSM/Overpass, s týdenní lokální cache. Orientace vychází ze směru koleje; simulované návěsti reagují na pohyb vlaků, nikoli na reálné zabezpečovací zařízení. Bez dostupných mapových dat se polohy nevymýšlejí.
+
 ## 1.7.91 — Krytí vyvýšených kolejí
 
 - Vyvýšené kolejové lože zachovává původní neprůhledné vykreslení; stíny okolních budov se přes ně nepřekreslují. Geometrie a hloubkové zakrytí z verze 1.7.90 zůstávají beze změny.
