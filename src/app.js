@@ -422,7 +422,7 @@ function bind(M){
    osmBadge.title='OSM · '+status.label;osmBadge.setAttribute('aria-label',osmBadge.title)
   }
   if(type==='osm'){
-   const key=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo])
+   const key=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo,M.osmTrafficInfo,M.osmStreetInfo])
    if(key!==osmPanelKey){const body=panel.querySelector('[data-osm-details]');if(body){osmDetails(body);osmPanelKey=key}}
   }
  }
@@ -463,7 +463,7 @@ function bind(M){
  function osmInfo(){
   open('osm','Mapová data OSM','Zdroje a dostupnost')
   const body=element('div',panel);body.dataset.osmDetails=''
-  osmDetails(body);osmPanelKey=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo])
+  osmDetails(body);osmPanelKey=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo,M.osmTrafficInfo,M.osmStreetInfo])
   action('Zpět na mapu',close,null,true)
  }
  function about(){
