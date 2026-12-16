@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.66 · 16. 12. 2026
+
+- Nejbližší zastávka nad jízdním řádem má výslovně označený příjezd nebo odjezd, plán a odhad (nebo informaci, že není dostupný).
+- Přehled přepíná na další událost bez čekání na změnu minuty; doplněn regresní test pro příjezdy, odjezdy a zpoždění.
+- Ostatní opravy z verze 1.7.65 zůstávají zachovány.
+
 ## 1.7.65 · 16. 12. 2026
 
 - Patička vedle verze ukazuje GPS a zelenou nebo červenou tečku. Klepnutím se otevřou podrobnosti u spojů.

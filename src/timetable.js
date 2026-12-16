@@ -36,11 +36,12 @@ export function timetableRows(marks,seconds,t){
  let next=-1
  return marks.map(([id,a,d],i)=>{
   const times=i===last&&last>0?[a]:!i||a===d?[d]:[a,d]
-  const estimates=times.map(planned=>{
+  let nextIndex=-1
+  const estimates=times.map((planned,j)=>{
    if(planned+(seconds??0)<t-1)return null
-   if(next<0)next=i
+   if(next<0){next=i;nextIndex=j}
    return seconds==null?null:planned+seconds
   })
-  return {id,times,estimates,next:i===next}
+  return {id,times,estimates,next:i===next,nextIndex}
  })
 }

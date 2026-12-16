@@ -46,6 +46,19 @@ test('Apply current delay only to remaining events, including layovers and midni
  assert.deepEqual(timetableRows(stops,null,85000).map(r=>r.estimates),[[null],[null,null],[null]])
  assert.deepEqual(timetableRows(stops,0,85000)[0].estimates,[85200])
 })
+test('Next event switches between arrival, departure and stops within one minute',()=>{
+ const stops=[['a',3600,3600],['b',3660,3680],['c',3690,3690]]
+ const event=(delay,t)=>{
+  const row=timetableRows(stops,delay,t).find(r=>r.next)
+  return row?[row.id,row.nextIndex]:null
+ }
+ assert.deepEqual(event(0,3660),['b',0])
+ assert.deepEqual(event(0,3662),['b',1])
+ assert.deepEqual(event(0,3682),['c',0])
+ assert.equal(event(0,3692),null)
+ assert.deepEqual(event(null,3662),['b',1])
+ assert.deepEqual(event(10,3672),['b',1])
+})
 test('A delayed departure stays on the correct board until its estimate passes',()=>{
  const day=Date.parse('2026-12-16')/86400000
  const trip=['272','3','Letovice, náměstí','1',0,0,0,[['U12736Z14',3590,3600,0],['U12707Z1',3720,3720,50]],1,1]

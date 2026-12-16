@@ -220,21 +220,23 @@ function bind(M){
   const current=findLiveRun(M.live,run)
   const {seconds}=delayReport(current,now)
   const stamp=freshGps(current?.gpsFix?.stamp,now)?current.gpsFix.stamp:null
-  const key=[seconds,stamp,!!current,Math.floor(t/60)].join('|')
+  const rows=timetableRows(marks,seconds,t)
+  const next=rows.find(row=>row.next)
+  const key=[seconds,stamp,!!current,rows.indexOf(next),next?.nextIndex].join('|')
   if(key===vehicleSource.key)return
   vehicleSource.key=key
   locate.hidden=!current||current.empty
   status.replaceChildren()
   timing(status,current)
   if(stamp)status.append(' · GPS '+gpsTime(stamp))
-  const rows=timetableRows(marks,seconds,t)
-  const next=rows.find(row=>row.next)
   if(next){
-   const i=next.times.findIndex(time=>time+(seconds??0)>=t-1)
-   const kind=next===rows.at(-1)||next.times.length===2&&!i?'Příjezd':'Odjezd'
+   const i=next.nextIndex
+   const kind=(rows.length>1&&next===rows.at(-1))||(next.times.length===2&&i===0)?'Příjezd':'Odjezd'
    const eta=next.estimates[i]
-   element('small',status,kind+' · '+(M.stopNames[next.id]||next.id))
-   element('b',status,'Plán '+serviceTime(next.times[i])+(eta==null?'':' → odhad '+serviceTime(eta)))
+   element('small',status,'Nejbližší zastávka · '+(M.stopNames[next.id]||next.id))
+   element('b',status,kind+' · plán '+serviceTime(next.times[i])+' → '+(eta==null?'odhad nedostupný':'odhad '+serviceTime(eta)))
+  }else{
+   element('small',status,'Podle dostupných časů již nejsou další zastávky.')
   }
   if(seconds==null)element('small',status,'Zpoždění není známé. Zobrazen je pouze plán.')
   if(seconds<0)element('small',status,'Vozidlo má náskok. Odjezd si ověř u dopravce.')
@@ -342,6 +344,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Nad jízdním řádem je nejbližší zastávka s plánovaným a odhadovaným časem příjezdu nebo odjezdu. Přehled se aktualizuje při přechodu na další čas; pokud není hlášení, odhad se nevymýšlí.')
   para('U čísla verze najdeš GPS. Zelená tečka znamená příjem aktuálních poloh IDS JMK, červená čekání nebo výpadek. Klepnutím otevřeš spoje.')
   para('Vyber spoj nebo označník zastávky. Uvidíš jízdní řád celé trasy a při dostupném hlášení i odhad se zpožděním. Upravili jsme stanoviště na nádraží, Nádražní 6 a průjezdy kolem staveb.')
   element('h3',panel,'Na co si dát pozor')
