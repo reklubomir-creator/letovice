@@ -338,6 +338,7 @@ function bind(M){
   for(const v of live)runButton(body,v,(v.train?'Vlak ':'Bus ')+v.line+' → '+v.dest)
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)runButton(body,v,hm(v.start)+' · '+v.line+' → '+v.dest)
+  element('small',body,'Kolony osobních aut jsou pouze simulované, případně odhadnuté z pomalého pohybu autobusů podle GPS.')
   element('small',body,'GPS pohyb je vyhlazen s přibližně 8sekundovým odstupem. Mezi hlášeními využívá odhad rychlosti podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.')
  }
  function connections(){
@@ -413,6 +414,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Při opakovaném pomalém pohybu autobusu podle čerstvých GPS dat mimo zastávku může mapa vytvořit krátkou ilustrační kolonu před ním. Okolní simulovaná auta mohou zpomalit ve stejném směru; po rozjezdu odhadovaná kolona postupně mizí. Nejde o měření skutečné automobilové dopravy.')
   para('Vlaky po uvolnění koleje postupně dohánějí zpoždění simulace, ale zachovávají bezpečné rozestupy a zastávky. Animace mapy využívá až 60 snímků za sekundu podle výkonu zařízení; ořez objektů za překážkami je úspornější.')
   para('Šipka Zpět v podnabídkách a detailech vrací o jednu úroveň, včetně výsledků vyhledávání a jízdních řádů. Křížek stále zavře celý panel.')
   para('Městská policie (Tyršova) a Policie ČR (Masarykovo náměstí) mají vlastní simulovaná služební auta. Ve školní dny vyjíždí městská hlídka k ZŠ Komenského, strážníci dojdou k přechodům na 7:30, v 8:00 se vracejí k autu a během dne vozidla příležitostně vyjíždějí po městě. Jde výhradně o fiktivní animaci, nikoli o skutečné polohy, počty, rozpisy směn nebo trasy policie. Ilustrativní vozidla Policie ČR parkují na pěší zóně před služebnou vedle radnice; nejde o evidenci skutečných vozidel.')
