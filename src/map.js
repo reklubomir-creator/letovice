@@ -27,7 +27,7 @@ export async function load(onload){
 export function createMap(raw,config,ready,fail){
  const city=document.querySelector('#city'),fx=document.querySelector('#weather')
  const ctx=city.getContext('2d',{alpha:false}),c=fx.getContext('2d'),busy=document.querySelector('#busy')
- const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq)
+ const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq,raw.buildingAttributes?.transport?.levels)
  let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,panTime=0,tween=null,shifting=false
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
   update(){dirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}

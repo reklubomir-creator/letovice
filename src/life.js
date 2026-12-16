@@ -12,7 +12,7 @@ import {pedestrianClearance,walkerRadius,roomFor} from './pedestrian-space.js'
 import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
 import {buildingEntrances} from './pedestrian-entrances.js'
 import {coach} from './rail.js'
-import {exposed,maskFarSide} from './bridge.js'
+import {exposed,maskFarSide,portalAt} from './bridge.js'
 import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
@@ -552,6 +552,7 @@ export function animate(M){
   }
   M.animationStats={...M.animationStats,walkers:active.length,walkerGraphs:graphs.size}
   for(const a of active){
+   if(portalAt(...a.p))continue
    const [u,v]=M.screen(...a.p)
    if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
    if(u<0||u>M.w||v<0||v>M.h+26)continue

@@ -13,7 +13,7 @@ import {prepareBuildingTypes,manualBuildingProfile} from './building-types.js'
 export function init({city,sq,reg,local,forest,buildingAttributes}){
  let trees=new Int16Array(forest.slice(0))
  for(let j=2;j<trees.length;j++)trees[j]+=trees[j-2]
- const data=prepareBuildingTypes(prepareCity(city,sq)),height=terrain(reg,local)
+ const data=prepareBuildingTypes(prepareCity(city,sq,buildingAttributes?.transport?.levels)),height=terrain(reg,local)
  if(buildingAttributes?.schema===1)for(const b of data.buildings){
   const entry=buildingAttributes.buildings?.[b.id]
   if(!entry||special.has(b.id)||manualBuildingProfile(b.id))continue

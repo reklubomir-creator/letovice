@@ -5,7 +5,7 @@ import {flowTracks,rippleSites} from './water-life.js'
 import {forestStart} from './performance.js'
 import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
-import {railLift,viaduct,spans,roadId} from './bridge.js'
+import {railLift,viaduct,otherDecks,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
@@ -281,7 +281,7 @@ export function ground(a,data,trees){
   }
   return point(x-dy*side,y+dx*side,l.k==='rail'?railLift(x,y):0)
  }
- const water=lines.filter(l=>['stream','river','canal'].includes(l.k))
+ const water=lines.filter(l=>!l.buried).filter(l=>['stream','river','canal'].includes(l.k))
  const details=data.transport||{roadJoins:[],waterJoins:[],crossings:[],zebras:[]}
  // Waterway centrelines continue below reservoirs. Clip these channel strokes
  // to the land so that the surface is continuous even at the dam.
@@ -296,7 +296,7 @@ export function ground(a,data,trees){
   c.clip('evenodd')
  }
  // Draw each bank/surface pass for the entire network before the next.
- const waterLinks=details.waterJoins.filter(j=>intersects(a.bounds,j.bounds))
+ const waterLinks=details.waterJoins.filter(j=>!j.l.buried&&!j.other.buried&&intersects(a.bounds,j.bounds))
  for(const [color,extra,factor] of [[P.snow,2.7,1],[P.edge,1.15,1],[P.ice,.5,1],[P.deep,0,1],[P.water,0,.81]]){
   for(const l of water)line(l.path,color,(l.w*factor+extra)*s)
   for(const j of waterLinks){
@@ -326,7 +326,7 @@ export function ground(a,data,trees){
    line([p(0,0),p(0,1)],mix('#b67c65',P.snow,.55),.18*s)
   }
  }
- const dry=lines.filter(l=>!water.includes(l)&&!['wall','row'].includes(l.k)&&(!foot.includes(l.k)||s>.34))
+ const dry=lines.filter(l=>!l.buried&&!water.includes(l)&&!['wall','row'].includes(l.k)&&(!foot.includes(l.k)||s>.34))
  // Paths are already projected. Undo vertical foreshortening for the
  // centreline while stroking, so the pen has the same tilt as the ground.
  const streetLine=(path,color,width,dash)=>{
@@ -477,6 +477,7 @@ export function ground(a,data,trees){
   }
  }
  viaduct(a)
+ otherDecks(a)
  // All railways use the same physical gauge and transverse sleepers, including
  // the two bridge spans. Draw these after the deck so nothing gets covered.
  for(const l of dry.filter(l=>l.k==='rail')){

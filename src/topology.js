@@ -124,8 +124,15 @@ function clearFurniture(data,find){
 }
 
 // Apply the same geometry to rendering and to the pedestrian obstacle map.
-export function prepareCity(city,sq){
+export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
+ for(const l of lines){
+  const t=levels?.[l.id]
+  if(!t)continue
+  l.level=t
+  if(isWater(l)&&(['culvert','yes','flooded'].includes(t.tunnel)||t.covered==='yes'))l.buried=true
+  if(t.bridge&&t.bridge!=='no'&&l.id>0)l.bridge=1
+ }
  const find=index(lines.filter(l=>isRoad(l)||l.k==='rail'||l.k==='platform'))
  const extra=[]
  for(const l of lines)if(l.k==='wall'){
@@ -168,7 +175,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   const a=rail.pts[i-1],b=rail.pts[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]
   for(const e of find(mid,Math.hypot(b[0]-a[0],b[1]-a[1])/2)){
    const p=segmentCross(e.a,e.b,a,b)
-   if(!p||railLift(...p)>.35)continue
+   if(!p||railLift(...p)>.35||separated(rail.level,e.l.level))continue
    const angle=Math.atan2(e.b[1]-e.a[1],e.b[0]-e.a[0])
    let old=crossings.find(c=>Math.hypot(c.x-p[0],c.y-p[1])<11&&Math.abs(Math.sin(c.angle-angle))<.45)
    if(old){if(old.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<.4))continue;old.points.push(p);old.x=old.points.reduce((n,q)=>n+q[0],0)/old.points.length;old.y=old.points.reduce((n,q)=>n+q[1],0)/old.points.length}
@@ -296,7 +303,7 @@ export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[
  }
 }
 function streetFurniture(lines,crossings,buildings,zones){
- const motor=lines.filter(l=>motorKinds.has(l.k)),waterFind=index(lines.filter(isWater))
+ const motor=lines.filter(l=>motorKinds.has(l.k))
  const clearance=furnitureClearance(lines,crossings,buildings,zones)
  const lamps=[],used=new Map(),cell=10
  function reserve(p){
@@ -319,12 +326,11 @@ function streetFurniture(lines,crossings,buildings,zones){
    }
   }
  }
- const guardedBridges=new Set()
- for(const l of lines.filter(l=>l.bridge&&motorKinds.has(l.k)&&l.len>=8)){
-  for(let i=1;i<l.pts.length;i++){
-   const a=l.pts[i-1],b=l.pts[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]
-   if([...waterFind(mid,Math.hypot(b[0]-a[0],b[1]-a[1])/2+5)].some(e=>e.l.w>=4&&segmentCross(a,b,e.a,e.b))){guardedBridges.add(l.id);break}
-  }
- }
+ const guardedBridges=new Set(lines.filter(l=>l.bridge&&l.level?.railing==='yes').map(l=>l.id))
  return {lamps,guardedBridges}
+}
+
+export function separated(a={},b={}){
+ const buried=t=>t.tunnel&&t.tunnel!=='no'&&t.tunnel!=='building_passage'
+ return !!(buried(a)||buried(b)||Number(a.layer||0)!==Number(b.layer||0))
 }

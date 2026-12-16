@@ -7,7 +7,7 @@ const halfWidth=4.65,halfSpan=6.3,deck=4.45,approach=32
 export const cross=(x,y)=>(x-cx)*cos+(y-cy)*sin
 const longitudinal=(x,y)=>(y-cy)*cos-(x-cx)*sin
 export function railLift(x,y){
- if(Math.abs(x-cx)>32||Math.abs(y-cy)>85||Math.abs(cross(x,y))>11)return 0
+ if(Math.abs(x-cx)>32||Math.abs(y-cy)>85||Math.abs(cross(x,y))>11)return additionalLift(x,y)
  const f=Math.min(1,Math.max(0,(Math.abs(longitudinal(x,y))-8)/65))
  return deck*(1-f*f*(3-2*f))
 }
@@ -55,6 +55,8 @@ export function viaduct(a){
 // Split a moving vehicle at the two portal planes. The visible front and
 // rear shorten independently, including for a bus longer than the opening.
 export function exposed(x,y,tx,ty,L){
+ const g=portalAt(x,y,L)
+ if(g&&Math.abs(down(g,x,y))<g.b+1)return trimPortal(g,x,y,tx,ty,L)
  const offset=cross(x,y),dir=tx*cos+ty*sin
  if(Math.abs(offset)>halfWidth+L||Math.abs(longitudinal(x,y))>9||Math.abs(dir)<.35)return [[-L,L]]
  const a=(-halfWidth-offset)/dir,b=(halfWidth-offset)/dir
@@ -76,4 +78,58 @@ export function maskFarSide(M,x,y){
  for(let i=1;i<ring.length;i++)c.lineTo(...ring[i])
  c.closePath();c.clip('evenodd')
  return true
+}
+
+// Railway spans in the rest of the city. Both the worker and the coaches
+// evaluate the same smooth approaches, including the four station tracks.
+import {axes} from './bridge-axes.js'
+const across=(a,x,y)=>(x-a.x)*a.C+(y-a.y)*a.S
+const down=(a,x,y)=>(y-a.y)*a.C-(x-a.x)*a.S
+const localPoint=(a,u,v)=>[a.x+u*a.C-v*a.S,a.y+u*a.S+v*a.C]
+const smooth=t=>t*t*(3-2*t)
+const rise=(a,v)=>a.h*(1-smooth(Math.min(1,Math.max(0,(Math.abs(v)-a.b-1)/(a.road?73:42)))))
+function additionalLift(x,y){
+ let h=0
+ for(const a of axes){
+  if(Math.abs(y-a.y)>96||Math.abs(x-a.x)>96)continue
+  const gap=Math.max(0,Math.abs(across(a,x,y))-a.w)
+  if(gap<8)h+=rise(a,down(a,x,y))*(1-smooth(gap/8))
+ }
+ return h
+}
+export function otherDecks(a){
+ const {point,poly,line,s,cam,P}=a
+ for(const g of axes){
+  if(!a.visible(...point(g.x,g.y),s*48))continue
+  const {h,b}=g,w=(-cam.S*g.C+cam.C*g.S>0?1:-1)*g.w
+  const p=(u,v,z)=>point(...localPoint(g,u,v),z)
+  const quad=(u,v,U,V,z)=>[p(u,v,z),p(U,v,z),p(U,V,z),p(u,V,z)]
+  poly(quad(-w,-b,w,b,0),'#14243eac')
+  const near=cam.S*g.S+cam.C*g.C>0?1:-1
+  const thickness=g.road?.85:.48
+  for(const sign of [-near,near]){
+   const y=sign*b,back=y+sign*2
+   if(sign!==near)poly([p(-w,y,0),p(w,y,0),p(w,y,h),p(-w,y,h)],P.edge)
+   for(let j=0;j<20;j+=2){
+    const y0=y+sign*j,y1=y0+sign*2
+    poly([p(w,y0,rise(g,y0)*smooth(j/20)),p(w,y1,rise(g,y1)*smooth((j+2)/20)),p(w,y1,rise(g,y1)),p(w,y0,rise(g,y0))],P.edge)
+   }
+   poly([p(w,y,0),p(w,back,0),p(w,back,h),p(w,y,h)],P.stone,P.ink,.13*s)
+   if(s>1)for(let k=.52;k<h;k+=.64)line([p(w,y,k),p(w,back,k)],P.edge,.075*s)
+  }
+  poly([p(w,-b,h-thickness),p(w,b,h-thickness),p(w,b,h),p(w,-b,h)],P.wall,P.ink,.15*s)
+  line([p(w,-b,h-thickness),p(w,b,h-thickness)],P.dark,.24*s)
+  // Opaque ballast across the whole slab, with no inferred railings.
+  poly(quad(-w,-b,w,b,h),P.stone,P.edge,.14*s)
+  for(const u of [-w,w])line([p(u,-b,h),p(u,b,h)],P.wall,.28*s)
+ }
+}
+export function portalAt(x,y,margin=0){
+ for(const a of axes)if(a.road&&Math.abs(y-a.y)<45&&Math.abs(x-a.x)<45&&Math.abs(down(a,x,y))<=a.b+margin&&Math.abs(across(a,x,y))<=a.w+margin)return a
+}
+function trimPortal(a,x,y,tx,ty,L){
+ const offset=across(a,x,y),dir=tx*a.C+ty*a.S
+ if(Math.abs(dir)<.35)return [[-L,L]]
+ const A=(-a.w-offset)/dir,B=(a.w-offset)/dir
+ return [[-L,Math.min(L,A,B)],[Math.max(-L,A,B),L]].filter(([lo,hi])=>hi-lo>.01)
 }

@@ -11,7 +11,7 @@ export function railDepthFaces(l,a){
   const A=pts[i-1],B=pts[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)
   if(L<.001)continue
   // Only the raised viaduct and its approaches need this additional surface.
-  if(Math.min(A[0],B[0])>-185||Math.max(A[0],B[0])<-245||Math.min(A[1],B[1])>25||Math.max(A[1],B[1])<-140)continue
+  if(L<4&&railLift(A[0],A[1])===0&&railLift(B[0],B[1])===0)continue
   const n=Math.max(1,Math.ceil(L/2))
   const v=(t,side)=>{
    const x=A[0]+dx*t-dy/L*side,y=A[1]+dy*t+dx/L*side
