@@ -4,6 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {geo,wgs,terrain,camera,cityData,tree,pointIn,along,inside} from '../src/geo.js'
 import {makeSearch,places,byId} from '../src/places.js'
 import {localLight} from '../src/palette.js'
+import {ceramicChimney} from '../src/ceramic-chimney.js'
 
 const json=n=>JSON.parse(read('data/'+n+'.json','utf8'))
 const bin=n=>new Uint8Array(read('data/'+n+'.bin')).buffer
@@ -63,7 +64,13 @@ test('Koleje pro oba směry a návaznost silnice přes náměstí',()=>{
 test('Vazby staveb a památek',()=>{
  assert.ok(data.buildings.length>=7000)
  for(const p of places)for(const id of p.ids){
-  if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43]);else assert.ok(data.buildings.some(b=>b.id===id),p.name)
+  // Standalone rendered landmarks are not OSM building footprints.
+  if(id===ceramicChimney.id){
+   assert.equal(p.id,'komin-keramika')
+   assert.deepEqual([p.x,p.y],ceramicChimney.position)
+   assert.equal(search.lookup(id,p.x,p.y,8)?.id,p.id)
+  }else if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43])
+  else assert.ok(data.buildings.some(b=>b.id===id),p.name)
   const picked=search.lookup(id,p.x,p.y,8)
   assert.ok(picked.id===p.id||picked.ids.includes(id)&&picked.name.includes(p.name),p.name)
  }
