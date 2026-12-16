@@ -1,4 +1,5 @@
 import {pointIn,random,distancePath,clamp,intersects} from './geo.js'
+import {parkingRate} from './day-rhythm.js'
 const inZone=(p,z)=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(r=>pointIn(p,r))
 const gap=(p,a,b)=>{
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
@@ -23,6 +24,30 @@ export function depotBuses(data){
  return stationDepotBays.map(([x,y],i)=>({x,y,angle,color:i,occupancy:[.15,.42,.71][i],depot:true,stationParking:true,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}))
  .filter(b=>!data.buildings.some(o=>[-5,0,5].some(d=>[-1.2,0,1.2].some(v=>inZone([b.x+dx*d-dy*v,b.y+dy*d+dx*v],o)))))
 }
+const residentialLots=new Set([282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172])
+const retailPlaces=[[86.7,-85.4],[34.6,-475.4],[513.7,231.3],[126,-746.9]]
+export function parkingKind(car){
+ if(car.truckYard)return 'truck'
+ if(car.depot)return 'depot'
+ if(car.stationParking||car.lot===985142071)return 'station'
+ if(car.residentialParking||residentialLots.has(car.lot))return 'residential'
+ if([47157571,69728059,69728098].includes(car.lot))return 'pool'
+ if(car.lot===283440873)return 'cemetery'
+ if(car.category)return car.category
+ if(retailPlaces.some(([x,y])=>Math.hypot(car.x-x,car.y-y)<100))return 'retail'
+ if(Math.hypot(car.x,car.y)<300)return 'centre'
+ return 'general'
+}
+export function parkingCategory(zone,buildings){
+ if(zone.residentialParking||residentialLots.has(zone.id))return 'residential'
+ const [x,y,X,Y]=zone.b,cx=(x+X)/2,cy=(y+Y)/2
+ if(retailPlaces.some(([u,v])=>Math.hypot(cx-u,cy-v)<100))return 'retail'
+ if(Math.hypot(cx,cy)<300)return 'centre'
+ const neighbours=buildings.filter(b=>intersects([x-55,y-55,X+55,Y+55],b.b))
+ const residential=neighbours.filter(b=>['house','residential','apartments','detached','semidetached_house','terrace','dormitory'].includes(b.k)).length
+ const jobs=neighbours.filter(b=>['industrial','commercial','office','school','warehouse','retail'].includes(b.k)).length
+ return residential>=2&&residential>jobs?'residential':jobs>0?'work':'general'
+}
 export function parkedVehicles(data){
  const all=[]
  for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
@@ -42,6 +67,7 @@ export function parkedVehicles(data){
   }
   const ring=z.rings[0],b=z.b
   if(b[2]-b[0]<2||b[3]-b[1]<2)continue
+  const category=parkingCategory(z,data.buildings)
   const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail'].includes(l.k))
   const buildings=data.buildings.filter(l=>intersects([b[0]-4,b[1]-4,b[2]+4,b[3]+4],l.b))
   let best=0,axis=0
@@ -58,7 +84,7 @@ export function parkedVehicles(data){
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return
    if(all.some(v=>Math.hypot(v.x-x,v.y-y)<2.65))return
    const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
-   const car={x,y,angle,color,occupancy,lot:z.id,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
+   const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    slots.push(car);all.push(car)
   }
   const add=(u,v,a)=>addWorld(u*co-v*si,u*si+v*co,a)
@@ -87,15 +113,10 @@ export function parkedVehicles(data){
  }
  return all.concat(depotBuses(data))
 }
-export function parkingOccupancy(car,hour){
- const residential=car.residentialParking||[282549822,283442019,283442021,437497916,437497917,437497918,437502662,593857442,593857443,593857444,593857445,593857446,708044380,708044384,708044390,708046176,1287059497,1287059498,1287059500,1287059501,1287059502,1330868172].includes(car.lot)
- const pool=[47157571,69728059,69728098].includes(car.lot),day=hour>=7&&hour<19
- const evening=hour>=18||hour<7
- if(car.truckYard)return car.occupancy<(car.heavy||car.depot?(evening?.95:.82):.35)
- if(car.lot===283440873)return car.occupancy<(day?.36:.09)
- if(car.depot)return car.occupancy<(evening?.98:.56)
- if(car.stationParking||car.lot===985142071)return car.occupancy<(hour>=6&&hour<18?.96:.30)
- return car.occupancy<(pool?.16:residential?(evening?.98:.56):day?.67:.30)
+export function parkingOccupancy(car,hour,weekend=false){
+ const kind=parkingKind(car)
+ const rate=car.truckYard&&!car.heavy&&!car.depot?.35:parkingRate(kind,hour,weekend)
+ return car.occupancy<rate
 }
 export function emergencyTrips(day,hour,routeIds){
  if(!routeIds.length)return []

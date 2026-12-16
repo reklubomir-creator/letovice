@@ -13,6 +13,7 @@ import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
+import {activityTime,dailyCurve,stableRoll} from './day-rhythm.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -303,8 +304,7 @@ export function animate(M){
  let flakes=Array.from({length:360},()=>[r(),r(),r(),r()*200]),particles=[],finale=0,flurry=0
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
  const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
- const parkingClock=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',hour:'numeric',hourCycle:'h23'})
- let parkingHour=Number(parkingClock.format(new Date())),parkingStamp=0,visibleParking=[]
+ let activity=activityTime(),parkingStamp='',visibleParking=[]
  let traffic
  read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
  M.vehicleAt=(x,y)=>{
@@ -367,10 +367,11 @@ export function animate(M){
  }
  function move(time,dt){
   const s=M.z,parkedDraws=[]
+  const stamp=Math.floor(Date.now()/60000)+':'+config.time
+  if(stamp!==parkingStamp){parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)}
+  const pedestrianRate=dailyCurve(activity.hour,[[0,.03],[4,.03],[6,.18],[8,.65],[12,.8],[16,1],[19,.6],[22,.13],[24,.03]])
   if(s>.65){
-   const stamp=Math.floor(Date.now()/60000)
-   if(stamp!==parkingStamp){parkingStamp=stamp;parkingHour=Number(parkingClock.format(new Date()))}
-   const occupied=visibleParking.filter(p=>parkingOccupancy(p,parkingHour)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
+   const occupied=visibleParking.filter(p=>parkingOccupancy(p,activity.hour,activity.weekend)).map(p=>({p,depth:M.screen(p.x,p.y)[1]}))
    for(const {p} of occupied)parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined})})
   }
   parkedDraws.push(...winter(time))
@@ -383,7 +384,7 @@ export function animate(M){
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
-  if(inside([-171,-24],walkBounds)){
+  if(activity.hour>=8&&activity.hour<20&&inside([-171,-24],walkBounds)){
    const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
    if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
     occupied.push(bear)
@@ -392,6 +393,7 @@ export function animate(M){
   }
   let budget=2
   const get=(key,l,i,speed,fraction)=>{
+   if(stableRoll(key,'daily-pedestrian')>=pedestrianRate)return
    let a=agents.get(key)
    if(a){
     if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
@@ -417,6 +419,7 @@ export function animate(M){
   // An agent can continue along other streets after leaving its spawn path.
   for(const [key,a] of agents){
    if(!a)continue
+   if(stableRoll(key,'daily-pedestrian')>=pedestrianRate){a.active=false;continue}
    if(!a.finished&&inside(a.p,walkBounds)){wanted.add(a);a.seen=time}
    else if(time-a.seen>150)agents.delete(key)
   }

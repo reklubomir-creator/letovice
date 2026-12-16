@@ -4,6 +4,7 @@ import {UP,RELIEF,terrainRing,clamp,random,intersects,pointIn} from './geo.js'
 import {mix} from './palette.js'
 import {garland,wreath} from './winter.js'
 import {clockHands} from './clock-time.js'
+import {litWindow,pickNightWindows,deepNight,stableRoll,windowRate} from './day-rhythm.js'
 const plaster=['#e6b486','#f4e3bf','#ec9992','#f9ce87','#d1d9ca','#bbadaf','#fae2cf','#dfafa1','#f5d69c','#d29c7b','#9abcbf','#efd4b1']
 const tiles=['#ad5144','#bc543f','#8b4744','#98403d','#ad5144','#75505b','#555169','#8a4550']
 const shops={
@@ -386,7 +387,8 @@ function facade(a,b,f){
   box(0,-h,L,.72*s,brand[0])
   if(len>10){
    const X=L*.5,W=Math.min(L*.58,8*s)
-   box(X-W/2,-2.7*s,W,2.7*s,'#344e62')
+   const open=windowRate(kind,a.activity.hour,a.activity.weekend)>.3
+   box(X-W/2,-2.7*s,W,2.7*s,open&&a.t>.18?mix('#ffe1a0','#344e62',.22):'#344e62')
    for(let j=1;j<4;j++)box(X-W/2+j*W/4,-2.7*s,.13*s,2.7*s,'#b8c5c6')
    box(X-W*.65,-3.15*s,W*1.3,.46*s,brand[0])
    const signW=Math.min(L*.8,7.2*s),signH=1.05*s
@@ -466,7 +468,7 @@ function facade(a,b,f){
    if(balcony)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
    for(let k=0;k<levels;k++){
     const top=-hw*(k+.79),hi=hw*(stair?.40:.51),W=Math.min(pitch*(stair?.52:.69),(stair?1.15:1.86)*s),left=X-W/2
-    const lit=rng()<(.15+.40*a.t)
+    const lit=litWindow(b.id,kind,f.j,j,k,a.activity,a.t,b.nightWindows)
     if(k===0&&entrances.some(e=>Math.abs(X-e)<pitch*.6))continue
     box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
     box(left,top,W,hi,lit?P.gold:estate?'#344b60':mix(P.water,P.ink,.62))
@@ -583,7 +585,7 @@ function facade(a,b,f){
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
    let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
    let hi=hw*(isDoor?.75:kind==='church'?.72:isArch?.64:heavy?.57:.494),top=-hw*(k+.75)
-   let left=X-wid/2,lit=rng()<(.21+.50*a.t+(b.centre?.18:0))||isArch||isDoor
+   let left=X-wid/2,lit=litWindow(b.id,kind,f.j,j,k,a.activity,a.t)
    if(s<1.32){box(left,top,wid,hi,lit?P.gold:P.dark);continue}
    let F=s*.22
    if(isArch&&church){
@@ -600,7 +602,7 @@ function facade(a,b,f){
    }
    box(left-F,top-F,wid+2*F,hi+F*2,trim)
    box(left,top,wid,hi,P.dark)
-   let pane=lit?(rng()>.52?'#ffe285':'#ffb335'):mix(P.ink,P.water,.44)
+   let pane=lit?(stableRoll(b.id,f.j,j,k,'warm')>.52?'#ffe285':'#ffb335'):mix(P.ink,P.water,.44)
    if(lit)glow(X,top+hi*.53,wid*1.65,'#ff9220',.15+a.t*.31)
    box(left+.14*s,top+.16*s,wid-.29*s,hi-.32*s,pane)
    if(lit&&s>=2)box(left+.2*s,top+.18*s,wid-.47*s,hi*.38,P.light)
@@ -1095,6 +1097,18 @@ export function buildings(a,city){
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
   b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova','mas11'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  if(kind==='apartments'&&deepNight(a.activity.hour)){
+   const keys=[]
+   for(let edge=0;edge<rings[0].length;edge++){
+    const layout=apartmentFacadeLayout(b,edge),p=rings[0][edge],q=rings[0][(edge+1)%rings[0].length],len=Math.hypot(p[0]-q[0],p[1]-q[1])
+    const pitch=Math.min(2.65,len/Math.max(1,layout.windows.length))
+    for(let j=0;j<layout.windows.length;j++)for(let k=0;k<levels;k++){
+     if(k===0&&layout.doors.some(d=>Math.abs(layout.windows[j]-d)*len<pitch*.6))continue
+     keys.push(edge+':'+j+':'+k)
+    }
+   }
+   b.nightWindows=pickNightWindows(id,keys)
+  }
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue

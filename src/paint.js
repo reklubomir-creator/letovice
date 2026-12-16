@@ -1,5 +1,6 @@
 import {camera,viewBounds,random,UP} from './geo.js'
 import {palette,mix} from './palette.js'
+import {activityTime} from './day-rhythm.js'
 export function surface(w,h){
  if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h)
  const c=document.createElement('canvas');c.width=w;c.height=h;return c
@@ -40,7 +41,7 @@ export function artist(canvas,cam,spec,alpha=false){
  const visible=(x,y,r=0)=>x>=-r&&x<=w+r&&y>=-r&&y<=h+r
  c.lineJoin='round';c.lineCap='round'
  return {c,P,cam,w,h,s,t,u,v,ox,oy,box,point,path,line,poly,ellipse,glow,spark,shadow,visible,lights,smoke,objects,hits,water,mask,add,clockMinute:spec.clockMinute??Math.floor(Date.now()/60000),
-  bounds:viewBounds(cam,u,v,w/s,h/s,150)}
+  activity:activityTime(spec.clockMinute,spec.activityMode),bounds:viewBounds(cam,u,v,w/s,h/s,150)}
 }
 export function relief(a){
  const {c,cam,P,w,h,s,ox,oy}=a

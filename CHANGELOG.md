@@ -1,5 +1,13 @@
 # Historie Vánočních Letovic
 
+## 1.7.72 · 16. 12. 2026
+
+- Denní rytmus osvětlení oken; v hluboké noci jedno až tři vybraná okna na bytový dům. Výběr je stabilní při otáčení a překreslení.
+- Osvětlení obytných domů, škol, obchodů a veřejných budov podle modelovaných časových profilů.
+- Parkování se mění po minutách podle účelu parkoviště: obytné, nádražní, centrum, obchodní, pracovní, hřbitov a další. Zohledněny víkendy.
+- Méně chodců v noci; ruční režim dne, soumraku či noci umožňuje prohlédnout odpovídající modelovaný denní rytmus. Hodiny a živá doprava zůstávají skutečné.
+- Nejde o měřenou obsazenost či skutečné rozsvícení domů.
+
 ## 1.7.71 · 16. 12. 2026
 
 - Rozpoznávání cyklického blokování silničních vozidel po osmi sekundách. GPS autobus má přednost, při skutečné patové situaci se uvolní pouze simulovaný provoz.

@@ -140,7 +140,7 @@ function bind(M){
  }
  function toggle(k){config[k]=!config[k];mode()}
  function light(){
-  open('light','Denní doba','Osvětlení města')
+  open('light','Denní doba','Osvětlení a ilustrační denní rytmus')
   for(const [k,v] of Object.entries(times)){
    let b=element('button',panel,v,'row')
    b.setAttribute('aria-current',k===config.time)
@@ -370,6 +370,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Město má denní rytmus: v hluboké noci svítí jen několik oken paneláků, parkoviště u bydlení jsou plnější a přes den se auta přesouvají k nádraží, obchodům a centru. Počet chodců se mění podle hodiny. Obsazenost i osvětlení jsou modelované, nikoli měřené.')
   para('Doprava rozpoznává vzájemné zablokování vozidel. Při patové situaci uvolní pouze simulovaný provoz; vozidla s aktuálním GPS hlášením mají přednost. Běžné čekání na přejezdu a kolony zůstávají.')
   para('GPS pohyb autobusů a vlaků je plynule vyrovnáván s osmivteřinovým odstupem. Nová měření již běžně nepřemisťují vozidla skokem; zpoždění spoje je nadále převzaté přímo z hlášení IDS JMK.')
   para('Kompas byl odstraněn a vlastní poloha má už jen ikonu. Otáčení zůstává dostupné gesty a v nastavení.')

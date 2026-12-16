@@ -229,7 +229,8 @@ export function createMap(raw,config,ready,fail){
   const S=prev?.spec
   const future=!!config.future
   const clockMinute=Math.floor(Date.now()/60000)
-  let need=!S||q!==S.q||t!==S.t||future!==S.future||clockMinute!==S.clockMinute
+  const activityMode=config.time
+  let need=!S||q!==S.q||t!==S.t||future!==S.future||clockMinute!==S.clockMinute||activityMode!==S.activityMode
   // Retain the last complete view while a distant jump or rotation is rendering.
   M.waiting=!!S&&(future!==S.future||q!==S.q||Math.abs(S.u-u)*z>w*.76||Math.abs(S.v-v)*z>h*.76||z/S.s*S.w<w*.61)
   if(shifting&&S){
@@ -238,8 +239,8 @@ export function createMap(raw,config,ready,fail){
    M.waiting=true
    if(!building&&!backup?.loading){
     const scale=ratio*Math.min(.87,940/Math.max(w,h))
-    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future,clockMinute}
-    if(!lastPreview||['q','u','v','s','w','h','t','future','clockMinute'].some(k=>lastPreview[k]!==spec[k])){
+    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future,clockMinute,activityMode}
+    if(!lastPreview||['q','u','v','s','w','h','t','future','clockMinute','activityMode'].some(k=>lastPreview[k]!==spec[k])){
      lastPreview=spec;building=true
      if(worker)worker.postMessage(spec)
      else try{backup(spec)}catch(e){fail(e)}
@@ -261,7 +262,7 @@ export function createMap(raw,config,ready,fail){
   }
   if(need&&!shifting&&!building&&!backup?.loading&&(!tween||!prev)&&(!prev||now-panTime>54||Math.abs(u-S.u)*z>w*.22||Math.abs(v-S.v)*z>h*.22)){
    building=true
-   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future,clockMinute}
+   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future,clockMinute,activityMode}
    if(worker)worker.postMessage(spec)
    else try{backup(spec)}catch(e){fail(e)}
    setTimeout(()=>{if(building&&!shifting)busy.style.display='block'},190)
