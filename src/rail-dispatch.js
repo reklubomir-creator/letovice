@@ -32,13 +32,13 @@ export function chooseTrack(states,preferred,reverse,desired,count,lengths,avoid
  // If neither lane fits at the timetable position, hold behind the last train.
  return tries.filter(s=>s.at>=0).sort((a,b)=>b.at-a.at)[0]||null
 }
-export function advanceTrain(state,others,target,dt,length,clock=state.time+dt){
+export function advanceTrain(state,others,target,dt,length,clock=state.time+dt,maxSpeed=45,externalLimit=Infinity){
  // Recover dispatch delay gradually while moving; never shorten a scheduled dwell.
  const moving=target(state.time+dt)>state.at+.001
  const horizon=state.time+dt+(moving?Math.min(dt*.5,Math.max(0,clock-state.time-dt)):0)
  const desired=Math.max(state.at,target(horizon))
- const limit=trainLimit(others,state.track,state.reverse,state.at,state.count,length)
- const at=Math.max(state.at,Math.min(desired,limit,state.at+45*dt))
+ const limit=Math.min(externalLimit,trainLimit(others,state.track,state.reverse,state.at,state.count,length))
+ const at=Math.max(state.at,Math.min(desired,limit,state.at+maxSpeed*dt))
  let lo=state.time,hi=horizon
  if(target(hi)<=at+.001)lo=hi
  else for(let j=0;j<20;j++){const m=(lo+hi)/2;if(target(m)<=at+.001)lo=m;else hi=m}
