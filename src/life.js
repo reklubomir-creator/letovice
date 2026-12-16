@@ -106,6 +106,19 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  }
  c.restore()
 }
+// Original TTD-era-inspired shading; preserve each vehicle's livery and
+// use four distinct directional tones instead of imported game sprites.
+const retroVehicleColors=new Map()
+export function retroVehiclePalette(base){
+ if(retroVehicleColors.has(base))return retroVehicleColors.get(base)
+ const fallback=vehiclePalette(base)
+ if(!/^#[0-9a-f]{6}$/i.test(base))return fallback
+ const n=parseInt(base.slice(1),16),rgb=[n>>16,(n>>8)&255,n&255]
+ const tone=(scale,offset=0)=>'#'+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*scale+offset))).toString(16).padStart(2,'0')).join('')
+ const result={roof:tone(1.08,13),faces:[tone(.83,2),tone(.66,4),tone(.76,3),tone(.95,5)]}
+ retroVehicleColors.set(base,result)
+ return result
+}
 function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false,extra={}){
  const {c,z,screen}=M
  const semi=extra.kind==='semi',half=train?6.6:still?3.7:semi?6.2:truck?2.7:1.35
@@ -144,15 +157,19 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#202833',white='#eaf2fe',paint=train||still?livery(run):null,hue=kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
- const shades=vehiclePalette(hue)
+ const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run):null,hue=kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const shades=retroVehiclePalette(hue)
+ // Sprite-like tonal bands and pixel-sized details follow the actual projected
+ // vehicle, so changing the camera does not rotate a billboard or alter GPS.
+ const pixelStep=z<2?0:Math.min(1.6,Math.max(.7,z*.18))
+ const spritePoint=([a,b])=>pixelStep?[x+Math.round((a-x)/pixelStep)*pixelStep,y+Math.round((b-y)/pixelStep)*pixelStep]:[a,b]
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
   for(let m=0;m<4;m++){
    let A=ring[m],B=ring[(m+1)%4]
    let P=p(...A,z0),Q=p(...B,z0)
    if(Q[0]>P[0])continue
-   path(c,[P,Q,p(...B,z1),p(...A,z1)],vehiclePalette(col).faces[m],dark,.72)
+   path(c,[P,Q,p(...B,z1),p(...A,z1)],retroVehiclePalette(col).faces[m],dark,.72)
    if(windows&&z>1.3){
     let n=m%2===1?windows:1
     for(let j=0;j<n;j++){
@@ -162,7 +179,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     }
    }
   }
-  path(c,ring.map(([a,b])=>p(a,b,z1)),vehiclePalette(roof).roof,dark,.6)
+  path(c,ring.map(([a,b])=>p(a,b,z1)),retroVehiclePalette(roof).roof,dark,.6)
  }
  path(c,[[L,W],[L,-W],[-L,-W],[-L,W]].map(([u,v])=>p(u,v,0)),dark)
  if(train){
@@ -182,7 +199,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }
  // Separate the chassis, cab and cargo. Tapered cross-sections give cars
  // real windscreens, bonnets and boots instead of stacked rectangular boxes.
- const face=(ps,color,edge=null)=>path(c,ps.map(q=>p(...q)),color,edge,Math.max(.4,z*.12))
+ const face=(ps,color,edge=null)=>path(c,ps.map(q=>spritePoint(p(...q))),color,edge,Math.max(.45,Math.min(1.2,z*.13)))
  const line3=(a,b,color,width=.09)=>{c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...b));c.strokeStyle=color;c.lineWidth=Math.max(.55,z*width);c.stroke()}
  const shape=(rows,color,roof=color,glass=false)=>{
   // rows: [longitudinal position, half-width, lower height, upper height]
@@ -192,26 +209,26 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     const [u,w,a,h]=rows[j-1],[v,ww,aa,hh]=rows[j]
     const A=[u,w*sign,a],B=[v,ww*sign,aa]
     if((p(...B)[0]-p(...A)[0])*sign<0)continue
-    face([A,B,[v,ww*sign,hh],[u,w*sign,h]],glass?'#344a60':vehiclePalette(color).faces[sign<0?1:3],dark)
+    face([A,B,[v,ww*sign,hh],[u,w*sign,h]],glass?'#344a60':retroVehiclePalette(color).faces[sign<0?1:3],dark)
    }
   }
   for(const j of [0,rows.length-1]){
    const [u,w,a,h]=rows[j],A=[u,-w,a],B=[u,w,a]
    if((p(...B)[0]-p(...A)[0])*(j===0?-1:1)>0)continue
-   face([A,B,[u,w,h],[u,-w,h]],glass?'#40546a':vehiclePalette(color).faces[j===0?2:0],dark)
+   face([A,B,[u,w,h],[u,-w,h]],glass?'#40546a':retroVehiclePalette(color).faces[j===0?2:0],dark)
   }
   for(let j=1;j<top.length;j++){
    const [u,w,h]=top[j-1],[v,ww,hh]=top[j]
-   face([[u,-w,h],[u,w,h],[v,ww,hh],[v,-ww,hh]],glass&&Math.abs(h-hh)>.18?'#40566d':vehiclePalette(roof).roof,dark)
+   face([[u,-w,h],[u,w,h],[v,ww,hh],[v,-ww,hh]],glass&&Math.abs(h-hh)>.18?'#40566d':retroVehiclePalette(roof).roof,dark)
   }
  }
  const block=(a,b,w,low,high,col,top=col)=>shape([[a,w,low,high],[b,w,low,high]],col,top)
  const wheel=(u,r)=>{
   if(u-r<lo||u+r>hi)return
   for(const sign of [-1,1]){
-   const v=sign*W*.92,points=Array.from({length:12},(_,k)=>[u+Math.cos(k*Math.PI/6)*r,v,r+.04+Math.sin(k*Math.PI/6)*r])
+   const v=sign*W*.92,points=Array.from({length:8},(_,k)=>[u+Math.cos(k*Math.PI/4)*r,v,r+.04+Math.sin(k*Math.PI/4)*r])
    face(points,'#19212b')
-   if(z>1.3)face(points.map(q=>[u+(q[0]-u)*.43,v,r+.04+(q[2]-r-.04)*.43]),'#a9b0b4')
+   if(z>1.3)face(points.map(q=>[u+(q[0]-u)*.46,v,r+.04+(q[2]-r-.04)*.46]),'#a9aeb0')
   }
  }
  if(!train){
@@ -246,7 +263,11 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
      line3([(a+b)/2,v,.65],[(a+b)/2,v,H*.87],dark)
     }else {
      face([[a,v,H*.45],[b,v,H*.45],[b,v,H*.82],[a,v,H*.82]],M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34485d')
-     if(z>2)line3([a+.06,v,H*.79],[b-.06,v,H*.79],'#a0b8c5',.045)
+     if(z>1.6){
+      // A single bright glass pixel band and dark sill read as classic sprites.
+      line3([a+.06,v,H*.78],[b-.06,v,H*.78],M.t>.3?'#fff0b3':'#94adbc',.09)
+      line3([a,v,H*.44],[b,v,H*.44],'#202d3a',.10)
+     }
     }
    }
   }
@@ -257,6 +278,14 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    face([[u,-W*.92,.8],[u,W*.92,.8],[u,W*.92,H*.91],[u,-W*.92,H*.91]],paint.nose||paint.base)
    face([[u,-W*.83,H*.48],[u,W*.83,H*.48],[u-end*.12,W*.73,H*.86],[u-end*.12,-W*.73,H*.86]],'#263a4d',dark)
    if(z>2){line3([u,-W*.76,H*.84],[u,W*.76,H*.84],'#91a7b5',.075);line3([u,-W*.75,.52],[u,W*.75,.52],'#b4bdc3',.085)}
+  }
+  // Bright roof-side rim and dark chassis sill are characteristic of the
+  // high-contrast, hand-shaded transport sprites of the 1990s.
+  if(z>1.1)for(const side of [-1,1]){
+   const v=side*W*1.005
+   if((p(L,v,1)[0]-p(-L,v,1)[0])*side<0)continue
+   line3([-L*.94,v,H*.86],[L*.94,v,H*.86],retroVehiclePalette(paint.roof).roof,.11)
+   line3([-L*.95,v,.43],[L*.95,v,.43],'#28303a',.13)
   }
   if(train){
    block(-2.2,2.2,W*.62,H,H+.16,'#7c8790')
@@ -321,6 +350,14 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   if(z>1.3&&p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.57,.36],[L,W*.57,.36],[L,W*.57,.50],[L,-W*.57,.50]],'#303840')
  }
 
+ // Deliberate one-pixel body highlights keep individual road vehicles legible
+ // without adding a separate sprite layer or interfering with depth masking.
+ if(!paint&&!truck&&!fire&&!ambulance&&z>1.15){
+  const side=p(0,W,0)[1]>p(0,-W,0)[1]?1:-1
+  const v=side*W*.99
+  line3([-L*.67,v,H*.43],[L*.67,v,H*.43],shades.faces[1],.12)
+  line3([-L*.61,v,H*.54],[L*.57,v,H*.54],shades.roof,.08)
+ }
  if(z>2.2&&!train){
   const side=p(0,W,0)[1]>p(0,-W,0)[1]?1:-1
   const u=L*(still||truck?.90:model==='van'?.78:.48)
