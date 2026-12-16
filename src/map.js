@@ -1,6 +1,6 @@
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
-import {animationDue,animationInterval} from './performance.js'
+import {animationDue,animationInterval,sceneWaiting,hitGrid} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -70,7 +70,7 @@ export function createMap(raw,config,ready,fail){
   if(!M.view||!prev)return false
   let [X,Y]=M.bake(x,y)
   if(roofAt([X,Y]))return true
-  let cell=prev.cells.get((X>>6)*10000+(Y>>6))
+  let cell=prev.hitGrid(X,Y)
   return !!cell?.some(([,pts,front])=>front>Y+.42*prev.spec.s&&pointIn([X,Y],pts))
  }
  // Clip only the pixels behind static geometry; never discard an entire sprite
@@ -120,7 +120,8 @@ export function createMap(raw,config,ready,fail){
  M.hit=(x,y)=>{
   if(!M.view||!prev)return
   const p=M.bake(x,y)
-  for(let i=prev.hits.length-1;i>=0;i--)if(pointIn(p,prev.hits[i][1]))return prev.hits[i][0]
+  const hits=prev.hitGrid(...p)
+  for(let i=hits.length-1;i>=0;i--)if(pointIn(p,hits[i][1]))return hits[i][0]
   return roofAt(p)
  }
  function clampCam(){
@@ -221,18 +222,11 @@ export function createMap(raw,config,ready,fail){
   if(res.spec.future!==!!config.future||q!==M.q||t!==M.t||Math.abs(u-M.u)*s>w*.74||Math.abs(v-M.v)*s>h*.74){res.bitmap.close?.();dirty=true;return}
   prev?.bitmap?.close?.()
   prev=res
-  prev.cells=new Map()
-  for(let hit of prev.hits){
-   const xs=hit[1].map(p=>p[0]),ys=hit[1].map(p=>p[1])
-   for(let i=Math.min(...xs)>>6;i<=Math.max(...xs)>>6;i++)for(let j=Math.min(...ys)>>6;j<=Math.max(...ys)>>6;j++){
-    const k=10000*i+j
-    if(!prev.cells.has(k))prev.cells.set(k,[])
-    prev.cells.get(k).push(hit)
-   }
-  }
+  prev.hitGrid=hitGrid(prev.hits)
   dirty=true
   if(!initDone){initDone=true;ready()}
   M.renderMs=Math.round(res.ms)
+  M.renderPixels=w*h
  }
  async function fallback(){
   if(backup){fail(new Error('Vykreslení se nezdařilo'));return}
@@ -260,7 +254,7 @@ export function createMap(raw,config,ready,fail){
   const activityMode=config.time
   let need=!S||q!==S.q||t!==S.t||future!==S.future||clockMinute!==S.clockMinute||activityMode!==S.activityMode
   // Retain the last complete view while a distant jump or rotation is rendering.
-  M.waiting=!!S&&(future!==S.future||q!==S.q||Math.abs(S.u-u)*z>w*.76||Math.abs(S.v-v)*z>h*.76||z/S.s*S.w<w*.61)
+  M.waiting=sceneWaiting(S,{u,v,w,h,z,q,future})
   if(shifting&&S){
    // At most one frame in flight. Drop superseded requests, never warp a
    // baked view: walls remain vertical even at intermediate bearings.
