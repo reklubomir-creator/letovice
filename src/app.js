@@ -49,6 +49,45 @@ function bind(M){
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  let vehicleSource=null
+ const panelHistory=[]
+ let preservingNavigation=false
+ function preserve(fn){
+  const previous=preservingNavigation;preservingNavigation=true
+  try{return fn()}finally{preservingNavigation=previous}
+ }
+ function navigate(fn){
+  if(!panel.hidden){
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,board,expanded:['sky','settings','air','transit','gpsBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+  }else if(!results.hidden){
+   panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
+  }
+  return preserve(fn)
+ }
+ function backPanel(){
+  const previous=panelHistory.pop()
+  if(!previous){close();return}
+  preserve(()=>{
+   close()
+   if(previous.type==='search'){
+    query.value=previous.value;search();selected=previous.selected
+    if(selected>=0&&found[selected]){
+     for(const [i,b] of [...results.children].entries())b.setAttribute('aria-selected',String(i===selected))
+     query.setAttribute('aria-activedescendant','opt'+selected)
+    }
+    results.scrollTop=previous.scroll;return
+   }
+   if(previous.type==='settings'){settings();panel.scrollTop=previous.scroll;return}
+   type=previous.type;section=previous.section;clicked=previous.clicked;M.pin=previous.pin
+   vehicleSource=previous.vehicleSource;connectionBody=previous.connectionBody;connectionKey=previous.connectionKey;board=previous.board
+   panel.className=previous.className;panel.hidden=false;panel.replaceChildren(...previous.nodes)
+   for(const [id,value] of previous.expanded)$(id).setAttribute('aria-expanded',value||'false')
+   $('transit').title=previous.transitTitle;$('transit').setAttribute('aria-label',previous.transitTitle)
+   if(type==='transit'&&vehicleSource)refreshTimetable()
+   if(type==='stand')updateStand()
+   if(type==='connections')refreshConnections(true)
+   panel.scrollTop=previous.scroll;M.update()
+  })
+ }
  setInterval(updateGpsBadge,1000)
  updateGpsBadge()
  const futureLayer=$('futureLayer'),futureToggle=$('futureToggle'),projectsToggle=$('projectsToggle')
@@ -64,6 +103,7 @@ function bind(M){
   results.hidden=true;finder.classList.remove('open');query.blur();query.value='';query.setAttribute('aria-expanded','false');query.removeAttribute('aria-activedescendant')
  }
  function close(){
+  if(!preservingNavigation)panelHistory.length=0
   M.arrived=null
   vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
@@ -74,6 +114,11 @@ function bind(M){
  function open(kind,title,sub){
   close();done();section=null;type=kind;panel.hidden=false;panel.className=kind==='place'?'glass place':'glass'
   let x=element('button',panel,null,'close');x.innerHTML=icon('close');x.setAttribute('aria-label','Zavřít');x.onclick=close
+  if(panelHistory.length){
+   const back=element('button',panel,'← Zpět','btn panel-back')
+   back.type='button';back.title='Zpět o jednu úroveň';back.setAttribute('aria-label',back.title)
+   back.style.cssText='width:auto;min-height:44px;margin:0 40px 5px -5px;justify-content:flex-start';back.onclick=backPanel
+  }
   if(sub)element('span',panel,sub,'meta')
   element('h2',panel,title)
   panel.scrollTop=0
@@ -123,14 +168,14 @@ function bind(M){
   para(p.text)
   for(const [label,url] of p.links){const s=small('');const a=element('a',s,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
   action('Přiblížit',()=>{M.fly(p.x,p.y,p.z,p.up);M.pin=p},'plus')
-  action('Všechny projekty',futureList)
+  action('Všechny projekty',()=>panelHistory.at(-1)?.type==='future'?backPanel():navigate(futureList))
   action('Sdílet',share,'share');M.update()
  }
  function futureList(){
   if(!config.future)setFuture(true)
   open('future','Letovice budoucnosti','Studie, připravované stavby a záměry')
   para('Nejde o předpověď konkrétního roku. Modelované objekty jsou orientační, ostatní projekty mají informační značku.')
-  for(const p of futureProjects){const b=element('button',panel,p.name,'row');element('small',b,p.sub);b.onclick=()=>{M.fly(p.x,p.y,p.z,p.up);futureInfo(p)}}
+  for(const p of futureProjects){const b=element('button',panel,p.name,'row');element('small',b,p.sub);b.onclick=()=>navigate(()=>{M.fly(p.x,p.y,p.z,p.up);futureInfo(p)})}
   action('Zpět do současnosti',()=>{setFuture(false);toast('Současnost 2026')},null,true)
  }
  function mode(){
@@ -145,7 +190,7 @@ function bind(M){
    let b=element('button',panel,v,'row')
    b.setAttribute('aria-current',k===config.time)
    if(k===config.time)b.append(' ✓')
-   b.onclick=()=>{config.time=k;M.light();mode();settings();toast(v)}
+   b.onclick=()=>{config.time=k;M.light();mode();if(panelHistory.length)backPanel();else settings();toast(v)}
   }
  }
  const days=calendar(windows,index.addrs)
@@ -155,20 +200,17 @@ function bind(M){
   for(let day=1;day<=24;day++){
    const item=days.get(day),b=element('button',grid,String(day))
    b.disabled=!item;b.setAttribute('aria-label',day+'. prosince')
-   b.onclick=()=>{
-    close()
+   b.onclick=()=>navigate(()=>{
     const {house:p,photo,alt}=item
     M.fly(p.x,p.y,14,4)
-    M.arrived=()=>{
-     open('place',day+'. prosince',p.name)
-     M.pin=clicked=p
-     const img=element('img',panel,null,'window-photo')
-     img.alt=alt;img.onerror=()=>{img.remove();para('Fotografii se nepodařilo načíst.')}
-     img.src='./okna/'+photo
-     action('Zpět na kalendář',showCalendar)
-     M.update()
-    }
-   }
+    open('place',day+'. prosince',p.name)
+    M.pin=clicked=p
+    const img=element('img',panel,null,'window-photo')
+    img.alt=alt;img.onerror=()=>{if(img.isConnected){img.remove();para('Fotografii se nepodařilo načíst.')}}
+    img.src='./okna/'+photo
+    action('Zpět na kalendář',backPanel)
+    M.update()
+   })
   }
  }
  if(days.size){
@@ -192,13 +234,14 @@ function bind(M){
   meta.append(freshGps(current?.gpsFix?.stamp)?' · GPS '+gpsTime(current.gpsFix.stamp):' · plán')
   element('i',b,'›').setAttribute('aria-hidden','true')
   b.title='Jízdní řád a odhadované časy'
-  b.onclick=()=>vehicleInfo(v,back)
+  b.onclick=()=>navigate(()=>vehicleInfo(v,back))
  }
  function vehicleInfo(v,back=connections){
+  const returnToList=()=>panelHistory.length?backPanel():back()
   if(v.empty&&v.xy){
    open('transit','Přejezd mimo linku',v.line)
    para('Ilustrační přejezd před spojem nebo po dojezdu na konečnou.')
-   action('Další spoje',back,'bus')
+   action('Další spoje',returnToList,'bus')
    return
   }
   const date=new Date(v.serviceDay*86400000).toLocaleDateString('cs-CZ',{timeZone:'UTC',day:'numeric',month:'numeric'})
@@ -207,7 +250,7 @@ function bind(M){
   const controls=element('div',panel,null,'trip-controls')
   const locate=element('button',controls,'Na mapě','btn')
   locate.onclick=()=>focusRun(v)
-  element('button',controls,'Zpět na spoje','btn').onclick=back
+  element('button',controls,'Zpět na spoje','btn').onclick=returnToList
   const table=element('table',panel,null,'timetable')
   table.setAttribute('aria-label','Jízdní řád a odhad podle aktuálního zpoždění')
   const header=element('tr',element('thead',table))
@@ -219,7 +262,7 @@ function bind(M){
   if(company)small('Dopravce podle modelu · '+company)
   small('Časy udávají odjezd, na konečné příjezd. Dva časy v řádku znamenají příjezd a odjezd. +1 označuje další den.')
   small('Odhad předpokládá stejnou odchylku i na dalších zastávkách. Skutečné časy se mohou změnit.')
-  action('Zpět na spoje',back,'bus')
+  action('Zpět na spoje',returnToList,'bus')
  }
  function refreshTimetable(){
   const {run,status,locate,body,marks}=vehicleSource
@@ -353,23 +396,24 @@ function bind(M){
   choice('theme','Vzhled aplikace',[['system','Podle zařízení'],['light','Světlý'],['dark','Tmavý']])
   small('Vzhled ovládání je nezávislý na denní době města.')
   element('h3',panel,'Další nastavení')
-  if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar
-  element('button',panel,'Vlaky a autobusy','row').onclick=connections
-  element('button',panel,'Letovice budoucnosti · projekty','row').onclick=futureList
+  if(days.size)element('button',panel,'Adventní okna','row').onclick=()=>navigate(showCalendar)
+  element('button',panel,'Vlaky a autobusy','row').onclick=()=>navigate(connections)
+  element('button',panel,'Letovice budoucnosti · projekty','row').onclick=()=>navigate(futureList)
   if(config.future)element('button',panel,'Přepnout na současnost 2026','row').onclick=()=>setFuture(false)
   for(let [k,label] of [['labels','Názvy ulic'],['districts','Části města a okolní obce'],['snow','Srážky'],['motion','Pohyb a animace']]){
    const b=element('button',panel,label,'row')
    b.setAttribute('aria-pressed',config[k])
    b.onclick=()=>{toggle(k);b.setAttribute('aria-pressed',config[k])}
   }
-  element('button',panel,'Denní doba · '+(config.time==='auto'?'Automaticky':times[config.time]),'row').onclick=light
+  element('button',panel,'Denní doba · '+(config.time==='auto'?'Automaticky':times[config.time]),'row').onclick=()=>navigate(light)
   element('button',panel,'Otočit mapu o 5°','row').onclick=()=>{M.turn();close()}
-  element('button',panel,'O mapě a zdrojích','row').onclick=about
+  element('button',panel,'O mapě a zdrojích','row').onclick=()=>navigate(about)
   small('Posouvej myší nebo prstem. Na počítači podrž šipku otáčení nebo použij Shift a kolečko myši. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
  }
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Šipka Zpět v podnabídkách a detailech vrací o jednu úroveň, včetně výsledků vyhledávání a jízdních řádů. Křížek stále zavře celý panel.')
   para('Městská policie (Tyršova) a Policie ČR (Masarykovo náměstí) mají vlastní simulovaná služební auta. Ve školní dny vyjíždí městská hlídka k ZŠ Komenského, strážníci dojdou k přechodům na 7:30, v 8:00 se vracejí k autu a během dne vozidla příležitostně vyjíždějí po městě. Jde výhradně o fiktivní animaci, nikoli o skutečné polohy, počty, rozpisy směn nebo trasy policie. Ilustrativní vozidla Policie ČR parkují na pěší zóně před služebnou vedle radnice; nejde o evidenci skutečných vozidel.')
   para('Školní kalendář okresu Blansko (2026/27 a 2027/28) a české státní svátky mění simulovaný ruch. Děti chodí ke školám hlavně ráno a domů po vyučování; ve školkách je o prázdninách provoz omezený. V noci děti na hřištích nejsou. Mimo ověřené školní roky a u jednotlivých školek je režim orientační.')
   para('Město má denní rytmus: v hluboké noci svítí jen několik oken paneláků, parkoviště u bydlení jsou plnější a přes den se auta přesouvají k nádraží, obchodům a centru. Počet chodců se mění podle hodiny. Obsazenost i osvětlení jsou modelované, nikoli měřené.')
@@ -403,9 +447,11 @@ function bind(M){
   if(navigator.share){try{await navigator.share({title:'Vánoční Letovice',url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Odkaz na místo je zkopírovaný.')}
   catch{
-   open('link','Odkaz na místo');let i=element('input',panel)
+   navigate(()=>{
+    open('link','Odkaz na místo');let i=element('input',panel)
    i.readOnly=true;i.value=url;i.style.width='100%';i.focus();i.select()
    para('Zkopíruj vybraný odkaz.')
+   })
   }
  }
  function info(p,pin=false){
@@ -455,12 +501,12 @@ function bind(M){
    b.innerHTML=icon('pin')
    const text=element('span',b,p.name)
    element('small',text,p.sub)
-   b.onclick=()=>go(p,true)
+   b.onclick=()=>navigate(()=>go(p,true))
   }
   results.scrollTop=0
  }
  query.onfocus=query.oninput=search
- $('searchbar').onsubmit=e=>{e.preventDefault();go(found[Math.max(0,selected)],true)}
+ $('searchbar').onsubmit=e=>{e.preventDefault();if(found.length)navigate(()=>go(found[Math.max(0,selected)],true))}
  $('clear').onclick=done
  query.onkeydown=e=>{
   if((e.key==='ArrowDown'||e.key==='ArrowUp')&&found.length){
@@ -544,7 +590,7 @@ function bind(M){
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){done();close();$('world').classList.remove('clean');fullLabel();return}
+  if(e.key==='Escape'){if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
   if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
   const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]
   if(move){e.preventDefault();M.move(...move)}
