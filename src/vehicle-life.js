@@ -1,4 +1,5 @@
 import {pointIn,random,distancePath,clamp,intersects} from './geo.js'
+import {roadOverlap} from './road-collision.js'
 import {parkingRate} from './day-rhythm.js'
 const inZone=(p,z)=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(r=>pointIn(p,r))
 const gap=(p,a,b)=>{
@@ -49,7 +50,7 @@ export function parkingCategory(zone,buildings){
  return residential>=2&&residential>jobs?'residential':jobs>0?'work':'general'
 }
 export function parkedVehicles(data){
- const all=[]
+ const all=[],furniture=(data.props||[]).filter(([k])=>['waste_basket','fire_hydrant','bicycle_parking'].includes(k))
  for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
   if(z.id===985142057){
    // Aerial reference: heavy vehicles around the perimeter, open manoeuvring yard.
@@ -82,8 +83,8 @@ export function parkedVehicles(data){
    if(footprint.some(p=>blocksMonasteryGate(p)||buildings.some(b=>wallClearance(p,b))))return
    if(buildings.some(b=>b.rings[0].some(p=>{const dx=p[0]-x,dy=p[1]-y;return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<3.1&&Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<1.85})))return
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return
-   if(all.some(v=>Math.hypot(v.x-x,v.y-y)<2.65))return
-   if(data.props.some(([k,u,v])=>['waste_basket','fire_hydrant','bicycle_parking'].includes(k)&&Math.abs((u-x)*Math.cos(a)+(v-y)*Math.sin(a))<3.4&&Math.abs(-(u-x)*Math.sin(a)+(v-y)*Math.cos(a))<2.15))return
+   if(all.some(v=>mapped?Math.hypot(v.x-x,v.y-y)<20&&roadOverlap({x,y,dx:Math.cos(a),dy:Math.sin(a),half:2.4,width:1.15},{x:v.x,y:v.y,dx:Math.cos(v.angle),dy:Math.sin(v.angle),half:v.heavy?8.1:v.depot?5.2:2.4,width:v.heavy||v.depot?1.3:1.15},.12):Math.hypot(v.x-x,v.y-y)<2.65))return
+   if(furniture.some(([k,u,v])=>Math.abs((u-x)*Math.cos(a)+(v-y)*Math.sin(a))<3.4&&Math.abs(-(u-x)*Math.sin(a)+(v-y)*Math.cos(a))<2.15))return
    const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
    const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
