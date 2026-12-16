@@ -325,6 +325,7 @@ export function animate(M){
  let flakes=Array.from({length:360},()=>[r(),r(),r(),r()*200]),particles=[],finale=0,flurry=0
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
  const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
+ if(M.osmStreetInfo)M.osmStreetInfo.placedSpaces=parked.filter(p=>p.mappedSpace).length
  let activity=activityTime(),parkingStamp='',visibleParking=[]
  const dailyWalkRates=new Map(),dailyWalkRolls=new Map()
  let traffic
