@@ -1,3 +1,9 @@
+## 1.7.96 — Parkoviště a městský mobiliář
+
+- Orientace parkování a jednoznačně mapovaná jednotlivá stání z publikovaného výřezu OSM. Kontrola půdorysu vozidla, staveb a komunikací; ruční parkoviště u nádraží, na Pražské, sídlišti a dalších upravených místech mají přednost.
+- Koše, nadzemní stylizované hydranty a stojany na kola z mapovaných bodů s kontrolou kolizí a duplicit. Vykreslení včetně hloubkové masky; bezpečné odstupy chodců. Nepotvrzená umístění se nevymýšlejí.
+- Detail OSM zobrazuje počet přiřazených parkovišť, použitých stání a nových prvků mobiliáře. Původní simulované obsazování podle denní doby zůstává zachováno.
+
 ## 1.7.95-1 — Vedení města u radnice
 
 - Tři stylizované postavičky podle dodané fotografie, na volném místě u radnice. Kontrola překážek a odstupu od ostatních chodců, jemný pohyb postoje. Nejde o skutečné polohy nebo rozvrhy osob.
