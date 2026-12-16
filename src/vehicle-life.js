@@ -83,6 +83,7 @@ export function parkedVehicles(data){
    if(buildings.some(b=>b.rings[0].some(p=>{const dx=p[0]-x,dy=p[1]-y;return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<3.1&&Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<1.85})))return
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return
    if(all.some(v=>Math.hypot(v.x-x,v.y-y)<2.65))return
+   if(data.props.some(([k,u,v])=>['waste_basket','fire_hydrant','bicycle_parking'].includes(k)&&Math.abs((u-x)*Math.cos(a)+(v-y)*Math.sin(a))<3.4&&Math.abs(-(u-x)*Math.sin(a)+(v-y)*Math.cos(a))<2.15))return
    const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
    const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
