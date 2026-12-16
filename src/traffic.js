@@ -1,3 +1,4 @@
+import {trafficStep} from './performance.js'
 import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit,switchSpawnClear} from './osm-traffic.js'
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
 import {bayRoute,departures} from './square-stops.js'
@@ -260,7 +261,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
   if(dt>15){states.clear();trainStates.clear();pendingRoad.clear();for(const q of queues.values())q.cars=[]}
   previousFrame=now
-  const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[]
+  const step=trafficStep(dt),crossings=M.data.transport?.crossings||[]
   const draws=[]
   const depth=([x,y])=>-M.cam.S*x+M.cam.C*y
   const queue=(p,draw)=>draws.push({depth:depth(p),draw})
