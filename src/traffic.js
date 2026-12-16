@@ -143,7 +143,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   const model=gpsMotion.get(runKey(run))
   return time=>(model?model.target(time):position({...run,t:time},base.len))*track.len/base.len
  }
- const matchLane=laneMatcher(M.data?.lines)
+ const matchLane=laneMatcher(M.data?.lines,transport.roads)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
  const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return applyRoadRules(matchLane(l))}
  const road=id=>{
@@ -343,8 +343,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const age=time-start
    if(age<0)continue
    const l=road(id)
-   if(!kind&&l.osmRules?.reasons.length)continue
-   if((kind==='semi'||truck&&!active)&&l.osmRules?.reasons.length)continue
+   if((!kind||kind==='semi')&&l.osmRules?.reasons.length)continue
    const key='car:'+id+':'+Math.round((day*86400+start)*1000)
    if(age*speed>l.len&&!states.has(key)&&!pendingRoad.has(key))continue
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
