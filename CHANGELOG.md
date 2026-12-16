@@ -1,3 +1,9 @@
+# 1.8.9
+
+- Výběr výsledku hledání, místa nebo spoje pozastaví kameru sledující vlastní GPS. Sledování lze znovu zapnout tlačítkem polohy. Popis značky pro čtečku zahrnuje odhad pohybu.
+- Při animaci bez změny kamery se nepřekresluje GPS značka. Vykreslovací vlákno při startu dostává pouze vrstvy potřebné k vykreslení.
+- Referenční pohledy na náměstí, nádraží a zámek před zpřesňováním geometrie jsou v docs/reference-1.8.8. Podmínky měření a bod obnovy jsou v docs/WORK_STATUS.md.
+
 # 1.8.8
 - Sledování vlastní GPS polohy kamerou, pozastavení ručním posunem a odhad pohybu s pixelartovými ikonami.
 - Oprava klávesového vyhledávání.

@@ -44,3 +44,38 @@ test('GPS movement estimate preserves vehicle at stops and ignores poor fixes',(
  assert.equal(movementMode('vehicle',{...f,speed:1},null),'walk')
  assert.equal(movementMode('walk',{...f,accuracy:80},null),'walk')
 })
+
+test('choosing a destination pauses GPS centering until the user resumes',t=>{
+ let report
+ const noop=()=>{}
+ const button={dataset:{},setAttribute:noop},marker={dataset:{},hidden:true,style:{},setAttribute:noop}
+ const fly=t.mock.fn()
+ const map={z:6,w:200,h:100,screen:()=>[100,50],update:noop,onMove:noop,onDraw:noop,effect:noop,fly}
+ for(const [key,value] of Object.entries({
+  isSecureContext:true,addEventListener:noop,
+  navigator:{geolocation:{watchPosition(fn){report=fn;return 0},clearWatch:noop}}
+ })){
+  const original=Object.getOwnPropertyDescriptor(globalThis,key)
+  Object.defineProperty(globalThis,key,{configurable:true,value})
+  t.after(()=>original?Object.defineProperty(globalThis,key,original):delete globalThis[key])
+ }
+ bindMyLocation(map,{button,marker,label:{},notify:noop,close:noop})
+ button.onclick()
+ report(position(10,10))
+ assert.equal(fly.mock.callCount(),1)
+ map.fly(1000,1000,7)
+ assert.equal(button.dataset.follow,'paused')
+ const project=t.mock.method(map,'screen')
+ report(position(20,25))
+ assert.equal(fly.mock.callCount(),2)
+ map.effect(1,.02,false,1000)
+ assert.equal(project.mock.callCount(),0)
+ map.onDraw()
+ assert.equal(project.mock.callCount(),1)
+ assert.equal(marker.hidden,false)
+ button.onclick()
+ assert.equal(button.dataset.follow,'active')
+ assert.equal(fly.mock.callCount(),3)
+ button.onclick()
+ assert.equal(marker.hidden,true)
+})
