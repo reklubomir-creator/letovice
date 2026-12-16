@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.7.65
+Verze 1.7.93
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
@@ -61,6 +61,19 @@ Výřez zahrnuje správní území Letovic i okolí. Celkem 7 237 půdorysů, 6 
 - [© přispěvatelé OpenStreetMap](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Odvozená databáze v data/city.json, data/search.json a data/trees.bin se poskytuje pod stejnou licencí. Formát popisuje src/sources.html a dekodér v src/geo.js. U stromů se sčítají rozdíly dvojic celočíselných souřadnic v metrech, int16 little-endian.
 - Upravený DMR 5G a Ortofoto ČR © ČÚZK, Zeměměřický úřad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Výškové mřížky data/valley.bin a data/relief.bin obsahují po řádcích rozdíly výšek v jednotkách 0,25 m, int16 little-endian. První sloupec je absolutní. Rozměry a počátky obsahuje tools/terrain.py. Pěší plocha náměstí je přepsána ručně v data/square.json. Zobrazení vynechává dva dřívější průjezdy a starou parkovou plochu OSM.
 - [Odhad stanoviště stromu](NAMESTI.md) vychází z projektu a fotografií. [Fotografické předlohy](ARCHITEKTURA.md) sloužily k návrhu vlastních modelů. Cizí fotografie nejsou součástí webu.
+
+## Rozšířené atributy OSM (1.7.93)
+
+Samostatný import používá lokální XML výřezy `raw/osm-*.osm` nebo explicitně předané soubory. Nevyžaduje Shapely ani připojení k síti a nemění žádný existující mapový soubor.
+
+```sh
+python3 tools/osm_attributes.py
+# nebo: python3 tools/osm_attributes.py raw/osm-vyrez.osm
+```
+
+Výstup `data/osm-attributes.json` (schéma 1, ODbL 1.0) obsahuje mapy objektů `objects.node`, `objects.way`, `objects.relation` podle původních OSM ID. Uzly mají WGS84 souřadnice v pořadí [lon,lat], cesty seznam ID uzlů, relace členy [typ,ID,role]. Atributy jsou převzaté jako text bez odvozování chybějících hodnot. Počty podle kategorií se vypisují při importu; jeden objekt může patřit do několika kategorií. Členové mimo výřez mohou zůstat jen jako reference. Pro plošné relace je zachováno jejich vlastní ID a vazba na členské cesty.
+
+Soubor se přidá do sestavení a archivu, pokud existuje. Absence lokálního výřezu není důvodem k vytvoření prázdné náhrady. Aktuální pokrytí atributů v Letovicích není zatím ověřeno; verze 1.7.93 nemění vykreslování ani dopravní logiku. Ruční korekce v existujících datech a kódu jsou nedotčeny. V dalších verzích mají mít přednost před novou importovanou vrstvou. Z importu se vylučují účtová metadata, telefonní čísla, e-maily a poznámky.
 
 ## Volitelná aktualizace geodat
 
