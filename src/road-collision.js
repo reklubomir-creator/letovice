@@ -109,7 +109,7 @@ export function roadIndex(){
   for(let x=Math.floor((p.x-r)/size);x<=Math.floor((p.x+r)/size);x++)for(let y=Math.floor((p.y-r)/size);y<=Math.floor((p.y+r)/size);y++)out.push(x+','+y)
   return out
  }
- function remove(id){const e=entries.get(id);if(!e)return;for(const k of e.keys)cells.get(k)?.delete(id);entries.delete(id)}
+ function remove(id){const e=entries.get(id);if(!e)return;for(const k of e.keys){const cell=cells.get(k);cell?.delete(id);if(!cell?.size)cells.delete(k)}entries.delete(id)}
  function put(id,p){remove(id);const ks=keys(p);entries.set(id,{p,keys:ks});for(const k of ks){if(!cells.has(k))cells.set(k,new Set());cells.get(k).add(id)}}
  function blockers(p,id){const out=new Set();for(const k of keys(p))for(const other of cells.get(k)||[])if(other!==id&&roadOverlap(p,entries.get(other).p))out.add(other);return [...out]}
  function free(p,id){return blockers(p,id).length===0}
@@ -124,7 +124,12 @@ export function walkerBox([x,y],r){
  return {x,y,half:r,width:r,dx:1,dy:0}
 }
 export function collisionLimitedRoad(active,walkers=[]){
- const index=roadIndex(),pose=(v,d)=>roadPose(v.l,d,v.half,v.width||1)
+ const index=roadIndex(),memo=new Map()
+ const pose=(v,d)=>{
+  let cache=memo.get(v);if(!cache){cache=new Map();memo.set(v,cache)}
+  if(!cache.has(d))cache.set(d,roadPose(v.l,d,v.half,v.width||1))
+  return cache.get(d)
+ }
  const vehicles=active.filter(v=>v.l)
  for(const w of walkers)index.put(w,walkerBox(w.p,w.r))
  for(const v of vehicles)index.put(v,pose(v,v.from))
