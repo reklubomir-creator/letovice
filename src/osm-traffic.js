@@ -90,8 +90,11 @@ export function routeRules(roads={},restrictions=[]){
 }
 export function routeSpeed(route,at,fallback){
  let limit=fallback
- for(const s of route.osmRules?.spans||[]){
-  if(s.hi<at)continue
+ const spans=route.osmRules?.spans||[]
+ let lo=0,hi=spans.length
+ while(lo<hi){const m=(lo+hi)>>1;if(spans[m].hi<at)lo=m+1;else hi=m}
+ for(let i=lo;i<spans.length;i++){
+  const s=spans[i]
   if(s.lo>at+Math.max(12,fallback*fallback/4))break
   if(s.speed!=null)limit=Math.min(limit,Math.sqrt(s.speed*s.speed+4*Math.max(0,s.lo-at)))
  }
@@ -106,4 +109,44 @@ export function railSpeedProfile(track,match){
  }
  track.osmRules={spans,reasons:[]}
  return track
+}
+
+// Only switches located on BOTH existing animated track axes may create a
+// shared reservation. A nearby parallel track is not a connection.
+export function sharedSwitches(tracks,switches=[]){
+ const out=[]
+ for(const sw of switches){
+  const [x,y]=geo(sw.coord),positions=[]
+  for(const t of tracks){
+   let best=Infinity,at=null
+   for(let i=1;i<t.pts.length;i++){
+    const [a,b]=t.pts[i-1],[u,v]=t.pts[i],dx=u-a,dy=v-b,len2=dx*dx+dy*dy
+    if(!len2||x<Math.min(a,u)-1.4||x>Math.max(a,u)+1.4||y<Math.min(b,v)-1.4||y>Math.max(b,v)+1.4)continue
+    const f=clamp(((x-a)*dx+(y-b)*dy)/len2,0,1),gap=Math.hypot(x-a-dx*f,y-b-dy*f)
+    if(gap<best){best=gap;at=t.d[i-1]+f*(t.d[i]-t.d[i-1])}
+   }
+   positions.push(best<=1.4?at:null)
+  }
+  if(positions.filter(p=>p!=null).length>1)out.push({id:sw.id,positions})
+ }
+ return out
+}
+export function switchLimit(state,others,switches,lengths){
+ let limit=Infinity
+ for(const sw of switches){
+  const p=sw.positions[state.track];if(p==null)continue
+  const at=state.reverse?lengths[state.track]-p:p
+  if(state.at+8.7>at-5)continue // already committed to the switch
+  for(const o of others){
+   if(o.track===state.track||o.done)continue
+   const q=sw.positions[o.track];if(q==null)continue
+   const other=o.reverse?lengths[o.track]-q:q
+   const head=o.at+8.7,tail=o.at-(o.count-1)*18-8.7
+   if(head>=other-5&&tail<=other+5){limit=Math.min(limit,at-14);continue}
+   // Stable priority for two approaching trains; no sideways jumps.
+   const ownGap=at-state.at,otherGap=other-o.at
+   if(otherGap>=0&&otherGap<120&&ownGap<120&&(otherGap<ownGap-1||Math.abs(otherGap-ownGap)<=1&&String(o.key)<String(state.key)))limit=Math.min(limit,at-14)
+  }
+ }
+ return limit
 }
