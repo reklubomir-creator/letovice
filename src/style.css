@@ -249,3 +249,15 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #desktopRotation button{touch-action:none;user-select:none;-webkit-user-select:none}
 #desktopRotation .bearing{width:48px;color:#fff;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
 #desktopRotation button:active{background:#ffda8133}
+
+/* Keep the compact transit status above the shortcuts, including on iPhone. */
+#gpsBadge{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 67px);gap:7px;min-height:34px;padding:7px 13px;font-size:.8rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:20px}
+#gpsBadge:before{content:'';width:7px;height:7px;border-radius:50%;background:#ffda81}
+#gpsBadge[data-live=yes]:before{background:#75e8bc}
+.clean #gpsBadge,#panel:not([hidden])~#gpsBadge,#toast:not([hidden])~#gpsBadge,#loading:not([hidden])~#gpsBadge{display:none}
+@media(max-width:1110px){#gpsBadge{bottom:calc(var(--bottom) + 87px)}}
+@media(max-width:700px){#gpsBadge{bottom:calc(var(--bottom) + 96px);font-size:.76rem}}
+@media(max-height:575px){#gpsBadge{bottom:calc(var(--bottom) + 68px);font-size:.75rem;min-height:30px}}
+.gps-status{padding:10px 12px;border:1px solid #ffffff24;background:#ffffff09;border-radius:10px;margin:12px 0 16px;font-variant-numeric:tabular-nums}
+.gps-status strong{display:block;color:#ffedbb;font-size:.9rem;margin-bottom:4px}
+#panel .gps-status small{margin:2px 0 0}

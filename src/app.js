@@ -2,6 +2,7 @@ import {stands,terminalStands,number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows} from './advent.js'
 import {hm,findLiveRun} from './traffic.js'
+import {gpsSummary,freshGps} from './kordis.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
@@ -22,21 +23,34 @@ try{
 }catch{}
 const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config))}catch{}}
 function bind(M){
- const gpsBadge=document.createElement('button');gpsBadge.type='button';gpsBadge.className='glass';gpsBadge.style.cssText='position:fixed;left:12px;bottom:48px;z-index:20;padding:8px 11px;text-align:left;font-size:12px;max-width:65vw;white-space:normal';
- gpsBadge.onclick=()=>connections();document.querySelector('#world').append(gpsBadge);
- const gpsTime=t=>t?new Date(t).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Prague'}):'dosud žádná';
- function gpsSummary(){
-  const live=M.live||[],n=live.filter(v=>v.gpsFix&&Date.now()-v.gpsFix.stamp<=90000).length;
-  const fresh=M.gpsLastData&&Date.now()-M.gpsLastData<=90000;
-  const state=fresh?'příjem GPS dat':M.gpsStatus==='connecting'?'připojování':M.gpsStatus==='connected'?'čekám na data':'GPS nedostupná / zastaralá';
-  return {state,n,total:live.length,mode:n?(n===live.length?'GPS':'GPS + jízdní řád'):'jízdní řád',last:gpsTime(M.gpsLastLocal),source:gpsTime(M.gpsLastData)};
+ const gpsBadge=element('button',$('world'),null,'glass')
+ gpsBadge.type='button'
+ gpsBadge.id='gpsBadge'
+ gpsBadge.setAttribute('aria-controls','panel')
+ gpsBadge.onclick=connections
+ const formatGps=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',timeStyle:'medium',hourCycle:'h23'})
+ const gpsTime=t=>t?formatGps.format(t):'—'
+ function updateGpsBadge(){
+  const g=gpsSummary(M)
+  const label=g.n?'GPS '+g.n+'/'+g.total+' · '+gpsTime(g.last):'Jízdní řád · '+g.n+'/'+g.total+' GPS'
+  if(gpsBadge.textContent!==label)gpsBadge.textContent=label
+  gpsBadge.dataset.live=g.n?'yes':'no'
+  gpsBadge.title=g.state+' · okolí Letovic '+gpsTime(g.last)
+  gpsBadge.setAttribute('aria-label','Vlaky a autobusy · '+label+' · '+gpsBadge.title)
+  if(type==='transit'&&vehicleSource){
+   const current=findLiveRun(M.live,vehicleSource.run)
+   const description=current?describeGps(current):'Spoj už není v zobrazené oblasti.'
+   if(vehicleSource.text.textContent!==description)vehicleSource.text.textContent=description
+  }
+  refreshConnections()
  }
- function updateGpsBadge(){const g=gpsSummary();gpsBadge.textContent='Doprava: '+g.mode+' · '+g.n+'/'+g.total+' GPS | poslední GPS v okolí: '+g.last;gpsBadge.title=g.state+' · poslední data serveru: '+g.source}
- setInterval(updateGpsBadge,1000);updateGpsBadge();
 
  animate(M)
  const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
+ let vehicleSource=null
+ setInterval(updateGpsBadge,1000)
+ updateGpsBadge()
  const futureLayer=$('futureLayer'),futureToggle=$('futureToggle'),projectsToggle=$('projectsToggle')
  const futureMarkers=futureProjects.map(p=>{const b=element('button',futureLayer,p.label,'future-marker '+p.status);b.type='button';b.title=p.name+' · '+p.sub;b.setAttribute('aria-label',b.title);b.onclick=()=>futureInfo(p);return [p,b]})
  function element(tag,parent,txt,cls){
@@ -51,6 +65,7 @@ function bind(M){
  }
  function close(){
   M.arrived=null
+  vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
   for(let id of ['sky','settings','air','transit','projectsToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
@@ -159,6 +174,12 @@ function bind(M){
   const b=element('button',document.getElementById('shortcuts'),'Adventní okna')
   b.onclick=showCalendar
  }
+ function describeGps(v){
+  const fix=v.gpsFix
+  if(!freshGps(fix?.stamp))return 'Simulace podle jízdního řádu IDS JMK. Pro tento spoj chybí aktuální poloha.'
+  const delay=fix.delay==null?'':fix.delay===0?' · včas':fix.delay>0?' · zpoždění '+fix.delay+' min':' · náskok '+(-fix.delay)+' min'
+  return 'GPS IDS JMK · '+gpsTime(fix.stamp)+delay+'. Poloha je promítnutá na trasu.'
+ }
  function vehicleInfo(v){
   const company=v.train?'České dráhy':['271','272'].includes(v.line)&&['101','102'].includes(v.num)?'DOPAZ':/^2(54|55|7[1-7])$/.test(v.line)?'ČSAD Tišnov':'IDS JMK'
   open('transit',v.empty?'Přejezd mimo linku':v.line+' → '+v.dest,(v.train?'Vlak ':'Autobus ')+v.line+' / '+v.num+' · '+company)
@@ -166,7 +187,7 @@ function bind(M){
   else if(v.t>v.end&&v.trip[9])para('Konečná · '+M.stopNames[v.trip[7].at(-1)[0]]+' · příjezd '+hm(v.end))
   else if(v.next)para((v.t>=v.next[1]?'Stojí ve stanici · ':'Další zastávka · ')+M.stopNames[v.next[0]]+' · '+hm(v.next[1]))
   else para('Pokračuje za hranici zobrazené oblasti.')
-  small(v.gpsFix?'Poloha korigovaná GPS IDS JMK · zpoždění '+v.gpsFix.delay+' min · aktualizace '+new Date(v.gpsFix.stamp).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Prague'}):'Simulace podle jízdního řádu IDS JMK. Živá GPS poloha tohoto spoje není dostupná.')
+  vehicleSource={run:v,text:small(describeGps(v))}
   action('Zobrazit na mapě',()=>focusRun(v),'pin',true)
   action('Další spoje',connections,'bus')
  }
@@ -191,24 +212,30 @@ function bind(M){
   const live=(M.live||[]).filter(v=>!v.empty&&v.xy).sort((a,b)=>a.line.localeCompare(b.line,'cs',{numeric:true})||String(a.num).localeCompare(String(b.num),'cs',{numeric:true}))
   const soon=M.upcoming().slice(0,5)
   const keyOf=v=>[v.serviceDay,v.line,v.num,v.start,v.dest,v.gpsFix?.stamp].join('|')
-  const key=JSON.stringify([live.map(keyOf),soon.map(keyOf),gpsSummary()])
+  const g=gpsSummary(M)
+  const key=JSON.stringify([live.map(keyOf),soon.map(keyOf),g])
   if(!force&&key===connectionKey)return
   connectionKey=key
   body.replaceChildren()
+  const status=element('div',body,null,'gps-status')
+  element('strong',status,g.mode+' · '+g.n+'/'+g.total+' s GPS')
+  element('small',status,g.state+(g.source?' · '+gpsTime(g.source):''))
+  element('small',status,'Vozidla v okolí Letovic · '+g.local+(g.last?' · '+gpsTime(g.last):''))
+  if(!g.n&&g.local)element('small',status,'Zatím se nepodařilo přiřadit polohu ke spoji.')
   element('small',body,'Aktuální spoje · '+live.length)
   if(!live.length)element('p',body,'Právě tu není žádný naplánovaný spoj.')
   for(const v of live){
    const b=element('button',body,null,'row transit-row')
    b.type='button'
    const text=element('span',b,(v.train?'Vlak ':'Bus ')+v.line+' → '+v.dest)
-   element('small',text,'Spoj '+v.num+(v.gpsFix?' · GPS':' · simulace'))
+   element('small',text,'Spoj '+v.num+(freshGps(v.gpsFix?.stamp)?' · GPS '+gpsTime(v.gpsFix.stamp):' · simulace'))
    const marker=element('i',b);marker.innerHTML=icon('pin');marker.setAttribute('aria-hidden','true')
    b.title='Najít konkrétní spoj na mapě'
    b.onclick=()=>focusRun(v)
   }
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)element('p',body,hm(v.start)+' · '+v.line+' → '+v.dest)
-  const g=gpsSummary();element('p',body,'Zdroj: '+g.mode+' · '+g.n+'/'+g.total+' spojů s GPS');element('small',body,'Server: '+g.state+' · poslední aktualizace: '+g.source+' · okolí Letovic: '+g.last);element('small',body,'Nepřiřazené spoje jsou simulované podle jízdního řádu. GPS polohy jsou korigovány na trasu.')
+  element('small',body,'GPS upravuje pohyb po trase. Mezi hlášeními je poloha odhadnutá. Po 90 sekundách bez nové polohy se spoj řídí jízdním řádem.')
  }
  function connections(){
   open('connections','Vlaky a autobusy','IDS JMK · GPS a jízdní řády')
@@ -239,7 +266,6 @@ function bind(M){
   link.target='_blank';link.rel='noopener'
  }
  setInterval(updateStand,15000)
- setInterval(refreshConnections,5000)
  function settings(){
   open('settings','Nastavení mapy')
   if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar

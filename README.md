@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.5.1
+Verze 1.7.64
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
@@ -38,7 +38,7 @@ Dokud je pole windows v src/advent.js prázdné, kalendář je skrytý. Po souhl
 
 ## Doprava a počasí
 
-[Zpracované ulice](ULICE.md) obsahují automatickou kontrolu dostupných značek OSM. Směrový graf používá jednosměrky. Autobusy mezi zastávkami přednostně využívají úseky relací dané linky. GTFS neobsahuje přesné tvary tras, včetně nájezdů k hranici. Koleje vycházejí ze dvou průběžných linií OSM. Každý vůz používá polohu obou podvozků. Chybí dispečerské informace, výluky mimo import, řazení, skutečné oběhy a GPS. Pohyb mezi časovými body se interpoluje. Fotograficky přesné polepy ani skutečné vypravení nejsou zaručeny. Před začátkem a po ukončení místního spoje je vložen ilustrační přejezd od hranice či k hranici výřezu. Při opakovaném průjezdu přes hranici se sleduje souvislá část trasy obsluhující Letovice.
+[Zpracované ulice](ULICE.md) obsahují automatickou kontrolu dostupných značek OSM. Směrový graf používá jednosměrky. Autobusy mezi zastávkami přednostně využívají úseky relací dané linky. GTFS neobsahuje přesné tvary tras, včetně nájezdů k hranici. Koleje vycházejí ze dvou průběžných linií OSM. Každý vůz používá polohu obou podvozků. Polohy autobusů a vlaků upravují hlášení [KORDIS JMK](https://gis.brno.cz/ags4/rest/services/Kordis_stream/StreamServer) přes WebSocket. Mapa je přiřazuje podle linky, směru, trasy, zastávek a času. Přiřazení je odhad. Panel dopravy rozlišuje poslední čas dat v celé síti, polohy v okolí Letovic a spoje s přiřazeným hlášením. Po 90 sekundách bez čerstvé polohy se spoj opět řídí jízdním řádem. Pohyb mezi hlášeními je dopočítaný. Chybí dispečerské informace, výluky mimo import, řazení a skutečné oběhy. Fotograficky přesné polepy ani skutečné vypravení nejsou zaručeny. Před začátkem a po ukončení místního spoje je vložen ilustrační přejezd od hranice či k hranici výřezu. Při opakovaném průjezdu přes hranici se sleduje souvislá část trasy obsluhující Letovice.
 
 Před spuštěním mobility.py stáhněte [GTFS IDS JMK](https://kordis-jmk.cz/gtfs/gtfs.zip) do gtfs.zip. Import zohledňuje výjimky kalendáře. Data před skončením platnosti znovu sestavte s aktuálním výřezem. Po expiraci se spoje neopakují. Regresní test s konkrétním spojem je vázán na původní období. Automobily jsou modelované podle třídy silnice, historického poměru intenzit, hodiny a dne v týdnu. Není simulováno úplné řízení křižovatek ani vzájemné vyhýbání.
 
@@ -52,7 +52,7 @@ Před spuštěním mobility.py stáhněte [GTFS IDS JMK](https://kordis-jmk.cz/g
 
 ## Data a licence
 
-Výřez zahrnuje správní území Letovic i okolí. Celkem 7 237 půdorysů, 6 394 vypočtených střešních sítí, 3 191 linií a 2 467 adresních bodů uvnitř obce. Adresní body se mohou lišit od aktuálního stavu. Záznamy se stejnou adresou mohou být na různých souřadnicích. Zeleň, vzhled střech, fasád, počet podlaží tam, kde chybí, a sezónní prvky jsou výtvarnou interpretací. Spoje používají plán IDS JMK. Ostatní silniční provoz je simulovaný. Mapa je určena k prohlížení.
+Výřez zahrnuje správní území Letovic i okolí. Celkem 7 237 půdorysů, 6 394 vypočtených střešních sítí, 3 191 linií a 2 467 adresních bodů uvnitř obce. Adresní body se mohou lišit od aktuálního stavu. Záznamy se stejnou adresou mohou být na různých souřadnicích. Zeleň, vzhled střech, fasád, počet podlaží tam, kde chybí, a sezónní prvky jsou výtvarnou interpretací. Spoje používají jízdní řády a dostupné polohy IDS JMK. Ostatní silniční provoz je simulovaný. Mapa je určena k prohlížení.
 
 - [© přispěvatelé OpenStreetMap](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Odvozená databáze v data/city.json, data/search.json a data/trees.bin se poskytuje pod stejnou licencí. Formát popisuje src/sources.html a dekodér v src/geo.js. U stromů se sčítají rozdíly dvojic celočíselných souřadnic v metrech, int16 little-endian.
 - Upravený DMR 5G a Ortofoto ČR © ČÚZK, Zeměměřický úřad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.cs). Výškové mřížky data/valley.bin a data/relief.bin obsahují po řádcích rozdíly výšek v jednotkách 0,25 m, int16 little-endian. První sloupec je absolutní. Rozměry a počátky obsahuje tools/terrain.py. Pěší plocha náměstí je přepsána ručně v data/square.json. Zobrazení vynechává dva dřívější průjezdy a starou parkovou plochu OSM.

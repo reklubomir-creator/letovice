@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.64 · 16. 12. 2026
+
+- Opraven příjem poloh KORDIS JMK. Mapa čte Lng a TimeUpdated, rozpoznává regionální autobusy a obnovuje spojení po návratu na stránku.
+- Přiřazení GPS používá trasu včetně zastávek na náměstí. Pohyb mezi hlášeními se dopočítává od času měření. Platnost polohy je 90 sekund.
+- Přehled dopravy rozlišuje hlášení ze sítě, okolí Letovic a přiřazené spoje. Ukazatel GPS už nepřekrývá oblíbená místa.
+
 ## 1.7.55 · 15. 12. 2026
 
 - Pravá směrovka při výjezdu z kruhového objezdu na Podkostelním náměstí podle čtyř mapovaných oblouků; bez směrovky při vjezdu a průjezdu.
