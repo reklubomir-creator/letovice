@@ -1,8 +1,7 @@
-import {geo,wgs,clamp} from './geo.js'
+import {geo,clamp} from './geo.js'
 import {railLift} from './bridge.js'
 import {panel} from './oriented-props.js'
-const key='letovice-osm-rail-signals-v1',day=86400000
-const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']
+const key='letovice-osm-rail-signals-v1'
 export function nearestTrack(p,tracks){
  let best=null
  for(const [lane,t] of tracks.entries())for(let i=1;i<t.pts.length;i++){
