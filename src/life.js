@@ -550,6 +550,7 @@ export function animate(M){
     (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&walkSafe(p,r))
    index.put(a)
   }
+  M.animationStats={...M.animationStats,walkers:active.length,walkerGraphs:graphs.size}
   for(const a of active){
    const [u,v]=M.screen(...a.p)
    if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
