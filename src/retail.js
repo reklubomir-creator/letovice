@@ -1,7 +1,8 @@
 // Fixed world edges, facing the forecourt. Geometry estimated from ČÚZK
 // orthophotos and Valmont's opening photo, 2026-10-09. No image assets.
+// COOP Albína Krejčího: local correction, entrance faces eastern parking 437497918.
 export const shopFronts=new Map([
- [570907968,[3,6]],[640382219,[2]],[113988594,[3]],[113989527,[11]],[273805369,[6]]
+ [570907968,[3,6]],[640382219,[2]],[113988594,[3]],[113989527,[11]],[273805369,[0]]
 ])
 export function retailRoof(b){
  const ring=b.rings[0],pts=ring.map(([x,y])=>[x,y,0])
