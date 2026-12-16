@@ -2,7 +2,7 @@ import {civicLayout,civicWalkClear} from './civic-cameo.js'
 import {vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
-import {walkerIndex} from './performance.js'
+import {walkerIndex,screenBounds} from './performance.js'
 import {bearStep,drawBear} from './ice-bear.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
@@ -122,7 +122,15 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
  const L=train?8.7:still?5.2:ambulance?2.95:semi?8.1:truck?4.05:2.13,W=train?1.54:still||truck||ambulance?1.21:.99,H=train?3.7:still?3.05:ambulance?2.65:semi?3.95:truck?3.3:i%5===0?1.83:1.48
  c.save()
- M.clipStatic?.(x,y,x-(L+W+16)*z,y-(H+L+W+4)*z,x+(L+W+16)*z,y+(L+W+4)*z)
+ // Project the whole vehicle, including roof accessories and forward beam.
+ // The former oversized rectangle forced depth scans far outside the sprite.
+ const clipPoints=[],level=M.height(X,Y)
+ for(const u of [-L-1.1,L+1.1])for(const v of [-W-1.1,W+1.1])for(const h of [0,H+1.2]){
+  const [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,level)
+  clipPoints.push([M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z])
+ }
+ if(!extra.parked&&M.t>.20&&z>.65)for(const v of [-3.5,3.5])clipPoints.push(screen(X+tx*(L+15)-ty*v,Y+ty*(L+15)+tx*v))
+ M.clipStatic?.(x,y,...screenBounds(clipPoints,Math.max(4,z*2.5)))
  const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
@@ -335,7 +343,9 @@ export function animate(M){
  const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
  if(M.osmStreetInfo)M.osmStreetInfo.placedSpaces=parked.filter(p=>p.mappedSpace).length
  let activity=activityTime(),parkingStamp='',visibleParking=[]
- const dailyWalkRates=new Map(),dailyWalkRolls=new Map()
+ const dailyWalkRates=new Map(),dailyWalkRolls=new Map(),labelWidths=new Map()
+ const districtLabels=[...M.index.villages,...(M.index.outside||[])].map(([n,x,y])=>[n,x/10,y/10,true])
+ const labelWidth=(name,font)=>{const k=font+'|'+name;if(!labelWidths.has(k)){c.font=font;labelWidths.set(k,c.measureText(name).width*.5+7)}return labelWidths.get(k)}
  let traffic
  read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
  M.vehicleAt=(x,y)=>{
@@ -468,7 +478,7 @@ export function animate(M){
   else {
    const draws=parkedDraws.slice()
    if(s>=1.38)walk((p,draw)=>draws.push({p,draw}),()=>true,()=>true)
-   for(const item of draws.sort((a,b)=>M.screen(...a.p)[1]-M.screen(...b.p)[1]))item.draw()
+   for(const item of draws.map(o=>({...o,depth:-M.cam.S*o.p[0]+M.cam.C*o.p[1]})).sort((a,b)=>a.depth-b.depth))item.draw()
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
@@ -619,10 +629,10 @@ export function animate(M){
   if(config.labels||config.districts){
    const used=[],seen=new Set()
    c.font='600 13px system-ui';c.textAlign='center';c.lineJoin='round'
-   const parts=config.districts?[...M.index.villages,...(M.index.outside||[])].map(([n,x,y])=>[n,x/10,y/10,true]):[]
+   const parts=config.districts?districtLabels:[]
    for(let [name,x,y,part] of [...parts,...(config.labels&&z>.42?labels:[])]){
     c.font=part?'800 17px system-ui':'600 12px system-ui'
-    let [u,v]=M.screen(x,y,part?Math.min(29,82/z):0),W=c.measureText(name).width*.5+7
+    let [u,v]=M.screen(x,y,part?Math.min(29,82/z):0),W=labelWidth(name,c.font)
     const margin=Math.abs(v-h*.51)<200?(h<576?94:69):8
     if(part){u=clamp(u,W+6,w-margin-W);if(Math.abs(u-M.screen(x,y)[0])>W+27)continue}
     if(Math.hypot(x+215,y+56)<13||seen.has(name)||u<W||v<(w<860?134:78)||u+W>w-margin+1||v>h-15||used.some(([a,b,R])=>Math.abs(u-a)<R+W&&Math.abs(v-b)<29))continue
