@@ -370,7 +370,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
-  para('U ZŠ Komenského je ve školní dny od 7:30 do 8:00 modelovaná ranní policejní hlídka u přechodu a služební auto na vhodném parkovacím místě. Nejde o skutečné údaje o pohybu policie.')
+  para('Městská policie (Tyršova) a Policie ČR (Masarykovo náměstí) mají vlastní simulovaná služební auta. Ve školní dny vyjíždí městská hlídka k ZŠ Komenského, strážníci dojdou k přechodům na 7:30, v 8:00 se vracejí k autu a během dne vozidla příležitostně vyjíždějí po městě. Jde výhradně o fiktivní animaci, nikoli o skutečné polohy, počty, rozpisy směn nebo trasy policie. Parkování je orientační na nejbližších zakreslených plochách.')
   para('Školní kalendář okresu Blansko (2026/27 a 2027/28) a české státní svátky mění simulovaný ruch. Děti chodí ke školám hlavně ráno a domů po vyučování; ve školkách je o prázdninách provoz omezený. V noci děti na hřištích nejsou. Mimo ověřené školní roky a u jednotlivých školek je režim orientační.')
   para('Město má denní rytmus: v hluboké noci svítí jen několik oken paneláků, parkoviště u bydlení jsou plnější a přes den se auta přesouvají k nádraží, obchodům a centru. Počet chodců se mění podle hodiny. Obsazenost i osvětlení jsou modelované, nikoli měřené.')
   para('Doprava rozpoznává vzájemné zablokování vozidel. Při patové situaci uvolní pouze simulovaný provoz; vozidla s aktuálním GPS hlášením mají přednost. Běžné čekání na přejezdu a kolony zůstávají.')

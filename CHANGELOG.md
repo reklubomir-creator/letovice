@@ -1,3 +1,8 @@
+## 1.7.75 – Ilustrativní městská a státní policie
+
+- Samostatná vozidla u dvou veřejně uvedených služeben, využití zakreslených parkovacích ploch a silniční sítě.
+- Ve školní dny simulovaný příjezd strážníků k ZŠ, pěší přesun k přechodům, návrat po 8:00 a nepravidelné denní vyjížďky. Nejde o skutečná policejní data.
+
 # Historie Vánočních Letovic
 
 ## 1.7.74 · 16. 12. 2026

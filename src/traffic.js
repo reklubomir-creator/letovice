@@ -190,14 +190,14 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    }
   }
   if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
-  for(const e of emergencyTrips(d,h,emergencyRoutes)){
+  for(const e of emergencyTrips(d,h,emergencyRoutes).filter(e=>e.kind!=='police')){
    const start=h*3600+e.minute*60+(d-day)*86400
    cars.push({id:e.id,start,speed:e.speed,color:0,truck:e.kind==='fire',kind:e.kind,active:e.active})
   }
  }
  M.upcoming=()=>scheduled(data,day,sec,7200).filter(v=>v.end>=v.t&&v.start>v.t).sort((a,b)=>a.start-a.t-b.start+b.t)
  M.stopNames=data.stops
- return (parkedDraws=[],walkers=[],walk=null)=>{
+ return (parkedDraws=[],walkers=[],walk=null,police=[])=>{
   // With reduced motion, refresh a still frame when a GPS batch arrives.
   const changed=gpsRevision!==M.gpsRevision
   if(M.config.motion||changed||Date.now()-now>90000)now=Date.now()
@@ -325,6 +325,10 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    if(age<0)continue
    const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
+  }
+  for(const v of police){
+   const l=v.path,speed=l.len/v.period
+   enqueue(v.tripId,v.tripId,l,t=>Math.min(l.len,Math.max(0,t*speed)),v.age,2.13,Math.max(speed,1),d=>vehicle(M,l,d,1,1,false,false,false,null,false,{...v.extra,now,speed}))
   }
   for(const run of live){
    run.t=Math.floor(run.t)+now%1000/1000

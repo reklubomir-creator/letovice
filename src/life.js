@@ -15,7 +15,7 @@ import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
 import {activityTime,pedestrianActivity,schoolRush,stableRoll} from './day-rhythm.js'
 import {schoolPlace,schoolNodeKind} from './school-calendar.js'
-import {schoolPatrolActive,schoolPatrolLayout} from './school-patrol.js'
+import {policeFleetLayout,policeFleetFrame} from './police-fleet.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
@@ -122,7 +122,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?'#e4e9ef':cars[i%cars.length]
+ const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
   for(let m=0;m<4;m++){
@@ -251,7 +251,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }
 
  if(kind&&kind!=='semi'){
-  const stripe=police?'#285db4':ambulance?'#4a9b52':'#f1ede4'
+  const stripe=police?(extra.municipal?'#263f82':'#3870bd'):ambulance?'#4a9b52':'#f1ede4'
   const side=p(0,W,H*.8)[1]>p(0,-W,H*.8)[1]?1:-1
   path(c,[p(-L*.92,side*W,.72),p(L*.92,side*W,.72),p(L*.92,side*W,.98),p(-L*.92,side*W,.98)],stripe)
   const A=p(L*.45,-W*.8,H+.12),B=p(L*.45,W*.8,H+.12)
@@ -330,8 +330,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
- const patrol=schoolPatrolLayout(data,parked,clearance)
- let patrolOn=false
+ const policeFleet=policeFleetLayout(data,parked,clearance)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -407,8 +406,6 @@ export function animate(M){
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
   if(stamp!==parkingStamp){
    parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)
-   // The patrol follows actual local time, not the manual lighting preview.
-   patrolOn=schoolPatrolActive(Math.floor(Date.now()/60000))
   }
   const generalRate=pedestrianActivity(activity).rate
   const allowed=(key,kind,extra,profile)=>{
@@ -416,23 +413,29 @@ export function animate(M){
    if(profile?.type==='child'&&(activity.hour<6||activity.hour>=21))return false
    return stableRoll(key,'daily-pedestrian')<(extra?p.rush:p.rate)
   }
+  const police=policeFleetFrame(policeFleet),movingPolice=[]
   if(s>.65){
-   const occupied=visibleParking.filter(p=>patrolOn&&p===patrol.car||parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
+   const occupied=visibleParking.filter(p=>!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
    for(const p of occupied){
-    const police=patrolOn&&p===patrol.car
-    parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:police?'police':p.heavy?'semi':undefined,active:false})})
+    parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined,active:false})})
+   }
+   for(const v of police.vehicles){
+    const extra={kind:'police',municipal:v.kind==='municipal',active:false,parked:!v.moving}
+    if(v.moving){movingPolice.push({...v,extra});if(traffic)continue}
+    const p=v.moving?along(v.path,v.at).slice(0,2):[v.bay.x,v.bay.y]
+    if(inside(p,walkBounds))parkedDraws.push({p,r:2.4,draw:()=>vehicle(M,v.path,v.at,1,1,false,false,false,null,false,extra)})
    }
   }
-  if(patrolOn&&s>=1.38)for(const [i,o] of patrol.officers.entries()){
+  if(s>=1.38)for(const [i,o] of police.officers.entries()){
    if(!inside(o.p,walkBounds))continue
    const [u,v]=M.screen(...o.p),[a,b]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
    const length=Math.hypot(a-u,b-v)||1
    const profile={...pedestrianProfile(820+i,false,true),type:'adult',police:true,coat:'#26364b',trousers:'#233149',height:1.04,hat:2,bag:false}
-   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,true,[(a-u)/length,(b-v)/length],profile)})
+   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
-  if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null)
+  if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null,movingPolice)
   else {
    const draws=parkedDraws.slice()
    if(s>=1.38)walk((p,draw)=>draws.push({p,draw}),()=>true,()=>true)
