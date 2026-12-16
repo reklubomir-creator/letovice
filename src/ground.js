@@ -264,10 +264,12 @@ export function ground(a,data,trees){
  const at=(l,dist,side=0)=>{
   let [x,y,dx,dy]=along(l,dist)
   if(l.profile){
-   const [u,v,z]=l.profile[Math.round(clamp(dist/l.len,0,1)*(l.profile.length-1))]
-   return point(u-dy*side,v+dx*side,z,329)
+   const t=clamp(dist/l.len,0,1)*(l.profile.length-1),i=Math.min(l.profile.length-2,Math.floor(t)),f=t-i
+   const A=l.profile[i],B=l.profile[i+1],u=A[0]+(B[0]-A[0])*f,v=A[1]+(B[1]-A[1])*f,z=A[2]+(B[2]-A[2])*f
+   const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1
+   return point(u-(B[1]-A[1])/L*side,v+(B[0]-A[0])/L*side,z,329)
   }
-  return point(x-dy*side,y+dx*side)
+  return point(x-dy*side,y+dx*side,l.k==='rail'?railLift(x,y):0)
  }
  const water=lines.filter(l=>['stream','river','canal'].includes(l.k))
  const details=data.transport||{roadJoins:[],waterJoins:[],crossings:[],zebras:[]}
@@ -383,8 +385,7 @@ export function ground(a,data,trees){
   }
   if(rail){
    stroke(path,P.stone,W)
-   if(s>1.3)stroke(path,P.bark,W*.83,[.34*s,.62*s])
-   stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)
+   if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
    stroke(path,l.bridge?P.wall:k==='track'?P.pave:P.snow,W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
@@ -462,6 +463,23 @@ export function ground(a,data,trees){
   }
  }
  viaduct(a)
+ // All railways use the same physical gauge and transverse sleepers, including
+ // the two bridge spans. Draw these after the deck so nothing gets covered.
+ for(const l of dry.filter(l=>l.k==='rail')){
+  const samples=Math.max(2,Math.ceil(l.len/(s>1.3?2:6))+1)
+  const side=offset=>Array.from({length:samples},(_,i)=>at(l,l.len*i/(samples-1),offset))
+  if(s>1.3){
+   for(let d=.4;d<l.len;d+=.8){
+    const p=at(l,d)
+    if(visible(...p,4*s))line([at(l,d,-1.28),at(l,d,1.28)],P.bark,.27*s)
+   }
+  }
+  for(const offset of [-.72,.72]){
+   const ps=side(offset)
+   line(ps,P.ink,Math.max(.45,.23*s))
+   if(s>1.3)line(ps.map(([x,y])=>[x,y-.08*s]),P.shade,.10*s)
+  }
+ }
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
   if(!visible(...point(z.x,z.y),s*10))continue
