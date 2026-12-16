@@ -1,6 +1,6 @@
 ## 1.7.77 – Kaštan u Bártovy a Albína Krejčího
 
-- Dominantní vzrostlý kaštan v cípu křižovatky, schodiště s kovovým zábradlím a návazné pěší spojení podle dodaných fotografií. Poloha a rozměry jsou orientační.
+- Dominantní vzrostlý kaštan v cípu křižovatky, schodiště s kovovým zábradlím a návazné pěší spojení podle dodaných fotografií. Dvě podélná parkovací místa podél Albína Krejčího mimo přechod. Poloha a rozměry jsou orientační.
 
 ## 1.7.76 – Parkování policie u služebny
 
