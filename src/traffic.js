@@ -118,7 +118,7 @@ export function correctedPosition(run,len,time,fix){
 export function movement(M,data,vehicle,gps=connectKordis(M)){
  let fixes=new Map(),railSignals=[]
  M.railSignalInfo={source:'loading',count:0}
- loadRailSignals(M.data.tracks,(signals,source)=>{railSignals=signals;M.railSignalInfo={source,count:signals.length}})
+ loadRailSignals(M.data.tracks,(signals,source,meta={})=>{railSignals=signals;M.railSignalInfo={source,count:signals.length,...meta}})
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
