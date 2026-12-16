@@ -1,3 +1,7 @@
+## 1.7.108 — Kolmé parkování a jednosměrná komunikace
+
+- Parkoviště u autobusového nádraží má kolmá stání včetně vodorovného značení a orientace simulovaných aut. Obslužná komunikace je jednopruhová a jednosměrná od železničního mostu ke Svitavě. Zachována šířka zpevněné plochy; rozměry stání a jízdního pruhu jsou orientační dle místní korekce.
+
 ## 1.7.107 — Oprava nasazení a hloubkové geometrie kolejí
 
 - Doplněna délka a staničení do regresního testu vyvýšených kolejí. Při chybějících údajích se délka a staničení bezpečně odvodí z geometrie; nulové nebo neplatné úseky se vynechají. Přidán test chybějícího staničení.
