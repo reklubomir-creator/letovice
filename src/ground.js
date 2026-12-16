@@ -494,12 +494,30 @@ export function ground(a,data,trees){
    if(s>1.3)line(ps.map(([x,y])=>[x,y-.08*s]),P.shade,.10*s)
   }
  }
- // These opaque raised track surfaces share the building depth buffer.
- // Their colour is already painted above; masking only building pixels
- // behind them preserves the original sleepers, rails and ballast.
- a.registerRailDepth=()=>{
-  if(!a.zbuf)return
-  for(const l of dry)if(l.k==='rail')for(const face of railDepthFaces(l,a))a.zbuf.face(0,face)
+ // Cache only visible raised rail faces for the building pass.
+ a.prepareRailDepth=()=>{
+  const faces=dry.filter(l=>l.k==='rail').flatMap(l=>railDepthFaces(l,a))
+  if(!faces.length)return
+  // Save the already painted opaque track before ground-level building
+  // shadows are laid down. Only the small visible rail bounding box is copied.
+  let x0=w,y0=h,x1=0,y1=0
+  const clip=new Path2D()
+  for(const face of faces){
+   clip.moveTo(face[0][0],face[0][1])
+   for(const [x,y] of face){clip.lineTo(x,y);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+   clip.closePath()
+  }
+  x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0))
+  x1=Math.min(w,Math.ceil(x1));y1=Math.min(h,Math.ceil(y1))
+  const W=x1-x0,H=y1-y0
+  const saved=W>0&&H>0?surface(W,H):null
+  if(saved)saved.getContext('2d').drawImage(c.canvas,x0,y0,W,H,0,0,W,H)
+  return ()=>{
+   if(saved){
+    c.save();c.clip(clip);c.drawImage(saved,x0,y0);c.restore()
+   }
+   for(const face of faces)a.zbuf.face(0,face)
+  }
  }
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){

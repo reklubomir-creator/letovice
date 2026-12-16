@@ -1,3 +1,7 @@
+## 1.7.91 — Krytí vyvýšených kolejí
+
+- Vyvýšené kolejové lože zachovává původní neprůhledné vykreslení; stíny okolních budov se přes ně nepřekreslují. Geometrie a hloubkové zakrytí z verze 1.7.90 zůstávají beze změny.
+
 ## 1.7.90 — Překrývání budov a železničního viaduktu
 
 - Vyvýšené kolejové lože u Masarykova náměstí a jeho nájezdů se účastní stejného hloubkového výpočtu jako budovy. Půdorysy domů, geometrie kolejí a jejich vzhled zůstávají zachovány. Regresní test osmi úhlů kamery.

@@ -1136,6 +1136,7 @@ function fortna(a,b){
 export function buildings(a,city){
  const {P,point,visible,s,cam,add,poly,box,line}=a
  if(s>=1.15&&typeof Path2D==='function')a.zbuf=makeDepth(a.w,a.h)
+ const restoreRail=a.zbuf?a.prepareRailDepth?.():null
  a.paint=(key,fn)=>a.zbuf?a.zbuf.paint(a.c,key,fn):fn()
  const [cx,cy]=point(326.51,949.43)
  if(visible(cx,cy,85*s))add(cy,()=>{
@@ -1245,7 +1246,7 @@ export function buildings(a,city){
    }
   })
  }
- a.registerRailDepth?.()
+ restoreRail?.()
  a.zbuf?.finish()
  if(s<.5)return
  for(const {posts,roof} of city.terminalShelters||[]){
