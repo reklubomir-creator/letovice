@@ -43,13 +43,14 @@ jobs:
         run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
       - name: Obnovit poslední výřez OSM
         id: osm-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: data/osm-attributes.json
           key: letovice-osm-v1-${{ steps.osm-week.outputs.week }}
           restore-keys: |
             letovice-osm-v1-
       - name: Aktualizovat regionální výřez OSM
+        id: osm-refresh
         if: steps.osm-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 12
@@ -57,6 +58,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y osmium-tool
           bash tools/refresh-osm.sh
+      - name: Uložit ověřený výřez OSM
+        if: steps.osm-refresh.outcome == 'success'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: data/osm-attributes.json
+          key: letovice-osm-v1-${{ steps.osm-week.outputs.week }}
       - run: npm test
       - run: npm run build
       - name: Příjem GPS IDS JMK a rozložení na mobilu
