@@ -1,3 +1,4 @@
+import {routeSpeed} from './osm-traffic.js'
 import {along,clamp} from './geo.js'
 import {collisionLimitedRoad} from './road-collision.js'
 import {segmentCross,gateOffset} from './topology.js'
@@ -28,7 +29,7 @@ export function advanceRoad(items,closed,dt,walkers=[]){
  const active=[]
  for(const v of items){
   const st=v.state,from=st.d,desired=Math.max(from,v.target(st.time+dt))
-  const speed=Math.max(0,st.speed||0),nextSpeed=Math.min(v.maxSpeed,speed+2.2*dt)
+  const speed=Math.max(0,st.speed||0),cap=v.gps?v.maxSpeed:routeSpeed(v.l,from,v.maxSpeed),nextSpeed=Math.min(cap,speed+2.2*dt)
   const target=Math.min(desired,from+Math.max(nextSpeed,.1)*dt)
   const gate=v.gates.find(g=>g.gate+v.half+2>=from&&g.gate-from<160)
   active.push({...v,from,next:target,gate,nextSpeed,wantsMove:desired>from+.002})
