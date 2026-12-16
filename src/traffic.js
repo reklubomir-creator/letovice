@@ -1,4 +1,4 @@
-import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit} from './osm-traffic.js'
+import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit,switchSpawnClear} from './osm-traffic.js'
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
 import {bayRoute,departures} from './square-stops.js'
 import {alignment,coach} from './rail.js'
@@ -299,7 +299,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     return forecastConflict(dt=>predict(t+dt),count,dt=>Math.max(o.at,target(o.time+dt)),o.count,Math.min(600,Math.max(0,run.exit-t+60)))
    })
    const choice=chooseTrack(reserved,preferred,reverse,desired,count,lengths,avoid)
-   if(!choice)continue
+   if(!choice||!switchSpawnClear({...choice,reverse,count},reserved,switches,railLengths))continue
    const target=targetFor(run,choice.track)
    trainStates.set(k,{key:k,track:choice.track,reverse,count,at:choice.at,time:choice.at>=target(t)-.001?t:timeAtPosition(target,run.enter,t,choice.at)})
   }
