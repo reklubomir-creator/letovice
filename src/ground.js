@@ -8,7 +8,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPoints,squareAccessWidth} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -739,6 +739,18 @@ export function ground(a,data,trees){
   for(let j=-62;j<47;j+=1.65)line([point(j,-25),point(j-5,21)],P.shade+'45',.08*s)
   for(let j=-60;j<46;j+=8.25)line([point(j,-25),point(j-5,21)],P.snow,.46*s)
   c.restore()
+ }
+ // Repaint the marked service corridor above the general square paving.
+ const accessHalf=squareAccessWidth/2,accessFill=mix(P.pave,P.stone,.24)
+ for(let i=1;i<squareAccessPoints.length;i++){
+  const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
+  const side=(t,k)=>[A[0]+dx*t+nx*k,A[1]+dy*t+ny*k]
+  poly([side(0,-1),side(1,-1),side(1,1),side(0,1)].map(proj),accessFill)
+ }
+ for(const p of squareAccessPoints)poly(Array.from({length:12},(_,i)=>[p[0]+Math.cos(i*Math.PI/6)*accessHalf,p[1]+Math.sin(i*Math.PI/6)*accessHalf]).map(proj),accessFill)
+ if(s>1)for(let i=1;i<squareAccessPoints.length;i++){
+  const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
+  for(let d=1.2;d<L-.5;d+=1.2){const x=A[0]+dx*d/L,y=A[1]+dy*d/L;line([[x-nx,y-ny],[x+nx,y+ny]].map(proj),P.shade+'55',.09*s)}
  }
  poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
  for(let r of sq.beds)poly(r.map(proj),P.park,P.snow,s*.55)
