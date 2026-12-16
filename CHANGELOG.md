@@ -1,5 +1,10 @@
 # Historie Vánočních Letovic
 
+## 1.7.69 · 16. 12. 2026
+
+- Kompas odstraněn z rozhraní včetně jeho závislostí ve vykreslování. Otáčení gesty, nastavením a ovládáním na počítači zůstává.
+- Tlačítko vlastní polohy je pouze ikona s přístupným popisem. Označení panáčka zůstává.
+
 ## 1.7.68 · 16. 12. 2026
 
 - Nastavení pro leváky a praváky přesouvá navigační tlačítka včetně polohy a kompasu na vybranou stranu. Panely a rozložení se přizpůsobují.

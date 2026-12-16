@@ -45,13 +45,11 @@ kbd{font:500 14px/22px system-ui;width:23px;border:1px solid #ffffff38;text-alig
 
 #tools{position:absolute;top:50%;transform:translateY(-50%);right:max(var(--pad),env(safe-area-inset-right));display:grid;gap:12px}
 #tools div{display:grid;overflow:hidden;border-radius:14px}
-#tools button,#compass{width:46px;height:46px;color:#edf3ff;position:relative}
+#tools button{width:46px;height:46px;color:#edf3ff;position:relative}
 #tools button+button:after{content:'';position:absolute;top:0;left:10px;right:10px;height:1px;background:#ffffff24}
 #tools button[aria-pressed=false]{color:#8696b2}
 #tools #light,#tools button[aria-expanded=true]{color:var(--gold)}
 #tools #snow[aria-pressed=true]{color:#a7e4ff}
-#compass{position:absolute;left:max(var(--pad),env(safe-area-inset-left));bottom:calc(var(--bottom) + 35px);border-radius:50%}
-#compass svg{transition:transform .28s}
 #credits{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));font-size:12px;display:flex;align-items:center;text-shadow:0 1px 3px #10172d;color:#eef6ff;gap:5px;border-radius:7px;background:#0b1c36ca;padding:4px 8px}
 #credits svg{width:14px;height:14px}
 #credits button{font:inherit;gap:6px}
@@ -89,11 +87,11 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #busy{position:absolute;top:0;height:3px;width:100%;pointer-events:none;overflow:hidden;display:none}
 #busy span{display:block;background:#ffdd85;height:100%;width:33%;animation:sliding 1s linear infinite}
 @keyframes sliding{from{transform:translateX(-100%)}to{transform:translateX(310%)}}
-.clean #brand,.clean #finder,.clean #sky,.clean #shortcuts,.clean #compass,.clean #tools>div:not(:last-child),.clean #share{display:none}
+.clean #brand,.clean #finder,.clean #sky,.clean #shortcuts,.clean #tools>div:not(:last-child),.clean #share{display:none}
 .clean #tools{top:calc(var(--top) + 24px)}
 @media(hover:hover){
  #tools button:hover,.row:hover,#results button:hover,#shortcuts button:hover,#panel .close:hover{background:#ffffff1b}
- .btn:hover,#sky:hover,#brand:hover,#compass:hover{filter:brightness(1.13)}
+ .btn:hover,#sky:hover,#brand:hover{filter:brightness(1.13)}
 }
 @media(max-width:1110px){
  #shortcuts{bottom:calc(var(--bottom) + 19px)}
@@ -105,7 +103,6 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
  #sky{gap:9px;padding:9px 12px}
  #sky b{font-size:.85rem}
  #finder{position:relative;left:0;transform:none;flex:1;max-width:360px;min-width:0}
- #compass{bottom:calc(var(--bottom) + 25px)}
 }
 @media(max-width:860px){
 
@@ -128,9 +125,8 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
  #searchbar{height:44px;border-radius:12px}
  #results{max-height:45dvh}
  #tools{gap:8px;top:52%}
- #tools button,#compass{height:42px;width:42px}
+ #tools button{height:42px;width:42px}
  #tools svg{width:20px;height:20px}
- #compass{bottom:calc(var(--bottom) + 107px)}
  #shortcuts{width:calc(100% - 24px);max-width:455px;justify-content:space-evenly;bottom:calc(var(--bottom) + 24px);padding:4px;gap:1px}
  #shortcuts button{min-width:0;flex:1 1 0;flex-direction:column;gap:4px;font-size:.745rem;padding:5px 0}
  #shortcuts .pixel{height:24px;width:25px}
@@ -149,7 +145,7 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 }
 @media(max-height:575px){
  :root{--pad:9px}
- #brand small,#compass,#sky small{display:none}
+ #brand small,#sky small{display:none}
  #brand strong{font-size:1.08rem}
  #brand .pixel,#sky .pixel{height:25px;width:23px}
  #finder{position:relative;max-width:335px;flex:1 1 100px;order:0;left:auto;transform:none;margin:0}
@@ -286,8 +282,7 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #myLocationMarker{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 3px #10274688);white-space:nowrap}
 #myLocationLabel{border:1px solid #d5edff;border-radius:6px;background:#123d68;color:#fff;padding:3px 6px;font-size:.72rem;font-weight:700;line-height:1.2}
 #myLocationMarker svg{margin-bottom:-2px;overflow:visible}
-#tools #myLocation{flex-direction:column;gap:1px;color:#e3edff}
-#tools #myLocation span{font-size:.59rem;line-height:1;font-weight:650}
+#tools #myLocation{color:#e3edff}
 #tools #myLocation svg{width:20px;height:20px}
 #tools #myLocation[aria-pressed=true]{color:#a5ddff;background:#2068a86b}
 #tools #myLocation[data-state=pending],#tools #myLocation[data-state=unavailable],#tools #myLocation[data-state=outside]{color:#ffe0a2}
@@ -298,14 +293,11 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
  #tools #myLocation svg{width:17px;height:17px}
 }
 
-/* User-selected control side. Compass belongs to the zoom/location group. */
-#tools #compass{position:relative;inset:auto;border-radius:0;display:flex}
-#tools #compass svg{width:30px;height:30px}
+/* User-selected control side. */
 :root[data-hand=left] #tools,:root[data-hand=left] #desktopRotation{right:auto;left:max(var(--pad),env(safe-area-inset-left))}
 :root[data-hand=left] #panel:not(.place){right:auto;left:calc(max(var(--pad),env(safe-area-inset-left)) + 62px)}
 :root[data-hand=left] #panel.place{left:auto;right:max(var(--pad),env(safe-area-inset-right))}
 :root[data-hand=left] #credits{left:auto;right:max(10px,env(safe-area-inset-right))}
-.clean #tools #compass{display:none}
 @media(min-height:576px) and (max-height:700px){#tools{top:51%;gap:5px}#tools button{height:36px}}
 @media(max-width:700px){
  :root[data-hand=left] #panel:not(.place){left:auto;right:max(var(--pad),env(safe-area-inset-right))}
@@ -314,15 +306,14 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 }
 @media(max-height:575px){
  #tools{align-items:flex-end}
- #tools #compass svg{width:25px;height:25px}
  :root[data-hand=left] #tools{align-items:flex-start}
  :root[data-hand=left] #tools>div:last-child{right:auto;left:0}
  :root[data-hand=left] #panel:not(.place),:root[data-hand=left] #panel.place{left:auto;right:max(var(--pad),env(safe-area-inset-right))}
  #panel,#panel.place{width:min(330px,calc(100% - 170px))}
 }
 @media(max-height:575px) and (max-width:730px){
- #shortcuts{right:calc(max(10px,env(safe-area-inset-right)) + 150px)}
- :root[data-hand=left] #shortcuts{right:max(8px,env(safe-area-inset-right));left:calc(max(10px,env(safe-area-inset-left)) + 150px)}
+ #shortcuts{right:calc(max(10px,env(safe-area-inset-right)) + 120px)}
+ :root[data-hand=left] #shortcuts{right:max(8px,env(safe-area-inset-right));left:calc(max(10px,env(safe-area-inset-left)) + 120px)}
 }
 .appearance-choice{display:flex;gap:4px;padding:4px;background:#ffffff0b;border:1px solid #ffffff24;border-radius:11px;margin:6px 0 10px}
 .appearance-choice button{flex:1 1 0;min-width:0;white-space:normal;text-align:center;padding:8px 4px;min-height:42px;border-radius:8px;font-size:.81rem;font-weight:650;line-height:1.2}
@@ -337,7 +328,7 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 :root[data-theme=light] kbd{border-color:#a8b8c9}
 :root[data-theme=light] #finder:focus-within #searchbar{border-color:#1e659d}
 :root[data-theme=light] #sky{border-color:#a6b8ca}
-:root[data-theme=light] :is(#tools button,#compass,#desktopRotation button,#desktopRotation .bearing){color:#263f5a}
+:root[data-theme=light] :is(#tools button,#desktopRotation button,#desktopRotation .bearing){color:#263f5a}
 :root[data-theme=light] #tools button[aria-expanded=true]{color:#80500c;background:#f1e4c7}
 :root[data-theme=light] #tools button[aria-pressed=false]{color:#425a73}
 :root[data-theme=light] #tools #futureToggle[aria-pressed=false],:root[data-theme=light] #tools #myLocation{color:#263f5a}

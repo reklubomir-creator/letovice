@@ -22,11 +22,14 @@ test('Switching device appearance does not alter city time or chosen control sid
  watchAppearance({addEventListener(event,cb){assert.equal(event,'change');listener=cb}},()=>applyAppearance(root,config,false,meta))
  listener();assert.equal(root.dataset.theme,'light')
 })
-test('Compass and location both belong to movable toolbar',()=>{
+test('Location icon belongs to movable toolbar; compass is removed',()=>{
  const html=readFileSync('src/index.html','utf8')
  const toolbar=html.slice(html.indexOf('<aside id="tools">'),html.indexOf('</aside>'))
  assert.match(toolbar,/id="myLocation"/)
- assert.match(toolbar,/id="compass"/)
+ assert.doesNotMatch(html,/id="compass"/)
+ assert.doesNotMatch(toolbar,/<span>Poloha<\/span>/)
+ const map=readFileSync('src/map.js','utf8')
+ assert.doesNotMatch(map,/#compass/)
  const app=readFileSync('src/app.js','utf8')
  assert.match(app,/choice\('hand','Ovládání mapy'/)
  assert.match(app,/choice\('theme','Vzhled aplikace'/)

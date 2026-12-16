@@ -110,7 +110,6 @@ export function createMap(raw,config,ready,fail){
   angle.textContent=(Math.round((4-M.q)*90)%360)+'°'
   M.cam=camera(M.height,M.q)
   ;[M.u,M.v]=M.cam.proj(...p)
-  document.querySelector('#compass svg').style.transform='rotate('+(-2.69-M.q*Math.PI/2)+'rad)'
   tween=null;dirty=true
  }
  M.turn(0)
