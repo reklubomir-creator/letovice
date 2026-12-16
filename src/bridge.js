@@ -3,7 +3,7 @@
 export const spans=[266546731,273610421]
 export const roadId=133610016
 const cx=-215.15,cy=-55.925,cos=.9834,sin=.1817
-const halfWidth=4.65,halfSpan=6.3,deck=4.45,approach=73
+const halfWidth=4.65,halfSpan=6.3,deck=4.45,approach=32
 export const cross=(x,y)=>(x-cx)*cos+(y-cy)*sin
 const longitudinal=(x,y)=>(y-cy)*cos-(x-cx)*sin
 export function railLift(x,y){
@@ -32,7 +32,9 @@ export function viaduct(a){
   // Continue the retaining wall down the approach, leaving the opening clear.
   for(let j=0;j<approach-b;j+=2){
    const A=y+j*sign,B=sign*Math.min(approach,b+j+2)
-   poly([p(w,A,0),p(w,B,0),p(w,B,railLift(...local(w,B))),p(w,A,railLift(...local(w,A)))],P.edge)
+   const top=v=>railLift(...local(w,v))
+   const bottom=v=>{const f=Math.max(0,Math.min(1,(Math.abs(v)-b-2)/(approach-b-2)));return top(v)*f*f*(3-2*f)}
+   poly([p(w,A,bottom(A)),p(w,B,bottom(B)),p(w,B,top(B)),p(w,A,top(A))],P.edge)
   }
   poly([p(w,y,0),p(w,y+sign*2,0),p(w,y+sign*2,deck),p(w,y,deck)],P.stone,P.ink,.18*s)
   for(let h=.6;h<deck;h+=.72)line([p(w,y,h),p(w,y+sign*2,h)],P.edge,.12*s)
