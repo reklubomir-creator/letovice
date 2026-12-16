@@ -1,8 +1,8 @@
 # Vánoční Letovice
 
-Verze 1.7.94
+Verze 1.7.94-2
 
-Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Volitelná návěstidla se načítají přes Overpass. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
+Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
 V patičce zelená tečka u GPS znamená, že mapa přijímá aktuální polohy ze sítě IDS JMK. Červená značí čekání na data, výpadek nebo poslední hlášení starší než 90 sekund. Klepnutím na GPS se otevře přehled spojů včetně času měření a informace o případné simulaci.
 
@@ -77,7 +77,7 @@ Soubor se přidá do sestavení a archivu, pokud existuje. Absence lokálního v
 
 ## Využití atributů budov (1.7.94)
 
-Sestavení vytvoří kompaktní `dist/data/building-attributes.json` z lokálního rozšířeného výřezu. Pokud chybí, GitHub Actions se pokusí načíst omezený výběr stavebních atributů a vstupů přes Overpass (časově omezený požadavek). Neúspěch neblokuje nasazení; panel O mapě ukazuje zdroj a počet záznamů. Místní sestavení bez výřezu nevyžaduje síť.
+Sestavení vytvoří kompaktní `dist/data/building-attributes.json` z lokálního rozšířeného výřezu. GitHub Actions jednou za týden při nasazení obnovují regionální PBF výřezy Geofabrik pomocí tools/refresh-osm.sh a Osmium. Při výpadku se zachová poslední úspěšný výřez z Actions cache; pokud neexistuje, zůstává základní mapa. Neúspěch neblokuje nasazení; panel O mapě ukazuje zdroj a počet záznamů. Místní sestavení bez výřezu nevyžaduje síť.
 
 Ruční modely a korekce mají přednost. Podporovány jsou ploché střechy, sedlové střechy na pravoúhlém půdorysu bez libovolného směru hřebene a valbové střechy s dostupnou původní sítí. Ostatní tvary se automaticky nepřestavují. Poloha dveří se promítá pouze na stěnu odpovídajícího půdorysu. Nejde o zaměření ani změnu pěší navigace.
 
