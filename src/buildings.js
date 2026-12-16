@@ -1,3 +1,4 @@
+import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
 import {UP,RELIEF,terrainRing,clamp,random,intersects,pointIn} from './geo.js'
@@ -19,7 +20,9 @@ export const special=new Map([
  [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
  [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
  [113988594,['#e7e8e4','#687783',1,5.3,'albert']],
- [570907968,['#d5d3cf','#a84e38',1,5.8,'penny']],
+ [570907968,['#f2dfc0','#a84e38',1,5.35,'penny']],
+ [640382219,['#f3e5ce','#a84e38',1,5.35,'retail-east']],
+ [273805369,['#e7d8c6','#777b70',1,4.3,'coop']],
  [113989527,['#e8a36f','#536451',1,3.8,'coop']],
  [113988425,['#c4c9cc','#575552',2,7.2,'bartova']],
  [113990252,['#e8c99e','#a34a34',2,7.8,'ice']],
@@ -449,20 +452,8 @@ function facade(a,b,f){
   }
   c.restore();return
  }
- if(['albert','penny','coop'].includes(kind)){
-  const brand=kind==='albert'?['#2165a7','#f7d746','albert']:kind==='penny'?['#bf2329','#fff1d2','PENNY']:['#e47b28','#fff8e9','coop']
-  box(0,-h,L,.72*s,brand[0])
-  if(len>10){
-   const X=L*.5,W=Math.min(L*.58,8*s)
-   const open=windowRate(kind,a.activity.hour,a.activity.weekend)>.3
-   box(X-W/2,-2.7*s,W,2.7*s,open&&a.t>.18?mix('#ffe1a0','#344e62',.22):'#344e62')
-   for(let j=1;j<4;j++)box(X-W/2+j*W/4,-2.7*s,.13*s,2.7*s,'#b8c5c6')
-   box(X-W*.65,-3.15*s,W*1.3,.46*s,brand[0])
-   const signW=Math.min(L*.8,7.2*s),signH=1.05*s
-   box(X-signW/2,-h+.85*s,signW,signH,brand[0])
-   c.fillStyle=brand[1];c.font='bold '+Math.max(3,.83*s)+'px sans-serif';c.textAlign='center';c.fillText(brand[2],X,-h+1.63*s,signW*.88)
-   if(kind==='penny')for(let j of [-1,1])box(X+j*W*.55-.13*s,-2.7*s,.26*s,2.7*s,brand[0])
-  }
+ if(['albert','penny','coop','retail-east'].includes(kind)){
+  retailWall(a,b,f.j,L,h,len)
   c.restore();return
  }
  if(kind==='firestation'){
@@ -1014,6 +1005,11 @@ function drawRoof(a,b){
    let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)
    let col=dy>0?(dx>0?P.ground:P.snow):dx>0?P.shade:mix(P.shade,P.snow,.5)
    let edge=mix(roof,P.dark,.28)
+   if((kind==='retail-east'||kind==='penny')&&ps.length===3){
+    poly(ps,b.color,edge,.13*s)
+    line([ps[0],ps[2],ps[1]],roof,.22*s)
+    return
+   }
    poly(ps,roof,edge,Math.min(1.28,s*.3))
    if(!a.zbuf&&(s>2||b.spec))a.hits.push([b.id,ps,Math.max(...ps.map(p=>p[1]))])
    if(l<1||ps.length<3)return
@@ -1042,7 +1038,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['church','chapel','town','garage','utility','apartments','small-sacred'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1051,7 +1047,7 @@ function drawRoof(a,b){
    }
    })
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1195,7 +1191,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bartova'?bartovaRoof(rings[0]):['albert','firestation','capkova','mas11','primary'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){

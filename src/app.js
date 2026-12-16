@@ -476,6 +476,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Podle ortofota ČÚZK a fotografie Valmont z 9. 10. 2026 jsme upravili střechy a východní štít u PENNY. Orientace výloh je pevná, rozměry a barvy jsou přibližné.")
   para("Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.")
   para("Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.")
   para("U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.")

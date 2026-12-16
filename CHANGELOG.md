@@ -1,3 +1,7 @@
+## 1.7.105 — Průčelí obchodů a střechy na Pražské
+
+- Podle ortofota ČÚZK a fotografie Valmont z 9. 10. 2026 jsme upravili střechy a východní štít u PENNY. Orientace výloh je pevná, rozměry a barvy jsou přibližné.
+
 ## 1.7.104 — Nová místa a otevírací doba
 
 - Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.
