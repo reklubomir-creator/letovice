@@ -281,3 +281,19 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 .timetable td:last-child{font-weight:650}
 .timetable tr[aria-current=step]{background:#ffffff10;color:#ffe19b}
 @media(max-width:370px){.timetable{font-size:.75rem}.timetable th,.timetable td{padding:7px 2px}}
+
+/* Private live location is an intentional map annotation, anchored at the feet. */
+#myLocationMarker{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 3px #10274688);white-space:nowrap}
+#myLocationLabel{border:1px solid #d5edff;border-radius:6px;background:#123d68;color:#fff;padding:3px 6px;font-size:.72rem;font-weight:700;line-height:1.2}
+#myLocationMarker svg{margin-bottom:-2px;overflow:visible}
+#tools #myLocation{flex-direction:column;gap:1px;color:#e3edff}
+#tools #myLocation span{font-size:.59rem;line-height:1;font-weight:650}
+#tools #myLocation svg{width:20px;height:20px}
+#tools #myLocation[aria-pressed=true]{color:#a5ddff;background:#2068a86b}
+#tools #myLocation[data-state=pending],#tools #myLocation[data-state=unavailable],#tools #myLocation[data-state=outside]{color:#ffe0a2}
+#tools #myLocation[data-state=denied]{color:#ffb6ad}
+@media(max-height:575px){
+ #tools>div:first-child{grid-auto-flow:column}
+ #tools>div:first-child button+button:after{top:7px;bottom:7px;left:0;right:auto;height:auto;width:1px}
+ #tools #myLocation svg{width:17px;height:17px}
+}

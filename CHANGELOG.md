@@ -1,5 +1,12 @@
 # Historie Vánočních Letovic
 
+## 1.7.67 · 16. 12. 2026
+
+- Nové tlačítko Poloha u přiblížení a oddálení. Přístup k poloze se vyžádá až po klepnutí.
+- Modrý pixelový panáček „Já“ je ukotvený na skutečných souřadnicích a ukazuje odhad přesnosti v metrech. Poloha se průběžně aktualizuje i při otočení mapy.
+- První platná poloha v oblasti mapu vycentruje; další aktualizace neomezují ruční posouvání.
+- Dalším klepnutím nebo opuštěním stránky se sledování ukončí. Souřadnice tato funkce neukládá ani neodesílá. Ošetřeny chyby a poloha mimo mapu.
+
 ## 1.7.66 · 16. 12. 2026
 
 - Nejbližší zastávka nad jízdním řádem má výslovně označený příjezd nebo odjezd, plán a odhad (nebo informaci, že není dostupný).

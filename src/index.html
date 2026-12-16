@@ -16,6 +16,19 @@
  <canvas id="weather" aria-hidden="true"></canvas>
  <div id="vignette"></div>
  <div id="futureLayer" hidden aria-label="Plánované projekty"></div>
+ <div id="myLocationMarker" hidden role="img" aria-label="Moje poloha">
+  <span id="myLocationLabel">Já</span>
+  <svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true" shape-rendering="crispEdges">
+   <path fill="#102846" fill-opacity=".72" d="M5 33h16v3H5z"/>
+   <path fill="#ffffff" d="M3 32h20v2h-4v2H7v-2H3z"/>
+   <path fill="#278fe4" d="M5 32h16v2H5z"/>
+   <path fill="#172f52" stroke="#fff" stroke-width="2" d="M9 21h8v8h2v3h-6v-8h-1v8H6v-3h3z"/>
+   <path fill="#2589de" stroke="#fff" stroke-width="2" d="M7 13h12v3h3v7h-5v-4h-1v5h-6v-5H9v4H4v-7h3z"/>
+   <path fill="#f3c29c" stroke="#fff" stroke-width="2" d="M8 5h10v8H8z"/>
+   <path fill="#1558a1" d="M7 2h12v3h2v3H5V5h2z"/>
+   <path fill="#473c35" d="M10 9h1v1h-1zm5 0h1v1h-1z"/>
+  </svg>
+ </div>
 
  <div id="busy"><span></span></div>
  <header>
@@ -30,7 +43,7 @@
   <button class="glass" id="sky"><i data-icon="cloud"></i><span><b>Počasí</b><small>Letovice</small></span></button>
  </header>
  <aside id="tools">
-  <div class="glass"><button data-icon="plus" id="zoomIn" title="Přiblížit"></button><button data-icon="minus" id="zoomOut" title="Oddálit"></button></div>
+  <div class="glass"><button data-icon="plus" id="zoomIn" title="Přiblížit"></button><button data-icon="minus" id="zoomOut" title="Oddálit"></button><button type="button" id="myLocation" aria-label="Moje poloha" title="Moje poloha" aria-pressed="false"><i data-icon="target"></i><span>Poloha</span></button></div>
   <div class="glass">
    <button id="transit" data-icon="bus" title="Zobrazit jízdní řády a aktuální spoje" aria-expanded="false" aria-controls="panel"></button>
    <button id="air" data-icon="plane" title="Letadla nad Letovicemi"></button>
