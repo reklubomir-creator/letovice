@@ -740,8 +740,10 @@ export function ground(a,data,trees){
   for(let j=-60;j<46;j+=8.25)line([point(j,-25),point(j-5,21)],P.snow,.46*s)
   c.restore()
  }
- // Repaint the marked service corridor above the general square paving.
- const accessHalf=squareAccessWidth/2,accessFill=mix(P.pave,P.stone,.24)
+ // Restore only the part hidden by the square's paving. Outside this polygon,
+ // the regular road renderer owns the surface and its junctions (including the bridge).
+ c.save();c.beginPath();for(const [i,p] of sq.square.map(proj).entries()){if(i===0)c.moveTo(...p);else c.lineTo(...p)}c.closePath();c.clip()
+ const accessHalf=squareAccessWidth/2,accessFill=P.pave
  for(let i=1;i<squareAccessPoints.length;i++){
   const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
   const side=(t,k)=>[A[0]+dx*t+nx*k,A[1]+dy*t+ny*k]
@@ -752,6 +754,7 @@ export function ground(a,data,trees){
   const A=squareAccessPoints[i-1],B=squareAccessPoints[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L*accessHalf,ny=dx/L*accessHalf
   for(let d=1.2;d<L-.5;d+=1.2){const x=A[0]+dx*d/L,y=A[1]+dy*d/L;line([[x-nx,y-ny],[x+nx,y+ny]].map(proj),P.shade+'55',.09*s)}
  }
+ c.restore()
  poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
  for(let r of sq.beds)poly(r.map(proj),P.park,P.snow,s*.55)
  for(let [x,y] of sq.trees)plant(x,y,x<-40&&y>2?8:3.3+Math.abs(x)%1.3,x*300|0,false)
