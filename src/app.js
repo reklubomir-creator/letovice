@@ -414,6 +414,9 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Budovy: dostupné výšky, podlaží, podporované tvary střech a vchody z OSM. Ruční modely mají přednost. Chybějící údaje nezakládají nové odhady.')
+  const osm=M.osmBuildingInfo
+  if(osm)small('Atributy budov: '+({local:'lokální výřez OSM',overpass:'OSM / Overpass',unavailable:'zdroj nedostupný – původní modely'}[osm.source]||osm.source)+' · '+osm.count+' zdrojových záznamů.')
   para('Rozšířený import OSM připravuje samostatnou vrstvu atributů budov, vchodů, komunikací a dalších objektů. Zobrazení a ruční opravy se touto verzí nemění; dostupnost konkrétních atributů závisí na zdrojovém výřezu.')
   para('Plynulost: prostorové vyhledávání okolních chodců, úspornější průchod lesními body a adaptivní rozlišení pouze při otáčení. Po dokončení gesta se vykreslí plný detail. Voda a půlicí čáry sportovišť sledují geometrii mapy.')
   const sig=M.railSignalInfo
