@@ -78,16 +78,30 @@ export function createMap(raw,config,ready,fail){
   p.rect(x1*k+V.x,top,Math.max(0,right-x1*k-V.x),bottom-top)
   p.rect(left,top,right-left,Math.max(0,y0*k+V.y-top))
   p.rect(left,y1*k+V.y,right-left,Math.max(0,bottom-y1*k-V.y))
+  // Most sprites use a constant ground depth. Avoid projection arithmetic
+  // per pixel and merge fully visible consecutive scanlines into one rectangle.
+  const bias=.015*V.spec.s,front=(y-V.y)/k+bias
+  let fullStart=-1
+  const flushFull=j=>{
+   if(fullStart>=0){p.rect(V.x+x0*k,V.y+fullStart*k,(x1-x0)*k,(j-fullStart)*k);fullStart=-1}
+  }
   for(let j=y0;j<y1;j++){
+   const row=j*w,threshold=front-j-.5
+   if(!groundAt){
+    let i=x0
+    while(i<x1&&D[row+i]<=threshold)i++
+    if(i===x1){if(fullStart<0)fullStart=j;continue}
+   }
+   flushFull(j)
    let start=-1
    for(let i=x0;i<=x1;i++){
-    const sx=V.x+(i+.5)*k,sy=V.y+(j+.5)*k
-    const front=groundAt?groundAt(sx,sy):y
-    const visible=i<x1&&D[j*w+i]+j+.5<=(front-V.y)/k+.015*V.spec.s
+    const limit=groundAt?(groundAt(V.x+(i+.5)*k,V.y+(j+.5)*k)-V.y)/k+bias-j-.5:threshold
+    const visible=i<x1&&D[row+i]<=limit
     if(visible&&start<0)start=i
     if(!visible&&start>=0){p.rect(V.x+start*k,V.y+j*k,(i-start)*k,k);start=-1}
    }
   }
+  flushFull(y1)
   M.c.clip(p)
  }
  M.hit=(x,y)=>{
@@ -269,6 +283,7 @@ export function createMap(raw,config,ready,fail){
   }else if(need&&!building&&!shifting)dirty=true
  }
  let seconds=0,lastDraw=0,lastPreview=null,clockMinuteSeen=Math.floor(Date.now()/60000)
+ let effectCost=0,drawInterval=16
  function loop(now){
   frame=requestAnimationFrame(loop)
   if(document.hidden)return
@@ -282,10 +297,15 @@ export function createMap(raw,config,ready,fail){
   }
   let changed=dirty
   if(changed){dirty=false;redraw(now)}
-  if(!M.waiting&&M.view&&(changed||now-lastDraw>=32)){
-   const dt=Math.min(.09,(now-lastDraw)/1000);lastDraw=now
+  if(!M.waiting&&M.view&&(changed||now-lastDraw>=drawInterval)){
+   const dt=lastDraw?Math.min(.12,(now-lastDraw)/1000):0;lastDraw=now
    if(config.motion)seconds+=dt
+   const start=performance.now()
    M.effect(seconds,dt,changed,now)
+   effectCost=effectCost*.9+(performance.now()-start)*.1
+   // Smooth 60 Hz on capable devices, with hysteresis for busy views.
+   if(effectCost>13)drawInterval=32
+   else if(effectCost<8)drawInterval=16
   }
  }
  requestAnimationFrame(loop)
