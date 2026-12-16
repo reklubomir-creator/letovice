@@ -1,3 +1,7 @@
+## 1.7.114 — Vchod COOP a pěší přístup
+
+- COOP Albína Krejčího 840/2: vstup a označení přesunuty podle místní korekce na východní fasádu k parkovišti. Přesná poloha dveří v rámci fasády orientační. Pěší cíle obchodů používají stejné hrany jako vykreslené vstupy namísto náhodných fasád.
+
 ## 1.7.113 — Hloubkové zakrývání vlaků na vyvýšených kolejích
 
 - Maska dlouhých vagónů používá jejich promítnutý půdorys a výškový limit místo jediného středového bodu. Zachována statická hloubková maska budov a mostů; doplněn regresní test šikmého a čelního pohledu.
