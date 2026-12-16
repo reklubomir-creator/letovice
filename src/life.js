@@ -1,3 +1,4 @@
+import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear} from './civic-cameo.js'
 import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
@@ -112,7 +113,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  let [X,Y]=along(l,at)
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
- else if(!extra.parked){
+ else if(!extra.parked&&!extra.yard){
   const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13)
   X=pose.x;Y=pose.y;tx=pose.dx;ty=pose.dy
  }
@@ -378,7 +379,7 @@ export function animate(M){
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
  const roads=routes(data),flock=ducks(M),parked=parkedVehicles(data),winter=winterLife(M,byId.letiste)
  if(M.osmStreetInfo)M.osmStreetInfo.placedSpaces=parked.filter(p=>p.mappedSpace).length
- let activity=activityTime(),parkingStamp='',visibleParking=[]
+ let actual=activityTime(),activity=actual,parkingStamp='',visibleParking=[]
  const dailyWalkRates=new Map(),dailyWalkRolls=new Map(),labelWidths=new Map()
  const districtLabels=[...M.index.villages,...(M.index.outside||[])].map(([n,x,y])=>[n,x/10,y/10,true])
  const labelWidth=(name,font)=>{const k=font+'|'+name;if(!labelWidths.has(k)){c.font=font;labelWidths.set(k,c.measureText(name).width*.5+7)}return labelWidths.get(k)}
@@ -473,8 +474,9 @@ export function animate(M){
   const s=M.z,parkedDraws=[]
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
   if(stamp!==parkingStamp){
-   parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time);dailyWalkRates.clear();dailyWalkRolls.clear()
+   parkingStamp=stamp;actual=activityTime();activity=activityTime(Math.floor(Date.now()/60000),config.time);dailyWalkRates.clear();dailyWalkRolls.clear()
   }
+  yardLife(M,time,actual,parkedDraws,vehicle,person)
   const allowed=(key,kind,extra,profile)=>{
    if(!dailyWalkRates.has(kind))dailyWalkRates.set(kind,pedestrianActivity(activity,kind))
    const p=dailyWalkRates.get(kind)

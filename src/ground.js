@@ -1,3 +1,4 @@
+import {yardGround} from './yard.js'
 import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {pitchMarkings} from './pitch-markings.js'
@@ -258,6 +259,7 @@ export function ground(a,data,trees){
    line(ps.map(proj),P.snow,.34*s)
   }
  }
+ yardGround(a)
  const lines=data.lines.filter(near).map(l=>{
   if(l.profile)return {...l,path:l.profile.map(p=>point(...p,329))}
   let pts=[]

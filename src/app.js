@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.")
   para("Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.")
   para("Čtyři koleje nad III/3656 mají společnou mostovku, opěry a plynulé nájezdy. Přibylo 14 modelů podle os železničních mostů. Polohu podjezdu potvrzuje ortofoto ČÚZK, výšky jsou odhady. Import rozlišuje vrstvy, tunely a zakryté toky.")
   para("Před zveřejněním se kontroluje úplnost regionálního výřezu Geofabrik. Starší nebo výrazně zmenšený import nenahradí poslední platná data. Parkování z 1.7.98-1 zůstává zachováno.")
@@ -545,6 +546,16 @@ function bind(M){
   open('place',p.name,p.sub)
   clicked=p
   if(p.text)para(p.text)
+  if(['sberny-dvur','reuse'].includes(p.id)){
+   element('h3',panel,'Běžná doba sběrného dvora')
+   para('Po–Pá 7–12 a 13–15 h, od dubna do října v pondělí a středu až do 17 h. V sobotu 8–12 h. V neděli je zavřeno.')
+   small('Ověřeno 16. 12. 2026 u provozovatele. Sváteční výjimky nejsou potvrzené.')
+   for(const [name,url] of [['Technické služby Malá Haná','https://www.tsmh.cz/sberne-dvory'],['Leták centra (PDF)','https://www.tsmh.cz/data/Otevirame_nove_RE-USE_CENTRUM.pdf']]){
+    const a=element('a',panel,name,'row');a.href=url;a.rel='noopener noreferrer';a.target='_blank'
+   }
+   const next=byId[p.id==='reuse'?'sberny-dvur':'reuse']
+   element('button',panel,next.name,'row').onclick=()=>navigate(()=>info(next,true))
+  }
   if(p.related)for(const item of p.related){
    const b=element('button',panel,null,'row poi-row');b.type='button'
    const title=element('span',b,item.name);element('small',title,item.osm?.label||item.sub)

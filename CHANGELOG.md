@@ -1,3 +1,7 @@
+## 1.7.101 — Červený vrch a RE-USE
+
+- Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.
+
 ## 1.7.100 — Vlastní prostorové modely vozidel
 
 - Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.

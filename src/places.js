@@ -1,3 +1,4 @@
+import {yardLocal,yardFence} from './yard.js'
 import {prepareOsmPlaces} from './osm-places.js'
 import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
@@ -49,6 +50,8 @@ export const places=[
  ['coop-prazska','COOP Jednota – Pražská',126,-746.9,10,4,[113989527],'Pražská 807/48','Prodejna s oranžovou fasádou a krytým vstupem.','coop jednota potraviny obchod'],
  ['letiste','Letiště Letovice (LKLETO)',1758.3,1.48,2.1,0,[],'Sportovní letiště · Písečná','Veřejná plocha pro sportovní létání. Travnatá dráha 16/34, podle VFR příručky. Model je orientační, nikoli navigační.','letiste lkleto letecky klub letadla draha aeroklub'],
  ['hrbitov','Hřbitov Letovice',218,-310,4.2,0,[],'Pod Kostelem · nad Pražskou','Parkoviště leží u jihovýchodního vstupu. Řady hrobů jsou zakreslené orientačně.','hrbitov letovice pohrebiste pod kostelem'],
+ ['sberny-dvur','Sběrný dvůr Letovice',210,-2450,4.6,0,[394959629],'Třebětín 276 · Červený vrch','Technické služby Malá Haná. Příjezdy, vykládka a lidé jsou simulace. Poloha vybavení je přibližná podle ortofota ČÚZK.','tsmh odpad sberny dvur cerveny vrch kontejnery sako'],
+ ['reuse','RE-USE centrum Letovice',246,-2476,9,2,[],'Sběrný dvůr · Třebětín 276','Prostor pro předávání funkčních věcí k dalšímu využití. Poloha uvnitř areálu je orientační. Leták centra neuvádí polední přestávku, aktuální provoz dvora ji má.','reuse re-use centrum darovani knihy trebetin'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
@@ -87,6 +90,7 @@ export function makeSearch(data,index,osmSource=[]){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
+  if(id===-170101||(!id&&Math.hypot(x-246,y+2476)<5))return byId.reuse
   const matches=catalog.byBuilding.get(id)||[]
   if(matches.length>1)return {...matches[0],name:matches.some(p=>p.osm)?'Místa v budově':matches.map(p=>p.name).join(' / '),sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,related:matches}
   if(matches.length)return matches[0]
@@ -97,6 +101,7 @@ export function makeSearch(data,index,osmSource=[]){
     if(hits.length)return hits.sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
    }
   }
+  if(!id&&x>135&&x<270&&y> -2505&&y< -2400&&pointIn(yardLocal(x,y),yardFence))return byId['sberny-dvur']
   if(!id){
    for(const zone of data.zones)if((zone.id===bytexGroundId||zone.id===nadrazniParkingId)&&pointIn([x,y],zone.rings[0]))return zone.id===bytexGroundId?byId.bytex:byId['parking-nadrazni']
   }
