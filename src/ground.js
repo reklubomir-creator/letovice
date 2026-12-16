@@ -1,3 +1,4 @@
+import {drawStreetGarlands} from './street-garlands.js'
 import {yardGround} from './yard.js'
 import {drawRiverTerrace} from './river-terrace.js'
 import {number as standNumber} from './square-stops.js'
@@ -10,7 +11,7 @@ import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
 import {railPoint} from './rail.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth} from './geo.js'
-import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
+import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
@@ -650,16 +651,14 @@ export function ground(a,data,trees){
  }
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
-  const last=new Map()
-  for(const {p,h,id,name} of details.lamps||[]){
+  drawStreetGarlands(a,details.garlands||[])
+  for(const {p,h,attachment} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
-   const [x,y]=proj(p),H=h*s
+   const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
    glow(x,y,6*s,'#ffb040',.2+.22*a.t);add(y,()=>lamp(a,x,y,H))
    spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
-   const prev=last.get(id)
-   if(prev&&name==='Masarykovo náměstí'&&Math.hypot(prev[0]-x,prev[1]-y)<s*40)add((y+prev[1])/2,()=>garland(a,x,y-H*.88,prev[0],prev[1]-H*.88,s*1.6,22))
-   last.set(id,[x,y])
+
   }
  }
  const sprites=new Map()

@@ -120,7 +120,7 @@ export function garland(a,x,y,X,Y,bend,count){
  for(let i=0;i<pts.length;i++){
   let [u,v]=pts[i]
   if(i%5===0)box(u-s*.22,v-s*.29,s*.45,s*.54,'#cf3044')
-  else spark(u,v+.13*s,Math.max(.85,s*.22),i%4?'#ffcd56':'#fffbc1',i%3===0)
+  else spark(u,v+.13*s,Math.max(.85,s*.22),i%4?'#ffcd56':'#fffbc1',false)
  }
 }
 export function wreath(a,x,y,r){

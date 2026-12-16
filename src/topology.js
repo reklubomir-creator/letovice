@@ -1,3 +1,4 @@
+import {streetGarlands} from './street-garlands.js'
 import {clamp,bounds,along,pointIn,geo,cityData,distancePath} from './geo.js'
 import {terminalShelters} from './square-stops.js'
 import {railLift,roadId} from './bridge.js'
@@ -327,7 +328,7 @@ function streetFurniture(lines,crossings,buildings,zones){
   }
  }
  const guardedBridges=new Set(lines.filter(l=>l.bridge&&l.level?.railing==='yes').map(l=>l.id))
- return {lamps,guardedBridges}
+ return {lamps,guardedBridges,garlands:streetGarlands(lamps)}
 }
 
 export function separated(a={},b={}){
