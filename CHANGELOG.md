@@ -1,3 +1,12 @@
+## 1.7.107 — Oprava nasazení a hloubkové geometrie kolejí
+
+- Doplněna délka a staničení do regresního testu vyvýšených kolejí. Při chybějících údajích se délka a staničení bezpečně odvodí z geometrie; nulové nebo neplatné úseky se vynechají. Přidán test chybějícího staničení.
+- Zachovány úpravy mostů, obchodů, parkování a vánočního vozidla.
+
+## 1.7.106 — Vánoční New Beetle a parkování na náměstí
+
+- Přidáno parkoviště podle místní korekce, simulovaný žlutý New Beetle s vánočními světly a omezení výskytu medvěda na denní dobu.
+
 ## 1.7.105-1 — Koleje na Meziříčko a Valmont
 
 - Všechny čtyři koleje u podjezdu sdílejí absolutní výšku mostovky a plynulý přechod do terénu. Příčný rozchod, pražce, lože a hloubková maska používají stejný výškový profil; zachovány mapované oblouky a výhybky. Rozměry mostu zůstávají ilustrativní.
