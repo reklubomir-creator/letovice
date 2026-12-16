@@ -270,3 +270,15 @@ test('Train depth follows both ends of a long carriage rather than its midpoint'
  assert.equal(endOn(1,3),13)
  assert.equal(endOn(1,15),20)
 })
+
+import {shopFronts as retailEntranceEdges} from '../src/retail.js'
+import {buildingEntrances as retailBuildingEntrances} from '../src/pedestrian-entrances.js'
+test('COOP Albina Krejciho entrance and pedestrian target face the parking lot',()=>{
+ const b=data.buildings.find(b=>b.id===273805369)
+ assert.deepEqual(retailEntranceEdges.get(b.id),[0])
+ const doors=retailBuildingEntrances([b],b.b,.35)
+ assert.equal(doors.length,1)
+ assert.ok(doors[0].id.startsWith('door:273805369:0:'))
+ assert.ok(doors[0].normal[0]>0)
+ assert.ok(!pointIn(doors[0].p,b.rings[0]))
+})
