@@ -21,3 +21,5 @@ Výchozí commit 9804d1d566f0db7644bbe9b71e10fb9a64f0c39e. Workflow #280 uspělo
 V auditním nástroji potvrzen rozdíl proti produkci. Chyběly zpracované atributy výškových úrovní a audit zahrnoval i skryté úseky. Opraven tools/map-audit.py. Historický výstup sweep.json obsahuje 104 kontrol (19 částí a 7 míst, čtyři otočení). Nové měření následuje. Datová geometrie se zatím neměnila.
 
 Audit os odhalil tři stejné kandidáty jako historický výstup. Patří škole a Fortně. Přidána kontrola nominální poloviční šířky cest, která umí zachytit přesah okraje i bez průniku osy. Následuje opakované měření a vizuální vyhodnocení.
+
+Výsledky zapsány do docs/AUDIT-1.8.7.md, celkem 104 vykreslení, 3 průniky pěších os, 374 kandidátů nominálních okrajů. Změněny package.json a CHANGELOG.md. Další krok: testy a sestavení vydání 1.8.7.

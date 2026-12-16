@@ -1,3 +1,7 @@
+## 1.8.7 — Audit mapy a kolizí
+
+- Nástroj pro kontrolu mapy zohledňuje výškové vrstvy, skryté úseky a nominální šířky cest. Výsledky kontroly 26 míst ve čtyřech směrech a otevřené případy uvádí docs/AUDIT-1.8.7.md.
+
 ## 1.8.6 — Zavěšené vánoční osvětlení
 
 - Řetězy mezi lampami na Masarykově náměstí mají pevné úchyty v mapě, průvěs a vlastní hloubku pro vykreslení dopravy. Spojené lampy zůstávají stejné při otáčení i posunu pohledu. Návrhová světlá výška je přibližně 5,55 m, skutečná výška nebyla změřena.
