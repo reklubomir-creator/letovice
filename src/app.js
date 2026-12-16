@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Audit kolizí a výkonu: přesnější rozsah hloubkového maskování vozidel, kratší kroky simulace při záseku, prostorový výběr objektů a alternativní pěší trasa při dlouhém blokování. Diagnostika uvádí zatížení scény.')
   para('Vyhledávání a detail provozoven z OSM: názvy, kategorie, dostupné otevírací doby a bezpečné odkazy na web. Ve společné budově lze vybrat konkrétní provozovnu.')
   para('U radnice jsou pěší koridory volné a plánování tras zohledňuje skupinku. Vlastní modely vozidel mají výraznější stínování a detaily inspirované OpenTTD.')
   para('Parkování: mapovaná orientace a jednotlivá stání, pokud projdou kontrolou průjezdu; koše, hydranty a stojany na kola z OSM. Ruční parkoviště mají přednost.')
@@ -489,7 +490,7 @@ function bind(M){
   para('Železniční návěstidla: polohy, směr a typ vycházejí z publikovaného výřezu OpenStreetMap. Barvy jsou pouze ilustrativní simulace podle vlaků v mapě, nikoli stav zabezpečovacího zařízení Správy železnic. Chybějící polohy nevymýšlíme.')
   if(sig)small('Návěstidla: '+({loading:'načítání',cache:'uložená OSM data',osm:'OSM data',local:'Publikovaný výřez OSM',unavailable:'zdroj nedostupný'}[sig.source]||sig.source)+' · '+sig.count+' zobrazených modelů.')
   const perf=M.performanceStats?.()
-  if(perf){element('h3',panel,'Výkon na tomto zařízení');small('Poslední celý obraz: '+(perf.renderMs==null?'—':perf.renderMs+' ms')+' · animace: '+perf.animationMs+' ms/snímek · přibližně '+(perf.fps??'—')+' FPS (cíl '+perf.targetFps+'). Orientační hodnoty, nikoli benchmark.')}
+  if(perf){element('h3',panel,'Výkon na tomto zařízení');small('Poslední celý obraz: '+(perf.renderMs==null?'—':perf.renderMs+' ms')+' · animace: '+perf.animationMs+' ms/snímek · přibližně '+(perf.fps??'—')+' FPS (cíl '+perf.targetFps+'). Orientační hodnoty, nikoli benchmark.');small('Vykreslená plocha: '+(perf.renderPixels==null?'—':(perf.renderPixels/1000000).toFixed(2)+' Mpx')+' · vozidla: '+(perf.roadVehicles??'—')+' · vlaky: '+(perf.trains??'—')+' · chodci v okolí: '+(perf.walkers??'—')+' · pěší grafy: '+(perf.walkerGraphs??'—'))}
   para('Opraven úzký výběžek půdorysu ZŠ Komenského; výzdoba fasád se drží uvnitř stěn. Animace využívá rychlou kontrolu viditelnosti a bezeztrátový přenos hloubkových dat z workeru. Pěší trasy se vytvářejí postupně, aby méně zatěžovaly ranní špičku.')
   para('Železniční most u Masarykova náměstí má jednotné kolejnice a příčné pražce i na navazující trati. Opěrné stěny jsou plynule zakončené do náspu; geometrie trati a průjezdu vlaků zůstává zachována.')
   para('Při opakovaném pomalém pohybu autobusu podle čerstvých GPS dat mimo zastávku může mapa vytvořit krátkou ilustrační kolonu před ním. Okolní simulovaná auta mohou zpomalit ve stejném směru; po rozjezdu odhadovaná kolona postupně mizí. Nejde o měření skutečné automobilové dopravy.')
