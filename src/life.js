@@ -384,9 +384,10 @@ export function animate(M){
   visibleParking=parked.filter(p=>p.x>=b[0]&&p.x<=b[2]&&p.y>=b[1]&&p.y<=b[3])
   labels=[]
   const ls=data.lines.filter(l=>l.name&&intersects(b,l.b)&&['primary','secondary','tertiary','residential','unclassified','living_street','river','pedestrian','service','footway'].includes(l.k)).sort((a,b)=>b.w-a.w||b.len-a.len)
+  const labelCenter=M.world()
   for(const l of ls){
    if(l.len*M.z<36)continue
-   const center=M.world()
+   const center=labelCenter
    let best=Infinity,at=0
    for(let j=1;j<l.pts.length;j++){
     const [x,y]=l.pts[j-1],dx=l.pts[j][0]-x,dy=l.pts[j][1]-y
@@ -407,7 +408,6 @@ export function animate(M){
   if(stamp!==parkingStamp){
    parkingStamp=stamp;activity=activityTime(Math.floor(Date.now()/60000),config.time)
   }
-  const generalRate=pedestrianActivity(activity).rate
   const allowed=(key,kind,extra,profile)=>{
    const p=pedestrianActivity(activity,kind)
    if(profile?.type==='child'&&(activity.hour<6||activity.hour>=21))return false
@@ -450,7 +450,9 @@ export function animate(M){
     queue(bear.p,()=>{c.save();M.clipStatic?.(u,v,u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
    }
   }
-  let budget=generalRate>.65?4:2
+  // At most one new trip per displayed frame: graph construction and route
+  // search must not monopolize the animation during the school rush.
+  let budget=1
   const get=(key,l,i,speed,fraction,kind=null,extra=false)=>{
    let a=agents.get(key)
    if(!allowed(key,kind,extra,a?.profile))return

@@ -1,3 +1,4 @@
+import {depthTiles} from './depth.js'
 import {alignment,fitRails} from './rail.js'
 import {prepareCity,transportDetails,furnitureClearance} from './topology.js'
 import {surface,artist,relief,finish} from './paint.js'
@@ -28,5 +29,5 @@ export function render(ctx,spec){
  if(a.zbuf)for(const mask of a.spriteMasks||[])a.zbuf.sprite(mask)
  // Keep the building pick grid separate from vegetation and street furniture.
  const depth=a.zbuf?.levels
- return {canvas,hits,lights,smoke,water,spec,picks,depth}
+ return {canvas,hits,lights,smoke,water,spec,picks,depth,tiles:depth?depthTiles(depth,spec.w,spec.h):null}
 }

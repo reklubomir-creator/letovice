@@ -1,3 +1,4 @@
+import {clearDepthTiles} from './depth.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -71,8 +72,14 @@ export function createMap(raw,config,ready,fail){
   const V=M.view,D=V?.depth
   if(!D||!V.k)return
   const {w,h}=V.spec,k=V.k
+  // Pixels outside the canvas cannot contribute to the visible sprite.
+  left=Math.max(0,left);top=Math.max(0,top);right=Math.min(M.w,right);bottom=Math.min(M.h,bottom)
+  if(left>=right||top>=bottom)return
   const x0=Math.max(0,Math.floor((left-V.x)/k)),x1=Math.min(w,Math.ceil((right-V.x)/k))
   const y0=Math.max(0,Math.floor((top-V.y)/k)),y1=Math.min(h,Math.ceil((bottom-V.y)/k))
+  if(x0>=x1||y0>=y1)return
+  const bias=.015*V.spec.s,front=(y-V.y)/k+bias
+  if(!groundAt&&clearDepthTiles(V.tiles,x0,y0,x1,y1,front))return
   const p=new Path2D()
   p.rect(left,top,Math.max(0,x0*k+V.x-left),bottom-top)
   p.rect(x1*k+V.x,top,Math.max(0,right-x1*k-V.x),bottom-top)
@@ -80,7 +87,6 @@ export function createMap(raw,config,ready,fail){
   p.rect(left,y1*k+V.y,right-left,Math.max(0,bottom-y1*k-V.y))
   // Most sprites use a constant ground depth. Avoid projection arithmetic
   // per pixel and merge fully visible consecutive scanlines into one rectangle.
-  const bias=.015*V.spec.s,front=(y-V.y)/k+bias
   let fullStart=-1
   const flushFull=j=>{
    if(fullStart>=0){p.rect(V.x+x0*k,V.y+fullStart*k,(x1-x0)*k,(j-fullStart)*k);fullStart=-1}

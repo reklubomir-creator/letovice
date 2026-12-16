@@ -414,6 +414,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Opraven úzký výběžek půdorysu ZŠ Komenského; výzdoba fasád se drží uvnitř stěn. Animace využívá rychlou kontrolu viditelnosti a bezeztrátový přenos hloubkových dat z workeru. Pěší trasy se vytvářejí postupně, aby méně zatěžovaly ranní špičku.')
   para('Železniční most u Masarykova náměstí má jednotné kolejnice a příčné pražce i na navazující trati. Opěrné stěny jsou plynule zakončené do náspu; geometrie trati a průjezdu vlaků zůstává zachována.')
   para('Při opakovaném pomalém pohybu autobusu podle čerstvých GPS dat mimo zastávku může mapa vytvořit krátkou ilustrační kolonu před ním. Okolní simulovaná auta mohou zpomalit ve stejném směru; po rozjezdu odhadovaná kolona postupně mizí. Nejde o měření skutečné automobilové dopravy.')
   para('Vlaky po uvolnění koleje postupně dohánějí zpoždění simulace, ale zachovávají bezpečné rozestupy a zastávky. Animace mapy využívá až 60 snímků za sekundu podle výkonu zařízení; ořez objektů za překážkami je úspornější.')

@@ -1,3 +1,9 @@
+## 1.7.83 — Geometrie školy a plynulost mapy
+
+- Oprava téměř zdvojeného úzkého výběžku půdorysu ZŠ Komenského; průchod a vstup zachovány.
+- Ořez fasád i bez hloubkového maskování; přesný ořez zakrytých pohyblivých objektů s rychlou cestou pro plně viditelné objekty.
+- Přenos hloubkového bufferu bez kopírování, postupné vytváření pěších tras.
+
 ## 1.7.82 – ZŠ Komenského podle fotografií
 
 - Zachován mapový půdorys a pěší síť; lososová fasáda, šedý sokl, bílá členěná okna, plochá střecha s červenohnědým lemem, jediný prosklený hlavní vstup s oranžovou stříškou a sloupky.

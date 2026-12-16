@@ -70,3 +70,27 @@ export function makeDepth(w,h){
  }
  return {face,finish,paint,picks,levels,sprite,at:(x,y)=>ids[owners[Math.floor(y)*w+Math.floor(x)]]}
 }
+
+// Conservative tile maxima of ground depth. A sprite entirely in front of
+// these tiles needs no clip path; partial/occluded sprites retain exact clipping.
+export const DEPTH_TILE=16
+export function depthTiles(levels,w,h){
+ const stride=Math.ceil(w/DEPTH_TILE),rows=Math.ceil(h/DEPTH_TILE)
+ const max=new Float32Array(stride*rows).fill(-Infinity)
+ for(let y=0;y<h;y++){
+  const row=y*w,tileRow=Math.floor(y/DEPTH_TILE)*stride
+  for(let x=0;x<w;x++){
+   const i=tileRow+Math.floor(x/DEPTH_TILE),v=levels[row+x]+y+.5
+   if(v>max[i])max[i]=v
+  }
+ }
+ return {max,stride}
+}
+export function clearDepthTiles(tiles,x0,y0,x1,y1,front){
+ if(!tiles||x0>=x1||y0>=y1)return false
+ const {max,stride}=tiles
+ for(let y=Math.floor(y0/DEPTH_TILE);y<=Math.floor((y1-1)/DEPTH_TILE);y++)
+  for(let x=Math.floor(x0/DEPTH_TILE);x<=Math.floor((x1-1)/DEPTH_TILE);x++)
+   if(max[y*stride+x]>front-.001)return false
+ return true
+}

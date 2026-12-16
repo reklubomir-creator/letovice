@@ -5,6 +5,10 @@ self.onmessage=({data})=>{
   if(data.init){ctx=init(data.init);return}
   let t=performance.now(),{canvas,...payload}=render(ctx,data)
   const bitmap=canvas.transferToImageBitmap()
-  postMessage({...payload,bitmap,ms:performance.now()-t},payload.picks?[bitmap,payload.picks.hit.buffer]:[bitmap])
+  const transfer=[bitmap]
+  if(payload.picks)transfer.push(payload.picks.hit.buffer)
+  if(payload.depth)transfer.push(payload.depth.buffer)
+  if(payload.tiles)transfer.push(payload.tiles.max.buffer)
+  postMessage({...payload,bitmap,ms:performance.now()-t},transfer)
  }catch(e){postMessage({error:String(e),trace:e.stack})}
 }

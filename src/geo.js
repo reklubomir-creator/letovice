@@ -198,6 +198,16 @@ export function cityData(city,sq){
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
+  // ZŠ Komenského: the mapped outer ring ends with a 0.5 m-wide,
+  // nearly retraced spur. Trim only this verified source geometry artifact.
+  if(id===55935891){
+   const ring=rings[0],first=ring[0],last=ring.at(-1),prev=ring.at(-2)
+   if(first[0]===622.2&&first[1]===311&&last[0]===622.7&&last[1]===310.9&&prev[0]===622.1&&prev[1]===306.5){
+    const next=ring[1],t=(prev[1]-first[1])/(next[1]-first[1])
+    rings[0]=[[first[0]+t*(next[0]-first[0]),prev[1]],...ring.slice(1,-2)]
+    roof=[]
+   }
+  }
   // Nádražní 167/6: trim the erroneous street-side footprint to the
   // eastern side of the road, with a larger sidewalk clearance.
   if(id===113988580){
