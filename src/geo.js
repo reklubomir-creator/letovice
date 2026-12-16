@@ -218,7 +218,9 @@ export function alignSidewalks(lines){
 }
 // Approximate local geometry from the supplied December 2026 map reference.
 // The endpoints match existing street graph nodes. No general traffic is generated here.
-export const squareAccessPoints=[[44.6,18.3],[27,16.3],[12,14.4],[-8,11.8],[-28,9.3],[-48,6.8],[-58,5.5],[-61,2],[-61,-12],[-60.6,-26.2]]
+// Follow the facade-side edge of the square and curve into the existing bridge approach.
+// Both terminal coordinates are actual shared road nodes; do not move the existing roads.
+export const squareAccessPoints=[[44.6,18.3],[40,18.4],[32,17.6],[12,15.1],[-8,12.5],[-28,10],[-45,7.8],[-53,6.8],[-57,5.6],[-59.4,3.2],[-60.6,-.3],[-60.9,-5],[-60.8,-15],[-60.6,-26.2]]
 export const squareAccessWidth=4.4
 export function squareAccessGap(p){
  return Math.min(...squareAccessPoints.slice(1).map((b,i)=>{
