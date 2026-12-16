@@ -1,3 +1,8 @@
+## 1.7.95-1 — Vedení města u radnice
+
+- Tři stylizované postavičky podle dodané fotografie, na volném místě u radnice. Kontrola překážek a odstupu od ostatních chodců, jemný pohyb postoje. Nejde o skutečné polohy nebo rozvrhy osob.
+- Oprava chyby předchozího nasazení: rychlostní limit bezpečně použije výchozí hodnotu i bez objektu trasy.
+
 ## 1.7.95 — Silniční a železniční dopravní logika
 
 - Rozšířený výřez obsahuje směrové atributy silnic, šířky, rychlosti, jednoduché nepodmíněné zákazy odbočení přes uzel, kolejovou topologii a mapované výhybky.
