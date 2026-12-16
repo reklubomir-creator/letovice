@@ -1,3 +1,8 @@
+## 1.7.82 – ZŠ Komenského podle fotografií
+
+- Zachován mapový půdorys a pěší síť; lososová fasáda, šedý sokl, bílá členěná okna, plochá střecha s červenohnědým lemem, jediný prosklený hlavní vstup s oranžovou stříškou a sloupky.
+- Rozšířený skutečně otevřený pěší průchod a dlážděný předprostor u hlavního vchodu. Rozměry architektonických detailů jsou odhadem z dodaných fotografií.
+
 ## 1.7.77 – Kaštan u Bártovy a Albína Krejčího
 
 - Dominantní vzrostlý kaštan v cípu křižovatky, schodiště s kovovým zábradlím a návazné pěší spojení podle dodaných fotografií. Dvě podélná parkovací místa podél Albína Krejčího mimo přechod. Poloha a rozměry jsou orientační.
