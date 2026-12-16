@@ -367,3 +367,13 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 :root[data-theme=light] .future-marker.approved,:root[data-theme=light] .future-marker.contract{color:#12663b;border-color:#358455}
 :root[data-theme=light] .future-marker.intent{border-color:#587a9c}
 @media(hover:hover){:root[data-theme=light] :is(#tools button,.row,#results button,#shortcuts button,#panel .close,#desktopRotation button):hover{background:#dce8f4}}
+
+/* Compact OSM provenance indicator, alongside GPS. */
+#credits #osmBadge{position:relative;gap:4px;padding-left:3px;white-space:nowrap}
+#osmBadge::after{content:'';width:7px;height:7px;border-radius:50%;background:#ff565c}
+#osmBadge[data-state=yes]::after{background:#45e18a}
+#osmBadge[data-state=partial]::after{background:#ffc04c}
+:root[data-theme=light] #osmBadge::after{background:#c82f3a}
+:root[data-theme=light] #osmBadge[data-state=yes]::after{background:#118446}
+:root[data-theme=light] #osmBadge[data-state=partial]::after{background:#a86800}
+@media(max-width:390px){#credits{gap:3px;font-size:10px;padding-inline:4px}#credits button{gap:3px}#credits #gpsBadge,#credits #osmBadge{padding-left:0}}
