@@ -546,10 +546,43 @@ export function ground(a,data,trees){
    c.restore()
   }
  }
+ // Outline only individual mapped polygons accepted by the parking solver.
+ if(s>.85)for(const ring of data.parkingMarkings||[]){
+  if(!ring.some(p=>inside(p,a.bounds)))continue
+  line([...ring,ring[0]].map(proj),mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
+ }
  if(s>1)for(const [k,x,y,t,stand]of data.props){
   let [u,v]=point(x,y)
   if(!visible(u,v,10*s))continue
   if(k==='crossing')continue
+  if(['waste_basket','fire_hydrant','bicycle_parking'].includes(k)){
+   const h=k==='waste_basket'?1:.85
+   const dx=Math.cos(t||0),dy=Math.sin(t||0)
+   const draw=(brush,X,Y)=>{
+    const at=(d,e,z)=>{const p=point(x+dx*d-dy*e,y+dy*d+dx*e,z);return [X+p[0]-u,Y+p[1]-v]}
+    const stroke=(p,q,col,width)=>brush.line([p,q],col,Math.max(.65,width*s))
+    if(k==='bicycle_parking'){
+     for(const d of [-.6,0,.6]){
+      const A=at(d,-.28,0),B=at(d,-.28,.72),C=at(d,.28,.72),D=at(d,.28,0)
+      brush.line([A,B,C,D],'#4b5964',Math.max(1,.14*s))
+      brush.line([B,C],'#c4d2d7',Math.max(.5,.065*s))
+     }
+    }else if(k==='fire_hydrant'){
+     stroke(at(0,0,.03),at(0,0,.67),'#a3423f',.27)
+     stroke(at(-.23,0,.46),at(.23,0,.46),'#b74a46',.19)
+     stroke(at(0,0,.65),at(0,0,.79),'#e7d7c6',.31)
+    }else{
+     stroke(at(0,0,0),at(0,0,.68),'#34424a',.19)
+     const A=at(-.22,-.19,.25),B=at(.22,-.19,.25),C=at(.22,-.19,.83),D=at(-.22,-.19,.83)
+     brush.poly([A,B,C,D],'#4c6059','#283b36',.08*s)
+     const top=[at(-.25,-.22,.84),at(.25,-.22,.84),at(.25,.22,.84),at(-.25,.22,.84)]
+     brush.poly(top,'#263b37','#a1b4ad',.07*s)
+    }
+   }
+   add(v,()=>draw(a,u,v))
+   spriteMask(a,u,v,Math.max(h*s,1.3*s),draw)
+   continue
+  }
   else add(v,()=>{
    const [nx,ny]=details.propHeadings?.get(k+':'+x+':'+y)||[Math.cos(t||0),Math.sin(t||0)]
    const pole=(h)=>line([point(x,y),point(x,y,h)],P.ink,.16*s)
