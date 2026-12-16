@@ -1,3 +1,7 @@
+## 1.8.3 — Napojení dlážděné cesty na náměstí
+
+- Zjemněno zakřivení obslužné cesty u břehu. Oba konce zůstávají na původních silničních uzlech. Dlažba vykreslovaná nad náměstím je omezena na jeho půdorys, mimo něj napojení a most vykresluje původní silniční vrstva. Geometrie cesty zůstává orientační.
+
 ## 1.8.2 — Setkání zastupitelů s chodci
 
 - Fiktivní skupina vedení města se při procházce občas zastaví u náhodného dospělého chodce. Postavy se obracejí k sobě, gestikulují a po 5–10 sekundách pokračují. Přestávky mezi setkáními, kontrola odstupů a přednost průjezdu zůstávají zachovány. Nejde o skutečné rozhovory ani polohu osob.
