@@ -10,6 +10,9 @@ export function random(seed){
 }
 export const tree=geo([16.5739492,49.5467587])
 export const home=[tree[0],tree[1]]
+// Local reference photos, Dec 2026; position and dimensions are approximate.
+export const bartovaChestnut={p:[690,99.5],height:15,clear:5.2}
+export const bartovaStairsId=-170301
 export function grid(bytes,w,x0,y0,step){
  const a=new Int16Array(bytes.slice(0)),h=a.length/w
  for(let i=0;i<a.length;i++) if(i%w)a[i]+=a[i-1]
@@ -284,6 +287,11 @@ export function cityData(city,sq){
   lines.push({id:-1370663842,k:'primary',name:'',bridge:0,w:8,pavement:[[ring]],b:bounds(ring),...distancePath(pts)})
  }
  alignSidewalks(lines)
+ // Pedestrian link through the grassy corner from Bártova to Albína Krejčího.
+ const cornerWalks=[{id:-170300,k:'footway',pts:[[681.7,95.3],[682.3,99.9]]},
+  {id:bartovaStairsId,k:'steps',pts:[[682.3,99.9],[684.1,103.6]]},
+  {id:-170302,k:'footway',pts:[[684.1,103.6],[685.1,106.7],[686.65,109.91]]}]
+ for(const {id,k,pts} of cornerWalks)lines.push({id,k,name:'',bridge:0,w:1.75,b:bounds(pts),...distancePath(pts)})
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
  // One continuous paved surface. The centreline remains for routing only.
