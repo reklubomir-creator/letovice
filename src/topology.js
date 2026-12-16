@@ -290,6 +290,7 @@ export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[
  const lampIndex=index(lamps.map(l=>({pts:[l.p,l.p],w:0})))
  const nearGate=(p,margin)=>points.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<margin)
  return {
+  prop:(p,r)=>clearOfLines(p,motor,r+.25)&&clearOfLines(p,rail,r+1)&&clearOfLines(p,water,r+.3)&&solids(p,r+.25)&&garages(p,3)&&clearOfLines(p,walks,r+.15)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+.4),
   lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.75)&&garages(p,4)&&clearOfLines(p,walks,.65)&&!nearGate(p,4),
   tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,r+.45)&&clearOfLines(p,walks,.95)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
  }
