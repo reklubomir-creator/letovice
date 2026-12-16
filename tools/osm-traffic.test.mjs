@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {wgs,distancePath} from '../src/geo.js'
-import {directionAllowed,roadAccess,routeRules,routeSpeed,sharedSwitches,switchLimit,networkMatcher,railSpeedProfile} from '../src/osm-traffic.js'
+import {directionAllowed,roadAccess,routeRules,routeSpeed,sharedSwitches,switchLimit,switchSpawnClear,networkMatcher,railSpeedProfile} from '../src/osm-traffic.js'
 import {compactTransport} from './osm-transport-data.mjs'
 const way=(pts,tags)=>({coords:pts.map(wgs),tags})
 test('unambiguous restrictions affect only simulated matching routes',()=>{
@@ -22,6 +22,7 @@ test('rail speeds and switches use connected mapped geometry',()=>{
  const sw=sharedSwitches([t,other],[{id:1,coord:wgs([0,0])}])
  assert.equal(sw.length,1)
  assert.equal(switchLimit({key:'a',track:0,at:0,reverse:false,count:2},[{key:'b',track:1,at:50,reverse:false,count:2}],sw,[100,100]),36)
+ assert.equal(switchSpawnClear({track:0,at:50,reverse:false,count:2},[{track:1,at:50,reverse:false,count:2}],sw,[100,100]),false)
  assert.equal(sharedSwitches([t,distancePath([[-50,4],[50,4]])],[{id:1,coord:wgs([0,0])}]).length,0)
 })
 test('export retains simple turn restrictions and real switch incidence',()=>{
