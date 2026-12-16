@@ -34,3 +34,5 @@ Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola arch
 - Další krok: testy klávesové navigace, mobilní Safari, návraty panelů, odkazy, otevírací doby a GPS/OSM. Poté npm test, build a ověřené nasazení. Zatím bez testů a bez publikace 1.8.8.
 
 - Checkpoint 94a3885: přidány dva regresní testy vyhledávání (první šipka, cyklení a odstranění zastaralého ARIA odkazu). Testy dosud nespouštěny. Produkční workflow se spouští pouze na main; před publikací je nutné samostatné ověření pracovní větve.
+
+- Dílčí kontrola z načteného zdrojového kódu: všech pět případů klávesové navigace a statická kontrola ARIA prošly (6/6). Kompletní npm test/build ani vizuální kontrola neprovedeny: lokální prostředí nedokáže přeložit DNS github.com. Nepublikovat bez zbývajícího ověření.
