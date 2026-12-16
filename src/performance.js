@@ -33,3 +33,31 @@ export function animationInterval(cost,current){
  if(cost<8)return 1000/60
  return current
 }
+
+// A baked scene and its dynamic sprites must use the same camera pose.
+export function sceneWaiting(spec,view){
+ if(!spec)return true
+ const {u,v,w,h,z,q,future}=view
+ return spec.q!==q||spec.future!==future||Math.abs(spec.u-u)*z>w*.76||Math.abs(spec.v-v)*z>h*.76||z/spec.s*spec.w<w*.61||z/spec.s*spec.h<h*.61
+}
+// Bound simulation work after an expensive render or a browser pause.
+// Never compensate by moving through obstacles in one oversized step.
+export function trafficStep(elapsed){return Number.isFinite(elapsed)&&elapsed>=0&&elapsed<=15?Math.min(elapsed,.12):0}
+export function hitGrid(hits,size=64){
+ const cells=new Map(),key=(x,y)=>Math.floor(x/size)+':'+Math.floor(y/size)
+ for(const hit of hits){
+  let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity
+  for(const [a,b] of hit[1]){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}
+  for(let i=Math.floor(x/size);i<=Math.floor(X/size);i++)for(let j=Math.floor(y/size);j<=Math.floor(Y/size);j++){
+   const k=i+':'+j
+   if(!cells.has(k))cells.set(k,[])
+   cells.get(k).push(hit)
+  }
+ }
+ return (x,y)=>cells.get(key(x,y))||[]
+}
+export function screenBounds(points,padding=2){
+ let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
+ for(const [x,y] of points){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y)}
+ return [left-padding,top-padding,right+padding,bottom+padding]
+}
