@@ -64,6 +64,8 @@ export function applyStreetObjects(data,source){
  for(const f of source.furniture||[]){
   const p=geo(f.coord),r=f.k==='bicycle_parking'?.95:f.k==='fire_hydrant'?.35:.40
   if(!['bicycle_parking','fire_hydrant','waste_basket'].includes(f.k))continue
+  // Do not turn buried or wall-mounted hydrants into street pillars.
+  if(f.k==='fire_hydrant'&&f.tags?.['fire_hydrant:type']!=='pillar'){counts.skippedFurniture++;continue}
   if(!clear.safe(p,r+.2)||clear.inRoad(p)||!staticClear.prop(p,r)||!roomFor(p,r,added)){counts.skippedFurniture++;continue}
   // Keep the existing corrected square props and avoid duplicate nearby models.
   if(data.props.some(([k,x,y])=>k===f.k&&Math.hypot(p[0]-x,p[1]-y)<1.5)){counts.skippedFurniture++;continue}
