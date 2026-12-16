@@ -1,3 +1,8 @@
+## 1.7.87 — Přirozenější animace vody
+
+- Jemné proudnice řek, potoků a kanálů sledují mapový průběh koryta; klidná voda má samostatné vlnění. Rychlost proudu je ilustrativní, nikoli živá hydrologie.
+- Odlesky respektují zakrytí mosty a okolními objekty prostřednictvím masky statického obrazu, mění intenzitu podle denní doby; počet kreslených detailů je omezen kvůli plynulosti.
+
 ## 1.7.86 — Stabilní čáry sportovišť
 
 - Půlicí čáry obecných hřišť a tenisových kurtů se odvozují ze skutečné delší osy v mapových metrech; středový kruh fotbalových hřišť se promítá stejnou kamerou. Atletické ovály bez umělé půlicí čáry; speciální fotbalové hřiště na Tyršově zachováno.

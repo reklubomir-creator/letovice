@@ -1,13 +1,14 @@
 import {camera,viewBounds,random,UP} from './geo.js'
 import {palette,mix} from './palette.js'
 import {activityTime} from './day-rhythm.js'
+import {waterMask} from './water-life.js'
 export function surface(w,h){
  if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h)
  const c=document.createElement('canvas');c.width=w;c.height=h;return c
 }
 export function artist(canvas,cam,spec,alpha=false){
  const c=canvas.getContext('2d',{alpha,willReadFrequently:true}),{w,h,u,v,s,t}=spec,P=palette(t),ox=w/2-u*s,oy=h/2-v*s
- const lights=[],smoke=[],objects=[],hits=[],mask=[],water=[]
+ const lights=[],smoke=[],objects=[],hits=[],mask=[],water={flows:[],ripples:[],mask:null}
  function point(x,y,z=0,base){const [a,b]=cam.proj(x,y,z,base);return [a*s+ox,b*s+oy]}
  function path(pts,close=true){
   c.beginPath()
@@ -65,6 +66,7 @@ export function relief(a){
 export function finish(a){
  const {c,w,h,s}=a
  const im=c.getImageData(0,0,w,h),d=im.data
+ if(a.water.flows.length||a.water.ripples.length)a.water.mask=waterMask(im,a.P)
  let r=95
  for(let i=0;i<d.length;i+=4){
   r=Math.imul(r,1664525)+1013904223|0

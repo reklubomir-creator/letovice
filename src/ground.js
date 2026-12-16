@@ -1,6 +1,7 @@
 import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {pitchMarkings} from './pitch-markings.js'
+import {flowTracks,rippleSites} from './water-life.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId} from './geo.js'
@@ -170,9 +171,9 @@ export function ground(a,data,trees){
    for(let j=0;j<Math.min(2600,Math.abs((z.b[2]-z.b[0])*(z.b[3]-z.b[1]))*s);j++){
     let X=r()*w,Y=r()*h,L=1+r()*s*2
     box(X,Y,L,.6,r()>.5?P.water2+'ad':P.deep+'96')
-    if(j%18===0&&c.isPointInPath(X,Y,'evenodd'))a.water.push([X,Y,L])
    }
    c.restore()
+   if(k==='water')a.water.ripples.push(...rippleSites(z,a))
   }
   if(z.id===47198367){drawTyrsova(a,z);continue}
   if(court&&s>.6){
@@ -301,21 +302,15 @@ export function ground(a,data,trees){
    line([proj(j.a),proj(j.b)],color,(W*factor+extra)*s)
   }
  }
+ // Subtle static texture lies along the channel, not along screen axes.
  for(const l of water){
-  if(l.k!=='river'||s<.32)continue
-  let r=random(l.id)
-  for(let j=0;j<l.len;j+=Math.max(.7,1.8/s)){
-   let [X,Y]=at(l,j)
-   if(!visible(X,Y,7*s))continue
-   for(let n=0;n<3;n++){
-    let [x,y]=at(l,j,(r()-.5)*l.w*.79),L=(r()*1.7+.3)*s
-    box(x-L/2,y,L,.13*s,r()>.25?P.water2:P.deep)
-    if(n===1&&r()>.72)a.water.push([x,y,L])
-   }
-   if(j%27<1.6){
-    let [x,y]=at(l,j,1)
-    for(let i=0;i<8;i++)box(x+(r()-.72)*s*1.6,y+(i-4)*s*.43,(.28+r()*1.7)*s,.16*s,i%3?'#ffc669aa':'#fff1c8b0')
-   }
+  a.water.flows.push(...flowTracks(l,a,lakes))
+  if(l.k!=='river'||s<.65)continue
+  const r=random(l.id)
+  for(let d=0;d<l.len;d+=Math.max(3,5/s)){
+   const side=(r()-.5)*l.w*.55,L=.45+r()*1.25
+   const A=at(l,Math.max(0,d-L/2),side),B=at(l,Math.min(l.len,d+L/2),side)
+   if(visible(...A,4*s))line([A,B],r()>.2?P.water2+'70':P.deep+'70',Math.max(.45,.11*s))
   }
  }
  if(lakes.length)c.restore()

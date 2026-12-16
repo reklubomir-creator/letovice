@@ -7,6 +7,7 @@ self.onmessage=({data})=>{
   const bitmap=canvas.transferToImageBitmap()
   const transfer=[bitmap]
   if(payload.picks)transfer.push(payload.picks.hit.buffer)
+  if(payload.water?.mask)transfer.push(payload.water.mask.bits.buffer)
   if(payload.depth)transfer.push(payload.depth.buffer)
   if(payload.tiles)transfer.push(payload.tiles.max.buffer)
   postMessage({...payload,bitmap,ms:performance.now()-t},transfer)

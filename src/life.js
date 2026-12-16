@@ -1,4 +1,5 @@
 import {turnIndicator} from './indicators.js'
+import {drawWater} from './water-life.js'
 import {bearStep,drawBear} from './ice-bear.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
@@ -538,14 +539,7 @@ export function animate(M){
   if(ref!==V.spec)update()
   drawn=true;c.clearRect(0,0,w,h)
   const S=V.spec.s*V.k
-  for(let i=0;i<V.water.length;i++){
-   let [x,y,L]=V.water[i],phase=time*2.35+i
-   x=V.x+x*V.k;y=V.y+y*V.k
-   if(x<0||y<0||x>w||y>h)continue
-   c.globalAlpha=.35+Math.sin(phase)*.31
-   rect(c,x+Math.sin(phase)*S*.6,y+Math.cos(phase)*S*.37,L*1.2*V.k,z*.17,i%3?'#b4e5fc':'#ffd78b')
-  }
-  c.globalAlpha=1
+  drawWater(M,time)
   move(time,dt)
   flock(time)
   if(z>1.34){
