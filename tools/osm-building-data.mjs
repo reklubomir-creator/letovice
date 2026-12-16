@@ -27,7 +27,7 @@ export async function buildAttributes(){
  if(existsSync('data/osm-attributes.json')){
   const raw=JSON.parse(readFileSync('data/osm-attributes.json','utf8'))
   if(raw.schema!==1||!raw.objects)throw Error('Invalid OSM attributes schema')
-  result=compactBuildings(raw.objects,'local')
+  result={...compactBuildings(raw.objects,'local'),provider:'Lokální výřez OSM',datasetTime:raw.timestamp||null,checkedAt:new Date().toISOString()}
  }else if(process.env.GITHUB_ACTIONS==='true'){
   const bbox='49.51027,16.49305,49.61680,16.65033'
   const query='[out:json][timeout:15];node["entrance"]('+bbox+')->.e;(way["building"]["height"]('+bbox+');way["building"]["building:levels"]('+bbox+');way["building"]["roof:shape"]('+bbox+');way["building"]["roof:height"]('+bbox+');way(bn.e)["building"];)->.b;.b out body;.e out body;'
@@ -42,11 +42,12 @@ export async function buildAttributes(){
      if(e.type==='node')objects.node[e.id]={coord:[e.lon,e.lat],tags:e.tags}
      if(e.type==='way')objects.way[e.id]={nodes:e.nodes,tags:e.tags}
     }
-    result=compactBuildings(objects,'overpass')
+    result={...compactBuildings(objects,'overpass'),provider:endpoint,datasetTime:raw.osm3s?.timestamp_osm_base||null,checkedAt:new Date().toISOString()}
     break
    }catch(e){console.warn('Optional building attributes:',String(e))}
   }
  }
+ result.checkedAt??=new Date().toISOString()
  const json=JSON.stringify(result)
  writeFileSync('dist/data/building-attributes.json',json)
  writeFileSync('dist/data/building-attributes.json.gz',gzipSync(json))
