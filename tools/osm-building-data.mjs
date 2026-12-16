@@ -50,5 +50,6 @@ export async function buildAttributes(){
  writeFileSync('dist/data/building-attributes.json',json)
  writeFileSync('dist/data/building-attributes.json.gz',gzipSync(json))
  console.log('OSM building attributes:',result.source,Object.keys(result.buildings).length,'rail elements:',result.railElements?.length||0,'provider:',result.provider||'none','dataset:',result.datasetTime||'unknown')
+ if(result.streetObjects)console.log('OSM street objects:',Object.keys(result.streetObjects.parking).length,'parking areas,',result.streetObjects.spaces.length,'spaces,',result.streetObjects.furniture.length,'furniture points')
  return result
 }
