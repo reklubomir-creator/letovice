@@ -382,3 +382,8 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #panel .poi-row span{min-width:0;overflow-wrap:anywhere}
 #panel .poi-hours{white-space:pre-wrap;overflow-wrap:anywhere}
 #panel a{overflow-wrap:anywhere}
+
+#myLocationMarker .gps-bike,#myLocationMarker .gps-vehicle{display:none}
+#myLocationMarker[data-mode=bike] .gps-walk,#myLocationMarker[data-mode=vehicle] .gps-walk{display:none}
+#myLocationMarker[data-mode=bike] .gps-bike,#myLocationMarker[data-mode=vehicle] .gps-vehicle{display:block}
+#myLocation[data-follow=paused][data-state=active]{opacity:.65}

@@ -1,3 +1,7 @@
+# 1.8.8
+- Sledování vlastní GPS polohy kamerou, pozastavení ručním posunem a odhad pohybu s pixelartovými ikonami.
+- Oprava klávesového vyhledávání.
+
 ## 1.8.7 — Audit mapy a kolizí
 
 - Nástroj pro kontrolu mapy zohledňuje výškové vrstvy, skryté úseky a nominální šířky cest. Výsledky kontroly 26 míst ve čtyřech směrech a otevřené případy uvádí docs/AUDIT-1.8.7.md.

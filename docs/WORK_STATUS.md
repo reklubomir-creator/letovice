@@ -25,3 +25,14 @@ Audit os odhalil tři stejné kandidáty jako historický výstup. Patří škol
 Výsledky zapsány do docs/AUDIT-1.8.7.md, celkem 104 vykreslení, 3 průniky pěších os, 374 kandidátů nominálních okrajů. Změněny package.json a CHANGELOG.md. Další krok: testy a sestavení vydání 1.8.7.
 
 Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola archivu. Následuje ověření Actions a bytové shody veřejného vydání.
+
+- GitHub Actions #281 potvrzeno jako success pro main 5a5d7c5. Bytová shoda veřejného vydání zatím znovu neověřena.
+
+## 1.8.8 – WIP
+- Výchozí main 5a5d7c5, pracovní větev work/letovice-1.8.8.
+- Checkpoint ffdb501: oprava prvního stisku šipky nahoru ve vyhledávání a odstranění zastaralého aria-activedescendant při změně výsledků.
+- Další krok: testy klávesové navigace, mobilní Safari, návraty panelů, odkazy, otevírací doby a GPS/OSM. Poté npm test, build a ověřené nasazení. Zatím bez testů a bez publikace 1.8.8.
+
+- Checkpoint 94a3885: přidány dva regresní testy vyhledávání (první šipka, cyklení a odstranění zastaralého ARIA odkazu). Testy dosud nespouštěny. Produkční workflow se spouští pouze na main; před publikací je nutné samostatné ověření pracovní větve.
+
+- Dílčí kontrola z načteného zdrojového kódu: všech pět případů klávesové navigace a statická kontrola ARIA prošly (6/6). Kompletní npm test/build ani vizuální kontrola neprovedeny: lokální prostředí nedokáže přeložit DNS github.com. Nepublikovat bez zbývajícího ověření.

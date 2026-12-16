@@ -664,7 +664,7 @@ function bind(M){
  restore()
  function search(){
   close();finder.classList.add('open');results.hidden=false;query.setAttribute('aria-expanded','true')
-  results.replaceChildren();selected=-1;found=index.search(query.value)
+  results.replaceChildren();selected=-1;query.removeAttribute('aria-activedescendant');found=index.search(query.value)
   if(!found.length)element('p',results,'Žádná shoda. Zkus název provozovny, ulice nebo číslo domu.')
   for(let [i,p] of found.entries()){
    const b=element('button',results);b.type='button';b.setAttribute('role','option');b.id='opt'+i
@@ -680,7 +680,7 @@ function bind(M){
  $('clear').onclick=done
  query.onkeydown=e=>{
   if((e.key==='ArrowDown'||e.key==='ArrowUp')&&found.length){
-   e.preventDefault();selected=(selected+(e.key==='ArrowDown'?1:-1)+found.length)%found.length
+   e.preventDefault();selected=selected<0?(e.key==='ArrowDown'?0:found.length-1):(selected+(e.key==='ArrowDown'?1:-1)+found.length)%found.length
    for(let [i,b] of [...results.children].entries())b.setAttribute('aria-selected',i===selected)
    query.setAttribute('aria-activedescendant','opt'+selected);$('opt'+selected).scrollIntoView({block:'nearest'})
   }
