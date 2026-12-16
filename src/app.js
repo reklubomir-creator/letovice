@@ -370,6 +370,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Doprava rozpoznává vzájemné zablokování vozidel. Při patové situaci uvolní pouze simulovaný provoz; vozidla s aktuálním GPS hlášením mají přednost. Běžné čekání na přejezdu a kolony zůstávají.')
   para('GPS pohyb autobusů a vlaků je plynule vyrovnáván s osmivteřinovým odstupem. Nová měření již běžně nepřemisťují vozidla skokem; zpoždění spoje je nadále převzaté přímo z hlášení IDS JMK.')
   para('Kompas byl odstraněn a vlastní poloha má už jen ikonu. Otáčení zůstává dostupné gesty a v nastavení.')
   para('V nastavení lze přesunout ovládání vlevo nebo vpravo a zvolit světlý, tmavý či systémový vzhled. Volby se ukládají do prohlížeče; denní doba města zůstává samostatná.')

@@ -116,7 +116,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  let fixes=new Map()
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
- const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map()
+ const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
  const runKey=run=>tripIds.get(run.trip)+':'+run.serviceDay
  const reverseOf=run=>data.paths[run.trip[4]][1]<0
  const preferredOf=run=>reverseOf(run)?0:1
@@ -233,6 +233,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
     key=day*24+hour;cars=[]
+    retiredRoad.clear()
     for(let i=hour-1;i<=hour;i++)hourly(day+(i<0?-1:0),(i+24)%24)
    }
   }
@@ -294,7 +295,12 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width))
   for(const w of walkers)spawnIndex.put(w,walkerBox(w.p,w.r))
   const bodies=walk?roadIndex():null,approach=walk?roadIndex():null
-  function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw){
+  function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw,gps=false,bus=false){
+   if(retiredRoad.has(id))return
+   if(deferredRoad.has(id)){
+    if(!gps&&now<deferredRoad.get(id))return
+    deferredRoad.delete(id)
+   }
    if(!gates.has(pathId))gates.set(pathId,routeGates(l,crossings))
    let state=states.get(id)
    const width=half>=2.95?1.21:.99
@@ -309,7 +315,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     spawnIndex.put(id,roadPose(l,d,half,width))
    }
    if(state.d>l.len)return
-   items.push({state,gates:gates.get(pathId),target,half,width,maxSpeed,draw,l})
+   items.push({id,state,gates:gates.get(pathId),target,half,width,maxSpeed,draw,l,gps,bus})
   }
   for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
@@ -327,7 +333,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     enqueue(k,key,l,model?model.target:t=>position({...adjusted,t},l.len),run.t,5.2,18,(d,st)=>{
      run.xy=along(l,d);run.gpsFix=fix?.f||null;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time-(fix?.late??0));M.live.push(run)
      vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18})
-    })
+    },!!fix,true)
     continue
    }
    const state=trainStates.get(runKey(run))
@@ -351,8 +357,13 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     queue(center,()=>vehicle(M,track,d,1,1,true,j===0,false,run,false,{tail:j===count-1}))
    }
   }
-  if(step>0)advanceRoad(items,closed,step,walkers)
-  for(const v of items)if(v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
+  const released=step>0?advanceRoad(items,closed,step,walkers):new Set()
+  for(const v of items)if(released.has(v.id)){
+   states.delete(v.id);pendingRoad.delete(v.id)
+   if(v.bus)deferredRoad.set(v.id,now+12000)
+   else retiredRoad.add(v.id)
+  }
+  for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
   if(M.z>1)for(const [k,z] of crossings.entries()){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
@@ -367,6 +378,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   }
   for(const k of states.keys())if(!seen.has(k))states.delete(k)
   for(const k of pendingRoad.keys())if(!seen.has(k))pendingRoad.delete(k)
+  for(const [k,until] of deferredRoad)if(now>until+90000)deferredRoad.delete(k)
  }
 }
 

@@ -1,5 +1,11 @@
 # Historie Vánočních Letovic
 
+## 1.7.71 · 16. 12. 2026
+
+- Rozpoznávání cyklického blokování silničních vozidel po osmi sekundách. GPS autobus má přednost, při skutečné patové situaci se uvolní pouze simulovaný provoz.
+- Běžné kolony, zastávky, chodci a čekání před závorami nejsou důvodem k odstranění vozidla.
+- Testy patové situace a zachování vozidel s aktuálním GPS.
+
 ## 1.7.70 · 16. 12. 2026
 
 - GPS pohyb vlaků a autobusů používá přibližně 8sekundový odstup, rychlost ze dvou po sobě jdoucích měření a plynulé vyrovnání nové predikce.

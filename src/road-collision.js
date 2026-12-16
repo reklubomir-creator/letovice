@@ -107,13 +107,14 @@ export function roadIndex(){
  }
  function remove(id){const e=entries.get(id);if(!e)return;for(const k of e.keys)cells.get(k)?.delete(id);entries.delete(id)}
  function put(id,p){remove(id);const ks=keys(p);entries.set(id,{p,keys:ks});for(const k of ks){if(!cells.has(k))cells.set(k,new Set());cells.get(k).add(id)}}
- function free(p,id){for(const k of keys(p))for(const other of cells.get(k)||[])if(other!==id&&roadOverlap(p,entries.get(other).p))return false;return true}
+ function blockers(p,id){const out=new Set();for(const k of keys(p))for(const other of cells.get(k)||[])if(other!==id&&roadOverlap(p,entries.get(other).p))out.add(other);return [...out]}
+ function free(p,id){return blockers(p,id).length===0}
  function nearby(p,r){
   const found=new Set()
   for(const k of keys({x:p.x,y:p.y,half:r,width:0}))for(const id of cells.get(k)||[])found.add(id)
   return found
  }
- return {put,remove,free,nearby}
+ return {put,remove,free,nearby,blockers}
 }
 export function walkerBox([x,y],r){
  return {x,y,half:r,width:r,dx:1,dy:0}
@@ -124,7 +125,8 @@ export function collisionLimitedRoad(active,walkers=[]){
  for(const w of walkers)index.put(w,walkerBox(w.p,w.r))
  for(const v of vehicles)index.put(v,pose(v,v.from))
  // Vehicles already in motion get priority over a vehicle trying to enter.
- for(const v of vehicles.sort((a,b)=>b.nextSpeed-a.nextSpeed||b.from-a.from)){
+ for(const v of vehicles.sort((a,b)=>Number(!!b.gps)-Number(!!a.gps)||b.nextSpeed-a.nextSpeed||b.from-a.from)){
+  v.blockers=[]
   index.remove(v)
   const owner=v.state||v
   const yielding=owner.yieldsTo
@@ -154,8 +156,13 @@ export function collisionLimitedRoad(active,walkers=[]){
   let safe=v.from
   for(let i=1;i<=n;i++){
    const d=v.from+distance*i/n
-   if(!index.free(pose(v,d),v))break
+   const blocked=index.blockers(pose(v,d),v)
+   if(blocked.length){v.blockers=blocked;break}
    safe=d
+  }
+  if(safe===v.from&&owner.yieldsTo&&!v.blockers.length){
+   const other=vehicles.find(o=>(o.state||o)===owner.yieldsTo)
+   if(other)v.blockers=[other]
   }
   v.next=safe
   index.put(v,pose(v,safe))
