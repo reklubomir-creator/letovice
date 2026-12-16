@@ -1,3 +1,4 @@
+import {formatHours} from './osm-places.js'
 import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
@@ -551,7 +552,7 @@ function bind(M){
    if(o.brand&&o.brand!==p.name)small('Značka: '+o.brand)
    if(o.operator&&o.operator!==p.name)small('Provozovatel: '+o.operator)
    element('h3',panel,'Otevírací doba')
-   element('p',panel,o.hours||'V OSM není uvedena.','poi-hours')
+   element('p',panel,formatHours(o.hours),'poi-hours')
    if(o.website){const a=element('a',panel,'Web provozovny');a.href=o.website;a.target='_blank';a.rel='noopener noreferrer'}
    else small('Web v OSM není uveden.')
    const stamp=M.osmBuildingInfo?.datasetTime
