@@ -1,5 +1,12 @@
 # Historie Vánočních Letovic
 
+## 1.7.68 · 16. 12. 2026
+
+- Nastavení pro leváky a praváky přesouvá navigační tlačítka včetně polohy a kompasu na vybranou stranu. Panely a rozložení se přizpůsobují.
+- Světlý, tmavý a výchozí systémový vzhled ovládání. Systémový režim reaguje na změnu nastavení zařízení.
+- Volby jsou uložené v prohlížeči a nemění osvětlení města, denní dobu ani GPS.
+- Doplněny testy nastavení a jeho výchozích hodnot.
+
 ## 1.7.67 · 16. 12. 2026
 
 - Nové tlačítko Poloha u přiblížení a oddálení. Přístup k poloze se vyžádá až po klepnutí.

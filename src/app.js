@@ -9,6 +9,7 @@ import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
 import {bindMyLocation} from './my-location.js'
+import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
 const $=id=>document.getElementById(id)
 for(let e of document.querySelectorAll('[data-px]'))e.innerHTML=pixel(e.dataset.px)
 for(let e of document.querySelectorAll('[data-icon]')){e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)}
@@ -17,14 +18,19 @@ import {makeSearch,places,byId} from './places.js'
 import {animate} from './life.js'
 import {weather} from './weather.js'
 import {tree,wgs,geo,clamp} from './geo.js'
-const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real',future:false}
+const version='__VERSION__',config={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,time:'auto',snow:true,labels:true,districts:true,weather:'real',future:false,hand:'right',theme:'system'}
 const times={auto:'Podle času v Letovicích',den:'Den',vecer:'Soumrak',noc:'Noc'}
 try{
  const cfg=JSON.parse(localStorage.getItem('vl.options.1.1')||'{}')
  for(const k in config)if(typeof cfg[k]===typeof config[k])config[k]=cfg[k]
  if(!Object.hasOwn(times,config.time))config.time='auto'
 }catch{}
+Object.assign(config,normalizeAppearance(config))
 const save=()=>{try{localStorage.setItem('vl.options.1.1',JSON.stringify(config))}catch{}}
+const appearanceMedia=matchMedia('(prefers-color-scheme: dark)')
+const updateAppearance=()=>applyAppearance(document.documentElement,config,appearanceMedia.matches,document.querySelector('meta[name="theme-color"]'))
+watchAppearance(appearanceMedia,updateAppearance)
+updateAppearance()
 function bind(M){
  const gpsBadge=$('gpsBadge')
  const formatGps=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',timeStyle:'medium',hourCycle:'h23'})
@@ -328,6 +334,25 @@ function bind(M){
  }
  function settings(){
   open('settings','Nastavení mapy')
+  function choice(key,title,options){
+   element('h3',panel,title)
+   const group=element('div',panel,null,'appearance-choice')
+   group.setAttribute('role','group');group.setAttribute('aria-label',title)
+   const buttons=options.map(([value,label])=>{
+    const button=element('button',group,label)
+    button.type='button'
+    button.setAttribute('aria-pressed',String(config[key]===value))
+    button.onclick=()=>{
+     config[key]=value;updateAppearance();save()
+     for(const [v,b] of buttons)b.setAttribute('aria-pressed',String(v===value))
+    }
+    return [value,button]
+   })
+  }
+  choice('hand','Ovládání mapy',[['left','Levák'],['right','Pravák']])
+  choice('theme','Vzhled aplikace',[['system','Podle zařízení'],['light','Světlý'],['dark','Tmavý']])
+  small('Vzhled ovládání je nezávislý na denní době města.')
+  element('h3',panel,'Další nastavení')
   if(days.size)element('button',panel,'Adventní okna','row').onclick=showCalendar
   element('button',panel,'Vlaky a autobusy','row').onclick=connections
   element('button',panel,'Letovice budoucnosti · projekty','row').onclick=futureList
@@ -345,6 +370,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('V nastavení lze přesunout ovládání vlevo nebo vpravo a zvolit světlý, tmavý či systémový vzhled. Volby se ukládají do prohlížeče; denní doba města zůstává samostatná.')
   para('Tlačítko Poloha zobrazí po povolení přístupu modrého panáčka na tvé skutečné poloze a průběžně ji aktualizuje. Dalším klepnutím sledování vypneš. Souřadnice se z této funkce nikam neodesílají ani neukládají. Přesnost závisí na zařízení; při sdílení mapového odkazu se sdílí zobrazené místo.')
   para('Nad jízdním řádem je nejbližší zastávka s plánovaným a odhadovaným časem příjezdu nebo odjezdu. Přehled se aktualizuje při přechodu na další čas; pokud není hlášení, odhad se nevymýšlí.')
   para('U čísla verze najdeš GPS. Zelená tečka znamená příjem aktuálních poloh IDS JMK, červená čekání nebo výpadek. Klepnutím otevřeš spoje.')
