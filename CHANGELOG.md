@@ -1,3 +1,8 @@
+## 1.7.94-1 — Indikátor zdrojů OSM
+
+- V patičce vedle GPS je samostatný indikátor OSM. Detail rozlišuje uložené základní mapové podklady, stavební atributy při sestavení a návěstidla z Overpass nebo cache. Pokud jsou dostupná, zobrazuje zdroj, počet záznamů a datum načtení i databáze.
+- Zelená znamená dostupnost obou rozšířených zdrojů, oranžová částečnou dostupnost nebo načítání, červená nedostupnost rozšířených zdrojů. Nejde o GPS ani potvrzení aktuálnosti celé mapy.
+
 ## 1.7.94 — Budovy, střechy a vchody
 
 - Vykreslování využívá dostupné OSM výšky a podlaží, ploché a podporované sedlové či valbové střechy a mapované vstupy. Celková výška zahrnuje střechu. Neznámé nebo nepodporované tvary zachovávají dosavadní geometrii.
