@@ -68,8 +68,8 @@ export function parkedVehicles(data){
   }
   const ring=z.rings[0],b=z.b
   if(b[2]-b[0]<2||b[3]-b[1]<2)continue
-  const category=parkingCategory(z,data.buildings)
-  const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail'].includes(l.k))
+  const category=z.stationForecourt?'station':parkingCategory(z,data.buildings)
+  const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail','platform'].includes(l.k))
   const buildings=data.buildings.filter(l=>intersects([b[0]-4,b[1]-4,b[2]+4,b[3]+4],l.b))
   let best=0,axis=0
   for(let i=0;i<ring.length;i++){const a=ring[i],q=ring[(i+1)%ring.length],d=Math.hypot(q[0]-a[0],q[1]-a[1]);if(d>best){best=d;axis=Math.atan2(q[1]-a[1],q[0]-a[0])}}
@@ -89,6 +89,11 @@ export function parkedVehicles(data){
    const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
    slots.push(car);all.push(car)
+  }
+  if(z.parallelRow){
+   const [a,b]=z.parallelRow,len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
+   for(let d=0;d<=len;d+=5.5)addWorld(a[0]+dx*d,a[1]+dy*d,Math.atan2(dy,dx))
+   continue
   }
   const add=(u,v,a)=>addWorld(u*co-v*si,u*si+v*co,a)
   const width=top-bot
