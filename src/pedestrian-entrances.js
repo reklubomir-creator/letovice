@@ -1,5 +1,5 @@
 import {buildingProfile} from './building-types.js'
-import {apartmentFacadeLayout} from './buildings.js'
+import {apartmentFacadeLayout,schoolEntrance} from './buildings.js'
 import {pointIn,intersects} from './geo.js'
 export function buildingEntrances(buildings,area,r){
  const result=[]
@@ -12,11 +12,12 @@ export function buildingEntrances(buildings,area,r){
    const p=ring[j],q=ring[(j+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
    if(L<3||L>60)continue
    let fs=[]
-   if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
+   if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
+   else if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
    else if(b.id===113989789||b.id===282549737){if(j===3)fs=[.5]}
    else if(b.id===283440785){if(Math.min(p[0],q[0])<239)fs=[.5]}
    else if([113988594,570907968,113989527].includes(b.id)){if(L>10)fs=[.5]}
-   else if(L>5){const heavy=[113989492,55935891,432451779].includes(b.id),n=Math.max(1,Math.floor((L-.6)/(heavy?3.2:b.id===282549739?3.45:b.id===113989518?4.15:2.86)));fs=[(.34+(L-.68)*(Math.floor(n/2)+.5)/n)/L]}
+   else if(L>5){const heavy=[113989492,432451779].includes(b.id),n=Math.max(1,Math.floor((L-.6)/(heavy?3.2:b.id===282549739?3.45:b.id===113989518?4.15:2.86)));fs=[(.34+(L-.68)*(Math.floor(n/2)+.5)/n)/L]}
    for(const f of fs){
     const door=[q[0]+dx*f,q[1]+dy*f],nx=-dy/L,ny=dx/L
     const sign=pointIn([door[0]+nx*.22,door[1]+ny*.22],ring)?-1:1

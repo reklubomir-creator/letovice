@@ -1,3 +1,7 @@
+## 1.7.89 — Chodci u ZŠ Komenského
+
+- Pěší cíle školy používají pouze skutečný hlavní vchod; odstraněny automatické vstupy ve fasádách s okny. Bezpečný odstup od všech stěn včetně vnějšího okraje, výjimka pouze pro skutečný průchozí tunýlek.
+
 ## 1.7.88 — Audit a optimalizace plynulosti
 
 - Prostorový index chodců a překážek zachovává přesné kolize bez porovnávání všech dvojic; denní pravděpodobnosti jsou uloženy do dočasné cache.

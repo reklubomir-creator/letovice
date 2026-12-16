@@ -24,3 +24,14 @@ test('walker waits instead of passing through another person',()=>{
  for(let i=0;i<11;i++)stepWalker(a,.18,[other],()=>true)
  assert.ok(a.dir===-1||a.p[0]<1)
 })
+
+test('primary school has wall clearance except at the actual passage',()=>{
+ const ring=[[580,289.1],[595,289.1],[595,294.9],[580,294.9]]
+ const c=pedestrianClearance({buildings:[{id:55935891,rings:[ring]}]})
+ assert.equal(c.safe([582,288.85],.4),false)
+ assert.equal(c.safe([582,288.5],.4),true)
+ assert.equal(c.safe([582,292],.4),false)
+ assert.equal(c.safe([588.1,292],.4),true)
+ assert.equal(c.safe([587.5,288.9],.4),true)
+ assert.equal(c.safe([588.1,292],1.05),false)
+})

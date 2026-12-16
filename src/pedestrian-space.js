@@ -74,7 +74,19 @@ export function pedestrianClearance(data){
   circle(marketStatue,1.2,4.2,1.0,'statue')
  }
  function safe(p,r=.5){
-  if(school&&pointIn(p,school.rings[0])&&segmentDistance(p,...passage)>Math.max(.15,.88-r))return false
+  if(school){
+   // The school is solid except for the actual ground-level passage.
+   // Include the pedestrian radius outside the footprint as for other walls.
+   const ring=school.rings[0],B=school.b||bounds(ring)
+   if(p[0]>=B[0]-r&&p[0]<=B[2]+r&&p[1]>=B[1]-r&&p[1]<=B[3]+r){
+    const hits=pointIn(p,ring)||ring.some((a,i)=>segmentDistance(p,a,ring[(i+1)%ring.length])<r)
+    const [A,C]=passage,dx=C[0]-A[0],dy=C[1]-A[1],L=Math.hypot(dx,dy)
+    const along=((p[0]-A[0])*dx+(p[1]-A[1])*dy)/L
+    const lateral=Math.abs((p[0]-A[0])*dy-(p[1]-A[1])*dx)/L
+    const tunnel=along>=-r-.25&&along<=L+r+.25&&lateral+r<=.88
+    if(hits&&!tunnel)return false
+   }
+  }
   const found=new Set()
   for(let x=Math.floor((p[0]-r)/cell);x<=Math.floor((p[0]+r)/cell);x++)for(let y=Math.floor((p[1]-r)/cell);y<=Math.floor((p[1]+r)/cell);y++){
    for(const o of cells.get(key(x,y))||[]){
