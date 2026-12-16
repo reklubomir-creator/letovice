@@ -19,3 +19,5 @@
 Výchozí commit 9804d1d566f0db7644bbe9b71e10fb9a64f0c39e. Workflow #280 uspělo, GitHub Pages nyní vrací 1.8.6. Workflow se při push do pracovní větve nespouští. Další krok: zopakovat tools/map-audit.py nad úplným výřezem OSM, srovnat se staršími nálezy a prověřit orientace. Změněna jen tato evidence.
 
 V auditním nástroji potvrzen rozdíl proti produkci. Chyběly zpracované atributy výškových úrovní a audit zahrnoval i skryté úseky. Opraven tools/map-audit.py. Historický výstup sweep.json obsahuje 104 kontrol (19 částí a 7 míst, čtyři otočení). Nové měření následuje. Datová geometrie se zatím neměnila.
+
+Audit os odhalil tři stejné kandidáty jako historický výstup. Patří škole a Fortně. Přidána kontrola nominální poloviční šířky cest, která umí zachytit přesah okraje i bez průniku osy. Následuje opakované měření a vizuální vyhodnocení.

@@ -29,7 +29,8 @@ def audit():
  def tags(x):return ways.get(str(x['id']),{}).get('tags',{})
  def attrs(x):return {k:v for k,v in tags(x).items() if k in ['bridge','tunnel','layer','covered','ford','waterway','railing']}
  def category(x):return 'rail' if x['k']=='rail' else 'water' if x['k'] in water else 'walk' if x['k'] in paths else 'other' if x['k'] in ignored else 'road'
- bridges=[];cross=[];clashes=[]
+ bridges=[];cross=[];clashes=[];edges=[]
+ max_half_width=max((l["w"] or 0)/2 for l in lines)
  for i,(l,g) in enumerate(zip(lines,tracks)):
   if l['bridge']:bridges.append([l['id'],l['k'],round(g.length,1),attrs(l)])
   if category(l) not in {'rail','water'}:continue
@@ -41,13 +42,17 @@ def audit():
    cross.append([l['id'],h['id'],category(l),category(h),round(p.x,2),round(p.y,2),sep,attrs(l),attrs(h)])
  for b in d['buildings']:
   shape=Polygon(b['rings'][0],b['rings'][1:]).buffer(0)
-  for j in spatial.query(shape,predicate='intersects'):
+  for j in spatial.query(shape.buffer(max_half_width),predicate='intersects'):
    l=lines[j]
    if category(l) in ('other','water'):continue
    n=shape.intersection(tracks[j]).length
+   # Widths in the renderer are nominal. Record edge overlaps for review.
+   if n<=.1 and not l['bridge']:
+    overlap=(l['w'] or 0)/2-shape.distance(tracks[j])
+    if overlap>.25:edges.append([b['id'],l['id'],l['k'],round(overlap,2)])
    if n>.1:clashes.append([b['id'],l['id'],l['k'],round(n,2),attrs(l)])
  culverts=[int(id) for id,w in ways.items() if w['tags'].get('tunnel')=='culvert']
- return dict(dataset=raw.get('timestamp'),buildings=len(d['buildings']),lines=len(lines),bridges=bridges,intersections=cross,crossings=d['crossings'],culverts=culverts,candidates=clashes)
+ return dict(dataset=raw.get('timestamp'),buildings=len(d['buildings']),lines=len(lines),bridges=bridges,intersections=cross,crossings=d['crossings'],culverts=culverts,candidates=clashes,widthCandidates=sorted(edges,key=lambda v:-v[-1]))
 if __name__=='__main__':
  a=audit()
  print({k:len(v) if type(v)==list else v for k,v in a.items()})
