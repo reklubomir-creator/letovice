@@ -1,3 +1,7 @@
+## 1.7.109 — Tovární komín na Nádražní 6
+
+- Cihlový komín Keramiky Letovice umístěn podle souřadnic KODA č. 4354 (49.5482989, 16.5722431). Výška 18 m a rozměry jsou ilustrativní, ortofoto se nepodařilo načíst. Hnízdo a sezónní čápi (duben až srpen) vycházejí z místní informace, nikoli živého pozorování. Komín má vlastní hloubkovou geometrii a kartu místa.
+
 ## 1.7.108 — Kolmé parkování a jednosměrná komunikace
 
 - Parkoviště u autobusového nádraží má kolmá stání včetně vodorovného značení a orientace simulovaných aut. Obslužná komunikace je jednopruhová a jednosměrná od železničního mostu ke Svitavě. Zachována šířka zpevněné plochy; rozměry stání a jízdního pruhu jsou orientační dle místní korekce.
