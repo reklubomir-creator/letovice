@@ -90,7 +90,7 @@ export function routeRules(roads={},restrictions=[]){
 }
 export function routeSpeed(route,at,fallback){
  let limit=fallback
- const spans=route.osmRules?.spans||[]
+ const spans=route?.osmRules?.spans||[]
  let lo=0,hi=spans.length
  while(lo<hi){const m=(lo+hi)>>1;if(spans[m].hi<at)lo=m+1;else hi=m}
  for(let i=lo;i<spans.length;i++){
