@@ -90,7 +90,11 @@ const isCar=p=>!p.depot&&!p.heavy&&!p.truckYard
 const nearest=(parking,p,max=100)=>parking.filter(c=>isCar(c)&&dist(xy(c),p)<max).sort((a,b)=>dist(xy(a),p)-dist(xy(b),p))
 export function policeFleetLayout(data,parking,clearance){
  const municipal=nearest(parking,policeStations.municipal.p,100)[0]||null
- const state=nearest(parking,policeStations.state.p,95).filter(p=>p!==municipal).slice(0,2)
+ // Dedicated illustrative spaces along the square-facing facade, not public parking.
+ const angle=Math.atan2(2.7,20.5),dx=Math.cos(angle),dy=Math.sin(angle)
+ const state=[[-5.3,17.8],[6.8,19.4]].map(([x,y])=>({
+  x,y,angle,stateForecourt:true,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]]),at:5
+ }))
  const home=[municipal,...state].filter(Boolean),reserved=new Set(home),route=roadPlanner(data),fleet=[]
  for(const [i,bay] of home.entries()){
   const kind=bay===municipal?'municipal':'state',outings=[]
