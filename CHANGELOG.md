@@ -1,3 +1,7 @@
+## 1.7.112 — Správné umístění výstražných majáků
+
+- Světelná rampa policejních aut je nově uvnitř rovné plochy střechy; sanitky a hasičská vozidla mají rampu na střeše přední kabiny. Původní silná čára nahrazena nízkým prostorovým tělesem s oddělenými světly. Záblesky jsou ukotveny uvnitř rampy a respektují viditelný úsek vozidla.
+
 ## 1.7.111 — Vozidla inspirovaná OpenTTD High Def
 
 - Zrušeno hrubé zaokrouhlování projekce vozidel na pixely. Jemnější kontury a směrové stíny, detailní čelní skla a stěrače autobusů, střešní ventilace a servisní mřížky, jemnější ráfky při přiblížení. Ponechána geometrie tras, rozměry a barvy dopravců. Vlastní grafika, bez importu herních spritů.
