@@ -53,10 +53,18 @@ export function roadPlanner(data){
   for(const e of end)for(const [id,d,ok] of [[e.u,e.t*e.w,e.forward],[e.v,(1-e.t)*e.w,e.back]]){
    const s=(cost.get(id)??Infinity)+d+e.gap*2;if(ok&&s<score){score=s;best={id,e}}
   }
-  if(!best)return null
-  const chain=[];let id=best.id
-  while(id!==null&&id!==undefined){chain.unshift(nodes[id].p);id=prev.get(id)}
-  const a=first.get(best.id),b=best.e,pts=unique([A,a.q,...chain,b.q,B])
+  // A trip may start and finish on the same directed edge without reaching a node.
+  let direct=null
+  for(const a of start)for(const b of end){
+   if(a.u!==b.u||a.v!==b.v)continue
+   if(!(a.forward&&b.t>=a.t||a.back&&b.t<=a.t))continue
+   const s=(a.gap+b.gap)*2+Math.abs(b.t-a.t)*a.w
+   if(s<score){score=s;direct={a,b}}
+  }
+  if(!best&&!direct)return null
+  const chain=[];let id=best?.id
+  if(!direct)while(id!==null&&id!==undefined){chain.unshift(nodes[id].p);id=prev.get(id)}
+  const a=direct?.a||first.get(best.id),b=direct?.b||best.e,pts=unique([A,a.q,...chain,b.q,B])
   if(pts.length<2)return null
   const route=distancePath(pts);match(route)
   const lo=dist(A,a.q),hi=route.len-dist(B,b.q)
