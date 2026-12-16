@@ -1,3 +1,9 @@
+## 1.7.97 — Interaktivní provozovny
+
+- Katalog pojmenovaných provozoven a veřejně přístupných míst z publikovaného OSM výřezu. Vyhledávání podle názvu, druhu, značky a dostupné adresy.
+- Kliknutí na budovu s více místy umožní zvolit konkrétní provozovnu. Detail uvádí zdroj, dostupnou otevírací dobu, web a odkaz na OSM; nehlásí neověřený stav otevřeno/zavřeno. Ruční názvy, geometrie a popisy mají přednost.
+- Odkazy pouze HTTP(S), bez přihlašovacích údajů; žádné osobní kontaktní údaje. Sdílené odkazy podporují nová ID. Panel OSM uvádí pokrytí údajů.
+
 ## 1.7.96-1 — Průchod u radnice a vzhled vozidel
 
 - Skupinka u radnice stojí mimo koridory pěších tras. Její půdorysy jsou nyní také pevné překážky v plánování pěších cest, nejen při animaci. Při nedostatku bezpečného místa se scénka nevykreslí.
