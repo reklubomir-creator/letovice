@@ -1,3 +1,9 @@
+## 1.7.94-2 — Spolehlivější získávání OSM
+
+- GitHub Actions stahují regionální PBF výřezy Geofabrik, ořezávají je nástrojem Osmium na mapovou oblast a používají rozšířený import z 1.7.93. Aktualizace nejvýše jednou týdně při nasazení; při neúspěchu zůstává poslední uložený výřez.
+- Stavební atributy i návěstidla se publikují z jednoho výřezu. Prohlížeč již neodesílá dotazy Overpass. Dosavadní ruční modely a základní geometrie zůstávají nedotčeny.
+- Indikátor OSM rozlišuje zdroj a datum výřezu, nikoli datum návštěvy stránky.
+
 ## 1.7.94-1 — Indikátor zdrojů OSM
 
 - V patičce vedle GPS je samostatný indikátor OSM. Detail rozlišuje uložené základní mapové podklady, stavební atributy při sestavení a návěstidla z Overpass nebo cache. Pokud jsou dostupná, zobrazuje zdroj, počet záznamů a datum načtení i databáze.
