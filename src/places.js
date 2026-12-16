@@ -55,8 +55,8 @@ export const places=[
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
-export function makeSearch(data,index,osmSource=[]){
- const catalog=prepareOsmPlaces(data,osmSource,places),allPlaces=catalog.all
+export function makeSearch(data,index,osmSource=[],register=[]){
+ const catalog=prepareOsmPlaces(data,osmSource,places,register),allPlaces=catalog.all
  let streets=new Map(),addrs=[]
  for(let l of data.lines){
   if(!l.name||!['trunk','primary','secondary','tertiary','residential','service','unclassified','living_street','pedestrian','footway'].includes(l.k))continue
@@ -90,9 +90,9 @@ export function makeSearch(data,index,osmSource=[]){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
-  if(id===-170101||(!id&&Math.hypot(x-246,y+2476)<5))return byId.reuse
+  if(id===-170101||(!id&&Math.hypot(x-246,y+2476)<5))return catalog.byId.get('reuse')
   const matches=catalog.byBuilding.get(id)||[]
-  if(matches.length>1)return {...matches[0],name:matches.some(p=>p.osm)?'Místa v budově':matches.map(p=>p.name).join(' / '),sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,related:matches}
+  if(matches.length>1)return {...matches[0],name:matches.some(p=>p.osm)?'Místa v budově':matches.map(p=>p.name).join(' / '),sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,registry:null,related:matches}
   if(matches.length)return matches[0]
   if(id){
    const b=data.buildings.find(b=>b.id===id)
@@ -101,7 +101,7 @@ export function makeSearch(data,index,osmSource=[]){
     if(hits.length)return hits.sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
    }
   }
-  if(!id&&x>135&&x<270&&y> -2505&&y< -2400&&pointIn(yardLocal(x,y),yardFence))return byId['sberny-dvur']
+  if(!id&&x>135&&x<270&&y> -2505&&y< -2400&&pointIn(yardLocal(x,y),yardFence))return catalog.byId.get('sberny-dvur')
   if(!id){
    for(const zone of data.zones)if((zone.id===bytexGroundId||zone.id===nadrazniParkingId)&&pointIn([x,y],zone.rings[0]))return zone.id===bytexGroundId?byId.bytex:byId['parking-nadrazni']
   }
@@ -114,7 +114,7 @@ export function makeSearch(data,index,osmSource=[]){
   const a=20*Math.PI/180,dx=x-byId.letiste.x,dy=y-byId.letiste.y
   if(!id&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=235&&Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=20)return byId.letiste
   const nearby=catalog.osm.filter(p=>!id&&!p.ids.length&&Math.hypot(p.x-x,p.y-y)<Math.min(7,Math.max(2,12/z))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))
-  if(nearby.length)return nearby.length===1?nearby[0]:{...nearby[0],name:'Místa v okolí',sub:nearby.length+' míst a provozoven',osm:null,related:nearby}
+  if(nearby.length)return nearby.length===1?nearby[0]:{...nearby[0],name:'Místa v okolí',sub:nearby.length+' míst a provozoven',text:null,osm:null,registry:null,related:nearby}
   return allPlaces.filter(p=>!p.osm||p.ids.includes(id)).find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
  }
  return {search,lookup,streets,addrs,catalog}

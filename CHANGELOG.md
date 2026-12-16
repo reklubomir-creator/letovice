@@ -1,3 +1,7 @@
+## 1.7.103 — Kontrola provozoven a zdrojů
+
+- Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.
+
 ## 1.7.102 — Parkování severně i jižně od nádraží
 
 - U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.

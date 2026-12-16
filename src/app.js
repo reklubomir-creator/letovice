@@ -1,4 +1,5 @@
-import {formatHours} from './osm-places.js'
+import {register} from './place-register.js'
+import {formatHours,safeWebsite} from './osm-places.js'
 import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
@@ -50,7 +51,7 @@ function bind(M){
  }
 
  animate(M)
- const index=makeSearch(M.data,M.index,M.osmPlaces),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
+ const index=makeSearch(M.data,M.index,M.osmPlaces,register),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  let vehicleSource=null
  const panelHistory=[]
@@ -474,6 +475,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.")
   para("U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.")
   para("Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.")
   para("Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.")
@@ -486,6 +488,10 @@ function bind(M){
   para('Parkování: mapovaná orientace a jednotlivá stání, pokud projdou kontrolou průjezdu; koše, hydranty a stojany na kola z OSM. Ruční parkoviště mají přednost.')
   para('U radnice je stylizovaná trojice vedení města podle referenční fotografie. Jde o fiktivní scénku bez vazby na skutečnou přítomnost osob. Opraven také regresní test dopravní logiky pro trasy bez doplňkových atributů OSM.')
   para('Doprava: simulované automobily respektují jednoznačně přiřazené zákazy odbočení, jednosměrky, přístup a číselné rychlostní limity OSM; šířky zpřesňují odsazení vozidel na neupravovaných úsecích. Vlaky zohledňují mapované rychlosti a společné výhybky; skutečné GPS polohy a ruční geometrie zůstávají zachovány.')
+  const stats=index.catalog.businesses
+  element('h3',panel,'Provozovny a služby')
+  para(stats.confirmed+' potvrzených · '+stats.unverified+' neověřených · '+stats.added+' doplněných · '+stats.removed+' vyřazených')
+  small('Počítáme i služby na okraji výřezu. Potvrzení se týká místa a názvu. Aktuální otevírací dobu uvádíme zvlášť.')
   element('button',panel,'Zdroje a stav dat OSM','row').onclick=()=>navigate(osmInfo)
   para('Budovy: dostupné výšky, podlaží, podporované tvary střech a vchody z OSM. Ruční modely mají přednost. Chybějící údaje nezakládají nové odhady.')
   const osm=M.osmBuildingInfo
@@ -555,14 +561,29 @@ function bind(M){
     const a=element('a',panel,name,'row');a.href=url;a.rel='noopener noreferrer';a.target='_blank'
    }
    const next=byId[p.id==='reuse'?'sberny-dvur':'reuse']
-   element('button',panel,next.name,'row').onclick=()=>navigate(()=>info(next,true))
+   element('button',panel,next.name,'row').onclick=()=>navigate(()=>info(index.catalog.byId.get(next.id)||next,true))
   }
   if(p.related)for(const item of p.related){
    const b=element('button',panel,null,'row poi-row');b.type='button'
-   const title=element('span',b,item.name);element('small',title,item.osm?.label||item.sub)
+   const title=element('span',b,item.name);element('small',title,item.registry?.category||item.osm?.label||item.sub)
    b.onclick=()=>navigate(()=>info(item,true))
   }
-  if(p.osm){
+  const rec=p.registry
+  if(rec?.checked){
+   element('h3',panel,rec.category)
+   small((rec.status==='confirmed'?'Potvrzeno podle zdroje':'Neověřeno · kontrola')+' · '+rec.checked.split('-').reverse().join('. '))
+   if(rec.note)para(rec.note)
+   if(rec.hours&&p.id!=='sberny-dvur')para(rec.hours)
+   if(rec.contact)para(rec.contact)
+   const links=new Set([rec.sources.name,...(rec.sources.support||[])])
+   for(const url of links){
+    const href=safeWebsite(url)
+    if(!href)continue
+    const a=element('a',panel,'Zdroj · '+new URL(href).hostname.replace(/^www\./,''),'row')
+    a.href=href;a.rel='noopener noreferrer';a.target='_blank'
+   }
+  }else if(p.osm){
+   if(rec)small('Neověřená provozovna. Název, adresa, web i hodiny pocházejí z OSM.')
    const o=p.osm
    element('h3',panel,o.label)
    if(o.address)para('Adresa: '+o.address)
