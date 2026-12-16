@@ -1,3 +1,8 @@
+## 1.7.96-1 — Průchod u radnice a vzhled vozidel
+
+- Skupinka u radnice stojí mimo koridory pěších tras. Její půdorysy jsou nyní také pevné překážky v plánování pěších cest, nejen při animaci. Při nedostatku bezpečného místa se scénka nevykreslí.
+- Vlastní prostorové modely vozidel získaly kontrast boků, střech, zaoblenější obrys kabin a detaily oken ve stylu OpenGFX / OpenTTD. Původní sprity nejsou převzaté. Barvy dopravců, světla, rozměry a dopravní logika zůstávají.
+
 ## 1.7.96 — Parkoviště a městský mobiliář
 
 - Orientace parkování a jednoznačně mapovaná jednotlivá stání z publikovaného výřezu OSM. Kontrola půdorysu vozidla, staveb a komunikací; ruční parkoviště u nádraží, na Pražské, sídlišti a dalších upravených místech mají přednost.
