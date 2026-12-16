@@ -463,6 +463,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('U radnice je stylizovaná trojice vedení města podle referenční fotografie. Jde o fiktivní scénku bez vazby na skutečnou přítomnost osob. Opraven také regresní test dopravní logiky pro trasy bez doplňkových atributů OSM.')
   para('Doprava: simulované automobily respektují jednoznačně přiřazené zákazy odbočení, jednosměrky, přístup a číselné rychlostní limity OSM; šířky zpřesňují odsazení vozidel na neupravovaných úsecích. Vlaky zohledňují mapované rychlosti a společné výhybky; skutečné GPS polohy a ruční geometrie zůstávají zachovány.')
   element('button',panel,'Zdroje a stav dat OSM','row').onclick=()=>navigate(osmInfo)
   para('Budovy: dostupné výšky, podlaží, podporované tvary střech a vchody z OSM. Ruční modely mají přednost. Chybějící údaje nezakládají nové odhady.')
