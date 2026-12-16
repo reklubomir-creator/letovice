@@ -119,6 +119,22 @@ export function hdVehiclePalette(base){
  hdVehicleColors.set(base,result)
  return result
 }
+// At a given screen X, a rigid carriage occupies a range of horizontal
+// ground depths. Compare the static buffer with the front of that range,
+// not with the elevated midpoint of the entire carriage.
+export function trainClipDepth(corners,maxElevation){
+ return (x,y)=>{
+  let front=-Infinity
+  for(let i=0;i<corners.length;i++){
+   const A=corners[i],B=corners[(i+1)%corners.length],dx=B[0]-A[0]
+   if(x<Math.min(A[0],B[0])-1e-6||x>Math.max(A[0],B[0])+1e-6)continue
+   const v=Math.abs(dx)<1e-6?Math.max(A[1],B[1]):A[1]+(B[1]-A[1])*(x-A[0])/dx
+   front=Math.max(front,v)
+  }
+  // The maximum roof elevation bounds depth on nearly end-on views.
+  return Math.min(Number.isFinite(front)?front:y+maxElevation,y+maxElevation)
+ }
+}
 function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truck=false,extra={}){
  const {c,z,screen}=M
  const semi=extra.kind==='semi',half=train?6.6:still?3.7:semi?6.2:truck?2.7:1.35
@@ -147,7 +163,18 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   clipPoints.push([M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z])
  }
  if(!extra.parked&&M.t>.20&&z>.65)for(const v of [-3.5,3.5])clipPoints.push(screen(X+tx*(L+15)-ty*v,Y+ty*(L+15)+tx*v))
- M.clipStatic?.(x,y,...screenBounds(clipPoints,Math.max(4,z*2.5)))
+ let trainGround
+ if(train){
+  const footprint=[[-L-1.1,-W-.2],[L+1.1,-W-.2],[L+1.1,W+.2],[-L-1.1,W+.2]]
+  const corners=footprint.map(([u,v])=>{
+   const [wx,wy]=carriage.point(u,v)
+   const [a,b]=M.cam.proj(wx,wy,0,329)
+   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
+  })
+  const maxElevation=(Math.max(carriage.point(-L,0)[2],carriage.point(L,0)[2])+H+1.2)*.89*z
+  trainGround=trainClipDepth(corners,maxElevation)
+ }
+ M.clipStatic?.(x,y,...screenBounds(clipPoints,Math.max(4,z*2.5)),trainGround)
  const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
