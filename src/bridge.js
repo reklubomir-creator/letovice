@@ -87,6 +87,27 @@ const across=(a,x,y)=>(x-a.x)*a.C+(y-a.y)*a.S
 const down=(a,x,y)=>(y-a.y)*a.C-(x-a.x)*a.S
 const localPoint=(a,u,v)=>[a.x+u*a.C-v*a.S,a.y+u*a.S+v*a.C]
 const smooth=t=>t*t*(3-2*t)
+export const stationBridge=axes.find(a=>a.ids.includes(273611464))
+const terrainZ=z=>(z-329)*.68/.89
+// The deck has one absolute elevation, independent of the terrain sample
+// beneath each sleeper. Blend back into the existing approach gradually.
+export function stationBlend(x,y){
+ const g=stationBridge,u=Math.abs(across(g,x,y)),v=Math.abs(down(g,x,y))
+ if(u>=g.w+8||v>=g.b+74)return 0
+ return (1-smooth(Math.min(1,Math.max(0,(u-g.w)/8))))*(1-smooth(Math.min(1,Math.max(0,(v-g.b-1)/73))))
+}
+export function stationDeckElevation(height){
+ const g=stationBridge
+ const approach=(height(...localPoint(g,0,-g.b-16))+height(...localPoint(g,0,g.b+16)))/2
+ const road=(height(...localPoint(g,-g.w-4,0))+height(...localPoint(g,g.w+4,0)))/2
+ return Math.max(terrainZ(approach),terrainZ(road)+g.h)
+}
+export function railElevation(x,y,height,ground=height(x,y)){
+ const f=stationBlend(x,y)
+ if(!f)return terrainZ(ground)+railLift(x,y)
+ return terrainZ(ground)*(1-f)+stationDeckElevation(height)*f
+}
+
 const rise=(a,v)=>a.h*(1-smooth(Math.min(1,Math.max(0,(Math.abs(v)-a.b-1)/(a.road?73:42)))))
 function additionalLift(x,y){
  let h=0
@@ -102,9 +123,17 @@ export function otherDecks(a){
  for(const g of axes){
   if(!a.visible(...point(g.x,g.y),s*48))continue
   const {h,b}=g,w=(-cam.S*g.C+cam.C*g.S>0?1:-1)*g.w
-  const p=(u,v,z)=>point(...localPoint(g,u,v),z)
+  const station=g===stationBridge,deckZ=station?stationDeckElevation(cam.height):null
+  const p=(u,v,z)=>{
+   const xy=localPoint(g,u,v)
+   if(!station)return point(...xy,z)
+   const base=terrainZ(cam.height(...xy))
+   const top=Math.abs(v)<=b+1?deckZ:railElevation(...xy,cam.height)
+   const fraction=z/Math.max(.001,rise(g,v))
+   return point(...xy,base+(top-base)*fraction,329)
+  }
   const quad=(u,v,U,V,z)=>[p(u,v,z),p(U,v,z),p(U,V,z),p(u,V,z)]
-  poly(quad(-w,-b,w,b,0),'#14243eac')
+  if(!station)poly(quad(-w,-b,w,b,0),'#14243eac')
   const near=cam.S*g.S+cam.C*g.C>0?1:-1
   const thickness=g.road?.85:.48
   for(const sign of [-near,near]){
