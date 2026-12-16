@@ -389,15 +389,36 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   const stripe=police?(extra.municipal?'#263f82':'#3870bd'):ambulance?'#4a9b52':'#f1ede4'
   const side=p(0,W,H*.8)[1]>p(0,-W,H*.8)[1]?1:-1
   path(c,[p(-L*.92,side*W,.72),p(L*.92,side*W,.72),p(L*.92,side*W,.98),p(-L*.92,side*W,.98)],stripe)
-  const A=p(L*.45,-W*.8,H+.12),B=p(L*.45,W*.8,H+.12)
-  c.beginPath();c.moveTo(...A);c.lineTo(...B);c.strokeStyle='#253c76';c.lineWidth=Math.max(1,z*.45);c.stroke()
-  if(extra.active){
-   const phase=Math.floor((extra.now||0)/130)%6
-   if(phase!==2&&phase!==5){
-    const blue=phase<3,pt=blue?A:B,color=blue||ambulance?'#438fff':'#ff424c',R=clamp(z*.4,1.3,5)
-    haze(c,...pt,R*(M.t>.3?5:2.5),color+'99')
-    rect(c,pt[0]-R/2,pt[1]-R/2,R,R,color)
+  // Police wagon: flat cabin roof ends at +.18L, not +.45L.
+  // Ambulance and fire cab: flat roof between +.26L and +.76L at .92H.
+  // Keep the entire lightbar inside the actual roof polygon, including at turns.
+  const u=police?-L*.19:L*.49,du=police?.14:.18,w=W*.63
+  const base=police?H:H*.92,top=base+.14
+  if(u-du>=lo&&u+du<=hi){
+   const phase=extra.active?Math.floor((extra.now??0)/130)%6:-1
+   const prism=(v0,v1,h0,h1,col)=>{
+    const ring=[[u+du,v0],[u+du,v1],[u-du,v1],[u-du,v0]]
+    const tones=hdVehiclePalette(col)
+    for(let j=0;j<4;j++){
+     const A=ring[j],B=ring[(j+1)%4]
+     if(p(...B,h0)[0]>p(...A,h0)[0])continue
+     face([[...A,h0],[...B,h0],[...B,h1],[...A,h1]],tones.faces[j])
+    }
+    face(ring.map(q=>[...q,h1]),tones.roof)
    }
+   prism(-w,w,base,base+.035,'#26313e')
+   for(const k of [-1,1]){
+    const v0=k<0?-w:.045,v1=k<0?-.045:w
+    const red=k===1&&!ambulance
+    const on=k<0?phase===0||phase===1:phase===3||phase===4
+    const color=red?(on?'#ff5362':'#853c4d'):(on?'#68b8ff':'#315c99')
+    prism(v0,v1,base+.035,top,color)
+    if(on&&M.t>.3&&z>1.3){
+     const pt=p(u,(v0+v1)/2,top),R=clamp(z*.13,.5,2)
+     haze(c,...pt,R*2.2,(red?'#ff5362':'#68b8ff')+'55')
+    }
+   }
+   prism(-.045,.045,base+.035,top-.025,'#b7c1c9')
   }
  }
  if(run&&lo<=0&&hi>=0){
