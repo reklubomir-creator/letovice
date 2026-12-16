@@ -1,3 +1,7 @@
+## 1.7.76 – Parkování policie u služebny
+
+- Ilustrativní auta Policie ČR stojí přímo před průčelím služebny vedle radnice, nikoli na veřejném parkovišti naproti.
+
 ## 1.7.75 – Ilustrativní městská a státní policie
 
 - Samostatná vozidla u dvou veřejně uvedených služeben, využití zakreslených parkovacích ploch a silniční sítě.
