@@ -413,6 +413,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Vlaky po uvolnění koleje postupně dohánějí zpoždění simulace, ale zachovávají bezpečné rozestupy a zastávky. Animace mapy využívá až 60 snímků za sekundu podle výkonu zařízení; ořez objektů za překážkami je úspornější.')
   para('Šipka Zpět v podnabídkách a detailech vrací o jednu úroveň, včetně výsledků vyhledávání a jízdních řádů. Křížek stále zavře celý panel.')
   para('Městská policie (Tyršova) a Policie ČR (Masarykovo náměstí) mají vlastní simulovaná služební auta. Ve školní dny vyjíždí městská hlídka k ZŠ Komenského, strážníci dojdou k přechodům na 7:30, v 8:00 se vracejí k autu a během dne vozidla příležitostně vyjíždějí po městě. Jde výhradně o fiktivní animaci, nikoli o skutečné polohy, počty, rozpisy směn nebo trasy policie. Ilustrativní vozidla Policie ČR parkují na pěší zóně před služebnou vedle radnice; nejde o evidenci skutečných vozidel.')
   para('Školní kalendář okresu Blansko (2026/27 a 2027/28) a české státní svátky mění simulovaný ruch. Děti chodí ke školám hlavně ráno a domů po vyučování; ve školkách je o prázdninách provoz omezený. V noci děti na hřištích nejsou. Mimo ověřené školní roky a u jednotlivých školek je režim orientační.')
