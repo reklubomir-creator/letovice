@@ -292,6 +292,12 @@ export function cityData(city,sq){
   {id:bartovaStairsId,k:'steps',pts:[[682.3,99.9],[684.1,103.6]]},
   {id:-170302,k:'footway',pts:[[684.1,103.6],[685.1,106.7],[686.65,109.91]]}]
  for(const {id,k,pts} of cornerWalks)lines.push({id,k,name:'',bridge:0,w:1.75,b:bounds(pts),...distancePath(pts)})
+ // Two parallel bays on the south side of Albína Krejčího, clear of the junction and zebra.
+ const curbA=[709.9,92.7],curbB=[752.6,71.7],curbLen=Math.hypot(curbB[0]-curbA[0],curbB[1]-curbA[1])
+ const ux=(curbB[0]-curbA[0])/curbLen,uy=(curbB[1]-curbA[1])/curbLen
+ const curb=(u,v)=>[curbA[0]+u*ux-v*uy,curbA[1]+u*uy+v*ux]
+ const cornerParking=[curb(10,3.8),curb(23,3.8),curb(23,6.6),curb(10,6.6)]
+ zones.push({id:-170303,k:'parking',rings:[cornerParking],b:bounds(cornerParking),residentialParking:true})
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
  // One continuous paved surface. The centreline remains for routing only.
