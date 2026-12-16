@@ -149,9 +149,19 @@ export function winterLife(M,airport){
    const p=skaterPose(route,time+offset)
    if(p){
     const [u,v]=M.screen(p.x,p.y),s=Math.max(M.z,5)
-    if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45&&((M.clipStatic&&M.view?.depth)||!M.obscured?.(u,v)))queue.push({p:[p.x,p.y],draw:()=>{
+    if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45&&((M.clipStatic&&M.view?.depth)||!M.obscured?.(u,v)))queue.push({kind:'skater',p:[p.x,p.y],draw:()=>{
      M.c.save();M.clipStatic?.(u,v,u-2*s-3,v-3*s-3,u+2*s+3,v+2*s+3)
      skater(M,p,time);M.c.restore()
+    }})
+   }
+  }
+  if(route&&M.z>1.3&&activity.hour>=7&&activity.hour<19){
+   const r=skaterPose(route,time*1.35+47)
+   if(r){
+    r.x-=r.dy*.91;r.y+=r.dx*.91
+    const [x,y]=M.screen(r.x,r.y),m=M.z*2+3
+    if(x>=-m&&x<M.w+m&&y>=-m&&y<M.h+m&&((M.clipStatic&&M.view?.depth)||!M.obscured?.(x,y)))queue.push({kind:'bike',p:[r.x,r.y],draw:()=>{
+     M.c.save();M.clipStatic?.(x,y,x-m,y-m,x+m,y+m);cyclist(M,r,time);M.c.restore()
     }})
    }
   }
@@ -198,4 +208,24 @@ export function winterLife(M,airport){
   }
   return queue
  }
+}
+
+function cyclist(M,r,t){
+ const {line,dot}=painter(M,r.x,r.y,r.dx,r.dy),ink='#202838',body='#e35531'
+ for(const u of [-.55,.55]){
+  const spoke=a=>[u+.33*Math.sin(a),0,.35+.33*Math.cos(a)]
+  for(let k=0;k<12;k++)line(spoke(k*Math.PI/6),spoke((k+1)*Math.PI/6),ink,.059)
+  line([u,0,.35],[0,0,.35],body,.066)
+  line([u,0,.35],[u*.64,0,.91],body,.074)
+ }
+ line([-.35,0,.91],[.35,0,.91],body)
+ line([-.35,0,.91],[0,0,.35],body)
+ line([-.24,0,.96],[.03,0,1.42],'#197087',.31)
+ for(const sign of [-1,1]){
+  const k=sign*.14*Math.cos(t*7)
+  line([-.22,0,.96],[.08+k,sign*.15,.68],'#233448',.14)
+  line([.08+k,sign*.15,.68],[k,sign*.15,.36+sign*.14*Math.sin(t*7)],ink,.12)
+  line([.04,sign*.12,1.36],[.42,sign*.16,1.03],'#197087',.14)
+ }
+ dot(.12,0,1.56,.16,'#e1ac88');dot(.11,0,1.68,.17,'#ffb731')
 }

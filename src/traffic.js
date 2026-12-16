@@ -194,7 +194,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     const start=(h+(j+.1+.8*r())/n)*3600+(d-day)*86400
     const truck=r()<(group===2?.18:.09)
     const speed=(group===2?13.4:10.1)*(.87+.16*r()),color=Math.floor(r()*600)
-    const kind=truck&&group===2&&color%3===0?'semi':undefined
+    const municipal=truck&&!calendar.holiday&&!calendar.weekend&&h>=7&&h<15&&color%13===1
+    const kind=truck&&group===2&&color%3===0?'semi':municipal?['hook','container','refuse'][color%3]:undefined
     cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind})
    }
   }
@@ -344,7 +345,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const age=time-start
    if(age<0)continue
    const l=road(id)
-   if((!kind||kind==='semi')&&l.osmRules?.reasons.length)continue
+   if(!['ambulance','fire','police'].includes(kind)&&l.osmRules?.reasons.length)continue
    const key='car:'+id+':'+Math.round((day*86400+start)*1000)
    if(age*speed>l.len&&!states.has(key)&&!pendingRoad.has(key))continue
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))

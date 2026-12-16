@@ -37,7 +37,10 @@ test('Komenského cycleway extends continuously from Průchodní to J. Haška',(
 test('Permanent skater is drawn at every zoom, without snow, and keeps moving',()=>{
  const l={id:1450109699,k:'cycleway',...distancePath([[0,0],[100,0],[100,100]])}
  const M={data:{lines:[l],zones:[],buildings:[],trees:[]},height:()=>340,config:{snow:false},z:.22,w:1000,h:1000,screen:(x,y,h=0)=>[x+300,y+300-h],obscured:()=>false}
- const draw=winterLife(M)
+ const layer=winterLife(M),draw=t=>layer(t).filter(q=>q.kind==='skater')
+ M.z=6
+ assert.equal(layer(0,{hour:8}).filter(q=>q.kind==='bike').length,1)
+ assert.equal(layer(0,{hour:23}).filter(q=>q.kind==='bike').length,0)
  for(const zoom of [.22,.5,1.37,1.38,4,22]){
   M.z=zoom
   assert.equal(draw(0).length,1)

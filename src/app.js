@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.")
   para("Čtyři koleje nad III/3656 mají společnou mostovku, opěry a plynulé nájezdy. Přibylo 14 modelů podle os železničních mostů. Polohu podjezdu potvrzuje ortofoto ČÚZK, výšky jsou odhady. Import rozlišuje vrstvy, tunely a zakryté toky.")
   para("Před zveřejněním se kontroluje úplnost regionálního výřezu Geofabrik. Starší nebo výrazně zmenšený import nenahradí poslední platná data. Parkování z 1.7.98-1 zůstává zachováno.")
   para('U vlakového nádraží doplněna denní parkovací stání mezi Nádražní ulicí a kolejištěm podle místní připomínky. Rozmístění je orientační; průjezdy a koleje zůstávají volné.')

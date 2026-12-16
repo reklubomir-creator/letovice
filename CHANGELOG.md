@@ -1,3 +1,7 @@
+## 1.7.100 — Vlastní prostorové modely vozidel
+
+- Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.
+
 ## 1.7.99 — Mosty a podjezd na Meziříčko
 
 - Čtyři koleje nad III/3656 mají společnou mostovku, opěry a plynulé nájezdy. Přibylo 14 modelů podle os železničních mostů. Polohu podjezdu potvrzuje ortofoto ČÚZK, výšky jsou odhady. Import rozlišuje vrstvy, tunely a zakryté toky.
