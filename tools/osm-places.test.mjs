@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {compactPlaces} from './osm-places-data.mjs'
-import {prepareOsmPlaces,safeWebsite} from '../src/osm-places.js'
+import {prepareOsmPlaces,safeWebsite,formatHours} from '../src/osm-places.js'
 import {makeSearch} from '../src/places.js'
 import {wgs,bounds} from '../src/geo.js'
 test('extract public named establishments and exclude unrelated features',()=>{
@@ -32,4 +32,10 @@ test('manual geometry and multiple businesses in the same building',()=>{
  assert.equal(search.search('Kavárna Test')[0].id,'osm-node-2')
  assert.equal(search.lookup(42,105,105,8).related.length,2)
  assert.equal(search.catalog.byId.get('osm-node-1').osm.hours,'24/7')
+})
+
+test('opening hours are displayed without inventing live status',()=>{
+ assert.equal(formatHours('Mo-Fr 07:00-17:00; PH off'),'Po-Pá 07:00-17:00; PH off')
+ assert.equal(formatHours('24/7'),'Nonstop (24/7)')
+ assert.equal(formatHours(null),'V OSM není uvedena.')
 })
