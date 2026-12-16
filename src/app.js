@@ -416,6 +416,7 @@ function bind(M){
   element('button',panel,'Denní doba · '+(config.time==='auto'?'Automaticky':times[config.time]),'row').onclick=()=>navigate(light)
   element('button',panel,'Otočit mapu o 5°','row').onclick=()=>{M.turn();close()}
   element('button',panel,'O mapě a zdrojích','row').onclick=()=>navigate(about)
+  element('button',panel,'♥ Podpořit vývoj mapy','row').onclick=()=>navigate(support)
   small('Posouvej myší nebo prstem. Na počítači podrž šipku otáčení nebo použij Shift a kolečko myši. Dvěma prsty mapu přiblížíš i otočíš. Klepnutím na dům zobrazíš jeho adresu, pokud ji známe.')
  }
  function updateOsmBadge(){
@@ -473,8 +474,23 @@ function bind(M){
   osmDetails(body);osmPanelKey=JSON.stringify([M.osmBuildingInfo,M.railSignalInfo,M.osmTrafficInfo,M.osmStreetInfo])
   action('Zpět na mapu',close,null,true)
  }
+ function support(){
+  open('support','Podpořte mapu Letovic','Dobrovolný příspěvek')
+  para('Baví vás objevovat Letovice trochu jinak? Tato interaktivní mapa vzniká ve volném čase jako nezávislý projekt. Dobrovolným příspěvkem můžete podpořit další vývoj, nové funkce a zpřesňování mapy.')
+  para('Účet: 7756470135/6363')
+  para('Zpráva pro příjemce: Mapa Letovic')
+  const qr=element('img',panel)
+  qr.alt='QR platba na účet 7756470135/6363, zpráva Mapa Letovic, částku zvolíte sami'
+  qr.width=180;qr.height=180;qr.referrerPolicy='no-referrer'
+  qr.style.cssText='display:block;width:180px;max-width:100%;height:auto;aspect-ratio:1;margin:12px auto;background:#fff;padding:8px;border-radius:8px;box-sizing:border-box'
+  qr.onerror=()=>{qr.remove();small('QR kód se nepodařilo načíst. Použijte číslo účtu uvedené výše.')}
+  qr.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent('SPD*1.0*ACC:CZ5963630000007756470135*CC:CZK*MSG:MAPA LETOVIC')
+  para('Děkuji za vaši podporu! Lubomír Rek – autor projektu.')
+  small('Příspěvek je zcela dobrovolný. Mapa zůstává zdarma pro všechny. QR kód se načítá z externí služby až po otevření tohoto panelu.')
+ }
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
+  element('button',panel,'♥ Podpořit vývoj mapy','row').onclick=()=>navigate(support)
   element('h3',panel,'Novinky ve verzi '+version)
   para("Podle ortofota ČÚZK a fotografie Valmont z 9. 10. 2026 jsme upravili střechy a východní štít u PENNY. Orientace výloh je pevná, rozměry a barvy jsou přibližné.")
   para("Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.")
@@ -718,6 +734,7 @@ function bind(M){
  futureToggle.onclick=()=>{setFuture(!config.future);toast(config.future?'Vize Letovic':'Současnost 2026')}
  projectsToggle.onclick=()=>type==='future'?close():futureList()
  $('about').onclick=()=>type==='about'?close():about()
+ $('support').onclick=()=>type==='support'?close():navigate(support)
  osmBadge.onclick=()=>type==='osm'?close():osmInfo()
  gpsBadge.onclick=$('transit').onclick=()=>['connections','transit'].includes(type)?close():connections()
  $('share').onclick=share
