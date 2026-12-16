@@ -36,3 +36,9 @@ Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola arch
 - Checkpoint 94a3885: přidány dva regresní testy vyhledávání (první šipka, cyklení a odstranění zastaralého ARIA odkazu). Testy dosud nespouštěny. Produkční workflow se spouští pouze na main; před publikací je nutné samostatné ověření pracovní větve.
 
 - Dílčí kontrola z načteného zdrojového kódu: všech pět případů klávesové navigace a statická kontrola ARIA prošly (6/6). Kompletní npm test/build ani vizuální kontrola neprovedeny: lokální prostředí nedokáže přeložit DNS github.com. Nepublikovat bez zbývajícího ověření.
+
+## Kontrola vydané 1.8.8 a příprava 1.8.9 – WIP
+
+- Výchozí main f50062ca91e6b0171c517d64f1ed37b0a27077bd obsahuje GPS i předchozí vyhledávací opravy. Běh #282 úspěšný. Veřejná stránka na GitHub Pages vrátila HTTP 200 s odkazy verze 1.8.8 a třemi GPS ikonami.
+- Produkční workflow reaguje na push pouze do main. Práce pokračuje v work/letovice-1.8.9. Uložena pouze tato evidence. Plán revize 2.1, str. 2, 5–6.
+- Další krok: testy a build se skutečným výřezem OSM, interaktivní zkouška kamery a GPS v publikované aplikaci, kontrola zbývajícího UI. Následuje měření výkonu před změnou.
