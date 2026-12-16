@@ -54,8 +54,21 @@ export function movementMode(previous,fix,last){
  if(speed>=0.7)return 'walk'
  return previous
 }
+// Use a short baseline when devices omit speed. Between adjacent one-second
+// observations a real displacement can be smaller than the reported accuracy.
+export function positionHistory(){
+ const samples=[]
+ return (mode,fix)=>{
+  while(samples.length&&fix.time-samples[0].time>15000)samples.shift()
+  const newest=samples.at(-1)
+  if(newest&&fix.time<=newest.time)return mode
+  const proposed=movementMode(mode,fix,samples[0])
+  if(fix.accuracy!==null&&fix.accuracy<=35&&(!newest||fix.time-newest.time>=1000))samples.push(fix)
+  return proposed
+ }
+}
 export function bindMyLocation(M,{button,marker,label,notify,close}){
- let fix=null,centered=false,state='off',following=true,mode='walk',last=null,candidate=null,count=0
+ let fix=null,centered=false,state='off',following=true,mode='walk',estimate=positionHistory(),candidate=null,count=0
  const messages={pending:'Čekám na povolení a zjištění polohy…',outside:'Tvoje poloha je mimo oblast mapy.',denied:'Přístup k poloze byl zamítnut. Povol ho v nastavení prohlížeče.',unsupported:'Poloha není dostupná. Otevři mapu přes HTTPS v podporovaném prohlížeči.',unavailable:'Poloha se zatím nepodařila zjistit. Zkus se přesunout na místo s lepším signálem.',off:'Sledování polohy vypnuto.'}
  function draw(){
   if(!fix?.inside||state!=='active')return
@@ -77,9 +90,9 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
  }
  const flyToFix=M.fly.bind(M)
  const tracker=locationWatch(globalThis.navigator?.geolocation,next=>{
-  const proposed=movementMode(mode,next,last)
+  const proposed=estimate(mode,next)
   if(proposed!==mode){if(candidate===proposed)count++;else{candidate=proposed;count=1}if(count>=3){mode=proposed;count=0}}else{candidate=null;count=0}
-  last=next;fix=next
+  fix=next
   if(!next.inside)return
   const accuracy=next.accuracy===null?'přesnost neznámá':'± '+next.accuracy+' m'
   marker.dataset.mode=mode
@@ -108,7 +121,7 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
  }
  button.onclick=()=>{
   if(tracker.active){if(!following){following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)flyToFix(...fix.xy,M.z);return}tracker.stop();return}
-  centered=false;following=true;mode='walk';last=null;candidate=null;count=0;button.dataset.follow='active'
+  centered=false;following=true;mode='walk';estimate=positionHistory();candidate=null;count=0;button.dataset.follow='active'
   if(!globalThis.isSecureContext){onState('unsupported');return}
   tracker.start()
  }

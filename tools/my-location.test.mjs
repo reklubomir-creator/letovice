@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {wgs,camera} from '../src/geo.js'
-import {locationFix,locationWatch,bindMyLocation,movementMode} from '../src/my-location.js'
+import {locationFix,locationWatch,bindMyLocation,movementMode,positionHistory} from '../src/my-location.js'
 const position=(x,y,accuracy=6.2)=>{
  const [longitude,latitude]=wgs([x,y])
  return {coords:{longitude,latitude,accuracy}}
@@ -78,4 +78,14 @@ test('choosing a destination pauses GPS centering until the user resumes',t=>{
  assert.equal(fly.mock.callCount(),3)
  button.onclick()
  assert.equal(marker.hidden,true)
+})
+
+test('devices without speed can classify a steady ride with sub-accuracy steps',()=>{
+ const estimate=positionHistory()
+ let mode='walk'
+ for(let i=0;i<8;i++){
+  mode=estimate(mode,{xy:[i*4,0],time:i*1000,accuracy:8,speed:null})
+ }
+ assert.equal(mode,'bike')
+ assert.equal(estimate('walk',{xy:[500,0],time:60000,accuracy:8,speed:null}),'walk')
 })
