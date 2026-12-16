@@ -14,19 +14,19 @@ class Heap{
  push(x){let a=this.a,i=a.length;a.push(x);while(i){const p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}
  pop(){const a=this.a,r=a[0],x=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=x[0])break;a[i]=a[j];i=j}a[i]=x}return r}
 }
-export function roadPlanner(data){
+export function roadPlanner(data,allowSquare=false){
  const nodes=[],ids=new Map(),edges=[]
  const add=p=>{const k=p.map(x=>Math.round(x*10)).join(':');if(!ids.has(k)){ids.set(k,nodes.length);nodes.push({p,next:[]})}return ids.get(k)}
  for(const l of data.lines){
-  if(!roads.has(l.k)||!l.pts.some(p=>dist(p,[0,0])<1900))continue
+  if((l.policeOnly&&!allowSquare)||!roads.has(l.k)||!l.pts.some(p=>dist(p,[0,0])<1900))continue
   for(let i=1;i<l.pts.length;i++){
    const a=l.pts[i-1],b=l.pts[i],w=dist(a,b);if(w<.03)continue
    const u=add(a),v=add(b),one=l.detail?.[4],forward=one!==-1,back=one!==1
    if(forward)nodes[u].next.push([v,w]);if(back)nodes[v].next.push([u,w])
-   edges.push({a,b,u,v,w,forward,back})
+   edges.push({a,b,u,v,w,forward,back,square:!!l.policeOnly})
   }
  }
- const match=laneMatcher(data.lines)
+ const match=laneMatcher(data.lines.filter(l=>allowSquare||!l.policeOnly))
  const access=(p,q)=>{
   const d=dist(p,q);if(d>45)return false
   const nearby=data.buildings.filter(b=>p[0]>=b.b[0]-d-3&&p[0]<=b.b[2]+d+3&&p[1]>=b.b[1]-d-3&&p[1]<=b.b[3]+d+3)
@@ -36,10 +36,10 @@ export function roadPlanner(data){
  const cache=new WeakMap()
  const connections=bay=>{
   if(cache.has(bay))return cache.get(bay)
-  const p=xy(bay),result=edges.map(e=>{
+  const p=xy(bay),result=edges.filter(e=>bay.stateForecourt?e.square:!e.square).map(e=>{
    const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],t=clamp(((p[0]-e.a[0])*dx+(p[1]-e.a[1])*dy)/(e.w*e.w),0,1),q=mix(e.a,e.b,t)
    return {...e,t,q,gap:dist(p,q)}
-  }).filter(e=>e.gap<=45).sort((a,b)=>a.gap-b.gap).slice(0,20).filter(e=>access(p,e.q)).slice(0,5)
+  }).filter(e=>e.gap<=(bay.stateForecourt?9:45)).sort((a,b)=>a.gap-b.gap).slice(0,20).filter(e=>access(p,e.q)).slice(0,5)
   cache.set(bay,result);return result
  }
  return (from,to)=>{
@@ -103,7 +103,7 @@ export function policeFleetLayout(data,parking,clearance){
  const state=[[-5.3,17.8],[6.8,19.4]].map(([x,y])=>({
   x,y,angle,stateForecourt:true,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]]),at:5
  }))
- const home=[municipal,...state].filter(Boolean),reserved=new Set(home),route=roadPlanner(data),fleet=[]
+ const home=[municipal,...state].filter(Boolean),reserved=new Set(home),route=roadPlanner(data,true),fleet=[]
  for(const [i,bay] of home.entries()){
   const kind=bay===municipal?'municipal':'state',outings=[]
   const targets=parking.filter(p=>isCar(p)&&!reserved.has(p)&&dist(xy(p),xy(bay))>200&&dist(xy(p),xy(bay))<1100)
