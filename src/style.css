@@ -250,14 +250,34 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #desktopRotation .bearing{width:48px;color:#fff;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
 #desktopRotation button:active{background:#ffda8133}
 
-/* Keep the compact transit status above the shortcuts, including on iPhone. */
-#gpsBadge{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 67px);gap:7px;min-height:34px;padding:7px 13px;font-size:.8rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:20px}
-#gpsBadge:before{content:'';width:7px;height:7px;border-radius:50%;background:#ffda81}
-#gpsBadge[data-live=yes]:before{background:#75e8bc}
-.clean #gpsBadge,#panel:not([hidden])~#gpsBadge,#toast:not([hidden])~#gpsBadge,#loading:not([hidden])~#gpsBadge{display:none}
-@media(max-width:1110px){#gpsBadge{bottom:calc(var(--bottom) + 87px)}}
-@media(max-width:700px){#gpsBadge{bottom:calc(var(--bottom) + 96px);font-size:.76rem}}
-@media(max-height:575px){#gpsBadge{bottom:calc(var(--bottom) + 68px);font-size:.75rem;min-height:30px}}
+/* GPS occupies one inline control next to the version even in compact mode. */
+#credits #gpsBadge{position:relative;gap:4px;padding-left:3px;white-space:nowrap}
+#gpsBadge::before{content:'';position:absolute;inset:-4px -5px -4px 0}
+#gpsBadge::after{content:'';width:7px;height:7px;border-radius:50%;background:#ff565c}
+#gpsBadge[data-live=yes]::after{background:#45e18a}
+@media(min-width:1111px) and (max-width:1220px){#shortcuts{bottom:calc(var(--bottom) + 19px)}}
 .gps-status{padding:10px 12px;border:1px solid #ffffff24;background:#ffffff09;border-radius:10px;margin:12px 0 16px;font-variant-numeric:tabular-nums}
 .gps-status strong{display:block;color:#ffedbb;font-size:.9rem;margin-bottom:4px}
 #panel .gps-status small{margin:2px 0 0}
+#panel h3{margin:18px 0 7px;font-size:1rem;color:#ffe4a0}
+#panel .transit-row i{font:1.55rem/1 system-ui}
+#panel .transit-row{padding:10px 3px;line-height:1.34}
+#panel .delay{color:#dae5f7;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel .delay.ontime{color:#82efb6}
+#panel .delay.late{color:#ffb099}
+#panel .delay.early{color:#ffe19b}
+.trip-status{font-size:.87rem;font-variant-numeric:tabular-nums}
+#panel .trip-status small{margin-top:5px}
+.trip-controls{display:flex;gap:6px;margin:9px 0 14px;flex-wrap:wrap}
+.trip-controls .btn{font-size:.79rem;padding:6px 9px;min-height:34px;background:#ffffff13}
+.trip-controls .btn:first-child{color:#ffe29c}
+.timetable{width:100%;border-collapse:collapse;line-height:1.32;font-size:.81rem;margin-bottom:12px;table-layout:auto;font-variant-numeric:tabular-nums}
+.timetable th,.timetable td{padding:8px 3px;border-bottom:1px solid #ffffff20;vertical-align:middle}
+.timetable th{text-align:left;font-weight:500;overflow-wrap:anywhere}
+.timetable thead th{color:#c7d3e6;font-size:.74rem;font-weight:650}
+.timetable th+th,.timetable td{text-align:right;white-space:nowrap;width:3.85em}
+.trip-status b{display:block;color:#ffe19b;font-size:.81rem;margin:3px 0}
+.timetable td span{display:block}
+.timetable td:last-child{font-weight:650}
+.timetable tr[aria-current=step]{background:#ffffff10;color:#ffe19b}
+@media(max-width:370px){.timetable{font-size:.75rem}.timetable th,.timetable td{padding:7px 2px}}

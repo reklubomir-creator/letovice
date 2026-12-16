@@ -48,6 +48,7 @@ export function pedestrianClearance(data){
   for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
  }
  for(const [k,x,y] of data.props||[])if(k!=='crossing')circle([x,y],k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45,k)
+ for(const shelter of data.terminalShelters||[])for(const p of shelter.posts)circle(p,.28,3,.18,'post')
  for(const {p,h} of data.transport?.lamps||[])circle(p,.65,h,.65,'lamp')
  const sq=data.square||{}
  for(const p of sq.trees||[]){const h=p[0]<-40&&p[1]>2?8:3.3+Math.abs(p[0])%1.3;circle(p,.7,h,h*.4,'tree')}

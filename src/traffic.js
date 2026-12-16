@@ -8,6 +8,7 @@ import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} fro
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {emergencyTrips} from './vehicle-life.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
+import {passengerStops,delayReport} from './timetable.js'
 import {connectKordis} from './kordis.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
@@ -61,13 +62,15 @@ const stopNumber=mark=>Number(/^U(\d+)/.exec(mark[0])?.[1])
 export function matchKordis(runs,fixes,routeFor,now){
  const candidates=[]
  for(const run of runs){
-  if(run.empty)continue
   for(const f of fixes){
    if(f.train!==run.train||f.line!==String(run.line).toUpperCase())continue
    // The simulation retains completed trips for traffic queues. Do not assign
    // a new report to a previous run simply because it shared this road.
    const late=(f.delay??0)*60
    const observed=run.t-(now-f.stamp)/1000-late
+   // The scheduled terminus may already have passed while a delayed service
+   // is still carrying passengers. Never match an actual deadhead movement.
+   if(run.empty&&!(run.trip[9]&&run.t>run.end+90&&late>0&&observed<=run.end+90))continue
    if(observed<run.enter-90||observed>run.exit+90)continue
    const {path,trip}=routeFor(run)
    const expected=position({...run,trip,t:observed},path.len)
@@ -150,7 +153,12 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   }
   return busRoutes.get(trip)
  }
- M.squareDepartures=n=>departures(data,n,...clockAt(Date.now()))
+ M.passengerStops=trip=>passengerStops(data,tripIds.get(trip))
+ M.squareDepartures=n=>{
+  const now=Date.now()
+  return departures(data,n,...clockAt(now),(trip,serviceDay)=>
+   delayReport(findLiveRun(M.live,{trip,serviceDay}),now).seconds)
+ }
  let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
  let emergencyRoutes
  const crossingRanges=new Map(),crossingWindows=new WeakMap()
@@ -197,6 +205,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const previous=fixes
    fixes=matchKordis(live,gps(now),routeFor,now)
    for(const [trip,fix] of fixes){
+    fix.run.empty=false
     if(previous.get(trip)?.f===fix.f)continue
     // Re-enter through the normal occupancy check if the simulation was
     // far ahead of a delayed vehicle. Vehicles must not drive backwards.

@@ -1,5 +1,15 @@
 # Historie Vánočních Letovic
 
+## 1.7.65 · 16. 12. 2026
+
+- Patička vedle verze ukazuje GPS a zelenou nebo červenou tečku. Klepnutím se otevřou podrobnosti u spojů.
+- Klepnutím na aktuální i plánovaný spoj nebo odjezd ze stanoviště se otevře celá trasa s plánem a odhadem podle čerstvého zpoždění IDS JMK. Chybějící údaje mají označení „Bez hlášení“.
+- Výstupní stanoviště 10 je uvnitř terminálu. Stanoviště 11 a 12 jsou před železniční stanicí na protilehlých stranách Nádražní. Odjezdy vycházejí z čísel stanovišť v GTFS.
+- Informace o mapě obsahují přehled změn a upozornění na omezení dopravních údajů.
+- Nádražní 167/6 má před domem souvislý okraj vozovky. Základy běžných budov a okraje vozovek kopírují terén i po otočení mapy.
+- Upravené průjezdy u hasičské zbrojnice, mezi zemědělskými budovami a v Úvozu. Zdi mají mezery u cest. Pěší průchody pod školou a ve Fortně zůstaly zachované.
+- Přístřešky na autobusovém nádraží stojí na ostrůvcích. Posunuté označníky, lavičky a sloupky nechávají volný průjezd i přístup ke garážím. Umístění v modelu je přibližné.
+
 ## 1.7.64 · 16. 12. 2026
 
 - Opraven příjem poloh KORDIS JMK. Mapa čte Lng a TimeUpdated, rozpoznává regionální autobusy a obnovuje spojení po návratu na stránku.

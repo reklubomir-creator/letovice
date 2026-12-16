@@ -6,26 +6,31 @@ export const stands=[
 
 // Terminal IDs are offset by 100 to avoid collisions with the square.
 export const terminalStands=[
- [101,-215.14,-1139.93],[102,-205.16,-1157.14],[103,-195.55,-1173.88],
- [104,-208.77,-1128.36],[105,-199.11,-1144.35],[106,-189.91,-1161.03],
- [107,-221.2,-1153.1],[108,-211.58,-1170.15],[109,-202.38,-1185.93],
- [110,-225,-1123],[111,-221,-1100],[112,-220.81,-1083.37]
+ // Rows run from the station side to the river, as in Uzel-Letovicezelst.pdf.
+ [101,-221.2,-1153.1],[102,-211.58,-1170.15],[103,-202.38,-1185.93],
+ [104,-215.14,-1139.93],[105,-205.16,-1157.14],[106,-195.55,-1173.88],
+ [107,-208.77,-1128.36],[108,-199.11,-1144.35],[109,-189.91,-1161.03],
+ // 10 is drop-off only on the river side. GTFS has no point for it.
+ // 11 (east kerb) and 12 (station side) use GTFS chainage along Nádražní.
+ [110,-200.1,-1122.5],[111,-214.35,-1079.93],[112,-216.57,-1017.64]
 ]
-// Current GTFS stop suffixes differ from public platform numbers.
-// Match the actual scheduled line and direction instead of assuming suffix=platform.
-export function terminalStandOf(id,line,dest=''){
- const m=/^U12736Z(\d+)$/.exec(id);if(!m)return;
- const z=Number(m[1]);
- if(z>=50||/^[SR]/.test(line))return;
- if(line==='277')return 101;
- if(line==='254')return z===11?107:102;
- if(line==='255')return 103;
- if(line==='271')return z===13?104:111;
- if(line==='273')return 105;
- if(line==='276')return 106;
- if(line==='274')return 108;
- if(line==='275')return 109;
- if(line==='272')return 112;
+// The three passenger aisles (ways 1132297005/6/3). Set the posts back
+// along the edge of each island and leave the crosswalk between shelters.
+export const terminalShelters=[
+ [-215.9,-1138.4,-189.4,-1184.7],[-209.3,-1126.7,-183.8,-1171.2],[-223.3,-1150.6,-195.6,-1197.7]
+].flatMap(([x,y,u,v])=>{
+ const L=Math.hypot(u-x,v-y),dx=(u-x)/L,dy=(v-y)/L
+ const at=(d,w)=>[x+dx*d-dy*w,y+dy*d+dx*w]
+ return [5.5,26.5].map(d=>({
+  posts:[0,3.9,7.8].map(t=>at(d+t,-1.3)),
+  roof:[at(d-.25,-2.35),at(d+8.05,-2.35),at(d+8.05,-.25),at(d-.25,-.25)]
+ }))
+})
+// IDS JMK stops.txt, platform_code. The suffix is not the platform number.
+const terminalCodes={1:2,2:3,3:11,4:11,5:11,6:8,7:9,8:6,9:1,11:7,13:4,14:12,15:5,21:11,31:11}
+export function terminalStandOf(id){
+ const m=/^U12736Z(\d+)$/.exec(id)
+ if(m&&terminalCodes[m[1]])return 100+terminalCodes[m[1]]
 }
 
 export const number=n=>String(n>=100?n-100:n).padStart(2,'0')
@@ -34,16 +39,18 @@ export function standOf(id){
  const match=/^U12707Z(\d+)$/.exec(id)
  return match?groups[match[1]]:undefined
 }
-export function departures(data,stand,day,sec){
+export function departures(data,stand,day,sec,delayFor=()=>null){
  const list=[],start=Date.parse(data.start)/86400000
  if(day<start||day>=Date.parse(data.end)/86400000)return null
- for(const [line,num,dest,calendar,,,,marks,,last] of data.services){
+ for(const trip of data.services){
+  const [line,num,dest,calendar,,,,marks,,last]=trip
   for(const [i,[id,,time]] of marks.entries()){
-   if((stand>=100?terminalStandOf(id,line,dest):standOf(id))!==stand||last&&i===marks.length-1||stand<100&&dest==='Letovice, náměstí')continue
+   if((stand>=100?terminalStandOf(id):standOf(id))!==stand||last&&i===marks.length-1||stand<100&&dest==='Letovice, náměstí')continue
    for(let delta=-1;delta<=1;delta++){
-    const wait=delta*86400+time-sec
-    if(wait<0||wait>=86400||data.days[calendar][day-start+delta]!=='1')continue
-    list.push({line,num,dest,time,wait,tomorrow:sec+wait>=86400})
+    if(data.days[calendar][day-start+delta]!=='1')continue
+    const serviceDay=day+delta,delay=delayFor(trip,serviceDay),wait=delta*86400+time+(delay??0)-sec
+    if(wait<0||wait>=86400)continue
+    list.push({trip,serviceDay,line,num,dest,time,wait,tomorrow:sec+wait>=86400})
    }
   }
  }

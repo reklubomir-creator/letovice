@@ -28,13 +28,13 @@ export function terrain(reg,local){
   return broad(x,y)*(1-e/40)+fine(x,y)*e/40
  }
 }
-export const TILT=.58, UP=.89
+export const TILT=.58, UP=.89, RELIEF=.68
 export function camera(height,q=0){
  const ang=2.69+q*Math.PI/2,C=Math.cos(ang),S=Math.sin(ang)
- function proj(x,y,z=0,level=height(x,y)){return [C*x+S*y,(-S*x+C*y)*TILT-(level-329)*.68-z*UP]}
+ function proj(x,y,z=0,level=height(x,y)){return [C*x+S*y,(-S*x+C*y)*TILT-(level-329)*RELIEF-z*UP]}
  function inverse(u,v){
   const xy=d=>[C*u-S*d,S*u+C*d]
-  const residual=d=>d*TILT-(height(...xy(d))-329)*.68-v
+  const residual=d=>d*TILT-(height(...xy(d))-329)*RELIEF-v
   let d=v/TILT
   for(let i=0;i<48;i++){
    const e=residual(d)
@@ -53,6 +53,18 @@ export function camera(height,q=0){
   return xy((lo+hi)/2)
  }
  return {proj,inverse,C,S,height,q}
+}
+// Long straight edges still need intermediate terrain samples. The local
+// elevation grid has 5 m spacing. Return an open ring without a duplicate end.
+export function terrainRing(ring){
+ const out=[]
+ for(let i=0;i<ring.length;i++){
+  const p=ring[i],q=ring[(i+1)%ring.length],dx=q[0]-p[0],dy=q[1]-p[1]
+  const n=Math.ceil(Math.hypot(dx,dy)/4)
+  out.push(p)
+  for(let j=1;j<n;j++)out.push([p[0]+dx*j/n,p[1]+dy*j/n])
+ }
+ return out
 }
 export function coords(a){
  const pts=[]
@@ -203,6 +215,8 @@ export function cityData(city,sq){
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
   const detail=city.details?.[id]
+  // Úvoz: bow the track around the west face of house 260571503.
+  if(id===871719196&&k==='track')pts.splice(2,0,[3052.1,-918],[3052.8,-892])
   // Completed cycleway west from Průchodní to J. Haška, on the south side of Komenského.
   // Local report, December 2026; alignment estimated from the existing endpoint and street geometry.
   if(id===1450109699&&k==='cycleway'&&Math.hypot(pts.at(-1)[0]-789.9,pts.at(-1)[1]-314.8)<.2){
@@ -213,6 +227,29 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // The original yard axis cuts through a barn. Route between the corners
+ // of the two barns and use the full service width on the corrected axis.
+ const farm=lines.find(l=>l.id===1049820432)
+ if(farm){
+  const pts=[...farm.pts.slice(0,2),[1137.1,-1925.3],[1154.6,-1911.6],[1169,-1903.55],[1187,-1894.8],farm.pts.at(-1)]
+  Object.assign(farm,distancePath(pts),{b:bounds(pts),pavement:undefined})
+ }
+ // The baked pavement was cut against the *old* footprint of Nádražní 167/6.
+ // Rejoin the two east kerbs at their true offset intersection, preserving the
+ // west kerb, the next frontage and the centreline used by vehicles.
+ const street=lines.find(l=>l.id===283082965)
+ const edge=street?.pavement?.[0]?.[0]
+ if(edge){
+  const [a,b,c]=street.pts.slice(-3)
+  const normal=([x,y],[u,v])=>{const d=Math.hypot(u-x,v-y);return [(v-y)/d,(x-u)/d]}
+  const [x,y]=normal(a,b),[u,v]=normal(b,c),r=street.w/2/(1+x*u+y*v)
+  const start=edge.findIndex(([X,Y])=>X>-178&&X<-168&&Y>-190&&Y<-186)
+  if(start>=0){
+   let end=start
+   while(end<edge.length&&inside(edge[end],[-178,-215,-168,-186]))end++
+   edge.splice(start,end-start,[b[0]+(x+u)*r,b[1]+(y+v)*r])
+  }
+ }
  // Keep both lanes paved until their centre lines are four metres apart.
  const trunk=lines.find(l=>l.id===1370663842)
  if(trunk){
@@ -256,7 +293,7 @@ export function cityData(city,sq){
   [98.6,147.9],[99.1,146],[100.8,145.5],[101.7,144.5],[105.5,130.9]]
  lines.push({id:-113989789,pavement:[[forecourt]],k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
  // East access from the street to the rear drill yard.
- const yard=[[143.1,136.8],[144.1,131.4],[147.8,117],[148.3,112],[146.2,108.2],[141,105.6],[130.4,102.8]]
+ const yard=[[143.1,136.8],[144.1,131.4],[147.8,117],[148.3,112],[146.2,108.2],[141,105.6],[132.7,103.4]]
  lines.push({id:-113989790,k:'service',name:'',bridge:0,w:3.7,b:bounds(yard),...distancePath(yard)})
  const walk=[[126.8,127.6],[124.1,128],[121.5,135.5],[123,138],[137.8,134.5],[143.1,136.8]]
  lines.push({id:-113989791,k:'footway',name:'',bridge:0,w:1.55,b:bounds(walk),...distancePath(walk)})

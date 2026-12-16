@@ -2,7 +2,7 @@ import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,spans,roadId} from './bridge.js'
-import {random,along,intersects,inside,clamp,TILT} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone,garland} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -51,7 +51,7 @@ function prazskaFuel(a){
 }
 // Shell Pražská 1050/84b; canopy position approximated from supplied aerial view.
 function shellFuel(a){
- const {point,poly,line,s,add,visible}=a,x=-128,y=-1775
+ const {point,poly,line,s,add,visible}=a,x=-129.3,y=-1774.27
  const [u,v]=point(x,y);if(!visible(u,v,40*s))return
  const C=.49,S=.872
  const base=a.cam.height(x,y)
@@ -253,11 +253,13 @@ export function ground(a,data,trees){
   let pts=[]
   const project=(x,y)=>point(x,y,l.k==='rail'?railLift(x,y):0)
   for(let i=1;i<l.pts.length;i++){
-   let A=l.pts[i-1],B=l.pts[i],n=Math.min(300,Math.max(1,Math.ceil((l.d[i]-l.d[i-1])/12)))
+   let A=l.pts[i-1],B=l.pts[i],n=Math.min(300,Math.max(1,Math.ceil((l.d[i]-l.d[i-1])/(s>1?4:12))))
    for(let j=0;j<n;j++){let t=j/n;pts.push(project(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t))}
   }
   pts.push(project(...l.pts.at(-1)))
-  return {...l,path:pts}
+  const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
+  return {...l,path:pts,surface:l.pavement?.map(rings=>rings.map(ringPath)),
+   masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
   let [x,y,dx,dy]=along(l,dist)
@@ -320,18 +322,29 @@ export function ground(a,data,trees){
   if(dash)c.setLineDash(dash)
   c.stroke();c.restore()
  }
+ const ringsPath=rings=>{
+  for(const ring of rings){
+   c.moveTo(...ring[0])
+   for(let i=1;i<ring.length;i++)c.lineTo(...ring[i])
+   c.closePath()
+  }
+ }
  const road=(l,pass)=>{
+  if(!l.masks)return paintRoad(l,pass)
+  c.save()
+  for(const rings of l.masks){
+   c.beginPath();c.rect(0,0,w,h);ringsPath(rings);c.clip('evenodd')
+  }
+  paintRoad(l,pass)
+  c.restore()
+ }
+ const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
   const stroke=rail||k==='platform'?line:streetLine
   if(spans.includes(l.id))return
-  if(l.pavement){
-   for(const rings of l.pavement){
-    c.beginPath()
-    for(const ring of rings){
-     c.moveTo(...proj(ring[0]))
-     for(let i=1;i<ring.length;i++)c.lineTo(...proj(ring[i]))
-     c.closePath()
-    }
+  if(l.surface){
+   for(const rings of l.surface){
+    c.beginPath();ringsPath(rings)
     if(l.id===-113989789||l.id===1168439642){
      if(pass===0){c.lineWidth=.25*s;c.strokeStyle=P.stone;c.stroke()}
      else{c.fillStyle=P.road;c.fill()}
@@ -503,7 +516,7 @@ export function ground(a,data,trees){
   })
  }
  if(s>1){
-  for(const l of lines)if(l.k==='wall'){line(l.path,P.stone,s);line(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
+  for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   const last=new Map()
   for(const {p,h,id,name} of details.lamps||[]){
    if(!inside(p,a.bounds))continue

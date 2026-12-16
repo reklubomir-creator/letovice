@@ -1,8 +1,10 @@
 # Vánoční Letovice
 
-Verze 1.7.64
+Verze 1.7.65
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi, Overpass ani externí mapové dlaždice. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
+
+V patičce zelená tečka u GPS znamená, že mapa přijímá aktuální polohy ze sítě IDS JMK. Červená značí čekání na data, výpadek nebo poslední hlášení starší než 90 sekund. Klepnutím na GPS se otevře přehled spojů včetně času měření a informace o případné simulaci.
 
 ## Spuštění a kontrola
 
@@ -39,6 +41,8 @@ Dokud je pole windows v src/advent.js prázdné, kalendář je skrytý. Po souhl
 ## Doprava a počasí
 
 [Zpracované ulice](ULICE.md) obsahují automatickou kontrolu dostupných značek OSM. Směrový graf používá jednosměrky. Autobusy mezi zastávkami přednostně využívají úseky relací dané linky. GTFS neobsahuje přesné tvary tras, včetně nájezdů k hranici. Koleje vycházejí ze dvou průběžných linií OSM. Každý vůz používá polohu obou podvozků. Polohy autobusů a vlaků upravují hlášení [KORDIS JMK](https://gis.brno.cz/ags4/rest/services/Kordis_stream/StreamServer) přes WebSocket. Mapa je přiřazuje podle linky, směru, trasy, zastávek a času. Přiřazení je odhad. Panel dopravy rozlišuje poslední čas dat v celé síti, polohy v okolí Letovic a spoje s přiřazeným hlášením. Po 90 sekundách bez čerstvé polohy se spoj opět řídí jízdním řádem. Pohyb mezi hlášeními je dopočítaný. Chybí dispečerské informace, výluky mimo import, řazení a skutečné oběhy. Fotograficky přesné polepy ani skutečné vypravení nejsou zaručeny. Před začátkem a po ukončení místního spoje je vložen ilustrační přejezd od hranice či k hranici výřezu. Při opakovaném průjezdu přes hranici se sleduje souvislá část trasy obsluhující Letovice.
+
+Pro doplnění celé trasy ke každému spoji spusťte po importu `python3 tools/timetables.py gtfs.zip` se stejnou verzí dat. Sestavení ověřuje otisk dopravního souboru. Podklady pro jízdní řády jsou uložené v projektu.
 
 Před spuštěním mobility.py stáhněte [GTFS IDS JMK](https://kordis-jmk.cz/gtfs/gtfs.zip) do gtfs.zip. Import zohledňuje výjimky kalendáře. Data před skončením platnosti znovu sestavte s aktuálním výřezem. Po expiraci se spoje neopakují. Regresní test s konkrétním spojem je vázán na původní období. Automobily jsou modelované podle třídy silnice, historického poměru intenzit, hodiny a dne v týdnu. Není simulováno úplné řízení křižovatek ani vzájemné vyhýbání.
 

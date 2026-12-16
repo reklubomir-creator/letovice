@@ -35,19 +35,39 @@ def check():
                 break
             time.sleep(.5)
         metrics = evaluate("""
-          const badge=document.querySelector('#gpsBadge').getBoundingClientRect()
+          const button=document.querySelector('#credits #gpsBadge')
+          const badge=button.getBoundingClientRect()
+          const version=document.querySelector('#about').getBoundingClientRect()
           const nav=document.querySelector('#shortcuts').getBoundingClientRect()
-          document.querySelector('#transit').click()
-          return {width:innerWidth, height:innerHeight, gap:nav.top-badge.bottom}
+          button.click()
+          return {width:innerWidth, height:innerHeight, gap:badge.top-nav.bottom,
+                  label:button.innerText, inline:badge.left>=version.right && badge.right<=innerWidth &&
+                  badge.bottom<=innerHeight && Math.abs(version.top-badge.top)<3}
         """)
         print("GPS mobile layout", metrics)
-        assert metrics["gap"] >= 0, "GPS label overlaps the shortcuts"
+        assert metrics["label"] == "GPS" and metrics["inline"] and metrics["gap"] >= 0
         # A fresh packet for the region suffices. No local vehicle is required overnight.
         for _ in range(40):
             status = evaluate("return document.querySelector('.gps-status')?.innerText || ''")
             if 'Přijímám data IDS JMK' in status:
                 time.sleep(2)
+                color = evaluate("return getComputedStyle(document.querySelector('#gpsBadge'),'::after').backgroundColor")
+                assert color == "rgb(69, 225, 138)", color
                 print("KORDIS", evaluate("return document.querySelector('.gps-status').innerText"))
+                detail = evaluate("""
+                  const row=document.querySelector('.transit-row .delay.ontime,.transit-row .delay.late') ||
+                            document.querySelector('.transit-row .delay')
+                  if(!row)return null
+                  row.closest('button').click()
+                  const panel=document.querySelector('#panel')
+                  return {headers:[...panel.querySelectorAll('thead th')].map(e=>e.innerText),
+                          stops:panel.querySelectorAll('tbody tr').length,
+                          overflow:panel.scrollWidth-panel.clientWidth}
+                """)
+                print("Timetable mobile", detail)
+                if detail:
+                    assert detail["headers"] == ["Zastávka", "Plán", "Odhad"]
+                    assert detail["stops"] and detail["overflow"] <= 1
                 return
             time.sleep(1)
         raise RuntimeError("No current data from KORDIS: " + status)

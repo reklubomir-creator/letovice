@@ -4,6 +4,7 @@ import {geo} from './geo.js'
 export const kordisUrl='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe'
 const maxAge=90000
 export const freshGps=(stamp,now=Date.now())=>Number.isFinite(stamp)&&stamp>=now-maxAge&&stamp<=now+30000
+export const receivingGps=(M,now=Date.now())=>M.gpsStatus==='live'&&freshGps(M.gpsLastData,now)
 const number=value=>value==null||String(value).trim()===''?NaN:Number(value)
 const lineName=value=>String(value??'').trim().toUpperCase().replace(/\s/g,'')
 
@@ -121,7 +122,7 @@ export function gpsSummary(M,now=Date.now()){
  const state={
   connecting:'Připojuji se k IDS JMK',connected:'Čekám na první polohy',
   offline:'Spojení s IDS JMK přerušeno',stale:'Data jsou zastaralá',
-  invalid:'Formát dat nelze přečíst',live:freshGps(M.gpsLastData,now)?'Přijímám data IDS JMK':'Data jsou zastaralá'
+  invalid:'Formát dat nelze přečíst',live:receivingGps(M,now)?'Přijímám data IDS JMK':'Data jsou zastaralá'
  }[M.gpsStatus]||'Načítám dopravu'
  const local=freshGps(M.gpsLastLocal,now)?M.gpsLocalCount||0:0
  const mode=!n?'Jízdní řád':n===total?'GPS':'GPS + jízdní řád'

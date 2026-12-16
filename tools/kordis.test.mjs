@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {connectKordis,createFeed,freshGps,gpsSummary,parseKordis} from '../src/kordis.js'
+import {connectKordis,createFeed,freshGps,gpsSummary,parseKordis,receivingGps} from '../src/kordis.js'
 import {movement,clockAt,scheduled,position,matchKordis,correctedPosition} from '../src/traffic.js'
 import {wgs,coords,distancePath,along,cityData} from '../src/geo.js'
 import {bayRoute} from '../src/square-stops.js'
@@ -31,6 +31,17 @@ test('Live KORDIS fields and vehicle types, fallback geometry and legacy archive
  assert.equal(legacy.stamp,now)
  for(const x of [null,{},report({Lng:null}),report({TimeUpdated:null}),report({Lat:95})])
   assert.equal(parseKordis(x),null)
+})
+
+test('Footer goes green on fresh regional GPS, red on expiry or disconnect',()=>{
+ const M={},feed=createFeed(M)
+ assert.equal(receivingGps(M,now),false)
+ feed.receive(report({Lat:49.2}),now)
+ assert.equal(gpsSummary(M,now).n,0)
+ assert.equal(receivingGps(M,now),true)
+ assert.equal(receivingGps(M,now+90001),false)
+ M.gpsStatus='offline'
+ assert.equal(receivingGps(M,now+10),false)
 })
 
 test('Network timestamps, local vehicles and matched services are distinct',()=>{

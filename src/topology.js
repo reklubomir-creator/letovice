@@ -1,7 +1,8 @@
-import {clamp,bounds,along,pointIn,geo} from './geo.js'
+import {clamp,bounds,along,pointIn,geo,cityData,distancePath} from './geo.js'
+import {terminalShelters} from './square-stops.js'
 import {railLift,roadId} from './bridge.js'
-const roadKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway'])
-const motorKinds=new Set(['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track'])
+const roadKinds=new Set(['busway','motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','cycleway','footway','path','pedestrian','steps','bridleway'])
+const motorKinds=new Set(['busway','motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track'])
 export const isRoad=l=>roadKinds.has(l.k)
 const isWater=l=>['river','stream','canal'].includes(l.k)
 const cell=32
@@ -50,6 +51,116 @@ export function segmentCross(a,b,c,d){
  if(t<0||t>1||f<0||f>1)return null
  return [a[0]+t*u[0],a[1]+t*u[1]]
 }
+// Move retaining walls which follow the edge of a street to the outside of
+// the rendered kerb. At paths crossing a wall, leave an opening instead.
+function wallParts(wall,find){
+ const follows=new Set([851220617,125190373,1378388148,282549733])
+ const pts=wall.pts.map(p=>{
+  const near=find(p,6)
+  for(let n=0;n<3;n++){
+   let best
+   for(const e of near){
+    if(!follows.has(e.l.id))continue
+    const {d,q}=nearest(p,e),r=e.l.w/2+1
+    if(d>.01&&d<r&&(!best||d<best.d))best={d,q,r}
+   }
+   if(!best)break
+   const {q,d,r}=best
+   p=[q[0]+(p[0]-q[0])*r/d,q[1]+(p[1]-q[1])*r/d]
+  }
+  return p
+ })
+ const parts=[]
+ let run=[]
+ const finish=()=>{if(run.length>1)parts.push(run);run=[]}
+ for(let i=1;i<pts.length;i++){
+  const [x,y]=pts[i-1],[u,v]=pts[i],dx=u-x,dy=v-y,len=Math.hypot(dx,dy)
+  if(!len)continue
+  const edges=[...find([x+dx/2,y+dy/2],len/2+7)]
+  // 0.5 m of stone, 0.15 m of edging and a margin for the sampling step.
+  const steps=Math.ceil(len/.3)
+  let start=null,last=null
+  for(let j=0;j<=steps;j++){
+   const p=j===0?pts[i-1]:j===steps?pts[i]:[x+dx*j/steps,y+dy*j/steps]
+   if(edges.some(e=>nearest(p,e).d<e.l.w/2+.82)){
+    if(last&&start!==last)run.push(last)
+    finish();start=last=null
+   }else{
+    if(!start){start=p;if(!run.length)run.push(p)}
+    last=p
+   }
+  }
+  if(last&&start!==last)run.push(last)
+ }
+ finish()
+ return parts
+}
+
+// Some source points describe a boarding location on the route. Draw the
+// physical pole at the kerb and use that same point for taps and walkers.
+function clearFurniture(data,find){
+ const radius={bus_stop:.25,post_box:.46,bench:1.13,shelter:1.65}
+ const solidFree=polygonIndex([...data.buildings,...data.zones.filter(z=>z.k==='water')])
+ const barriers=index(data.lines.filter(l=>l.k==='wall'))
+ const used=terminalShelters.flatMap(t=>t.posts.map(p=>({p,r:.24})))
+ data.props=data.props.map(prop=>{
+  const [k,x,y,...detail]=prop,r=radius[k]
+  if(!r)return prop
+  const edges=[...find([x,y],14)]
+  const open=p=>edges.every(e=>nearest(p,e).d>=e.l.w/2+r+.14)
+  const p=[x,y]
+  if(!open(p)){
+   const walls=[...barriers(p,7)]
+   search:for(let d=.25;d<=5.5;d+=.25)for(let j=0;j<24;j++){
+    const a=j*Math.PI/12,q=[x+d*Math.cos(a),y+d*Math.sin(a)]
+    if(!open(q)||!solidFree(q,r)||walls.some(e=>nearest(q,e).d<.5+r)||
+     used.some(o=>Math.hypot(q[0]-o.p[0],q[1]-o.p[1])<o.r+r+.15))continue
+    p[0]=q[0];p[1]=q[1];break search
+   }
+  }
+  used.push({p,r})
+  return [k,...p,...detail]
+ })
+}
+
+// Apply the same geometry to rendering and to the pedestrian obstacle map.
+export function prepareCity(city,sq){
+ const data=cityData(city,sq),{lines,buildings}=data
+ const find=index(lines.filter(l=>isRoad(l)||l.k==='rail'||l.k==='platform'))
+ const extra=[]
+ for(const l of lines)if(l.k==='wall'){
+  const parts=wallParts(l,find)
+  for(const [i,pts] of parts.entries()){
+   const segment={...distancePath(pts),b:bounds(pts)}
+   if(!i)Object.assign(l,segment)
+   else extra.push({...l,...segment,id:-1800000000-extra.length})
+  }
+  if(!parts.length)l.hidden=true
+ }
+ data.lines=lines.filter(l=>!l.hidden).concat(extra)
+ data.terminalShelters=terminalShelters
+ clearFurniture(data,find)
+ // Walks and tracks are stroked, so even a path ending exactly at a door
+ // has a round cap inside the building. Keep the centreline and entrances.
+ const paths=index(lines.filter(l=>['track','path','footway','cycleway','steps','pedestrian','bridleway'].includes(l.k)))
+ for(const b of buildings){
+  if(b.id===55935891||b.id===283440818)continue // School passage and covered Fortna stairs.
+  const [x,y,X,Y]=b.b
+  for(const e of paths([b.x,b.y],Math.max(X-x,Y-y)/2+3)){
+   const l=e.l,r=l.w/2+.22
+   if(l.cutouts?.includes(b))continue
+   if(Math.min(e.a[0],e.b[0])>X+r||Math.max(e.a[0],e.b[0])<x-r||
+      Math.min(e.a[1],e.b[1])>Y+r||Math.max(e.a[1],e.b[1])<y-r)continue
+   const ring=b.rings[0]
+   if(pointIn(e.a,ring)||ring.some((a,i)=>{
+    const edge={a,b:ring[(i+1)%ring.length]}
+    return nearest(a,e).d<r||nearest(e.a,edge).d<r||nearest(e.b,edge).d<r||segmentCross(a,edge.b,e.a,e.b)
+   }))(l.cutouts??=[]).push(b)
+  }
+ }
+ return data
+}
+
 export function transportDetails(lines,props=[],buildings=[],zones=[]){
  const roads=lines.filter(isRoad),water=lines.filter(isWater),motor=roads.filter(l=>motorKinds.has(l.k)&&!l.bridge&&l.id!==roadId)
  const find=index(motor),crossings=[]
@@ -173,11 +284,13 @@ export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[
  const motor=index(lines.filter(l=>motorKinds.has(l.k))),rail=index(lines.filter(l=>l.k==='rail')),water=index(lines.filter(isWater))
  const walks=index(lines.filter(l=>['footway','path','pedestrian','cycleway','steps','bridleway'].includes(l.k)))
  const solids=polygonIndex([...buildings,...zones.filter(z=>['parking','water','swimming_pool','bus_station'].includes(z.k))])
+ // Keep the gap between garage doors and the street open for vehicles.
+ const garages=polygonIndex(buildings.filter(b=>b.k==='garage'||b.k==='garages'||b.k==='carport'))
  const points=crossings.flatMap(z=>[-1,1].flatMap(sign=>{const g=gateGeometry(z,sign,1);return [g.base,g.signalBase,g.tip]}))
  const lampIndex=index(lamps.map(l=>({pts:[l.p,l.p],w:0})))
  const nearGate=(p,margin)=>points.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<margin)
  return {
-  lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.75)&&clearOfLines(p,walks,.65)&&!nearGate(p,4),
+  lamp:p=>clearOfLines(p,motor,1)&&clearOfLines(p,rail,1.5)&&clearOfLines(p,water,.8)&&solids(p,.75)&&garages(p,4)&&clearOfLines(p,walks,.65)&&!nearGate(p,4),
   tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,r+.45)&&clearOfLines(p,walks,.95)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
  }
 }

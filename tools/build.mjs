@@ -1,11 +1,21 @@
 import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 const {version}=JSON.parse(readFileSync('package.json'))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
 cpSync('src','dist',{recursive:true})
 for(const x of ['city.json','traffic.json','search.json','square.json','valley.bin','relief.bin','trees.bin']){
- const buf=readFileSync('data/'+x)
+ let buf=readFileSync('data/'+x)
+ if(x==='traffic.json'){
+  const {sha256,names,patterns,trips}=JSON.parse(readFileSync('data/timetables.json'))
+  const data=JSON.parse(buf)
+  if(sha256!==createHash('sha256').update(buf).digest('hex')||trips.length!==data.services.length)
+   throw new Error('Regenerate data/timetables.json with tools/timetables.py for this GTFS release')
+  Object.assign(data.stops,names)
+  data.timetables={patterns,trips}
+  buf=Buffer.from(JSON.stringify(data))
+ }
  writeFileSync('dist/data/'+x,buf)
  if(buf.length>50000)writeFileSync('dist/data/'+x+'.gz',gzipSync(buf,{level:9}))
 }

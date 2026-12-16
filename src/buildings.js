@@ -1,6 +1,6 @@
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
-import {UP,clamp,random,intersects,pointIn} from './geo.js'
+import {UP,RELIEF,terrainRing,clamp,random,intersects,pointIn} from './geo.js'
 import {mix} from './palette.js'
 import {garland,wreath} from './winter.js'
 import {clockHands} from './clock-time.js'
@@ -189,6 +189,21 @@ export function passageOutline(L,h,opening,s){
  const x=L*opening.t,w=Math.min(opening.width*s/2,x*.9,(L-x)*.9),z=Math.min(opening.height*s*UP,h*.8)
  return [[0,0],[x-w,0],[x-w,-z],[x+w,-z],[x+w,0],[L,0],[L,-h],[0,-h]]
 }
+// Keep floors level while the visible bottom edge follows the same terrain
+// as the pavement. Share the outline with depth testing and pointer picking.
+export function slopeOutline(a,b,base,height,H,s){
+ const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),n=Math.ceil(len/4)
+ const L=len*s,h=H*UP*s,outline=[]
+ for(let j=0;j<=n;j++){
+  const t=j/n,z=height(a[0]+dx*t,a[1]+dy*t)
+  outline.push([t*L,Math.max(-h*.85,(base-z)*RELIEF*s)])
+ }
+ return [...outline,[L,-h],[0,-h]]
+}
+function wallVertices({A,B,outline},zh){
+ const L=outline.at(-2)[0]
+ return outline.map(([x,y])=>[A[0]+(B[0]-A[0])*x/L,A[1]+(B[1]-A[1])*x/L+y,zh-y])
+}
 // Wrap the recessed shop around the short bevel between the two frontages.
 // Project the same interior through each visible face's depth mask.
 function wineArcade(a,b,f){
@@ -250,10 +265,11 @@ function facade(a,b,f){
  let {A,B,len}=f
  const dx=B[0]-A[0],dy=B[1]-A[1],L=len*s,h=H*s*UP,heavy=['school','primary','bus'].includes(kind),church=kind==='church'||kind==='chapel'
  let shaded=mix(color,P.shadow,clamp(.015+.44*(1-dx/L)+.14*a.t+(dy<0?.09:0),.04,.7))
- const fac=passageOutline(L,h,f.passage,s),slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
+ const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
- if(f.passage){c.beginPath();c.moveTo(...fac[0]);for(const p of fac.slice(1))c.lineTo(...p);c.closePath();c.clip()}
+ if(f.passage||f.sloped){a.path(fac);c.clip()}
+ if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
@@ -822,14 +838,8 @@ function chapelGable(a,b){
 }
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
- const zh=(base-329)*.68*s,wall=H*s*UP
- if(zbuf){
-  for(const f of b.faces){
-   const {A,B}=f
-   const L=f.len*s
-   f.key3d=zbuf.face(b.id,passageOutline(L,wall,f.passage,s).map(([x,y])=>[A[0]+(B[0]-A[0])*x/L,A[1]+(B[1]-A[1])*x/L+y,zh-y]))
-  }
- }
+ const zh=(base-329)*RELIEF*s,wall=H*s*UP
+ if(zbuf)for(const f of b.faces)f.key3d=zbuf.face(b.id,wallVertices(f,zh))
  if(b.profile?.flat||!b.roofData.length||s<.64){
   b.flat=rings.map(r=>r.map(([x,y])=>point(x,y,H,base)))
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
@@ -1088,9 +1098,11 @@ export function buildings(a,city){
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
+  const sloped=!spec&&id!==55935891&&s>.52
   if(s>.52){
-   poly(ground.map(([u,v])=>[u+s*H*.46,v+s*H*.25]),P.shadow+'62',P.shadow+'20',s*1.35)
-   poly(ground,P.shadow+'cf',P.shadow+'4d',s*1.25)
+   const contact=sloped?terrainRing(rings[0]).map(([u,v])=>point(u,v)):ground
+   poly(contact.map(([u,v])=>[u+s*H*.46,v+s*H*.25]),P.shadow+'4a',P.shadow+'16',s*.7)
+   poly(contact,P.shadow+'a0',P.shadow+'40',s*.42)
   }
   for(const ring of rings){
    for(let j=0;j<ring.length;j++){
@@ -1098,7 +1110,9 @@ export function buildings(a,city){
     if(B[0]-A[0]<.16)continue
     let len=Math.hypot(p[0]-q[0],p[1]-q[1])
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
-    faces.push({A,B,len,j,entry,passage:schoolPassage(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
+    const passage=schoolPassage(id,p,q)
+    const outline=sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s)
+    faces.push({A,B,len,j,entry,passage,sloped,outline,gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
@@ -1120,28 +1134,22 @@ export function buildings(a,city){
    if(!a.zbuf&&(s>=.66||spec)){
     let top=ground.map(([u,v])=>[u,v-s*UP*H])
     a.hits.push([id,top,front])
-    for(let {A,B} of faces)if(B[0]-A[0]>1)a.hits.push([id,[A,B,[B[0],B[1]-s*UP*H],[A[0],A[1]-s*UP*H]],Math.max(A[1],B[1])])
+    for(const f of faces)if(f.B[0]-f.A[0]>1)a.hits.push([id,wallVertices(f,0).map(([u,v])=>[u,v]),Math.max(f.A[1],f.B[1])])
    }
   })
  }
  a.zbuf?.finish()
  if(s<.5)return
- for(let j=0;j<3;j++){
-  const X=-215+9*j,Y=-1151+4*j
-  for(let f=0;f<=1;f++){
-   let [x,y]=point(X+f*10,Y-f*17)
-   if(!visible(x,y,s*34))continue
-   const [u,v]=point(X+f*10+4,Y-f*17-6.7)
-   add(y,()=>{
-    line([[x,y],[u,v]],P.bright,s*1.72)
-    for(let k=0;k<3;k++){
-     const [a1,b1]=xy([x,y],[u,v],k/2)
-     box(a1,b1-3*s,.19*s,3*s,P.ink)
-    }
-    line([[x,y-3*s],[u,v-3*s]],P.ink,2.2*s);line([[x,y-3.3*s],[u,v-3.3*s]],P.snow,1.9*s)
-    box(u-.8*s,v-s*3,1.64*s,s*1.42,'#3164a5')
-   })
-  }
+ for(const {posts,roof} of city.terminalShelters||[]){
+  const [x,y]=point(...posts[1])
+  if(!visible(x,y,s*14))continue
+  const base=cam.height(...posts[1])
+  add(y,()=>{
+   for(const p of posts)line([point(...p),point(...p,3.4,base)],P.ink,.19*s)
+   const top=roof.map(p=>point(...p,3.6,base))
+   poly(top.map(([u,v])=>[u,v+.25*s]),P.ink)
+   poly(top,P.snow,P.stone,.1*s)
+  })
  }
 }
 
