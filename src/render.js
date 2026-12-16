@@ -1,3 +1,5 @@
+import {applyStreetObjects} from './osm-street-objects.js'
+import {parkedVehicles} from './vehicle-life.js'
 import {depthTiles} from './depth.js'
 import {alignment,fitRails} from './rail.js'
 import {prepareCity,transportDetails,furnitureClearance} from './topology.js'
@@ -19,6 +21,8 @@ export function init({city,sq,reg,local,forest,buildingAttributes}){
   b.osm=mappedAttributes(source,entry)
  }
  data.transport=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ applyStreetObjects(data,buildingAttributes?.streetObjects)
+ if(buildingAttributes?.streetObjects?.spaces?.length)data.parkingMarkings=parkedVehicles(data).filter(p=>p.mappedRing).map(p=>p.mappedRing)
  data.furnitureClearance=furnitureClearance(data.lines,data.transport.crossings,data.buildings,data.zones,[...data.transport.lamps,...[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].map(p=>({p}))])
  fitRails(data.lines,data.tracks.map(track=>alignment(track,height)))
  return {data,futureData:withFuture(data),trees,height}
