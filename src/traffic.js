@@ -11,6 +11,7 @@ import {along,coords,distancePath,clamp,random} from './geo.js'
 import {passengerStops,delayReport} from './timetable.js'
 import {connectKordis} from './kordis.js'
 import {updateGpsMotion,playbackLag} from './gps-motion.js'
+import {observeQueue,stepQueue,queueSpeedCap} from './gps-queue.js'
 import {schoolDay} from './school-calendar.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
@@ -118,6 +119,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
+ const queues=new Map()
  const runKey=run=>tripIds.get(run.trip)+':'+run.serviceDay
  const reverseOf=run=>data.paths[run.trip[4]][1]<0
  const preferredOf=run=>reverseOf(run)?0:1
@@ -211,6 +213,12 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    for(const k of gpsMotion.keys())if(!active.has(k))gpsMotion.delete(k)
    for(const run of live){
     const fix=fixes.get(run.trip),k=runKey(run),old=gpsMotion.get(k)
+    if(!run.train&&(fix||queues.has(k))){
+     const route=routeFor(run),entry=queues.get(k)||{cars:[],base:0}
+     entry.observation=observeQueue(entry.observation,fix?{id:fix.f.id,stamp:fix.f.stamp,at:fix.at}:null,route.trip[7].map(m=>m[3]),route.path.len,now)
+     entry.path=route.path;entry.key=route.key;entry.stops=route.trip[7].map(m=>m[3])
+     queues.set(k,entry)
+    }
     if(!fix&&!old)continue
     if(fix)run.empty=false
     const route=routeFor(run)
@@ -233,6 +241,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
      }
     }
    }
+   for(const [k,q] of queues)if(!active.has(k)){if(q.observation)q.observation.active=false;if(!q.cars.some(Boolean))queues.delete(k)}
    const hour=Math.floor(sec/3600)
    if(key!==day*24+hour){
     key=day*24+hour;cars=[]
@@ -243,7 +252,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   M.vehicleHits=[];M.live=[]
   const time=Math.floor(sec)+now%1000/1000,absolute=day*86400+time
   const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
-  if(dt>15){states.clear();trainStates.clear();pendingRoad.clear()}
+  if(dt>15){states.clear();trainStates.clear();pendingRoad.clear();for(const q of queues.values())q.cars=[]}
   previousFrame=now
   const step=dt>15?0:dt,crossings=M.data.transport?.crossings||[]
   const draws=[]
@@ -368,6 +377,21 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     queue(center,()=>vehicle(M,track,d,1,1,true,j===0,false,run,false,{tail:j===count-1}))
    }
   }
+  // Slow only the simulated traffic in the same lane, never another GPS bus.
+  const zones=[]
+  for(const [k,q] of queues){
+   const bus=states.get('bus:'+k)
+   q.active=!!(bus&&q.observation?.active&&!q.stops.some(d=>Math.abs(d-bus.d)<48))
+   if(bus)q.base=bus.d
+   if(!q.active)continue
+   const speed=q.observation.speed,points=[]
+   for(let d=q.base+24;d<=Math.min(q.path.len,q.base+80);d+=8)points.push(roadPose(q.path,d,2.13))
+   zones.push({bus:roadPose(q.path,q.base,5.2),speed,points})
+  }
+  for(const v of items)if(zones.length&&!v.gps&&!v.bus&&String(v.id).startsWith('car:')){
+   const p=roadPose(v.l,v.state.d,v.half,v.width)
+   for(const zone of zones)v.maxSpeed=Math.min(v.maxSpeed,queueSpeedCap(p,zone))
+  }
   const released=step>0?advanceRoad(items,closed,step,walkers):new Set()
   for(const v of items)if(released.has(v.id)){
    states.delete(v.id);pendingRoad.delete(v.id)
@@ -375,6 +399,30 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    else retiredRoad.add(v.id)
   }
   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
+  // Illustrative extra vehicles occupy only free space. They never enter the
+  // collision solver, so a guessed queue cannot hold back a real GPS vehicle.
+  if(queues.size){
+   const occupied=roadIndex()
+   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len)occupied.put(v.id,roadPose(v.l,v.state.d,v.half,v.width))
+   for(const w of walkers)occupied.put(w,walkerBox(w.p,w.r))
+   for(const [k,q] of queues){
+    const bus=states.get('bus:'+k)
+    if(bus)q.base=bus.d
+    q.cars=stepQueue(q.cars,q.active,q.base,q.observation?.speed||0,q.path.len,step)
+    if(!q.active&&!q.cars.some(Boolean)){queues.delete(k);continue}
+    const barriers=gates.get(q.key)||[]
+    for(const [i,car] of q.cars.entries()){
+     if(!car)continue
+     const d=car.d,p=roadPose(q.path,d,2.13),id='estimated-queue:'+k+':'+i
+     if(barriers.some(g=>closed.has(g.k)&&g.gate>=q.base-3&&g.gate<=d+4))continue
+     if(!occupied.free(p,id))continue
+     occupied.put(id,p)
+     const [x,y]=M.screen(p.x,p.y)
+     if(x<-40||x>M.w+40||y<-40||y>M.h+40)continue
+     queue([p.x,p.y],()=>{M.c.save();M.c.globalAlpha=car.alpha;vehicle(M,q.path,d,1,13+i*7,false,false,false,null,false,{now,speed:car.speed});M.c.restore()})
+    }
+   }
+  }
   if(M.z>1)for(const [k,z] of crossings.entries()){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
