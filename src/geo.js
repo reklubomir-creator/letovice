@@ -220,13 +220,21 @@ export function alignSidewalks(lines){
 // The endpoints match existing street graph nodes. No general traffic is generated here.
 // Follow the facade-side edge of the square and curve into the existing bridge approach.
 // Both terminal coordinates are actual shared road nodes; do not move the existing roads.
-export const squareAccessPoints=[[44.6,18.3],[40,18.4],[32,17.6],[12,15.1],[-8,12.5],[-28,10],[-45,7.8],[-53,6.8],[-57,5.6],[-59.4,3.2],[-60.6,-.3],[-60.9,-5],[-60.8,-15],[-60.6,-26.2]]
+// The facade-side corridor reaches the existing small-bridge approach. A separate
+// transverse access joins road 365 before the river, not at the road bridge.
+// Approximate alignment from the supplied Mapy.com reference, in local metres.
+const squareRoadStart=[-60.6,-26.2],squareRoadEnd=[40,-13.3]
+const squareJunctionX=-46.5
+export const squareRoadJunction=[squareJunctionX,squareRoadStart[1]+(squareJunctionX-squareRoadStart[0])/(squareRoadEnd[0]-squareRoadStart[0])*(squareRoadEnd[1]-squareRoadStart[1])]
+export const squareAccessPoints=[[44.6,18.3],[40,17.9],[32,17.2],[12,14.7],[-8,12.1],[-28,9.7],[-40,8.2],[-49,7.2],[-53.2,6.6]]
+export const squareCrossAccess=[[-49,7.2],[-49.2,3],[-48.5,-5],[-47.5,-15],squareRoadJunction]
+export const squareAccessPaths=[squareAccessPoints,squareCrossAccess]
 export const squareAccessWidth=4.4
 export function squareAccessGap(p){
- return Math.min(...squareAccessPoints.slice(1).map((b,i)=>{
-  const a=squareAccessPoints[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1)
+ return Math.min(...squareAccessPaths.flatMap(path=>path.slice(1).map((b,i)=>{
+  const a=path[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1)
   return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
- }))
+ })))
 }
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
@@ -272,6 +280,8 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
+  // Insert a graph node without changing the existing main-road alignment.
+  if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
   const detail=city.details?.[id]
   // Úvoz: bow the track around the west face of house 260571503.
   if(id===871719196&&k==='track')pts.splice(2,0,[3052.1,-918],[3052.8,-892])
@@ -381,7 +391,7 @@ export function cityData(city,sq){
  // Keep furnishings out of the designated service corridor.
  square.trees=(square.trees||[]).filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
  square.benches=(square.benches||[]).filter(p=>squareAccessGap([p[0]+.9,p[1]+.1])>squareAccessWidth/2+1.3)
- lines.push({id:-180011,k:'service',name:'',bridge:0,w:squareAccessWidth,detail:['1','paving_stones'],policeOnly:true,b:bounds(squareAccessPoints),...distancePath(squareAccessPoints)})
+ for(const [i,path] of squareAccessPaths.entries())lines.push({id:-180011-i,k:'service',name:'',bridge:0,w:squareAccessWidth,detail:['1','paving_stones'],policeOnly:true,b:bounds(path),...distancePath(path)})
  if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
  // The source has a crossing for each direction at the same node.
  const props=(city.props||[]).filter(([k,x,y,angle])=>
