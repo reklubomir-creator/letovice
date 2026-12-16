@@ -1,3 +1,4 @@
+import {compactPlaces} from './osm-places-data.mjs'
 import {compactStreetObjects} from './osm-street-objects.mjs'
 import {compactTransport} from './osm-transport-data.mjs'
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
@@ -44,12 +45,13 @@ export async function buildAttributes(){
   result={...compactBuildings(raw.objects,'local'),
    provider:raw.provider||'Lokální výřez OSM',datasetTime:raw.timestamp||null,
    checkedAt:raw.checkedAt||null,counts:raw.counts||{},
-   railElements:compactRailSignals(raw.objects),transport:compactTransport(raw.objects),streetObjects:compactStreetObjects(raw.objects)}
+   railElements:compactRailSignals(raw.objects),transport:compactTransport(raw.objects),streetObjects:compactStreetObjects(raw.objects),places:compactPlaces(raw.objects)}
  }
  const json=JSON.stringify(result)
  writeFileSync('dist/data/building-attributes.json',json)
  writeFileSync('dist/data/building-attributes.json.gz',gzipSync(json))
  console.log('OSM building attributes:',result.source,Object.keys(result.buildings).length,'rail elements:',result.railElements?.length||0,'provider:',result.provider||'none','dataset:',result.datasetTime||'unknown')
  if(result.streetObjects)console.log('OSM street objects:',Object.keys(result.streetObjects.parking).length,'parking areas,',result.streetObjects.spaces.length,'spaces,',result.streetObjects.furniture.length,'furniture points')
+ if(result.places)console.log('OSM named places:',result.places.length,'with hours:',result.places.filter(p=>p.tags.opening_hours).length,'with website:',result.places.filter(p=>p.tags.website||p.tags['contact:website']).length)
  return result
 }
