@@ -1,3 +1,7 @@
+## 1.8.2 — Setkání zastupitelů s chodci
+
+- Fiktivní skupina vedení města se při procházce občas zastaví u náhodného dospělého chodce. Postavy se obracejí k sobě, gestikulují a po 5–10 sekundách pokračují. Přestávky mezi setkáními, kontrola odstupů a přednost průjezdu zůstávají zachovány. Nejde o skutečné rozhovory ani polohu osob.
+
 ## 1.8.1 — Dlážděný průjezd náměstím a procházka zastupitelů
 
 - Orientační obslužný koridor před radnicí a podél břehu podle dodané mapy. Policejní simulace používá tento koridor místo volného přejezdu náměstím; běžné simulované trasy se nemění. Překážky v koridoru odstraněny. Trojice vedení města se pohybuje po kontrolované pěší trase s přestávkami, výhradně jako fiktivní animace.
