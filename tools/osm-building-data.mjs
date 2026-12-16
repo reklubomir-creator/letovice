@@ -1,3 +1,4 @@
+import {compactTransport} from './osm-transport-data.mjs'
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 const tags=['height','building:levels','roof:shape','roof:height','roof:orientation','roof:direction']
@@ -42,7 +43,7 @@ export async function buildAttributes(){
   result={...compactBuildings(raw.objects,'local'),
    provider:raw.provider||'Lokální výřez OSM',datasetTime:raw.timestamp||null,
    checkedAt:raw.checkedAt||null,counts:raw.counts||{},
-   railElements:compactRailSignals(raw.objects)}
+   railElements:compactRailSignals(raw.objects),transport:compactTransport(raw.objects)}
  }
  const json=JSON.stringify(result)
  writeFileSync('dist/data/building-attributes.json',json)
