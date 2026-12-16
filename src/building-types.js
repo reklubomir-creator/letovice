@@ -8,6 +8,7 @@ export const estateLevels=new Map([[55935885,4],[55935889,4],[55935892,4],[28254
 const lowApartments=new Map([[113989062,3],[113988491,2],[113990270,2]])
 // Untagged, address-free narrow footprints adjacent to matching garage bays or in a matching row.
 export const inferredGarages=new Set([113989708,113990047,218660905,218660906,218660907,218660910,218660912,282549755,1084272377,1243669433])
+export const manualBuildingProfile=id=>blocks.has(id)||estateLevels.has(id)||lowApartments.has(id)||inferredGarages.has(id)||[113988580,283440818,1193193125,640382215,273805369].includes(id)
 const blockColors=['#d0cdc3','#d8cdbb','#d4d8d0','#ded5c7','#c7ccd1'], garageColors=['#b5b0a7','#c7b9a3','#aeb6b7','#c9c5b9','#b7a99a']
 export function buildingProfile(b){
  const {id,k,l,roof}=b
@@ -64,5 +65,5 @@ export function prepareBuildingTypes(data){
 
 // Empty geometry is the renderer's explicit horizontal roof representation.
 export function roofGeometry(b,profile=buildingProfile(b)){
- return profile?.flat?[]:b.roof
+ return b.osm?.mesh??(profile?.flat?[]:b.roof)
 }
