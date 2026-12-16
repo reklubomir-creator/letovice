@@ -1,3 +1,7 @@
+## 1.8.4 — Oprava skutečného vedení komunikace na náměstí
+
+- Podél radnice vede dlážděný koridor k přístupu na malý most; samostatná příčná odbočka se napojuje na silnici 365 ještě před mostem. Stávající silniční geometrie a mosty zachovány. Dlažba, policejní trasy a kontrola překážek vycházejí ze stejných dat. Poloha je orientační podle dodaného snímku Mapy.com.
+
 ## 1.8.3 — Napojení dlážděné cesty na náměstí
 
 - Zjemněno zakřivení obslužné cesty u břehu. Oba konce zůstávají na původních silničních uzlech. Dlažba vykreslovaná nad náměstím je omezena na jeho půdorys, mimo něj napojení a most vykresluje původní silniční vrstva. Geometrie cesty zůstává orientační.
