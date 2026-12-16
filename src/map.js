@@ -292,7 +292,7 @@ export function createMap(raw,config,ready,fail){
  }
  let seconds=0,lastDraw=0,lastPreview=null,clockMinuteSeen=Math.floor(Date.now()/60000)
  let effectCost=0,drawInterval=1000/60,frameSpacing=0,previewCost=0
- M.performanceStats=()=>({renderMs:M.renderMs??null,animationMs:Math.round(effectCost*10)/10,fps:config.motion&&frameSpacing>0?Math.round(1000/frameSpacing):null,targetFps:Math.round(1000/drawInterval)})
+ M.performanceStats=()=>({renderMs:M.renderMs??null,renderPixels:M.renderPixels??null,animationMs:Math.round(effectCost*10)/10,fps:config.motion&&frameSpacing>0?Math.round(1000/frameSpacing):null,targetFps:Math.round(1000/drawInterval),...M.animationStats})
  document.addEventListener('visibilitychange',()=>{lastDraw=0;frameSpacing=0;dirty=true})
  function loop(now){
   frame=requestAnimationFrame(loop)
