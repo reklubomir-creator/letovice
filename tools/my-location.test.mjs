@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {wgs,camera} from '../src/geo.js'
-import {locationFix,locationWatch,bindMyLocation} from '../src/my-location.js'
+import {locationFix,locationWatch,bindMyLocation,movementMode} from '../src/my-location.js'
 const position=(x,y,accuracy=6.2)=>{
  const [longitude,latitude]=wgs([x,y])
  return {coords:{longitude,latitude,accuracy}}
@@ -34,4 +34,13 @@ test('Geolocation is opt-in, high accuracy and stoppable; late callbacks are ign
 test('Unsupported geolocation does not create an active watch',()=>{
  const states=[];const w=locationWatch(undefined,()=>{},s=>states.push(s))
  w.start();assert.equal(w.active,false);assert.deepEqual(states,['unsupported'])
+})
+
+test('GPS movement estimate preserves vehicle at stops and ignores poor fixes',()=>{
+ const f={accuracy:5,speed:9,xy:[0,0],time:1000}
+ assert.equal(movementMode('walk',f,null),'vehicle')
+ assert.equal(movementMode('vehicle',{...f,speed:0},null),'vehicle')
+ assert.equal(movementMode('walk',{...f,speed:4},null),'bike')
+ assert.equal(movementMode('vehicle',{...f,speed:1},null),'walk')
+ assert.equal(movementMode('walk',{...f,accuracy:80},null),'walk')
 })
