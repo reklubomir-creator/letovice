@@ -10,9 +10,10 @@ src="""
 import {readFileSync as read} from 'node:fs'
 import {prepareCity,transportDetails} from './src/topology.js'
 const json=n=>JSON.parse(read('data/'+n+'.json'))
-const d=prepareCity(json('city'),json('square'))
+const attrs=JSON.parse(read('dist/data/building-attributes.json'))
+const d=prepareCity(json('city'),json('square'),attrs.transport?.levels)
 const {crossings}=transportDetails(d.lines,d.props,d.buildings,d.zones)
-console.log(JSON.stringify({crossings,lines:d.lines.map(({id,k,pts,bridge,w})=>({id,k,pts,bridge,w})),buildings:d.buildings.map(({id,rings})=>({id,rings}))}))
+console.log(JSON.stringify({crossings,lines:d.lines.filter(l=>!l.hidden).map(({id,k,pts,bridge,w})=>({id,k,pts,bridge,w})),buildings:d.buildings.map(({id,rings})=>({id,rings}))}))
 """
 def audit():
  d=json.loads(subprocess.check_output(['node','--input-type=module','-e',src],cwd=root))
