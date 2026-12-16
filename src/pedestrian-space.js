@@ -53,7 +53,7 @@ export function pedestrianClearance(data){
   const a=l.pts[i-1],b=l.pts[i],n=Math.max(1,Math.ceil(distance(a,b)/.45))
   for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
  }
- for(const [k,x,y] of data.props||[])if(k!=='crossing')circle([x,y],k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45,k)
+ for(const [k,x,y] of data.props||[])if(k!=='crossing'){const shape={bicycle_parking:[.95,.85,.95],waste_basket:[.4,1,.4],fire_hydrant:[.35,.85,.35]}[k];circle([x,y],...(shape||[k==='shelter'?1.65:k==='bench'?1.2:.35,k==='shelter'?2.6:k==='bench'?.8:2.8,k==='shelter'?1.5:k==='bench'?1.2:.45]),k)}
  for(const shelter of data.terminalShelters||[])for(const p of shelter.posts)circle(p,.28,3,.18,'post')
  for(const {p,h} of data.transport?.lamps||[])circle(p,.65,h,.65,'lamp')
  const sq=data.square||{}
