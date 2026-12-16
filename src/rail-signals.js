@@ -58,9 +58,9 @@ export function signalAspect(s,trains){
  return caution&&s.yellow?'yellow':'green'
 }
 export function loadRailSignals(tracks,update){
- const set=(elements,source)=>update(parseSignals(elements,tracks),source)
+ const set=(elements,source,meta={})=>update(parseSignals(elements,tracks),source,meta)
  let cached
- try{cached=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(cached?.elements)){set(cached.elements,'cache');if(Date.now()-cached.time<7*day)return}}catch{}
+ try{cached=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(cached?.elements)){set(cached.elements,'cache',{provider:cached.provider,checkedAt:cached.time,datasetTime:cached.datasetTime});if(Date.now()-cached.time<7*day)return}}catch{}
  const points=tracks.flatMap(t=>t.pts.map(wgs))
  if(!points.length){update([],'unavailable');return}
  const lons=points.map(p=>p[0]),lats=points.map(p=>p[1])
@@ -73,8 +73,9 @@ export function loadRailSignals(tracks,update){
     let data
     try{const r=await fetch(url+'?data='+encodeURIComponent(query),{signal:controller.signal});if(!r.ok)throw Error(r.status);data=await r.json()}finally{clearTimeout(timer)}
     if(!Array.isArray(data.elements)||data.remark)continue
-    set(data.elements,'osm')
-    try{localStorage.setItem(key,JSON.stringify({time:Date.now(),elements:data.elements}))}catch{}
+    const meta={provider:url,checkedAt:Date.now(),datasetTime:data.osm3s?.timestamp_osm_base||null}
+    set(data.elements,'osm',meta)
+    try{localStorage.setItem(key,JSON.stringify({time:meta.checkedAt,provider:url,datasetTime:meta.datasetTime,elements:data.elements}))}catch{}
     return
    }catch{}
   }
