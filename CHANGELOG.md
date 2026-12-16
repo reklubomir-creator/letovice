@@ -1,5 +1,12 @@
 # Historie Vánočních Letovic
 
+## 1.7.70 · 16. 12. 2026
+
+- GPS pohyb vlaků a autobusů používá přibližně 8sekundový odstup, rychlost ze dvou po sobě jdoucích měření a plynulé vyrovnání nové predikce.
+- Při každém GPS hlášení se již nemažou stavy vozidel. Zachována jsou omezení kolizí a simulace přejezdů.
+- Po vypršení GPS se zobrazení plynule vrací k jízdnímu řádu; údaj o skutečném zpoždění zůstává nezávislý na animaci.
+- Přidány testy průběžných měření, zastavení, korekcí a výpadku GPS.
+
 ## 1.7.69 · 16. 12. 2026
 
 - Kompas odstraněn z rozhraní včetně jeho závislostí ve vykreslování. Otáčení gesty, nastavením a ovládáním na počítači zůstává.

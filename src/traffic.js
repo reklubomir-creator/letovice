@@ -10,6 +10,7 @@ import {emergencyTrips} from './vehicle-life.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 import {passengerStops,delayReport} from './timetable.js'
 import {connectKordis} from './kordis.js'
+import {updateGpsMotion,playbackLag} from './gps-motion.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
  const [date,t]=prague.format(ms).split(' ')
@@ -90,7 +91,7 @@ export function matchKordis(runs,fixes,routeFor,now){
     if(angle>100)continue
     const at=path.d[i-1]+t*(path.d[i]-path.d[i-1])
     const score=dist+angle*.2+Math.abs(at-expected)*.025+stopPenalty
-    if(!best||score<best.score)best={run,f,score,offset:at-expected,late}
+    if(!best||score<best.score)best={run,f,score,at,offset:at-expected,late}
    }
    if(best)candidates.push(best)
   }
@@ -115,7 +116,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  let fixes=new Map()
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
- const trainStates=new Map(),pendingRoad=new Map()
+ const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map()
  const runKey=run=>tripIds.get(run.trip)+':'+run.serviceDay
  const reverseOf=run=>data.paths[run.trip[4]][1]<0
  const preferredOf=run=>reverseOf(run)?0:1
@@ -130,8 +131,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  }
  function targetFor(run,lane){
   const base=trainPath(run.trip[4]),track=trainPath(run.trip[4],lane)
-  const fix=fixes.get(run.trip)
-  return time=>correctedPosition(run,base.len,time,fix)*track.len/base.len
+  const model=gpsMotion.get(runKey(run))
+  return time=>(model?model.target(time):position({...run,t:time},base.len))*track.len/base.len
  }
  const matchLane=laneMatcher(M.data?.lines)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
@@ -165,12 +166,12 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  function windowsFor(run,crossings,lane){
   let cache=crossingWindows.get(run.trip)
   if(!cache){cache=new Map();crossingWindows.set(run.trip,cache)}
-  const fix=fixes.get(run.trip)
-  if(cache.has(lane)&&cache.get(lane).report===fix?.f)return cache.get(lane).windows
+  const fix=fixes.get(run.trip),model=gpsMotion.get(runKey(run))
+  if(cache.has(lane)&&cache.get(lane).report===model)return cache.get(lane).windows
   const track=trainPath(run.trip[4],lane),count=countOf(run)
   if(!crossingRanges.has(track))crossingRanges.set(track,crossings.map(z=>crossingTrackRange(z,track)))
-  const windows=crossingRanges.get(track).map(range=>crossingTrainWindow(range,count,targetFor(run,lane),run.enter,run.exit+(fix?.late??0)))
-  cache.set(lane,{windows,report:fix?.f});return windows
+  const windows=crossingRanges.get(track).map(range=>crossingTrainWindow(range,count,targetFor(run,lane),run.enter,run.exit+(fix?.late??0)+(model?playbackLag+90:0)))
+  cache.set(lane,{windows,report:model});return windows
  }
  function hourly(d,h){
   const r=random((d*24+h)*13179)
@@ -202,23 +203,31 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    stamp=Math.floor(now/1000);[day,sec]=clockAt(now)
    live=scheduled(data,day,sec,0,1800,1800)
    signalRuns=scheduled(data,day,sec,20,0,20).filter(r=>r.train)
-   const previous=fixes
    fixes=matchKordis(live,gps(now),routeFor,now)
-   for(const [trip,fix] of fixes){
-    fix.run.empty=false
-    if(previous.get(trip)?.f===fix.f)continue
-    // Re-enter through the normal occupancy check if the simulation was
-    // far ahead of a delayed vehicle. Vehicles must not drive backwards.
-    const {run}=fix,route=routeFor(run)
-    const at=correctedPosition({...run,trip:route.trip},route.path.len,run.t,fix)
-    const key=runKey(run),busKey='bus:'+key
-    if(run.train){
-     const state=trainStates.get(key)
-     if(state&&(state.done||Math.abs(state.at-at)>150))trainStates.delete(key)
-    }else{
-     const state=states.get(busKey)
-     if(state&&Math.abs(state.d-at)>80)states.delete(busKey)
-     pendingRoad.delete(busKey)
+   const active=new Set(live.map(runKey))
+   for(const k of gpsMotion.keys())if(!active.has(k))gpsMotion.delete(k)
+   for(const run of live){
+    const fix=fixes.get(run.trip),k=runKey(run),old=gpsMotion.get(k)
+    if(!fix&&!old)continue
+    if(fix)run.empty=false
+    const route=routeFor(run)
+    // Align timetable fallback to the reported passenger delay while a fix
+    // exists. Without one, transition smoothly back to the published plan.
+    const schedule=t=>position({...run,trip:route.trip,t:t-(fix?.late??0)},route.path.len)
+    const model=updateGpsMotion(old,run,fix,now,schedule,run.train?45:18)
+    if(model===old)continue
+    gpsMotion.set(k,model)
+    if(fix&&!old){
+     // First acquisition only: a service may have been far from the plan.
+     const at=model.target(run.t),busKey='bus:'+k
+     if(run.train){
+      const state=trainStates.get(k)
+      if(state&&(state.done||Math.abs(state.at-at)>150))trainStates.delete(k)
+     }else{
+      const state=states.get(busKey)
+      if(state&&Math.abs(state.d-at)>80)states.delete(busKey)
+      pendingRoad.delete(busKey)
+     }
     }
    }
    const hour=Math.floor(sec/3600)
@@ -246,6 +255,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const run=trainRuns.find(r=>runKey(r)===s.key)
    if(!run)continue
    const track=trainPath(run.trip[4],s.track)
+   if(gpsMotion.has(s.key))s.time=Math.floor(run.t)+now%1000/1000-step
    advanceTrain(s,[...trainStates.values()].filter(o=>o!==s&&!o.done),targetFor(run,s.track),step,track.len)
    if(s.at>track.len+trainLength(s.count))s.done=true
   }
@@ -311,8 +321,10 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    run.t=Math.floor(run.t)+now%1000/1000
    if(!run.train){
     const {path:l,trip,key}=routeFor(run)
-    const fix=fixes.get(run.trip),adjusted={...run,trip}
-    enqueue('bus:'+runKey(run),key,l,t=>correctedPosition(adjusted,l.len,t,fix),run.t,5.2,18,(d,st)=>{
+    const fix=fixes.get(run.trip),adjusted={...run,trip},k='bus:'+runKey(run),model=gpsMotion.get(runKey(run))
+    const state=states.get(k)
+    if(model){if(state)state.time=run.t-step;else pendingRoad.delete(k)}
+    enqueue(k,key,l,model?model.target:t=>position({...adjusted,t},l.len),run.t,5.2,18,(d,st)=>{
      run.xy=along(l,d);run.gpsFix=fix?.f||null;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time-(fix?.late??0));M.live.push(run)
      vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18})
     })

@@ -295,7 +295,7 @@ function bind(M){
   for(const v of live)runButton(body,v,(v.train?'Vlak ':'Bus ')+v.line+' → '+v.dest)
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)runButton(body,v,hm(v.start)+' · '+v.line+' → '+v.dest)
-  element('small',body,'GPS upravuje pohyb po trase. Mezi hlášeními je poloha odhadnutá. Po 90 sekundách bez nové polohy se spoj řídí jízdním řádem.')
+  element('small',body,'GPS pohyb je vyhlazen s přibližně 8sekundovým odstupem. Mezi hlášeními využívá odhad rychlosti podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.')
  }
  function connections(){
   open('connections','Vlaky a autobusy','IDS JMK · GPS a jízdní řády')
@@ -370,6 +370,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('GPS pohyb autobusů a vlaků je plynule vyrovnáván s osmivteřinovým odstupem. Nová měření již běžně nepřemisťují vozidla skokem; zpoždění spoje je nadále převzaté přímo z hlášení IDS JMK.')
   para('Kompas byl odstraněn a vlastní poloha má už jen ikonu. Otáčení zůstává dostupné gesty a v nastavení.')
   para('V nastavení lze přesunout ovládání vlevo nebo vpravo a zvolit světlý, tmavý či systémový vzhled. Volby se ukládají do prohlížeče; denní doba města zůstává samostatná.')
   para('Ikona vlastní polohy zobrazí po povolení přístupu modrého panáčka na tvé skutečné poloze a průběžně ji aktualizuje. Dalším klepnutím sledování vypneš. Souřadnice se z této funkce nikam neodesílají ani neukládají. Přesnost závisí na zařízení; při sdílení mapového odkazu se sdílí zobrazené místo.')
