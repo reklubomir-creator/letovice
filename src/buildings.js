@@ -1,3 +1,4 @@
+import {drawCeramicChimney} from './ceramic-chimney.js'
 import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
@@ -1160,6 +1161,7 @@ export function buildings(a,city){
   a.ellipse(cx,cy-H,1.6*s,.63*s,P.ink);a.spark(cx+1.8*s,cy-H-s,.47*s,'#fe4934')
   a.hits.push([11540140264,[[cx-3*s,cy],[cx-3*s,cy-H],[cx+3*s,cy-H],[cx+3*s,cy]],cy])
  })
+ drawCeramicChimney(a)
  function* parts(){
   for(const b of city.buildings){
    if(b.id!==113989789){yield b;continue}
