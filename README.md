@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.7.93
+Verze 1.7.94
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Volitelná návěstidla se načítají přes Overpass. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Poloha návštěvníka se nezjišťuje.
 
@@ -74,6 +74,12 @@ python3 tools/osm_attributes.py
 Výstup `data/osm-attributes.json` (schéma 1, ODbL 1.0) obsahuje mapy objektů `objects.node`, `objects.way`, `objects.relation` podle původních OSM ID. Uzly mají WGS84 souřadnice v pořadí [lon,lat], cesty seznam ID uzlů, relace členy [typ,ID,role]. Atributy jsou převzaté jako text bez odvozování chybějících hodnot. Počty podle kategorií se vypisují při importu; jeden objekt může patřit do několika kategorií. Členové mimo výřez mohou zůstat jen jako reference. Pro plošné relace je zachováno jejich vlastní ID a vazba na členské cesty.
 
 Soubor se přidá do sestavení a archivu, pokud existuje. Absence lokálního výřezu není důvodem k vytvoření prázdné náhrady. Aktuální pokrytí atributů v Letovicích není zatím ověřeno; verze 1.7.93 nemění vykreslování ani dopravní logiku. Ruční korekce v existujících datech a kódu jsou nedotčeny. V dalších verzích mají mít přednost před novou importovanou vrstvou. Z importu se vylučují účtová metadata, telefonní čísla, e-maily a poznámky.
+
+## Využití atributů budov (1.7.94)
+
+Sestavení vytvoří kompaktní `dist/data/building-attributes.json` z lokálního rozšířeného výřezu. Pokud chybí, GitHub Actions se pokusí načíst omezený výběr stavebních atributů a vstupů přes Overpass (časově omezený požadavek). Neúspěch neblokuje nasazení; panel O mapě ukazuje zdroj a počet záznamů. Místní sestavení bez výřezu nevyžaduje síť.
+
+Ruční modely a korekce mají přednost. Podporovány jsou ploché střechy, sedlové střechy na pravoúhlém půdorysu bez libovolného směru hřebene a valbové střechy s dostupnou původní sítí. Ostatní tvary se automaticky nepřestavují. Poloha dveří se promítá pouze na stěnu odpovídajícího půdorysu. Nejde o zaměření ani změnu pěší navigace.
 
 ## Volitelná aktualizace geodat
 
