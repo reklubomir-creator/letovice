@@ -49,7 +49,7 @@ function bind(M){
  }
 
  animate(M)
- const index=makeSearch(M.data,M.index),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
+ const index=makeSearch(M.data,M.index,M.osmPlaces),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  let vehicleSource=null
  const panelHistory=[]
@@ -438,6 +438,10 @@ function bind(M){
   if(b.provider)element('small',body,'Zdroj: '+b.provider)
   element('small',body,'Stažení zdrojového výřezu: '+date(b.checkedAt))
   element('small',body,'Datum databáze OSM: '+date(b.datasetTime))
+  const businesses=index.catalog.counts
+  element('h3',body,'Interaktivní místa a provozovny')
+  element('p',body,businesses.records+' zdrojových záznamů · '+businesses.shown+' míst v katalogu · '+businesses.hours+' s otevírací dobou · '+businesses.websites+' s webem')
+  element('small',body,'Údaje z výřezu OSM, nikoli živé ověření provozu.')
   const traffic=M.osmTrafficInfo
   if(traffic){
    element('h3',body,'Dopravní pravidla OSM')
@@ -469,6 +473,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Vyhledávání a detail provozoven z OSM: názvy, kategorie, dostupné otevírací doby a bezpečné odkazy na web. Ve společné budově lze vybrat konkrétní provozovnu.')
   para('U radnice jsou pěší koridory volné a plánování tras zohledňuje skupinku. Vlastní modely vozidel mají výraznější stínování a detaily inspirované OpenTTD.')
   para('Parkování: mapovaná orientace a jednotlivá stání, pokud projdou kontrolou průjezdu; koše, hydranty a stojany na kola z OSM. Ruční parkoviště mají přednost.')
   para('U radnice je stylizovaná trojice vedení města podle referenční fotografie. Jde o fiktivní scénku bez vazby na skutečnou přítomnost osob. Opraven také regresní test dopravní logiky pro trasy bez doplňkových atributů OSM.')
@@ -514,7 +519,7 @@ function bind(M){
  }
  function link(){
   const [lon,lat]=wgs(clicked?[clicked.x,clicked.y]:M.world())
-  const target=clicked?.kind==='future'?'&projekt='+clicked.id:clicked?.id?'&misto='+clicked.id:clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
+  const target=clicked?.kind==='future'?'&projekt='+clicked.id:clicked?.id?'&misto='+encodeURIComponent(clicked.id):clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
   return location.origin+location.pathname+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
  }
  async function share(){
@@ -534,6 +539,25 @@ function bind(M){
   open('place',p.name,p.sub)
   clicked=p
   if(p.text)para(p.text)
+  if(p.related)for(const item of p.related){
+   const b=element('button',panel,null,'row poi-row');b.type='button'
+   const title=element('span',b,item.name);element('small',title,item.osm?.label||item.sub)
+   b.onclick=()=>navigate(()=>info(item,true))
+  }
+  if(p.osm){
+   const o=p.osm
+   element('h3',panel,o.label)
+   if(o.address)para('Adresa: '+o.address)
+   if(o.brand&&o.brand!==p.name)small('Značka: '+o.brand)
+   if(o.operator&&o.operator!==p.name)small('Provozovatel: '+o.operator)
+   element('h3',panel,'Otevírací doba')
+   element('p',panel,o.hours||'V OSM není uvedena.','poi-hours')
+   if(o.website){const a=element('a',panel,'Web provozovny');a.href=o.website;a.target='_blank';a.rel='noopener noreferrer'}
+   else small('Web v OSM není uveden.')
+   const stamp=M.osmBuildingInfo?.datasetTime
+   small('Zdroj: OpenStreetMap'+(stamp?' · výřez '+new Date(stamp).toLocaleDateString('cs-CZ',{timeZone:'Europe/Prague'}):'')+'. Otevírací doba není ověřená v reálném čase.')
+   const link=element('a',panel,'Záznam v OpenStreetMap');link.href='https://www.openstreetmap.org/'+o.id.slice(4).replace('-', '/');link.target='_blank';link.rel='noopener noreferrer'
+  }
   const [lon,lat]=wgs([p.x,p.y])
   small(Math.round(M.height(p.x,p.y))+' m n. m. · '+lat.toFixed(5)+'° N, '+lon.toFixed(5)+'° E')
   action('Přiblížit',()=>{close();M.fly(p.x,p.y,Math.min(22,Math.max(M.z*1.3,p.z*1.27)),p.up||0);M.pin=p;clicked=p},'plus')
@@ -557,7 +581,7 @@ function bind(M){
   const project=config.future&&Object.hasOwn(futureById,h.get('projekt'))?futureById[h.get('projekt')]:null
   syncFuture()
   const address=h.get('adresa')
-  const target=Object.hasOwn(byId,h.get('misto'))?byId[h.get('misto')]:address&&index.addrs.find(a=>[Math.round(a.x*10),Math.round(a.y*10)].join(',')===address)
+  const target=index.catalog.byId.get(h.get('misto'))||address&&index.addrs.find(a=>[Math.round(a.x*10),Math.round(a.y*10)].join(',')===address)
   close()
   M.turn(p[3]%4)
   if(project){M.fly(project.x,project.y,p[2],project.up,false);futureInfo(project)}else if(target){
@@ -570,7 +594,7 @@ function bind(M){
  function search(){
   close();finder.classList.add('open');results.hidden=false;query.setAttribute('aria-expanded','true')
   results.replaceChildren();selected=-1;found=index.search(query.value)
-  if(!found.length)element('p',results,'Žádná shoda. Zkus název ulice nebo číslo domu.')
+  if(!found.length)element('p',results,'Žádná shoda. Zkus název provozovny, ulice nebo číslo domu.')
   for(let [i,p] of found.entries()){
    const b=element('button',results);b.type='button';b.setAttribute('role','option');b.id='opt'+i
    b.innerHTML=icon('pin')
