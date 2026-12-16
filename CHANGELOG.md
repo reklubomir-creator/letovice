@@ -1,3 +1,7 @@
+## 1.7.110 — Retro vozidla ve stylu transportních her 90. let
+
+- Vlastní procedurální grafika aut, nákladních aut, autobusů a vlaků: kontrastnější směrové stínování, pixelové hrany, výraznější okna, ráfky a podvozky. Zachovány rozměry, barvy dopravců, GPS, světla, blinkry a hloubkové zakrývání. Nepoužívá původní herní sprity.
+
 ## 1.7.109 — Tovární komín na Nádražní 6
 
 - Cihlový komín Keramiky Letovice umístěn podle souřadnic KODA č. 4354 (49.5482989, 16.5722431). Výška 18 m a rozměry jsou ilustrativní, ortofoto se nepodařilo načíst. Hnízdo a sezónní čápi (duben až srpen) vycházejí z místní informace, nikoli živého pozorování. Komín má vlastní hloubkovou geometrii a kartu místa.
