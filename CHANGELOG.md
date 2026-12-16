@@ -1,3 +1,7 @@
+## 1.8.0 — Nová etapa mapy Letovic
+
+- Přechod na novou minor verzi po sérii aktualizací 1.7.x. Zachovány všechny dosavadní funkce, ruční korekce a dobrovolná podpora vývoje. Bez dalších změn chování mapy.
+
 ## 1.7.115 — Dobrovolná podpora vývoje mapy
 
 - V patičce, nastavení a informacích o mapě přibyl odkaz na dobrovolnou podporu autora. Panel nabízí QR platbu bez pevné částky, číslo účtu a samostatnou zprávu pro příjemce. Funkce mapy zůstávají zdarma; QR služba se kontaktuje až po otevření panelu.
