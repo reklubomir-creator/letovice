@@ -446,6 +446,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     queue([s.x,s.y],()=>drawRailSignal(M,s,signalAspect(s,active)))
    }
   }
+  M.animationStats={...M.animationStats,roadVehicles:items.length,trains:trainStates.size,drawObjects:draws.length}
   if(walk)walk(queue,(p,r)=>bodies.free(walkerBox(p,r)),(p,r)=>approach.free(walkerBox(p,r)))
   for(const o of draws.sort((a,b)=>a.depth-b.depth))o.draw()
   if(M.focusVehicle){
