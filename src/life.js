@@ -1,4 +1,5 @@
-import {civicLayout} from './civic-cameo.js'
+import {civicLayout,civicWalkClear} from './civic-cameo.js'
+import {vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex} from './performance.js'
@@ -131,14 +132,15 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#172039',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const dark='#202833',white='#eaf2fe',paint=train||still?livery(run):null,hue=paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const shades=vehiclePalette(hue)
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
   let ring=[[len,-width],[len,width],[-len,width],[-len,-width]]
   for(let m=0;m<4;m++){
    let A=ring[m],B=ring[(m+1)%4]
    let P=p(...A,z0),Q=p(...B,z0)
    if(Q[0]>P[0])continue
-   path(c,[P,Q,p(...B,z1),p(...A,z1)],m===0?col:col,dark,.72)
+   path(c,[P,Q,p(...B,z1),p(...A,z1)],vehiclePalette(col).faces[m],dark,.72)
    if(windows&&z>1.3){
     let n=m%2===1?windows:1
     for(let j=0;j<n;j++){
@@ -148,7 +150,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     }
    }
   }
-  path(c,ring.map(([a,b])=>p(a,b,z1)),roof,dark,.6)
+  path(c,ring.map(([a,b])=>p(a,b,z1)),vehiclePalette(roof).roof,dark,.6)
  }
  path(c,[[L,W],[L,-W],[-L,-W],[-L,W]].map(([u,v])=>p(u,v,0)),dark)
  if(train){
@@ -178,17 +180,17 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     const [u,w,a,h]=rows[j-1],[v,ww,aa,hh]=rows[j]
     const A=[u,w*sign,a],B=[v,ww*sign,aa]
     if((p(...B)[0]-p(...A)[0])*sign<0)continue
-    face([A,B,[v,ww*sign,hh],[u,w*sign,h]],glass?'#344a60':color,dark)
+    face([A,B,[v,ww*sign,hh],[u,w*sign,h]],glass?'#344a60':vehiclePalette(color).faces[sign<0?1:3],dark)
    }
   }
   for(const j of [0,rows.length-1]){
    const [u,w,a,h]=rows[j],A=[u,-w,a],B=[u,w,a]
    if((p(...B)[0]-p(...A)[0])*(j===0?-1:1)>0)continue
-   face([A,B,[u,w,h],[u,-w,h]],glass?'#40546a':color,dark)
+   face([A,B,[u,w,h],[u,-w,h]],glass?'#40546a':vehiclePalette(color).faces[j===0?2:0],dark)
   }
   for(let j=1;j<top.length;j++){
    const [u,w,h]=top[j-1],[v,ww,hh]=top[j]
-   face([[u,-w,h],[u,w,h],[v,ww,hh],[v,-ww,hh]],glass&&Math.abs(h-hh)>.18?'#40566d':roof,dark)
+   face([[u,-w,h],[u,w,h],[v,ww,hh],[v,-ww,hh]],glass&&Math.abs(h-hh)>.18?'#40566d':vehiclePalette(roof).roof,dark)
   }
  }
  const block=(a,b,w,low,high,col,top=col)=>shape([[a,w,low,high],[b,w,low,high]],col,top)
@@ -205,11 +207,12 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   for(const u of axles)wheel(u,truck||still?.49:.32)
  }
  if(paint){
-  body(.38,H*.73,L,W,paint.base,paint.base)
+  body(.22,.48,L*.96,W*.92,'#303a43','#3c454c')
+  body(.48,H*.73,L,W,paint.base,paint.base)
   body(.39,.73,L,W,paint.lower,paint.lower)
   body(.76,1.08,L,W,paint.stripe,paint.stripe)
-  body(H*.72,H*.91,L*.98,W*.96,paint.upper,paint.roof,0)
-  block(-L*.92,L*.92,W*.89,H*.91,H,paint.roof)
+  body(H*.72,H*.87,L*.98,W*.96,paint.upper,paint.roof,0)
+  shape(vehicleCabProfile(L,W,H,train),paint.upper,paint.roof)
   for(const side of [-1,1]){
    const v=side*W*1.003
    if((p(L,v,1)[0]-p(-L,v,1)[0])*side<0)continue
@@ -221,7 +224,10 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
      face([[a,v,.62],[b,v,.62],[b,v,H*.88],[a,v,H*.88]],paint.door||paint.stripe)
      face([[a+.12,v,H*.5],[b-.12,v,H*.5],[b-.12,v,H*.83],[a+.12,v,H*.83]],'#314454')
      line3([(a+b)/2,v,.65],[(a+b)/2,v,H*.87],dark)
-    }else face([[a,v,H*.45],[b,v,H*.45],[b,v,H*.82],[a,v,H*.82]],M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34485d')
+    }else {
+     face([[a,v,H*.45],[b,v,H*.45],[b,v,H*.82],[a,v,H*.82]],M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34485d')
+     if(z>2)line3([a+.06,v,H*.79],[b-.06,v,H*.79],'#a0b8c5',.045)
+    }
    }
   }
   for(const end of [-1,1]){
@@ -229,7 +235,8 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    const u=end*L
    if((p(u,W,1)[0]-p(u,-W,1)[0])*end>0)continue
    face([[u,-W*.92,.8],[u,W*.92,.8],[u,W*.92,H*.91],[u,-W*.92,H*.91]],paint.nose||paint.base)
-   face([[u,-W*.83,H*.48],[u,W*.83,H*.48],[u,W*.73,H*.86],[u,-W*.73,H*.86]],'#263a4d',dark)
+   face([[u,-W*.83,H*.48],[u,W*.83,H*.48],[u-end*.12,W*.73,H*.86],[u-end*.12,-W*.73,H*.86]],'#263a4d',dark)
+   if(z>2){line3([u,-W*.76,H*.84],[u,W*.76,H*.84],'#91a7b5',.075);line3([u,-W*.75,.52],[u,W*.75,.52],'#b4bdc3',.085)}
   }
   if(train){
    block(-2.2,2.2,W*.62,H,H+.16,'#7c8790')
@@ -255,6 +262,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   const rear=i%4===0?-L*.90:-L*.64,roofBack=i%4===0?-L*.72:-L*.30
   shape([[-L,W*.83,.34,H*.55],[-L*.75,W,.30,H*.58],[L*.72,W,.30,H*.54],[L,W*.83,.34,H*.49]],hue,hue)
   shape([[rear,W*.82,H*.55,H*.60],[roofBack,W*.80,H*.56,H],[L*.18,W*.79,H*.54,H],[L*.59,W*.84,H*.53,H*.58]],'#34495d',hue,true)
+  if(z>1.8)for(const side of [-1,1])line3([-L*.64,side*W*.99,H*.54],[L*.64,side*W*.99,H*.50],shades.roof,.055)
   for(const side of [-1,1]){line3([0,side*W*.81,H*.58],[0,side*W*.81,H*.99],dark,.11);line3([-L*.7,side*W,.65],[L*.55,side*W,.65],hue,.1)}
   if(z>1.3&&p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.57,.36],[L,W*.57,.36],[L,W*.57,.50],[L,-W*.57,.50]],'#303840')
  }
@@ -341,7 +349,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
- const policeFleet=policeFleetLayout(data,parked,clearance),civic=civicLayout(clearance)
+ const policeFleet=policeFleetLayout(data,parked,clearance)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -349,6 +357,8 @@ export function animate(M){
   [[-27,-4],[-20,-1],[-20,6]], [[5,4],[16,5],[27,7]]
  ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
  const network=[...roads.walk,...festiveWalks]
+ const civic=civicLayout(clearance,network)
+ const walkSafe=(p,r)=>clearance.safe(p,r)&&civicWalkClear(p,r,civic)
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
  const schools=destinations.filter(schoolPlace)
  const schoolNear=p=>{
@@ -377,7 +387,7 @@ export function animate(M){
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
   if(!graphs.has(key)){
    const area=[x*size-margin,y*size-margin,(x+1)*size+margin,(y+1)*size+margin]
-   const graph=walkingGraph(network,area,r,clearance.safe,accessible,destinations,buildingEntrances(data.buildings,area,r))
+   const graph=walkingGraph(network,area,r,walkSafe,accessible,destinations,buildingEntrances(data.buildings,area,r))
    // Keep crossing links, but never schedule a dwell in a traffic lane.
    for(const id of graph.targets)if(clearance.inRoad(graph.nodes[id].p))graph.targets.delete(id)
    graph.doorNodes=graph.doorNodes.filter(id=>graph.targets.has(id))
@@ -527,7 +537,7 @@ export function animate(M){
    // Preserve the exact collision checks and opposing-walker lookahead.
    const exiting=!clearTrack(a.p,a.r)
    advanceTrip(a,dt,index.nearby(a.p,Math.max(3.2,a.r+1),a),
-    (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&clearance.safe(p,r))
+    (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&walkSafe(p,r))
    index.put(a)
   }
   for(const a of active){
