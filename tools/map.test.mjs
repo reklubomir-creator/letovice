@@ -259,3 +259,14 @@ test('Lokální korekce Bytexu a Nádražní',()=>{
  assert.equal(search.lookup(0,-158.5,-226,8).id,'parking-nadrazni')
  assert.equal(search.lookup(0,475,-797,8).id,'bazen')
 })
+
+import {trainClipDepth} from '../src/life.js'
+test('Train depth follows both ends of a long carriage rather than its midpoint',()=>{
+ const depth=trainClipDepth([[0,0],[20,20],[18,22],[-2,2]],30)
+ assert.equal(depth(0,0),4)
+ assert.equal(depth(18,0),22)
+ assert.equal(depth(18,-12),18)
+ const endOn=trainClipDepth([[0,0],[2,0],[2,20],[0,20]],10)
+ assert.equal(endOn(1,3),13)
+ assert.equal(endOn(1,15),20)
+})
