@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('U vlakového nádraží doplněna denní parkovací stání mezi Nádražní ulicí a kolejištěm podle místní připomínky. Rozmístění je orientační; průjezdy a koleje zůstávají volné.')
   para('Audit kolizí a výkonu: přesnější rozsah hloubkového maskování vozidel, kratší kroky simulace při záseku, prostorový výběr objektů a alternativní pěší trasa při dlouhém blokování. Diagnostika uvádí zatížení scény.')
   para('Vyhledávání a detail provozoven z OSM: názvy, kategorie, dostupné otevírací doby a bezpečné odkazy na web. Ve společné budově lze vybrat konkrétní provozovnu.')
   para('U radnice jsou pěší koridory volné a plánování tras zohledňuje skupinku. Vlastní modely vozidel mají výraznější stínování a detaily inspirované OpenTTD.')
