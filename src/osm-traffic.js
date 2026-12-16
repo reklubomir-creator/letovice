@@ -150,3 +150,19 @@ export function switchLimit(state,others,switches,lengths){
  }
  return limit
 }
+
+export function switchSpawnClear(state,others,switches,lengths){
+ for(const sw of switches){
+  const p=sw.positions[state.track];if(p==null)continue
+  const at=state.reverse?lengths[state.track]-p:p
+  const head=state.at+8.7,tail=state.at-(state.count-1)*18-8.7
+  if(head<at-5||tail>at+5)continue
+  for(const o of others){
+   if(o.track===state.track||o.done)continue
+   const q=sw.positions[o.track];if(q==null)continue
+   const other=o.reverse?lengths[o.track]-q:q
+   if(o.at+8.7>=other-5&&o.at-(o.count-1)*18-8.7<=other+5)return false
+  }
+ }
+ return true
+}
