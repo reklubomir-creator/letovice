@@ -19,7 +19,8 @@ export function parkingFootprint(x,y,angle){
 }
 // Approximate local metres from the supplied 30 July 2024 aerial photos.
 export const stationParkingRows=[[-225.3,-1223,-1187],[-214.8,-1227,-1196],[-209.8,-1230,-1196],[-199.8,-1233,-1201]]
-export const stationDepotBays=[[-194.5,-1285.5],[-197.7,-1290.0],[-200.9,-1294.5]]
+// Ortofoto ČR shows three diagonal buses. Slide along each axis to keep the mapped service lane open.
+export const stationDepotBays=[[-197,-1283.4],[-199.8,-1288.2],[-202.6,-1293]]
 export function depotBuses(data){
  const angle=2.43,dx=Math.cos(angle),dy=Math.sin(angle)
  return stationDepotBays.map(([x,y],i)=>({x,y,angle,color:i,occupancy:[.15,.42,.71][i],depot:true,stationParking:true,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}))
@@ -69,7 +70,7 @@ export function parkedVehicles(data){
   const ring=z.rings[0],b=z.b
   if(b[2]-b[0]<2||b[3]-b[1]<2)continue
   const category=z.stationForecourt?'station':parkingCategory(z,data.buildings)
-  const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail','platform'].includes(l.k))
+  const nearby=data.lines.filter(l=>intersects([b[0]-8,b[1]-8,b[2]+8,b[3]+8],l.b)&&['motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street','service','track','footway','path','pedestrian','cycleway','rail','platform','wall','busway','steps','living_street'].includes(l.k))
   const buildings=data.buildings.filter(l=>intersects([b[0]-4,b[1]-4,b[2]+4,b[3]+4],l.b))
   let best=0,axis=0
   for(let i=0;i<ring.length;i++){const a=ring[i],q=ring[(i+1)%ring.length],d=Math.hypot(q[0]-a[0],q[1]-a[1]);if(d>best){best=d;axis=Math.atan2(q[1]-a[1],q[0]-a[0])}}
@@ -92,7 +93,7 @@ export function parkedVehicles(data){
   }
   if(z.parallelRow){
    const [a,b]=z.parallelRow,len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
-   for(let d=0;d<=len;d+=5.5)addWorld(a[0]+dx*d,a[1]+dy*d,Math.atan2(dy,dx))
+   for(let d=0;d<=len;d+=z.crossRow?2.85:5.5)addWorld(a[0]+dx*d,a[1]+dy*d,Math.atan2(dy,dx)+(z.crossRow?Math.PI/2:0))
    continue
   }
   const add=(u,v,a)=>addWorld(u*co-v*si,u*si+v*co,a)
@@ -138,7 +139,27 @@ export function parkedVehicles(data){
   }
   if(!slots.length&&!z.rowParking)add((lo+hi)/2,(bot+top)/2,axis)
  }
- return all.concat(depotBuses(data))
+ return clearParking(all.concat(depotBuses(data)),data)
+}
+// Final SAT pass catches corners between the nine samples, including long trucks.
+// Manual zones are considered first. Never edit the original parking polygons.
+export const bayBody=v=>({x:v.x,y:v.y,dx:Math.cos(v.angle),dy:Math.sin(v.angle),half:v.heavy?8.1:v.depot?5.2:2.13,width:v.heavy||v.depot?1.21:.99})
+function intersectsSide(b,p,q,w){
+ const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)
+ return l>.001&&roadOverlap(b,{x:(p[0]+q[0])/2,y:(p[1]+q[1])/2,dx:dx/l,dy:dy/l,half:l/2,width:w},.10)
+}
+export function clearParking(cars,data){
+ const kept=[],bodies=[]
+ const fixed=data.lines.filter(l=>['rail','wall','platform','busway','steps','primary','secondary','tertiary','service','footway','cycleway','residential','unclassified','living_street','pedestrian'].includes(l.k))
+ const rank=c=>c.lot<0||c.depot||c.truckYard||c.stationParking?0:c.mappedSpace?1:2
+ for(const v of cars.slice().sort((a,b)=>rank(a)-rank(b))){
+  const b=bayBody(v),r=b.half+6,box=[v.x-r,v.y-r,v.x+r,v.y+r]
+  if(bodies.some(k=>Math.abs(k.x-b.x)<19&&Math.abs(k.y-b.y)<19&&roadOverlap(b,k,.12)))continue
+  if(data.buildings.some(o=>intersects(o.b,box)&&(inZone([v.x,v.y],o)||o.rings.some(r=>r.some((p,i)=>intersectsSide(b,p,r[(i+1)%r.length],.05))))))continue
+  if(fixed.some(l=>intersects(l.b,box)&&l.pts.some((q,i)=>i>0&&intersectsSide(b,l.pts[i-1],q,(l.w||1)/2))))continue
+  kept.push(v);bodies.push(b)
+ }
+ return kept
 }
 export function parkingOccupancy(car,hour,weekend=false){
  const kind=parkingKind(car)

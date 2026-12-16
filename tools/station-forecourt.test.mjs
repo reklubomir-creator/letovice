@@ -23,3 +23,26 @@ test('station forecourt has usable daytime parking outside through routes',()=>{
  }
  assert.ok(cars.filter(c=>parkingOccupancy(c,12)).length>cars.filter(c=>parkingOccupancy(c,2)).length)
 })
+import {bayBody,clearParking} from '../src/vehicle-life.js'
+import {roadOverlap} from '../src/road-collision.js'
+test('south of station has transverse bays and no overlapping vehicle pairs citywide',()=>{
+ const json=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),data=cityData(json('city'),json('square'))
+ const cars=parkedVehicles(data)
+ for(const i of [2,3]){
+  const row=cars.filter(c=>c.lot===stationForecourtId(i))
+  assert.ok(row.length>=5)
+  assert.ok(row.every(c=>Math.abs(Math.cos(c.angle))>.97))
+  if(i===3)assert.ok(row.every(c=>c.y> -980&&c.y< -900))
+ }
+ const bodies=cars.map(bayBody)
+ for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
+  const a=bodies[i],b=bodies[j]
+  if(Math.abs(a.x-b.x)<20&&Math.abs(a.y-b.y)<20)assert.ok(!roadOverlap(a,b,.119))
+ }
+ assert.ok(cars.some(c=>c.heavy)&&cars.some(c=>c.depot))
+})
+test('continuous parking clearance rejects a thin wall crossing a long vehicle',()=>{
+ const car={x:0,y:0,heavy:true,angle:0}
+ const wall={k:'wall',w:.2,b:[5,-5,5,5],pts:[[5,-5],[5,5]]}
+ assert.equal(clearParking([car],{buildings:[],lines:[wall]}).length,0)
+})

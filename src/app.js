@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.")
   para("Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.")
   para("Pět siluet osobních vozů a dodávek, technické vozy podle fotek TS Malá Haná, kola vlaků, lokomotiva, zrcátka a cyklista. Řazení i vzhled jsou ilustrativní. Zdroj polohy spoje se nemění. Sprity OpenGFX ani BaNaNaS nejsou použity.")
   para("Čtyři koleje nad III/3656 mají společnou mostovku, opěry a plynulé nájezdy. Přibylo 14 modelů podle os železničních mostů. Polohu podjezdu potvrzuje ortofoto ČÚZK, výšky jsou odhady. Import rozlišuje vrstvy, tunely a zakryté toky.")

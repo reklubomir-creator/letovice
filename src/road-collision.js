@@ -144,10 +144,12 @@ export function collisionLimitedRoad(active,walkers=[]){
   // here but could no longer clear our next position.
   if(v.next>v.from){
    const here=pose(v,v.from),next=pose(v,v.next)
-   for(const other of index.nearby(here,v.half+15)){
+   // An oncoming semi needs room for its whole length before a narrow
+   // turn. Include the longest reserved vehicle in the broad phase.
+   for(const other of index.nearby(here,v.half+22)){
     if(!other.l||(other.state||other).yieldsTo===owner||other.next<=other.from)continue
     const front=pose(other,other.from),x=front.x-here.x,y=front.y-here.y
-    if(yielding===(other.state||other)&&x*front.dx+y*front.dy<0&&Math.hypot(x,y)<v.half+other.half+16){owner.yieldsTo=yielding;v.next=v.from;break}
+    if(yielding===(other.state||other)&&x*front.dx+y*front.dy<0&&here.dx*front.dx+here.dy*front.dy<.1&&Math.hypot(x,y)<v.half+other.half+16){owner.yieldsTo=yielding;v.next=v.from;break}
     const ahead=here.dx*x+here.dy*y,reach=v.half+other.half+13
     if(ahead<0||ahead>reach||front.dx*here.dx+front.dy*here.dy>.1||
        x*front.dx+y*front.dy>0||Math.abs(x*here.dy-y*here.dx)>13)continue

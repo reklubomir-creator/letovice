@@ -1,3 +1,7 @@
+## 1.7.102 — Parkování severně i jižně od nádraží
+
+- U hlavní budovy přibyla jižní řada a na severu příčná stání podle ortofota ČÚZK. Obsazenost je simulovaná. Kontrola celého půdorysu vozidel zachytí i průniky se zdmi a dlouhými vozidly mezi vzorky. Rozšířen dohled protijedoucích souprav v zatáčkách.
+
 ## 1.7.101 — Červený vrch a RE-USE
 
 - Sběrný dvůr na Třebětíně vychází z ortofota ČÚZK a podkladů TS Malá Haná. Vjezd, kontejnery, auta s vozíkem a obsluha jsou modelované. Provoz respektuje sezónu a polední přestávku. Přesná poloha RE-USE v areálu není ověřená.

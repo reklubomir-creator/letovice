@@ -122,14 +122,18 @@ export const estateParkingRows=[
 export const stationForecourtRows=[
  [[-236.8,-1151],[-241.5,-1178]],
  [[-244.2,-1185],[-246.8,-1195]],
- [[-244.4,-1143],[-249.6,-1175]]
+ // Crosswise bays visible on the east edge of the track apron, Ortofoto ČR.
+ [[-244.5,-1141],[-249.65,-1174]],
+ // South of the station office. Local daytime use, approximate end of row.
+ [[-217.7,-968],[-213.1,-934]]
 ]
 export const stationForecourtId=i=>-170410-i
 function stationForecourtZone([a,b],i){
  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
  const p=(u,v)=>[a[0]+u*dx-v*dy,a[1]+u*dy+v*dx]
- const ring=[p(-2.6,-1.45),p(len+2.6,-1.45),p(len+2.6,1.45),p(-2.6,1.45)]
- return {id:stationForecourtId(i),k:'parking',rings:[ring],b:bounds(ring),stationParking:true,stationForecourt:true,parallelRow:[a,b]}
+ const w=i>=2?2.75:1.45
+ const ring=[p(-2.6,-w),p(len+2.6,-w),p(len+2.6,w),p(-2.6,w)]
+ return {id:stationForecourtId(i),k:'parking',rings:[ring],b:bounds(ring),stationParking:true,stationForecourt:true,crossRow:i>=2,parallelRow:[a,b]}
 }
 export const estateParkingId=i=>-170200-i
 function estateParkingZone([a,b],i){
