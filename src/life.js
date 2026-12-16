@@ -1,5 +1,5 @@
 import {yardLife} from './yard.js'
-import {civicLayout,civicWalkClear} from './civic-cameo.js'
+import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
 import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
@@ -525,7 +525,8 @@ export function animate(M){
   [[-27,-4],[-20,-1],[-20,6]], [[5,4],[16,5],[27,7]]
  ].map((pts,i)=>({id:-70000-i,k:'pedestrian',w:3,b:bounds(pts),...distancePath(pts)}))
  const network=[...roads.walk,...festiveWalks]
- const civic=civicLayout(clearance,network)
+ const civicHome=civicLayout(clearance,network),civicRoute=civicStroll(civicHome,clearance)
+ let civicClock=0,civic=civicFrame(civicHome,civicRoute,0)
  const walkSafe=(p,r)=>clearance.safe(p,r)&&civicWalkClear(p,r,civic)
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
  const schools=destinations.filter(schoolPlace)
@@ -634,11 +635,17 @@ export function animate(M){
    const profile={...pedestrianProfile(820+i,false,true),type:'adult',police:true,coat:'#26364b',trousers:'#233149',height:1.04,hat:2,bag:false}
    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
   }
-  // Permanent illustrative cameo, not a calendar of officials' whereabouts.
-  if(s>=1.38)for(const [i,o] of civic.entries()){
-   if(!inside(o.p,walkBounds)||!roomFor(o.p,o.r,parkedDraws.map(v=>({p:v.p,r:v.r||.5}))))continue
-   const [u,v]=M.screen(...o.p),sway=config.motion?Math.sin(time*.65+i*2)*.10*s:0
-   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u+sway,v,910+i,time,true,[1,0],o.profile)})
+  // Fictional group stroll, pausing for passing pedestrians and vehicles.
+  if(s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
+   const nearby=[...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished).map(a=>({p:a.p,r:a.r}))]
+   const nextClock=civicClock+(config.motion?Math.min(.1,Math.max(0,dt)):0),next=civicFrame(civicHome,civicRoute,nextClock)
+   const clear=next.every(o=>roomFor(o.p,o.r,nearby))
+   if(clear){civicClock=nextClock;civic=next}
+   for(const [i,o] of civic.entries()){
+    if(!inside(o.p,walkBounds))continue
+    const [u,v]=M.screen(...o.p),[a,b]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1]),length=Math.hypot(a-u,b-v)||1
+    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,910+i,time,!clear||!config.motion||!o.walking,[(a-u)/length,(b-v)/length],{...o.profile,crossed:!o.walking&&o.profile.crossed})})
+   }
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
