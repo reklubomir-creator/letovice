@@ -1,3 +1,4 @@
+import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit} from './osm-traffic.js'
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
 import {bayRoute,departures} from './square-stops.js'
 import {alignment,coach} from './rail.js'
@@ -119,6 +120,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  let fixes=new Map(),railSignals=[]
  M.railSignalInfo={source:'loading',count:0}
  loadRailSignals(M.data.tracks,(signals,source,meta={})=>{railSignals=signals;M.railSignalInfo={source,count:signals.length,...meta}},M.osmRailData)
+ const transport=M.osmTransport||{},applyRoadRules=routeRules(transport.roads,transport.restrictions),matchRail=networkMatcher(transport.railways),switches=sharedSwitches(M.data.tracks,transport.switches),railLengths=M.data.tracks.map(t=>t.len)
+ M.osmTrafficInfo={roads:Object.keys(transport.roads||{}).length,restrictions:transport.restrictions?.length||0,railways:Object.keys(transport.railways||{}).length,switches:transport.switches?.length||0,shared:switches.length}
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
@@ -131,7 +134,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   const reverse=data.paths[id][1]<0,trackId=lane??(reverse?0:1),key=trackId+':'+reverse
   if(!rails.has(key)){
    const track=M.data.tracks[trackId]
-   rails.set(key,alignment(reverse?distancePath(track.pts.slice().reverse()):track,M.height))
+   rails.set(key,railSpeedProfile(alignment(reverse?distancePath(track.pts.slice().reverse()):track,M.height),matchRail))
   }
   return rails.get(key)
  }
@@ -142,7 +145,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  }
  const matchLane=laneMatcher(M.data?.lines)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
- const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return matchLane(l)}
+ const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return applyRoadRules(matchLane(l))}
  const road=id=>{
   if(!paths.has(id))paths.set(id,markRoad(distancePath(coords(data.paths[id]))))
   return paths.get(id)
@@ -275,7 +278,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const track=trainPath(run.trip[4],s.track)
    const clock=Math.floor(run.t)+now%1000/1000
    if(gpsMotion.has(s.key))s.time=clock-step
-   advanceTrain(s,reservations.filter(o=>o!==s&&!o.done),targetFor(run,s.track),step,track.len,clock)
+   const others=reservations.filter(o=>o!==s&&!o.done)
+   advanceTrain(s,others,targetFor(run,s.track),step,track.len,clock,gpsMotion.has(s.key)?45:routeSpeed(track,s.at,45),switchLimit(s,others,switches,railLengths))
    if(s.at-(s.count-1)*18-8.7>track.len)s.done=true
   }
   // Prefer a free parallel track when the normal track is occupied.
@@ -338,7 +342,10 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
    if(age<0)continue
-   const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
+   const l=road(id)
+   if(!kind&&l.osmRules?.reasons.length)continue
+   if((kind==='semi'||truck&&!active)&&l.osmRules?.reasons.length)continue
+   const key='car:'+id+':'+Math.round((day*86400+start)*1000)
    if(age*speed>l.len&&!states.has(key)&&!pendingRoad.has(key))continue
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
   }
