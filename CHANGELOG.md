@@ -1,3 +1,7 @@
+## 1.7.111 — Vozidla inspirovaná OpenTTD High Def
+
+- Zrušeno hrubé zaokrouhlování projekce vozidel na pixely. Jemnější kontury a směrové stíny, detailní čelní skla a stěrače autobusů, střešní ventilace a servisní mřížky, jemnější ráfky při přiblížení. Ponechána geometrie tras, rozměry a barvy dopravců. Vlastní grafika, bez importu herních spritů.
+
 ## 1.7.110 — Retro vozidla ve stylu transportních her 90. let
 
 - Vlastní procedurální grafika aut, nákladních aut, autobusů a vlaků: kontrastnější směrové stínování, pixelové hrany, výraznější okna, ráfky a podvozky. Zachovány rozměry, barvy dopravců, GPS, světla, blinkry a hloubkové zakrývání. Nepoužívá původní herní sprity.
