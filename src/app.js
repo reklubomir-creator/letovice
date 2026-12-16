@@ -469,6 +469,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('U radnice jsou pěší koridory volné a plánování tras zohledňuje skupinku. Vlastní modely vozidel mají výraznější stínování a detaily inspirované OpenTTD.')
   para('Parkování: mapovaná orientace a jednotlivá stání, pokud projdou kontrolou průjezdu; koše, hydranty a stojany na kola z OSM. Ruční parkoviště mají přednost.')
   para('U radnice je stylizovaná trojice vedení města podle referenční fotografie. Jde o fiktivní scénku bez vazby na skutečnou přítomnost osob. Opraven také regresní test dopravní logiky pro trasy bez doplňkových atributů OSM.')
   para('Doprava: simulované automobily respektují jednoznačně přiřazené zákazy odbočení, jednosměrky, přístup a číselné rychlostní limity OSM; šířky zpřesňují odsazení vozidel na neupravovaných úsecích. Vlaky zohledňují mapované rychlosti a společné výhybky; skutečné GPS polohy a ruční geometrie zůstávají zachovány.')
