@@ -79,16 +79,16 @@ export function makeSearch(data,index,osmSource=[]){
   const primary=new Map([['zamek','zamek'],['nadrazi','vlak'],['skola','skola'],['kostel','kostel'],['namesti','namesti'],['masarykovo namesti','namesti'],['prehrada','prehrada']]).get(str)
   const found=[]
   for(let p of entries){
-   if(numbers.length&&(!p.number||!numbers.every(n=>p.number.startsWith(n)||p.number.split('/').some(v=>v.startsWith(n)))))continue
+   if(numbers.length&&!numbers.every(n=>p.number&&(p.number.startsWith(n)||p.number.split('/').some(v=>v.startsWith(n)))||p.kind==='place'&&p.key.split(' ').includes(n)))continue
    if(!words.every(w=>p.terms.includes(w)))continue
-   const score=(primary&&p.id===primary?1200:0)+(p.key===str?1000:0)+(p.key.startsWith(str)?140:0)+(p.kind==='place'?65:p.kind==='street'?55:p.kind==='area'?45:0)+(p.key.includes(words.join(' '))?35:0)+(numbers.length&&numbers.every(n=>p.number===n||p.number.split('/').includes(n))?230:0)
+   const score=(primary&&p.id===primary?1200:0)+(p.key===str?1000:0)+(p.key.startsWith(str)?140:0)+(p.kind==='place'?65:p.kind==='street'?55:p.kind==='area'?45:0)+(p.key.includes(words.join(' '))?35:0)+(numbers.length&&p.number&&numbers.every(n=>p.number===n||p.number.split('/').includes(n))?230:0)
    found.push({score,p})
   }
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
   const matches=catalog.byBuilding.get(id)||[]
-  if(matches.length>1)return {...matches[0],name:'Místa v budově',sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,related:matches}
+  if(matches.length>1)return {...matches[0],name:matches.some(p=>p.osm)?'Místa v budově':matches.map(p=>p.name).join(' / '),sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,related:matches}
   if(matches.length)return matches[0]
   if(id){
    const b=data.buildings.find(b=>b.id===id)
