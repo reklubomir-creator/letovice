@@ -1,3 +1,4 @@
+import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
 import {animationDue,animationInterval} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
@@ -35,6 +36,7 @@ export function createMap(raw,config,ready,fail){
  M.osmRailData=raw.buildingAttributes?.source==='local'&&Array.isArray(raw.buildingAttributes?.railElements)?{elements:raw.buildingAttributes.railElements,provider:raw.buildingAttributes.provider,checkedAt:raw.buildingAttributes.checkedAt,datasetTime:raw.buildingAttributes.datasetTime}:null
  M.osmBuildingInfo={source:raw.buildingAttributes?.source||'unavailable',count:Object.keys(raw.buildingAttributes?.buildings||{}).length,provider:raw.buildingAttributes?.provider,datasetTime:raw.buildingAttributes?.datasetTime,checkedAt:raw.buildingAttributes?.checkedAt}
  data.transport=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ M.osmStreetInfo=applyStreetObjects(data,raw.buildingAttributes?.streetObjects)
  const forest=new Int16Array(raw.forest.slice(0))
  data.forestPoints=[]
  for(let i=0;i<forest.length;i+=2){if(i){forest[i]+=forest[i-2];forest[i+1]+=forest[i-1]}data.forestPoints.push([forest[i],forest[i+1]])}
