@@ -1,3 +1,10 @@
+## 1.7.95 — Silniční a železniční dopravní logika
+
+- Rozšířený výřez obsahuje směrové atributy silnic, šířky, rychlosti, jednoduché nepodmíněné zákazy odbočení přes uzel, kolejovou topologii a mapované výhybky.
+- Simulované osobní automobily vynechávají prokazatelně nepovolené předpočítané trasy; rychlosti vozidel bez GPS a vlaků bez GPS zohledňují číselné limity OSM. Skutečné GPS ani jízdní řády se nepřepisují. Nejednoznačná přiřazení zachovají předchozí chování.
+- Rezervace společného bodu výhybky na animovaných kolejích; bez průjezdné a ověřené trasy po vedlejší koleji se vlak nepřemisťuje. Šířky jsou připraveny v atributech, stávající ručně upravené povrchy se nemění.
+- Panel OSM uvádí počty dostupných cest, podporovaných zákazů a výhybek.
+
 ## 1.7.94-2 — Spolehlivější získávání OSM
 
 - GitHub Actions stahují regionální PBF výřezy Geofabrik, ořezávají je nástrojem Osmium na mapovou oblast a používají rozšířený import z 1.7.93. Aktualizace nejvýše jednou týdně při nasazení; při neúspěchu zůstává poslední uložený výřez.
