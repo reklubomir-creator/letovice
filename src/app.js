@@ -474,6 +474,7 @@ function bind(M){
  function about(){
   open('about','Vánoční Letovice','Verze '+version)
   element('h3',panel,'Novinky ve verzi '+version)
+  para("Před zveřejněním se kontroluje úplnost regionálního výřezu Geofabrik. Starší nebo výrazně zmenšený import nenahradí poslední platná data. Parkování z 1.7.98-1 zůstává zachováno.")
   para('U vlakového nádraží doplněna denní parkovací stání mezi Nádražní ulicí a kolejištěm podle místní připomínky. Rozmístění je orientační; průjezdy a koleje zůstávají volné.')
   para('Audit kolizí a výkonu: přesnější rozsah hloubkového maskování vozidel, kratší kroky simulace při záseku, prostorový výběr objektů a alternativní pěší trasa při dlouhém blokování. Diagnostika uvádí zatížení scény.')
   para('Vyhledávání a detail provozoven z OSM: názvy, kategorie, dostupné otevírací doby a bezpečné odkazy na web. Ve společné budově lze vybrat konkrétní provozovnu.')

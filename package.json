@@ -1,6 +1,6 @@
 {
   "name": "vanocni-letovice",
-  "version": "1.7.98-1",
+  "version": "1.7.98-2",
   "type": "module",
   "private": true,
   "scripts": {
@@ -10,4 +10,3 @@
     "dev": "node --use-env-proxy tools/dev.mjs"
   }
 }
-

@@ -1,3 +1,7 @@
+## 1.7.98-2 — Ochrana dat při nasazení
+
+- Před zveřejněním se kontroluje úplnost regionálního výřezu Geofabrik. Starší nebo výrazně zmenšený import nenahradí poslední platná data. Parkování z 1.7.98-1 zůstává zachováno.
+
 ## 1.7.98-1 — Denní parkování u nádraží
 
 - Podélné řady v uživatelem označeném prostoru mezi Nádražní a kolejištěm; orientační geometrie, s kontrolou kolizí vozidel s průjezdy, nástupišti, kolejemi a stavbami. Vysoká denní obsazenost podle stávajícího režimu nádražních parkovišť.

@@ -1,8 +1,10 @@
+import {validateExtract} from "./validate-extract.mjs"
 import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 import {buildAttributes} from './osm-building-data.mjs'
 const {version}=JSON.parse(readFileSync('package.json'))
+if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
 cpSync('src','dist',{recursive:true})

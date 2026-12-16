@@ -33,5 +33,6 @@ src.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',enc
 print('OSM regional extract:', data['counts'], 'timestamp:',data['timestamp'])
 PY
 # Atomic replacement only after complete validation.
+node tools/validate-extract.mjs "$tmp/attributes.json" data/osm-attributes.json
 cp "$tmp/attributes.json" data/osm-attributes.json.tmp
 mv data/osm-attributes.json.tmp data/osm-attributes.json
