@@ -492,6 +492,7 @@ function bind(M){
   open('about','Vánoční Letovice','Verze '+version)
   element('button',panel,'♥ Podpořit vývoj mapy','row').onclick=()=>navigate(support)
   element('h3',panel,'Novinky ve verzi '+version)
+  para('Nábřeží Svitavy: pobytové stupně, schodiště, zábradlí a světla podle fotografií projektu Dotknout se vody (2011). Přes den přicházejí návštěvníci, usedají a krmí stávající hejno kachen. Rozměry jsou orientační, dění je simulované.')
   para("Podle ortofota ČÚZK a fotografie Valmont z 9. 10. 2026 jsme upravili střechy a východní štít u PENNY. Orientace výloh je pevná, rozměry a barvy jsou přibližné.")
   para("Doplněno 19 míst včetně místních částí. Karty zohledňují polední přestávky, změny o svátcích a platnost rozpisů. Při nejistotě stav neodhadujeme.")
   para("Samostatný registr uchovává polohu, zdroje a historii změn. Rozpory u SALENAtéky a banky jsou zaznamenané. Nepotvrzená místa nesou upozornění.")

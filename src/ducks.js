@@ -116,7 +116,7 @@ export function ducks(M){
   now=t;targets=[]
   flights=flights.filter(f=>t-f.start<duration+1.6)
   if(t>=next&&M.config.motion){
-   launch({side:round%2?1:-1,group:Math.floor(round/2)%2})
+   launch({side:M.riverFeeding?.attract>.1?-1:round%2?1:-1,group:Math.floor(round/2)%2})
    next=t+15+round%3*2;round++
   }
   if(M.z<1.12)return
@@ -126,9 +126,16 @@ export function ducks(M){
   for(const b of birds){
    const f=flights.find(k=>k.side===b.side&&k.group===b.group)
    const start=f?.start??Infinity
-   const [X,Y,z]=pose(b,t,start),[x,y]=M.screen(X,Y,z)
+   const locate=at=>{
+    const p=pose(b,at,start),feed=M.riverFeeding
+    if(!feed?.attract||b.side!==1||b.row>2||p[2]>.05)return p
+    const f=feed.attract*.78,u=b.phase+at*.8
+    const target=[feed.water[0]-b.col*.55-.45*Math.cos(u),feed.water[1]+(b.row-1)*1.45+.65*Math.sin(u)]
+    return [p[0]+(target[0]-p[0])*f,p[1]+(target[1]-p[1])*f,p[2]]
+   }
+   const [X,Y,z]=locate(t),[x,y]=M.screen(X,Y,z)
    if(x< -28||y< -28||x>M.w+28||y>M.h+28||z<2&&M.obscured(x,y))continue
-   const [nx,ny]=M.screen(...pose(b,t+.18,start))
+   const [nx,ny]=M.screen(...locate(t+.18))
    const age=t-start-b.rank*.17
    visible.push({b,x,y,z,dx:nx-x,dy:ny-y,splash:age>0&&age<duration})
   }

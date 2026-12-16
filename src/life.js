@@ -9,6 +9,7 @@ import {beetleLayout,beetleFrame,bearDaylight} from './christmas-beetle.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
+import {riverVisit,visitLift,feedParticles} from './river-terrace.js'
 import {winterLife} from './winter-life.js'
 import {pedestrianClearance,walkerRadius,roomFor} from './pedestrian-space.js'
 import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
@@ -50,6 +51,7 @@ export function pedestrianProfile(seed,allowStroller=true,still=false){
 function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianProfile(seed,true,freeze)){
  const {z,c}=M,s=clamp(z*.224,.64,4.35)*profile.height
  const [dx,dy]=heading,side=dx<0?-1:1,step=freeze?0:Math.sin(time*7*profile.speed+seed%100)
+ if(profile.seated)y+=s*1.6
  const col=profile.coat,skin=profile.skin,ink='#263043'
  const b=(X,Y,W,H,color)=>rect(c,x+X*s,y-Y*s,W*s,H*s,color)
  const line=(X,Y,U,V,color,w)=>{c.beginPath();c.moveTo(x+X*s,y-Y*s);c.lineTo(x+U*s,y-V*s);c.strokeStyle=color;c.lineWidth=Math.max(.65,w*s);c.stroke()}
@@ -61,7 +63,8 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  // Separate legs, shoes, shoulders, sleeves, head and winter accessories.
  for(const k of [-1,1]){
   const X=k*.72,foot=X+k*step*.63*side
-  line(X,4.1,foot,.65,profile.trousers,1.05);line(foot,.65,foot+side*.48,.48,ink,.68)
+  if(profile.seated){line(X,4.1,X+side*1.2,3.8,profile.trousers,1.05);line(X+side*1.2,3.8,X+side*1.25,2.1,profile.trousers,1.05);line(X+side*1.25,2.1,X+side*1.75,2,ink,.68)}
+  else {line(X,4.1,foot,.65,profile.trousers,1.05);line(foot,.65,foot+side*.48,.48,ink,.68)}
  }
  line(0,4.15,0,7.3,col,2.65)
  oval(0,7.05,1.55,1.04,col)
@@ -77,6 +80,11 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
   if(profile.shirt){path(c,[[x-.64*s,y-7.65*s],[x+.64*s,y-7.65*s],[x,y-4.9*s]],profile.shirt)}
   if(profile.crossed){line(-1.22,6.65,.85,5.75,col,.8);line(1.22,6.55,-.84,5.85,col,.8);line(-.35,6.2,.35,6.05,skin,.42)}
   if(profile.glasses){line(-.95,8.95,-.14,8.95,ink,.43);line(.14,8.95,.95,8.95,ink,.43);line(-.14,9.03,.14,9.03,ink,.19)}
+ }
+ if(profile.feeding){
+  const wave=Math.max(0,Math.sin(profile.throwPhase*Math.PI/.30))*1.6*(profile.throwPhase<.30?1:0)
+  line(side*1.05,6.6,side*(1.9+wave),5.4+wave,col,.95)
+  oval(side*(1.9+wave),5.4+wave,.28,.3,skin)
  }
  if(profile.talking){
   const wave=Math.sin(time*3+seed)*.55
@@ -604,6 +612,17 @@ export function animate(M){
    parkingStamp=stamp;actual=activityTime();activity=activityTime(Math.floor(Date.now()/60000),config.time);dailyWalkRates.clear();dailyWalkRolls.clear()
   }
   yardLife(M,time,actual,parkedDraws,vehicle,person)
+  M.riverFeeding=null
+  if(s>=1.38){
+   for(let id=0;id<2;id++){
+    const v=riverVisit(time,activity.hour,config.motion,id)
+    if(!v||!inside(v.p,walkBounds))continue
+    if(!M.riverFeeding||v.attract>M.riverFeeding.attract)M.riverFeeding=v
+    const lift=visitLift(M.height,v),[x,y]=M.screen(...v.p,lift),target=v.staying?v.water:[v.p[0]+(v.t>54?1:-1),v.p[1]],B=M.screen(...target),L=Math.hypot(B[0]-x,B[1]-y)||1
+    const profile={...pedestrianProfile(1412+id,false,true),seated:v.seated,feeding:v.throwing,throwPhase:v.phase}
+    parkedDraws.push({p:v.p,r:.48,draw:()=>{person(M,x,y,1412+id,time,v.staying||!config.motion,[(B[0]-x)/L,(B[1]-y)/L],profile);feedParticles(M,v,time)}})
+   }
+  }
   const allowed=(key,kind,extra,profile)=>{
    if(!dailyWalkRates.has(kind))dailyWalkRates.set(kind,pedestrianActivity(activity,kind))
    const p=dailyWalkRates.get(kind)

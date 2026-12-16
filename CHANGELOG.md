@@ -1,3 +1,7 @@
+## 1.8.5 — Nábřeží Svitavy a krmení kachen
+
+- Fotograficky odvozené pobytové stupně se samostatným jemnějším schodištěm, zábradlím a večerními světly. Dva návštěvníci přicházejí z náměstí, sedají a animovaně házejí krmení; reaguje část stávajícího hejna. Scéna pouze přes den. Geometrie orientační; komunikace a mosty beze změny.
+
 ## 1.8.4 — Oprava skutečného vedení komunikace na náměstí
 
 - Podél radnice vede dlážděný koridor k přístupu na malý most; samostatná příčná odbočka se napojuje na silnici 365 ještě před mostem. Stávající silniční geometrie a mosty zachovány. Dlažba, policejní trasy a kontrola překážek vycházejí ze stejných dat. Poloha je orientační podle dodaného snímku Mapy.com.

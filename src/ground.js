@@ -1,4 +1,5 @@
 import {yardGround} from './yard.js'
+import {drawRiverTerrace} from './river-terrace.js'
 import {number as standNumber} from './square-stops.js'
 import {drawTyrsova,fieldAxes} from './tyrsova.js'
 import {pitchMarkings} from './pitch-markings.js'
@@ -757,6 +758,7 @@ export function ground(a,data,trees){
  }
  }
  c.restore()
+ drawRiverTerrace(a)
  poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
  for(let r of sq.beds)poly(r.map(proj),P.park,P.snow,s*.55)
  for(let [x,y] of sq.trees)plant(x,y,x<-40&&y>2?8:3.3+Math.abs(x)%1.3,x*300|0,false)

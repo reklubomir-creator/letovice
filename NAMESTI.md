@@ -17,3 +17,7 @@ Radnice s delší zadní přístavbou k jihu je OSM way 113989407. Severní prů
 - [Letovický zpravodaj, leden 2025, titulní strana](https://www.mksletovice.cz/file/3555157#page=1). Fotografie stromu a betléma. Další [zimní fotografie, strana 4](https://www.moravskykras.eu/wp-content/uploads/2024/12/DMO_noviny_11_2024_A4_FINAL_nahled.pdf#page=4).
 - [Sebranice, 18. listopadu 2026](https://www.sebranice.eu/obecni-urad/novinky/573-vanocni-strom-v-letovicich). Letošní vánoční smrk pochází ze Sebranic.
 - [ČT24 o odstranění parkování před radnicí](https://ct24.ceskatelevize.cz/clanek/regiony/masarykovo-namesti-v-letovicich-prochazi-rekonstrukci-dostane-novou-dlazbu-zelen-i-vodni-prvek-6614).
+
+## Nábřeží Svitavy (1.8.5)
+
+Projekt [Dotknout se vody](https://janakastankova.cz/) (2011), [referenční fotografie](https://www.pinterest.com/pin/444237950719798494/). Světlé žulové pobytové stupně, jemnější schodiště, kovové zábradlí a zapuštěná svítidla. Poloha a rozměry jsou orientační rekonstrukce podle fotografie a existujících os mostů, nikoli geodetické zaměření. Krmení a pohyb postav jsou ilustrativní.
