@@ -1,4 +1,5 @@
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
 const tags=['height','building:levels','roof:shape','roof:height','roof:orientation','roof:direction']
 export function compactBuildings(objects,source){
  const buildings={}, nodes=objects.node||{}, ways=objects.way||{}
@@ -32,7 +33,7 @@ export async function buildAttributes(){
   const query='[out:json][timeout:15];node["entrance"]('+bbox+')->.e;(way["building"]["height"]('+bbox+');way["building"]["building:levels"]('+bbox+');way["building"]["roof:shape"]('+bbox+');way["building"]["roof:height"]('+bbox+');way(bn.e)["building"];)->.b;.b out body;.e out body;'
   for(const endpoint of endpoints){
    try{
-    const r=await fetch(endpoint,{method:'POST',body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(22000)})
+    const r=await fetch(endpoint+'?'+new URLSearchParams({data:query}),{signal:AbortSignal.timeout(22000)})
     if(!r.ok)throw Error('HTTP '+r.status)
     const raw=await r.json()
     if(!Array.isArray(raw.elements)||raw.remark)throw Error('Incomplete Overpass response')
@@ -46,7 +47,9 @@ export async function buildAttributes(){
    }catch(e){console.warn('Optional building attributes:',String(e))}
   }
  }
- writeFileSync('dist/data/building-attributes.json',JSON.stringify(result))
+ const json=JSON.stringify(result)
+ writeFileSync('dist/data/building-attributes.json',json)
+ writeFileSync('dist/data/building-attributes.json.gz',gzipSync(json))
  console.log('OSM building attributes:',result.source,Object.keys(result.buildings).length)
  return result
 }
