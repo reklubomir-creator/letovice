@@ -1,3 +1,4 @@
+import {prepareOsmPlaces} from './osm-places.js'
 import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
  ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi stromem a cestou u řeky stojí otevřený betlém s dřevěnými postavami otočenými k radnici.','strom trhy betlém centrum'],
@@ -51,7 +52,8 @@ export const places=[
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
 ].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
-export function makeSearch(data,index){
+export function makeSearch(data,index,osmSource=[]){
+ const catalog=prepareOsmPlaces(data,osmSource,places),allPlaces=catalog.all
  let streets=new Map(),addrs=[]
  for(let l of data.lines){
   if(!l.name||!['trunk','primary','secondary','tertiary','residential','service','unclassified','living_street','pedestrian','footway'].includes(l.k))continue
@@ -67,7 +69,7 @@ export function makeSearch(data,index){
  }
  const areas=index.villages.map(([name,x,y])=>({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Část města'}))
  for(const [name,x,y]of index.outside||[])areas.push({name,x:x/10,y:y/10,z:2.9,kind:'area',sub:'Okolí Letovic'})
- const entries=[...places,...streets.values(),...areas,...addrs].map(p=>({...p,key:norm(p.name),terms:norm([p.name,p.alias||'',p.sub].join(' '))}))
+ const entries=[...allPlaces,...streets.values(),...areas,...addrs].map(p=>({...p,key:norm(p.name),terms:norm([p.name,p.alias||'',p.sub].join(' '))}))
  function search(term){
   let str=norm(term).replace(/\s*\/\s*/g,'/').replace(/\b(nam|namesti)\b/g,'namesti')
   if(!str)return places.slice(0,7)
@@ -85,8 +87,8 @@ export function makeSearch(data,index){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
-  const matches=places.filter(p=>p.ids.includes(id))
-  if(matches.length>1)return {...matches[0],name:matches.map(p=>p.name).join(' / '),text:'Společná budova: '+matches.map(p=>p.name).join(', ')+'. '+matches[0].text}
+  const matches=catalog.byBuilding.get(id)||[]
+  if(matches.length>1)return {...matches[0],name:'Místa v budově',sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,related:matches}
   if(matches.length)return matches[0]
   if(id){
    const b=data.buildings.find(b=>b.id===id)
@@ -106,7 +108,9 @@ export function makeSearch(data,index){
   if(pool&&pointIn([x,y],pool.rings[0]))return byId.bazen
   const a=20*Math.PI/180,dx=x-byId.letiste.x,dy=y-byId.letiste.y
   if(!id&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=235&&Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=20)return byId.letiste
-  return places.find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
+  const nearby=catalog.osm.filter(p=>!id&&!p.ids.length&&Math.hypot(p.x-x,p.y-y)<Math.min(7,Math.max(2,12/z))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))
+  if(nearby.length)return nearby.length===1?nearby[0]:{...nearby[0],name:'Místa v okolí',sub:nearby.length+' míst a provozoven',osm:null,related:nearby}
+  return allPlaces.filter(p=>!p.osm||p.ids.includes(id)).find(p=>Math.hypot(p.x-x,p.y-y)<Math.min(35,Math.max(7,24/z)))
  }
- return {search,lookup,streets,addrs}
+ return {search,lookup,streets,addrs,catalog}
 }
