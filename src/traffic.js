@@ -251,17 +251,20 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   const queue=(p,draw)=>draws.push({depth:depth(p),draw})
   for(const item of parkedDraws)queue(item.p,item.draw)
   const trainRuns=live.filter(r=>r.train)
-  const activeKeys=new Set(trainRuns.map(runKey))
+  const trainsByKey=new Map(trainRuns.map(run=>[runKey(run),run]))
+  const activeKeys=new Set(trainsByKey.keys())
   for(const [k,s] of trainStates)if(!activeKeys.has(k))trainStates.delete(k)
   // Existing reservations move first, front to back in each direction.
-  for(const s of [...trainStates.values()].sort((a,b)=>b.at-a.at)){
+  const reservations=[...trainStates.values()].sort((a,b)=>b.at-a.at)
+  for(const s of reservations){
    if(s.done)continue
-   const run=trainRuns.find(r=>runKey(r)===s.key)
+   const run=trainsByKey.get(s.key)
    if(!run)continue
    const track=trainPath(run.trip[4],s.track)
-   if(gpsMotion.has(s.key))s.time=Math.floor(run.t)+now%1000/1000-step
-   advanceTrain(s,[...trainStates.values()].filter(o=>o!==s&&!o.done),targetFor(run,s.track),step,track.len)
-   if(s.at>track.len+trainLength(s.count))s.done=true
+   const clock=Math.floor(run.t)+now%1000/1000
+   if(gpsMotion.has(s.key))s.time=clock-step
+   advanceTrain(s,reservations.filter(o=>o!==s&&!o.done),targetFor(run,s.track),step,track.len,clock)
+   if(s.at-(s.count-1)*18-8.7>track.len)s.done=true
   }
   // Prefer a free parallel track when the normal track is occupied.
   for(const run of trainRuns.sort((a,b)=>a.enter-b.enter)){
@@ -274,7 +277,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const reserved=[...trainStates.values()].filter(o=>!o.done),predict=targetFor(run,preferred)
    const avoid=reserved.some(o=>{
     if(o.track!==preferred||o.reverse!==reverse)return false
-    const other=trainRuns.find(r=>runKey(r)===o.key)
+    const other=trainsByKey.get(o.key)
     if(!other)return false
     const target=targetFor(other,o.track)
     return forecastConflict(dt=>predict(t+dt),count,dt=>Math.max(o.at,target(o.time+dt)),o.count,Math.min(600,Math.max(0,run.exit-t+60)))
@@ -324,6 +327,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const age=time-start
    if(age<0)continue
    const l=road(id),key='car:'+id+':'+Math.round((day*86400+start)*1000)
+   if(age*speed>l.len&&!states.has(key)&&!pendingRoad.has(key))continue
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
   }
   for(const v of police){
