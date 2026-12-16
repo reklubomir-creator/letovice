@@ -216,6 +216,16 @@ export function alignSidewalks(lines){
   }
  }
 }
+// Approximate local geometry from the supplied December 2026 map reference.
+// The endpoints match existing street graph nodes. No general traffic is generated here.
+export const squareAccessPoints=[[44.6,18.3],[27,16.3],[12,14.4],[-8,11.8],[-28,9.3],[-48,6.8],[-58,5.5],[-61,2],[-61,-12],[-60.6,-26.2]]
+export const squareAccessWidth=4.4
+export function squareAccessGap(p){
+ return Math.min(...squareAccessPoints.slice(1).map((b,i)=>{
+  const a=squareAccessPoints[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1)
+  return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+ }))
+}
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
@@ -366,6 +376,10 @@ export function cityData(city,sq){
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})
  const square={}
  for(let [k,v] of Object.entries(sq))if(Array.isArray(v))square[k]=k==='beds'?v.map(r=>r.map(geo)):typeof v[0]==='number'?geo(v):v.map(geo)
+ // Keep furnishings out of the designated service corridor.
+ square.trees=square.trees.filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+ square.benches=square.benches.filter(p=>squareAccessGap([p[0]+.9,p[1]+.1])>squareAccessWidth/2+1.3)
+ lines.push({id:-180011,k:'service',name:'',bridge:0,w:squareAccessWidth,detail:['1','paving_stones'],policeOnly:true,b:bounds(squareAccessPoints),...distancePath(squareAccessPoints)})
  if(square.xmasTree)square.nativityApprox=[square.xmasTree[0]-10.9,square.xmasTree[1]-.9]
  // The source has a crossing for each direction at the same node.
  const props=(city.props||[]).filter(([k,x,y,angle])=>
