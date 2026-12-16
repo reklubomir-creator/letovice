@@ -1,3 +1,7 @@
+## 1.7.98-1 — Denní parkování u nádraží
+
+- Podélné řady v uživatelem označeném prostoru mezi Nádražní a kolejištěm; orientační geometrie, s kontrolou kolizí vozidel s průjezdy, nástupišti, kolejemi a stavbami. Vysoká denní obsazenost podle stávajícího režimu nádražních parkovišť.
+
 ## 1.7.98 — Kontrola kolizí a optimalizace výkonu
 
 - Kontrola shody kamery s podkladem včetně svislého rozsahu; prostorový index výběru objektů při klepnutí místo procházení všech zásahových polygonů.
