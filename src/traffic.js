@@ -401,7 +401,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
   // Illustrative extra vehicles occupy only free space. They never enter the
   // collision solver, so a guessed queue cannot hold back a real GPS vehicle.
-  if(queues.size){
+  if([...queues.values()].some(q=>q.active||q.cars.some(Boolean))){
    const occupied=roadIndex()
    for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len)occupied.put(v.id,roadPose(v.l,v.state.d,v.half,v.width))
    for(const w of walkers)occupied.put(w,walkerBox(w.p,w.r))
@@ -409,7 +409,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     const bus=states.get('bus:'+k)
     if(bus)q.base=bus.d
     q.cars=stepQueue(q.cars,q.active,q.base,q.observation?.speed||0,q.path.len,step)
-    if(!q.active&&!q.cars.some(Boolean)){queues.delete(k);continue}
+    if(!q.active&&!q.cars.some(Boolean))continue
     const barriers=gates.get(q.key)||[]
     for(const [i,car] of q.cars.entries()){
      if(!car)continue
