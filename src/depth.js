@@ -77,12 +77,14 @@ export const DEPTH_TILE=16
 export function depthTiles(levels,w,h){
  const stride=Math.ceil(w/DEPTH_TILE),rows=Math.ceil(h/DEPTH_TILE)
  const max=new Float32Array(stride*rows).fill(-Infinity)
- for(let y=0;y<h;y++){
-  const row=y*w,tileRow=Math.floor(y/DEPTH_TILE)*stride
-  for(let x=0;x<w;x++){
-   const i=tileRow+Math.floor(x/DEPTH_TILE),v=levels[row+x]+y+.5
-   if(v>max[i])max[i]=v
+ for(let ty=0;ty<rows;ty++)for(let tx=0;tx<stride;tx++){
+  let peak=-Infinity
+  const x0=tx*DEPTH_TILE,x1=Math.min(w,x0+DEPTH_TILE),y0=ty*DEPTH_TILE,y1=Math.min(h,y0+DEPTH_TILE)
+  for(let y=y0;y<y1;y++){
+   const row=y*w,offset=y+.5
+   for(let x=x0;x<x1;x++){const v=levels[row+x]+offset;if(v>peak)peak=v}
   }
+  max[ty*stride+tx]=peak
  }
  return {max,stride}
 }
