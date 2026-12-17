@@ -179,3 +179,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## 1.9.9.8 – západní závora P6812
 
 - Kódový commit 434d63180cfaf7098d9086a9266f791a9bdc53f5. 274/274 testů, build, místní otevřený a zavřený stav ve čtyřech natočeních, Actions #446 úspěšné, živé Pages 1.9.9.8 ověřeny v Chrome, čtyři soubory shodné s buildem. Verze 1.9.9.7 (Actions #445) ponechávala po natočení západního ramene v mapě 0,42 m k protější hraně vozovky. 1.9.9.8 odvozuje délku od příčného průmětu ramene. Všechny tři závory v testu překryly šířku modelované vozovky a splnily odstup od vyhlazené geometrie kolejí i obrysu vozů. Vzhled čeká na uživatelskou přejímku.
+
+## 1.9.9.9 – přejezdy U Zastávky a Tyršova
+
+- Kódový commit 4c0f5f5de5b1ba3fdc4eabb9e58ac21f2c33de4b. 275/275 testů, build, místní otevřený a zavřený stav obou přejezdů ve čtyřech natočeních, Actions #447 úspěšné, oba přejezdy na Pages ověřeny v Chrome, pět souborů shodných s buildem. P6814 U Zastávky: dvě závory na společných stožárech, projektové délky 5,5 m a 6 m, přiřazení a polohy odhadnuty z panoramatu a mapové geometrie. P6815 Tyršova: dvojice kratších ramen u mostu, jedno delší na protějším příjezdu, sdružené výstražníky, dvojice hlav směrem k Tyršově a Halasově. Polohy a délky P6815 jsou modelové, červené svítilny na ramenech zachovány. Doprava zastavuje před závorami z obou směrů. Vzhled čeká na ruční přejímku.
