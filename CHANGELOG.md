@@ -1,3 +1,7 @@
+# 1.9.9
+
+- P6812 Sasina má tři ramena a tři výstražníky se společnou signalizací. U jižního příjezdu rameno v mapě zakrývá celou komunikaci. Vozidlo projíždějící oběma částmi přejezdu čeká před prvním ramenem.
+
 # 1.9.8.5
 
 - Panel spojů uvádí stejný 20sekundový odstup, jaký používá vykreslování GPS poloh.

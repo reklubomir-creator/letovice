@@ -7,9 +7,9 @@ import {bayRoute,departures} from './square-stops.js'
 import {alignment,coach} from './rail.js'
 import {roadPose,roadIndex,walkerBox,laneMatcher} from './road-collision.js'
 import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
-import {gateGeometry} from './topology.js'
+import {crossingGateSigns,gateGeometry} from './topology.js'
 import {panel,faceView,approachNormal} from './oriented-props.js'
-import {crossingTrackRange,crossingTrainWindow,crossingState,crossingLights} from './crossing.js'
+import {crossingTrackRange,crossingTrainWindow,crossingStates,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {emergencyTrips} from './vehicle-life.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
@@ -320,7 +320,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const t=state?.time??(Math.floor(run.t)+now%1000/1000),lane=state?.track??preferredOf(run)
    windowsFor(run,crossings,lane).forEach((w,k)=>{if(w)windows[k].push([w[0]-t,w[1]-t])})
   }
-  const signals=windows.map(w=>crossingState(w,0)),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
+  const signals=crossingStates(crossings,windows,0),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
   const items=[],seen=new Set(),spawnIndex=roadIndex()
   for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width))
   for(const w of walkers)spawnIndex.put(w,walkerBox(w.p,w.r))
@@ -452,7 +452,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   if(M.z>1)for(const [k,z] of crossings.entries()){
    const [x,y]=M.screen(z.x,z.y)
    if(x<-100||x>M.w+100||y<-100||y>M.h+100)continue
-   drawGates(M,z,signals[k],now,queue)
+   drawGates(M,z,signals[k],now,queue,crossings[z.signalOwner]?.number)
   }
   if(M.z>1.3&&railSignals.length){
    const active=[...trainStates.values()]
@@ -476,16 +476,16 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  }
 }
 
-function drawGates(M,z,state,now,queue){
+export function drawGates(M,z,state,now,queue,number=z.number){
  const lights=crossingLights(state.mode,now)
  const c=M.c,s=M.z
  const stroke=(a,b,col,w)=>{c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=Math.max(.7,w*s);c.lineCap='round';c.stroke()}
  const screen=p=>M.screen(...p)
- for(const sign of [-1,1]){
+ for(const sign of crossingGateSigns(z)){
   const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
   const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
-  const [nx,ny]=approachNormal(z.angle,sign),frontVisible=faceView(M.cam,nx,ny)>0
+  const [nx,ny]=approachNormal(g.angle,sign),frontVisible=faceView(M.cam,nx,ny)>0
   queue(g.base,()=>{stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)})
   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
   const ground=f=>[g.hinge[0]+(g.tip[0]-g.hinge[0])*f,g.hinge[1]+(g.tip[1]-g.hinge[1])*f]
@@ -514,10 +514,10 @@ function drawGates(M,z,state,now,queue){
   },(ctx,w,h)=>{
    ctx.fillStyle='#858990';ctx.fillRect(-w,-h,2*w,2*h)
    ctx.fillStyle='#a2a4a8';ctx.fillRect(-w+.08*unit,-h+.08*unit,2*w-.16*unit,2*h-.16*unit)
-   if(z.number){
+   if(number){
     ctx.fillStyle='#f8f8f3';ctx.fillRect(-.83*unit,.12*unit,1.66*unit,.47*unit)
     ctx.fillStyle='#30343a';ctx.font='bold '+(.33*unit)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
-    ctx.fillText(z.number,0,.36*unit)
+    ctx.fillText(number,0,.36*unit)
    }
   })
   })

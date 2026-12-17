@@ -180,7 +180,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    const angle=Math.atan2(e.b[1]-e.a[1],e.b[0]-e.a[0])
    let old=crossings.find(c=>Math.hypot(c.x-p[0],c.y-p[1])<11&&Math.abs(Math.sin(c.angle-angle))<.45)
    if(old){if(old.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<.4))continue;old.points.push(p);old.x=old.points.reduce((n,q)=>n+q[0],0)/old.points.length;old.y=old.points.reduce((n,q)=>n+q[1],0)/old.points.length}
-   else crossings.push({x:p[0],y:p[1],angle,w:e.l.w,points:[p]})
+   else crossings.push({x:p[0],y:p[1],angle,w:e.l.w,points:[p],intersectingRoadId:e.l.id})
   }
  }
  // Official Správa železnic inventory (2021), matched by coordinates, never guessed.
@@ -255,22 +255,54 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    if(chosen)z.approaches[sign]=chosen
   }
  }
+ // The mapped Sasina road crosses the rails twice around the same junction.
+ // Keep both alignments for road/rail matching, and model a single crossing.
+ const sasina=crossings.findIndex(z=>z.number==='P6812'&&z.intersectingRoadId===147025594)
+ if(sasina>=0){
+  const main=crossings[sasina]
+  const branch=crossings.find(z=>!z.number&&z.intersectingRoadId===main.intersectingRoadId&&Math.hypot(z.x-main.x,z.y-main.y)<10)
+  if(branch){
+   branch.signalOwner=sasina
+   // Both inferred western arms reached the same road. Keep the one from
+   // the main alignment and follow the mapped bend for the northern arm.
+   const north=Math.sin(branch.angle)<0?1:-1
+   const reference=[784.8,3582.2]
+   const approach=[...roadFind(reference,6)]
+    .filter(e=>e.l.id===branch.intersectingRoadId)
+    .map(e=>({...nearest(reference,e),width:e.l.w}))
+    .sort((a,b)=>a.d-b.d)[0]
+   if(approach&&approach.d<2){
+    const dx=approach.q[0]-branch.x,dy=approach.q[1]-branch.y
+    const u=dx*Math.cos(branch.angle)+dy*Math.sin(branch.angle)
+    const angle=Math.cos(approach.angle-branch.angle)<0?approach.angle+Math.PI:approach.angle
+    branch.approaches[north]={u,center:approach.q,angle,roadWidth:approach.width,roadCenter:0}
+   }
+   branch.gateSigns=branch.approaches[north]?[north]:[]
+  }
+  // The documented southern approach spans the entire carriageway. Estimate
+  // its width from the mapped road; do not treat it as a surveyed length.
+  const south=Math.sin(main.angle)>0?1:-1
+  main.barrierConfig={[south]:{coverage:'full'}}
+ }
  return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,propHeadings,...streetFurniture(lines,crossings,buildings,zones)}
 }
 
 const crossingSpread=z=>Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*Math.cos(z.angle)+(q[1]-z.y)*Math.sin(z.angle))))
+const twoGateSigns=[-1,1]
+export const crossingGateSigns=z=>z.gateSigns??twoGateSigns
 export function gateOffset(z,sign){return Math.abs(z.approaches?.[sign]?.u??(crossingSpread(z)+3.3))}
 export function gateGeometry(z,sign,closed){
- const co=Math.cos(z.angle),si=Math.sin(z.angle),approach=z.approaches?.[sign]
- const u=sign*gateOffset(z,sign),v=approach?.v??(-sign*(z.w/2+.75))
- const world=(a,b,h=0)=>[z.x+a*co-b*si,z.y+a*si+b*co,h]
+ const approach=z.approaches?.[sign],angle=approach?.angle??z.angle,co=Math.cos(angle),si=Math.sin(angle)
+ const [x,y]=approach?.center??[z.x,z.y],width=approach?.roadWidth??z.w
+ const u=approach?.center?0:sign*gateOffset(z,sign),v=approach?.v??(-sign*(width/2+.75))
+ const world=(a,b,h=0)=>[x+a*co-b*si,y+a*si+b*co,h]
  // Per-approach configuration: explicit measured length wins; coverage is a
  // geometry-based estimate, not evidence of the actual crossing type.
- const config=z.barrierConfig?.[sign],width=approach?.roadWidth??z.w
+ const config=z.barrierConfig?.[sign]
  const edge=Math.abs(v-(approach?.roadCenter??0))-width/2
  const estimate=config?.coverage==='full'?width+Math.max(0,edge):approach?.arm??(z.w/2+.9)
  const arm=Number.isFinite(config?.length)&&config.length>0?config.length:estimate,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
- return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.85,v,2.4),signalBase:world(u+sign*.85,v)}
+ return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.85,v,2.4),signalBase:world(u+sign*.85,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
 function clearOfLines(p,search,margin){
@@ -299,7 +331,7 @@ export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[
  const solids=polygonIndex([...buildings,...zones.filter(z=>['parking','water','swimming_pool','bus_station'].includes(z.k))])
  // Keep the gap between garage doors and the street open for vehicles.
  const garages=polygonIndex(buildings.filter(b=>b.k==='garage'||b.k==='garages'||b.k==='carport'))
- const points=crossings.flatMap(z=>[-1,1].flatMap(sign=>{const g=gateGeometry(z,sign,1);return [g.base,g.signalBase,g.tip]}))
+ const points=crossings.flatMap(z=>crossingGateSigns(z).flatMap(sign=>{const g=gateGeometry(z,sign,1);return [g.base,g.signalBase,g.tip]}))
  const lampIndex=index(lamps.map(l=>({pts:[l.p,l.p],w:0})))
  const nearGate=(p,margin)=>points.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<margin)
  return {

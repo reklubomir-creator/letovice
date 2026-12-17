@@ -58,6 +58,17 @@ export function crossingState(windows,t){
  }
  return {mode:red?'red':dark?'dark':'white',arm,blocked:red}
 }
+
+// Keep the track range of each branch while sharing the signal state.
+export function crossingStates(crossings,windows,t){
+ const combined=windows.slice()
+ for(const [k,{signalOwner}] of crossings.entries()){
+  if(signalOwner!==undefined&&windows[k].length)combined[signalOwner]=combined[signalOwner].concat(windows[k])
+ }
+ const states=combined.map(w=>crossingState(w,t))
+ return states.map((state,k)=>states[crossings[k].signalOwner]??state)
+}
+
 export function crossingLights(mode,ms){
  return {redLeft:mode==='red'&&Math.floor(ms/500)%2===0,redRight:mode==='red'&&Math.floor(ms/500)%2===1,white:mode==='white'&&Math.floor(ms/1000)%2===0}
 }

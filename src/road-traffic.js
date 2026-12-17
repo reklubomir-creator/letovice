@@ -21,7 +21,17 @@ export function routeGates(path,crossings){
    out.push({k,dir,gate,at})
   }
  }
- return out.sort((a,b)=>a.gate-b.gate)
+ out.sort((a,b)=>a.gate-b.gate)
+ // On a through route the branches of one installation share the first
+ // stop line, so a car already inside the crossing can clear both tracks.
+ return out.filter((g,i)=>{
+  const owner=crossings[g.k].signalOwner??g.k
+  for(let j=i-1;j>=0&&g.gate-out[j].gate<20;j--){
+   const before=out[j]
+   if(before.k!==g.k&&(crossings[before.k].signalOwner??before.k)===owner)return false
+  }
+  return true
+ })
 }
 // Predict a moving leader using oriented lane geometry and, on shared paths,
 // actual arc distance. No changes to live GPS positions or route reservations.

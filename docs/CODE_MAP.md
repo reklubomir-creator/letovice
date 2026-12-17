@@ -20,7 +20,7 @@
 | src/rail.js | alignment, coach |
 | src/rail-dispatch.js | chooseTrack, advanceTrain, trainLength, forecastConflict |
 | src/rail-signals.js | loadRailSignals, signalAspect, drawRailSignal |
-| src/crossing.js | crossingTrackRange, crossingTrainWindow, crossingState, crossingLights |
+| src/crossing.js | crossingTrackRange, crossingTrainWindow, crossingState, crossingStates, crossingLights |
 | src/road-traffic.js | routeGates, advanceRoad, followingCaps; predikce odstupu a okamžitá kolizní kontrola |
 | src/traffic.js | followingCache; 4 Hz komfortní predikce, reset po dlouhém výpadku |
 | src/vehicle-style.js | cargoFaces, truckBeacon; neprůhledné korby/návěsy, stabilní majáky |

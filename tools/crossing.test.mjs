@@ -1,8 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {crossingState,crossingLights,crossingTrackRange,crossingTrainWindow} from '../src/crossing.js'
-import {gateGeometry,transportDetails} from '../src/topology.js'
-import {geo,cityData} from '../src/geo.js'
+import {crossingState,crossingStates,crossingLights,crossingTrackRange,crossingTrainWindow} from '../src/crossing.js'
+import {crossingGateSigns,gateGeometry,prepareCity,transportDetails} from '../src/topology.js'
+import {camera,geo,cityData,distancePath} from '../src/geo.js'
+import {alignment} from '../src/rail.js'
+import {routeGates,advanceRoad} from '../src/road-traffic.js'
+import {drawGates} from '../src/traffic.js'
 import {readFileSync} from 'node:fs'
 const w=[[100,120]]
 test('Czech crossing animation: blackout, warning, lowering, passage, lifting, warning, blackout, white',()=>{
@@ -52,4 +55,66 @@ test('Only the mapped Tyršova crossing P6815 has active barrier LEDs',()=>{
  assert.equal(led[0].number,'P6815')
  const [x,y]=geo([16.5702744,49.5426961])
  assert.ok(Math.hypot(led[0].x-x,led[0].y-y)<20)
+})
+
+test('Sasina has three synchronised assemblies across both mapped branches',()=>{
+ const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
+ const data=prepareCity(read('city'),read('square'))
+ const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ const owner=crossings.findIndex(z=>z.number==='P6812')
+ const branch=crossings.findIndex(z=>z.signalOwner===owner)
+ assert.notEqual(owner,-1)
+ assert.notEqual(branch,-1)
+ const main=crossings[owner],fork=crossings[branch]
+ assert.equal(main.intersectingRoadId,fork.intersectingRoadId)
+ assert.ok(Math.abs(Math.hypot(main.x-fork.x,main.y-fork.y)-6.8)<.2)
+ assert.deepEqual(crossingGateSigns(main),[-1,1])
+ assert.deepEqual(crossingGateSigns(fork),[1])
+ const north=fork.approaches[1],northGate=gateGeometry(fork,1,1)
+ assert.ok(north.center[1]<fork.y-7)
+ assert.ok(northGate.base[0]<north.center[0]&&northGate.signalBase[1]<northGate.base[1])
+ assert.ok(Math.abs((northGate.tip[0]-northGate.hinge[0])*Math.cos(north.angle)+(northGate.tip[1]-northGate.hinge[1])*Math.sin(north.angle))<1e-8)
+ assert.equal(crossings.filter(z=>z.signalOwner!==undefined).length,1)
+ const south=main.approaches[-1],gate=gateGeometry(main,-1,1)
+ const lateral=-(gate.tip[0]-main.x)*Math.sin(main.angle)+(gate.tip[1]-main.y)*Math.cos(main.angle)
+ assert.ok(Math.abs(lateral-(south.roadCenter-south.roadWidth/2))<1e-8)
+ for(const raw of data.tracks){
+  const track=alignment(raw,()=>329)
+  const ranges=[main,fork].map(z=>crossingTrackRange(z,track))
+  assert.ok(ranges.every(Boolean))
+  const windows=crossings.map(()=>[])
+  for(const [i,k] of [owner,branch].entries())windows[k].push(crossingTrainWindow(ranges[i],5,t=>t*10,0,100))
+  const start=Math.min(windows[owner][0][0],windows[branch][0][0])
+  const finish=Math.max(windows[owner][0][1],windows[branch][0][1])
+  for(const [t,mode,arm] of [[start-16,'dark',0],[start-5,'red',1],[finish+2,'red',1],[finish+6,'red',0],[finish+10,'white',0]]){
+   const state=crossingStates(crossings,windows,t)
+   assert.equal(state[owner],state[branch])
+   assert.equal(state[owner].mode,mode)
+   assert.equal(state[owner].arm,arm)
+  }
+ }
+ for(const q of [0,1,2,3])for(const arm of [0,1]){
+  const cam=camera(()=>329,q),enqueued=[]
+  const noop=()=>{}
+  const ctx=Object.fromEntries(['beginPath','moveTo','lineTo','stroke','fill','closePath','save','transform','restore','fillRect','arc','fillText'].map(key=>[key,noop]))
+  const M={cam,c:ctx,z:9,screen:(...p)=>cam.proj(...p).map(v=>v*9)}
+  const queue=(p,paint)=>{assert.ok(p.every(Number.isFinite));enqueued.push(paint)}
+  for(const z of [main,fork])drawGates(M,z,{mode:arm?'red':'white',arm},0,queue,main.number)
+  assert.equal(enqueued.length,36)
+  for(const paint of enqueued)paint()
+ }
+
+ const road=data.lines.find(l=>l.id===main.intersectingRoadId)
+ for(const l of [road,distancePath(road.pts.slice().reverse())]){
+  const gates=routeGates(l,crossings).filter(g=>g.k===owner||g.k===branch)
+  assert.equal(gates.length,1)
+  const [stop]=gates
+  const state={d:stop.gate-4,time:0,speed:5}
+  const origin=state.d
+  const bus={l,gates,state,target:t=>origin+t*10,half:2,width:1,maxSpeed:12}
+  for(let i=0;i<35;i++)advanceRoad([bus],new Set([owner,branch]),.1)
+  assert.ok(Math.abs(state.d-(stop.gate-3))<.003)
+  for(let i=0;i<50;i++)advanceRoad([bus],new Set(),.1)
+  assert.ok(state.d>stop.at)
+ }
 })
