@@ -36,7 +36,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Zachovat animace dopravy, chodců, počasí a denní doby. Optimalizovat dlouhodobý běh, nepřidávat zbytečné rendery a respektovat omezení zařízení.
 - Filmový režim je výlučný se sledováním GPS a spoje. Ukončení Esc, dotykem nebo kliknutím; obnovit ovládání a předchozí stav kamery. Ošetřit také externí ukončení fullscreen.
 - Ověřit desktop, mobilní prohlížeče, dlouhodobou plynulost, paměť, návrat ovládání a přechody kamery. Dodržet checkpointy, testy, build a ověření GitHub Pages dle revize 2.1.
-- Stav: implementováno 1.9.6; 254/254 testů, místní build, přejímka desktop fullscreen a mobilní fallback. Cyklická trasa ověřena jednotkově; krátké měření PERFORMANCE-1.9.6.md, dlouhodobý běh a paměť neověřeny. Čeká nasazení.
+- Stav: implementováno 1.9.6; 254/254 testů, místní build, přejímka desktop fullscreen a mobilní fallback. Cyklická trasa ověřena jednotkově; krátké měření PERFORMANCE-1.9.6.md, dlouhodobý běh a paměť neověřeny. Actions #341 success a živá mobilní přejímka Pages; šest shodných souborů.
 
 ## 1.9.7 – plán: přirozený pohyb vlastní GPS v živé mapě
 
