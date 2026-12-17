@@ -137,3 +137,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## Checkpoint 1.9.3 – Družstevní a první fáze plynulosti
 
 - Ruční korekce bodů 865/4 a 865/8, 6 beze změny, cíl adventního okénka 16 na 766.3, 165.5 m. Strict coverage, úsporné náhledy, interpolace 5° a zoomu. 248/248 testů, místní build; měření viz PERFORMANCE-1.9.3.md. Kódový commit 9fcc1e0bbd13a1d6f4b355d697a664f8ea13fde3, Actions #338 úspěch; živé Pages mobilní Chromium a 7 souborů bajtově shodných. Cíl okénka vizuálně správně na opraveném konci domu; emulace půlnoci prošla.
+
+## Checkpoint 1.9.4 – národní železniční jízdní řád
+
+- 49 variant CZPTT, k 17.12. 22 doplněných jízd, z toho 20 průjezdných. 250/250 testů, místní build a desktop/mobil Chromium pro rj 251. Zdroj a nepokryté údaje viz RAIL-1.9.4.md. Nasazení čeká.

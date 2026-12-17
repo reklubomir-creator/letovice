@@ -5,6 +5,9 @@ const operators={
 export function livery(run){
  const line=String(run?.line||''),operator=run?.operator||operators[line]||(['S2','S22','R19'].includes(line)?'České dráhy':'')
  if(/regiojet/i.test(operator))return {base:'#f5cf25',stripe:'#24252b',lower:'#e3ae19',roof:'#dddddb',upper:'#30343d',operator}
+ if(/leo express/i.test(operator))return {base:'#252930',stripe:'#c99235',lower:'#181c21',roof:'#33363a',upper:'#d9b469',operator}
+ if(run?.category==='rj'&&/öbb|austrian/i.test(operator))return {base:'#c5303b',stripe:'#ecebe4',lower:'#631e29',roof:'#6f7376',upper:'#34383d',operator}
+ if(run?.category==='rj'||['EC','IC','Ex','R'].includes(run?.category)&&run?.scheduleSource==='CZPTT')return {base:'#d6e5ec',stripe:'#1f6194',lower:'#2d4865',roof:'#a4abb2',upper:'#233a55',operator}
  if(/arriva/i.test(operator))return {base:'#f1f3eb',stripe:'#058c89',lower:'#087e80',roof:'#d2d9d7',upper:'#233a43',operator}
  if(line==='S2')return {base:'#f0f0eb',stripe:'#c91f32',lower:'#aeb6bd',roof:'#c8ced2',upper:'#303b45',door:'#cb243a',nose:'#c9283c',operator}
  if(line==='R19'||line==='S22')return {base:'#e8edf0',stripe:'#1767a8',lower:'#16487e',roof:'#b8c5ce',upper:'#244866',operator}

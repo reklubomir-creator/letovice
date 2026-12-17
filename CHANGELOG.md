@@ -1,3 +1,8 @@
+# 1.9.4
+
+- Národní železniční jízdní řád CZPTT/JrUtil: lokální výřez 49 variant jízd včetně dálkových vlaků bez zastavení v Letovicích, s kalendářem a deduplikací IDS JMK.
+- Rozpoznání železnice dle druhu dopravy, kategorie a typového modelu, detail plánovaných zastávek a transparentní označení zdroje, bez vymyšlené GPS.
+
 # 1.9.3
 
 - Ruční korekce přesných adresních bodů Družstevní 865/4 a 865/8 podle majitele, 865/6 beze změny; vyhledávání, detail budovy a adventní okénko 16 využívají nový bod.

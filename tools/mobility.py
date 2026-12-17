@@ -13,7 +13,10 @@ def operator(route_id):
  return '' if re.search(r'KORDIS|IDS JMK|Integrovan',name,re.I) else name
 stops={r['stop_id']:[r['stop_name'],round((float(r['stop_lon'])-16.574317)*72360,2),round((49.54668-float(r['stop_lat']))*111230,2),r.get('platform_code','')] for r in rows('stops')}
 local={k for k,v in stops.items()if -5810<v[1]<5500 and -7770<v[2]<4050}
-trips={r['trip_id']:[routes[r['route_id']],r['trip_headsign'],r['service_id'],operator(r['route_id'])] for r in rows('trips')}
+def route_mode(r):
+ n=int(route_rows[r]['route_type'])
+ return 'rail' if n==2 or 100<=n<200 else 'bus'
+trips={r['trip_id']:[routes[r['route_id']],r['trip_headsign'],r['service_id'],operator(r['route_id']),route_mode(r['route_id']),int(route_rows[r['route_id']]['route_type'])] for r in rows('trips')}
 times=collections.defaultdict(list)
 for r in rows('stop_times'):
  times[r['trip_id']].append([r['stop_id'],r['arrival_time'],r['departure_time']])
@@ -100,8 +103,7 @@ def secs(x):
 nums={k:v for v,k in re.findall(r': [^/]+/(\S+) = (\d+)',src.read('api.txt').decode('utf-8-sig'))}
 services=[];used=set()
 @lru_cache(None)
-def legset(line,ids,before,after):
- train=line in ['S2','S22','R19']
+def legset(line,ids,before,after,train):
  points=[stops[s][1:3]for s in ids]
  if train:
   north=stops[after or ids[-1]][2]<stops[before or ids[0]][2]
@@ -117,7 +119,8 @@ def legset(line,ids,before,after):
  full=[gate(pp[0],before),*pp,gate(pp[-1],after)]
  return [route(line,a,b) for a,b in zip(full,full[1:])]
 for key,v in good.items():
- line,dest,service,carrier=trips[key]
+ line,dest,service,carrier,mode,route_type=trips[key]
+ train=mode=='rail'
  if not any(stops[s][0].startswith(('Letovice','Zboněk')) for s,*_ in v):continue
  within=[i for i,(s,*_)in enumerate(v)if inside(stops[s][1:3])]
  if not within:continue
@@ -128,14 +131,13 @@ for key,v in good.items():
  ids=tuple(s for s,*_ in v[i:j+1])
  before=v[i-1][0]if i else None
  after=v[j+1][0]if j+1<len(v)else None
- legs=legset(line,ids,before,after)
+ legs=legset(line,ids,before,after,train)
  seq=[legs[0][0]];marks=[];d=0
  for n,leg in enumerate(legs):
   for p in leg[1:]:
    if enc([p])!=enc([seq[-1]]):d+=math.dist(*[tuple(z/10 for z in enc([x]))for x in [seq[-1],p]]);seq.append(p)
   if n<len(ids):
    s,a,b=v[i+n];used.add(s);marks.append([s,secs(a),secs(b),round(d,2)])
- train=line in ['S2','S22','R19']
  def offset(k,delta,length):
   if k<0 or k>=len(v):return round(length/(16 if train else 10))+90
   s,a,b=v[k]
@@ -143,7 +145,7 @@ for key,v in good.items():
   return max(1,round(gap*length/max(1,length+math.dist(stops[s][1:3],seq[0 if k<i else -1]))))
  start=marks[0][1]-offset(i-1,marks[0][1],marks[0][3])
  end=marks[-1][2]+offset(j+1,marks[-1][2],d-marks[-1][3])
- services.append([line,nums.get(key,''),dest,service,save(seq),start,end,marks,int(not before),int(not after),carrier])
+ services.append([line,nums.get(key,''),dest,service,save(seq),start,end,marks,int(not before),int(not after),carrier,dict(mode=mode,routeType=route_type)])
 days={};date=lambda s:dt.datetime.strptime(s,'%Y%m%d').date()
 cal=list(rows('calendar'));start=min(date(r['start_date'])for r in cal);end=max(date(r['end_date'])for r in cal)
 for r in cal:

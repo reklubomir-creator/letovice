@@ -3,6 +3,7 @@ import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,exists
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 import {buildAttributes} from './osm-building-data.mjs'
+import {mergeNationalRail} from './national-rail.mjs'
 import {compileSurfaces} from './area-surfaces.mjs'
 const {version}=JSON.parse(readFileSync('package.json'))
 if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
@@ -34,6 +35,7 @@ for(const x of dataFiles){
    throw new Error('Regenerate data/timetables.json with tools/timetables.py for this GTFS release')
   Object.assign(data.stops,names)
   data.timetables={patterns,trips}
+  if(existsSync('data/national-rail.json'))mergeNationalRail(data,JSON.parse(readFileSync('data/national-rail.json','utf8')))
   buf=Buffer.from(JSON.stringify(data))
  }
  writeFileSync('dist/data/'+x,buf)

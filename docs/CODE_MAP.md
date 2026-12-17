@@ -11,6 +11,9 @@
 | src/app.js | openAdvent, showCalendar; ikonka, heslo, detail, přelet |
 | src/app.js | vehicleInfo, vehicleSource, vehicleAt; detail spoje a ovládání |
 | src/my-location.js | vlastní GPS, following, flyToFix |
+| src/rail-service.js | isRailTrip, railCategory, typové řazení a zdroj |
+| tools/import-national-rail.py | lokální výřez GTFS CZPTT a deduplikace podle kalendáře |
+| tools/national-rail.mjs | připojení národních jízd při buildu |
 | src/rail.js | alignment, coach |
 | src/rail-dispatch.js | chooseTrack, advanceTrain, trainLength, forecastConflict |
 | src/rail-signals.js | loadRailSignals, signalAspect, drawRailSignal |

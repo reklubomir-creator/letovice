@@ -1,3 +1,4 @@
+import {isRailTrip,trainComposition} from './rail-service.js'
 import {trafficStep} from './performance.js'
 import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit,switchSpawnClear} from './osm-traffic.js'
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
@@ -34,14 +35,14 @@ export function scheduled(data,day,sec,lookahead=0,grace=0,trainGrace=0){
   for(const trip of data.services){
    if(data.days[trip[3]][i]!=='1')continue
    const [line,num,dest,,,,,marks,first,last]=trip
-   const train=/^[SR]/.test(line)
+   const train=isRailTrip(trip),meta=trip[11]||{}
    // GTFS may include a lengthy layover after the last passenger arrival.
    const start=marks.length>1&&first?marks[0][2]:marks[0][1]
    const end=marks.length>1&&last?marks.at(-1)[1]:marks.at(-1)[2]
    const enter=trip[5]+start-marks[0][1],exit=trip[6]+end-marks.at(-1)[2]
    if(t<enter-lookahead||t>exit+16+(train?trainGrace:grace))continue
    const empty=first&&t<start-90||last&&t>end+90
-   out.push({trip,t,line,num,dest,train,empty,enter,exit,next:marks.find(m=>m[2]>=t),start,end,operator:trip[10]||'',serviceDay:day+a})
+   out.push({trip,t,line,num,dest,train,empty,enter,exit,next:marks.find(m=>m[2]>=t),start,end,operator:trip[10]||'',category:meta.category||line,scheduleSource:meta.source||'IDS JMK',estimatedPassage:!!meta.estimatedPassage,serviceDay:day+a})
   }
  }
  return out
@@ -68,6 +69,7 @@ const stopNumber=mark=>Number(/^U(\d+)/.exec(mark[0])?.[1])
 export function matchKordis(runs,fixes,routeFor,now){
  const candidates=[]
  for(const run of runs){
+  if(run.scheduleSource==='CZPTT')continue
   for(const f of fixes){
    if(f.train!==run.train||f.line!==String(run.line).toUpperCase())continue
    // The simulation retains completed trips for traffic queues. Do not assign
@@ -130,7 +132,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  const runKey=run=>tripIds.get(run.trip)+':'+run.serviceDay
  const reverseOf=run=>data.paths[run.trip[4]][1]<0
  const preferredOf=run=>reverseOf(run)?0:1
- const countOf=run=>run.line==='R19'?5:run.line==='S2'?4:2
+ const countOf=trainComposition
  function trainPath(id,lane){
   const reverse=data.paths[id][1]<0,trackId=lane??(reverse?0:1),key=trackId+':'+reverse
   if(!rails.has(key)){

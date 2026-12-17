@@ -60,7 +60,8 @@ export function specialLoad(kind,g,f=0){
 // Distinguish illustrative compositions only. GTFS does not supply a unit number.
 export function trainBody(run,engine){
  if(!engine)return 'coach'
- if(run?.line==='R19')return 'locomotive'
+ if(run?.line==='R19'||['rj','RJ','EC','IC','Ex','R','EN','NJ'].includes(run?.category))return 'locomotive'
+ if(run?.category==='LE'||run?.category==='Os'||run?.category==='Sp')return 'unit'
  if(run?.line==='S2'||run?.line==='S22')return 'unit'
  return 'generic'
 }

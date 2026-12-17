@@ -267,7 +267,7 @@ function bind(M){
    return
   }
   const date=new Date(v.serviceDay*86400000).toLocaleDateString('cs-CZ',{timeZone:'UTC',day:'numeric',month:'numeric'})
-  open('transit',v.line+' → '+v.dest,(v.train||/^[SR]/.test(v.line)?'Vlak ':'Autobus ')+v.num+' · '+date)
+  open('transit',v.line+' → '+v.dest,(v.train?'Vlak ':'Autobus ')+v.num+' · '+date)
   const status=element('div',panel,null,'trip-status')
   const controls=element('div',panel,null,'trip-controls')
   const locate=element('button',controls,'Na mapě','btn')
@@ -281,7 +281,8 @@ function bind(M){
   vehicleSource={run:v,status,locate,body,marks:M.passengerStops(v.trip)}
   refreshTimetable()
   const company=livery(v).operator
-  if(company)small('Dopravce podle modelu · '+company)
+  if(company)small((v.scheduleSource==='CZPTT'?'Dopravce dle jízdního řádu · ':'Dopravce podle modelu · ')+company)
+  if(v.scheduleSource==='CZPTT')small('Plán CZPTT/JrUtil · průjezdní poloha a časy na hranici mapy jsou odhad; kolej a řazení jsou simulovány, nikoli živá data SŽ.')
   small('Časy udávají odjezd, na konečné příjezd. Dva časy v řádku znamenají příjezd a odjezd. +1 označuje další den.')
   small('Odhad předpokládá stejnou odchylku i na dalších zastávkách. Skutečné časy se mohou změnit.')
   action('Zpět na spoje',returnToList,'bus')
@@ -364,7 +365,7 @@ function bind(M){
   element('small',body,'GPS pohyb je vyhlazen s přibližně 8sekundovým odstupem. Mezi hlášeními využívá odhad rychlosti podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.')
  }
  function connections(){
-  open('connections','Vlaky a autobusy','IDS JMK · GPS a jízdní řády')
+  open('connections','Vlaky a autobusy','IDS JMK · GPS / CZPTT · plán')
   connectionBody=element('div',panel,null,'connection-list')
   refreshConnections(true)
  }
@@ -392,7 +393,7 @@ function bind(M){
   open('stand','Stanoviště '+standNumber(n),n>=100?'Letovice, železniční stanice':'Letovice, náměstí')
   board={n,body:element('div',panel,null,'connection-list')}
   updateStand()
-  if(n!==110)small('Klepnutím na spoj zobrazíš zastávky, plán a odhad podle hlášení IDS JMK.')
+  if(n!==110)small('Klepnutím na spoj zobrazíš zastávky, plán a dostupný odhad podle hlášení IDS JMK.')
   if(n>=100)small('Poloha označníků je orientační. Přednost má značení na místě.')
   const link=element('a',panel,'Schéma zastávek IDS JMK','row')
   link.href=n>=100?'https://content.idsjmk.cz/mapa/Uzel-Letovicezelst.pdf':'https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
