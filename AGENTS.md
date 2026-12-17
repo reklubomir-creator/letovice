@@ -14,5 +14,5 @@
 - Aktualizované adventní UI: ikonka přímo na mapě, žádný přepínač v nastavení; heslo pouze při otevření před 24.12.2026.
 
 
-## Dočasná hranice aktuálního úkolu – pouze adventní okénko 16
-Pro tento běh dokončit výhradně adventní kalendář 1.9.2: import dodaného ZIP, obě fotografie bez EXIF, jednoznačná adresa Družstevní 8, přelet, ikonka přímo na mapě (bez přepínače), heslo 2026 před 24.12. a automatické odemčení v Europe/Prague. Ověřit testy, build, Actions a skutečné GitHub Pages; uložit checkpoint a ukončit práci. Pokud je blokátor, uložit stav a skončit. Nepokračovat plynulostí, železnicí ani dalšími etapami bez nového výslovného zadání. Dlouhodobý ROADMAP zůstává zachován. Tato hranice má přednost před staršími pokyny k automatickému pokračování.
+
+- 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
