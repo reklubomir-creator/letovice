@@ -51,8 +51,13 @@ def check():
             status = evaluate("return document.querySelector('.gps-status')?.innerText || ''")
             if 'Přijímám data IDS JMK' in status:
                 time.sleep(2)
-                color = evaluate("return getComputedStyle(document.querySelector('#gpsBadge'),'::after').backgroundColor")
-                assert color == "rgb(69, 225, 138)", color
+                indicator = evaluate("""
+                  const badge=document.querySelector('#gpsBadge')
+                  return {live:badge.dataset.live, theme:document.documentElement.dataset.theme,
+                          color:getComputedStyle(badge,'::after').backgroundColor}
+                """)
+                expected_color = "rgb(17, 132, 70)" if indicator["theme"] == "light" else "rgb(69, 225, 138)"
+                assert indicator["live"] == "yes" and indicator["color"] == expected_color, indicator
                 print("KORDIS", evaluate("return document.querySelector('.gps-status').innerText"))
                 detail = evaluate("""
                   const row=document.querySelector('.transit-row .delay.ontime,.transit-row .delay.late') ||
