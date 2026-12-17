@@ -1,3 +1,7 @@
+# 1.9.12
+
+- Místní import adventních okének z jednoho ZIPu s tabulkou a fotkami. Kontrola ověří dny a adresy před zápisem, fotografie se zmenší a zbaví metadat.
+
 # 1.9.11
 
 - GPS spojů zachovává historii pro celý 20sekundový odstup. Mapa mezi nepravidelnými hlášeními používá správný úsek jízdy, včetně dřívějšího stání, a průběžně vyrovnává nepřesné polohy.

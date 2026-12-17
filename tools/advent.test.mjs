@@ -18,7 +18,7 @@ test('Import dne 16 odpovídá jedinému adresnímu bodu uvnitř správného dom
  const json=name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'))
  const city=cityData(json('city'),json('square')),search=makeSearch(city,json('search'))
  const days=calendar(windows,search.addrs)
- assert.deepEqual([...days.keys()],[16])
+ assert.ok(days.has(16))
  const {house,photo,hint}=days.get(16)
  assert.equal(house.name,'Družstevní 865/8')
  assert.equal(house.sub,'Letovice')

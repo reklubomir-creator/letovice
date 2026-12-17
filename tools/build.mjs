@@ -5,12 +5,18 @@ import {gzipSync} from 'node:zlib'
 import {buildAttributes} from './osm-building-data.mjs'
 import {mergeNationalRail} from './national-rail.mjs'
 import {compileSurfaces} from './area-surfaces.mjs'
+import {windows} from '../src/advent-windows.js'
+import {basename,dirname,resolve} from 'node:path'
 const {version:baseVersion,microversion}=JSON.parse(readFileSync('package.json'))
 const version=microversion||baseVersion
 if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
-cpSync('src','dist',{recursive:true})
+const photos=new Set(windows.flatMap(({photo,hint})=>hint?[photo,hint]:[photo]))
+const album=resolve('src/okna')
+for(const name of photos)if(!/^[-_a-z0-9]+\.(jpg|webp|png)$/i.test(name)||!existsSync(resolve(album,name)))
+ throw new Error('Chybí fotografie adventního okénka: '+name)
+cpSync('src','dist',{recursive:true,filter:path=>dirname(resolve(path))!==album||photos.has(basename(path))})
 const dataFiles=['city.json','traffic.json','search.json','square.json','valley.bin','relief.bin','trees.bin']
 if(existsSync('data/osm-attributes.json'))dataFiles.push('osm-attributes.json')
 const geometryDirectory='data/geometry'
@@ -57,4 +63,4 @@ const html='dist/index.html'
 writeFileSync(html,readFileSync(html,'utf8').replace('src="app.js"','src="app.js?v='+version+'"').replace('href="style.css"','href="style.css?v='+version+'"'))
 writeFileSync('dist/.nojekyll','')
 import {execFileSync} from 'node:child_process'
-execFileSync(process.platform==='win32'?'python':'python3',['tools/archive.py'])
+execFileSync(process.platform==='win32'?'python':'python3',['tools/archive.py',...photos])

@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.9.11
+Verze 1.9.12
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
@@ -44,7 +44,23 @@ Bustu Václava Havla v parku mezi knihovnou a ZUŠ lze najít ve vyhledávání 
 
 ## Adventní okna
 
-Dokud je pole windows v src/advent.js prázdné, kalendář je skrytý. Po souhlasu s publikací adresy a snímku vložte fotografii bez EXIF do src/okna a do pole přidejte objekt s číslem day od 1 do 24, přesnou adresou address, případně částí obce part podle vyhledávače, názvem souboru photo a popisem alt. Fotografie mohou být JPG, PNG nebo WebP. Každý zveřejněný soubor bude také ve zdrojovém archivu. Neobsazené dny jsou neaktivní.
+Import funguje lokálně v repozitáři s Node.js a Pythonem, bez přihlášení do ChatGPT. Stačí jeden ZIP s jednou tabulkou CSV nebo XLSX a fotografiemi. Tabulka potřebuje jen sloupce `den` a `adresa`. Pro nejednoznačnou adresu slouží `část`. Volitelné sloupce `fotka`, `nápověda` a `popis` určí soubory a popis obrázku.
+
+```csv
+den;adresa
+16;Družstevní 865/8
+```
+
+K řádku stačí přidat `16.jpg` a případně `16-napoveda.jpg`. Pokud fotky mají jiné názvy, napište je do tabulky. Při shodných názvech uveďte cestu v ZIPu. Import zmenší fotografie na nejvýše 1600 px a odstraní metadata.
+
+```sh
+python3 -m pip install Pillow openpyxl pillow-heif
+npm run import:okna -- okna.zip
+```
+
+První spuštění ukáže kontrolu adres, fotografií a změny jednotlivých dní. Pro místní zápis přidejte `--apply`. Dny mimo ZIP zůstanou v kalendáři, stejně jako dřívější nápověda u stejné adresy, pokud novou ZIP neobsahuje. Na Windows použijte pro instalaci balíčků příkaz `python`. Pro CSV stačí Pillow. Openpyxl je potřeba pro XLSX a pillow-heif pro fotky HEIC/HEIF.
+
+Fotografie a adresy zveřejněte až po souhlasu. Heslo kalendáře před 24. prosincem omezuje přístup v rozhraní mapy. Adresy a fotografie už nahrané na GitHub Pages jsou technicky dostupné veřejně.
 
 ## Doprava a počasí
 

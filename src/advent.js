@@ -1,15 +1,4 @@
-// Zveřejnit až po souhlasu s publikací fotografie i polohy domu.
-// Každá položka má day (1–24), address (přesný název), photo (soubor), alt.
-export const windows=[
- {
-  "day": 16,
-  "address": "Družstevní 865/8",
-  "photo": "16.jpg",
-  "hint": "16-napoveda.jpg",
-  "alt": "Adventní okénko číslo 16",
-  "part": "Letovice"
- }
-]
+export {windows} from './advent-windows.js'
 const fileName=/^[-_a-z0-9]+\.(jpg|webp|png)$/i
 export const adventPublic=(now=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)>='2026-12-24'
 export const adventAccess=(password,now=new Date())=>adventPublic(now)||password==='2026'
