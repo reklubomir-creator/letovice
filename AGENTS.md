@@ -1,0 +1,8 @@
+# Letovice – pravidla agenta (revize 2.2)
+
+- Začni docs/NEXT.md, ověř HEAD, pracovní změny a package.json. Stav nasazení ověř jednou. Čti pouze příslušnou etapu docs/ROADMAP.md a relevantní položky docs/CODE_MAP.md. WORK_STATUS.md je historický archiv, ne povinné celé čtení.
+- Priorita: komplexní železniční doprava po bezpečném checkpointu. Zachovej ruční korekce a pravidla revize 2.1.
+- Používej rg, cílené rozsahy a symboly; nevracej celé velké soubory, datové archivy ani dlouhé logy. Výpočty a filtrování prováděj lokálně, pokud prostředí umožňuje. Neopakuj stejné čtení bez změny.
+- Po uceleném kroku commit, aktualizuj NEXT.md (max. 50 řádků: verze, kódový commit, stav, testy, nasazení, přesný další krok). Aktualizuj ROADMAP při změně plánu, CODE_MAP při změně architektury, CHANGELOG při vydání. Historické checkpointy stručně přidávej do WORK_STATUS.
+- Nevynechávej potřebné regresní testy, build ani přejímku. Při docházejícím limitu ulož bezpečný checkpoint. Nepředstírej výsledky testů nebo nasazení.
+- Přejímka: https://reklubomir-creator.github.io/letovice/ . Cíl 2.0.0.
