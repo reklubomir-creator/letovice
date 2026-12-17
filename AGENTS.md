@@ -24,3 +24,7 @@ Uživatel odmítl filmový přelet 1.9.6 kvůli trhání a nestíhajícímu vykr
 ## Upřesnění uživatele 17.12.2026 – Sasina a předávání úkolů
 - P6812 Sasina: čtvrtá závora bokem je chyba mapy 1.9.8, nikoli skutečná závora. Zachovat tři skutečná ramena pro tři komunikace. Prověřit duplicitní nečíslovaný záznam cca 6,8 m od P6812, odstranit nadbytečné rameno a případný duplicitní výstražník bez narušení topologie a synchronizace. Viz issue #2. Cílené testy a vizuální přejímka v 1.9.9, respektovat STOP.
 - Nové požadavky uživatele zapisovat přímo do AGENTS.md jako vstup pro agenty; samotné issue nestačí. Při zpracování promítnout do NEXT/ROADMAP dle pravidel výše. Jednotný krátký prompt pro Work: „Pokračuj podle AGENTS.md.“
+
+
+## Údržba README – pokyn uživatele 17.12.2026
+Work má aktualizovat README.md podle skutečného stavu aplikace a package.json (při zadání 1.9.8, README uvádělo 1.9.1). Prověřit zastaralé ovládání, nasazení a popisy funkcí. Při každém vydání udržovat README aktuální spolu s CHANGELOG a checkpointem; neuvádět neověřené funkce jako hotové. Respektovat STOP a pořadí NEXT.
