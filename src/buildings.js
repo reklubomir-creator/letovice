@@ -707,7 +707,7 @@ function facade(a,b,f){
   // (2019): pale yellow plaster, dark wood and green awning/cross. The
   // existing height and footprint are retained; dimensions are stylized.
   if(b.id===113988631&&f.j===pharmacyFrontEdge(b.id)&&s>=.85&&len>8){
-   const X=L*.30,W=Math.min(8.4*s,L*.48),H=Math.min(hw*.96,3*s)
+   const X=L*.23,W=Math.min(8.4*s,L*.40),H=Math.min(hw*.96,3*s)
    box(X-W/2,-H,W,H,mix('#eddfb6',P.shadow,.16+.16*a.t))
    box(X-W*.39,-H*.76,W*.78,H*.75,'#563e32')
    box(X-W*.36,-H*.68,W*.26,H*.57,'#40535c')
@@ -719,12 +719,26 @@ function facade(a,b,f){
    box(cross-r*.25,y-r,r*.5,r*2,'#44d075');box(cross-r,y-r*.25,r*2,r*.5,'#44d075')
    // User photo 2023-05-29: closed dark double doors with arched head,
    // to the right of the pharmacy. Relative dimensions are stylized.
-   const G=L*.76,R=Math.min(2.15*s,L*.17),D=Math.min(hw*.99,3.5*s),spring=D*.72
+   const G=L*.55,R=Math.min(2.15*s,L*.12),D=Math.min(hw*.99,3.5*s),spring=D*.72
    const arch=(r,d)=>[[G-r,0],[G-r,-spring],[G-r*.7,-d*.92],[G,-d],[G+r*.7,-d*.92],[G+r,-spring],[G+r,0]]
    poly(arch(R+.16*s,D+.13*s),'#d0c4ae')
    poly(arch(R,D),'#302d2b')
    box(G-.045*s,-D*.96,.09*s,D*.96,'#77685b')
    for(const side of [-1,1])box(G+side*R*.5-.07*s,-D*.37,.14*s,.10*s,'#9b8b73')
+   // Asia Bistro: photo 2023-05-29; stylized within the same OSM frontage.
+   const B=L*.69,BW=L*.28,BH=H*.94
+   box(B,-BH,BW,BH,'#783e30')
+   box(B+BW*.04,-BH*.73,BW*.25,BH*.73,'#403a35')
+   box(B+BW*.09,-BH*.67,BW*.15,BH*.49,'#52636d')
+   box(B+BW*.35,-BH*.73,BW*.61,BH*.68,'#52636d')
+   box(B+BW*.35,-BH*.73,BW*.61,BH*.20,'#c84c24')
+   for(let j=0;j<4;j++){
+    const q=B+BW*(.38+j*.145)
+    box(q,-BH*.69,BW*.11,BH*.12,'#e7aa55')
+    ellipse(q+BW*.055,-BH*.63,BW*.035,BH*.035,'#91452c')
+   }
+   box(B,-BH,BW,BH*.23,'#f3d54b')
+   if(s>=2){c.fillStyle='#a52b20';c.font='bold '+Math.max(3,.52*s)+'px sans-serif';c.textAlign='center';c.fillText('ASIA BISTRO',B+BW*.5,-BH*.83,BW*.94)}
    if(s>=2){c.fillStyle='#fefbf2';c.font='bold '+Math.max(3,.55*s)+'px sans-serif';c.textAlign='center';c.fillText('LÉKÁRNA',X,-H*.83,W*.65)}
   }
  // Address 208/23: address point lies inside OSM 113988508.
