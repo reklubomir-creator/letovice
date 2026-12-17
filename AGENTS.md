@@ -46,3 +46,6 @@ Podle uživatelem dodané fotografie Mapy.com z 29.5.2023 (IMG_5911(1).webp) dop
 
 ### Doplnění fotografií IMG_5912.webp a IMG_5913.webp
 Pohled z parkoviště potvrzuje vizuální hranici: Asia Bistro končí u červeného svodu před růžovým sousedním domem. Hnědé průčelí má v každém ze dvou horních pater tři okna nad lékárnou/vraty a dvě nad bistrem. Růžový dům má samostatné průčelí a nárožní balkon s kruhovým podkrovním oknem; použít jako orientační referenci, neměnit jej mimo rozsah úkolu. Ověřit OSM hranici, neodvozovat ji pouze z barvy omítky. Uživatel výslovně schválil nasazení lékárny a bistra k vlastní vizuální kontrole; dokončit pouze tuto korekci, testy, build, Pages a checkpoint, potom STOP.
+
+## Přímé drobné opravy bez profesionálního prostředí
+Pro malé lokální vizuální korekce není nutné profesionální vývojové prostředí. Použít dostupný GitHub konektor, cíleně přečíst zdroj a geometrii, provést malý commit, využít GitHub Actions pro testy/build/nasazení a ověřit výsledek CI. Pokud uživatel výslovně přebírá vizuální přejímku, označit ji jako čekající na uživatele, nikoli jako provedenou. Nezastavovat práci pouze kvůli nedostupnosti lokálního vývojového prostředí; skutečné blokátory zaznamenat. Zachovat STOP, checkpoint a ostatní pravidla.
