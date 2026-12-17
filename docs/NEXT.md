@@ -9,3 +9,5 @@
 - Začni cílenou diagnostikou šedých rámečků, cache, workeru a vykreslování při posunu, zoomu a rotaci po 5°. Změř výchozí stav a ověř zlepšení.
 - Další etapy: komplexní železnice, sledování spoje, Letovice Live, vlastní GPS, plynulost silniční dopravy a vizuální detaily.
 - Přejímka pouze GitHub Pages; podrobnosti v ROADMAP.md. Historie v WORK_STATUS.md.
+
+- První skutečný test: den 16, Družstevní 8, Letovice. Uživatel přiloží Adventni_okno_16_test_v1.0.zip (okna.json, 16.jpg, 16-napoveda.jpg). Ověřit přesnou shodu adresy v indexu, import obou snímků, náhled s heslem a přelet. Fotografie okna je provizorní, později ji nahradit. ZIP zatím není v repozitáři; neimprovizovat obrázky.
