@@ -46,8 +46,9 @@ Verze jsou orientační; priorita železnice po bezpečném checkpointu je záva
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.6 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
 
-## 1.9.7 – plán: plynulé otáčení mapy
+## 1.9.7 – plán: plynulá kamera a vykreslování mapy
 
-- Nahradit skokové otočení o 90° plynulým přechodem kamery, návrhově 400–600 ms s ease-in/out. Zachovat střed pohledu, zoom a možnost posunu; ověřit desktopové ovladače i mobilní gesto dvěma prsty.
-- Nejprve cíleně ověřit projekci, renderer a hloubkové řazení při mezilehlých úhlech. Pokud skutečná interpolace úhlu není kompatibilní se současnou geometrií/sprity, navrhnout bezpečný vizuální přechod bez falešného dojmu skutečného otáčení. Zachovat ruční korekce a plynulou simulaci dopravy.
-- Ošetřit opakované stisky, změnu směru, přerušení gestem, režimy sledování a Letovice Live; respektovat omezení animací a výkon mobilu. Testovat všechny orientace, překrývání, stabilitu středu a FPS. Stav: plán; číslo verze orientační. Priorita železnice beze změny.
+- Zachovat stávající desktopové šipky a krok přesně 5° (upřesnění uživatele; ruší dřívější návrh 90°). Animovat každý krok plynule, spojovat opakované stisky do cílového úhlu bez fronty zbytečných animací. Zachovat střed, zoom a mobilní gesto.
+- Plynulý zoom oběma směry a posun myší/dotykem. Cíleně diagnostikovat šedé rámečky při změně výřezu: cache, invalidace, worker, fronty vykreslení a dostupnost dlaždic. Nezaměňovat příčinu za předpoklad.
+- Podle zjištění využít omezenou cache, přednačítání okolí a predikci směru/zoomu, prioritizovat viditelný výřez, rušit zastaralé úlohy, zachovat předchozí obraz do připravení nové vrstvy (bez dlouhodobého zobrazení nesprávné geometrie). Zabránit šedým mezerám, blikání a skokům při běžné navigaci; ošetřit první načtení a výpadky dat. Omezit paměť a práci na snímek.
+- Zachovat správné překrývání objektů, živé animace a ruční korekce; ověřit mezilehlé úhly, rychlé střídání směru, kombinaci zoomu/posunu/rotace, GPS a Letovice Live. Změřit FPS, časy snímků a výskyt prázdných oblastí před/po na desktopu a mobilu. Cílené testy, build, přejímka a checkpoint. Stav: plán; priorita železnice beze změny.
