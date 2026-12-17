@@ -11,3 +11,5 @@
 - Přejímka pouze GitHub Pages; podrobnosti v ROADMAP.md. Historie v WORK_STATUS.md.
 
 - První skutečný test: den 16, Družstevní 8, Letovice. Uživatel přiloží Adventni_okno_16_test_v1.0.zip (okna.json, 16.jpg, 16-napoveda.jpg). Ověřit přesnou shodu adresy v indexu, import obou snímků, náhled s heslem a přelet. Fotografie okna je provizorní, později ji nahradit. ZIP zatím není v repozitáři; neimprovizovat obrázky.
+
+- Aktualizace 1.9.2: v app.js je přímo viditelná ikonka/zkratka Adventní okna, před 24.12. heslo 2026, od 24.12. bez hesla (Europe/Prague). Žádný přepínač v nastavení. Import ZIP č.16 a ověření testů/Pages stále zbývá; neoznačovat za dokončené.
