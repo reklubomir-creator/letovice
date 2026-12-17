@@ -153,3 +153,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## Checkpoint 1.9.7 – vlastní GPS
 
 - Hystereze režimu, plynulé vykreslení a kamera, izometrický model a zdroj/přesnost, optické ztlumení simulovaných aut při jistém konfliktu. Bez snapování a změn skutečných jízd. 258/258 testů, místní build a syntetická GPS desktop/mobil Chromium. Nový pokyn AGENTS.md v commitu c329a2d: filmový runtime a tlačítko deaktivovány pro trhání na skutečném zařízení. Fyzické zařízení a reálný provoz neověřeny. Kódový commit 4330b4c6a829f1a8daefbdd7f368feefe93eb970, Actions #345 success, živé Pages mobil GPS/sledování bez Live, osm souborů shodných.
+
+## Checkpoint 1.9.8 – doprava a cílené vizuální detaily
+
+- Predikce rozestupů 4 Hz, kolizní kontrola každý krok, neprůhledné návěsy a korby, majáky, paleta chodců, lékárna 206/25. 264/264 testů a místní build; měření a omezení PERFORMANCE-1.9.8.md. Další 1.9.9 – cílený audit železničních staveb podle NEXT, nikoli prohlášení 2.0.0.

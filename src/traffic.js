@@ -126,6 +126,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  loadRailSignals(M.data.tracks,(signals,source,meta={})=>{railSignals=signals;M.railSignalInfo={source,count:signals.length,...meta}},M.osmRailData)
  const transport=M.osmTransport||{},applyRoadRules=routeRules(transport.roads,transport.restrictions),matchRail=networkMatcher(transport.railways),switches=sharedSwitches(M.data.tracks,transport.switches),railLengths=M.data.tracks.map(t=>t.len)
  M.osmTrafficInfo={roads:Object.keys(transport.roads||{}).length,restrictions:transport.restrictions?.length||0,railways:Object.keys(transport.railways||{}).length,switches:transport.switches?.length||0,shared:switches.length}
+ const followingCache={}
  const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
@@ -265,7 +266,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   M.vehicleHits=[];M.live=[]
   const time=Math.floor(sec)+now%1000/1000,absolute=day*86400+time
   const dt=previousFrame==null?0:Math.max(0,(now-previousFrame)/1000)
-  if(dt>15){states.clear();trainStates.clear();pendingRoad.clear();for(const q of queues.values())q.cars=[]}
+  if(dt>15){followingCache.remaining=0;followingCache.caps=null;states.clear();trainStates.clear();pendingRoad.clear();for(const q of queues.values())q.cars=[]}
   previousFrame=now
   const step=trafficStep(dt),crossings=M.data.transport?.crossings||[]
   const draws=[]
@@ -408,7 +409,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    const p=roadPose(v.l,v.state.d,v.half,v.width)
    for(const zone of zones)v.maxSpeed=Math.min(v.maxSpeed,queueSpeedCap(p,zone))
   }
-  const released=step>0?advanceRoad(items,closed,step,walkers):new Set()
+  const released=step>0?advanceRoad(items,closed,step,walkers,followingCache):new Set()
   for(const v of items)if(released.has(v.id)){
    states.delete(v.id);pendingRoad.delete(v.id)
    if(v.bus)deferredRoad.set(v.id,now+12000)

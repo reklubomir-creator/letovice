@@ -1,7 +1,7 @@
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
-import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
+import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
@@ -26,7 +26,7 @@ import {schoolPlace,schoolNodeKind} from './school-calendar.js'
 import {policeFleetLayout,policeFleetFrame} from './police-fleet.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
-const coats=['#f14e4d','#387bbc','#d96741','#e6b24e','#348269','#77458f','#d93751','#355173']
+const coats=['#b94b4a','#387bbc','#687582','#e6b24e','#348269','#77458f','#a54c61','#355173','#464e50','#d1b68c','#65734f','#9983a8','#275b5d','#8b6750','#7e94ab','#c7c7ba']
 const mod=(a,b)=>(a%b+b)%b
 function path(c,ps,fill,stroke,width=1){
  c.beginPath();for(let p of ps)c.lineTo(p[0],p[1]);c.closePath()
@@ -352,7 +352,10 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }else if(truck&&!fire){
   const split=semi?3.45:1.45
   block(-L+.12,L-.14,W*.86,.43,.84,'#303a43')
-  if(!specialLoad(kind,{block,shape,line3,face,W,L,H},extra.unload||0))block(-L,split-.27,W,.92,H,i%3===0?'#b9bdbe':i%3===1?'#e7e5df':'#8c9295','#dce1e2')
+  if(!specialLoad(kind,{block,shape,line3,face,W,L,H,project:p},extra.unload||0)){
+   const col=i%3===0?'#b9bdbe':i%3===1?'#e7e5df':'#8c9295',tones=hdVehiclePalette(col)
+   for(const f of cargoFaces(p,-L,split-.27,W,.92,H))face(f.points,f.kind==='top'?'#dce1e2':f.kind==='end'?tones.faces[0]:tones.faces[1],dark)
+  }
   const cabStart=split,cabEnd=L
   shape([[cabStart,W*.96,.67,H*.87],[cabEnd-.23,W*.96,.67,H*.87],[cabEnd,W*.89,.64,H*.70]],hue,hue)
   for(const side of [-1,1])if((p(L,side*W,1)[0]-p(-L,side*W,1)[0])*side>=0)face([[cabStart+.18,side*W*.97,H*.46],[cabEnd-.26,side*W*.97,H*.46],[cabEnd-.28,side*W*.97,H*.75],[cabStart+.18,side*W*.97,H*.75]],'#344a60')
@@ -366,6 +369,14 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    if(on){
     block(2.22,2.49,.62,top-.10,top+.035,'#ffe27c')
     if(z>1)haze(c,...p(2.35,0,top),Math.max(2,z*.55),'#ffb32a88')
+   }
+  }
+  if(truckBeacon(kind,i)&&!extra.parked){
+   const u=(cabStart+cabEnd-.23)/2,base=H*.87,top=base+.24
+   if(u-.18>=lo&&u+.18<=hi){
+    const on=(Math.floor(((extra.now??Date.now())+i*137)/240)%4)<2
+    block(u-.18,u+.18,W*.54,base,top,on?'#ffbf35':'#985310')
+    if(on&&z>1)haze(c,...p(u,0,top),Math.max(2,z*.55),'#ffb32a88')
    }
   }
   if(semi){block(split-.25,split+.05,W*.52,.55,1.08,'#353a40');for(let u=-L+.7;u<split-.65;u+=1.2)if(z>2)for(const side of [-1,1])line3([u,side*W,1.03],[u,side*W,H-.12],'#a2a7aa',.045)}

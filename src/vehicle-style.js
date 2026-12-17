@@ -43,8 +43,11 @@ export function specialLoad(kind,g,f=0){
  }else if(kind==='hook'||kind==='container'){
   const high=2.14+(kind==='hook'?.35:0),tilt=f*.78
   const sideColor=kind==='hook'?'#215784':'#32775d'
-  shape([[-L,W,.82,high],[.46,W,.83+tilt,high+tilt]],sideColor)
-  face([[-L+.1,-W*.9,high],[-L+.1,W*.9,high],[.36,W*.9,high+tilt],[.36,-W*.9,high+tilt]],'#28363e')
+  const project=g.project||((u,v)=>[u,v])
+  for(const item of openCargoFaces(project,-L,.46,W,.82,high,tilt)){
+   const col=item.kind==='floor'?'#3b454b':item.kind==='far'?tone(sideColor,.76):sideColor
+   face(item.points,col,'#26343c')
+  }
   for(const side of [-1,1])for(let u=-3.9;u<.52;u+=.81){
    const t=(u+L)/(L+.46)*tilt
    line3([u,side*W,.88+t],[u,side*W,high+t],sideColor==='#215784'?'#6896bf':'#629e78',.095)
@@ -54,7 +57,6 @@ export function specialLoad(kind,g,f=0){
    line3([.84,0,2.8+tilt],[.22,0,2.8+tilt],'#484f55',.22)
   }
  }else return false
- if(kind!=='refuse')block(2.18,2.53,.71,H*.87,H*.87+.24,'#ef971b')
  return true
 }
 // Distinguish illustrative compositions only. GTFS does not supply a unit number.
@@ -64,4 +66,34 @@ export function trainBody(run,engine){
  if(run?.category==='LE'||run?.category==='Os'||run?.category==='Sp')return 'unit'
  if(run?.line==='S2'||run?.line==='S22')return 'unit'
  return 'generic'
+}
+
+// Render private cargo volume with only the camera-facing vertical surfaces
+// and the opaque top. A far wall can never be painted over the near shell.
+export function cargoFaces(project,a,b,w,low,high){
+ const end=project(a,0,low)[1]>project(b,0,low)[1]?a:b
+ const side=project(0,-w,low)[1]>project(0,w,low)[1]?-w:w
+ return [
+  {kind:'side',points:[[a,side,low],[b,side,low],[b,side,high],[a,side,high]]},
+  {kind:'end',points:[[end,-w,low],[end,w,low],[end,w,high],[end,-w,high]]},
+  {kind:'top',points:[[a,-w,high],[b,-w,high],[b,w,high],[a,w,high]]}
+ ]
+}
+export function truckBeacon(kind,seed){return kind==='semi'?Math.abs(seed)%11===0:['hook','container'].includes(kind)&&Math.abs(seed)%3!==2}
+
+// Open container: far two solid walls, lowered floor, then the near walls.
+// Wall tops remain at the rim, so no fictitious roof or see-through shell.
+export function openCargoFaces(project,a,b,w,low,high,tilt=0){
+ const h=u=>high+tilt*(u-a)/(b-a),f=u=>low+tilt*(u-a)/(b-a)
+ const side=project(0,-w,low)[1]>project(0,w,low)[1]?-w:w
+ const end=project(a,0,low)[1]>project(b,0,low)[1]?a:b
+ const sideWall=v=>[[a,v,f(a)],[b,v,f(b)],[b,v,h(b)],[a,v,h(a)]]
+ const endWall=u=>[[u,-w,f(u)],[u,w,f(u)],[u,w,h(u)],[u,-w,h(u)]]
+ return [
+  {kind:'far',points:sideWall(-side)},
+  {kind:'far',points:endWall(end===a?b:a)},
+  {kind:'floor',points:[[a+.08,-w+.08,f(a+.08)+.12],[b-.08,-w+.08,f(b-.08)+.12],[b-.08,w-.08,f(b-.08)+.12],[a+.08,w-.08,f(a+.08)+.12]]},
+  {kind:'near',points:sideWall(side)},
+  {kind:'near',points:endWall(end)}
+ ]
 }

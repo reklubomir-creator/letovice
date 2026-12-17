@@ -21,7 +21,11 @@
 | src/rail-dispatch.js | chooseTrack, advanceTrain, trainLength, forecastConflict |
 | src/rail-signals.js | loadRailSignals, signalAspect, drawRailSignal |
 | src/crossing.js | crossingTrackRange, crossingTrainWindow, crossingState, crossingLights |
-| src/road-traffic.js | routeGates, advanceRoad |
+| src/road-traffic.js | routeGates, advanceRoad, followingCaps; predikce odstupu a okamžitá kolizní kontrola |
+| src/traffic.js | followingCache; 4 Hz komfortní predikce, reset po dlouhém výpadku |
+| src/vehicle-style.js | cargoFaces, truckBeacon; neprůhledné korby/návěsy, stabilní majáky |
+| src/life.js | vykreslení korby a majáků, barevná paleta chodců |
+| src/buildings.js | průčelí lékárny OSM 113988631 |
 | src/gps-motion.js | updateGpsMotion, playbackLag |
 | src/gps-queue.js | observeQueue, stepQueue, queueSpeedCap |
 | src/kordis.js | connectKordis |

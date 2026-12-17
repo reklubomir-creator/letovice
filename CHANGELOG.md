@@ -1,3 +1,9 @@
+# 1.9.8
+
+- Predikce odstupů a stabilnější cílová rychlost simulovaných silničních vozidel; komfortní výpočet omezen na 4 Hz, okamžitá kolizní kontrola zachována, živá GPS spojů beze změny.
+- Neprůhledné návěsy a korby, oranžové majáky vybraných nákladních a speciálních vozidel, širší paleta oblečení chodců.
+- Lékárna Masarykovo náměstí 206/25: zachován stávající ověřený půdorys, stylizováno průčelí podle fotografie. Měření a omezení viz docs/PERFORMANCE-1.9.8.md.
+
 # 1.9.7
 
 - Na základě reálné zkušenosti uživatele dočasně deaktivován Letovice Live (▶); běžná animace, GPS a sledování spojů zůstávají.

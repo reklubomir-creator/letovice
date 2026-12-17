@@ -1,6 +1,6 @@
 import {routeSpeed} from './osm-traffic.js'
 import {along,clamp} from './geo.js'
-import {collisionLimitedRoad} from './road-collision.js'
+import {collisionLimitedRoad,roadPose,roadIndex} from './road-collision.js'
 import {segmentCross,gateOffset} from './topology.js'
 // Compute longitudinal stop lines once for each route. Only actual crossings
 // of the road axis qualify; passing near the crossing is insufficient.
@@ -23,13 +23,53 @@ export function routeGates(path,crossings){
  }
  return out.sort((a,b)=>a.gate-b.gate)
 }
+// Predict a moving leader using oriented lane geometry and, on shared paths,
+// actual arc distance. No changes to live GPS positions or route reservations.
+export function followingCaps(items){
+ const index=roadIndex(),poses=new Map(),result=new Map()
+ for(const v of items)if(v.l){const pose=roadPose(v.l,v.state.d,v.half,v.width||1);poses.set(v,pose);index.put(v,pose)}
+ for(const v of items){
+  if(v.gps||!poses.has(v))continue
+  const p=poses.get(v),speed=Math.max(0,v.state.speed||0),reach=Math.min(65,Math.max(20,speed*2.7+v.half+10))
+  let cap=Infinity
+  for(const other of index.nearby(p,reach)){
+   if(other===v)continue
+   const q=poses.get(other),x=q.x-p.x,y=q.y-p.y
+   const same=v.l===other.l,heading=p.dx*q.dx+p.dy*q.dy
+   const ahead=same?other.state.d-v.state.d:x*p.dx+y*p.dy
+   if(ahead<=0||ahead>reach)continue
+   if(!same&&(heading<.67||Math.abs(x*p.dy-y*p.dx)>Math.min(p.width,q.width)+.6))continue
+   const gap=ahead-p.half-q.half-1.6,leader=Math.max(0,other.state.speed||0)
+   // Time headway control approaches the leader's speed, not an abrupt stop.
+   const spacing=1.15*Math.max(0,leader)+1.4
+   const comfort=Math.max(0,leader+(gap-spacing)/1.7)
+   const braking=Math.sqrt(Math.max(0,leader*leader+2*3*Math.max(0,gap)))
+   cap=Math.min(cap,comfort,braking)
+  }
+  if(Number.isFinite(cap))result.set(v,cap)
+ }
+ return result
+}
 // Persistent route progress. Virtual travel time is paused by a queue; buses
 // retain their stop dwell times and never jump to the published timetable.
-export function advanceRoad(items,closed,dt,walkers=[]){
+export function advanceRoad(items,closed,dt,walkers=[],followingCache=null){
+ // The comfort predictor is not the collision solver. Refresh at 4 Hz in
+ // the live map, while the actual safety envelope is checked each step.
+ let following
+ if(followingCache){
+  followingCache.remaining=(followingCache.remaining??0)-dt
+  if(!followingCache.caps||followingCache.remaining<=0){
+   followingCache.caps=new Map([...followingCaps(items)].map(([v,cap])=>[v.state,cap]))
+   followingCache.remaining=.25
+  }
+  following=followingCache.caps
+ }else following=new Map([...followingCaps(items)].map(([v,cap])=>[v.state,cap]))
  const active=[]
  for(const v of items){
   const st=v.state,from=st.d,desired=Math.max(from,v.target(st.time+dt))
-  const speed=Math.max(0,st.speed||0),cap=v.gps?v.maxSpeed:routeSpeed(v.l,from,v.maxSpeed),nextSpeed=Math.min(cap,speed+2.2*dt)
+  const speed=Math.max(0,st.speed||0),cap=v.gps?v.maxSpeed:routeSpeed(v.l,from,v.maxSpeed)
+  const wanted=Math.min(cap,following.get(st)??Infinity)
+  const nextSpeed=Math.min(cap,wanted<speed?Math.max(wanted,speed-3.5*dt):Math.min(wanted,speed+2.2*dt))
   const target=Math.min(desired,from+Math.max(nextSpeed,.1)*dt)
   const gate=v.gates.find(g=>g.gate+v.half+2>=from&&g.gate-from<160)
   active.push({...v,from,next:target,gate,nextSpeed,wantsMove:desired>from+.002})
