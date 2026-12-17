@@ -39,7 +39,7 @@ export const special=new Map([
  [113989518,['#eee9d6','#55534f',3,10.2,'monastery']],
  [282549737,['#eee9d6','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
- [113988539,['#e7ab53','#68515a',2,9.3,'arts']],
+ [113988539,['#eee4c9','#a13d39',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
  [113989492,['#fff6df','#726375',4,13.8,'school']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
@@ -318,6 +318,32 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='arts'){
+  const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
+  const frame=tone('#742f30'),glass=tone('#43545b'),cream=tone('#f4ead5'),stone=tone('#a69b8a')
+  const front=f.j===civicFrontEdge(b.id)
+  box(0,-.55*s,L,.55*s,stone)
+  const pane=(X,Y,W,D,arch,lit)=>{
+   const shape=arch?[[X-W/2,Y+D],[X-W/2,Y+W*.45],[X-W*.35,Y+W*.12],[X,Y],[X+W*.35,Y+W*.12],[X+W/2,Y+W*.45],[X+W/2,Y+D]]:[[X-W/2,Y],[X+W/2,Y],[X+W/2,Y+D],[X-W/2,Y+D]]
+   poly(shape,lit?P.gold:glass,frame,.15*s)
+   box(X-.045*s,Y+W*.42,.09*s,D-W*.42,frame)
+  }
+  if(front){
+   const pitch=L/10,W=Math.min(pitch*.56,1.8*s)
+   for(let j=0;j<10;j++){
+    const X=pitch*(j+.5),door=j===6
+    pane(X,-h*.83,W,h*.30,false,litWindow(b.id,kind,f.j,j,1,a.activity,a.t))
+    box(X-W*.65,-h*.86,W*1.3,.16*s,cream)
+    pane(X,-h*.43,W,door?h*.43:h*.33,true,litWindow(b.id,kind,f.j,j,0,a.activity,a.t))
+   }
+   for(const Y of [-h*.49,-h*.46,-h+.18*s])box(0,Y,L,.15*s,cream)
+   for(let j=1;j<5;j++)line([[0,-h*.47+j*h*.085],[L,-h*.47+j*h*.085]],stone,.045*s)
+  }else if(len>5){
+   const n=Math.max(1,Math.round(len/3.8)),pitch=L/n
+   for(let j=0;j<n;j++)pane(pitch*(j+.5),-h*.23,Math.min(pitch*.45,.85*s),h*.12,false,false)
+  }
+  c.restore();return
+ }
  if(kind==='post-office'){
   const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
   const frame=tone('#f2e8df'),wood=tone('#75463a'),glass=tone('#536674'),hw=h/3
