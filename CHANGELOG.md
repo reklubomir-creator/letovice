@@ -1,3 +1,7 @@
+# 1.9.8.5
+
+- Panel spojů uvádí stejný 20sekundový odstup, jaký používá vykreslování GPS poloh.
+
 # 1.9.8.4
 
 - Busta Václava Havla v parku mezi knihovnou a ZUŠ. Mapa zobrazuje bronzovou bustu na podstavci s kamennými deskami a otevírá kartu se zdroji.

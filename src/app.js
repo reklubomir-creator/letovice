@@ -9,6 +9,7 @@ import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
 import {hm,findLiveRun,clockAt} from './traffic.js'
 import {gpsSummary,freshGps,receivingGps} from './kordis.js'
+import {playbackLag} from './gps-motion.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
@@ -399,7 +400,7 @@ function bind(M){
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)runButton(body,v,hm(v.start)+' · '+v.line+' → '+v.dest)
   element('small',body,'Kolony osobních aut jsou pouze simulované, případně odhadnuté z pomalého pohybu autobusů podle GPS.')
-  element('small',body,'GPS pohyb je vyhlazen s přibližně 8sekundovým odstupem. Mezi hlášeními využívá odhad rychlosti podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.')
+  element('small',body,`GPS polohy se pro plynulejší pohyb vykreslují s odstupem ${playbackLag} s. Mezi hlášeními mapa odhaduje rychlost podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.`)
  }
  function connections(){
   open('connections','Vlaky a autobusy','IDS JMK · GPS / CZPTT · plán')
