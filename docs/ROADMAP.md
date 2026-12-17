@@ -61,7 +61,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 ## Adventní kalendář – 1.9.2, veřejně 24. 12. 2026
 
-- Stav 17. 12.: import dne 16 a rozhraní implementovány; 245 testů a sestavení ověřeny místně. Přejímka nasazení viz NEXT.md. Ostatní dny čekají na dodané podklady.
+- Stav 17. 12.: import dne 16 a rozhraní dokončeny; 245 testů, místní sestavení a Chromium desktop/mobil, Actions #332 a přejímka GitHub Pages úspěšné. Etapa uzavřena, podrobnosti viz NEXT.md. Ostatní dny čekají na dodané podklady.
 
 - Zveřejnit všech 24 dodaných oken najednou na Štědrý den, nikoli postupné odemykání. Ikonka Adventní okénka je viditelná od začátku přímo na mapě, bez přepínače v nastavení. Před 24.12.2026 po kliknutí vyžadovat heslo 2026, po správném hesle otevřít kalendář. Od 24.12.2026 00:00 Europe/Prague otevřít kalendář bez hesla. Chybějící dny neaktivní. Klientské heslo je pouze UI zábrana, nikoli ochrana dat: před veřejným nasazením skutečných fotografií a adres musí být souhlas i s jejich technickou dostupností; jinak testovat lokálně nebo se zkušebními daty. Ověřit přepínač, nesprávné heslo, testovací režim, přechod data a mobil/desktop. Termín neznamená automaticky naplánované nasazení.
 - Využít existující src/advent.js a showCalendar v src/app.js. Malá ikonka čtyřtabulkového osvětleného okna ve stylu mapy, nezasahující do ovládání; panel Adventní okénka / Letovice · Prosinec 2026, mřížka 6×4 s čísly 1–24, dostupné a chybějící dny odlišit, detail s návratem, výběr dne, plynulý přelet a zvýraznění správného domu, detail s adresou, fotografií okna a případnou fotografií původní nápovědy, návrat do kalendáře. Chybějící dny neaktivní, nevymýšlet údaje.
