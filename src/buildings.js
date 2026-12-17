@@ -510,7 +510,7 @@ function facade(a,b,f){
   }
   c.restore();return
  }
- if(kind==='apartments'){
+ if(kind==='apartments'&&b.id!==113988631){
   const hw=h/levels,tower=b.profile?.subtype==='tower',layout=apartmentFacadeLayout(b,f.j)
   const blankEnd=layout.blank,n=layout.windows.length,pitch=Math.min(2.65*s,L/Math.max(1,n)),entrances=layout.doors.map(t=>t*L)
   const stairSlots=layout.stairs.map(t=>t*L)
@@ -550,22 +550,6 @@ function facade(a,b,f){
    }
    if(!blankEnd&&s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.15))
-  // Address-matched ground-floor frontage. Reference: Magistra page photo
-  // (2019): pale yellow plaster, dark wood and green awning/cross. The
-  // existing height and footprint are retained; dimensions are stylized.
-  if(b.id===113988631&&f.j===0&&s>=.85&&len>8){
-   const X=L*.5,W=Math.min(8.4*s,L*.66),H=Math.min(hw*.96,3*s)
-   box(X-W/2,-H,W,H,mix('#eddfb6',P.shadow,.16+.16*a.t))
-   box(X-W*.39,-H*.76,W*.78,H*.75,'#563e32')
-   box(X-W*.36,-H*.68,W*.26,H*.57,'#40535c')
-   box(X-W*.065,-H*.68,W*.26,H*.57,'#40535c')
-   box(X+W*.23,-H*.68,W*.13,H*.67,'#3b4548')
-   box(X-W*.04,-H*.52,W*.03,H*.3,'#e1d3b2')
-   poly([[X-W*.43,-H*.98],[X+W*.43,-H*.98],[X+W*.48,-H*.79],[X-W*.48,-H*.79]],'#238047')
-   const cross=X+W*.43,y=-H*.90,r=Math.min(.48*s,H*.17)
-   box(cross-r*.25,y-r,r*.5,r*2,'#44d075');box(cross-r,y-r*.25,r*2,r*.5,'#44d075')
-   if(s>=2){c.fillStyle='#fefbf2';c.font='bold '+Math.max(3,.55*s)+'px sans-serif';c.textAlign='center';c.fillText('LÉKÁRNA',X,-H*.83,W*.65)}
-  }
   c.restore();return
  }
  if(kind==='small-sacred'){
@@ -708,6 +692,22 @@ function facade(a,b,f){
   poly([[gateX-w,0],[gateX+w,0],[gateX+w*.62,-.52*s],[gateX-w*.62,-.52*s]],mix(P.stone,P.shadow,.46))
   line([[gateX-w,-spring],[gateX-w,0]],P.stone,.13*s)
  }
+  // Address-matched ground-floor frontage. Reference: Magistra page photo
+  // (2019): pale yellow plaster, dark wood and green awning/cross. The
+  // existing height and footprint are retained; dimensions are stylized.
+  if(b.id===113988631&&f.j===0&&s>=.85&&len>8){
+   const X=L*.5,W=Math.min(8.4*s,L*.66),H=Math.min(hw*.96,3*s)
+   box(X-W/2,-H,W,H,mix('#eddfb6',P.shadow,.16+.16*a.t))
+   box(X-W*.39,-H*.76,W*.78,H*.75,'#563e32')
+   box(X-W*.36,-H*.68,W*.26,H*.57,'#40535c')
+   box(X-W*.065,-H*.68,W*.26,H*.57,'#40535c')
+   box(X+W*.23,-H*.68,W*.13,H*.67,'#3b4548')
+   box(X-W*.04,-H*.52,W*.03,H*.3,'#e1d3b2')
+   poly([[X-W*.43,-H*.98],[X+W*.43,-H*.98],[X+W*.48,-H*.79],[X-W*.48,-H*.79]],'#238047')
+   const cross=X+W*.43,y=-H*.90,r=Math.min(.48*s,H*.17)
+   box(cross-r*.25,y-r,r*.5,r*2,'#44d075');box(cross-r,y-r*.25,r*2,r*.5,'#44d075')
+   if(s>=2){c.fillStyle='#fefbf2';c.font='bold '+Math.max(3,.55*s)+'px sans-serif';c.textAlign='center';c.fillText('LÉKÁRNA',X,-H*.83,W*.65)}
+  }
  if(kind==='church'&&s>1.15&&len>5){
   for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix('#b99a69',shaded,.3),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
  }
