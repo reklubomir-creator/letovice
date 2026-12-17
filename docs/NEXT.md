@@ -4,7 +4,8 @@
 - Výchozí dokumentační commit: 8dfbc815640d9faa10c35cfd5784354c2046027e; skutečný HEAD ověř při startu.
 - Dokončeno: příprava úsporného pracovního postupu; žádná změna aplikačního kódu v této etapě.
 - Testy/build: pro dokumentační změnu nespouštěny. Aktuální produkční nasazení 1.9.1 neověřeno.
-- Další krok: po bezpečném uložení rozpracované práce realizuj plynulost mapy (ROADMAP 1.9.2), nejvyšší priorita.
+- Nejbližší nasazení: přednostně implementovat a otestovat adventní rozhraní dle ROADMAP (heslo 2026, automatická změna UI 24.12., ikonka a mřížka 24 dní, bez čekání na ZIP). Při aktuální 1.9.1 použít 1.9.2; následující čísla etap posunout podle skutečného HEAD.
+- Další krok po adventním nasazení: po bezpečném uložení rozpracované práce realizuj plynulost mapy (etapa plynulosti v ROADMAP, číslo posunout), nejvyšší priorita.
 - Začni cílenou diagnostikou šedých rámečků, cache, workeru a vykreslování při posunu, zoomu a rotaci po 5°. Změř výchozí stav a ověř zlepšení.
 - Další etapy: komplexní železnice, sledování spoje, Letovice Live, vlastní GPS, plynulost silniční dopravy a vizuální detaily.
 - Přejímka pouze GitHub Pages; podrobnosti v ROADMAP.md. Historie v WORK_STATUS.md.
