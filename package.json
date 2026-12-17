@@ -9,5 +9,5 @@
     "hosted": "npm run build && node tools/host.mjs",
     "dev": "node --use-env-proxy tools/dev.mjs"
   },
-  "microversion": "1.9.9.5"
+  "microversion": "1.9.9.6"
 }
