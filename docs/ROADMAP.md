@@ -98,3 +98,7 @@ Magistra, Masarykovo náměstí 206/25 (OSM 113988631): výloha z 1.9.8 je dopln
 - Ověřit obě lékárny, všechna čtyři natočení, blízké i běžné měřítko, den/noc, zachování světel a plynulosti. Cílené regresní testy, build, kontrola Pages a checkpoint. Přesná příčina dosud neověřena; jde o plán, nikoli nasazenou opravu.
 
 - **Milosrdných bratří, Masarykovo náměstí 208/23 (OSM 113988508):** uživatelský snímek 17.12.2026 10:19 (IMG_5889.webp, v1.9.8) a výslovná korekce: nápis LÉKÁRNA MILOSRDNÝCH BRATŘÍ a vstup mají směřovat na Masarykovo náměstí, nikoli do boční ulice. V src/buildings.js ověřit a opravit volbu fasádní hrany (dosavadní hrana 4 nemusí být správná), přesunout celý odpovídající celek průčelí včetně vitrín a znaku, zachovat správnou polohu vrat dle podkladů; na původní hraně obnovit odpovídající boční fasádu bez duplikace. Také zde řetěz ani úchyty nesmějí překrývat název či vchod. Ověřit směr v půdorysu nezávisle na otočení kamery a provést vizuální přejímku čtyř orientací včetně Magistry. Číslo správné hrany zatím neověřeno.
+
+## 1.9.10 – přehled vlaků mimo IDS JMK
+
+- Panel Vlaky a autobusy → Vlaky mimo IDS JMK: příštích 24 h pro železniční stanici Letovice, plánované příjezdy/odjezdy, odhad průjezdů z jízdního řádu, číslo, kategorie, směr a dopravce. Detail vykresleného spoje zároveň posune mapu k poloze podle plánu. Stávající deduplikace a kalendář CZPTT/IDS JMK, 20 s u GPS IDS JMK. Bez ověřeného veřejného zdroje jízd nákladních vlaků a bez integrace GRAPP. Rozsah a zdroje v [RAIL-1.9.4.md](RAIL-1.9.4.md), ověření a přejímka v NEXT.md.

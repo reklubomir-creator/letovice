@@ -14,7 +14,8 @@
 | src/follow-run.js | followSelection, followStep; stabilita jízdy, tolerance výpadku, kamera |
 | src/own-gps-motion.js | modeHysteresis, ownGpsMotion, ownVisualOpacity; vyhlazené vzorky, bezpečná optická korekce |
 | src/my-location.js | vlastní GPS, following, flyToFix |
-| src/rail-service.js | isRailTrip, railCategory, typové řazení a zdroj |
+| src/rail-service.js | isRailTrip, typové řazení, přehled CZPTT podle kalendáře a projekce průjezdu stanicí Letovice |
+| src/app.js | Přepínač přehledu spojů, detail jízdního řádu a přesun kamery na aktuálně vykreslený spoj |
 | tools/import-national-rail.py | lokální výřez GTFS CZPTT a deduplikace podle kalendáře |
 | tools/national-rail.mjs | připojení národních jízd při buildu |
 | src/rail.js | alignment, coach |
