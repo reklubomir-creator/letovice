@@ -117,7 +117,9 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
   const bus={l,gates,state,target:t=>origin+t*10,half:2,width:1,maxSpeed:12}
   for(let i=0;i<35;i++)advanceRoad([bus],new Set([owner,branch]),.1)
   assert.ok(Math.abs(state.d-(stop.gate-3))<.003)
-  for(let i=0;i<50;i++)advanceRoad([bus],new Set(),.1)
+  // The surveyed stop line can be farther from the rail intersection.
+  const releaseSteps=Math.ceil((Math.max(0,stop.at-state.d)/2+10)/.1)
+  for(let i=0;i<releaseSteps&&state.d<=stop.at;i++)advanceRoad([bus],new Set(),.1)
   assert.ok(state.d>stop.at)
  }
 })
