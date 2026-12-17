@@ -55,3 +55,9 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.7 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
+
+## Adventní kalendář – termín 24. 12. 2026 (samostatný publikační milník)
+
+- Zveřejnit všech 24 dodaných oken najednou na Štědrý den, nikoli postupné odemykání. Do publikace ponechat skryté; termín neznamená automaticky naplánované nasazení.
+- Využít existující src/advent.js a showCalendar v src/app.js. Viditelné tlačítko Adventní kalendář, výběr dne, plynulý přelet a zvýraznění správného domu, detail s adresou, fotografií okna a případnou fotografií původní nápovědy, návrat do kalendáře. Chybějící dny neaktivní, nevymýšlet údaje.
+- Uživatel dodá datum, adresu, fotografii okna a nápovědy; publikovat pouze se souhlasem, odstranit EXIF, optimalizovat snímky a ověřit jednoznačné adresy, mobilní i desktopové zobrazení, testy a build. Před termínem připravit podporu nápovědy a ověřit funkčnost; produkční data až po dodání a schválení. Plynulost mapy zůstává nejvyšší technickou prioritou.
