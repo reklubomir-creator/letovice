@@ -716,6 +716,21 @@ function facade(a,b,f){
    for(const side of [-1,1])box(G+side*R*.5-.07*s,-D*.37,.14*s,.10*s,'#9b8b73')
    if(s>=2){c.fillStyle='#fefbf2';c.font='bold '+Math.max(3,.55*s)+'px sans-serif';c.textAlign='center';c.fillText('LÉKÁRNA',X,-H*.83,W*.65)}
   }
+ // Address 208/23: address point lies inside OSM 113988508.
+ // Photo 2024-08-22; stylized facade proportions, street edge 4.
+ if(b.id===113988508&&f.j===4&&s>=.85){
+  const cream=mix('#e5dfc2',P.shadow,.12+.18*a.t),wood='#50392e',glass='#52636d'
+  box(0,-h,L,h,cream)
+  const pane=(x,y,w,d,n)=>{box(x-w/2,y,w,d,wood);box(x-w/2+.09*s,y+.09*s,w-.18*s,d-.18*s,glass);for(let i=1;i<n;i++)box(x-w/2+w*i/n-.045*s,y,.09*s,d,wood);box(x-w/2,y+d*.48,w,.09*s,wood)}
+  for(const [x,w,n] of [[.14,.095,2],[.28,.095,2],[.49,.15,3],[.79,.075,2],[.90,.075,2]])pane(L*x,-h*.83,L*w,h*.25,n)
+  for(const x of [.14,.28])pane(L*x,-h*.40,L*.095,h*.39,1)
+  pane(L*.49,-h*.40,L*.25,h*.39,3)
+  box(L*.76,-h*.40,L*.18,h*.39,wood)
+  box(L*.85-.045*s,-h*.40,.09*s,h*.39,'#9b8067')
+  for(const x of [.805,.895])box(L*x-L*.035,-h*.36,L*.07,h*.08,glass)
+  poly([[L*.66,-h*.76],[L*.70,-h*.76],[L*.70,-h*.67],[L*.68,-h*.63],[L*.66,-h*.67]],'#7295a8','#a98c53',.12*s)
+  if(s>=2){c.fillStyle='#41372e';c.textAlign='center';c.font='bold '+Math.max(3,.64*s)+'px serif';c.fillText('LÉKÁRNA',L*.23,-h*.48,L*.40);c.font=Math.max(3,.43*s)+'px serif';c.fillText('MILOSRDNÝCH BRATŘÍ',L*.64,-h*.48,L*.45)}
+ }
  if(kind==='church'&&s>1.15&&len>5){
   for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix('#b99a69',shaded,.3),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
  }
