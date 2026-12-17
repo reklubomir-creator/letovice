@@ -144,4 +144,4 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 
 ## Checkpoint 1.9.5 – sledování spoje
 
-- Kamera sleduje vykreslovaný vlak/autobus, zachová zoom/natočení, režim je výlučný s vlastní GPS. 252/252 testů, místní build a Chromium desktop/mobil se simulovanou GPS a časem: vlak rj 251, autobus 10, pohyb kamery, ukončení. Čeká nasazení.
+- Kamera sleduje vykreslovaný vlak/autobus, zachová zoom/natočení, režim je výlučný s vlastní GPS. 252/252 testů, místní build a Chromium desktop/mobil se simulovanou GPS a časem: vlak rj 251, autobus 10, pohyb kamery, ukončení. Kódový commit fa9dd64eeabed8a947c93f6fdaff44a91c64c393, Actions #340 success, živé Pages mobil a 7 souborů bajtově shodných.

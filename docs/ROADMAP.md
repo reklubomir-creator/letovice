@@ -27,7 +27,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Sledovaný spoj identifikovat stabilním identifikátorem jízdy, zvýraznit jemným obrysem a zobrazit linku, směr a dostupné zpoždění. Při ukončení jízdy nebo ztrátě spoje bezpečně ukončit sledování.
 - Ruční posun mapy ukončí sledování. Sledování vlastní GPS a spoje jsou vzájemně výlučné; přepnutí nesmí způsobit konflikt kamery.
 - Ověřit autobusy i vlaky, změny zdroje polohy, obnovu dat, ruční posun, přepínání GPS, mobilní i desktopové ovládání a plynulost. Spustit regresní testy, build, ověřit Actions a GitHub Pages. Zachovat průběžné checkpointy dle revize 2.1.
-- Stav: implementováno 1.9.5. 252/252 testů, místní build a emulovaný desktop/mobil (vlak rj 251, autobus 10, GPS výlučnost, pohyb kamery, ruční ukončení). Čeká nasazení. Přechod mezi skutečnými GPS hlášeními neověřen v reálném provozu; změna zdroje testována jednotkově.
+- Stav: implementováno 1.9.5. 252/252 testů, místní build a emulovaný desktop/mobil (vlak rj 251, autobus 10, GPS výlučnost, pohyb kamery, ruční ukončení). Actions #340 success a mobilní přejímka Pages (detail rj 251, sledování, plán, ukončení a sedm shodných souborů). Přechod mezi skutečnými GPS hlášeními neověřen v reálném provozu; změna zdroje testována jednotkově.
 
 ## 1.9.6 – plán: filmový režim Letovice Live
 
