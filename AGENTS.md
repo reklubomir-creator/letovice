@@ -59,3 +59,6 @@ Nový přednostní vizuální požadavek uživatele, fotografie IMG_5920–5926.
 
 ## Priorita aktuálního pokynu uživatele
 Aktuální výslovné zadání uživatele má přednost před dřívějším plánem a STOP se vztahuje na dokončení tohoto zadání. Provést skutečnou implementaci dostupnými nástroji, nikoli pouze zápis požadavku. Pokud uživatel schválí přímé nasazení a převezme vizuální kontrolu, nevyžadovat další souhlas; zachovat technické testy a pravdivé hlášení výsledků. 17.12.2026 uživatel schválil přímé nasazení budovy České pošty a městské policie, vizuální přejímku provede sám.
+
+## Korekce vstupu MP – 17.12.2026 13:22
+Podle uživatelského snímku v1.9.8 přesunout vstup MP na označenou pozici v pravé části fasády Tyršova. Commit 6a6b51265f3a2647e614093884f223a2abafc712 přesouvá dveře a tabulku na okenní osu přibližně 78 % délky hrany 13 a obnovuje okno na původní pozici. Poloha je odhad ze snímku, čeká na vizuální přejímku; CI a Pages neověřeny. Poštu a ostatní vstupy zachovat.
