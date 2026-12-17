@@ -90,3 +90,12 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Filmový režim je výlučný se sledováním GPS a spoje. Ukončení Esc, dotykem nebo kliknutím; obnovit ovládání a předchozí stav kamery. Ošetřit také externí ukončení fullscreen.
 - Ověřit desktop, mobilní prohlížeče, dlouhodobou plynulost, paměť, návrat ovládání a přechody kamery. Dodržet checkpointy, testy, build a ověření GitHub Pages dle revize 2.1.
 - Stav: plánovaný požadavek uživatele, nikoli implementovaná funkce. Číslo 1.9.3 je návrh; před realizací ověřit aktuální verzi.
+
+## 1.9.4 – plán: přirozený pohyb vlastní GPS v živé mapě
+
+- Opravit uživatelem pozorované přepnutí auta na chodce při přibrzdění na křižovatce a následném rozjezdu. Použít časovou hysterezi, historii rychlosti, přesnost a potvrzení změny režimu; krátké zastavení nebo kolona zachovává režim vozidla. Umožnit skutečný přechod na chůzi po vystoupení, případně ruční volbu režimu.
+- Oddělit přijaté GPS vzorky od vykreslované polohy. Interpolovat pohyb postavy/vozidla a kamery v animační smyčce, vyhlazovat směr a omezit extrapolaci při výpadku. Nezaměňovat odhad za skutečnou GPS polohu; ošetřit nepřesné skoky a návrat signálu.
+- Vlastní polohu vykreslovat jako izometrické vozidlo, cyklistu či chodce ve stejném stylu, měřítku a hloubkovém řazení jako ostatní objekty mapy. Natáčení podle směru pohybu, při zastavení zachovat poslední spolehlivý směr. Přichycení k silnici pouze při dostatečné jistotě, bez přesunu na nesprávnou paralelní komunikaci či mimo skutečnou trasu.
+- Vlastní vozidlo zapojit do lokální simulace dopravy: simulovaná auta před ním mohou přiměřeně zrychlit nebo uvolnit prostor v mezích pravidel provozu, aby se nepřekrývala. Neměnit živé polohy autobusů/vlaků, neporušovat semafory, přejezdy ani bezpečné rozestupy; při konfliktu upřednostnit věrnost GPS a bezpečnou vizuální korekci simulovaných aut. Vlastní GPS nesmí být řízena simulovaným provozem.
+- Testovat přibrzdění a rozjezd, delší zastavení, vystoupení, chůzi, kolo, nepřesné a nepravidelné GPS vzorky, výpadek signálu, zatáčky, křižovatky, dohánění aut, překrývání objektů, všechny orientace a plynulost kamery. Ověřit souběh s režimy sledování spoje a Letovice Live, výkon a mobilní ovládání. Terénní ověření pouze bezpečně, nikoli ovládáním telefonu řidičem za jízdy.
+- Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: požadavek uživatele, zatím pouze plán. Verze 1.9.4 je návrh, před realizací ověřit aktuální stav.
