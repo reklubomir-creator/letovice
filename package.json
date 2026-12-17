@@ -1,6 +1,6 @@
 {
   "name": "vanocni-letovice",
-  "version": "1.9.8",
+  "version": "1.9.8-mp.1",
   "type": "module",
   "private": true,
   "scripts": {
