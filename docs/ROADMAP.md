@@ -17,6 +17,9 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Podle ověřeného nasazení vytvořit odlišné modely a barvy souprav (kandidáti Moravia, InterPanter, klasické EC/IC, ComfortJet, Railjet, RegioJet a další). Délku a rozestupy vozů odvozovat od typu, nikoli jen linky. Skutečné řazení použít, pokud dostupné; jinak označit typový odhad. Nákladní vlaky bez dostupných dat označit jako simulované, nikoli živé spoje.
 - Zachovat bezpečnou logiku kolejí, návěstidel, výhybek, přejezdů, plynulost a sledování spojů. Cílené testy průjezdů bez zastavení, deduplikace, různých délek souprav a výkonu. Stav: plán, nikoli implementace; verzi ověřit před zahájením. Dodržet úsporný režim a checkpointy.
 
+- Prověřit správnou volbu koleje pro oba směry Brno–Česká Třebová podle skutečné infrastruktury a dostupných provozních podkladů, nikoli podle orientace kamery nebo paušálního předpokladu levostranné/pravostranné jízdy. Ověřit mapování směru, preferredOf/reverseOf, trainPath, chooseTrack, rezervace a výhybky, návaznost na nástupiště a průjezdné koleje. Odlišit běžnou kolej od oprávněné jízdy po jiné koleji při výluce či předjíždění; pokud skutečná kolej není dostupná z dat, označit ji jako simulovanou. Testovat protisměrné vlaky, průjezdy bez zastavení, zastavení u správného nástupiště, přechody přes výhybky, souběh GPS a jízdního řádu, kolize a všechny orientace mapy. Zachovat návěstidla a přejezdy.
+
+
 ## 1.9.4 – plán: sledování spoje veřejné dopravy
 
 - V detailu autobusu nebo vlaku přidat tlačítko „Sledovat spoj“ a možnost „Ukončit sledování“ dostupnou i po zavření detailu.
