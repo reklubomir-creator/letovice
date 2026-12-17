@@ -60,3 +60,11 @@ Výsledek 1.8.7: npm test 234/234, úspěšný produkční build a kontrola arch
 - Dodatečný hraniční případ: při chybějící rychlosti, hlášení každou sekundu, pohybu 4 m/s a přesnosti 8 m nedokáže dvojice sousedních poloh rozlišit kolo od chodce. Upraven výpočet v src/my-location.js a přidán cílený test v tools/my-location.test.mjs. Krátká historie má nejvýše 16 vzorků, při novém sledování se zahazuje. Znovu spustit celou sadu a sestavení.
 - Veřejná 1.8.8 navíc ověřena ve WebKitu 26.5 na Linuxu, dotykový profil 390×844. Simulované osobní GPS, tři režimy, kamera a návrat, panely, vyhledávací karta, podpora a jízdní řád prošly. Skutečný živý přenos IDS v 20:49 ukázal 3/3 spojů s GPS, +2 min a včas, detail měl 18 zastávek. Nativní Safari na fyzickém iPhonu zůstává neověřeno.
 - Finální 1.8.9: 239/239 testů, build a archiv ZIP v pořádku, dotykový test dokončen bez výjimky. Párový test workeru a 185s provoz, cache i záložní vykreslení viz docs/PERFORMANCE-1.8.9.md. Následuje publikace na main, potvrzení Actions a veřejný test stejného vydání.
+
+## 1.8.9 – zveřejněna; 1.9.0 – pracovní větev
+
+17. 12. 2026: main i větev work/letovice-1.8.9 ukazují na 82032da7299022c955d0c7e2fd48f73ec2600aa4. [Actions #283](https://github.com/reklubomir-creator/letovice/actions/runs/49889602525) skončily úspěšně. GitHub Pages vrací verzi 1.8.9. S produkčním sestavením byla ověřena bajtová shoda index.html, app.js, style.css, worker.js, map.js, my-location.js a data/1.8.9/square.json. Dřívějších 239/239 testů zůstává podkladem tohoto vydání.
+
+Cíl pracovní větve work/letovice-1.9.0 je georeference a struktura vrstev. Další krok je dopsat interaktivní kontrolu veřejné 1.8.9 a porovnat první oblast (Masarykovo náměstí) v DTM, ortofotu a stávajícím modelu. Použít lokální pilotní výřez 300 × 250 m v EPSG:5514. Zatím změněna pouze tato evidence.
+
+Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromiu 159 v dotykovém profilu 390×844. Simulované osobní GPS přešlo mezi třemi ikonami, kamera reagovala na posun, volbu nádraží, obnovení i návrat do mapy. Otevřeny panely OSM, spoje, informace, příspěvek a karta adresy. Návrat o úroveň fungoval. Bez nezachycených výjimek. Fyzický iPhone nebyl testován.
