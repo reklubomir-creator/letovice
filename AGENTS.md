@@ -97,3 +97,5 @@ Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje p�
 - 1.9.9.2 (po schválení P6812): tablet/iPad mapa přes dostupný viewport, menší logo, vyhledávání, počasí a ovládání; sekundární nástroje a spodní navigace sbalitelné do bubliny. Orientace na výšku i šířku, respektovat safe area, mobil a desktop beze změny. Podklad IMG_5959.jpeg, 17.12.2026. Vizuální kontrola uživatelem.
 
 - 1.9.9.1 uživatel potvrdil nasazení, nikoli úplné schválení P6812: severní výstražník otočen špatně (snímek 17.12.2026 15:38:56). 1.9.9.2 otočení čela o 180° bez změny GPS či ramene, commit c82743c. STOP vizuální kontrola. Tablet přesunout na 1.9.9.3.
+
+- 1.9.9.3: uživatel požaduje severní závoru P6812 na okraji vykreslené širší silnice. Zachovat podélnou GPS polohu, příčný odstup nejméně polovina šířky + 0.35 m, výstražník beze změny. STOP vizuální kontrola a CI. Tablet přesunout na 1.9.9.4.
