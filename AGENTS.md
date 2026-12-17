@@ -102,3 +102,5 @@ Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje p�
 
 - UI 1.9.9.4 (spolu s tabletem): zkrátit patičku a její informační obsah na aktuální verzi, stav GPS/OSM, povinné atribuce a nejvýše stručnou poslední změnu. Nevypisovat dlouhou historii změn; zachovat ji v repozitáři.
 - V každé odpovědi o změnách uvádět verzi, krátké SHA každého commitu, popis, klikací odkaz a ověřený stav nasazení.
+
+- Upřesnění uživatele pro 1.9.9.4: samotná stávající patička je schválena a má zůstat beze změny. Zkrátit výhradně informační dialog po kliknutí na ikonu info: stručně účel mapy, aktuální verze, zdroje, případně poslední změna. Bez dlouhého changelogu. Výslovně zachovat stávající informace o možnosti finanční podpory včetně existujících platebních údajů/odkazů. Toto upřesnění nahrazuje předchozí požadavek na změnu samotné patičky.
