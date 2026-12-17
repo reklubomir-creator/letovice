@@ -149,3 +149,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## Checkpoint 1.9.6 – Letovice Live
 
 - Cyklická filmová kamera, fullscreen a fallback, přesná obnova původní kamery/ovládání. 254/254 testů, místní build a přejímka desktop/mobile Chromium. Krátké měření PERFORMANCE-1.9.6.md, dlouhodobá paměť neověřena. Kódový commit 8211142405a4f493d3cec28f5620b5796b46b3b1, Actions #341 success a živé Pages mobil, šest shodných souborů.
+
+## Checkpoint 1.9.7 – vlastní GPS
+
+- Hystereze režimu, plynulé vykreslení a kamera, izometrický model a zdroj/přesnost, optické ztlumení simulovaných aut při jistém konfliktu. Bez snapování a změn skutečných jízd. 258/258 testů, místní build a syntetická GPS desktop/mobil Chromium. Nový pokyn AGENTS.md v commitu c329a2d: filmový runtime a tlačítko deaktivovány pro trhání na skutečném zařízení. Fyzické zařízení a reálný provoz neověřeny. Čeká nasazení.

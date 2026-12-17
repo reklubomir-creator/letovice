@@ -36,7 +36,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Zachovat animace dopravy, chodců, počasí a denní doby. Optimalizovat dlouhodobý běh, nepřidávat zbytečné rendery a respektovat omezení zařízení.
 - Filmový režim je výlučný se sledováním GPS a spoje. Ukončení Esc, dotykem nebo kliknutím; obnovit ovládání a předchozí stav kamery. Ošetřit také externí ukončení fullscreen.
 - Ověřit desktop, mobilní prohlížeče, dlouhodobou plynulost, paměť, návrat ovládání a přechody kamery. Dodržet checkpointy, testy, build a ověření GitHub Pages dle revize 2.1.
-- Stav: implementováno 1.9.6; 254/254 testů, místní build, přejímka desktop fullscreen a mobilní fallback. Cyklická trasa ověřena jednotkově; krátké měření PERFORMANCE-1.9.6.md, dlouhodobý běh a paměť neověřeny. Actions #341 success a živá mobilní přejímka Pages; šest shodných souborů.
+- Stav: implementováno 1.9.6, na základě uživatelského ověření se trhá; deaktivováno v 1.9.7, nevracet bez výslovného schválení a prokázané plynulosti; 254/254 testů, místní build, přejímka desktop fullscreen a mobilní fallback. Cyklická trasa ověřena jednotkově; krátké měření PERFORMANCE-1.9.6.md, dlouhodobý běh a paměť neověřeny. Actions #341 success a živá mobilní přejímka Pages; šest shodných souborů.
 
 ## 1.9.7 – plán: přirozený pohyb vlastní GPS v živé mapě
 
@@ -45,7 +45,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Vlastní polohu vykreslovat jako izometrické vozidlo, cyklistu či chodce ve stejném stylu, měřítku a hloubkovém řazení jako ostatní objekty mapy. Natáčení podle směru pohybu, při zastavení zachovat poslední spolehlivý směr. Přichycení k silnici pouze při dostatečné jistotě, bez přesunu na nesprávnou paralelní komunikaci či mimo skutečnou trasu.
 - Vlastní vozidlo zapojit do lokální simulace dopravy: simulovaná auta před ním mohou přiměřeně zrychlit nebo uvolnit prostor v mezích pravidel provozu, aby se nepřekrývala. Neměnit živé polohy autobusů/vlaků, neporušovat semafory, přejezdy ani bezpečné rozestupy; při konfliktu upřednostnit věrnost GPS a bezpečnou vizuální korekci simulovaných aut. Vlastní GPS nesmí být řízena simulovaným provozem.
 - Testovat přibrzdění a rozjezd, delší zastavení, vystoupení, chůzi, kolo, nepřesné a nepravidelné GPS vzorky, výpadek signálu, zatáčky, křižovatky, dohánění aut, překrývání objektů, všechny orientace a plynulost kamery. Ověřit souběh s režimy sledování spoje a Letovice Live, výkon a mobilní ovládání. Terénní ověření pouze bezpečně, nikoli ovládáním telefonu řidičem za jízdy.
-- Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: požadavek uživatele, zatím pouze plán. Verze 1.9.7 je návrh, před realizací ověřit aktuální stav.
+- Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: první fáze 1.9.7 implementována, 258/258 testů a desktop/mobil Chromium syntetická GPS. Interpolace, hystereze, izometrické modely a optická korekce simulovaných aut. Aktivní změna rychlosti okolních aut a jisté mapování na pruh zatím neimplementovány; skutečné GPS polohy beze změny. Terénní ověření, nízké FPS při reálném pohybu a fyzické zařízení neověřeny. Čeká nasazení.
 
 ## 1.9.8 – plán: plynulost dopravy a vizuální detaily
 

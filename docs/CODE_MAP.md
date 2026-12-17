@@ -12,6 +12,7 @@
 | src/app.js | vehicleInfo, vehicleSource, vehicleAt; detail spoje a ovládání |
 | src/cinematic.js | cityTour, tourPose; cyklická trasa Letovice Live |
 | src/follow-run.js | followSelection, followStep; stabilita jízdy, tolerance výpadku, kamera |
+| src/own-gps-motion.js | modeHysteresis, ownGpsMotion, ownVisualOpacity; vyhlazené vzorky, bezpečná optická korekce |
 | src/my-location.js | vlastní GPS, following, flyToFix |
 | src/rail-service.js | isRailTrip, railCategory, typové řazení a zdroj |
 | tools/import-national-rail.py | lokální výřez GTFS CZPTT a deduplikace podle kalendáře |

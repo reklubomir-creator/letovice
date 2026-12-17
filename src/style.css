@@ -398,6 +398,5 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 @media(max-width:680px){#followRun{bottom:calc(var(--bottom) + 113px);left:var(--pad);transform:none;max-width:calc(100% - 78px);flex-wrap:wrap}}
 @media(max-height:575px){#followRun{bottom:58px;max-width:calc(100% - 110px)}}
 
-#liveTour{font-size:21px;color:#ffe0a2}
-.live-tour header,.live-tour #tools,.live-tour #shortcuts,.live-tour #panel,.live-tour #toast,.live-tour #followRun,.live-tour #desktopRotation,.live-tour #futureLayer,.live-tour #myLocationMarker,.live-tour #busy,.live-tour #credits button:not(#about){display:none!important}
-.live-tour #credits{pointer-events:none}
+
+#myLocationMarker.gps-world svg{display:none!important}

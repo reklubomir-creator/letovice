@@ -157,7 +157,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  let [X,Y]=along(l,at)
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
- else if(!extra.parked&&!extra.yard){
+ else if(!extra.parked&&!extra.yard&&!extra.own){
   const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13)
   X=pose.x;Y=pose.y;tx=pose.dx;ty=pose.dy
  }
@@ -198,7 +198,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run):null,hue=kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run):null,hue=extra.own?'#278fe4':kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
  const shades=hdVehiclePalette(hue)
  // Continuous projected vertices keep silhouettes stable during pan and rotation.
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
@@ -706,6 +706,30 @@ export function animate(M){
    }
   }
   else if(civicTalk){civicTalk=null;civicCooldown=12}
+  const own=M.ownLocation
+  if(own&&s>=1.38&&inside(own.xy,walkBounds)){
+   const p=own.xy,dx=Math.sin(own.heading),dy=-Math.cos(own.heading)
+   const draw=()=>{
+    if(own.mode==='vehicle'){
+     const route=distancePath([[p[0]-dx*10,p[1]-dy*10],[p[0]+dx*10,p[1]+dy*10]])
+     vehicle(M,route,10,1,1,false,false,false,null,false,{own:true,speed:own.speed||0})
+     return
+    }
+    const [u,v]=M.screen(...p),[a,b]=M.screen(p[0]+dx,p[1]+dy),len=Math.hypot(a-u,b-v)||1
+    const heading=[(a-u)/len,(b-v)/len],profile={...pedestrianProfile(137,false,!own.moving),coat:'#278fe4',bag:false}
+    if(own.mode==='bike'){
+     const c=M.c,z=M.z,point=(d,h)=>M.screen(p[0]+dx*d,p[1]+dy*d,h)
+     c.save();M.clipStatic?.(u,v,u-2*z,v-3*z,u+2*z,v+z)
+     const [a,b]=point(-.8,.34),[x,y]=point(.8,.34)
+     for(const [x,y] of [[a,b],[x,y]]){c.beginPath();c.ellipse(x,y,Math.max(.7,z*.30),Math.max(.6,z*.27),0,0,Math.PI*2);c.strokeStyle='#243043';c.lineWidth=Math.max(.7,z*.12);c.stroke()}
+     const frame=[point(-.8,.34),point(0,.92),point(.8,.34),point(-.15,.34)]
+     c.beginPath();frame.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.strokeStyle='#278fe4';c.lineWidth=Math.max(.8,z*.13);c.stroke();c.restore()
+     person(M,u,v-z*.6,137,time,true,heading,{...profile,seated:true});return
+    }
+    person(M,u,v,137,time,!own.moving,heading,profile)
+   }
+   parkedDraws.push({p,r:own.mode==='vehicle'?2.4:.6,draw})
+  }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
   if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null,movingPolice)

@@ -208,23 +208,6 @@ export function createMap(raw,config,ready,fail){
   dirty=true
  }
  M.cancelFlight=()=>{if(tween){tween=null;dirty=true}}
- M.cameraPose=()=>{const [x,y]=M.world();return {x,y,z:M.z,q:M.q,u:M.u,v:M.v}}
- M.cinematicPose=(pose,restore=false)=>{
-  if(M.waiting&&!restore)return
-  tween=turnTween=zoomTween=null
-  // Only change angles on a small stepped grid. Wait for the worker's existing
-  // request before changing again (strict scene coverage uses exact bearing).
-  const q=restore?pose.q:Math.round(pose.q*180)/180
-  const angle=((q%4)+4)%4
-  const turned=angle!==M.q
-  if(turned)bearing(q,[pose.x,pose.y])
-  const [u,v]=restore&&Number.isFinite(pose.u)&&Number.isFinite(pose.v)?[pose.u,pose.v]:M.cam.proj(pose.x,pose.y)
-  const z=clamp(pose.z,.22,22)
-  if(restore||turned||Math.hypot(u-M.u,v-M.v)*z>.55||Math.abs(M.z-z)*M.w/z>.6){
-   M.u=u;M.v=v;M.z=z;clampCam();panTime=restore?0:performance.now();dirty=true
-  }
- }
-
  M.followAt=(x,y,up,dt)=>{
   if(tween||turnTween||zoomTween||shifting)return
   const [u,v]=M.cam.proj(x,y,up)

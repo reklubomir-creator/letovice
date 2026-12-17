@@ -1,3 +1,4 @@
+import {ownVisualOpacity} from './own-gps-motion.js'
 import {isRailTrip,trainComposition} from './rail-service.js'
 import {trafficStep} from './performance.js'
 import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit,switchSpawnClear} from './osm-traffic.js'
@@ -419,7 +420,9 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    // Offscreen cars remain in physics and collisions. Buses also keep
    // their live metadata callbacks, even when they are outside the view.
    if(!v.bus){const [x,y]=M.screen(pose.x,pose.y),margin=26*M.z;if(x<-margin||x>M.w+margin||y<-margin||y>M.h+margin)continue}
-   queue([pose.x,pose.y],()=>v.draw(d,v.state))
+   const opacity=!v.bus&&!v.gps&&String(v.id).startsWith('car:')?ownVisualOpacity(pose,M.ownLocation):1
+   if(opacity>0)queue([pose.x,pose.y],()=>{if(opacity===1)v.draw(d,v.state);else{M.c.save();M.c.globalAlpha=opacity;v.draw(d,v.state);M.c.restore()}})
+
   }
   // Illustrative extra vehicles occupy only free space. They never enter the
   // collision solver, so a guessed queue cannot hold back a real GPS vehicle.

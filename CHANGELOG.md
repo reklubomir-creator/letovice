@@ -1,3 +1,9 @@
+# 1.9.7
+
+- Na základě reálné zkušenosti uživatele dočasně deaktivován Letovice Live (▶); běžná animace, GPS a sledování spojů zůstávají.
+- Vlastní GPS: časová hystereze režimu, interpolace mezi potvrzenými vzorky bez slepé extrapolace, vyhlazení směru, kamera bez opakovaných přeletů.
+- Izometrické vlastní auto, chodec a kolo v hloubkovém řazení, popisek přesnosti a odhadu. Optická korekce překryvu se simulovanými auty jen při čerstvé přesné GPS, bez změny skutečných poloh a simulace jízd.
+
 # 1.9.6
 
 - Filmový režim Letovice Live (▶): pomalý cyklický přelet centrem, nádražím, kostelem, zámkem a sídlištěm, fullscreen s fallbackem, úsporné přechody a skryté ovládání. Ukončení Esc, kliknutím/dotykem nebo ukončením fullscreen vrátí původní kameru a nastavení.

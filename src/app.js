@@ -12,7 +12,6 @@ import {gpsSummary,freshGps,receivingGps} from './kordis.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
-import {tourPose} from './cinematic.js'
 import {followSelection} from './follow-run.js'
 import {bindMyLocation} from './my-location.js'
 import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
@@ -794,53 +793,6 @@ function bind(M){
  osmBadge.onclick=()=>type==='osm'?close():osmInfo()
  gpsBadge.onclick=$('transit').onclick=()=>['connections','transit'].includes(type)?close():connections()
  $('share').onclick=share
- let movie=null
- const root=document.documentElement,world=$('world')
- const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement
- function exitMovie(){
-  if(!movie)return
-  const prior=movie;movie=null
-  world.classList.remove('live-tour')
-  Object.assign(config,prior.options);M.cinematicPose(prior.origin,true);M.update()
-  if(!prior.wasFull&&fullscreenElement()){
-   const exit=document.exitFullscreen||document.webkitExitFullscreen
-   try{Promise.resolve(exit?.call(document)).catch(()=>{})}catch{}
-  }
-  fullLabel()
- }
- async function startMovie(){
-  if(movie)return
-  stopFollow();M.pauseMyLocation?.();close();done();M.cancelFlight()
-  const prior=movie={origin:M.cameraPose(),elapsed:0,wasFull:!!fullscreenElement(),
-   options:{motion:config.motion,labels:config.labels,districts:config.districts}}
-  config.motion=true;config.labels=false;config.districts=false
-  world.classList.add('live-tour');M.update()
-  if(!prior.wasFull)try{
-   const enter=root.requestFullscreen||root.webkitRequestFullscreen
-   if(enter)await enter.call(root)
-   if(movie!==prior&&fullscreenElement()){
-    const exit=document.exitFullscreen||document.webkitExitFullscreen
-    await exit?.call(document)
-   }
-  }catch{}
- }
- const movieEffect=M.effect
- M.effect=(time,dt,changed,now)=>{
-  movieEffect(time,dt,changed,now)
-  if(!movie||M.waiting)return
-  // Advance only after a covered frame; avoid accumulating unrendered poses.
-  movie.elapsed+=Math.min(.12,Math.max(0,dt||0))
-  M.cinematicPose(tourPose(movie.elapsed,movie.origin))
- }
- $('liveTour').onclick=startMovie
- const endOnInput=e=>{if(movie){e.preventDefault();e.stopImmediatePropagation();exitMovie()}}
- world.addEventListener('pointerdown',endOnInput,true)
- world.addEventListener('click',endOnInput,true)
- function movieFullscreen(){
-  if(movie&&!fullscreenElement())exitMovie()
- }
- document.addEventListener('fullscreenchange',movieFullscreen)
- document.addEventListener('webkitfullscreenchange',movieFullscreen)
  function fullLabel(){
   const active=!!(document.fullscreenElement||document.webkitFullscreenElement||$('world').classList.contains('clean'))
   const label=active?'Ukončit celou obrazovku':'Celá obrazovka'
@@ -864,7 +816,7 @@ function bind(M){
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(movie){exitMovie();return}if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
+  if(e.key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
   if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
   const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]
   if(move){e.preventDefault();M.move(...move)}
