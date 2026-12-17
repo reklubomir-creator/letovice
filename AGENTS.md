@@ -65,3 +65,6 @@ Podle uživatelského snímku v1.9.8 přesunout vstup MP na označenou pozici v 
 
 ## Odkazy na commity – 17.12.2026
 V každé zprávě o provedené změně uvádět klikací přímý odkaz na příslušný GitHub commit, verzi a ověřený stav CI/nasazení. U korekce MP byly push workflow pro 6a6b512 a b0eb035 dokončeny úspěšně; vizuální přejímka čeká na uživatele.
+
+## Opakovaná přejímka MP – 17.12.2026
+Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje přesun, ale build verzoval moduly stále 1.9.8. Commit ee305a407d7b83eff66f4cfb3631cf5d89446aa3 mění verzi na 1.9.8-mp.1 pro invalidaci cache; příčina zatím nepotvrzena. Pokud regrese přetrvá, ověřit vykreslenou hranu 13 a skutečnou polohu podle snímku. Při vizuálních opravách měnit identifikátor cache. Čeká na CI a přejímku.
