@@ -268,14 +268,16 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    const south=Math.sin(main.angle)>0?1:-1
    // User-supplied WGS84 positions, 17 Dec 2026. Arm lengths estimated from road width.
    const place=(z,sign,coords,signalCoords,full)=>{
-    const base=geo(coords),signal=geo(signalCoords)
+    let base=geo(coords);const signal=geo(signalCoords)
     const road=[...roadFind(base,12)].filter(e=>e.l.id===z.intersectingRoadId)
      .map(e=>({...nearest(base,e),width:e.l.w})).sort((a,b)=>a.d-b.d)[0]
     if(!road)return
     let angle=road.angle
     if(sign*((road.q[0]-base[0])*(-Math.sin(angle))+(road.q[1]-base[1])*Math.cos(angle))<0)angle+=Math.PI
     const u=(road.q[0]-z.x)*Math.cos(z.angle)+(road.q[1]-z.y)*Math.sin(z.angle)
-    z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*road.d,arm:road.d+(full?road.width/2:0),fixedSignal:signal}
+    const offset=z===branch?Math.max(road.d,road.width/2+.35):road.d
+    if(z===branch)base=[base[0]+sign*Math.sin(angle)*(offset-road.d),base[1]-sign*Math.cos(angle)*(offset-road.d)]
+    z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*offset,arm:offset+(full?road.width/2:0),fixedSignal:signal}
    }
    place(main,-south,[16.5850317,49.5143142],[16.5850317,49.5143142],true)
    place(main,south,[16.5852692,49.5142489],[16.5852692,49.5142489],true)
