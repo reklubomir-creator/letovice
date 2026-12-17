@@ -1,7 +1,7 @@
 # Aktuální checkpoint – 17. 12. 2026
 
-- 1.9.5: sledování spoje z detailu, kamera podle vykreslované polohy a stabilní identity jízdy (trip + den); stav GPS/plán, zvýraznění a trvale dostupné ukončení. Ruční posun a vlastní GPS ukončí režim. Po ztrátě spoje tolerance 3 s.
-- Testy 252/252 a místní build; Chromium desktop 1366×768 / mobil 390×844: vlak rj 251, autobus 10, kamera po posunu času, zachování zoomu/natočení, ukončení tlačítkem a posunem, vlastní GPS emulována. Skutečné GPS údaje a fyzické zařízení neověřeny; plynulost 1.9.5 nemá nové měření FPS. Kódový commit fa9dd64eeabed8a947c93f6fdaff44a91c64c393, Actions #340 (50009664356) success; živé Pages mobil: detail rj 251, sledování, plán a ukončení OK; sedm souborů bajtově shodných.
-- Bezpečný checkpoint 1.9.4: kódový commit bd686a34ba7f8f3848591e75e47b53508551b189, Actions #339 úspěch a živé Pages; národní výřez 49 variant, dnes 22 doplněných jízd (20 průjezdných), omezení RAIL-1.9.4.md.
-- 1.9.3: Družstevní 865/4 ↔ 865/8, 6 beze změny, advent 16 na 766.3, 165.5 m, měření plynulosti PERFORMANCE-1.9.3.md. Skutečná kolej, řazení, živá GPS SŽ a úplné pokrytí všech vlaků neověřené.
-- Další po přejímce: filmový režim 1.9.6 podle ROADMAP; plynulost hlavní technická priorita. Následuje GPS 1.9.7 a doprava/vizuální detaily 1.9.8.
+- 1.9.6: Letovice Live (▶), okružní přelet, plynulé změny zoomu a natočení, stav kamery a nastavení obnoven po ukončení. Fullscreen nebo fallback; vlastní GPS i spoj pozastaveny. Zachována atribuce, animace a denní režim. Viz PERFORMANCE-1.9.6.md.
+- 254/254 testů a místní build. Chromium desktop 1366×768 fullscreen a mobil 390×844 s odmítnutým fullscreen: pohyb, skrytí/obnova UI a přesná obnova kamery, ukončení externím fullscreen/dotykem. 24s měření rAF ~57,5/60,6 FPS; čekání 49/1380 a 15/1455 snímků, FPS animací nejsou totéž. Dlouhodobá paměť a fyzický iPhone neověřeny. Čeká Actions a ověření Pages.
+- 1.9.5 bezpečný checkpoint: kódový commit fa9dd64eeabed8a947c93f6fdaff44a91c64c393, Actions #340 success a mobilní Pages; sledování spoje a výlučnost vlastní GPS.
+- 1.9.4 národní železnice Actions #339; RAIL-1.9.4.md (skutečná kolej, řazení, živá GPS SŽ a úplné pokrytí neověřené). Družstevní 865/4 ↔ 865/8, 6 beze změny a advent 16 opraven v 1.9.3; PERFORMANCE-1.9.3.md.
+- Další po přejímce: vylepšení vlastní GPS 1.9.7 podle ROADMAP, pak doprava/vizuální detaily 1.9.8 a cílové 2.0.0. Plynulost hlavní technická priorita; přetrvávající čekání při změně úhlu a dlouhodobý běh otevřené.

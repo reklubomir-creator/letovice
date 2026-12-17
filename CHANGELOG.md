@@ -1,3 +1,7 @@
+# 1.9.6
+
+- Filmový režim Letovice Live (▶): pomalý cyklický přelet centrem, nádražím, kostelem, zámkem a sídlištěm, fullscreen s fallbackem, úsporné přechody a skryté ovládání. Ukončení Esc, kliknutím/dotykem nebo ukončením fullscreen vrátí původní kameru a nastavení.
+
 # 1.9.5
 
 - Sledování právě zobrazeného autobusu nebo vlaku. Plynulé přibližování středu kamery k vykreslované poloze, zachování měřítka a natočení, zvýraznění vozidla a stav GPS/plán.

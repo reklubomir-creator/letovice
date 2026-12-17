@@ -110,6 +110,7 @@ export function bindMyLocation(M,{button,marker,label,notify,close,onCameraStart
   button.title='Znovu sledovat polohu'
   button.setAttribute('aria-label',button.title)
  }
+ M.pauseMyLocation=pauseCamera
  M.onMove=(...args)=>{oldMove(...args);pauseCamera()}
  // Selecting a search result, shortcut or service explicitly changes the destination.
  M.fly=(...args)=>{pauseCamera();return flyToFix(...args)}
