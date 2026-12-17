@@ -104,3 +104,5 @@ Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje p�
 - V každé odpovědi o změnách uvádět verzi, krátké SHA každého commitu, popis, klikací odkaz a ověřený stav nasazení.
 
 - Upřesnění uživatele pro 1.9.9.4: samotná stávající patička je schválena a má zůstat beze změny. Zkrátit výhradně informační dialog po kliknutí na ikonu info: stručně účel mapy, aktuální verze, zdroje, případně poslední změna. Bez dlouhého changelogu. Výslovně zachovat stávající informace o možnosti finanční podpory včetně existujících platebních údajů/odkazů. Toto upřesnění nahrazuje předchozí požadavek na změnu samotné patičky.
+
+- 1.9.9.4: dle snímku 15:44:25 posunout severní závoru i výstražník P6812 příčně do zeleného pásu, odstup 0.85 m od vykreslené hrany, zachovat podélnou polohu a orientaci. STOP kontrola. Tablet a zkrácení info dialogu přesunout na 1.9.9.5.
