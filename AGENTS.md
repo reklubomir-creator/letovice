@@ -62,3 +62,6 @@ Aktuální výslovné zadání uživatele má přednost před dřívějším pl�
 
 ## Korekce vstupu MP – 17.12.2026 13:22
 Podle uživatelského snímku v1.9.8 přesunout vstup MP na označenou pozici v pravé části fasády Tyršova. Commit 6a6b51265f3a2647e614093884f223a2abafc712 přesouvá dveře a tabulku na okenní osu přibližně 78 % délky hrany 13 a obnovuje okno na původní pozici. Poloha je odhad ze snímku, čeká na vizuální přejímku; CI a Pages neověřeny. Poštu a ostatní vstupy zachovat.
+
+## Odkazy na commity – 17.12.2026
+V každé zprávě o provedené změně uvádět klikací přímý odkaz na příslušný GitHub commit, verzi a ověřený stav CI/nasazení. U korekce MP byly push workflow pro 6a6b512 a b0eb035 dokončeny úspěšně; vizuální přejímka čeká na uživatele.
