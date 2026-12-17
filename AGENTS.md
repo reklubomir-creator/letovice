@@ -99,3 +99,6 @@ Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje p�
 - 1.9.9.1 uživatel potvrdil nasazení, nikoli úplné schválení P6812: severní výstražník otočen špatně (snímek 17.12.2026 15:38:56). 1.9.9.2 otočení čela o 180° bez změny GPS či ramene, commit c82743c. STOP vizuální kontrola. Tablet přesunout na 1.9.9.3.
 
 - 1.9.9.3: uživatel požaduje severní závoru P6812 na okraji vykreslené širší silnice. Zachovat podélnou GPS polohu, příčný odstup nejméně polovina šířky + 0.35 m, výstražník beze změny. STOP vizuální kontrola a CI. Tablet přesunout na 1.9.9.4.
+
+- UI 1.9.9.4 (spolu s tabletem): zkrátit patičku a její informační obsah na aktuální verzi, stav GPS/OSM, povinné atribuce a nejvýše stručnou poslední změnu. Nevypisovat dlouhou historii změn; zachovat ji v repozitáři.
+- V každé odpovědi o změnách uvádět verzi, krátké SHA každého commitu, popis, klikací odkaz a ověřený stav nasazení.
