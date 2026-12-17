@@ -418,15 +418,23 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
  #tools{gap:5px}
  #tools button{width:40px;height:40px}
  #tools svg{width:19px;height:19px}
- #tools #tabletTools{display:flex;font-size:25px;order:2}
- #tools>div:nth-of-type(2),#tools>div:nth-of-type(3){display:none}
- .tablet-tools-open #tools>div:nth-of-type(2),.tablet-tools-open #tools>div:nth-of-type(3){display:grid}
- #tabletPlaces{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 27px);padding:8px 14px;min-height:40px;font-size:.85rem}
- #shortcuts{display:none;bottom:calc(var(--bottom) + 73px);max-width:calc(100% - 110px);flex-wrap:wrap;justify-content:center}
- .tablet-places-open #shortcuts{display:flex}
+ .tablet-fullscreen #tools #tabletTools{display:flex;font-size:25px;order:2}
+ .tablet-fullscreen #tools>div:nth-of-type(2),.tablet-fullscreen #tools>div:nth-of-type(3){display:none}
+ .tablet-fullscreen.tablet-tools-open #tools>div:nth-of-type(2),.tablet-fullscreen.tablet-tools-open #tools>div:nth-of-type(3){display:grid}
+ .tablet-fullscreen #tabletPlaces{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 27px);padding:8px 14px;min-height:40px;font-size:.85rem}
+ .tablet-fullscreen #shortcuts{display:none;bottom:calc(var(--bottom) + 73px);max-width:calc(100% - 110px);flex-wrap:wrap;justify-content:center}
+ .tablet-fullscreen.tablet-places-open #shortcuts{display:flex}
  #shortcuts button{min-height:40px;padding:5px 9px;font-size:.8rem}
  #shortcuts .pixel{width:20px;height:20px}
  #panel{max-height:calc(100% - 110px)}
- .clean #tabletPlaces,.clean #tools #tabletTools{display:none}
- .clean #tools>div:last-child{display:grid}
+ .clean.tablet-fullscreen #brand,.clean.tablet-fullscreen #finder,.clean.tablet-fullscreen #sky{display:flex}
+ .clean.tablet-fullscreen #tools{top:50%}
+ .clean.tablet-fullscreen #tools>div:first-of-type{display:grid}
+ .clean.tablet-fullscreen #tools>div:last-child{display:grid}
+ .clean.tablet-fullscreen #share{display:none}
+ .clean.tablet-fullscreen.tablet-tools-open #share{display:flex}
+ .clean.tablet-fullscreen #tools>div:last-child{order:3}
+ .clean.tablet-fullscreen #tools #tabletTools{order:1}
+ .clean.tablet-fullscreen #tools>div:nth-of-type(2){order:2}
+ .clean.tablet-fullscreen #tools>div:first-of-type{order:0}
 }
