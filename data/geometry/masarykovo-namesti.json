@@ -1,0 +1,94 @@
+{
+  "id": "masarykovo-namesti",
+  "crs": "EPSG:5514",
+  "extent": [
+    -596532,
+    -1121745,
+    -596232,
+    -1121495
+  ],
+  "rasterSize": [
+    1200,
+    1000
+  ],
+  "units": "metre",
+  "pixelSize": 0.25,
+  "sources": {
+    "square-ortho.jpg": {
+      "provider": "ČÚZK, Zeměměřický úřad",
+      "url": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=-596532%2C-1121745%2C-596232%2C-1121495&bboxSR=5514&imageSR=5514&size=1200%2C1000&format=jpg&f=image",
+      "retrieved": "2026-12-16",
+      "sha256": "e05a7d4bd652465d2a8f6368040818f932055f85927c72e2fb2870b90bedebbf",
+      "terms": "CC BY 4.0"
+    },
+    "square-lines.png": {
+      "provider": "IS DMVS, ZPS Jihomoravského kraje",
+      "url": "https://dmvs.cuzk.gov.cz/api/wms/dtm_zps_linie_body?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG%3A5514&BBOX=-596532%2C-1121745%2C-596232%2C-1121495&WIDTH=1200&HEIGHT=1000&FORMAT=image%2Fpng&TRANSPARENT=TRUE&LAYERS=dtm_zps_linie_body&STYLES=",
+      "retrieved": "2026-12-16",
+      "sha256": "99e3b2ee6344775021da9dd65f902cd284cd6f779bee566e07172390241166ec",
+      "terms": "Prohlížecí služba použitá pro kontrolu. Licenci další distribuce krajské geometrie jsme neověřili."
+    }
+  },
+  "controlPoints": [
+    {
+      "description": "Severozápadní konec parapetu silničního mostu",
+      "orthoPixel": [
+        311,
+        327
+      ],
+      "dtmPixel": [
+        311,
+        328
+      ],
+      "wgs84": [
+        16.57326958,
+        49.54699236
+      ]
+    },
+    {
+      "description": "Severovýchodní konec téhož parapetu",
+      "orthoPixel": [
+        376,
+        343
+      ],
+      "dtmPixel": [
+        374,
+        342
+      ],
+      "wgs84": [
+        16.5734988,
+        49.54697238
+      ]
+    },
+    {
+      "description": "Oblouk obrubníku na východě, průsečík se sloupcem 789",
+      "orthoPixel": [
+        789,
+        448
+      ],
+      "dtmPixel": [
+        789,
+        446
+      ],
+      "wgs84": [
+        16.5749565,
+        49.54683793
+      ]
+    }
+  ],
+  "sourceDates": {
+    "orthophotoAcquisition": null,
+    "dtmWmsSurvey": null,
+    "publicMunicipalSnapshot": "2026-11-30",
+    "osmDataset": "2026-12-15T21:21:14Z"
+  },
+  "heightControl": {
+    "wgs84": [
+      16.574317,
+      49.54668
+    ],
+    "heightMetresBpv": 329.289,
+    "source": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+    "note": "DMR 5G, vzorek povrchu terénu."
+  }
+}
