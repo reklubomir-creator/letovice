@@ -1,3 +1,8 @@
+# 1.9.0
+
+- Masarykovo náměstí má georeferencovaný výřez, výškový kontrolní bod a evidenci porovnání ortofota a ZPS. Údaje a otevřené otázky jsou v docs/GEOMETRY.md.
+- Ve zdrojích mapy jsou ke stažení polygony povrchů a jejich původ. Při sestavení mají ruční opravy přednost před importovanou geometrií stejného ID.
+
 # 1.8.9
 
 - Výběr výsledku hledání, místa nebo spoje pozastaví kameru sledující vlastní GPS. Sledování lze znovu zapnout tlačítkem polohy. Popis značky pro čtečku zahrnuje odhad pohybu.

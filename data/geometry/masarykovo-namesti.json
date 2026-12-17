@@ -27,6 +27,30 @@
       "retrieved": "2026-12-16",
       "sha256": "99e3b2ee6344775021da9dd65f902cd284cd6f779bee566e07172390241166ec",
       "terms": "Prohlížecí služba použitá pro kontrolu. Licenci další distribuce krajské geometrie jsme neověřili."
+    },
+    "dtmSnapshot": {
+      "provider": "Jihomoravský kraj, Portál DMVS",
+      "municipality": 581917,
+      "date": "2026-11-30",
+      "retrieved": "2026-12-17",
+      "packages": [
+        {
+          "file": "VS_CZ064_OBEC_581917_20261130_ZPS_DOP.jvf.zip",
+          "sha256": "d5d6b71a31c3b79db2b007a20ac5d0814a41dfed67f8fd20bc538aa3e20c823c"
+        },
+        {
+          "file": "VS_CZ064_OBEC_581917_20261130_ZPS_KR.jvf.zip",
+          "sha256": "e69e04baaca7543f441a73ac8daf3929003b837936a5a0f3b32c7b80e98623b0"
+        },
+        {
+          "file": "VS_CZ064_OBEC_581917_20261130_ZPS_OPL.jvf.zip",
+          "sha256": "e580f9be2146f97e2293116b2b8f2dbbc3a3f83d5efa1169dee2d7592441b961"
+        },
+        {
+          "file": "VS_CZ064_OBEC_581917_20261130_ZPS_PB.jvf.zip",
+          "sha256": "3e44916f5824382015f6fbd7341259c716a8224a506463261c09ec4c94df2cf4"
+        }
+      ]
     }
   },
   "controlPoints": [
