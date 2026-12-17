@@ -6,13 +6,15 @@ import {mix} from './palette.js'
 export const havelBust={
  id:-170306,position:geo([16.572125278,49.546367778]),height:2.28,radius:.52
 }
-// A generated fir grew 1.6 m from the plinth and hid the bust under its branches.
-export const isHavelBustCoveringTree=(x,y)=>x===-160&&y===34
 const facing=.22,forward=[Math.cos(facing),Math.sin(facing)]
 const toWorld=(u,v)=>{
  const [x,y]=havelBust.position,[nx,ny]=forward
  return [x+ny*u+nx*v,y-nx*u+ny*v]
 }
+// The user's panorama places the park tree behind and to the right of the bust.
+export const havelParkTree={position:toWorld(1.7,-4.7),height:5.6,trunkRadius:.4}
+// Replace the two conflicting generated trees with the one positioned from the photo.
+export const isReplacedHavelParkTree=(x,y)=>(x===-160&&y===34)||(x===-153&&y===36)
 const rectangle=(w,d,v,z)=>[[-w,v-d,z],[-w,v+d,z],[w,v+d,z],[w,v-d,z]]
 const stone=['#8a8b8b','#9c9b96','#b5b4ac','#787d82']
 const bronze=['#514438','#77614e','#84725a','#483d32']

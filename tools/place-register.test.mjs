@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {register} from '../src/place-register.js'
 import {prepareOsmPlaces,safeWebsite} from '../src/osm-places.js'
-import {cityData,pointIn,wgs} from '../src/geo.js'
-import {havelBust} from '../src/havel-bust.js'
+import {camera,cityData,pointIn,wgs} from '../src/geo.js'
+import {havelBust,havelParkTree} from '../src/havel-bust.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {makeSearch,places} from '../src/places.js'
 const empty={buildings:[]}
@@ -28,11 +28,24 @@ test('Havel bust is searchable, clickable and clear of buildings and traffic',()
  assert.equal(park.k,'park')
  assert.ok(pointIn(p,park.rings[0]))
  assert.ok(!data.buildings.some(b=>pointIn(p,b.rings[0])))
- data.forestPoints=[[-160,34]]
+ data.forestPoints=[[-160,34],[-153,36]]
  const clearance=pedestrianClearance(data)
  assert.ok(!clearance.inRoad(p))
  assert.ok(!clearance.safe(p))
- assert.ok(clearance.safe(data.forestPoints[0],.4))
+ assert.ok(data.forestPoints.every(p=>clearance.safe(p,.4)))
+ const {position:tree}=havelParkTree
+ assert.ok(pointIn(tree,park.rings[0]))
+ assert.ok(!clearance.inRoad(tree))
+ assert.ok(!clearance.safe(tree))
+ for(const q of [1,1.5,2]){
+  const cam=camera(()=>329,q)
+  assert.ok(cam.proj(...tree)[1]<cam.proj(...p)[1],'Tree stands behind the plinth from the front')
+ }
+ for(const q of [0,1,2,3]){
+  const cam=camera(()=>329,q)
+  assert.ok(Math.abs(cam.proj(...tree)[0]-cam.proj(...p)[0])>havelParkTree.height*.38,
+   'Crown clears the bust at the four map bearings')
+ }
  const index=makeSearch(data,read('search'))
  const place=index.lookup(id,...p,12)
  assert.equal(index.search('václav havel')[0].id,place.id)

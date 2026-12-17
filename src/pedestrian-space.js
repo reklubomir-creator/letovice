@@ -1,5 +1,5 @@
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
-import {havelBust,isHavelBustCoveringTree} from './havel-bust.js'
+import {havelBust,havelParkTree,isReplacedHavelParkTree} from './havel-bust.js'
 // Shared with the static renderer; all dimensions and positions are local metres.
 export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
@@ -46,11 +46,12 @@ export function pedestrianClearance(data){
  for(const p of data.trees||[])if(ordinary(p))circle(p,1.05,8,3,'tree')
  circle(bartovaChestnut.p,1.1,bartovaChestnut.height,5.4,'tree')
  circle(havelBust.position,havelBust.radius,havelBust.height,havelBust.radius,'statue')
+ circle(havelParkTree.position,havelParkTree.trunkRadius,havelParkTree.height,havelParkTree.height*.38,'tree')
  for(const l of data.lines||[])if(l.id===bartovaStairsId)for(const side of [-.94,.94])for(let i=0;i<=Math.ceil(l.len/.45);i++){
   const [x,y,dx,dy]=along(l,l.len*i/Math.ceil(l.len/.45))
   circle([x-dy*side,y+dx*side],.09,.95,.1,'railing')
  }
- for(const p of data.forestPoints||[]){if(!ordinary(p)||isHavelBustCoveringTree(...p))continue;const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.95,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
+ for(const p of data.forestPoints||[]){if(!ordinary(p)||isReplacedHavelParkTree(...p))continue;const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.95,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
  for(const l of data.lines||[])if(l.k==='wall')for(let i=1;i<l.pts.length;i++){
   const a=l.pts[i-1],b=l.pts[i],n=Math.max(1,Math.ceil(distance(a,b)/.45))
   for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
