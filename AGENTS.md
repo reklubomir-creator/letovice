@@ -36,3 +36,7 @@ Uživatel schválil nasazení větve fix/pharmacy-garlands před dokončením 1.
 
 ## Magistra – vizuální přejímka uživatele 17.12.2026
 Snímek IMG_5909.webp, v1.9.8 po sloučení PR #3: uživatel hodnotí opravu pozitivně, ale v přízemí Magistry (OSM 113988631, průčelí k náměstí) zůstává úzký zbytek automatických dveří mezi výlohou a vraty a část automatického okna napravo od vrat. Lokálně potlačit generické přízemní otvory na této fasádě, zachovat vlastní výlohu, vrata, horní patra, ostatní fasády a řetěz. Ověřit čtyři orientace, den/noc, cílený test, build a Pages. Nejde o potvrzení úplné přejímky; respektovat aktuální pořadí a STOP.
+
+
+## Přejímka lékáren – druhá korekce
+Uživatel schválil průčelí Milosrdných k náměstí; fotografie IMG_5910.webp Mapy.com 29.5.2023 ukazuje říční fasádu bez dveří, dvě zaslepená přízemní okna, dvě okna v patře, nápis LÉKÁRNA MILOSRDNÝCH BRATŘÍ a jedno podkrovní okno. Commit 62032c9e9abc3efdc6ad5f441f7d5520a2817534 potlačuje generické přízemní otvory Magistry a přidává říční fasádu Milosrdných (hrana 4 odvozena z půdorysu, vizuálně nepotvrzena; podkrovní okno zbývá). Uživatel schválil nasazení ke kontrole obou lékáren. Ověřit CI, Pages, všechny orientace, případné překryvy a podkrovní okno; zachovat železniční STOP.
