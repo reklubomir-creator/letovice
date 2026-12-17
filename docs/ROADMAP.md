@@ -56,6 +56,9 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.7 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
 
+- Regrese ze snímku uživatele 17. 12. 2026 (v1.9.1): tři červené autobusy u železniční trati se překrývají v zatáčce, za nimi nákladní vůz. Přesnou polohu a příčinu ověřit, neodhadovat adresu. Prověřit kolizní obálky podle délky, šířky a natočení vozidel, průjezd zatáčkou, předvídavé brzdění, odstupy, souběh živých GPS spojů a simulace; neměnit skutečné GPS údaje, odlišit vizuální korekci. Přidat cílený regresní test více autobusů v zatáčce a ověřit plynulost bez překryvu. Priorita plynulosti mapy zůstává.
+
+
 ## Adventní kalendář – termín 24. 12. 2026 (samostatný publikační milník)
 
 - Zveřejnit všech 24 dodaných oken najednou na Štědrý den, nikoli postupné odemykání. Do publikace ponechat skryté; termín neznamená automaticky naplánované nasazení.
