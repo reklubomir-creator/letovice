@@ -400,3 +400,33 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 
 
 #myLocationMarker.gps-world svg{display:none!important}
+
+/* Tablet: compact overlays, full map viewport, no changes to footer. */
+.tablet-toggle{display:none}
+@media (min-width:701px) and (min-height:600px) and (max-width:1400px) and (pointer:coarse){
+ :root{--pad:9px}
+ header{gap:7px;align-items:center}
+ #brand{padding:5px 8px;gap:6px}
+ #brand strong{font-size:1.05rem}
+ #brand .pixel{width:22px;height:29px}
+ #finder{position:relative;left:auto;transform:none;flex:1;max-width:340px;min-width:0;margin:0}
+ #searchbar{height:40px;padding:0 10px}
+ #sky{min-width:0;min-height:40px;padding:5px 8px;gap:6px}
+ #sky svg{width:19px;height:19px}
+ #sky small{display:none}
+ #sky b{font-size:.82rem}
+ #tools{gap:5px}
+ #tools button{width:40px;height:40px}
+ #tools svg{width:19px;height:19px}
+ #tools #tabletTools{display:flex;font-size:25px;order:2}
+ #tools>div:nth-of-type(2),#tools>div:nth-of-type(3){display:none}
+ .tablet-tools-open #tools>div:nth-of-type(2),.tablet-tools-open #tools>div:nth-of-type(3){display:grid}
+ #tabletPlaces{display:flex;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 27px);padding:8px 14px;min-height:40px;font-size:.85rem}
+ #shortcuts{display:none;bottom:calc(var(--bottom) + 73px);max-width:calc(100% - 110px);flex-wrap:wrap;justify-content:center}
+ .tablet-places-open #shortcuts{display:flex}
+ #shortcuts button{min-height:40px;padding:5px 9px;font-size:.8rem}
+ #shortcuts .pixel{width:20px;height:20px}
+ #panel{max-height:calc(100% - 110px)}
+ .clean #tabletPlaces,.clean #tools #tabletTools{display:none}
+ .clean #tools>div:last-child{display:grid}
+}
