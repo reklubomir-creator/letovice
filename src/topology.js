@@ -254,6 +254,24 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    }
    if(chosen)z.approaches[sign]=chosen
   }
+  const west=z.approaches[-1],east=z.approaches[1]
+  if(!west||!east)continue
+  if(z.number==='P6814'){
+   // SŽ PS 02 lists 6 m and 5.5 m booms on combined masts.
+   // Side assignment and edge positions are fitted to the map and panorama.
+   z.sharedMast=true
+   z.barrierConfig={[-1]:{length:6},1:{length:5.5}}
+   east.v=east.roadCenter-east.roadWidth/2-.30
+  }
+  if(z.number==='P6815'){
+   // July 2026 panorama: an opposing pair by the bridge and one longer
+   // arm on the east approach. The paired arms share the west stop line.
+   z.sharedMast=true
+   z.gateSigns=[-1,-2,1]
+   z.barrierConfig={1:{coverage:'full'}}
+   west.sideHead=Math.PI/3
+   z.approaches[-2]={...west,u:west.u+.45,v:west.roadCenter-west.roadWidth/2-.75,armSide:1,sideHead:0}
+  }
  }
  // The mapped Sasina road crosses the rails twice around the same junction.
  // Keep both alignments for road/rail matching, and model a single crossing.
@@ -322,8 +340,9 @@ export const crossingGateSigns=z=>z.gateSigns??twoGateSigns
 export function gateOffset(z,sign){return Math.abs(z.approaches?.[sign]?.u??(crossingSpread(z)+3.3))}
 export function gateGeometry(z,sign,closed){
  const approach=z.approaches?.[sign],angle=approach?.angle??z.angle,co=Math.cos(angle),si=Math.sin(angle)
+ const side=Math.sign(sign),armSide=approach?.armSide??side
  const [x,y]=approach?.center??[z.x,z.y],width=approach?.roadWidth??z.w
- const u=approach?.center?0:sign*gateOffset(z,sign),v=approach?.v??(-sign*(width/2+.75))
+ const u=approach?.center?0:side*gateOffset(z,sign),v=approach?.v??(-side*(width/2+.75))
  const world=(a,b,h=0)=>[x+a*co-b*si,y+a*si+b*co,h]
  // Per-approach configuration: explicit measured length wins; coverage is a
  // geometry-based estimate, not evidence of the actual crossing type.
@@ -331,7 +350,8 @@ export function gateGeometry(z,sign,closed){
  const edge=Math.abs(v-(approach?.roadCenter??0))-width/2
  const estimate=config?.coverage==='full'?width+Math.max(0,edge):approach?.arm??(z.w/2+.9)
  const arm=Math.min(approach?.safeArm??Infinity,Number.isFinite(config?.length)&&config.length>0?config.length:estimate),theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
- return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:approach?.armAngle!=null?[x-sign*Math.sin(approach.armAngle)*arm*Math.cos(theta),y+sign*Math.cos(approach.armAngle)*arm*Math.cos(theta),1.05+arm*Math.sin(theta)]:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:approach?.fixedSignal?[...approach.fixedSignal,2.4]:world(u+sign*.85,v,2.4),signalBase:approach?.fixedSignal??world(u+sign*.85,v)}
+ const signalBase=approach?.fixedSignal??world(u+(z.sharedMast?0:side*.85),v)
+ return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:approach?.armAngle!=null?[x-armSide*Math.sin(approach.armAngle)*arm*Math.cos(theta),y+armSide*Math.cos(approach.armAngle)*arm*Math.cos(theta),1.05+arm*Math.sin(theta)]:world(u,v+armSide*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:[signalBase[0],signalBase[1],2.4],signalBase}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
 function clearOfLines(p,search,margin){

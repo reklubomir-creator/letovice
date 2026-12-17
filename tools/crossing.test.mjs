@@ -8,6 +8,11 @@ import {routeGates,advanceRoad} from '../src/road-traffic.js'
 import {drawGates} from '../src/traffic.js'
 import {readFileSync} from 'node:fs'
 const w=[[100,120]]
+const distanceToSegment=(p,a,b)=>{
+ const dx=b[0]-a[0],dy=b[1]-a[1]
+ const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+ return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+}
 test('Czech crossing animation: blackout, warning, lowering, passage, lifting, warning, blackout, white',()=>{
  const state=t=>crossingState(w,t)
  assert.deepEqual(state(83),{mode:'white',arm:0,blocked:false})
@@ -57,6 +62,59 @@ test('Only the mapped Tyršova crossing P6815 has active barrier LEDs',()=>{
  assert.ok(Math.hypot(led[0].x-x,led[0].y-y)<20)
 })
 
+test('Letovice stop and Tyršova use their observed gate layouts and one stop line per direction',()=>{
+ const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
+ const data=prepareCity(read('city'),read('square'))
+ const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ const tracks=data.tracks.map(raw=>alignment(raw,()=>329))
+ for(const [number,signs] of [['P6814',[-1,1]],['P6815',[-1,-2,1]]]){
+  const index=crossings.findIndex(z=>z.number===number),z=crossings[index]
+  assert.deepEqual(crossingGateSigns(z),signs)
+  const arms=signs.map(sign=>{
+   const g=gateGeometry(z,sign,1),p=g.base,q=g.tip
+   assert.deepEqual(g.signalBase,g.base)
+   assert.ok(gateGeometry(z,sign,0).tip[2]>q[2])
+   for(const track of tracks)for(let k=1;k<track.pts.length;k++){
+    const a=track.pts[k-1],b=track.pts[k]
+    if(distanceToSegment(p,a,b)>18)continue
+    assert.ok(!segmentCross(p,q,a,b))
+    assert.ok(Math.min(distanceToSegment(p,a,b),distanceToSegment(q,a,b),
+      distanceToSegment(a,p,q),distanceToSegment(b,p,q))>=1.9)
+   }
+   return g
+  })
+  const localV=([x,y])=>-(x-z.x)*Math.sin(z.angle)+(y-z.y)*Math.cos(z.angle)
+  for(const sign of [-1,1]){
+   const {roadWidth,roadCenter}=z.approaches[sign]
+   const sideArms=arms.filter((_,i)=>Math.sign(signs[i])===sign)
+   const offsets=sideArms.flatMap(g=>[localV(g.base),localV(g.tip)])
+   assert.ok(Math.min(...offsets)<=roadCenter-roadWidth/2+1e-8)
+   assert.ok(Math.max(...offsets)>=roadCenter+roadWidth/2-1e-8)
+  }
+  if(number==='P6814'){
+   const lengths=arms.map(g=>Math.hypot(g.tip[0]-g.hinge[0],g.tip[1]-g.hinge[1]))
+   assert.deepEqual(lengths.map(n=>Math.round(n*10)/10),[6,5.5])
+  }else{
+   const [right,left]=arms
+   assert.ok(localV(right.tip)<=localV(left.tip),'West arms meet across the road')
+   assert.ok(!segmentCross(right.base,right.tip,left.base,left.tip))
+  }
+  const road=data.lines.find(l=>l.id===z.intersectingRoadId)
+  const pts=number==='P6815'?[...road.pts,...data.lines.find(l=>l.id===338711208).pts.slice(1)]:road.pts
+  for(const path of [pts,pts.slice().reverse()]){
+   const l=distancePath(path),gates=routeGates(l,crossings).filter(g=>g.k===index)
+   assert.equal(gates.length,1)
+   const [stop]=gates,origin=stop.gate-5
+   const state={d:origin,time:0,speed:5}
+   const bus={l,gates,state,target:t=>origin+t*10,half:2,width:1,maxSpeed:12}
+   for(let i=0;i<35;i++)advanceRoad([bus],new Set([index]),.1)
+   assert.ok(Math.abs(state.d-(stop.gate-3))<.003)
+   for(let i=0;i<100&&state.d<=stop.at;i++)advanceRoad([bus],new Set(),.1)
+   assert.ok(state.d>stop.at)
+  }
+ }
+})
+
 test('Sasina has three synchronised assemblies across both mapped branches',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
@@ -92,11 +150,6 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
   assert.ok(span>=Math.abs(approach.roadCenter)+approach.roadWidth/2-1e-8,'Closed arm spans the road')
   return [g.base.slice(0,2),g.tip.slice(0,2)]
  }))
- const distanceToSegment=(p,a,b)=>{
-  const dx=b[0]-a[0],dy=b[1]-a[1]
-  const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
-  return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
- }
  for(const raw of data.tracks){
   const track=alignment(raw,()=>329)
   const ranges=[main,fork].map(z=>crossingTrackRange(z,track))

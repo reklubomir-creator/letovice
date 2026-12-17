@@ -484,8 +484,9 @@ export function drawGates(M,z,state,now,queue,number=z.number){
  for(const sign of crossingGateSigns(z)){
   const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
-  const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
-  const [nx,ny]=approachNormal(g.angle,z.signalOwner!==undefined&&z.intersectingRoadId===147025594?-sign:sign),frontVisible=faceView(M.cam,nx,ny)>0
+  const h=screen(g.hinge),tip=screen(g.tip)
+  const side=Math.sign(sign)*(z.signalOwner!==undefined&&z.intersectingRoadId===147025594?-1:1)
+  const [nx,ny]=approachNormal(g.angle,side),frontVisible=faceView(M.cam,nx,ny)>0
   queue(g.base,()=>{stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)})
   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
   const ground=f=>[g.hinge[0]+(g.tip[0]-g.hinge[0])*f,g.hinge[1]+(g.tip[1]-g.hinge[1])*f]
@@ -499,10 +500,19 @@ export function drawGates(M,z,state,now,queue,number=z.number){
    }
   })
   queue(g.signalBase,()=>{
-  stroke(screen(g.signalBase),sig,'#413e4c',.19)
+  const [x,y,zHead]=g.signal
+  stroke(screen(g.signalBase),screen([x,y,z.sharedMast?3.5:zHead]),'#413e4c',.19)
+  if(z.sharedMast){
+   const cross=(a,b)=>screen([x-ny*a,y+nx*a,3.44+b])
+   for(const [a,b,c,d] of [[-.54,.27,.54,-.22],[.54,.27,-.54,-.22],[0,-.17,-.50,-.40],[0,-.17,.50,-.40]]){
+    stroke(cross(a,b),cross(c,d),frontVisible?'#c73c3d':'#7e8288',.15)
+    if(frontVisible)stroke(cross(a,b),cross(c,d),'#fff5df',.07)
+   }
+  }
   // Face points towards approaching drivers. Rear never displays a lamp.
-  const unit=Math.max(2.2/s,.64)
-  panel(c,M.screen,M.cam,...g.signal,nx,ny,2.24*unit,1.9*unit,.15,(ctx,w,h)=>{
+  const sideHead=z.approaches?.[sign]?.sideHead
+  const unit=Math.max(2.2/s,.64)*(sideHead ? .77 : 1)
+  const head=(px,py,dx,dy)=>panel(c,M.screen,M.cam,px,py,zHead,dx,dy,2.24*unit,1.9*unit,.15,(ctx,w,h)=>{
    ctx.fillStyle='#eee9dd';ctx.fillRect(-w,-h,2*w,2*h)
    ctx.fillStyle='#242238';ctx.fillRect(-w+.12*unit,-h+.12*unit,2*w-.24*unit,2*h-.24*unit)
    const lamp=(dx,dy,on,off,active)=>{
@@ -520,6 +530,11 @@ export function drawGates(M,z,state,now,queue,number=z.number){
     ctx.fillText(number,0,.36*unit)
    }
   })
+  if(sideHead){
+   const [dx,dy]=approachNormal(g.angle+sideHead,side)
+   head(x+.76*unit*ny,y-.76*unit*nx,nx,ny)
+   head(x-.90*unit*ny,y+.90*unit*nx,dx,dy)
+  }else head(x,y,nx,ny)
   })
  }
 }
