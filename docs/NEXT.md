@@ -1,8 +1,8 @@
 # Aktuální checkpoint – 17.12.2026
 
-- **ZUŠ 1.9.8.3** (OSM 113988539, průčelí k náměstí na hraně 8) | kód 6b1076ea3cca9d5ec190a15e7e8038c6ffd030f1 | 271/271 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #406 úspěšné, živé Pages 1.9.8.3 ověřeny v Chrome a čtyři soubory shodné s buildem. Vstup v 7. z 10 os zleva, krajní trojúhelníkové štíty, římsy, bosáž, plochá střešní okna a nízká dvorní přístavba. Rozměry přístavby a ozdob jsou stylizované podle půdorysu a fotografií. STOP pro ruční přejímku.
+- **ZUŠ 1.9.8.3** (OSM 113988539, průčelí k náměstí na hraně 8) | kód 6b1076ea3cca9d5ec190a15e7e8038c6ffd030f1 | 271/271 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #406 úspěšné, živé Pages 1.9.8.3 ověřeny v Chrome a čtyři soubory shodné s buildem. Vstup v 7. z 10 os zleva, krajní trojúhelníkové štíty, římsy, bosáž, plochá střešní okna a nízká dvorní přístavba. Rozměry přístavby a ozdob jsou stylizované podle půdorysu a fotografií. Vzhled schválen uživatelem 17.12.2026.
 - Mikroverzování: package.json version 1.9.8, samostatné microversion; tools/build.mjs používá mikroverzi pro zobrazení i cache. Zachovat schválené lékárny, bistro, poštu a MP.
-- Po přejímce ZUŠ nejbližší volná mikroverze (plán 1.9.8.4): busta Václava Havla mezi knihovnou a ZUŠ, dohledat podklady a přidat klikací informační detail dle AGENTS.md; poté STOP a přejímka.
+- Aktuální úkol 1.9.8.4: busta Václava Havla mezi knihovnou a ZUŠ s klikacím detailem a prodloužení vykreslovacího zpoždění GPS spojů z 8 na 20 s. Ověřit testy, build, Pages a uložit checkpoint. Poté STOP a ruční přejímka.
 - Po dokončení této korekce a novém pokynu pokračovat 1.9.9 železnicí dle ROADMAP a níže uvedeného historického checkpointu. Letovice Live zůstává deaktivováno.
 
 ## Předchozí checkpointy a technické podklady
