@@ -263,26 +263,24 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   const branch=crossings.find(z=>!z.number&&z.intersectingRoadId===main.intersectingRoadId&&Math.hypot(z.x-main.x,z.y-main.y)<10)
   if(branch){
    branch.signalOwner=sasina
-   // Both inferred western arms reached the same road. Keep the one from
-   // the main alignment and follow the mapped bend for the northern arm.
    const north=Math.sin(branch.angle)<0?1:-1
-   const reference=[784.8,3582.2]
-   const approach=[...roadFind(reference,6)]
-    .filter(e=>e.l.id===branch.intersectingRoadId)
-    .map(e=>({...nearest(reference,e),width:e.l.w}))
-    .sort((a,b)=>a.d-b.d)[0]
-   if(approach&&approach.d<2){
-    const dx=approach.q[0]-branch.x,dy=approach.q[1]-branch.y
-    const u=dx*Math.cos(branch.angle)+dy*Math.sin(branch.angle)
-    const angle=Math.cos(approach.angle-branch.angle)<0?approach.angle+Math.PI:approach.angle
-    branch.approaches[north]={u,center:approach.q,angle,roadWidth:approach.width,roadCenter:0}
+   branch.gateSigns=[north]
+   const south=Math.sin(main.angle)>0?1:-1
+   // User-supplied WGS84 positions, 17 Dec 2026. Arm lengths estimated from road width.
+   const place=(z,sign,coords,signalCoords,full)=>{
+    const base=geo(coords),signal=geo(signalCoords)
+    const road=[...roadFind(base,12)].filter(e=>e.l.id===z.intersectingRoadId)
+     .map(e=>({...nearest(base,e),width:e.l.w})).sort((a,b)=>a.d-b.d)[0]
+    if(!road)return
+    let angle=road.angle
+    if(sign*((road.q[0]-base[0])*(-Math.sin(angle))+(road.q[1]-base[1])*Math.cos(angle))<0)angle+=Math.PI
+    const u=(road.q[0]-z.x)*Math.cos(z.angle)+(road.q[1]-z.y)*Math.sin(z.angle)
+    z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*road.d,arm:road.d+(full?road.width/2:0),fixedSignal:signal}
    }
-   branch.gateSigns=branch.approaches[north]?[north]:[]
+   place(main,-south,[16.5850317,49.5143142],[16.5850317,49.5143142],true)
+   place(main,south,[16.5852692,49.5142489],[16.5852692,49.5142489],true)
+   place(branch,north,[16.5852342,49.5146608],[16.5851806,49.5146650],true)
   }
-  // The documented southern approach spans the entire carriageway. Estimate
-  // its width from the mapped road; do not treat it as a surveyed length.
-  const south=Math.sin(main.angle)>0?1:-1
-  main.barrierConfig={[south]:{coverage:'full'}}
  }
  return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,propHeadings,...streetFurniture(lines,crossings,buildings,zones)}
 }
@@ -302,7 +300,7 @@ export function gateGeometry(z,sign,closed){
  const edge=Math.abs(v-(approach?.roadCenter??0))-width/2
  const estimate=config?.coverage==='full'?width+Math.max(0,edge):approach?.arm??(z.w/2+.9)
  const arm=Number.isFinite(config?.length)&&config.length>0?config.length:estimate,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
- return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.85,v,2.4),signalBase:world(u+sign*.85,v)}
+ return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:approach?.fixedSignal?[...approach.fixedSignal,2.4]:world(u+sign*.85,v,2.4),signalBase:approach?.fixedSignal??world(u+sign*.85,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
 function clearOfLines(p,search,margin){
