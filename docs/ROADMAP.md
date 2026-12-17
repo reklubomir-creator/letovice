@@ -1,54 +1,54 @@
 # Roadmap – aktuální plán
 
-Verze jsou orientační; priorita železnice po bezpečném checkpointu je závazná. Cíl 2.0.0. Po každé etapě aktualizuj stav zde a NEXT.md.
+Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném checkpointu. Cíl 2.0.0. Po každé etapě aktualizuj stav zde a NEXT.md.
 
-## 1.9.2 – prioritní další krok: komplexní železniční doprava
+## 1.9.2 – nejvyšší priorita: plynulá kamera a vykreslování mapy
 
-- Priorita po dokončení rozpracovaného checkpointu: první nový blok je železnice. Nečekat na dokončení ostatních plánovaných funkcí. Pokud by číslo verze odporovalo skutečnému stavu větve, použít nejbližší volnou verzi a zachovat toto pořadí.
+- Zachovat stávající desktopové šipky a krok přesně 5° (upřesnění uživatele; ruší dřívější návrh 90°). Animovat každý krok plynule, spojovat opakované stisky do cílového úhlu bez fronty zbytečných animací. Zachovat střed, zoom a mobilní gesto.
+- Plynulý zoom oběma směry a posun myší/dotykem. Cíleně diagnostikovat šedé rámečky při změně výřezu: cache, invalidace, worker, fronty vykreslení a dostupnost dlaždic. Nezaměňovat příčinu za předpoklad.
+- Podle zjištění využít omezenou cache, přednačítání okolí a predikci směru/zoomu, prioritizovat viditelný výřez, rušit zastaralé úlohy, zachovat předchozí obraz do připravení nové vrstvy (bez dlouhodobého zobrazení nesprávné geometrie). Zabránit šedým mezerám, blikání a skokům při běžné navigaci; ošetřit první načtení a výpadky dat. Omezit paměť a práci na snímek.
+- Zachovat správné překrývání objektů, živé animace a ruční korekce; ověřit mezilehlé úhly, rychlé střídání směru, kombinaci zoomu/posunu/rotace, GPS a Letovice Live. Změřit FPS, časy snímků a výskyt prázdných oblastí před/po na desktopu a mobilu. Cílené testy, build, přejímka a checkpoint. Stav: plán; železnice následuje až po této etapě.
+
+## 1.9.3 – prioritní další krok: komplexní železniční doprava
+
+- Priorita po dokončení rozpracovaného checkpointu: železnice následuje po dokončení plynulosti mapy. Pokud by číslo verze odporovalo skutečnému stavu větve, použít nejbližší volnou verzi a zachovat toto pořadí.
 - Prověřit pokrytí aktuálního jízdního řádu 2027 pro celý průjezdný úsek Letovic v obou směrech, včetně spojů bez zastavení. Odstranit závislost rozpoznání železnice pouze na prefixu S/R; využít druh dopravy, kategorii, číslo vlaku a dopravce. Zahrnout EC, IC, Ex, RJ/rj a další skutečně vedené spoje, bez duplicit s IDS JMK.
 - Zdroje: otevřená data CIS JŘ/CZPTT https://portal.cisjr.cz/pub/draha/celostatni/szdc/ a alternativní GTFS https://data.jr.ggu.cz/; prověřit dostupnost a podmínky živých údajů SŽ/GRAPP a řazení. Zpracovat pouze lokální výřez při buildu, nikoli velké celostátní archivy v prohlížeči nebo kontextu modelu. Respektovat kalendář, změny a odřeknutí.
 - Podle ověřeného nasazení vytvořit odlišné modely a barvy souprav (kandidáti Moravia, InterPanter, klasické EC/IC, ComfortJet, Railjet, RegioJet a další). Délku a rozestupy vozů odvozovat od typu, nikoli jen linky. Skutečné řazení použít, pokud dostupné; jinak označit typový odhad. Nákladní vlaky bez dostupných dat označit jako simulované, nikoli živé spoje.
 - Zachovat bezpečnou logiku kolejí, návěstidel, výhybek, přejezdů, plynulost a sledování spojů. Cílené testy průjezdů bez zastavení, deduplikace, různých délek souprav a výkonu. Stav: plán, nikoli implementace; verzi ověřit před zahájením. Dodržet úsporný režim a checkpointy.
 
-## 1.9.3 – plán: sledování spoje veřejné dopravy
+## 1.9.4 – plán: sledování spoje veřejné dopravy
 
 - V detailu autobusu nebo vlaku přidat tlačítko „Sledovat spoj“ a možnost „Ukončit sledování“ dostupnou i po zavření detailu.
 - Kamera plynule sleduje vybrané vozidlo podle jeho aktuální vykreslované polohy; zachovává měřítko a natočení. Podporovat GPS i simulaci podle jízdního řádu, zdroj polohy jasně označit.
 - Sledovaný spoj identifikovat stabilním identifikátorem jízdy, zvýraznit jemným obrysem a zobrazit linku, směr a dostupné zpoždění. Při ukončení jízdy nebo ztrátě spoje bezpečně ukončit sledování.
 - Ruční posun mapy ukončí sledování. Sledování vlastní GPS a spoje jsou vzájemně výlučné; přepnutí nesmí způsobit konflikt kamery.
 - Ověřit autobusy i vlaky, změny zdroje polohy, obnovu dat, ruční posun, přepínání GPS, mobilní i desktopové ovládání a plynulost. Spustit regresní testy, build, ověřit Actions a GitHub Pages. Zachovat průběžné checkpointy dle revize 2.1.
-- Stav: požadavek uživatele z 17. 12. 2026, pouze plán; implementace, testy a nasazení dosud neprovedeny. Číslo 1.9.3 je plánované, před zahájením ověřit aktuální verzi.
+- Stav: požadavek uživatele z 17. 12. 2026, pouze plán; implementace, testy a nasazení dosud neprovedeny. Číslo 1.9.4 je plánované, před zahájením ověřit aktuální verzi.
 
-## 1.9.4 – plán: filmový režim Letovice Live
+## 1.9.5 – plán: filmový režim Letovice Live
 
 - Přidat tlačítko ▶ pro filmový režim. Po aktivaci požádat o fullscreen, skrýt ovládací prvky, panely a informační překryvy; při nepodporovaném fullscreen využít celou dostupnou plochu prohlížeče.
 - Kamera velmi pomalu a plynule projíždí nad městem, s pozvolnými změnami měřítka a natočení bez skoků. Využít náměstí, nádraží, zámek, sídliště a další části Letovic; trasy a přechody opakovat v nekonečné smyčce.
 - Zachovat animace dopravy, chodců, počasí a denní doby. Optimalizovat dlouhodobý běh, nepřidávat zbytečné rendery a respektovat omezení zařízení.
 - Filmový režim je výlučný se sledováním GPS a spoje. Ukončení Esc, dotykem nebo kliknutím; obnovit ovládání a předchozí stav kamery. Ošetřit také externí ukončení fullscreen.
 - Ověřit desktop, mobilní prohlížeče, dlouhodobou plynulost, paměť, návrat ovládání a přechody kamery. Dodržet checkpointy, testy, build a ověření GitHub Pages dle revize 2.1.
-- Stav: plánovaný požadavek uživatele, nikoli implementovaná funkce. Číslo 1.9.4 je návrh; před realizací ověřit aktuální verzi.
+- Stav: plánovaný požadavek uživatele, nikoli implementovaná funkce. Číslo 1.9.5 je návrh; před realizací ověřit aktuální verzi.
 
-## 1.9.5 – plán: přirozený pohyb vlastní GPS v živé mapě
+## 1.9.6 – plán: přirozený pohyb vlastní GPS v živé mapě
 
 - Opravit uživatelem pozorované přepnutí auta na chodce při přibrzdění na křižovatce a následném rozjezdu. Použít časovou hysterezi, historii rychlosti, přesnost a potvrzení změny režimu; krátké zastavení nebo kolona zachovává režim vozidla. Umožnit skutečný přechod na chůzi po vystoupení, případně ruční volbu režimu.
 - Oddělit přijaté GPS vzorky od vykreslované polohy. Interpolovat pohyb postavy/vozidla a kamery v animační smyčce, vyhlazovat směr a omezit extrapolaci při výpadku. Nezaměňovat odhad za skutečnou GPS polohu; ošetřit nepřesné skoky a návrat signálu.
 - Vlastní polohu vykreslovat jako izometrické vozidlo, cyklistu či chodce ve stejném stylu, měřítku a hloubkovém řazení jako ostatní objekty mapy. Natáčení podle směru pohybu, při zastavení zachovat poslední spolehlivý směr. Přichycení k silnici pouze při dostatečné jistotě, bez přesunu na nesprávnou paralelní komunikaci či mimo skutečnou trasu.
 - Vlastní vozidlo zapojit do lokální simulace dopravy: simulovaná auta před ním mohou přiměřeně zrychlit nebo uvolnit prostor v mezích pravidel provozu, aby se nepřekrývala. Neměnit živé polohy autobusů/vlaků, neporušovat semafory, přejezdy ani bezpečné rozestupy; při konfliktu upřednostnit věrnost GPS a bezpečnou vizuální korekci simulovaných aut. Vlastní GPS nesmí být řízena simulovaným provozem.
 - Testovat přibrzdění a rozjezd, delší zastavení, vystoupení, chůzi, kolo, nepřesné a nepravidelné GPS vzorky, výpadek signálu, zatáčky, křižovatky, dohánění aut, překrývání objektů, všechny orientace a plynulost kamery. Ověřit souběh s režimy sledování spoje a Letovice Live, výkon a mobilní ovládání. Terénní ověření pouze bezpečně, nikoli ovládáním telefonu řidičem za jízdy.
-- Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: požadavek uživatele, zatím pouze plán. Verze 1.9.5 je návrh, před realizací ověřit aktuální stav.
+- Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: požadavek uživatele, zatím pouze plán. Verze 1.9.6 je návrh, před realizací ověřit aktuální stav.
 
-## 1.9.6 – plán: plynulost dopravy a vizuální detaily
+## 1.9.7 – plán: plynulost dopravy a vizuální detaily
 
-- Opravit trhavé dohánění pomalejších vozidel: plynulá akcelerace/decelerace, předvídání rozestupů a stabilní cílová rychlost, bez oscilace stop/start. Použít časově nezávislou aktualizaci a interpolaci; zachovat pravidla křižovatek, přednosti, přejezdů a živé GPS spojů. Testovat různě rychlá vozidla, kolony, rozjezdy, nízké FPS a souběh s vlastní GPS z 1.9.5. Neopakovat celý historický audit.
+- Opravit trhavé dohánění pomalejších vozidel: plynulá akcelerace/decelerace, předvídání rozestupů a stabilní cílová rychlost, bez oscilace stop/start. Použít časově nezávislou aktualizaci a interpolaci; zachovat pravidla křižovatek, přednosti, přejezdů a živé GPS spojů. Testovat různě rychlá vozidla, kolony, rozjezdy, nízké FPS a souběh s vlastní GPS z 1.9.6. Neopakovat celý historický audit.
 - Opravit vykreslení nákladních vozidel: korby a uzavřené návěsy mají neprůhledné vnější plochy a správnou geometrii, bez nežádoucího průhledu dovnitř; u otevřených koreb respektovat jejich skutečný tvar, ne zobrazovat skrz stěny. Ověřit všechna natočení a hloubkové řazení.
 - Vybrané větší kamiony projíždějící městem a speciální nákladní vozidla vybavit oranžovými majáky, nikoli všechny. Umístit na střechu, stabilní výběr vozidel, plynulé blikání a správné překrývání.
 - Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
-- Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.6 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
-
-## 1.9.7 – plán: plynulá kamera a vykreslování mapy
-
-- Zachovat stávající desktopové šipky a krok přesně 5° (upřesnění uživatele; ruší dřívější návrh 90°). Animovat každý krok plynule, spojovat opakované stisky do cílového úhlu bez fronty zbytečných animací. Zachovat střed, zoom a mobilní gesto.
-- Plynulý zoom oběma směry a posun myší/dotykem. Cíleně diagnostikovat šedé rámečky při změně výřezu: cache, invalidace, worker, fronty vykreslení a dostupnost dlaždic. Nezaměňovat příčinu za předpoklad.
-- Podle zjištění využít omezenou cache, přednačítání okolí a predikci směru/zoomu, prioritizovat viditelný výřez, rušit zastaralé úlohy, zachovat předchozí obraz do připravení nové vrstvy (bez dlouhodobého zobrazení nesprávné geometrie). Zabránit šedým mezerám, blikání a skokům při běžné navigaci; ošetřit první načtení a výpadky dat. Omezit paměť a práci na snímek.
-- Zachovat správné překrývání objektů, živé animace a ruční korekce; ověřit mezilehlé úhly, rychlé střídání směru, kombinaci zoomu/posunu/rotace, GPS a Letovice Live. Změřit FPS, časy snímků a výskyt prázdných oblastí před/po na desktopu a mobilu. Cílené testy, build, přejímka a checkpoint. Stav: plán; priorita železnice beze změny.
+- Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.7 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
