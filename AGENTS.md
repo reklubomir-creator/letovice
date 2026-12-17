@@ -32,3 +32,7 @@ Work má aktualizovat README.md podle skutečného stavu aplikace a package.json
 
 ## Lékárny – schválené přednostní nasazení ke kontrole
 Uživatel schválil nasazení větve fix/pharmacy-garlands před dokončením 1.9.9. PR #3 sloučen, commit 1fb2acea9244cea0d13ad1bfe417fff8344c76e3. Ověřit výsledek Pages CI a vizuální přejímku; nepovažovat za ověřené před výsledkem. Zachovat železniční úkoly a STOP. Aktualizovat checkpoint a README podle skutečného stavu.
+
+
+## Magistra – vizuální přejímka uživatele 17.12.2026
+Snímek IMG_5909.webp, v1.9.8 po sloučení PR #3: uživatel hodnotí opravu pozitivně, ale v přízemí Magistry (OSM 113988631, průčelí k náměstí) zůstává úzký zbytek automatických dveří mezi výlohou a vraty a část automatického okna napravo od vrat. Lokálně potlačit generické přízemní otvory na této fasádě, zachovat vlastní výlohu, vrata, horní patra, ostatní fasády a řetěz. Ověřit čtyři orientace, den/noc, cílený test, build a Pages. Nejde o potvrzení úplné přejímky; respektovat aktuální pořadí a STOP.
