@@ -73,3 +73,6 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 ## Ruční korekce Družstevní – implementováno v 1.9.3
 Podle majitele je pořadí vchodů paneláku obrácené: na současné poloze čísla 4 má být 8, prostřední 6 zůstává, na současné poloze 8 má být 4. Ověřit konkrétní adresní body a budovu, opravit lokální mapovou konfiguraci (nikoli globálně číslování). Zachovat správné úplné adresy a provázat vyhledávání, popisky, detail a adventní okénko 16 (Družstevní 865/8) s opravenou polohou. Ověřit všechny orientace mapy a přidat regresní test. Nezaměňovat skutečné identifikátory adres, pouze opravit jejich nesprávné prostorové přiřazení.
+
+## Přednostní změna 17.12.2026 – pozastavit Letovice Live
+Uživatel odmítl filmový přelet 1.9.6 kvůli trhání a nestíhajícímu vykreslování. V nejbližší verzi skrýt/odstranit tlačítko ▶ a deaktivovat automatický filmový režim včetně jeho aktivace jinými cestami. Zachovat běžné animace dopravy, GPS, sledování spojů a ostatní funkce. Kód Live lze ponechat neaktivní pro pozdější návrat, pouze po výslovném schválení uživatele a prokázané plynulosti. Ověřit regresní testy, build a Pages. Nevracet celou verzi 1.9.6. Pokračovat ostatními etapami, plynulost nejvyšší priorita.
