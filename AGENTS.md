@@ -23,6 +23,7 @@ Uživatel odmítl filmový přelet 1.9.6 kvůli trhání a nestíhajícímu vykr
 
 ## Upřesnění uživatele 17.12.2026 – Sasina a předávání úkolů
 - P6812 Sasina: čtvrtá závora bokem je chyba mapy 1.9.8, nikoli skutečná závora. Zachovat tři skutečná ramena pro tři komunikace. Prověřit duplicitní nečíslovaný záznam cca 6,8 m od P6812, odstranit nadbytečné rameno a případný duplicitní výstražník bez narušení topologie a synchronizace. Viz issue #2. Cílené testy a vizuální přejímka v 1.9.9, respektovat STOP.
+- 17.12.2026 | 1.9.9 | P6812 má tři ramena a tři výstražníky, obě části jednoho přejezdu se společnou signalizací. Jižní rameno přes celou šířku mapové vozovky podle archivního záběru; polohy a délky zůstávají modelové. | 9ec452bc4aa4ca14ef42749f95b63c4e312ab6b7 | 274/274 testů, build, otevřené a zavřené závory ve 4 natočeních místně, Actions #410 úspěšné, živé Pages 1.9.9 ověřeny v Chrome, šest souborů shodných s buildem | čeká na ruční přejímku.
 - Nové požadavky uživatele zapisovat přímo do AGENTS.md jako vstup pro agenty; samotné issue nestačí. Při zpracování promítnout do NEXT/ROADMAP dle pravidel výše. Jednotný krátký prompt pro Work: „Pokračuj podle AGENTS.md.“
 
 

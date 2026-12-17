@@ -171,3 +171,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## 1.9.8.6 – strom u busty Václava Havla
 
 - Kódový commit 2fd694aee5757665938520024e338961f0b8b04d. 273/273 testů, build, místní den/noc ve 4 natočeních při šířce 390 px, Actions #409 úspěšné, živé Pages 1.9.8.6 ověřeny v Chrome včetně kliknutí na bustu, čtyři soubory shodné s buildem. Strom je při pohledu zepředu za bustou mírně vpravo. Sdílená poloha pro kreslení a překážky chodců, kontrola viditelnosti busty ve čtyřech základních natočeních. Podklad IMG_5942.webp (Mapy.com, panorama 29.5.2023) a IMG_5943.webp (mapa 1.9.8.5). Poloha a výška jsou odhadnuté. Ruční přejímka čeká.
+
+## 1.9.9 – P6812 Sasina
+
+- Kódový commit 9ec452bc4aa4ca14ef42749f95b63c4e312ab6b7. 274/274 testů, build, otevřené a zavřené závory ve 4 natočeních místně, Actions #410 úspěšné, živé Pages 1.9.9 ověřeny v Chrome, šest souborů shodných s buildem. OSM way 147025594 má při modelování dvě křížení ve vzdálenosti 6,8 m. Čtvrtá sestava vznikla druhým výpočtem západního příjezdu. Společný stav používá oba průjezdy vlaků a na průjezdné silniční trase první místo k zastavení. Počet ramen vychází z [issue #2](https://github.com/reklubomir-creator/letovice/issues/2) a [ZTP SŽ z roku 2023](https://smlouvy.gov.cz/smlouva/soubor/30540527/2149_2023_ZTP.pdf). Rozsah jižní závory podle [záběru z roku 2020](https://www.youtube.com/watch?v=hWhwr0epR3o) a šířky mapové vozovky. Přesné polohy, délky a současná zařízení bez místního měření nejsou potvrzené. Ruční přejímka čeká.
