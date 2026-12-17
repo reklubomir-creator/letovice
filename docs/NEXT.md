@@ -6,5 +6,7 @@
 - Detail, návrat, zobrazení snímků ve skutečné velikosti a animovaný přelet; při vypnutých animacích přímý přesun.
 - Testy: 245/245, zahrnují import, přesný dům, neplatná data a pražskou půlnoc. Místní build a Chromium (1366×768, 390×844) ověřeny včetně vizuálního cíle kamery. GitHub Actions #332 (run 50004164653): build i deploy success.
 - Přejímka na https://reklubomir-creator.github.io/letovice/ v Chromium 390×844: nesprávné a správné heslo, mřížka, den 16, oba snímky (HTTP 200), návrat, značka správného domu, odemčení 24.12. o pražské půlnoci simulovaným časem – vše prošlo. Osm změněných souborů z Pages shodných po bajtech s místním buildem.
-- Aktuální etapa uzavřena; ukončit práci.
-- Další etapa až po novém výslovném zadání: plynulost mapy (orientačně 1.9.3); poté železnice a další etapy podle ROADMAP.
+- Adventní etapa uzavřena. Uživatel výslovně povolil pokračování.
+- Další etapa nyní: plynulost mapy (orientačně 1.9.3); poté železnice a další etapy podle ROADMAP.
+
+- 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
