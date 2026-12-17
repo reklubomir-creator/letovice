@@ -10,3 +10,5 @@
 - Další etapa nyní: plynulost mapy (orientačně 1.9.3); poté železnice a další etapy podle ROADMAP.
 
 - 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
+
+- Nejbližší nasazení: ruční korekce vchodů Družstevní 4 ↔ 8, 6 beze změny, včetně cíle adventního okénka 16; viz ROADMAP. Zachovat plynulost jako hlavní technickou prioritu.
