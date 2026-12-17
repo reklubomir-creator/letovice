@@ -2,7 +2,8 @@
 
 - Přednostní úkol: dokončit ZUŠ (OSM 113988539, průčelí hrana 8 dle existujícího kódu) podle AGENTS.md. 1.9.8.1 potvrzena uživatelským snímkem, nikoli plně schválena. 1.9.8.2 kód 2455a6d535bd3e69e3fc7497130306506c9ac1ae, release a2a1d4102b81ebe51e8f2ebd157a32cac2918f1f; CI při kontrole in_progress, Pages neověřeny. Další 1.9.8.3: krajní štíty, římsy, střešní okna, zadní křídlo, kontrola vstupu a orientace. Testy/build/Pages, pak STOP a ruční přejímka.
 - Mikroverzování: package.json version 1.9.8, samostatné microversion; tools/build.mjs používá mikroverzi pro zobrazení i cache. Zachovat schválené lékárny, bistro, poštu a MP.
-- Po novém pokynu pokračovat 1.9.9 železnicí dle ROADMAP a níže uvedeného historického checkpointu. Letovice Live zůstává deaktivováno.
+- Po přejímce ZUŠ nejbližší volná mikroverze (plán 1.9.8.4): objekt Václava Havla mezi knihovnou a ZUŠ, dohledat podklady a přidat klikací informační detail dle AGENTS.md; poté STOP a přejímka.
+- Po dokončení této korekce a novém pokynu pokračovat 1.9.9 železnicí dle ROADMAP a níže uvedeného historického checkpointu. Letovice Live zůstává deaktivováno.
 
 ## Předchozí checkpointy a technické podklady
 - **1.9.8 – nasazeno a ověřeno:** predikce rozestupů simulovaných vozidel (komfortní výpočet 4 Hz, kolizní kontrola každým krokem); regresní test tří autobusů v zatáčce s postupem všech vozidel. Skutečné GPS spojů beze změny.
