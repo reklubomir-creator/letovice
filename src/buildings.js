@@ -293,6 +293,16 @@ function wineArcade(a,b,f){
  }
 }
 
+// Ground plan: 206/25 faces the square on edge 0, 208/23 on edge 5.
+export function pharmacyFrontEdge(id){
+ return id===113988631?0:id===113988508?5:null
+}
+// On these two buildings the former ground-floor garland crossed signage.
+// Keep a small, shallow garland at the cornice around the building.
+export function facadeGarlandPlacement(id,h,hw,s){
+ if(pharmacyFrontEdge(id)!==null)return {y:-h+.42*s,bend:Math.min(.30*s,.035*h)}
+ return {y:-hw*.94,bend:Math.min(s*.84,hw*.18)}
+}
 function facade(a,b,f){
  let {s,P,c,glow,line,box,poly,spark,ellipse}=a
  let {color,levels,kind,H,roof,rng,trim}=b
@@ -695,7 +705,7 @@ function facade(a,b,f){
   // Address-matched ground-floor frontage. Reference: Magistra page photo
   // (2019): pale yellow plaster, dark wood and green awning/cross. The
   // existing height and footprint are retained; dimensions are stylized.
-  if(b.id===113988631&&f.j===0&&s>=.85&&len>8){
+  if(b.id===113988631&&f.j===pharmacyFrontEdge(b.id)&&s>=.85&&len>8){
    const X=L*.30,W=Math.min(8.4*s,L*.48),H=Math.min(hw*.96,3*s)
    box(X-W/2,-H,W,H,mix('#eddfb6',P.shadow,.16+.16*a.t))
    box(X-W*.39,-H*.76,W*.78,H*.75,'#563e32')
@@ -717,8 +727,8 @@ function facade(a,b,f){
    if(s>=2){c.fillStyle='#fefbf2';c.font='bold '+Math.max(3,.55*s)+'px sans-serif';c.textAlign='center';c.fillText('LÉKÁRNA',X,-H*.83,W*.65)}
   }
  // Address 208/23: address point lies inside OSM 113988508.
- // Photo 2024-08-22; stylized facade proportions, street edge 4.
- if(b.id===113988508&&f.j===4&&s>=.85){
+ // Photo 2024-08-22; square-facing edge 5 confirmed by user and plan.
+ if(b.id===113988508&&f.j===pharmacyFrontEdge(b.id)&&s>=.85){
   const cream=mix('#e5dfc2',P.shadow,.12+.18*a.t),wood='#50392e',glass='#52636d'
   box(0,-h,L,h,cream)
   const pane=(x,y,w,d,n)=>{box(x-w/2,y,w,d,wood);box(x-w/2+.09*s,y+.09*s,w-.18*s,d-.18*s,glass);for(let i=1;i<n;i++)box(x-w/2+w*i/n-.045*s,y,.09*s,d,wood);box(x-w/2,y+d*.48,w,.09*s,wood)}
@@ -775,7 +785,8 @@ function facade(a,b,f){
   let x=L*.5
   if(!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
-   for(let j=0;j<n;j++)garland(a,j*L/n,-hw*.94,(j+1)*L/n,-hw*.94,Math.min(s*.84,hw*.18),Math.max(4,Math.floor(len/n*1.38)))
+   const {y,bend}=facadeGarlandPlacement(b.id,h,hw,s)
+    for(let j=0;j<n;j++)garland(a,j*L/n,y,(j+1)*L/n,y,bend,Math.max(4,Math.floor(len/n*1.38)))
   }
   const shop=shops[b.id]
   if(shop&&shop[0]===f.j){
