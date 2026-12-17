@@ -8,3 +8,5 @@
 - Přejímka: https://reklubomir-creator.github.io/letovice/ . Cíl 2.0.0.
 
 - Adventní okna: pouze hromadný import dodaného ZIP podle ROADMAP. Nevytvářet veřejný sběrný formulář, Firebase ani administraci; neplánovat na ně práci. Do dodání ZIP pokračovat v prioritách NEXT.
+
+- Výjimka z pořadí technických priorit: nejbližší nasazení nejprve adventní rozhraní dle NEXT a ROADMAP, bez čekání na ZIP; ihned potom plynulost. Před publikací skutečných podkladů respektovat souhlas a omezení klientského hesla.
