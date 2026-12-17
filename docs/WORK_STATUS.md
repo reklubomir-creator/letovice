@@ -157,3 +157,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## Checkpoint 1.9.8 – doprava a cílené vizuální detaily
 
 - Predikce rozestupů 4 Hz, kolizní kontrola každý krok, neprůhledné návěsy a korby, majáky, paleta chodců, lékárna 206/25. 264/264 testů a místní build; měření a omezení PERFORMANCE-1.9.8.md. Další 1.9.9 – cílený audit železničních staveb podle NEXT, nikoli prohlášení 2.0.0.
+
+- Kódový commit 548558566dbcf7cad6d0ce788ba4d9d050292914, Actions #348 success. Desktop/mobil Chromium čtyři orientace lékárny, živé Pages mobil GPS, vypnuté Live, rj 251 sledování a ukončení; osm shodných souborů. ZTP SŽ z roku 2023 identifikují typ šestice přejezdů, nutná další přejímka skutečné polohy, konstrukce a stavu.
