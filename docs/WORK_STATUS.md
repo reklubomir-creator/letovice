@@ -163,3 +163,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## 1.9.8.3 – ZUŠ
 
 - Kódový commit 6b1076ea3cca9d5ec190a15e7e8038c6ffd030f1. 271/271 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #406 úspěšné, živé Pages 1.9.8.3 ověřeny v Chrome a čtyři soubory shodné s buildem. Půdorys OSM 113988539 a údaje o rekonstrukci [Cemix](https://www.cemix.cz/cs/Stavebnictvi/Podpora/Reference/Rekonstrukce-ZUS-Letovice). Rozměry přístavby odhadnuté. Ruční přejímka čeká.
+
+## 1.9.8.4–1.9.8.5 – busta Václava Havla a GPS spojů
+
+- Kódový commit a7ea6835965a1f1aec8749a2000510460d3f05b3. 273/273 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #407 úspěšné, kliknutí na bustu a GPS příjem na živých Pages ověřeny v Chrome, šest souborů shodných s buildem. Popisek GPS v 1.9.8.5 sjednocen s nastavením vykreslování, kód e941a778b38bd712226fbd09c2be1584d989c0bd. 273/273 testů, build, Actions #408 úspěšné, živé Pages 1.9.8.5 v Chrome: karta busty, panel s 20 s a živá GPS ověřeny, šest souborů shodných s buildem. Busta s klikacím detailem a zdroji, poloha potvrzena katalogem ÚSD AV ČR, natočení a rozměry stylizované podle fotografií. Vykreslovací odstup GPS IDS JMK 20 s místo 8 s. Zkoušky na nepravidelných hlášeních ověřily interpolaci, živá dlouhodobá plynulost čeká na ověření uživatelem.

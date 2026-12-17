@@ -2,7 +2,7 @@
 
 - **ZUŠ 1.9.8.3** (OSM 113988539, průčelí k náměstí na hraně 8) | kód 6b1076ea3cca9d5ec190a15e7e8038c6ffd030f1 | 271/271 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #406 úspěšné, živé Pages 1.9.8.3 ověřeny v Chrome a čtyři soubory shodné s buildem. Vstup v 7. z 10 os zleva, krajní trojúhelníkové štíty, římsy, bosáž, plochá střešní okna a nízká dvorní přístavba. Rozměry přístavby a ozdob jsou stylizované podle půdorysu a fotografií. Vzhled schválen uživatelem 17.12.2026.
 - Mikroverzování: package.json version 1.9.8, samostatné microversion; tools/build.mjs používá mikroverzi pro zobrazení i cache. Zachovat schválené lékárny, bistro, poštu a MP.
-- Aktuální úkol 1.9.8.4: busta Václava Havla mezi knihovnou a ZUŠ s klikacím detailem a prodloužení vykreslovacího zpoždění GPS spojů z 8 na 20 s. Ověřit testy, build, Pages a uložit checkpoint. Poté STOP a ruční přejímka.
+- **1.9.8.5 – busta Václava Havla a GPS IDS JMK** | busta a GPS a7ea6835965a1f1aec8749a2000510460d3f05b3; popisek e941a778b38bd712226fbd09c2be1584d989c0bd | 273/273 testů, build, Actions #408 úspěšné, živé Pages 1.9.8.5 v Chrome: karta busty, panel s 20 s a živá GPS ověřeny, šest souborů shodných s buildem. Busta v parku mezi knihovnou a ZUŠ, kliknutí i hledání otevře kartu. GPS spojů se zobrazuje s odstupem 20 s místo 8 s, stejnou hodnotu ukazuje panel. Hlášené zpoždění i čerstvost GPS zachovány. Pohyb ověřen na syntetických hlášeních, dlouhodobá plynulost v provozu zatím neověřena. STOP pro ruční přejímku.
 - Po dokončení této korekce a novém pokynu pokračovat 1.9.9 železnicí dle ROADMAP a níže uvedeného historického checkpointu. Letovice Live zůstává deaktivováno.
 
 ## Předchozí checkpointy a technické podklady
