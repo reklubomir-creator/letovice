@@ -116,3 +116,10 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.5 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
+
+## 1.9.6 – plán: dálkové a nákladní vlaky, věrné soupravy
+
+- Prověřit pokrytí aktuálního jízdního řádu 2027 pro celý průjezdný úsek Letovic v obou směrech, včetně spojů bez zastavení. Odstranit závislost rozpoznání železnice pouze na prefixu S/R; využít druh dopravy, kategorii, číslo vlaku a dopravce. Zahrnout EC, IC, Ex, RJ/rj a další skutečně vedené spoje, bez duplicit s IDS JMK.
+- Zdroje: otevřená data CIS JŘ/CZPTT https://portal.cisjr.cz/pub/draha/celostatni/szdc/ a alternativní GTFS https://data.jr.ggu.cz/; prověřit dostupnost a podmínky živých údajů SŽ/GRAPP a řazení. Zpracovat pouze lokální výřez při buildu, nikoli velké celostátní archivy v prohlížeči nebo kontextu modelu. Respektovat kalendář, změny a odřeknutí.
+- Podle ověřeného nasazení vytvořit odlišné modely a barvy souprav (kandidáti Moravia, InterPanter, klasické EC/IC, ComfortJet, Railjet, RegioJet a další). Délku a rozestupy vozů odvozovat od typu, nikoli jen linky. Skutečné řazení použít, pokud dostupné; jinak označit typový odhad. Nákladní vlaky bez dostupných dat označit jako simulované, nikoli živé spoje.
+- Zachovat bezpečnou logiku kolejí, návěstidel, výhybek, přejezdů, plynulost a sledování spojů. Cílené testy průjezdů bez zastavení, deduplikace, různých délek souprav a výkonu. Stav: plán, nikoli implementace; verzi ověřit před zahájením. Dodržet úsporný režim a checkpointy.
