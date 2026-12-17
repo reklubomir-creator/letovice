@@ -28,3 +28,7 @@ Uživatel odmítl filmový přelet 1.9.6 kvůli trhání a nestíhajícímu vykr
 
 ## Údržba README – pokyn uživatele 17.12.2026
 Work má aktualizovat README.md podle skutečného stavu aplikace a package.json (při zadání 1.9.8, README uvádělo 1.9.1). Prověřit zastaralé ovládání, nasazení a popisy funkcí. Při každém vydání udržovat README aktuální spolu s CHANGELOG a checkpointem; neuvádět neověřené funkce jako hotové. Respektovat STOP a pořadí NEXT.
+
+
+## Lékárny – schválené přednostní nasazení ke kontrole
+Uživatel schválil nasazení větve fix/pharmacy-garlands před dokončením 1.9.9. PR #3 sloučen, commit 1fb2acea9244cea0d13ad1bfe417fff8344c76e3. Ověřit výsledek Pages CI a vizuální přejímku; nepovažovat za ověřené před výsledkem. Zachovat železniční úkoly a STOP. Aktualizovat checkpoint a README podle skutečného stavu.
