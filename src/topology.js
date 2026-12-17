@@ -282,7 +282,29 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
      const shift=Math.max(0,road.width/2+.85-sign*lateral)
      signal=[signal[0]-sign*Math.sin(angle)*shift,signal[1]+sign*Math.cos(angle)*shift]
     }
-    z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*offset,arm:offset+(full?road.width/2:0),fixedSignal:signal}
+    // Keep surveyed posts fixed; select the closest arm heading that clears
+    // the rendered rail corridor. Sample the whole closed arm, not only its tip.
+    const arm=offset+(full?road.width/2:0)
+    const rails=[...railFind(base,arm+5)]
+    const clearance=p=>rails.every(e=>nearest(p,e).d>=Math.max(1.9,e.l.w/2+.25))
+    const safeLength=a=>{
+     for(let d=.1;d<=arm+.1;d+=.1){
+      const t=Math.min(d,arm),p=[base[0]-sign*Math.sin(a)*t,base[1]+sign*Math.cos(a)*t]
+      if(!clearance(p))return Math.max(0,t-.15)
+     }
+     return arm
+    }
+    let heading=angle,length=safeLength(angle)
+    if(length<arm){
+     for(let deg=5;deg<=45;deg+=5){
+      for(const side of [-1,1]){
+       const candidate=angle+side*deg*Math.PI/180,n=safeLength(candidate)
+       if(n>length){heading=candidate;length=n}
+      }
+      if(length>=arm)break
+     }
+    }
+    z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*offset,arm,fixedSignal:signal,armAngle:heading,safeArm:length}
    }
    place(main,-south,[16.5850317,49.5143142],[16.5850317,49.5143142],true)
    place(main,south,[16.5852692,49.5142489],[16.5852692,49.5142489],true)
@@ -306,8 +328,8 @@ export function gateGeometry(z,sign,closed){
  const config=z.barrierConfig?.[sign]
  const edge=Math.abs(v-(approach?.roadCenter??0))-width/2
  const estimate=config?.coverage==='full'?width+Math.max(0,edge):approach?.arm??(z.w/2+.9)
- const arm=Number.isFinite(config?.length)&&config.length>0?config.length:estimate,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
- return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:approach?.fixedSignal?[...approach.fixedSignal,2.4]:world(u+sign*.85,v,2.4),signalBase:approach?.fixedSignal??world(u+sign*.85,v)}
+ const arm=Math.min(approach?.safeArm??Infinity,Number.isFinite(config?.length)&&config.length>0?config.length:estimate),theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
+ return {angle,base:world(u,v),hinge:world(u,v,1.05),tip:approach?.armAngle!=null?[x-sign*Math.sin(approach.armAngle)*arm*Math.cos(theta),y+sign*Math.cos(approach.armAngle)*arm*Math.cos(theta),1.05+arm*Math.sin(theta)]:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:approach?.fixedSignal?[...approach.fixedSignal,2.4]:world(u+sign*.85,v,2.4),signalBase:approach?.fixedSignal??world(u+sign*.85,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
 function clearOfLines(p,search,margin){
