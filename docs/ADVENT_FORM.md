@@ -1,0 +1,4 @@
+# Adventní formulář v1.0 – příprava
+Veřejná stránka po úspěšném Pages buildu: /letovice/advent-form.html.
+Frontend je záměrně neaktivní, dokud není bezpečný backend. Žádné údaje nyní neodesílá.
+Další krok: založit samostatný Firebase projekt, ověřit tarif Storage, povolit anonymní autentizaci a App Check, nastavit omezené zápisy do neveřejného úložiště a Firestore, zakázat veřejné čtení a přepisování, omezit velikost a typ souborů, řešit spam/kvóty. Admin přístup jen oprávněnému účtu. Před odesláním dekódovat a převést snímek na JPEG bez EXIF, ošetřit nepodporované HEIC; ukládat den, adresu, souhlas a čas, ID snímku, stav pending. Ověřit pravidla a skutečný upload i odmítnutí nepovolených operací. Zveřejnit pouze schválené položky 24.12.2026. Žádná nápověda ve formuláři. Neaktivovat tlačítko před ověřením backendu. Firebase konfigurace není v tomto repozitáři k dispozici.
