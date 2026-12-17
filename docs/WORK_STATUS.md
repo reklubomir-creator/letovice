@@ -167,3 +167,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## 1.9.8.4–1.9.8.5 – busta Václava Havla a GPS spojů
 
 - Kódový commit a7ea6835965a1f1aec8749a2000510460d3f05b3. 273/273 testů, build, den/noc ve 4 orientacích v místním rendereru, Actions #407 úspěšné, kliknutí na bustu a GPS příjem na živých Pages ověřeny v Chrome, šest souborů shodných s buildem. Popisek GPS v 1.9.8.5 sjednocen s nastavením vykreslování, kód e941a778b38bd712226fbd09c2be1584d989c0bd. 273/273 testů, build, Actions #408 úspěšné, živé Pages 1.9.8.5 v Chrome: karta busty, panel s 20 s a živá GPS ověřeny, šest souborů shodných s buildem. Busta s klikacím detailem a zdroji, poloha potvrzena katalogem ÚSD AV ČR, natočení a rozměry stylizované podle fotografií. Vykreslovací odstup GPS IDS JMK 20 s místo 8 s. Zkoušky na nepravidelných hlášeních ověřily interpolaci, živá dlouhodobá plynulost čeká na ověření uživatelem.
+
+## 1.9.8.6 – strom u busty Václava Havla
+
+- Kódový commit 2fd694aee5757665938520024e338961f0b8b04d. 273/273 testů, build, místní den/noc ve 4 natočeních při šířce 390 px, Actions #409 úspěšné, živé Pages 1.9.8.6 ověřeny v Chrome včetně kliknutí na bustu, čtyři soubory shodné s buildem. Strom je při pohledu zepředu za bustou mírně vpravo. Sdílená poloha pro kreslení a překážky chodců, kontrola viditelnosti busty ve čtyřech základních natočeních. Podklad IMG_5942.webp (Mapy.com, panorama 29.5.2023) a IMG_5943.webp (mapa 1.9.8.5). Poloha a výška jsou odhadnuté. Ruční přejímka čeká.
