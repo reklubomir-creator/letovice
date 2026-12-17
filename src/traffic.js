@@ -195,8 +195,9 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     const truck=r()<(group===2?.18:.09)
     const speed=(group===2?13.4:10.1)*(.87+.16*r()),color=Math.floor(r()*600)
     const municipal=truck&&!calendar.holiday&&!calendar.weekend&&h>=7&&h<15&&color%13===1
-    const kind=truck&&group===2&&color%3===0?'semi':municipal?['hook','container','refuse'][color%3]:undefined
-    cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind})
+     const refuseShift=truck&&!calendar.holiday&&!calendar.weekend&&start-(d-day)*86400>=19800&&start-(d-day)*86400<50400&&color%13===1&&color%3===2
+    const kind=truck&&group===2&&color%3===0?'semi':refuseShift?'refuse':municipal&&color%3!==2?['hook','container'][color%3]:undefined
+    cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind,active:kind==='refuse'})
    }
   }
   if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
