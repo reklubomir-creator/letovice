@@ -3,6 +3,7 @@ import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,exists
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
 import {buildAttributes} from './osm-building-data.mjs'
+import {compileSurfaces} from './area-surfaces.mjs'
 const {version}=JSON.parse(readFileSync('package.json'))
 if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
 rmSync('dist',{recursive:true,force:true})
@@ -10,8 +11,22 @@ mkdirSync('dist/data',{recursive:true})
 cpSync('src','dist',{recursive:true})
 const dataFiles=['city.json','traffic.json','search.json','square.json','valley.bin','relief.bin','trees.bin']
 if(existsSync('data/osm-attributes.json'))dataFiles.push('osm-attributes.json')
+const geometryDirectory='data/geometry'
+const areaFiles=readdirSync(geometryDirectory).filter(name=>name.endsWith('.json')&&name!=='surface-layers.json')
+const areas=areaFiles.map(name=>JSON.parse(readFileSync(geometryDirectory+'/'+name,'utf8')))
+const square=JSON.parse(readFileSync('data/square.json','utf8'))
+const layers=JSON.parse(readFileSync(geometryDirectory+'/surface-layers.json','utf8'))
+const surfaces=compileSurfaces(layers,square,new Set(areas.map(a=>a.id)))
+writeFileSync('dist/data/surfaces.geojson',JSON.stringify(surfaces))
+writeFileSync('dist/data/geometry-sources.json',JSON.stringify(areas))
 for(const x of dataFiles){
  let buf=readFileSync('data/'+x)
+ if(x==='square.json'){
+  const footprint=surfaces.features.find(f=>f.id==='namesti-pesi')
+  if(footprint)square.square=footprint.geometry.coordinates[0].slice(0,-1)
+  square.reviewedGeometry={features:surfaces.features.filter(f=>f!==footprint)}
+  buf=Buffer.from(JSON.stringify(square))
+ }
  if(x==='traffic.json'){
   const {sha256,names,patterns,trips}=JSON.parse(readFileSync('data/timetables.json'))
   const data=JSON.parse(buf)

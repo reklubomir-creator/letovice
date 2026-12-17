@@ -12,3 +12,7 @@ Na dvou koncích severního parapetu a na hraně obrubníku vyšly rozdíly ruč
 - DMR 5G, výška Bpv, je v aplikaci převzorkován na mřížku 5 a 10 m. Kontrolní vzorek v počátku lokální soustavy je 329,289 m. Jednotlivé stupně schodů v převzorkovaném modelu nelze spolehlivě rozlišit. [DMR 5G](https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer)
 
 Do herní mapy se délka a šířka přepočítávají stávající funkcí geo. Při digitalizaci se nejprve transformuje EPSG:5514 do WGS84 v pořadí délka, šířka. Výměna zdrojového výřezu vyžaduje novou kontrolu bodů.
+
+## Polygony a ruční korekce
+
+Sestavení čte soubory v data/geometry. V surface-layers.json obsahuje surveyed ověřené hranice a manual chráněné opravy identifikované stabilním id. Ruční zápis stejného id má přednost. Původní obrys náměstí odkazuje na existující souřadnice v data/square.json, takže změna jeho zdroje nemůže vytvořit dvě odlišné kopie. Build odmítá duplicitní identifikátory v jedné vrstvě, neznámou oblast a neplatné souřadnice. Publikuje standardní GeoJSON a manifest zdrojů u konkrétní verze. Kresba stávajícího náměstí v této etapě přebírá stejný polygon jako dříve.

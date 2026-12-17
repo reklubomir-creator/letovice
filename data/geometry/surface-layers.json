@@ -1,0 +1,12 @@
+{
+  "surveyed": [],
+  "manual": [
+    {
+      "id": "namesti-pesi",
+      "area": "masarykovo-namesti",
+      "kind": "pedestrian",
+      "legacyRing": "square",
+      "source": "data/square.json – dřívější ruční obrys podle ortofota ČÚZK"
+    }
+  ]
+}
