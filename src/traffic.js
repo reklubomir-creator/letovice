@@ -188,7 +188,9 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   const calendar=schoolDay(new Date(d*86400000).toISOString().slice(0,10))
   const factor=calendar.holiday?.55:calendar.vacation&&!calendar.weekend&&((h>=6&&h<=8)||(h>=12&&h<=16))?.78:1
   for(const [id,daily,group]of data.drives){
-   const count=daily*intensity(d,h)*factor/24
+   // I/43 through traffic: at night at least 60 vehicles/hour per direction (120 total).
+   const base=daily*intensity(d,h)*factor/24
+   const count=group===2&&(h>=22||h<5)?Math.max(60,base):base
    const n=Math.floor(count+r())
    for(let j=0;j<n;j++){
     const start=(h+(j+.1+.8*r())/n)*3600+(d-day)*86400
