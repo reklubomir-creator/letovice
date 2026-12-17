@@ -102,3 +102,11 @@ Magistra, Masarykovo náměstí 206/25 (OSM 113988631): výloha z 1.9.8 je dopln
 ## 1.9.10 – přehled vlaků mimo IDS JMK
 
 - Panel Vlaky a autobusy → Vlaky mimo IDS JMK: příštích 24 h pro železniční stanici Letovice, plánované příjezdy/odjezdy, odhad průjezdů z jízdního řádu, číslo, kategorie, směr a dopravce. Detail vykresleného spoje zároveň posune mapu k poloze podle plánu. Stávající deduplikace a kalendář CZPTT/IDS JMK, 20 s u GPS IDS JMK. Bez ověřeného veřejného zdroje jízd nákladních vlaků a bez integrace GRAPP. Rozsah a zdroje v [RAIL-1.9.4.md](RAIL-1.9.4.md), ověření a přejímka v NEXT.md.
+
+## 1.9.11 – přehrávání GPS spojů
+
+- GPS spojů IDS JMK: historie hlášení pro 20sekundový odstup, výběr dvojice podle vykreslovaného času, omezení šumu a skoků podle směru a rychlosti. Syntetický scénář nepravidelných hlášení při stání: největší odchylka na vzorcích po 0,25 s 100,5 m → 0 m. Ověřen plynulý přechod při výpadku, omezená historie a výměna vozidla. Čas a zpoždění hlášení beze změny. Ověření a přejímka v NEXT.md.
+
+## 2027 – nákladní vlaky
+
+- Nákladní vlaky zařazeny na rok 2027 dle pokynu uživatele. Před publikací ověřit dostupný zdroj s možností zveřejnění a odlišit plán, hlášenou polohu a simulaci. Zahrnout do přehledu spojů jen ověřené průjezdy Letovic s dostupnými časy nebo polohou; u chybějících dat reálné jízdy neodvozovat.

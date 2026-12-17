@@ -27,7 +27,7 @@
 | src/vehicle-style.js | cargoFaces, truckBeacon; neprůhledné korby/návěsy, stabilní majáky |
 | src/life.js | vykreslení korby a majáků, barevná paleta chodců |
 | src/buildings.js | průčelí lékárny OSM 113988631 |
-| src/gps-motion.js | updateGpsMotion, playbackLag; vykreslovací odstup GPS spojů 20 s |
+| src/gps-motion.js | updateGpsMotion, playbackLag; historie hlášení, interpolace a 20sekundový vykreslovací odstup GPS spojů |
 | src/havel-bust.js | havelBust, drawHavelBust, drawHavelPaving; poloha, 3D geometrie, mapa kliknutí a kamenné desky |
 | src/gps-queue.js | observeQueue, stepQueue, queueSpeedCap |
 | src/kordis.js | connectKordis |
