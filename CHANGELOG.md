@@ -1,3 +1,7 @@
+# 1.9.11
+
+- GPS spojů zachovává historii pro celý 20sekundový odstup. Mapa mezi nepravidelnými hlášeními používá správný úsek jízdy, včetně dřívějšího stání, a průběžně vyrovnává nepřesné polohy.
+
 # 1.9.10
 
 - V panelu spojů je přehled vlaků mimo IDS JMK na následujících 24 hodin. U stanice Letovice rozlišuje plánovaný příjezd a odjezd od orientačního průjezdu a zobrazuje dopravce z dat CZPTT/JrUtil.

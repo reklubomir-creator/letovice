@@ -431,7 +431,7 @@ function bind(M){
   if(soon.length)element('small',body,'Nejbližší plánované spoje · zatím mimo oblast')
   for(const v of soon)runButton(body,v,hm(v.start)+' · '+v.line+' → '+v.dest)
   element('small',body,'Kolony osobních aut jsou pouze simulované, případně odhadnuté z pomalého pohybu autobusů podle GPS.')
-  element('small',body,`GPS polohy se pro plynulejší pohyb vykreslují s odstupem ${playbackLag} s. Mezi hlášeními mapa odhaduje rychlost podle posledních měření. Po 90 sekundách bez nové polohy plynule přechází na jízdní řád.`)
+  element('small',body,`GPS poloha se vykresluje s odstupem ${playbackLag} s a dopočítává se mezi odpovídajícími hlášeními. Po 90 sekundách bez nové polohy mapa plynule přechází na jízdní řád.`)
  }
  function connections(){
   open('connections','Vlaky a autobusy','IDS JMK · GPS / CZPTT · plán')

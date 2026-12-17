@@ -4,24 +4,24 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 export function gpsSample(run,fix,now){
  return {id:fix.f.id,stamp:fix.f.stamp,t:run.t-(now-fix.f.stamp)/1000,at:fix.at}
 }
-// The last two distinct fixes give actual along-route speed. Small backwards
-// fluctuations are GPS noise; do not make a bus or train drive in reverse.
-export function gpsPrediction(schedule,sample,previous,maxSpeed){
- const {t,at}=sample
- const gap=previous&&sample.id===previous.id?t-previous.t:0
- const measured=gap>=1&&gap<=90
- const old=measured?Math.min(at,previous.at):at
- const speed=measured?clamp((at-old)/gap,0,maxSpeed):null
+// The display clock can be older than several recent fixes. Play the segment
+// that surrounds it, including earlier stops, before extrapolating at the end.
+export function gpsPrediction(schedule,history){
+ const first=history[0],last=history.at(-1),previous=history.at(-2)
+ const speed=previous?(last.at-previous.at)/(last.t-previous.t):0
  return time=>{
   const u=time-playbackLag
-  if(!measured)return Math.max(0,at+schedule(u)-schedule(t))
-  if(u<previous.t)return Math.max(0,old+Math.min(0,schedule(u)-schedule(previous.t)))
-  if(u<=t)return old+speed*(u-previous.t)
+  if(u<=first.t||!previous)return Math.max(0,first.at+schedule(u)-schedule(first.t))
+  if(u<=last.t){
+   const next=history.findIndex(fix=>u<=fix.t)
+   const a=history[next-1],b=history[next]
+   return a.at+(b.at-a.at)*(u-a.t)/(b.t-a.t)
+  }
   // Extrapolate measured movement briefly; then resume the timetable rate
   // from that point, rather than inventing a long blind constant-speed trip.
-  const elapsed=u-t,extension=25
-  const p=at+speed*Math.min(elapsed,extension)
-  return Math.max(0,p+(elapsed>extension?Math.max(0,schedule(u)-schedule(t+extension)):0))
+  const elapsed=u-last.t,extension=25
+  const p=last.at+speed*Math.min(elapsed,extension)
+  return p+(elapsed>extension?Math.max(0,schedule(u)-schedule(last.t+extension)):0)
  }
 }
 // Replace a prediction without a discontinuity. A large discrepancy takes
@@ -37,13 +37,22 @@ export function blendPrediction(oldTarget,newTarget,time,maxSpeed){
 export function updateGpsMotion(old,run,fix,now,schedule,maxSpeed){
  if(!fix){
   if(!old||!old.sample)return old
-  return {sample:null,previous:null,target:blendPrediction(old.target,schedule,run.t,maxSpeed)}
+  return {sample:null,history:[],target:blendPrediction(old.target,schedule,run.t,maxSpeed)}
  }
  const sample=gpsSample(run,fix,now)
- if(old?.sample?.id===sample.id&&old.sample.stamp>=sample.stamp)return old
  const previous=old?.sample?.id===sample.id?old.sample:null
- const predicted=gpsPrediction(schedule,sample,previous,maxSpeed)
+ if(previous&&previous.stamp>=sample.stamp)return old
+ const gap=previous?sample.t-previous.t:0
+ let history=[sample]
+ if(gap>0&&gap<=90){
+  // Keep the entire delayed playback interval and the sample before its
+  // cutoff. Clamp noisy fixes to plausible forward movement along the route.
+  sample.at=clamp(sample.at,previous.at,previous.at+maxSpeed*gap)
+  const cutoff=sample.t-playbackLag-90
+  history=[...old.history.filter((fix,i)=>fix.t>=cutoff||old.history[i+1]?.t>=cutoff),sample]
+ }
+ const predicted=gpsPrediction(schedule,history)
  // The initial acquisition may locate a vehicle far away from its timetable.
  // Only subsequent reports are blended; the renderer never resets on each fix.
- return {sample,previous,target:old?blendPrediction(old.target,predicted,run.t,maxSpeed):predicted}
+ return {sample,history,target:old?blendPrediction(old.target,predicted,run.t,maxSpeed):predicted}
 }
