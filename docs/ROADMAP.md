@@ -2,6 +2,14 @@
 
 Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném checkpointu. Cíl 2.0.0. Po každé etapě aktualizuj stav zde a NEXT.md.
 
+## Navazující plán po 1.9.12
+
+1. Adventní okénka: po dodání ZIPu nejdřív zkontrolovat čísla dnů, adresy a fotky. Zápis a zveřejnění skutečných podkladů až po schválení. Při čekání na ZIP může pokračovat technický plán.
+2. P6816 U Kolářova mlýna: ověřit, které straně patří rameno 6 a 6,5 m, a polohy stožárů. Upravit model a ověřit odstup od obou kolejí, uzavření vozovky a zastavení dopravy z obou stran.
+3. P6817 ve Stvolové: po ověření P6816 pokračovat dalším přejezdem. Potom zbývající úrovňová a mimoúrovňová křížení podle doložených podkladů.
+4. GPS IDS JMK: při nejbližší příležitosti ručně ověřit plynulost konkrétního živého spoje na iPhonu.
+5. Nákladní vlaky: v roce 2027 ověřit zdroj, jeho pokrytí a podmínky zveřejnění.
+
 ## 1.9.3 – nejvyšší priorita: plynulá kamera a vykreslování mapy
 
 - Zachovat stávající desktopové šipky a krok přesně 5° (upřesnění uživatele; ruší dřívější návrh 90°). Animovat každý krok plynule, spojovat opakované stisky do cílového úhlu bez fronty zbytečných animací. Zachovat střed, zoom a mobilní gesto.
