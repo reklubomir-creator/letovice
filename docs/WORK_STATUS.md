@@ -1,5 +1,13 @@
 # Stav práce podle revize 2.1
 
+## Povinný úsporný režim pokračování (priorita pro každou relaci)
+
+- Na začátku čti pouze tento úvod a poslední aktuální checkpoint/plán na konci dokumentu (cílené rozsahy řádků nebo tail), nikoli celou historii. Ověř aktuální HEAD, verzi a stav posledního relevantního nasazení jen jednou, v minimálním rozsahu. Starší revize, audity, konverzace a soubory načítej pouze při konkrétní závislosti nebo chybě.
+- Pokračuj od posledního nedokončeného kroku; neopakuj dokončené audity, měření ani historické kontroly bez důvodu. Načítej jen dotčené části zdrojů, používej cílené hledání a stručné výstupy nástrojů. Neopisuj velké soubory ani dlouhé logy do kontextu.
+- Po každém uceleném kroku ulož commit a stručný checkpoint: verze, commit, hotovo, zbývá, výsledky testů/nasazení a přesný další krok. Nové požadavky udržuj v aktuálním plánu; při další relaci začni posledním checkpointem, nikoli rekonstrukcí historie. Pokud je třeba, udržuj krátký samostatný soubor docs/NEXT.md jako vstupní bod a aktualizuj jej průběžně.
+- Úspora tokenů neznamená vynechat nezbytné regresní testy, build či ověření nového vydání. Neopakuj je však bez změny relevantního kódu nebo důvodu. Před vyčerpáním limitu preferuj bezpečný checkpoint před zahájením rozsáhlé další etapy.
+
+
 ## 1.8.6 – nasazeno na GitHub Pages; ověření vlastní domény blokováno
 
 - Výchozí main `271d96811e857773bc932cb6cae5115c9699a309` (1.8.5), úspěšný běh #279. Veřejný GitHub Pages před úpravou HTTP 200 s app.js?v=1.8.5.
