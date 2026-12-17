@@ -67,7 +67,7 @@ export function positionHistory(){
   return proposed
  }
 }
-export function bindMyLocation(M,{button,marker,label,notify,close}){
+export function bindMyLocation(M,{button,marker,label,notify,close,onCameraStart=()=>{}}){
  let fix=null,centered=false,state='off',following=true,mode='walk',estimate=positionHistory(),candidate=null,count=0
  const messages={pending:'Čekám na povolení a zjištění polohy…',outside:'Tvoje poloha je mimo oblast mapy.',denied:'Přístup k poloze byl zamítnut. Povol ho v nastavení prohlížeče.',unsupported:'Poloha není dostupná. Otevři mapu přes HTTPS v podporovaném prohlížeči.',unavailable:'Poloha se zatím nepodařila zjistit. Zkus se přesunout na místo s lepším signálem.',off:'Sledování polohy vypnuto.'}
  function draw(){
@@ -120,8 +120,8 @@ export function bindMyLocation(M,{button,marker,label,notify,close}){
   if(changed)draw()
  }
  button.onclick=()=>{
-  if(tracker.active){if(!following){following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)flyToFix(...fix.xy,M.z);return}tracker.stop();return}
-  centered=false;following=true;mode='walk';estimate=positionHistory();candidate=null;count=0;button.dataset.follow='active'
+  if(tracker.active){if(!following){onCameraStart();following=true;button.dataset.follow='active';button.title='Vypnout sledování polohy';button.setAttribute('aria-label',button.title);if(fix?.inside)flyToFix(...fix.xy,M.z);return}tracker.stop();return}
+  onCameraStart();centered=false;following=true;mode='walk';estimate=positionHistory();candidate=null;count=0;button.dataset.follow='active'
   if(!globalThis.isSecureContext){onState('unsupported');return}
   tracker.start()
  }

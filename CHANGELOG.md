@@ -1,3 +1,8 @@
+# 1.9.5
+
+- Sledování právě zobrazeného autobusu nebo vlaku. Plynulé přibližování středu kamery k vykreslované poloze, zachování měřítka a natočení, zvýraznění vozidla a stav GPS/plán.
+- Ukončení tlačítkem, Esc, ručním posunem, změnou cíle, aktivací vlastní GPS nebo ztrátou spoje.
+
 # 1.9.4
 
 - Národní železniční jízdní řád CZPTT/JrUtil: lokální výřez 49 variant jízd včetně dálkových vlaků bez zastavení v Letovicích, s kalendářem a deduplikací IDS JMK.

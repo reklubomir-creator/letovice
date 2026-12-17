@@ -893,11 +893,15 @@ export function animate(M){
   }
   if(M.pin){
    const [x,y]=M.screen(M.pin.x,M.pin.y,M.pin.up||0)
+   if(M.followHighlight){
+    c.save();c.strokeStyle='#fff5dc';c.lineWidth=2;c.beginPath();c.ellipse(x,y-4,Math.max(12,z*5),Math.max(8,z*2.5),0,0,Math.PI*2);c.stroke();c.restore()
+   }else{
    const Y=y-29-Math.sin(time*2.7)*2
    path(c,[[x-9,Y+6],[x,Y+24],[x+9,Y+6]],'#bf303b','#fff5dc',2)
    for(let [R,col] of [[13,'#fff5dc'],[11,'#bf303b'],[4,'#fff5dc']]){
     c.beginPath();c.arc(x,Y,R,0,6.284);c.fillStyle=col;c.fill()
    }
+  }
   }
   flurry=Math.max(0,flurry-dt)
   if(finale>0){

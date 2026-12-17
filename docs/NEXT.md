@@ -1,7 +1,7 @@
 # Aktuální checkpoint – 17. 12. 2026
 
-- 1.9.4: národní železniční výřez CZPTT/JrUtil, zdroj 16. 12. 2026; 49 variant, pro 17. 12. 22 doplněných jízd rj/RJ (20 bez zastávky). Deduplikace podle čísla a kalendářního dne, explicitní druh dopravy, typové soupravy a vlastní zdroj v detailu. Viz RAIL-1.9.4.md.
-- Testy 250/250 a místní build; desktop/mobil Chromium: spoj rj 251, detail, zastávky, deklarovaný plán bez GPS a přelet prošly. Kódový commit bd686a34ba7f8f3848591e75e47b53508551b189, Actions #339 (50008713728) success; živé Pages mobil: rj 251, detail, zdroj a přelet OK, šest souborů bajtově shodných včetně traffic.json.
-- Předchozí bezpečný checkpoint 1.9.3: kódový commit 9fcc1e0bbd13a1d6f4b355d697a664f8ea13fde3, Actions #338 úspěch a živé Pages; Družstevní 865/4 ↔ 865/8, 6 beze změny, advent 16 u 766.3, 165.5 m. Měření plynulosti PERFORMANCE-1.9.3.md.
-- Otevřené: skutečné řazení, přidělená kolej, živá GPS SŽ a úplné pokrytí všech vlaků nejsou ověřené. Doplňková data nejsou živě aktualizována.
-- Další: sledování spoje veřejné dopravy (1.9.5), podle ROADMAP; zachovat plynulost jako nejvyšší technickou prioritu.
+- 1.9.5: sledování spoje z detailu, kamera podle vykreslované polohy a stabilní identity jízdy (trip + den); stav GPS/plán, zvýraznění a trvale dostupné ukončení. Ruční posun a vlastní GPS ukončí režim. Po ztrátě spoje tolerance 3 s.
+- Testy 252/252 a místní build; Chromium desktop 1366×768 / mobil 390×844: vlak rj 251, autobus 10, kamera po posunu času, zachování zoomu/natočení, ukončení tlačítkem a posunem, vlastní GPS emulována. Skutečné GPS údaje a fyzické zařízení neověřeny; plynulost 1.9.5 nemá nové měření FPS. Čeká Actions a ověření Pages.
+- Bezpečný checkpoint 1.9.4: kódový commit bd686a34ba7f8f3848591e75e47b53508551b189, Actions #339 úspěch a živé Pages; národní výřez 49 variant, dnes 22 doplněných jízd (20 průjezdných), omezení RAIL-1.9.4.md.
+- 1.9.3: Družstevní 865/4 ↔ 865/8, 6 beze změny, advent 16 na 766.3, 165.5 m, měření plynulosti PERFORMANCE-1.9.3.md. Skutečná kolej, řazení, živá GPS SŽ a úplné pokrytí všech vlaků neověřené.
+- Další po přejímce: filmový režim 1.9.6 podle ROADMAP; plynulost hlavní technická priorita. Následuje GPS 1.9.7 a doprava/vizuální detaily 1.9.8.

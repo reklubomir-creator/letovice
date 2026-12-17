@@ -391,3 +391,9 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 #myLocationMarker[data-mode=bike] .gps-walk,#myLocationMarker[data-mode=vehicle] .gps-walk{display:none}
 #myLocationMarker[data-mode=bike] .gps-bike,#myLocationMarker[data-mode=vehicle] .gps-vehicle{display:block}
 #myLocation[data-follow=paused][data-state=active]{opacity:.65}
+
+#followRun{position:absolute;left:50%;bottom:calc(var(--bottom) + 99px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 88px);padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:.81rem;box-sizing:border-box}
+#followRunText{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#stopFollowRun{flex-shrink:0;min-height:36px;font-size:.75rem;padding:6px 9px}
+@media(max-width:680px){#followRun{bottom:calc(var(--bottom) + 113px);left:var(--pad);transform:none;max-width:calc(100% - 78px);flex-wrap:wrap}}
+@media(max-height:575px){#followRun{bottom:58px;max-width:calc(100% - 110px)}}

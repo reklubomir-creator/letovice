@@ -1,3 +1,4 @@
+import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
 import {animationDue,animationInterval,sceneWaiting,sceneRequest,easedPhase,hitGrid} from './performance.js'
@@ -205,6 +206,13 @@ export function createMap(raw,config,ready,fail){
   if(animate&&config.motion&&(animate==='advent'||dist<Math.max(1.1*M.w,950)))tween={start:performance.now(),duration:animate==='advent'?650:320,u,v,z,from:[M.u,M.v,M.z]}
   else {tween=null;M.u=u;M.v=v;M.z=z;clampCam()}
   dirty=true
+ }
+ M.cancelFlight=()=>{if(tween){tween=null;dirty=true}}
+ M.followAt=(x,y,up,dt)=>{
+  if(tween||turnTween||zoomTween||shifting)return
+  const [u,v]=M.cam.proj(x,y,up)
+  const next=followStep(M.u,M.v,u,v,M.z,dt,config.motion)
+  if(next){[M.u,M.v]=next;clampCam();panTime=performance.now();dirty=true}
  }
  M.zoom=(by,x=M.w/2,y=M.h/2)=>{
   const old=M.z,z=clamp((zoomTween?.to??old)*by,.22,22)

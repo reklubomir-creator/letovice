@@ -141,3 +141,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## Checkpoint 1.9.4 – národní železniční jízdní řád
 
 - 49 variant CZPTT, k 17.12. 22 doplněných jízd, z toho 20 průjezdných. 250/250 testů, místní build a desktop/mobil Chromium pro rj 251. Zdroj a nepokryté údaje viz RAIL-1.9.4.md. Kódový commit bd686a34ba7f8f3848591e75e47b53508551b189, Actions #339 success, živé Pages mobilní Chromium a 6 souborů bajtově identických včetně traffic.json.
+
+## Checkpoint 1.9.5 – sledování spoje
+
+- Kamera sleduje vykreslovaný vlak/autobus, zachová zoom/natočení, režim je výlučný s vlastní GPS. 252/252 testů, místní build a Chromium desktop/mobil se simulovanou GPS a časem: vlak rj 251, autobus 10, pohyb kamery, ukončení. Čeká nasazení.

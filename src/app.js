@@ -12,6 +12,7 @@ import {gpsSummary,freshGps,receivingGps} from './kordis.js'
 import {load,createMap} from './map.js'
 import {pixel,icon} from './icons.js'
 import {futureProjects,futureById,futureHit} from './future.js'
+import {followSelection} from './follow-run.js'
 import {bindMyLocation} from './my-location.js'
 import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
 const $=id=>document.getElementById(id)
@@ -55,6 +56,7 @@ function bind(M){
  const index=makeSearch(M.data,M.index,M.osmPlaces,register),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  let vehicleSource=null
+ const follow=followSelection(),followBar=$('followRun'),followText=$('followRunText')
  const panelHistory=[]
  let preservingNavigation=false
  function preserve(fn){
@@ -112,7 +114,7 @@ function bind(M){
   if(!preservingNavigation)panelHistory.length=0
   M.arrived=null
   vehicleSource=null
-  type='';panel.hidden=true;panel.replaceChildren();M.pin=null;M.focusVehicle=null;clicked=null;connectionBody=null;connectionKey='';M.update()
+  type='';panel.hidden=true;panel.replaceChildren();if(!follow.active){M.pin=null;M.focusVehicle=null}clicked=null;connectionBody=null;connectionKey='';M.update()
   for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
@@ -157,6 +159,7 @@ function bind(M){
   if(!config.future)futureLayer.hidden=true
  }
  function setFuture(active){
+  stopFollow()
   close();done();config.future=!!active;futureLayer.hidden=true;mode()
  }
  function drawFutureMarkers(){
@@ -272,13 +275,15 @@ function bind(M){
   const controls=element('div',panel,null,'trip-controls')
   const locate=element('button',controls,'Na mapě','btn')
   locate.onclick=()=>focusRun(v)
+  const track=element('button',controls,'Sledovat spoj','btn')
+  track.onclick=()=>follow.matches(v)?stopFollow():startFollow(v)
   element('button',controls,'Zpět na spoje','btn').onclick=returnToList
   const table=element('table',panel,null,'timetable')
   table.setAttribute('aria-label','Jízdní řád a odhad podle aktuálního zpoždění')
   const header=element('tr',element('thead',table))
   for(const name of ['Zastávka','Plán','Odhad'])element('th',header,name).scope='col'
   const body=element('tbody',table)
-  vehicleSource={run:v,status,locate,body,marks:M.passengerStops(v.trip)}
+  vehicleSource={run:v,status,locate,track,body,marks:M.passengerStops(v.trip)}
   refreshTimetable()
   const company=livery(v).operator
   if(company)small((v.scheduleSource==='CZPTT'?'Dopravce dle jízdního řádu · ':'Dopravce podle modelu · ')+company)
@@ -288,13 +293,15 @@ function bind(M){
   action('Zpět na spoje',returnToList,'bus')
  }
  function refreshTimetable(){
-  const {run,status,locate,body,marks}=vehicleSource
+  const {run,status,locate,track,body,marks}=vehicleSource
   const now=Date.now(),[day,sec]=clockAt(now),t=(day-run.serviceDay)*86400+sec
   const current=findLiveRun(M.live,run)
   const {seconds}=delayReport(current,now)
   const stamp=freshGps(current?.gpsFix?.stamp,now)?current.gpsFix.stamp:null
   const rows=timetableRows(marks,seconds,t)
   const next=rows.find(row=>row.next)
+  track.hidden=(!current||current.empty)&&!follow.matches(run)
+  track.textContent=follow.matches(run)?'Ukončit sledování':'Sledovat spoj'
   const key=[seconds,stamp,!!current,rows.indexOf(next),next?.nextIndex].join('|')
   if(key===vehicleSource.key)return
   vehicleSource.key=key
@@ -325,10 +332,40 @@ function bind(M){
    }
   }
  }
+ function stopFollow(message){
+  if(!follow.active&&followBar.hidden)return
+  follow.stop();M.cancelFlight();followBar.hidden=true;M.focusVehicle=null;M.pin=null;M.followHighlight=false;M.update()
+  if(vehicleSource)refreshTimetable()
+  if(message)toast(message)
+ }
+ function startFollow(reference){
+  const v=findLiveRun(M.live,reference)
+  if(!v||v.empty){toast('Tento spoj už není v zobrazené oblasti.');return}
+  stopFollow();close()
+  M.fly(v.xy[0],v.xy[1],M.z,v.focusUp||0,'advent')
+  follow.start(v,performance.now());M.focusVehicle=v;M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0};M.followHighlight=true
+  followText.textContent=v.line+' → '+v.dest+' · '+v.num;followBar.hidden=false;M.update()
+ }
+ $('stopFollowRun').onclick=()=>stopFollow()
+ const currentEffect=M.effect
+ M.effect=(time,dt,changed,now)=>{
+  currentEffect(time,dt,changed,now)
+  if(!follow.active)return
+  const {run,ended}=follow.update(M.live,now)
+  if(ended){stopFollow('Spoj již není v zobrazené oblasti.');return}
+  if(!run)return
+  M.focusVehicle=run;M.pin={x:run.xy[0],y:run.xy[1],up:run.focusUp||0}
+  const timing=delayReport(run,Date.now())
+  const label=run.line+' → '+run.dest+' · '+run.num+' · '+(freshGps(run.gpsFix?.stamp)?'GPS':'plán')+(timing.seconds==null?'':' · '+timing.label)
+  if(followText.textContent!==label)followText.textContent=label
+  M.followAt(run.xy[0],run.xy[1],run.focusUp||0,dt||.016)
+ }
+ const originalFly=M.fly.bind(M)
+ M.fly=(...args)=>{stopFollow();return originalFly(...args)}
  function focusRun(reference){
   const v=findLiveRun(M.live,reference)
   if(!v){toast('Tento spoj už není v zobrazené oblasti.');refreshConnections(true);return}
-  close()
+  stopFollow();close()
   M.focusVehicle=v
   M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0}
   M.fly(v.xy[0],v.xy[1],Math.max(8,M.z),v.focusUp||0)
@@ -704,7 +741,7 @@ function bind(M){
  }
  document.addEventListener('pointerdown',e=>{if(!finder.contains(e.target)&&!results.hidden)done()})
  M.onBeforeMove=()=>{block=!!type;futureLayer.hidden=true;close();done()}
- M.onMove=()=>{if(type==='place')close();M.pin=null;clicked=null}
+ M.onMove=()=>{stopFollow();if(type==='place')close();M.pin=null;clicked=null}
  M.onTap=(x,y)=>{
   if(block||M.waiting){block=false;return}
   if(M.z>1){
@@ -747,7 +784,7 @@ function bind(M){
  $('brand').onclick=()=>{M.turn(0);go(byId.namesti)}
  $('zoomIn').onclick=()=>M.zoom(1.4)
  $('zoomOut').onclick=()=>M.zoom(1/1.4)
- bindMyLocation(M,{button:$('myLocation'),marker:$('myLocationMarker'),label:$('myLocationLabel'),notify:toast,close})
+ bindMyLocation(M,{button:$('myLocation'),marker:$('myLocationMarker'),label:$('myLocationLabel'),notify:toast,close,onCameraStart:()=>stopFollow()})
  $('settings').onclick=()=>type==='settings'?close():settings()
  futureToggle.onclick=()=>{setFuture(!config.future);toast(config.future?'Vize Letovic':'Současnost 2026')}
  projectsToggle.onclick=()=>type==='future'?close():futureList()
@@ -779,7 +816,7 @@ function bind(M){
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
+  if(e.key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
   if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
   const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]
   if(move){e.preventDefault();M.move(...move)}

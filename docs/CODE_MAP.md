@@ -10,6 +10,7 @@
 | src/okna/ | publikované optimalizované snímky adventních oken |
 | src/app.js | openAdvent, showCalendar; ikonka, heslo, detail, přelet |
 | src/app.js | vehicleInfo, vehicleSource, vehicleAt; detail spoje a ovládání |
+| src/follow-run.js | followSelection, followStep; stabilita jízdy, tolerance výpadku, kamera |
 | src/my-location.js | vlastní GPS, following, flyToFix |
 | src/rail-service.js | isRailTrip, railCategory, typové řazení a zdroj |
 | tools/import-national-rail.py | lokální výřez GTFS CZPTT a deduplikace podle kalendáře |
