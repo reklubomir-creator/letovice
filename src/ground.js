@@ -1,4 +1,5 @@
 import {drawStreetGarlands} from './street-garlands.js'
+import {drawHavelPaving,isHavelBustCoveringTree} from './havel-bust.js'
 import {yardGround} from './yard.js'
 import {drawRiverTerrace} from './river-terrace.js'
 import {number as standNumber} from './square-stops.js'
@@ -724,12 +725,13 @@ export function ground(a,data,trees){
  for(let i=forestStart(trees,B[1]-10);i<trees.length;i+=2){
   let Y=trees[i+1],X=trees[i]
   if(Y>B[3]+10)break
-  if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2])continue
+  if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2]||isHavelBustCoveringTree(X,Y))continue
   let n=(Math.imul(X,593)+Math.imul(Y,1171))>>>0
   plant(X,Y,5+n%8,n,n%5<3)
  }
  for(let [X,Y] of data.trees)if(inside([X,Y],B))plant(X,Y,8,X*117|0,false)
  if(inside(bartovaChestnut.p,B))plant(...bartovaChestnut.p,bartovaChestnut.height,473128,false,true)
+ drawHavelPaving(a)
  if(!intersects(B,[-95,-45,60,55]))return
  const sq=data.square
  poly(sq.square.map(proj),mix(P.pave,P.snow,.48),P.snow,s*.65)

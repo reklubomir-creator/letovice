@@ -1,10 +1,12 @@
 # Vánoční Letovice
 
-Verze 1.9.1
+Verze 1.9.8.4
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
 V patičce zelená tečka u GPS znamená, že mapa přijímá aktuální polohy ze sítě IDS JMK. Červená značí čekání na data, výpadek nebo poslední hlášení starší než 90 sekund. Klepnutím na GPS se otevře přehled spojů včetně času měření a informace o případné simulaci.
+
+Polohy spojů s GPS se pro plynulejší pohyb vykreslují s 20sekundovým odstupem. V detailu spoje se nadále uvádí čas přijatého GPS hlášení a hlášené zpoždění.
 
 ## Spuštění a kontrola
 
@@ -33,6 +35,8 @@ Pro první nahrání z rozbaleného archivu lze použít `node tools/github.mjs`
 Táhněte myší či prstem, použijte kolečko nebo dva prsty. Fungují i šipky, plus, minus a Home. Lomítko otevře hledání a Escape zavře nabídku. Klikněte na kompas pro čtvrtotáčku, na strom pro zasněžení nebo na dům pro jeho kartu, je-li známá adresa. Najít lze i „Masarykovo nam. 19“, „9. kvetna 725/51“ a „Kochov 1“. Sdílení uloží souřadnice, měřítko a otočení do fragmentu URL. Pokud prohlížeč nepovolí celou obrazovku, aplikace skryje ovládací prvky.
 
 Dvěma prsty lze mapu plynule otáčet a měnit měřítko. Nabídka Nastavení mapy obsahuje zvlášť názvy ulic a částí města i přehled spojů. Klepněte na autobus nebo kterýkoliv vůz vlaku pro podrobnosti.
+
+Bustu Václava Havla v parku mezi knihovnou a ZUŠ lze najít ve vyhledávání nebo na ni klepnout přímo v mapě. Karta uvádí autora, datum odhalení a zdroje.
 
 ## Adventní okna
 

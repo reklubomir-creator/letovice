@@ -1,4 +1,5 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
+import {drawHavelBust} from './havel-bust.js'
 import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
@@ -1355,6 +1356,7 @@ export function buildings(a,city){
   a.hits.push([11540140264,[[cx-3*s,cy],[cx-3*s,cy-H],[cx+3*s,cy-H],[cx+3*s,cy]],cy])
  })
  drawCeramicChimney(a)
+ drawHavelBust(a)
  function* parts(){
   for(const b of city.buildings){
    if(b.id===artsSchoolId){

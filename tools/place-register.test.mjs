@@ -1,9 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {register} from '../src/place-register.js'
 import {prepareOsmPlaces,safeWebsite} from '../src/osm-places.js'
-import {wgs} from '../src/geo.js'
-import {places} from '../src/places.js'
+import {cityData,pointIn,wgs} from '../src/geo.js'
+import {havelBust} from '../src/havel-bust.js'
+import {pedestrianClearance} from '../src/pedestrian-space.js'
+import {makeSearch,places} from '../src/places.js'
 const empty={buildings:[]}
 test('register survives an absent import and links historical place ids',()=>{
  const c=prepareOsmPlaces(empty,[],places,register)
@@ -16,6 +19,26 @@ test('register survives an absent import and links historical place ids',()=>{
   assert.ok(r.name&&r.address&&r.xy.every(Number.isFinite)&&r.history.length&&safeWebsite(r.sources.name))
   assert.ok(r.status==='confirmed'||!r.schedule)
  }
+})
+test('Havel bust is searchable, clickable and clear of buildings and traffic',()=>{
+ const read=name=>JSON.parse(readFileSync('data/'+name+'.json','utf8'))
+ const data=cityData(read('city'),read('square'))
+ const {position:p,id}=havelBust
+ const park=data.zones.find(z=>z.id===484615894)
+ assert.equal(park.k,'park')
+ assert.ok(pointIn(p,park.rings[0]))
+ assert.ok(!data.buildings.some(b=>pointIn(p,b.rings[0])))
+ data.forestPoints=[[-160,34]]
+ const clearance=pedestrianClearance(data)
+ assert.ok(!clearance.inRoad(p))
+ assert.ok(!clearance.safe(p))
+ assert.ok(clearance.safe(data.forestPoints[0],.4))
+ const index=makeSearch(data,read('search'))
+ const place=index.lookup(id,...p,12)
+ assert.equal(index.search('václav havel')[0].id,place.id)
+ assert.equal(place.name,'Busta Václava Havla')
+ assert.equal(place.sources.length,2)
+ assert.ok(place.sources.every(safeWebsite))
 })
 test('new extract cannot resurrect a closed branch or replace a reviewed name',()=>{
  const r=register.find(r=>r.id==='pivoteka'),a={id:r.osmId,coord:wgs([500,40]),tags:{name:'Legacy'}}

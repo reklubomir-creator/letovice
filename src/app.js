@@ -661,13 +661,6 @@ function bind(M){
     small('Podle rozpisu pro Letovice. Mimořádné změny mohou chybět.')
    }
    if(rec.contact)para(rec.contact)
-   const links=new Set([rec.sources.name,...(rec.sources.support||[])])
-   for(const url of links){
-    const href=safeWebsite(url)
-    if(!href)continue
-    const a=element('a',panel,'Zdroj · '+new URL(href).hostname.replace(/^www\./,''),'row')
-    a.href=href;a.rel='noopener noreferrer';a.target='_blank'
-   }
   }else if(p.osm){
    if(rec)small('Neověřená provozovna. Název, adresa, web i hodiny pocházejí z OSM.')
    const o=p.osm
@@ -682,6 +675,13 @@ function bind(M){
    const stamp=M.osmBuildingInfo?.datasetTime
    small('Zdroj: OpenStreetMap'+(stamp?' · výřez '+new Date(stamp).toLocaleDateString('cs-CZ',{timeZone:'Europe/Prague'}):'')+'. Otevírací doba není ověřená v reálném čase.')
    const link=element('a',panel,'Záznam v OpenStreetMap');link.href='https://www.openstreetmap.org/'+o.id.slice(4).replace('-', '/');link.target='_blank';link.rel='noopener noreferrer'
+  }
+  const sources=new Set([...(p.sources||[]),...(rec?.checked?[rec.sources.name,...(rec.sources.support||[])]:[])])
+  for(const url of sources){
+   const href=safeWebsite(url)
+   if(!href)continue
+   const a=element('a',panel,'Zdroj · '+new URL(href).hostname.replace(/^www\./,''),'row')
+   a.href=href;a.rel='noopener noreferrer';a.target='_blank'
   }
   const [lon,lat]=wgs([p.x,p.y])
   small(Math.round(M.height(p.x,p.y))+' m n. m. · '+lat.toFixed(5)+'° N, '+lon.toFixed(5)+'° E')

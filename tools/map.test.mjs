@@ -5,6 +5,7 @@ import {geo,wgs,terrain,camera,cityData,tree,pointIn,along,inside} from '../src/
 import {makeSearch,places,byId} from '../src/places.js'
 import {localLight} from '../src/palette.js'
 import {ceramicChimney} from '../src/ceramic-chimney.js'
+import {havelBust} from '../src/havel-bust.js'
 
 const json=n=>JSON.parse(read('data/'+n+'.json','utf8'))
 const bin=n=>new Uint8Array(read('data/'+n+'.bin')).buffer
@@ -69,6 +70,9 @@ test('Vazby staveb a památek',()=>{
    assert.equal(p.id,'komin-keramika')
    assert.deepEqual([p.x,p.y],ceramicChimney.position)
    assert.equal(search.lookup(id,p.x,p.y,8)?.id,p.id)
+  }else if(id===havelBust.id){
+   assert.equal(p.id,'busta-vaclava-havla')
+   assert.deepEqual([p.x,p.y],havelBust.position)
   }else if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43])
   else assert.ok(data.buildings.some(b=>b.id===id),p.name)
   const picked=search.lookup(id,p.x,p.y,8)

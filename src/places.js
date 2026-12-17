@@ -1,4 +1,5 @@
 import {ceramicChimney} from './ceramic-chimney.js'
+import {havelBust} from './havel-bust.js'
 import {yardLocal,yardFence} from './yard.js'
 import {correctedAddresses} from './address-corrections.js'
 import {prepareOsmPlaces} from './osm-places.js'
@@ -22,8 +23,12 @@ export const places=[
  ['soutok','Soutok Svitavy a Křetínky',305.7,1261,6,0,[],'Jižně od centra','Křetínka přitéká od přehrady. Za železniční zastávkou se její voda spojuje se Svitavou.','reka řeky svitava kretinka'],
  ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. V sousedství školy jsou sportovní hřiště.','zs komenskeho'],
  ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí.','stredni skola mss stredni skola stavebni'],
- ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Okrový dům se zdobeným průčelím a obloukovými okny stojí na západní straně řeky.','zus'],
+ ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Krémové průčelí k náměstí má oblouková přízemní okna a tři ozdobné štíty.','zus'],
  ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
+ ['busta-vaclava-havla','Busta Václava Havla',...havelBust.position,17,1.1,[havelBust.id],'Tyršova 336/2 · park mezi knihovnou a ZUŠ','Bronzovou bustu vytvořil akademický sochař Kryštof Hošek. Podnět vzešel od spolku PaLetA, park navrhla Hana Matějková. Bustu odhalili 8. října 2016 k nedožitým 80. narozeninám Václava Havla a k 80. výročí povýšení Letovic na město. V kamenných deskách v parku jsou Havlovy citáty a červené srdce na bustě v noci svítí.','havel vaclav pomnik pamatnik',[
+  'https://www.pametnimista.usd.cas.cz/letovice-busta-vaclava-havla/',
+  'https://www.literarnimuzea.cz/busta-vaclava-havla-v-letovicich/'
+ ]],
  ['letokruh','SVČ Letokruh',-193.9,412.4,8,5,[113989461],'Tyršova','Středisko volného času u severní branky fotbalového hřiště.','svc letokruh tyrsova'],
  ['skola-tyrsova','Masarykova střední škola – Tyršova',-186.8,379.7,7,5,[113988941],'U SVČ Letokruh','Budova Masarykovy střední školy severně od hřiště.','masarykova stredni skola tyrsova'],
  ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Krytá tribuna stojí u železniční trati. Severní branka je na straně SVČ Letokruh.','fotbal stadion sportoviste'],
@@ -56,7 +61,7 @@ export const places=[
  ['sberny-dvur','Sběrný dvůr Letovice',210,-2450,4.6,0,[394959629],'Třebětín 276 · Červený vrch','Technické služby Malá Haná. Příjezdy, vykládka a lidé jsou simulace. Poloha vybavení je přibližná podle ortofota ČÚZK.','tsmh odpad sberny dvur cerveny vrch kontejnery sako'],
  ['reuse','RE-USE centrum Letovice',246,-2476,9,2,[],'Sběrný dvůr · Třebětín 276','Prostor pro předávání funkčních věcí k dalšímu využití. Poloha uvnitř areálu je orientační. Leták centra neuvádí polední přestávku, aktuální provoz dvora ji má.','reuse re-use centrum darovani knihy trebetin'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
-].map(([id,name,x,y,z,up,ids,sub,text,alias])=>({id,name,x,y,z,up,ids,sub,text,alias,kind:'place'}))
+].map(([id,name,x,y,z,up,ids,sub,text,alias,sources])=>({id,name,x,y,z,up,ids,sub,text,alias,sources,kind:'place'}))
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
 export function makeSearch(data,index,osmSource=[],register=[]){
  const catalog=prepareOsmPlaces(data,osmSource,places,register),allPlaces=catalog.all

@@ -1,3 +1,8 @@
+# 1.9.8.4
+
+- Busta Václava Havla v parku mezi knihovnou a ZUŠ. Mapa zobrazuje bronzovou bustu na podstavci s kamennými deskami a otevírá kartu se zdroji.
+- U GPS spojů prodloužen vykreslovací odstup z 8 na 20 sekund pro plynulejší interpolaci mezi hlášeními.
+
 # 1.9.8
 
 - Predikce odstupů a stabilnější cílová rychlost simulovaných silničních vozidel; komfortní výpočet omezen na 4 Hz, okamžitá kolizní kontrola zachována, živá GPS spojů beze změny.

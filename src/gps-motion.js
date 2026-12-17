@@ -1,5 +1,5 @@
 // Render a short time behind real measurements, not behind passenger delay data.
-export const playbackLag=8, correctionSeconds=8
+export const playbackLag=20, correctionSeconds=8
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 export function gpsSample(run,fix,now){
  return {id:fix.f.id,stamp:fix.f.stamp,t:run.t-(now-fix.f.stamp)/1000,at:fix.at}
