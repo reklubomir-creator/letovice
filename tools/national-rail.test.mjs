@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {mergeNationalRail} from './national-rail.mjs'
 import {scheduled,position,clockAt} from '../src/traffic.js'
-import {isRailTrip,trainComposition} from '../src/rail-service.js'
+import {isRailTrip,nationalRailBoard,trainComposition} from '../src/rail-service.js'
 import {passengerStops} from '../src/timetable.js'
 const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
 test('explicit rail mode covers express trains without S/R prefixes or false bus matches',()=>{
@@ -35,4 +35,27 @@ test('national supplement has verified service dates, directions, no IDS duplica
  }
  assert.ok(national.some(t=>data.paths[t[4]][1]<0))
  assert.ok(national.some(t=>data.paths[t[4]][1]>0))
+})
+
+test('Letovice board uses station stop times and identifies estimated passes in both directions',()=>{
+ const base=read('traffic');base.timetables=read('timetables')
+ const data=mergeNationalRail(base,read('national-rail'))
+ const board=nationalRailBoard(data),day=Date.parse('2026-12-17')/86400000
+ const rows=board(day,0)
+ assert.equal(rows.length,22)
+ assert.ok(rows.every((row,i)=>row.scheduleSource==='CZPTT'&&row.operator&&(!i||row.time>=rows[i-1].time)))
+ assert.equal(new Set(rows.map(r=>r.num)).size,rows.length)
+ const reg=rows.find(r=>r.num==='1040')
+ assert.deepEqual(reg.event,{arrival:20550,departure:20610,estimated:false})
+ const run=rows.find(r=>r.num==='251')
+ const [entry,exit]=run.trip[7]
+ assert.equal(run.event.estimated,true)
+ assert.ok(entry[2]<run.event.departure&&run.event.departure<exit[1])
+ assert.ok(rows.some(r=>r.event.estimated&&r.trip[4]!==run.trip[4]))
+ assert.equal(board(day,run.event.departure+1).some(r=>r.num===run.num&&!r.tomorrow),false)
+ const stillOnMap=board(day,run.event.departure+1,[run])
+ assert.equal(stillOnMap.find(r=>r.num===run.num).trip,run.trip)
+ const afterMidnight=board(day,19*3600).find(r=>r.tomorrow)
+ assert.ok(afterMidnight&&afterMidnight.time>=(day+1)*86400)
+ assert.deepEqual(board(Date.parse('2027-12-13')/86400000,0),[])
 })

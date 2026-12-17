@@ -1,5 +1,5 @@
 import {ownVisualOpacity} from './own-gps-motion.js'
-import {isRailTrip,trainComposition} from './rail-service.js'
+import {isRailTrip,nationalRailBoard,trainComposition} from './rail-service.js'
 import {trafficStep} from './performance.js'
 import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,switchLimit,switchSpawnClear} from './osm-traffic.js'
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
@@ -169,6 +169,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   return busRoutes.get(trip)
  }
  M.passengerStops=trip=>passengerStops(data,tripIds.get(trip))
+ const railBoard=nationalRailBoard(data)
+ M.nationalRailBoard=()=>railBoard(...clockAt(Date.now()),(M.live||[]).filter(run=>!run.empty&&run.xy))
  M.squareDepartures=n=>{
   const now=Date.now()
   return departures(data,n,...clockAt(now),(trip,serviceDay)=>

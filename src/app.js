@@ -56,7 +56,7 @@ function bind(M){
  animate(M)
  const index=makeSearch(M.data,M.index,M.osmPlaces,register),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
- let vehicleSource=null
+ let vehicleSource=null,connectionMode='all'
  const follow=followSelection(),followBar=$('followRun'),followText=$('followRunText')
  const panelHistory=[]
  let preservingNavigation=false
@@ -66,7 +66,7 @@ function bind(M){
  }
  function navigate(fn){
   if(!panel.hidden){
-   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
   }else if(!results.hidden){
    panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
   }
@@ -87,7 +87,7 @@ function bind(M){
    }
    if(previous.type==='settings'){settings();panel.scrollTop=previous.scroll;return}
    type=previous.type;section=previous.section;clicked=previous.clicked;M.pin=previous.pin
-   vehicleSource=previous.vehicleSource;connectionBody=previous.connectionBody;connectionKey=previous.connectionKey;board=previous.board
+   vehicleSource=previous.vehicleSource;connectionBody=previous.connectionBody;connectionKey=previous.connectionKey;connectionMode=previous.connectionMode;board=previous.board
    panel.className=previous.className;panel.hidden=false;panel.replaceChildren(...previous.nodes)
    for(const [id,value] of previous.expanded)$(id).setAttribute('aria-expanded',value||'false')
    $('transit').title=previous.transitTitle;$('transit').setAttribute('aria-label',previous.transitTitle)
@@ -250,17 +250,32 @@ function bind(M){
   if(r.seconds<0)tag.setAttribute('aria-label','Náskok '+r.label.slice(1))
   return tag
  }
+ function railEventText({arrival,departure,estimated}){
+  if(estimated)return 'Průjezd přibližně '+hm(departure)
+  return arrival===departure?'Zastavení '+hm(departure):'Příjezd '+hm(arrival)+' · odjezd '+hm(departure)
+ }
  function runButton(body,v,label,back=connections){
   const current=findLiveRun(M.live,v)
   const b=element('button',body,null,'row transit-row')
   b.type='button'
   const text=element('span',b,label)
-  const meta=element('small',text,'Spoj '+v.num+' · ')
-  timing(meta,current)
-  meta.append(freshGps(current?.gpsFix?.stamp)?' · GPS '+gpsTime(current.gpsFix.stamp):' · plán')
+  if(v.event){
+   element('small',text,(v.tomorrow?'Zítra · ':'')+railEventText(v.event))
+   const gps=freshGps(current?.gpsFix?.stamp)
+   const source=gps?'GPS '+gpsTime(current.gpsFix.stamp):current?'Na mapě podle plánu':'CZPTT · plán'
+   const meta=element('small',text,[v.operator,source].filter(Boolean).join(' · '))
+   if(delayReport(current).seconds!=null){meta.append(' · ');timing(meta,current)}
+  }else{
+   const meta=element('small',text,'Spoj '+v.num+' · ')
+   timing(meta,current)
+   meta.append(freshGps(current?.gpsFix?.stamp)?' · GPS '+gpsTime(current.gpsFix.stamp):' · plán')
+  }
   element('i',b,'›').setAttribute('aria-hidden','true')
   b.title='Jízdní řád a odhadované časy'
-  b.onclick=()=>navigate(()=>vehicleInfo(v,back))
+  b.onclick=()=>navigate(()=>{
+   vehicleInfo(v,back)
+   if(v.event&&findLiveRun(M.live,v))focusRun(v,true)
+  })
  }
  function vehicleInfo(v,back=connections){
   const returnToList=()=>panelHistory.length?backPanel():back()
@@ -270,9 +285,10 @@ function bind(M){
    action('Další spoje',returnToList,'bus')
    return
   }
-  const date=new Date(v.serviceDay*86400000).toLocaleDateString('cs-CZ',{timeZone:'UTC',day:'numeric',month:'numeric'})
+  const date=new Date((v.event?Math.floor(v.time/86400):v.serviceDay)*86400000).toLocaleDateString('cs-CZ',{timeZone:'UTC',day:'numeric',month:'numeric'})
   open('transit',v.line+' → '+v.dest,(v.train?'Vlak ':'Autobus ')+v.num+' · '+date)
   const status=element('div',panel,null,'trip-status')
+  if(v.event)element('small',panel,'Letovice · '+railEventText(v.event))
   const controls=element('div',panel,null,'trip-controls')
   const locate=element('button',controls,'Na mapě','btn')
   locate.onclick=()=>focusRun(v)
@@ -286,9 +302,9 @@ function bind(M){
   const body=element('tbody',table)
   vehicleSource={run:v,status,locate,track,body,marks:M.passengerStops(v.trip)}
   refreshTimetable()
-  const company=livery(v).operator
+  const company=v.scheduleSource==='CZPTT'?v.operator:livery(v).operator
   if(company)small((v.scheduleSource==='CZPTT'?'Dopravce dle jízdního řádu · ':'Dopravce podle modelu · ')+company)
-  if(v.scheduleSource==='CZPTT')small('Plán CZPTT/JrUtil · průjezdní poloha a časy na hranici mapy jsou odhad; kolej a řazení jsou simulovány, nikoli živá data SŽ.')
+  if(v.scheduleSource==='CZPTT')small('Jízdní řád CZPTT/JrUtil. Poloha, kolej a řazení na mapě jsou modelové.')
   small('Časy udávají odjezd, na konečné příjezd. Dva časy v řádku znamenají příjezd a odjezd. +1 označuje další den.')
   small('Odhad předpokládá stejnou odchylku i na dalších zastávkách. Skutečné časy se mohou změnit.')
   action('Zpět na spoje',returnToList,'bus')
@@ -363,15 +379,16 @@ function bind(M){
  }
  const originalFly=M.fly.bind(M)
  M.fly=(...args)=>{stopFollow();return originalFly(...args)}
- function focusRun(reference){
+ function focusRun(reference,keepPanel=false){
   const v=findLiveRun(M.live,reference)
   if(!v){toast('Tento spoj už není v zobrazené oblasti.');refreshConnections(true);return}
-  stopFollow();close()
+  stopFollow()
+  if(!keepPanel)close()
   M.focusVehicle=v
   M.pin={x:v.xy[0],y:v.xy[1],up:v.focusUp||0}
   M.fly(v.xy[0],v.xy[1],Math.max(8,M.z),v.focusUp||0)
   M.update()
-  toast((v.train?'Vlak ':'Autobus ')+v.line+' / '+v.num+' · '+v.dest)
+  if(!keepPanel)toast((v.train?'Vlak ':'Autobus ')+v.line+' / '+v.num+' · '+v.dest)
  }
  function refreshConnections(force=false){
   if(type!=='connections'||!connectionBody)return
@@ -379,6 +396,20 @@ function bind(M){
   if(!M.upcoming){
    const msg=M.noData?'Jízdní řády nejsou dostupné.':'Načítám jízdní řády…'
    if(force||connectionKey!==msg){connectionKey=msg;body.replaceChildren();element('p',body,msg)}
+   return
+  }
+  if(connectionMode==='rail'){
+   const rows=M.nationalRailBoard()
+   const key=JSON.stringify(rows.map(v=>{
+    const run=findLiveRun(M.live,v)
+    return [v.trip[3],v.num,v.time,v.tomorrow,!!run,freshGps(run?.gpsFix?.stamp)?run.gpsFix.stamp:null,delayReport(run).seconds]
+   }))
+   if(!force&&key===connectionKey)return
+   connectionKey=key
+   body.replaceChildren()
+   element('small',body,'Železniční stanice Letovice · nejbližších 24 hodin')
+   if(!rows.length)element('p',body,'V dostupném jízdním řádu nejsou další vlaky.')
+   for(const v of rows)runButton(body,v,v.category+' '+v.num+' → '+v.dest)
    return
   }
   const live=(M.live||[]).filter(v=>!v.empty&&v.xy).sort((a,b)=>a.line.localeCompare(b.line,'cs',{numeric:true})||String(a.num).localeCompare(String(b.num),'cs',{numeric:true}))
@@ -404,6 +435,19 @@ function bind(M){
  }
  function connections(){
   open('connections','Vlaky a autobusy','IDS JMK · GPS / CZPTT · plán')
+  connectionMode='all'
+  const group=element('div',panel,null,'appearance-choice')
+  group.setAttribute('role','group');group.setAttribute('aria-label','Zobrazené spoje')
+  const views=[['all','Všechny spoje'],['rail','Vlaky mimo IDS JMK']].map(([mode,label])=>{
+   const button=element('button',group,label)
+   button.type='button';button.setAttribute('aria-pressed',String(connectionMode===mode))
+   button.onclick=()=>{
+    connectionMode=mode
+    for(const [key,b] of views)b.setAttribute('aria-pressed',String(key===mode))
+    refreshConnections(true)
+   }
+   return [mode,button]
+  })
   connectionBody=element('div',panel,null,'connection-list')
   refreshConnections(true)
  }

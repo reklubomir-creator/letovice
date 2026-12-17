@@ -1,3 +1,8 @@
+# 1.9.10
+
+- V panelu spojů je přehled vlaků mimo IDS JMK na následujících 24 hodin. U stanice Letovice rozlišuje plánovaný příjezd a odjezd od orientačního průjezdu a zobrazuje dopravce z dat CZPTT/JrUtil.
+- Výběr otevře celý jízdní řád a přesune mapu k poloze již vykresleného vlaku. Hlášené zpoždění vyžaduje čerstvá data k danému spoji.
+
 # 1.9.9
 
 - P6812 Sasina má tři ramena a tři výstražníky se společnou signalizací. U jižního příjezdu rameno v mapě zakrývá celou komunikaci. Vozidlo projíždějící oběma částmi přejezdu čeká před prvním ramenem.
