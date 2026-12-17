@@ -71,6 +71,8 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 
 
+- 1.9.12: kontrola a import ZIPu běží lokálně v repozitáři bez Work. Podporuje CSV/XLSX a stávající kalendář doplňuje podle čísla dne. Skutečné podklady zveřejnit po schválení. Postup v README, stav v NEXT.
+
 - 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
 
 ## Ruční korekce Družstevní – implementováno v 1.9.3

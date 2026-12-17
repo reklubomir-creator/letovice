@@ -35,5 +35,6 @@
 | src/vehicle-life.js | emergencyTrips |
 | tools/build.mjs | sestavení dle package.json |
 | tools/*.test.mjs | regresní testy dle package.json |
+| tools/import-advent.py | Kontrola ZIPu, rozlišení adres stejně jako mapa, optimalizace fotografií a místní zápis src/advent-windows.js |
 
 Index vychází z dříve čtených souborů a importů traffic.js, není úplný audit. Konkrétní implementaci a aktuální symboly ověř cíleně. Při změně doplň umístění vykreslování vozidel, chodců a datových importů.
