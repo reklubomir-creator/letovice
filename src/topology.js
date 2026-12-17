@@ -249,7 +249,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
     for(let edge=.75;edge<=3.75;edge+=.5){
      const offset=best.w/2+edge,v=best.v-sign*offset,base=world(u,v),signal=world(u+sign*.85,v)
      if(!clearRoad(base,.35)||!clearRoad(signal,.35)||!clearOfLines(base,railFind,.9)||!clearOfLines(signal,railFind,.9))continue
-     chosen={u,v,arm:offset+.15};break
+     chosen={u,v,arm:offset+.15,roadWidth:best.w,roadCenter:best.v};break
     }
    }
    if(chosen)z.approaches[sign]=chosen
@@ -264,7 +264,12 @@ export function gateGeometry(z,sign,closed){
  const co=Math.cos(z.angle),si=Math.sin(z.angle),approach=z.approaches?.[sign]
  const u=sign*gateOffset(z,sign),v=approach?.v??(-sign*(z.w/2+.75))
  const world=(a,b,h=0)=>[z.x+a*co-b*si,z.y+a*si+b*co,h]
- const arm=approach?.arm??(z.w/2+.9),theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
+ // Per-approach configuration: explicit measured length wins; coverage is a
+ // geometry-based estimate, not evidence of the actual crossing type.
+ const config=z.barrierConfig?.[sign],width=approach?.roadWidth??z.w
+ const edge=Math.abs(v-(approach?.roadCenter??0))-width/2
+ const estimate=config?.coverage==='full'?width+Math.max(0,edge):approach?.arm??(z.w/2+.9)
+ const arm=Number.isFinite(config?.length)&&config.length>0?config.length:estimate,theta=(1-clamp(Number(closed),0,1))*Math.PI*.47
  return {base:world(u,v),hinge:world(u,v,1.05),tip:world(u,v+sign*arm*Math.cos(theta),1.05+arm*Math.sin(theta)),signal:world(u+sign*.85,v,2.4),signalBase:world(u+sign*.85,v)}
 }
 export function crossingClosed(z,trains){return trains.some(p=>Math.hypot(z.x-p[0],z.y-p[1])<110)}
