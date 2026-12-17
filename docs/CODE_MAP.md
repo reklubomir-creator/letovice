@@ -1,0 +1,21 @@
+# Index kódu – výchozí, průběžně doplňovat
+
+| Soubor | Oblast / orientační symboly |
+|---|---|
+| src/traffic.js | scheduled, movement, countOf, matchKordis, correctedPosition; železnice a silniční simulace |
+| src/app.js | vehicleInfo, vehicleSource, vehicleAt; detail spoje a ovládání |
+| src/my-location.js | vlastní GPS, following, flyToFix |
+| src/rail.js | alignment, coach |
+| src/rail-dispatch.js | chooseTrack, advanceTrain, trainLength, forecastConflict |
+| src/rail-signals.js | loadRailSignals, signalAspect, drawRailSignal |
+| src/crossing.js | crossingTrackRange, crossingTrainWindow, crossingState, crossingLights |
+| src/road-traffic.js | routeGates, advanceRoad |
+| src/gps-motion.js | updateGpsMotion, playbackLag |
+| src/gps-queue.js | observeQueue, stepQueue, queueSpeedCap |
+| src/kordis.js | connectKordis |
+| src/timetable.js | passengerStops, delayReport |
+| src/vehicle-life.js | emergencyTrips |
+| tools/build.mjs | sestavení dle package.json |
+| tools/*.test.mjs | regresní testy dle package.json |
+
+Index vychází z dříve čtených souborů a importů traffic.js, není úplný audit. Konkrétní implementaci a aktuální symboly ověř cíleně. Při změně doplň umístění vykreslování vozidel, chodců a datových importů.
