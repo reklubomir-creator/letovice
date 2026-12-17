@@ -107,3 +107,12 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Vlastní vozidlo zapojit do lokální simulace dopravy: simulovaná auta před ním mohou přiměřeně zrychlit nebo uvolnit prostor v mezích pravidel provozu, aby se nepřekrývala. Neměnit živé polohy autobusů/vlaků, neporušovat semafory, přejezdy ani bezpečné rozestupy; při konfliktu upřednostnit věrnost GPS a bezpečnou vizuální korekci simulovaných aut. Vlastní GPS nesmí být řízena simulovaným provozem.
 - Testovat přibrzdění a rozjezd, delší zastavení, vystoupení, chůzi, kolo, nepřesné a nepravidelné GPS vzorky, výpadek signálu, zatáčky, křižovatky, dohánění aut, překrývání objektů, všechny orientace a plynulost kamery. Ověřit souběh s režimy sledování spoje a Letovice Live, výkon a mobilní ovládání. Terénní ověření pouze bezpečně, nikoli ovládáním telefonu řidičem za jízdy.
 - Dodržet průběžné checkpointy, regresní testy, build, Actions a přejímku GitHub Pages dle revize 2.1. Stav: požadavek uživatele, zatím pouze plán. Verze 1.9.4 je návrh, před realizací ověřit aktuální stav.
+
+## 1.9.5 – plán: plynulost dopravy a vizuální detaily
+
+- Opravit trhavé dohánění pomalejších vozidel: plynulá akcelerace/decelerace, předvídání rozestupů a stabilní cílová rychlost, bez oscilace stop/start. Použít časově nezávislou aktualizaci a interpolaci; zachovat pravidla křižovatek, přednosti, přejezdů a živé GPS spojů. Testovat různě rychlá vozidla, kolony, rozjezdy, nízké FPS a souběh s vlastní GPS z 1.9.4. Neopakovat celý historický audit.
+- Opravit vykreslení nákladních vozidel: korby a uzavřené návěsy mají neprůhledné vnější plochy a správnou geometrii, bez nežádoucího průhledu dovnitř; u otevřených koreb respektovat jejich skutečný tvar, ne zobrazovat skrz stěny. Ověřit všechna natočení a hloubkové řazení.
+- Vybrané větší kamiony projíždějící městem a speciální nákladní vozidla vybavit oranžovými majáky, nikoli všechny. Umístit na střechu, stabilní výběr vozidel, plynulé blikání a správné překrývání.
+- Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
+- Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
+- Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.5 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
