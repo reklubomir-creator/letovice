@@ -188,7 +188,7 @@ export function createMap(raw,config,ready,fail){
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
   z=clamp(z,.22,22)
-  if(animate&&config.motion&&dist<Math.max(1.1*M.w,950))tween={start:performance.now(),u,v,z,from:[M.u,M.v,M.z]}
+  if(animate&&config.motion&&(animate==='advent'||dist<Math.max(1.1*M.w,950)))tween={start:performance.now(),duration:animate==='advent'?650:320,u,v,z,from:[M.u,M.v,M.z]}
   else {tween=null;M.u=u;M.v=v;M.z=z;clampCam()}
   dirty=true
  }
@@ -306,7 +306,7 @@ export function createMap(raw,config,ready,fail){
   const minute=Math.floor(Date.now()/60000)
   if(minute!==clockMinuteSeen){clockMinuteSeen=minute;dirty=true}
   if(tween){
-   const f=Math.min(1,(now-tween.start)/320),m=1-(1-f)**3
+   const f=Math.min(1,(now-tween.start)/tween.duration),m=1-(1-f)**3
    M.u=tween.from[0]*(1-m)+tween.u*m;M.v=tween.from[1]*(1-m)+tween.v*m;M.z=tween.from[2]*(1-m)+tween.z*m
    if(f===1)tween=null
    dirty=true

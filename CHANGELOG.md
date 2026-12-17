@@ -1,3 +1,8 @@
+# 1.9.2
+
+- Adventní kalendář: vlastní pixelová ikonka přímo na mapě, mřížka 6 × 4, testovací heslo do 24. 12. 2026 a následné veřejné odemčení v časovém pásmu Europe/Prague.
+- Naimportováno zkušební okénko č. 16, Družstevní 865/8 v Letovicích, fotografie a původní nápověda bez EXIF, detail s návratem a přelet k ověřenému domu. Ostatní dny zůstávají neaktivní.
+
 # 1.9.1
 
 - Sedm simulovaných svozových vozů parkuje ve sběrném dvoře mimo směnu, v pracovních dnech 05:30–14:30 vyjíždí na mapované komunikace. Oranžové majáky při jízdě; dne 17. 12. 2026 do 05:30 také jeden odstavený vůz pro kontrolu.

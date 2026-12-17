@@ -4,7 +4,7 @@ import {formatHours,safeWebsite} from './osm-places.js'
 import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
-import {calendar,windows} from './advent.js'
+import {calendar,windows,adventPublic,adventAccess} from './advent.js'
 import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
 import {hm,findLiveRun,clockAt} from './traffic.js'
@@ -202,39 +202,43 @@ function bind(M){
  }
  const days=calendar(windows,index.addrs)
  let adventUnlocked=false
- function adventPublic(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2026-12-24'}
  function openAdvent(){
   if(adventPublic()||adventUnlocked){showCalendar();return}
   open('advent','Adventní okna','Testovací přístup do 24. prosince')
-  const form=element('form',panel),input=element('input',form),status=element('p',form)
-  input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true
+  const form=element('form',panel,null,'advent-login'),input=element('input',form),status=element('p',form)
+  input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true;status.setAttribute('role','status')
   const submit=element('button',form,'Otevřít kalendář','row');submit.type='submit'
-  form.onsubmit=e=>{e.preventDefault();if(input.value==='2026'||adventPublic()){adventUnlocked=true;showCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
+  form.onsubmit=e=>{e.preventDefault();if(adventAccess(input.value)){adventUnlocked=true;showCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
  }
  function showCalendar(){
-  open('advent','Adventní okna','Prosinec v Letovicích')
+  open('advent','Adventní okna','Letovice · Prosinec 2026')
   const grid=element('div',panel,null,'days')
   for(let day=1;day<=24;day++){
    const item=days.get(day),b=element('button',grid,String(day))
-   b.disabled=!item;b.setAttribute('aria-label',day+'. prosince')
+   b.disabled=!item;b.setAttribute('aria-label',day+'. prosince');b.type='button'
    b.onclick=()=>navigate(()=>{
     const {house:p,photo,alt}=item
-    M.fly(p.x,p.y,14,4)
-    open('place',day+'. prosince',p.name)
+    open('place',day+'. prosince',p.name+', '+p.sub)
+    panel.classList.add('advent-detail')
+    M.fly(p.x,p.y,14,p.up||4,'advent')
     M.pin=clicked=p
-    const img=element('img',panel,null,'window-photo')
-    img.alt=alt;img.onerror=()=>{if(img.isConnected){img.remove();para('Fotografii se nepodařilo načíst.')}}
-    img.src='./okna/'+photo
-    if(item.hint){const hint=element('img',panel,null,'window-photo');hint.alt='Původní nápověda';hint.src='./okna/'+item.hint}
-    action('Zpět na kalendář',backPanel)
+    action('Zobrazit dům na mapě',()=>{close();M.pin=p;M.fly(p.x,p.y,14,p.up||4,'advent');M.update()},'pin')
+    function photoBlock(label,file,description){
+     element('small',panel,label,'window-label')
+     const link=element('a',panel);link.href='./okna/'+file;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
+     const img=element('img',link,null,'window-photo')
+     img.alt=description
+     img.onerror=()=>{if(img.isConnected){const error=document.createElement('p');error.textContent='Snímek se nepodařilo načíst.';img.replaceWith(error)}}
+     img.src='./okna/'+file
+    }
+    photoBlock('Fotografie okénka',photo,alt)
+    if(item.hint)photoBlock('Původní nápověda',item.hint,'Původní nápověda k okénku '+day)
+    section=null;action('Zpět na kalendář',backPanel)
     M.update()
    })
   }
  }
- {
-  const b=element('button',document.getElementById('shortcuts'),'🪟 Adventní okna')
-  b.title='Adventní okénka';b.setAttribute('aria-label','Adventní okénka');b.onclick=openAdvent
- }
+ $('adventToggle').onclick=openAdvent
  function timing(parent,v){
   const r=delayReport(v)
   const tag=element('strong',parent,r.label,'delay '+r.state)

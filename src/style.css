@@ -197,9 +197,13 @@ progress{width:145px;height:5px;accent-color:var(--gold)}
 @media(max-width:860px){#sky{min-width:94px;gap:7px;padding:7px 10px}#sky b{font-size:.92rem}#sky svg{width:21px}}
 @media(max-width:359px){#sky{min-width:80px;padding:5px 7px;gap:4px}#sky small{font-size:.68rem}}
 @media(max-height:575px){#sky small{display:none}#sky{min-width:84px}}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:12px}
 .days button{height:42px;border-radius:8px;background:#a83440;color:#fff4cf;font-weight:700}
 .days button:disabled{background:#ffffff10;color:#ffffff73;cursor:default}
+.advent-login input{width:100%;padding:12px;border:1px solid currentColor;border-radius:8px;margin:6px 0 8px}
+.advent-login button{background:#ffda87;color:#22273b;justify-content:center}
+#panel .window-label{font-weight:650;margin-top:12px}
+@media(max-width:680px){#panel.advent-detail{max-height:35dvh}}
 .window-photo{width:100%;max-height:34dvh;object-fit:contain;display:block;margin:10px auto}
 .radar{display:block;width:min(100%,245px,33dvh);aspect-ratio:1;margin:10px auto;border-radius:50%}
 .air-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.81rem;margin-top:14px;color:#a6e2fc}

@@ -128,3 +128,8 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.6 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
+
+## Checkpoint 1.9.2 – adventní okénko 16 (17. 12. 2026)
+
+- Výhradně import testovacího ZIP, kontrola adresního bodu Družstevní 865/8, obou dodaných snímků a UI. Fotografie zůstává provizorní. Klientské heslo pouze UI zábrana.
+- 245 testů, místní build a místní přejímka Chromium desktop/mobil; nasazení čeká na ověření. Pokračování jiných etap zakázáno do nového zadání.

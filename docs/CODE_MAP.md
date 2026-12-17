@@ -3,6 +3,9 @@
 | Soubor | Oblast / orientační symboly |
 |---|---|
 | src/traffic.js | scheduled, movement, countOf, matchKordis, correctedPosition; železnice a silniční simulace |
+| src/advent.js | windows, calendar, adventPublic, adventAccess; import a ověření dat |
+| src/okna/ | publikované optimalizované snímky adventních oken |
+| src/app.js | openAdvent, showCalendar; ikonka, heslo, detail, přelet |
 | src/app.js | vehicleInfo, vehicleSource, vehicleAt; detail spoje a ovládání |
 | src/my-location.js | vlastní GPS, following, flyToFix |
 | src/rail.js | alignment, coach |
