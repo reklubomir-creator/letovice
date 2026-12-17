@@ -1,5 +1,6 @@
 import {ceramicChimney} from './ceramic-chimney.js'
 import {yardLocal,yardFence} from './yard.js'
+import {correctedAddresses} from './address-corrections.js'
 import {prepareOsmPlaces} from './osm-places.js'
 import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
@@ -67,7 +68,7 @@ export function makeSearch(data,index,osmSource=[],register=[]){
    streets.set(norm(l.name),{kind:'street',x,y,len:l.len,z:4.7,up:0,name:l.name,sub:'Ulice'})
   }
  }
- for(const [st,no,part,u,v] of index.addresses){
+ for(const [st,no,part,u,v] of correctedAddresses(index.addresses)){
   let x=u/10,y=v/10
   if(st&&!streets.has(norm(st)))streets.set(norm(st),{kind:'street',x,y,z:5,name:st,sub:'Ulice',len:0})
   addrs.push({kind:'address',x,y,name:(st||part)+' '+no,number:no.replace(/^ev[.]/,''),alias:part+' Letovice',z:12,up:4,sub:part==='Letovice'?part:'Letovice · '+part})

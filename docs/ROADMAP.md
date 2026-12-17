@@ -7,7 +7,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 - Zachovat stávající desktopové šipky a krok přesně 5° (upřesnění uživatele; ruší dřívější návrh 90°). Animovat každý krok plynule, spojovat opakované stisky do cílového úhlu bez fronty zbytečných animací. Zachovat střed, zoom a mobilní gesto.
 - Plynulý zoom oběma směry a posun myší/dotykem. Cíleně diagnostikovat šedé rámečky při změně výřezu: cache, invalidace, worker, fronty vykreslení a dostupnost dlaždic. Nezaměňovat příčinu za předpoklad.
 - Podle zjištění využít omezenou cache, přednačítání okolí a predikci směru/zoomu, prioritizovat viditelný výřez, rušit zastaralé úlohy, zachovat předchozí obraz do připravení nové vrstvy (bez dlouhodobého zobrazení nesprávné geometrie). Zabránit šedým mezerám, blikání a skokům při běžné navigaci; ošetřit první načtení a výpadky dat. Omezit paměť a práci na snímek.
-- Zachovat správné překrývání objektů, živé animace a ruční korekce; ověřit mezilehlé úhly, rychlé střídání směru, kombinaci zoomu/posunu/rotace, GPS a Letovice Live. Změřit FPS, časy snímků a výskyt prázdných oblastí před/po na desktopu a mobilu. Cílené testy, build, přejímka a checkpoint. Stav: plán; železnice následuje až po této etapě.
+- Zachovat správné překrývání objektů, živé animace a ruční korekce; ověřit mezilehlé úhly, rychlé střídání směru, kombinaci zoomu/posunu/rotace, GPS a Letovice Live. Změřit FPS, časy snímků a výskyt prázdných oblastí před/po na desktopu a mobilu. Cílené testy, build, přejímka a checkpoint. Stav: první fáze 1.9.3 implementována, změřena; dokončit přejímku. Bez šedých ploch v testu, stále prodlevy při rychlém pohybu. Podrobnosti PERFORMANCE-1.9.3.md; železnice následuje po ověření této etapy.
 
 ## 1.9.4 – prioritní další krok: komplexní železniční doprava
 
@@ -71,5 +71,5 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 - 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
 
-## Ruční korekce Družstevní – přednostně v nejbližším nasazení
+## Ruční korekce Družstevní – implementováno v 1.9.3
 Podle majitele je pořadí vchodů paneláku obrácené: na současné poloze čísla 4 má být 8, prostřední 6 zůstává, na současné poloze 8 má být 4. Ověřit konkrétní adresní body a budovu, opravit lokální mapovou konfiguraci (nikoli globálně číslování). Zachovat správné úplné adresy a provázat vyhledávání, popisky, detail a adventní okénko 16 (Družstevní 865/8) s opravenou polohou. Ověřit všechny orientace mapy a přidat regresní test. Nezaměňovat skutečné identifikátory adres, pouze opravit jejich nesprávné prostorové přiřazení.

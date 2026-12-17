@@ -411,7 +411,14 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    if(v.bus)deferredRoad.set(v.id,now+12000)
    else retiredRoad.add(v.id)
   }
-  for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width);bodies?.put(v,pose);queue([pose.x,pose.y],()=>v.draw(d,v.state))}
+  for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){
+   const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width)
+   bodies?.put(v,pose)
+   // Offscreen cars remain in physics and collisions. Buses also keep
+   // their live metadata callbacks, even when they are outside the view.
+   if(!v.bus){const [x,y]=M.screen(pose.x,pose.y),margin=26*M.z;if(x<-margin||x>M.w+margin||y<-margin||y>M.h+margin)continue}
+   queue([pose.x,pose.y],()=>v.draw(d,v.state))
+  }
   // Illustrative extra vehicles occupy only free space. They never enter the
   // collision solver, so a guessed queue cannot hold back a real GPS vehicle.
   if([...queues.values()].some(q=>q.active||q.cars.some(Boolean))){

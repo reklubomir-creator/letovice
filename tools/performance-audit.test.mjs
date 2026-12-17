@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sceneWaiting,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
+import {sceneWaiting,sceneRequest,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
 import {depthTiles,DEPTH_TILE} from '../src/depth.js'
 import {recoverTrip} from '../src/pedestrian-trips.js'
 import {pointIn} from '../src/geo.js'
@@ -13,6 +13,23 @@ test('camera pose and viewport stay consistent across rotations and tall screens
  assert.equal(sceneWaiting(s,{...v,h:1800}),true)
  assert.equal(sceneWaiting(s,{...v,future:true}),true)
  assert.equal(sceneWaiting(null,v),true)
+})
+test('a scene is never used if any edge would expose the gray canvas',()=>{
+ const s={u:0,v:0,w:800,h:1000,s:8,q:0,future:false}
+ const v={u:0,v:0,w:700,h:900,z:8,q:0,future:false}
+ assert.equal(sceneWaiting(s,{...v,u:6}),false)
+ assert.equal(sceneWaiting(s,{...v,u:7}),true)
+ assert.equal(sceneWaiting(s,{...v,z:7}),true)
+ assert.equal(sceneWaiting(s,{...v,v:7}),true)
+})
+test('preview is bounded and covers the visible pan target; easing lands exactly',()=>{
+ const v={u:100,v:100,w:1366,h:768,z:8,q:0,ratio:.84,future:false}
+ const full=sceneRequest(v,false),preview=sceneRequest(v,true,400,[1000,-1000])
+ assert.ok(preview.w*preview.h<full.w*full.h*.3)
+ assert.equal(sceneWaiting(preview,v),false)
+ assert.deepEqual(easedPhase(0,0,230),{f:0,m:0})
+ assert.deepEqual(easedPhase(230,0,230),{f:1,m:1})
+ assert.ok(easedPhase(115,0,230).m>.5)
 })
 test('frame gaps do not produce oversized motion steps',()=>{
  assert.equal(trafficStep(.016),.016)

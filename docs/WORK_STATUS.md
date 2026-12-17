@@ -133,3 +133,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 
 - Výhradně import testovacího ZIP, kontrola adresního bodu Družstevní 865/8, obou dodaných snímků a UI. Fotografie zůstává provizorní. Klientské heslo pouze UI zábrana.
 - 245/245 testů, místní build a Chromium desktop/mobil; kódový commit 23a764f6b7e236a6fce55c9c698a47f4b40c2eab, Actions #332 build/deploy success. Živé Pages Chromium mobil: chybná/správná hesla, mřížka, detail, oba snímky, vizuální přelet k domu, návrat, automatické odemčení se simulovanou půlnocí – OK; osm souborů byte-identických s místní sestavou. Etapa uzavřena. Pokračování jiných etap zakázáno do nového zadání.
+
+## Checkpoint 1.9.3 – Družstevní a první fáze plynulosti
+
+- Ruční korekce bodů 865/4 a 865/8, 6 beze změny, cíl adventního okénka 16 na 766.3, 165.5 m. Strict coverage, úsporné náhledy, interpolace 5° a zoomu. 248/248 testů, místní build; měření viz PERFORMANCE-1.9.3.md. Nasazení čeká na přejímku.

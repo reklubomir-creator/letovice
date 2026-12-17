@@ -3,6 +3,9 @@
 | Soubor | Oblast / orientační symboly |
 |---|---|
 | src/traffic.js | scheduled, movement, countOf, matchKordis, correctedPosition; železnice a silniční simulace |
+| src/address-corrections.js | correctedAddresses; lokální korekce Družstevní 865/4 ↔ 865/8 |
+| src/map.js | sceneRequest, redraw, useScene, turnTween, zoomTween; statické snímky a kamera |
+| src/performance.js | sceneWaiting, sceneRequest, easedPhase; pokrytí, náhled a interpolace |
 | src/advent.js | windows, calendar, adventPublic, adventAccess; import a ověření dat |
 | src/okna/ | publikované optimalizované snímky adventních oken |
 | src/app.js | openAdvent, showCalendar; ikonka, heslo, detail, přelet |

@@ -1,6 +1,6 @@
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
-import {animationDue,animationInterval,sceneWaiting,hitGrid} from './performance.js'
+import {animationDue,animationInterval,sceneWaiting,sceneRequest,easedPhase,hitGrid} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -28,9 +28,9 @@ export function createMap(raw,config,ready,fail){
  const city=document.querySelector('#city'),fx=document.querySelector('#weather')
  const ctx=city.getContext('2d',{alpha:false}),c=fx.getContext('2d'),busy=document.querySelector('#busy')
  const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq,raw.buildingAttributes?.transport?.levels)
- let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,panTime=0,tween=null,shifting=false
+ let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,overlayDirty=true,lastPaint=null,panTime=0,tween=null,turnTween=null,zoomTween=null,shifting=false
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
-  update(){dirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
+  update(){dirty=overlayDirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
  M.osmPlaces=raw.buildingAttributes?.places||[]
  M.osmTransport=raw.buildingAttributes?.transport||{}
@@ -54,8 +54,12 @@ export function createMap(raw,config,ready,fail){
   M.ratio=Math.min(1.05,Math.max(.63,Math.min(1,1480/w)),w<720?1:.84)
   city.width=Math.round(w*M.ratio);city.height=Math.round(h*M.ratio)
   ctx.imageSmoothingEnabled=false
+  if(prev?.bitmap){
+   const b=prev.bitmap,scale=Math.max(city.width/b.width,city.height/b.height)
+   ctx.drawImage(b,(city.width-b.width*scale)/2,(city.height-b.height*scale)/2,b.width*scale,b.height*scale)
+  }
   fx.width=w;fx.height=h;c.imageSmoothingEnabled=false
-  dirty=true
+  lastPaint=null;dirty=overlayDirty=true
  }
  resize()
  new ResizeObserver(resize).observe(city)
@@ -132,13 +136,17 @@ export function createMap(raw,config,ready,fail){
  angle.type='button';angle.className='bearing'
  angle.title='Vrátit původní natočení mapy'
  angle.setAttribute('aria-label',angle.title)
- M.turn=(q=M.q+5/90)=>{
-  const p=M.world()
+ function bearing(q,p){
   M.q=((q%4)+4)%4
   angle.textContent=(Math.round((4-M.q)*90)%360)+'°'
   M.cam=camera(M.height,M.q)
   ;[M.u,M.v]=M.cam.proj(...p)
-  tween=null;dirty=true
+  dirty=true
+ }
+ M.turn=(q=M.q+5/90)=>{
+  const p=M.world()
+  tween=turnTween=zoomTween=null
+  bearing(q,p)
  }
  M.turn(0)
  // Desktop rotation controls reuse the existing camera and preserve the map centre.
@@ -154,7 +162,12 @@ export function createMap(raw,config,ready,fail){
   held=null;wheelEnd=0;shifting=false;dirty=true
  }
  function rotateBy(degrees){
-  M.turn(M.q+degrees/90);M.onMove()
+  if(!config.motion){M.turn(M.q+degrees/90);M.onMove();return}
+  const prior=turnTween?.to??M.q
+  const from=M.q+Math.round((prior-M.q)/4)*4
+  tween=zoomTween=null
+  turnTween={from,to:prior+degrees/90,point:M.world(),start:performance.now(),duration:230}
+  dirty=true;M.onMove()
  }
  angle.onclick=()=>{stopSpin();M.onBeforeMove();M.turn(0);M.onMove()}
  for(const [delta,caption,symbol] of [[1,'Otočit mapu doleva','↶'],[-1,'Otočit mapu doprava','↷']]){
@@ -171,7 +184,7 @@ export function createMap(raw,config,ready,fail){
    function spin(now){
     if(held!==button)return
     if(now>last){
-     shifting=true;rotateBy(delta*Math.min(64,now-last)*.036);last=now
+     shifting=true;rotateBy(delta*5);last=now+120
     }
     repeat=requestAnimationFrame(spin)
    }
@@ -185,6 +198,7 @@ export function createMap(raw,config,ready,fail){
  window.addEventListener('blur',stopSpin)
  city.parentElement.append(rotation)
  M.fly=(x,y,z=M.z,up=0,animate=true)=>{
+  turnTween=zoomTween=null
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
   z=clamp(z,.22,22)
@@ -193,9 +207,22 @@ export function createMap(raw,config,ready,fail){
   dirty=true
  }
  M.zoom=(by,x=M.w/2,y=M.h/2)=>{
-  let old=M.z,z=clamp(old*by,.22,22)
-  M.u+=(x-M.w/2)*(1/old-1/z);M.v+=(y-M.h/2)*(1/old-1/z)
-  M.z=z;tween=null;clampCam();dirty=true
+  const old=M.z,z=clamp((zoomTween?.to??old)*by,.22,22)
+  const dx=x-M.w/2,dy=y-M.h/2
+  tween=turnTween=null
+  const pu=M.u+dx/old,pv=M.v+dy/old
+  if(config.motion&&Math.abs(z-old)>.001)zoomTween={from:old,to:z,pu,pv,dx,dy,start:performance.now(),duration:170}
+  else {zoomTween=null;M.z=z;M.u=pu-dx/z;M.v=pv-dy/z;clampCam()}
+  dirty=true
+ }
+ function moving(now=performance.now()){return !!(shifting||turnTween||zoomTween||tween||panTime&&now-panTime<180)}
+ function accepts(spec){return !sceneWaiting(spec,{...M,future:!!config.future})}
+ function useScene(res){
+  prev?.bitmap?.close?.();prev=res
+  prev.hitGrid=hitGrid(prev.hits)
+  dirty=true
+  if(!initDone){initDone=true;ready()}
+  M.renderMs=Math.round(res.ms);M.renderPixels=res.spec.w*res.spec.h
  }
  function done(res){
   if(res.error){console.error(res.error,res.trace);fallback();return}
@@ -203,30 +230,27 @@ export function createMap(raw,config,ready,fail){
   const {w,h,s,q,t,u,v}=res.spec
   if(res.spec.preview){
    previewCost=previewCost?previewCost*.7+res.ms*.3:res.ms
-   // A gesture frame has its own complete camera pose. Project moving objects
-   // through the same pose and keep the latest touch target for the next job.
-   if(shifting&&res.spec.future===!!config.future&&M.w===res.spec.width&&M.h===res.spec.height){
-    const target={u:M.u,v:M.v,z:M.z,q:M.q,cam:M.cam,view:M.view}
-    const k=res.spec.zoom/s
-    Object.assign(M,{u,v,q,z:res.spec.zoom,cam:camera(height,q)})
-    M.view={...res,k,x:(M.w-w*k)/2,y:(M.h-h*k)/2}
-    M.waiting=true
-    ctx.drawImage(res.bitmap,M.view.x*M.ratio,M.view.y*M.ratio,w*k*M.ratio,h*k*M.ratio)
-    M.effect(seconds,0,true,performance.now())
-    Object.assign(M,target)
+   if(res.spec.future===!!config.future&&M.w===res.spec.width&&M.h===res.spec.height){
+    if(accepts(res.spec)){useScene(res);return}
+    if(moving()){
+     // A rotating preview is drawn at its own complete pose and then discarded.
+     // Never combine a current camera's picking/depth with obsolete geometry.
+     const target={u:M.u,v:M.v,z:M.z,q:M.q,cam:M.cam,view:M.view}
+     const k=res.spec.zoom/s
+     Object.assign(M,{u,v,q,z:res.spec.zoom,cam:camera(height,q)})
+     M.view={...res,k,x:(M.w-w*k)/2,y:(M.h-h*k)/2}
+     M.waiting=true
+     ctx.drawImage(res.bitmap,M.view.x*M.ratio,M.view.y*M.ratio,w*k*M.ratio,h*k*M.ratio)
+     lastPaint=null;M.onDraw();M.effect(seconds,0,true,performance.now())
+     Object.assign(M,target)
+    }
    }
-   res.bitmap.close?.()
-   dirty=true
-   return
+   res.bitmap.close?.();dirty=true;return
   }
-  if(res.spec.future!==!!config.future||q!==M.q||t!==M.t||Math.abs(u-M.u)*s>w*.74||Math.abs(v-M.v)*s>h*.74){res.bitmap.close?.();dirty=true;return}
-  prev?.bitmap?.close?.()
-  prev=res
-  prev.hitGrid=hitGrid(prev.hits)
-  dirty=true
-  if(!initDone){initDone=true;ready()}
-  M.renderMs=Math.round(res.ms)
-  M.renderPixels=w*h
+  if(res.spec.future!==!!config.future||q!==M.q||t!==M.t||!accepts(res.spec)){
+   res.bitmap.close?.();dirty=true;return
+  }
+  useScene(res)
  }
  async function fallback(){
   if(backup){fail(new Error('Vykreslení se nezdařilo'));return}
@@ -252,51 +276,49 @@ export function createMap(raw,config,ready,fail){
    worker.postMessage({init:{city,sq,reg,local,forest,buildingAttributes:attributes}})
   }catch{fallback()}
  }else fallback()
+ let lastPose=null
  function redraw(now){
-  const {u,v,w,h,z,t,q,ratio}=M
-  const S=prev?.spec
-  const future=!!config.future
-  const clockMinute=Math.floor(Date.now()/60000)
-  const activityMode=config.time
-  let need=!S||q!==S.q||t!==S.t||future!==S.future||clockMinute!==S.clockMinute||activityMode!==S.activityMode
-  // Retain the last complete view while a distant jump or rotation is rendering.
-  M.waiting=sceneWaiting(S,{u,v,w,h,z,q,future})
-  if(shifting&&S){
-   // At most one frame in flight. Drop superseded requests, never warp a
-   // baked view: walls remain vertical even at intermediate bearings.
-   M.waiting=true
-   if(!building&&!backup?.loading){
-    const scale=ratio*Math.min(.87,940/Math.max(w,h))*clamp(Math.sqrt(65/Math.max(65,previewCost)),.68,1)
-    const spec={preview:true,width:w,height:h,zoom:z,w:Math.ceil(w*scale)+2,h:Math.ceil(h*scale)+2,s:z*scale,t,u,v,q,future,clockMinute,activityMode}
-    if(!lastPreview||['q','u','v','s','w','h','t','future','clockMinute','activityMode'].some(k=>lastPreview[k]!==spec[k])){
-     lastPreview=spec;building=true
-     if(worker)worker.postMessage(spec)
-     else try{backup(spec)}catch(e){fail(e)}
-    }
-   }
-   return
-  }
-  lastPreview=null
-  if(M.waiting)need=true
-  if(S&&!M.waiting){
+  const {u,v,w,h,z,t,q,ratio}=M,S=prev?.spec
+  const future=!!config.future,clockMinute=Math.floor(Date.now()/60000),activityMode=config.time
+  const active=moving(now)
+  const view={u,v,w,h,z,t,q,ratio,future,clockMinute,activityMode}
+  const waiting=sceneWaiting(S,view)
+  M.waiting=waiting
+  let painted=false,need=waiting||!S||t!==S.t||clockMinute!==S.clockMinute||activityMode!==S.activityMode
+  // The canvas retains its last fully covered scene until another one is ready.
+  // Panning a partial bitmap over a gray fill was the visible gray-frame bug.
+  if(S&&!waiting){
    const k=z/S.s
-   need||=Math.abs(u-S.u)*z>(k*S.w-w)*.29||Math.abs(v-S.v)*z>(k*S.h-h)*.29||Math.abs(S.s/(ratio*z)-1)>.14
+   need||=Math.abs(u-S.u)*z>(k*S.w-w)*.24||Math.abs(v-S.v)*z>(k*S.h-h)*.24||(!active&&(S.preview||Math.abs(S.s/(ratio*z)-1)>.14))
    const x=(S.u-u)*z+w/2-S.w*k/2,y=(S.v-v)*z+h/2-S.h*k/2
    M.view={...prev,x,y,k}
-   if(x>0||y>0||x+S.w*k<w||y+S.h*k<h){ctx.fillStyle=t>.74?'#788bb4':'#c6d5f1';ctx.fillRect(0,0,city.width,city.height)}
-   ctx.drawImage(prev.bitmap,Math.round(x*ratio),Math.round(y*ratio),Math.round(S.w*k*ratio),Math.round(S.h*k*ratio))
-   M.onDraw()
-   if(!tween&&!need&&M.arrived){const show=M.arrived;M.arrived=null;show()}
+   const current=[prev,x,y,k,w,h,ratio]
+   painted=!lastPaint||current.some((v,i)=>v!==lastPaint[i])
+   if(painted){
+    const l=Math.floor(x*ratio),top=Math.floor(y*ratio)
+    ctx.drawImage(prev.bitmap,l,top,Math.ceil((x+S.w*k)*ratio)-l,Math.ceil((y+S.h*k)*ratio)-top)
+    lastPaint=current
+   }
+   if(painted||overlayDirty)M.onDraw()
+   if(!tween&&!turnTween&&!zoomTween&&!need&&M.arrived){const show=M.arrived;M.arrived=null;show()}
   }
-  if(need&&!shifting&&!building&&!backup?.loading&&(!tween||!prev)&&(!prev||now-panTime>54||Math.abs(u-S.u)*z>w*.22||Math.abs(v-S.v)*z>h*.22)){
-   building=true
-   const spec={w:Math.round(w*ratio*1.41),h:Math.round(h*ratio*1.49),s:ratio*z,t,u,v,q,future,clockMinute,activityMode}
-   if(worker)worker.postMessage(spec)
-   else try{backup(spec)}catch(e){fail(e)}
-   setTimeout(()=>{if(building&&!shifting)busy.style.display='block'},190)
-  }else if(need&&!building&&!shifting)dirty=true
+  if(need&&!building&&!backup?.loading){
+   const preview=!!S&&active
+   const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120?[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
+   const spec=sceneRequest(view,preview,previewCost,velocity)
+   const equivalent=lastRequest&&['q','u','v','s','w','h','t','preview','future','clockMinute','activityMode'].every(k=>lastRequest[k]===spec[k])
+   if(!equivalent||!S||waiting){
+    lastRequest=spec;building=true
+    if(worker)worker.postMessage(spec)
+    else try{backup(spec)}catch(e){fail(e)}
+    setTimeout(()=>{if(building&&!moving())busy.style.display='block'},190)
+   }else if(active)dirty=true
+  }else if(active||need&&!building)dirty=true
+  // Keep the latest target, not a queue of intermediate camera requests.
+  lastPose={u,v,q,now}
+  return painted
  }
- let seconds=0,lastDraw=0,lastPreview=null,clockMinuteSeen=Math.floor(Date.now()/60000)
+ let seconds=0,lastDraw=0,lastRequest=null,clockMinuteSeen=Math.floor(Date.now()/60000)
  let effectCost=0,drawInterval=1000/60,frameSpacing=0,previewCost=0
  M.performanceStats=()=>({renderMs:M.renderMs??null,renderPixels:M.renderPixels??null,animationMs:Math.round(effectCost*10)/10,fps:config.motion&&frameSpacing>0?Math.round(1000/frameSpacing):null,targetFps:Math.round(1000/drawInterval),...M.animationStats})
  document.addEventListener('visibilitychange',()=>{lastDraw=0;frameSpacing=0;dirty=true})
@@ -306,14 +328,26 @@ export function createMap(raw,config,ready,fail){
   const minute=Math.floor(Date.now()/60000)
   if(minute!==clockMinuteSeen){clockMinuteSeen=minute;dirty=true}
   if(tween){
-   const f=Math.min(1,(now-tween.start)/tween.duration),m=1-(1-f)**3
+   const {f,m}=easedPhase(now,tween.start,tween.duration)
    M.u=tween.from[0]*(1-m)+tween.u*m;M.v=tween.from[1]*(1-m)+tween.v*m;M.z=tween.from[2]*(1-m)+tween.z*m
    if(f===1)tween=null
    dirty=true
   }
-  let changed=dirty
-  if(changed){dirty=false;redraw(now)}
+  if(turnTween){
+   const {f,m}=easedPhase(now,turnTween.start,turnTween.duration)
+   bearing(turnTween.from+(turnTween.to-turnTween.from)*m,turnTween.point)
+   if(f===1){turnTween=null;dirty=true}
+  }
+  if(zoomTween){
+   const {f,m}=easedPhase(now,zoomTween.start,zoomTween.duration),{from,to,pu,pv,dx,dy}=zoomTween
+   M.z=from+(to-from)*m;M.u=pu-dx/M.z;M.v=pv-dy/M.z
+   clampCam();dirty=true
+   if(f===1)zoomTween=null
+  }
+  let changed=overlayDirty
+  if(dirty){dirty=false;changed=redraw(now)||changed}
   if(!M.waiting&&M.view&&(changed||config.motion&&animationDue(now-lastDraw,drawInterval))){
+   overlayDirty=false
    const gap=lastDraw?now-lastDraw:0
    if(gap>0&&gap<250)frameSpacing=frameSpacing?frameSpacing*.9+gap*.1:gap
    const dt=config.motion?Math.min(.12,gap/1000):0;lastDraw=now
@@ -336,7 +370,7 @@ export function createMap(raw,config,ready,fail){
  for(const k of ['gesturestart','gesturechange'])city.addEventListener(k,e=>e.preventDefault(),{passive:false})
  city.onpointerdown=e=>{
   if(e.button!==0)return
-  M.onBeforeMove();tween=null;city.setPointerCapture(e.pointerId)
+  M.onBeforeMove();tween=turnTween=zoomTween=null;city.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,[e.clientX,e.clientY]);drag=gesture();act=pointers.size===1?[...drag]:null
   if(pointers.size===2){
    anchor={point:M.world(drag[0],drag[1]),angle:drag[3],q:M.q,z:M.z,span:drag[2]}
@@ -384,6 +418,6 @@ export function createMap(raw,config,ready,fail){
   }
   e.preventDefault();M.onBeforeMove();M.zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?.06:.0022),-.55,.55)),e.clientX,e.clientY);panTime=performance.now()
  },{passive:false})
- M.move=(dx,dy)=>{tween=null;M.u+=dx/M.z;M.v+=dy/M.z;clampCam();M.onMove();dirty=true}
+ M.move=(dx,dy)=>{tween=turnTween=zoomTween=null;panTime=performance.now();M.u+=dx/M.z;M.v+=dy/M.z;clampCam();M.onMove();dirty=true}
  return M
 }

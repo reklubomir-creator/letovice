@@ -22,7 +22,7 @@ test('Import dne 16 odpovídá jedinému adresnímu bodu uvnitř správného dom
  const {house,photo,hint}=days.get(16)
  assert.equal(house.name,'Družstevní 865/8')
  assert.equal(house.sub,'Letovice')
- assert.deepEqual([house.x,house.y],[795.3,161.1])
+ assert.deepEqual([house.x,house.y],[766.3,165.5])
  const building=city.buildings.find(b=>b.id===282549742)
  assert.ok(pointIn([house.x,house.y],building.rings[0]))
  for(const filename of [photo,hint]){

@@ -34,11 +34,29 @@ export function animationInterval(cost,current){
  return current
 }
 
-// A baked scene and its dynamic sprites must use the same camera pose.
+// A baked scene is useful only when it covers the *entire* target viewport.
 export function sceneWaiting(spec,view){
  if(!spec)return true
  const {u,v,w,h,z,q,future}=view
- return spec.q!==q||spec.future!==future||Math.abs(spec.u-u)*z>w*.76||Math.abs(spec.v-v)*z>h*.76||z/spec.s*spec.w<w*.61||z/spec.s*spec.h<h*.61
+ const scale=z/spec.s
+ return spec.q!==q||spec.future!==future||
+  Math.abs(spec.u-u)*z+w/2>spec.w*scale/2||
+  Math.abs(spec.v-v)*z+h/2>spec.h*scale/2
+}
+// Keep preview frames small. Overscan covers the predicted pan without
+// allocating another full-resolution image, depth buffer and pick grid.
+export function sceneRequest(view,preview,previewCost=0,pan=[0,0]){
+ const {w,h,z,ratio}=view
+ const scale=preview?ratio*Math.min(.66,780/Math.max(w,h))*Math.max(.55,Math.min(1,Math.sqrt(100/Math.max(100,previewCost)))):ratio
+ const xMargin=preview?1.38:1.41,yMargin=preview?1.42:1.49
+ const width=Math.ceil(w*scale*xMargin),height=Math.ceil(h*scale*yMargin)
+ const bound=(n,m)=>Math.max(-m,Math.min(m,n))
+ return {...view,preview,width:w,height:h,zoom:z,w:width,h:height,s:z*scale,
+  u:view.u+bound(pan[0],(xMargin-1)*w/(4*z)),v:view.v+bound(pan[1],(yMargin-1)*h/(4*z))}
+}
+export function easedPhase(now,start,duration){
+ const f=Math.max(0,Math.min(1,(now-start)/duration))
+ return {f,m:1-(1-f)**3}
 }
 // Bound simulation work after an expensive render or a browser pause.
 // Never compensate by moving through obstacles in one oversized step.

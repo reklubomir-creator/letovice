@@ -1,3 +1,9 @@
+# 1.9.3
+
+- Ruční korekce přesných adresních bodů Družstevní 865/4 a 865/8 podle majitele, 865/6 beze změny; vyhledávání, detail budovy a adventní okénko 16 využívají nový bod.
+- Kamera: interpolace kroků otáčení po 5° a zoomu, průběžné úsporné náhledy s rezervou, poslední úplný snímek namísto šedých výplní a méně nadbytečného překreslování.
+- Vozidla mimo obraz se nadále simulují, nekreslí se; živé informace o spojích zachovány. Měření a omezení viz docs/PERFORMANCE-1.9.3.md.
+
 # 1.9.2
 
 - Adventní kalendář: vlastní pixelová ikonka přímo na mapě, mřížka 6 × 4, testovací heslo do 24. 12. 2026 a následné veřejné odemčení v časovém pásmu Europe/Prague.
