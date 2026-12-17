@@ -650,6 +650,7 @@ function facade(a,b,f){
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
   for(let k=0;k<levels;k++){
+   if(k===0&&b.id===113988631&&f.j===pharmacyFrontEdge(b.id))continue
    if(k===0&&(gateX!=null&&Math.abs(X-gateX)<gateW*.5+s*.9||f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.9)*s||f.mappedDoors?.some(d=>Math.abs(X-L*d.t)<1.2*s)))continue
    let isDoor=j===door&&k===0,isArch=church||(!k&&['arcade','arts'].includes(kind))
    let wid=Math.min(pitch*.71,(heavy?2.36:isDoor?1.74:kind==='church'?1.25:church?1.95:kind==='bartova'&&k===0?2.1:1.38)*s)
@@ -688,7 +689,7 @@ function facade(a,b,f){
    }
   }
  }
- for(const d of f.mappedDoors||[]){
+ for(const d of (b.id===113988631&&f.j===pharmacyFrontEdge(b.id)?[]:f.mappedDoors||[])){
   const X=L*d.t,W=Math.min(1.35*s,X*1.6,(L-X)*1.6),D=Math.min(2.15*s*UP,h*.8)
   box(X-W*.58,d.y-D-.1*s,W*1.16,D+.1*s,trim)
   box(X-W/2,d.y-D,W,D,P.bark)
@@ -740,6 +741,22 @@ function facade(a,b,f){
   for(const x of [.805,.895])box(L*x-L*.035,-h*.36,L*.07,h*.08,glass)
   poly([[L*.66,-h*.76],[L*.70,-h*.76],[L*.70,-h*.67],[L*.68,-h*.63],[L*.66,-h*.67]],'#7295a8','#a98c53',.12*s)
   if(s>=2){c.fillStyle='#41372e';c.textAlign='center';c.font='bold '+Math.max(3,.64*s)+'px serif';c.fillText('LÉKÁRNA',L*.23,-h*.48,L*.40);c.font=Math.max(3,.43*s)+'px serif';c.fillText('MILOSRDNÝCH BRATŘÍ',L*.64,-h*.48,L*.45)}
+ }
+ // River-facing side: user photo 2023-05-29, edge 4 inferred from footprint.
+ if(b.id===113988508&&f.j===4){
+  const cream=mix('#e5dfc2',P.shadow,.12+.18*a.t),wood='#50392e'
+  box(0,-h,L,h,cream)
+  box(0,-.55*s,L,.55*s,mix(shaded,P.stone,.58))
+  for(const x of [.28,.76]){
+   const X=L*x,W=L*.14,D=h*.27,Y=-h*.84
+   box(X-W/2-.10*s,Y-.10*s,W+.20*s,D+.20*s,trim)
+   box(X-W/2,Y,W,D,wood)
+   box(X-W/2+.09*s,Y+.09*s,W-.18*s,D-.18*s,'#52636d')
+   box(X-.045*s,Y,.09*s,D,wood);box(X-W/2,Y+D*.48,W,.09*s,wood)
+   box(X-W/2-.10*s,-h*.35,W+.20*s,h*.29,trim)
+   box(X-W/2,-h*.35+.10*s,W,h*.29-.20*s,mix(cream,P.shadow,.10))
+  }
+  if(s>=2){c.fillStyle='#41372e';c.textAlign='center';c.font='bold '+Math.max(3,.72*s)+'px serif';c.fillText('LÉKÁRNA',L*.43,-h*.46,L*.70);c.font=Math.max(3,.40*s)+'px serif';c.fillText('MILOSRDNÝCH BRATŘÍ',L*.43,-h*.37,L*.76)}
  }
  if(kind==='church'&&s>1.15&&len>5){
   for(let j=0;j<=columns;j++){const X=s*.34+j*pitch;poly([[X-.42*s,0],[X+.42*s,0],[X+.32*s,-h*.67],[X,-h*.75],[X-.32*s,-h*.67]],mix('#b99a69',shaded,.3),P.ink,.14*s);line([[X-.42*s,-h*.66],[X,-h*.75],[X+.42*s,-h*.66]],P.snow,.23*s)}
