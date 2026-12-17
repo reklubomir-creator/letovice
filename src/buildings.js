@@ -1047,18 +1047,18 @@ function civicGable(a,b){
  if(s<=.78)return null
  const f=civicGableFrame(b,s)
  if(!f)return null
- const shape=[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]
+ const shape=b.kind==='arts'?[[-2.2,0],[-2.2,-1.1],[-1.8,-2.1],[-1,-2.7],[0,-2.9],[1,-2.7],[1.8,-2.1],[2.2,-1.1],[2.2,0]]:[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]
  const zh=(b.base-329)*RELIEF*s+b.H*s*UP
  const vs=shape.map(([u,v])=>[f.x+u*s*f.dx,f.y+u*s*f.dy+v*s,zh-v*s])
  const key=zbuf?.face(b.id,vs)
  return ()=>a.paint(key,()=>{
   c.save();c.transform(f.dx,f.dy,0,1,f.x,f.y)
   poly(shape.map(([u,v])=>[u*s,v*s]),b.color,P.ink,.23*s)
-  line([[-4.8*s,-1.2*s],[0,-3.15*s],[4.8*s,-1.2*s]],P.bright,.43*s)
+  line(shape.slice(1,-1).map(([u,v])=>[u*s,v*s]),P.bright,.43*s)
   if(b.kind==='town'){
    box(-.5*s,-2.36*s,s,s,'#d7a540')
    c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
-  }else clock(a,0,-1.4*s,1.2*s)
+  }else {a.ellipse(0,-1.35*s,.48*s,.55*s,P.ink);box(-.12*s,-1.60*s,.24*s,.45*s,P.bright)}
   c.restore()
  })
 }
