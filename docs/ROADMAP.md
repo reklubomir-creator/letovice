@@ -70,3 +70,6 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 
 - 17.12.2026: uživatel schválil pokračování po adventní etapě. Dočasné omezení pouze na advent je ukončeno; pokračovat plynulostí (1.9.3), poté dalšími etapami ROADMAP, úsporně a s průběžnými checkpointy před vyčerpáním limitu. Adventní funkce zachovat.
+
+## Ruční korekce Družstevní – přednostně v nejbližším nasazení
+Podle majitele je pořadí vchodů paneláku obrácené: na současné poloze čísla 4 má být 8, prostřední 6 zůstává, na současné poloze 8 má být 4. Ověřit konkrétní adresní body a budovu, opravit lokální mapovou konfiguraci (nikoli globálně číslování). Zachovat správné úplné adresy a provázat vyhledávání, popisky, detail a adventní okénko 16 (Družstevní 865/8) s opravenou polohou. Ověřit všechny orientace mapy a přidat regresní test. Nezaměňovat skutečné identifikátory adres, pouze opravit jejich nesprávné prostorové přiřazení.
