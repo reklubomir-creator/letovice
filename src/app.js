@@ -754,6 +754,7 @@ function bind(M){
  }
  function fullLabel(){
   const active=!!(document.fullscreenElement||document.webkitFullscreenElement||$('world').classList.contains('clean'))
+  $('world').classList.toggle('tablet-fullscreen',active)
   const label=active?'Ukončit celou obrazovku':'Celá obrazovka'
   $('full').title=label;$('full').setAttribute('aria-label',label)
  }
