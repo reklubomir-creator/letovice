@@ -10,3 +10,5 @@
 - Adventní okna: pouze hromadný import dodaného ZIP podle ROADMAP. Nevytvářet veřejný sběrný formulář, Firebase ani administraci; neplánovat na ně práci. Do dodání ZIP pokračovat v prioritách NEXT.
 
 - Výjimka z pořadí technických priorit: nejbližší nasazení nejprve adventní rozhraní dle NEXT a ROADMAP, bez čekání na ZIP; ihned potom plynulost. Před publikací skutečných podkladů respektovat souhlas a omezení klientského hesla.
+
+- Aktualizované adventní UI: ikonka přímo na mapě, žádný přepínač v nastavení; heslo pouze při otevření před 24.12.2026.
