@@ -485,7 +485,7 @@ export function drawGates(M,z,state,now,queue,number=z.number){
   const g=gateGeometry(z,sign,state.arm),base=screen(g.base)
   if(M.obscured?.(...base))continue
   const h=screen(g.hinge),tip=screen(g.tip),sig=screen(g.signal)
-  const [nx,ny]=approachNormal(g.angle,sign),frontVisible=faceView(M.cam,nx,ny)>0
+  const [nx,ny]=approachNormal(g.angle,z.signalOwner!==undefined&&z.intersectingRoadId===147025594?-sign:sign),frontVisible=faceView(M.cam,nx,ny)>0
   queue(g.base,()=>{stroke(base,h,'#52434e',.38);stroke(base,h,'#d7d0c6',.23)})
   const p=f=>[h[0]+(tip[0]-h[0])*f,h[1]+(tip[1]-h[1])*f]
   const ground=f=>[g.hinge[0]+(g.tip[0]-g.hinge[0])*f,g.hinge[1]+(g.tip[1]-g.hinge[1])*f]
