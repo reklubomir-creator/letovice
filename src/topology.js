@@ -284,24 +284,26 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
     }
     // Keep surveyed posts fixed; select the closest arm heading that clears
     // the rendered rail corridor. Sample the whole closed arm, not only its tip.
-    const arm=offset+(full?road.width/2:0)
-    const rails=[...railFind(base,arm+5)]
+    const span=offset+(full?road.width/2:0)
+    const rails=[...railFind(base,span/Math.cos(Math.PI/4)+5)]
     const clearance=p=>rails.every(e=>nearest(p,e).d>=Math.max(1.9,e.l.w/2+.25))
-    const safeLength=a=>{
-     for(let d=.1;d<=arm+.1;d+=.1){
-      const t=Math.min(d,arm),p=[base[0]-sign*Math.sin(a)*t,base[1]+sign*Math.cos(a)*t]
+    // A diagonal arm needs extra length to span the same road width.
+    const safeLength=(a,arm)=>{
+     const samples=Math.max(1,Math.ceil(arm/.1))
+     for(let i=0;i<=samples;i++){
+      const t=i/samples*arm,p=[base[0]-sign*Math.sin(a)*t,base[1]+sign*Math.cos(a)*t]
       if(!clearance(p))return Math.max(0,t-.15)
      }
      return arm
     }
-    let heading=angle,length=safeLength(angle)
-    if(length<arm){
-     for(let deg=5;deg<=45;deg+=5){
-      for(const side of [-1,1]){
-       const candidate=angle+side*deg*Math.PI/180,n=safeLength(candidate)
-       if(n>length){heading=candidate;length=n}
+    let heading=angle,arm=span,length=safeLength(angle,span),covered=length
+    for(let deg=5;deg<=45&&covered<span-1e-8;deg+=5){
+     const turn=deg*Math.PI/180,across=Math.cos(turn),target=span/across
+     for(const side of [-1,1]){
+      const candidate=angle+side*turn,safe=safeLength(candidate,target)
+      if(safe*across>covered+1e-8){
+       heading=candidate;arm=target;length=safe;covered=safe*across
       }
-      if(length>=arm)break
      }
     }
     z.approaches[sign]={u,center:base,angle,v:0,roadWidth:road.width,roadCenter:sign*offset,arm,fixedSignal:signal,armAngle:heading,safeArm:length}

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {crossingState,crossingStates,crossingLights,crossingTrackRange,crossingTrainWindow} from '../src/crossing.js'
-import {crossingGateSigns,gateGeometry,prepareCity,transportDetails} from '../src/topology.js'
-import {camera,geo,cityData,distancePath} from '../src/geo.js'
-import {alignment} from '../src/rail.js'
+import {crossingGateSigns,gateGeometry,prepareCity,segmentCross,transportDetails} from '../src/topology.js'
+import {camera,clamp,geo,cityData,distancePath,pointIn} from '../src/geo.js'
+import {alignment,coach} from '../src/rail.js'
 import {routeGates,advanceRoad} from '../src/road-traffic.js'
 import {drawGates} from '../src/traffic.js'
 import {readFileSync} from 'node:fs'
@@ -85,10 +85,38 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  assert.deepEqual(gate.signalBase,gate.base.slice(0,2))
  assert.deepEqual(west.base.slice(0,2),geo([16.5850317,49.5143142]))
  assert.deepEqual(west.signalBase,west.base.slice(0,2))
+ const arms=[main,fork].flatMap(z=>crossingGateSigns(z).map(sign=>{
+  const approach=z.approaches[sign],g=gateGeometry(z,sign,1),[x,y]=g.base
+  const dx=g.tip[0]-x,dy=g.tip[1]-y
+  const span=sign*(-dx*Math.sin(approach.angle)+dy*Math.cos(approach.angle))
+  assert.ok(span>=Math.abs(approach.roadCenter)+approach.roadWidth/2-1e-8,'Closed arm spans the road')
+  return [g.base.slice(0,2),g.tip.slice(0,2)]
+ }))
+ const distanceToSegment=(p,a,b)=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1]
+  const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+  return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+ }
  for(const raw of data.tracks){
   const track=alignment(raw,()=>329)
   const ranges=[main,fork].map(z=>crossingTrackRange(z,track))
   assert.ok(ranges.every(Boolean))
+  for(const [a,b] of arms)for(let k=1;k<track.pts.length;k++){
+   const p=track.pts[k-1],q=track.pts[k]
+   if(Math.hypot(p[0]-a[0],p[1]-a[1])>25)continue
+   assert.ok(!segmentCross(a,b,p,q))
+   const gap=Math.min(distanceToSegment(a,p,q),distanceToSegment(b,p,q),distanceToSegment(p,a,b),distanceToSegment(q,a,b))
+   assert.ok(gap>=1.9,'Closed arm clears the fitted alignment')
+  }
+  const from=Math.min(...ranges.map(r=>r[0]))-45,to=Math.max(...ranges.map(r=>r[1]))+45
+  for(let at=from;at<=to;at+=.5){
+   const carriage=coach(track,at)
+   const body=[[-8.7,-1.54],[8.7,-1.54],[8.7,1.54],[-8.7,1.54]].map(p=>carriage.point(...p).slice(0,2))
+   for(const [a,b] of arms){
+    assert.ok(!pointIn(a,body)&&!pointIn(b,body))
+    assert.ok(!body.some((p,k)=>segmentCross(a,b,p,body[(k+1)%body.length])))
+   }
+  }
   const windows=crossings.map(()=>[])
   for(const [i,k] of [owner,branch].entries())windows[k].push(crossingTrainWindow(ranges[i],5,t=>t*10,0,100))
   const start=Math.min(windows[owner][0][0],windows[branch][0][0])
