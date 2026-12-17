@@ -175,3 +175,7 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 ## 1.9.9 – P6812 Sasina
 
 - Kódový commit 9ec452bc4aa4ca14ef42749f95b63c4e312ab6b7. 274/274 testů, build, otevřené a zavřené závory ve 4 natočeních místně, Actions #410 úspěšné, živé Pages 1.9.9 ověřeny v Chrome, šest souborů shodných s buildem. OSM way 147025594 má při modelování dvě křížení ve vzdálenosti 6,8 m. Čtvrtá sestava vznikla druhým výpočtem západního příjezdu. Společný stav používá oba průjezdy vlaků a na průjezdné silniční trase první místo k zastavení. Počet ramen vychází z [issue #2](https://github.com/reklubomir-creator/letovice/issues/2) a [ZTP SŽ z roku 2023](https://smlouvy.gov.cz/smlouva/soubor/30540527/2149_2023_ZTP.pdf). Rozsah jižní závory podle [záběru z roku 2020](https://www.youtube.com/watch?v=hWhwr0epR3o) a šířky mapové vozovky. Přesné polohy, délky a současná zařízení bez místního měření nejsou potvrzené. Ruční přejímka čeká.
+
+## 1.9.9.8 – západní závora P6812
+
+- Kódový commit 434d63180cfaf7098d9086a9266f791a9bdc53f5. 274/274 testů, build, místní otevřený a zavřený stav ve čtyřech natočeních, Actions #446 úspěšné, živé Pages 1.9.9.8 ověřeny v Chrome, čtyři soubory shodné s buildem. Verze 1.9.9.7 (Actions #445) ponechávala po natočení západního ramene v mapě 0,42 m k protější hraně vozovky. 1.9.9.8 odvozuje délku od příčného průmětu ramene. Všechny tři závory v testu překryly šířku modelované vozovky a splnily odstup od vyhlazené geometrie kolejí i obrysu vozů. Vzhled čeká na uživatelskou přejímku.
