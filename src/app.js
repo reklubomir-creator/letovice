@@ -201,6 +201,16 @@ function bind(M){
   }
  }
  const days=calendar(windows,index.addrs)
+ let adventUnlocked=false
+ function adventPublic(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>='2026-12-24'}
+ function openAdvent(){
+  if(adventPublic()||adventUnlocked){showCalendar();return}
+  open('advent','Adventní okna','Testovací přístup do 24. prosince')
+  const form=element('form',panel),input=element('input',form),status=element('p',form)
+  input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true
+  const submit=element('button',form,'Otevřít kalendář','row');submit.type='submit'
+  form.onsubmit=e=>{e.preventDefault();if(input.value==='2026'||adventPublic()){adventUnlocked=true;showCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
+ }
  function showCalendar(){
   open('advent','Adventní okna','Prosinec v Letovicích')
   const grid=element('div',panel,null,'days')
@@ -215,14 +225,15 @@ function bind(M){
     const img=element('img',panel,null,'window-photo')
     img.alt=alt;img.onerror=()=>{if(img.isConnected){img.remove();para('Fotografii se nepodařilo načíst.')}}
     img.src='./okna/'+photo
+    if(item.hint){const hint=element('img',panel,null,'window-photo');hint.alt='Původní nápověda';hint.src='./okna/'+item.hint}
     action('Zpět na kalendář',backPanel)
     M.update()
    })
   }
  }
- if(days.size){
-  const b=element('button',document.getElementById('shortcuts'),'Adventní okna')
-  b.onclick=showCalendar
+ {
+  const b=element('button',document.getElementById('shortcuts'),'🪟 Adventní okna')
+  b.title='Adventní okénka';b.setAttribute('aria-label','Adventní okénka');b.onclick=openAdvent
  }
  function timing(parent,v){
   const r=delayReport(v)
@@ -404,7 +415,7 @@ function bind(M){
   choice('theme','Vzhled aplikace',[['system','Podle zařízení'],['light','Světlý'],['dark','Tmavý']])
   small('Vzhled ovládání je nezávislý na denní době města.')
   element('h3',panel,'Další nastavení')
-  if(days.size)element('button',panel,'Adventní okna','row').onclick=()=>navigate(showCalendar)
+
   element('button',panel,'Vlaky a autobusy','row').onclick=()=>navigate(connections)
   element('button',panel,'Letovice budoucnosti · projekty','row').onclick=()=>navigate(futureList)
   if(config.future)element('button',panel,'Přepnout na současnost 2026','row').onclick=()=>setFuture(false)
