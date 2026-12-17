@@ -1,3 +1,7 @@
+# 1.9.1
+
+- Sedm simulovaných svozových vozů parkuje ve sběrném dvoře mimo směnu, v pracovních dnech 05:30–14:30 vyjíždí na mapované komunikace. Oranžové majáky při jízdě; dne 17. 12. 2026 do 05:30 také jeden odstavený vůz pro kontrolu.
+
 # 1.9.0
 
 - Masarykovo náměstí má georeferencovaný výřez, výškový kontrolní bod a evidenci porovnání ortofota a ZPS. Údaje a otevřené otázky jsou v docs/GEOMETRY.md.

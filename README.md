@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.9.0
+Verze 1.9.1
 
 Mapa pracuje v prohlížeči. Aplikace načítá soubory z vlastního webu, nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 

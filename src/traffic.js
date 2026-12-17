@@ -195,9 +195,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     const truck=r()<(group===2?.18:.09)
     const speed=(group===2?13.4:10.1)*(.87+.16*r()),color=Math.floor(r()*600)
     const municipal=truck&&!calendar.holiday&&!calendar.weekend&&h>=7&&h<15&&color%13===1
-     const refuseShift=truck&&!calendar.holiday&&!calendar.weekend&&start-(d-day)*86400>=19800&&start-(d-day)*86400<50400&&color%13===1&&color%3===2
-    const kind=truck&&group===2&&color%3===0?'semi':refuseShift?'refuse':municipal&&color%3!==2?['hook','container'][color%3]:undefined
-    cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind,active:kind==='refuse'})
+    const kind=truck&&group===2&&color%3===0?'semi':municipal&&color%3!==2?['hook','container'][color%3]:undefined
+    cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind})
    }
   }
   if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
@@ -352,8 +351,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
   }
   for(const v of police){
-   const l=v.path,speed=l.len/v.period
-   enqueue(v.tripId,v.tripId,l,t=>Math.min(l.len,Math.max(0,t*speed)),v.age,2.13,Math.max(speed,1),d=>vehicle(M,l,d,1,1,false,false,false,null,false,{...v.extra,now,speed}))
+   const l=v.path,speed=l.len/v.period,heavy=v.extra.kind==='refuse'
+   enqueue(v.tripId,v.tripId,l,t=>Math.min(l.len,Math.max(0,t*speed)),v.age,heavy?4.05:2.13,Math.max(speed,1),d=>vehicle(M,l,d,1, heavy?v.id:1,false,false,false,null,heavy,{...v.extra,now,speed}))
   }
   for(const run of live){
    run.t=Math.floor(run.t)+now%1000/1000

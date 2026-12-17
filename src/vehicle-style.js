@@ -54,7 +54,7 @@ export function specialLoad(kind,g,f=0){
    line3([.84,0,2.8+tilt],[.22,0,2.8+tilt],'#484f55',.22)
   }
  }else return false
- block(2.18,2.53,.71,H*.87,H*.87+.24,'#ef971b')
+ if(kind!=='refuse')block(2.18,2.53,.71,H*.87,H*.87+.24,'#ef971b')
  return true
 }
 // Distinguish illustrative compositions only. GTFS does not supply a unit number.

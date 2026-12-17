@@ -40,7 +40,7 @@ function rounded(points){
  return [...out,points.at(-1)]
 }
 export const yardPath=distancePath(rounded(pts).map(p=>yardPoint(...p)))
-export const visitKinds=['refuse','van','trailer','hook','container']
+export const visitKinds=['van','trailer','hook','container']
 export function yardTrip(time){
  const speed=3.25,dwell=13,stop=yardPath.d[120]+17,period=yardPath.len/speed+dwell+8
  const n=Math.floor(time/period),t=time-n*period,park=t-stop/speed

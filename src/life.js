@@ -1,3 +1,4 @@
+import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
 import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile} from './vehicle-style.js'
@@ -358,6 +359,15 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.83,H*.43],[L,W*.83,H*.43],[L,W*.83,H*.68],[L,-W*.83,H*.68]],'#354b61',dark)
   if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.64,.77],[L,W*.64,.77],[L,W*.64,1.26],[L,-W*.64,1.26]],'#30363b')
   for(const side of [-1,1]){line3([-L+.25,side*W,.98],[split-.45,side*W,.98],'#8b9297');if(z>2)line3([L-.4,side*W,H*.58],[L-.4,side*W*1.19,H*.58],dark,.12)}
+  if(kind==='refuse'&&2.18>=lo&&2.53<=hi){
+   const on=refuseBeacon(extra.active,extra.now??Date.now(),i)
+   const base=H*.87,top=base+.24
+   block(2.18,2.53,.71,base,top,on?'#ffbf35':'#985310')
+   if(on){
+    block(2.22,2.49,.62,top-.10,top+.035,'#ffe27c')
+    if(z>1)haze(c,...p(2.35,0,top),Math.max(2,z*.55),'#ffb32a88')
+   }
+  }
   if(semi){block(split-.25,split+.05,W*.52,.55,1.08,'#353a40');for(let u=-L+.7;u<split-.65;u+=1.2)if(z>2)for(const side of [-1,1])line3([u,side*W,1.03],[u,side*W,H-.12],'#a2a7aa',.045)}
  }else if(ambulance||fire){
   body(.43,H*.6,L,W,hue,hue)
@@ -531,6 +541,7 @@ export function animate(M){
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
  const policeFleet=policeFleetLayout(data,parked,clearance),beetle=beetleLayout(data,parked,policeFleet.reserved)
+ const refuseFleet=refuseFleetLayout(data)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
   [[-49,1],[-38,3],[-25,3],[-17,4]], [[-29,-13],[-20,-12],[-4,-9],[16,-6]], [[-23,-9],[-23,13]],
@@ -632,6 +643,12 @@ export function animate(M){
   }
   const police=policeFleetFrame(policeFleet),movingPolice=[]
   if(s>.65){
+   for(const v of refuseFleetFrame(refuseFleet)){
+    const extra={kind:'refuse',active:v.active,parked:!v.moving,now:Date.now()}
+    if(v.moving&&traffic){movingPolice.push({...v,extra});continue}
+    const p=along(v.path,v.at).slice(0,2)
+    if(inside(p,walkBounds))parkedDraws.push({p,r:4.3,draw:()=>vehicle(M,v.path,v.at,1,v.id,false,false,false,null,true,extra)})
+   }
    const festive=beetleFrame(beetle)
    const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
    if(festive){

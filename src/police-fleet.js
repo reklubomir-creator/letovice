@@ -14,11 +14,11 @@ class Heap{
  push(x){let a=this.a,i=a.length;a.push(x);while(i){const p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}
  pop(){const a=this.a,r=a[0],x=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=x[0])break;a[i]=a[j];i=j}a[i]=x}return r}
 }
-export function roadPlanner(data,allowSquare=false){
+export function roadPlanner(data,allowSquare=false,radius=1900){
  const nodes=[],ids=new Map(),edges=[]
  const add=p=>{const k=p.map(x=>Math.round(x*10)).join(':');if(!ids.has(k)){ids.set(k,nodes.length);nodes.push({p,next:[]})}return ids.get(k)}
  for(const l of data.lines){
-  if((l.policeOnly&&!allowSquare)||!roads.has(l.k)||!l.pts.some(p=>dist(p,[0,0])<1900))continue
+  if((l.policeOnly&&!allowSquare)||!roads.has(l.k)||!l.pts.some(p=>dist(p,[0,0])<radius))continue
   for(let i=1;i<l.pts.length;i++){
    const a=l.pts[i-1],b=l.pts[i],w=dist(a,b);if(w<.03)continue
    const u=add(a),v=add(b),one=l.detail?.[4],forward=one!==-1,back=one!==1
