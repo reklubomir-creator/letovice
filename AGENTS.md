@@ -6,3 +6,5 @@
 - Po uceleném kroku commit, aktualizuj NEXT.md (max. 50 řádků: verze, kódový commit, stav, testy, nasazení, přesný další krok). Aktualizuj ROADMAP při změně plánu, CODE_MAP při změně architektury, CHANGELOG při vydání. Historické checkpointy stručně přidávej do WORK_STATUS.
 - Nevynechávej potřebné regresní testy, build ani přejímku. Při docházejícím limitu ulož bezpečný checkpoint. Nepředstírej výsledky testů nebo nasazení.
 - Přejímka: https://reklubomir-creator.github.io/letovice/ . Cíl 2.0.0.
+
+- Adventní okna: pouze hromadný import dodaného ZIP podle ROADMAP. Nevytvářet veřejný sběrný formulář, Firebase ani administraci; neplánovat na ně práci. Do dodání ZIP pokračovat v prioritách NEXT.
