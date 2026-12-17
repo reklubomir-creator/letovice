@@ -551,7 +551,8 @@ export function animate(M){
  const network=[...roads.walk,...festiveWalks]
  const civicHome=civicLayout(clearance,network),civicRoute=civicStroll(civicHome,clearance)
  let civicClock=0,civic=civicFrame(civicHome,civicRoute,0),civicTalk=null,civicCooldown=12
- const walkSafe=(p,r)=>clearance.safe(p,r)&&civicWalkClear(p,r,civic)
+ const civicOnDuty=()=>!activity.weekend&&!activity.holiday&&activity.hour>=10&&activity.hour<15
+ const walkSafe=(p,r)=>clearance.safe(p,r)&&(!civicOnDuty()||civicWalkClear(p,r,civic))
  const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
  const schools=destinations.filter(schoolPlace)
  const schoolNear=p=>{
@@ -677,7 +678,7 @@ export function animate(M){
    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
   }
   // Fictional group stroll, pausing for passing pedestrians and vehicles.
-  if(s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
+  if(civicOnDuty()&&s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
    const delta=config.motion?Math.min(.1,Math.max(0,dt)):0
    const eligible=a=>a?.active&&!a.finished&&a.profile.type==='adult'&&a.dwell<=0&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!clearance.inRoad(a.p)
    if(civicTalk){
