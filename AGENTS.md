@@ -1,4 +1,4 @@
-# Letovice – pravidla agenta (revize 2.3)
+# Letovice – pravidla agenta (revize 2.4)
 
 - Začni docs/NEXT.md, ověř HEAD, pracovní změny a package.json. Stav nasazení ověř jednou. Čti pouze příslušnou etapu docs/ROADMAP.md a relevantní položky docs/CODE_MAP.md. WORK_STATUS.md je historický archiv, ne povinné celé čtení.
 - Nejvyšší priorita: plynulost mapy po bezpečném checkpointu; železnice až následně. Aktuální pořadí vždy podle NEXT.md a ROADMAP.md. Zachovej ruční korekce a pravidla revize 2.1.
@@ -68,3 +68,8 @@ V každé zprávě o provedené změně uvádět klikací přímý odkaz na př�
 
 ## Opakovaná přejímka MP – 17.12.2026
 Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje přesun, ale build verzoval moduly stále 1.9.8. Commit ee305a407d7b83eff66f4cfb3631cf5d89446aa3 mění verzi na 1.9.8-mp.1 pro invalidaci cache; příčina zatím nepotvrzena. Pokud regrese přetrvá, ověřit vykreslenou hranu 13 a skutečnou polohu podle snímku. Při vizuálních opravách měnit identifikátor cache. Čeká na CI a přejímku.
+
+## Mikroverze a stručné zápisy – 17.12.2026 (přednostní pravidlo)
+- Drobné lokální vizuální korekce označovat zobrazovanou mikroverzí X.Y.Z.N (např. 1.9.8.1, 1.9.8.2). V package.json používat platný SemVer X.Y.Z; mikroverzi a jedinečný identifikátor cache řešit odděleně, ověřit jejich promítnutí do buildu. Nepoužívat názvy typu -mp.1 jako zobrazovanou verzi. Čísla již použitých mikroverzí neopakovat ani po revertu. Hlavní plánované etapy zachovat (např. 1.9.9).
+- U mikrooprav vést v AGENTS.md jediný stručný záznam na změnu: datum | mikroverze | rozsah | kódový commit | CI/nasazení | přejímka (čeká/schváleno/zamítnuto/zrušeno). Při přejímce aktualizovat existující záznam, nevytvářet další dlouhé sekce. NEXT aktualizovat stručně; README/CHANGELOG při řádném vydání nebo pokud se mění jejich věcný obsah. Technické kontroly zachovat.
+- Uživatel 17.12.2026 oznámil zrušení posledního commitu; přesný revert SHA není ověřen. Před další implementací ověřit HEAD a skutečný stav; poslední korekci MP nepovažovat za schválenou ani automaticky neobnovovat. Zachovat dříve schválené lékárny a bistro.
