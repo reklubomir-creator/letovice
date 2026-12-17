@@ -72,3 +72,12 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Přidány data/geometry/surface-layers.json a tools/area-surfaces.mjs. Build slučuje kontrolované a ruční polygony podle stabilního ID, publikuje soubor GeoJSON a manifest zdrojů. Archiv obsahuje vstupní data, aplikace a stránka zdrojů vysvětlují změnu. Původní obrys náměstí pochází dál ze stejného zdrojového prstence. Další krok je otestovat prioritu ručních úprav, zachování geometrie, sestavení a nasazení.
 - Přes veřejný výdej DMVS byly získány čtyři archivy ZPS obce Letovice k 30. 11. 2026 (DOP, KR, OPL, PB). Jejich kontrolní součty jsou v manifestu oblasti. Objemné krajské vektory nebyly přidány do aplikace. Ochrana dřívějšího obrysu náměstí a odmítnutí neúplných dat mají regresní testy. Verze, README a changelog jsou připraveny pro 1.9.0. Další krok je npm test, build, kontrola obrysu a prokliků a poté samostatné nasazení.
 - Přejímka před vydáním 1.9.0: 241/241 testů prošlo, produkční sestavení s úplným výřezem OSM i kontrola ZIP uspěly. Chromium 159 vykreslilo náměstí, otevřelo adresní kartu, informace a oba verzované soubory (1 chráněný polygon, 1 manifest oblasti). Bez výjimky stránky. Následuje potvrzení Actions a veřejné stránky po nasazení.
+
+## 1.9.2 – plán: sledování spoje veřejné dopravy
+
+- V detailu autobusu nebo vlaku přidat tlačítko „Sledovat spoj“ a možnost „Ukončit sledování“ dostupnou i po zavření detailu.
+- Kamera plynule sleduje vybrané vozidlo podle jeho aktuální vykreslované polohy; zachovává měřítko a natočení. Podporovat GPS i simulaci podle jízdního řádu, zdroj polohy jasně označit.
+- Sledovaný spoj identifikovat stabilním identifikátorem jízdy, zvýraznit jemným obrysem a zobrazit linku, směr a dostupné zpoždění. Při ukončení jízdy nebo ztrátě spoje bezpečně ukončit sledování.
+- Ruční posun mapy ukončí sledování. Sledování vlastní GPS a spoje jsou vzájemně výlučné; přepnutí nesmí způsobit konflikt kamery.
+- Ověřit autobusy i vlaky, změny zdroje polohy, obnovu dat, ruční posun, přepínání GPS, mobilní i desktopové ovládání a plynulost. Spustit regresní testy, build, ověřit Actions a GitHub Pages. Zachovat průběžné checkpointy dle revize 2.1.
+- Stav: požadavek uživatele z 17. 12. 2026, pouze plán; implementace, testy a nasazení dosud neprovedeny. Číslo 1.9.2 je plánované, před zahájením ověřit aktuální verzi.
