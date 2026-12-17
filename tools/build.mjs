@@ -5,7 +5,8 @@ import {gzipSync} from 'node:zlib'
 import {buildAttributes} from './osm-building-data.mjs'
 import {mergeNationalRail} from './national-rail.mjs'
 import {compileSurfaces} from './area-surfaces.mjs'
-const {version}=JSON.parse(readFileSync('package.json'))
+const {version:baseVersion,microversion}=JSON.parse(readFileSync('package.json'))
+const version=microversion||baseVersion
 if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})
