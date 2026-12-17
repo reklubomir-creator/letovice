@@ -26,9 +26,9 @@ export function routeGates(path,crossings){
  // stop line, so a car already inside the crossing can clear both tracks.
  return out.filter((g,i)=>{
   const owner=crossings[g.k].signalOwner??g.k
-  for(let j=i-1;j>=0&&g.gate-out[j].gate<20;j--){
+  for(let j=i-1;j>=0;j--){
    const before=out[j]
-   if(before.k!==g.k&&(crossings[before.k].signalOwner??before.k)===owner)return false
+   if(before.k!==g.k&&(crossings[before.k].signalOwner??before.k)===owner&&Math.abs(g.at-before.at)<20)return false
   }
   return true
  })
