@@ -1,4 +1,4 @@
-# Letovice – pravidla agenta (revize 2.2)
+# Letovice – pravidla agenta (revize 2.3)
 
 - Začni docs/NEXT.md, ověř HEAD, pracovní změny a package.json. Stav nasazení ověř jednou. Čti pouze příslušnou etapu docs/ROADMAP.md a relevantní položky docs/CODE_MAP.md. WORK_STATUS.md je historický archiv, ne povinné celé čtení.
 - Nejvyšší priorita: plynulost mapy po bezpečném checkpointu; železnice až následně. Aktuální pořadí vždy podle NEXT.md a ROADMAP.md. Zachovej ruční korekce a pravidla revize 2.1.
@@ -49,3 +49,7 @@ Pohled z parkoviště potvrzuje vizuální hranici: Asia Bistro končí u červe
 
 ## Přímé drobné opravy bez profesionálního prostředí
 Pro malé lokální vizuální korekce není nutné profesionální vývojové prostředí. Použít dostupný GitHub konektor, cíleně přečíst zdroj a geometrii, provést malý commit, využít GitHub Actions pro testy/build/nasazení a ověřit výsledek CI. Pokud uživatel výslovně přebírá vizuální přejímku, označit ji jako čekající na uživatele, nikoli jako provedenou. Nezastavovat práci pouze kvůli nedostupnosti lokálního vývojového prostředí; skutečné blokátory zaznamenat. Zachovat STOP, checkpoint a ostatní pravidla.
+
+## Ruční přejímka uživatele – závazné pravidlo (17.12.2026)
+- Každé výslovné ruční schválení uživatelem ihned zaznamenat do AGENTS.md: datum, rozsah, verzi a commit, pokud jsou ověřené. Rozlišovat schválení vzhledu, souhlas s nasazením a technické ověření. Schválené korekce zachovat při dalších změnách; znovu je neotevírat bez nového požadavku nebo doložené regrese.
+- 17.12.2026: uživatel výslovně schválil vzhled posledního nasazení lékárny Milosrdných, lékárny Štarhová/Magistra a Asia Bistra. Vizuální přejímka těchto korekcí je uzavřena. Verze package.json při zápisu: 1.9.8; toto samo nepotvrzuje verzi nasazenou na Pages ani výsledky CI. Zachovat schválený vzhled a respektovat STOP a NEXT.
