@@ -14,3 +14,6 @@ Před 2.0.0 cíleně auditovat všechny železniční mosty přes Svitavu a men�
 
 ## STOP – nejnovější výslovný pokyn uživatele
 Dokonči pouze právě rozpracovaný aktuální úkol, jeho cílené testy, build, commit, nasazení a ověření Pages. Ulož checkpoint a okamžitě ukonči běh. Nezahajuj další etapu ani další audit. Pokud je blokátor, zaznamenej jej a skonči. Tento pokyn má přednost před pokračováním k 2.0.0 až do nového výslovného zadání.
+
+## 1.9.9 – skutečné délky závor
+Pro každý přejezd ověřit nejen počet ramen, ale také jejich skutečný rozsah: poloviční závora uzavírá příslušný jízdní pruh, celá závora oba pruhy; protilehlá či dělená ramena podle skutečného provedení. Z dokumentace SŽ, aktuálních fotografií a geometrie vozovky určit stranu, polohu čepu, směr sklápění, délku v metrech a pokrytí pruhů; nepoužívat univerzální délku ani odvozovat typ jen z počtu ramen. Při chybějícím podkladu označit odhad a nezaměňovat jej za ověřený stav. Ověřit otevřenou i zavřenou polohu ve všech orientacích, návaznost na výstražníky, zastavení dopravy před přejezdem a absenci kolizí ramen s okolím. Zahrnout do aktuální etapy 1.9.9, poté checkpoint a STOP.
