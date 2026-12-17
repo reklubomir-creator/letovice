@@ -1,4 +1,6 @@
-# Stav práce podle revize 2.1
+# Stav práce podle revize 2.1 – historický archiv
+
+**Od revize 2.2:** aktuální vstup je `AGENTS.md` a `docs/NEXT.md`; živý plán je `docs/ROADMAP.md`, index `docs/CODE_MAP.md`. Níže zachovaná historie a původní plán jsou archivní; při rozporu má přednost aktuální roadmap. Nečíst celý archiv při startu.
 
 ## Povinný úsporný režim pokračování (priorita pro každou relaci)
 
