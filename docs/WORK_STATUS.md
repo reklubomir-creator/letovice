@@ -81,3 +81,12 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Ruční posun mapy ukončí sledování. Sledování vlastní GPS a spoje jsou vzájemně výlučné; přepnutí nesmí způsobit konflikt kamery.
 - Ověřit autobusy i vlaky, změny zdroje polohy, obnovu dat, ruční posun, přepínání GPS, mobilní i desktopové ovládání a plynulost. Spustit regresní testy, build, ověřit Actions a GitHub Pages. Zachovat průběžné checkpointy dle revize 2.1.
 - Stav: požadavek uživatele z 17. 12. 2026, pouze plán; implementace, testy a nasazení dosud neprovedeny. Číslo 1.9.2 je plánované, před zahájením ověřit aktuální verzi.
+
+## 1.9.3 – plán: filmový režim Letovice Live
+
+- Přidat tlačítko ▶ pro filmový režim. Po aktivaci požádat o fullscreen, skrýt ovládací prvky, panely a informační překryvy; při nepodporovaném fullscreen využít celou dostupnou plochu prohlížeče.
+- Kamera velmi pomalu a plynule projíždí nad městem, s pozvolnými změnami měřítka a natočení bez skoků. Využít náměstí, nádraží, zámek, sídliště a další části Letovic; trasy a přechody opakovat v nekonečné smyčce.
+- Zachovat animace dopravy, chodců, počasí a denní doby. Optimalizovat dlouhodobý běh, nepřidávat zbytečné rendery a respektovat omezení zařízení.
+- Filmový režim je výlučný se sledováním GPS a spoje. Ukončení Esc, dotykem nebo kliknutím; obnovit ovládání a předchozí stav kamery. Ošetřit také externí ukončení fullscreen.
+- Ověřit desktop, mobilní prohlížeče, dlouhodobou plynulost, paměť, návrat ovládání a přechody kamery. Dodržet checkpointy, testy, build a ověření GitHub Pages dle revize 2.1.
+- Stav: plánovaný požadavek uživatele, nikoli implementovaná funkce. Číslo 1.9.3 je návrh; před realizací ověřit aktuální verzi.
