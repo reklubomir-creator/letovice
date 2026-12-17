@@ -112,3 +112,5 @@ Uživatel stále vidí dveře a cedulku na původním místě. Zdroj obsahuje p�
 - 17.12.2026 | 1.9.9.5 | kompaktní tabletové UI (701–1400 px, min. výška 600 px, coarse pointer), rozbalovací nástroje a místa, stručné info s podporou a původní patičkou | 23ffcc1, 15c666b, 2db24d0, 0eedf6b | CI a vizuální přejímka čekají. STOP; po schválení železniční přehled 1.9.10.
 
 - 17.12.2026 | 1.9.9.6 | uživatel zamítl ovládání 1.9.9.5: sbalování pouze v celé obrazovce, běžný režim viditelný; hlásí samovolné ukončení při pohybu, příčina neověřena. Stav fullscreen propojen s CSS, zachován výstup z režimu. | 83c0178, a4bdf67, d1a7677 | CI a vizuální přejímka čekají, STOP.
+
+- 17.12.2026 | 1.9.9.7 | P6812: uživatel hlásí kolizi zavřeného ramene s vlakem. Kontrola celé délky proti koleji, korekce úhlu a případné zkrácení, paty a výstražníky zachovány. Odstup modelový min. 1.9 m od osy. | 5681e45, ca13f6d | CI a vizuální přejímka čekají; ověřit i úplné uzavření vozovky a všechny tři závory. STOP.
