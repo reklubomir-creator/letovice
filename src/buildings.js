@@ -15,6 +15,7 @@ const shops={
  113990326:[5,'DELIKAS','#a83c58','#ffacb4']
 }
 export const special=new Map([
+ [113989799,['#e7c2bd','#87544d',3,10.8,'post-office']],
  [113989493,['#ead8be','#865443',3,12.4,'mas7']],
  [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
  [113989184,['#dca79e','#7c7472',3,10.7,'mas11']],
@@ -317,6 +318,23 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='post-office'){
+  const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
+  const frame=tone('#f2e8df'),wood=tone('#75463a'),glass=tone('#536674'),hw=h/3
+  box(0,-.65*s,L,.65*s,wood)
+  const n=Math.max(1,Math.round(len/3.3)),pitch=L/n
+  const corner=f.j===14,street=f.j===13
+  const pane=(X,Y,W,D,lit)=>{box(X-W/2-.10*s,Y-.10*s,W+.20*s,D+.20*s,frame);box(X-W/2,Y,W,D,lit?P.gold:glass);box(X-.045*s,Y,.09*s,D,frame);box(X-W/2,Y+D*.32,W,.09*s,frame)}
+  for(let k=0;k<3;k++)for(let j=0;j<n;j++){
+   if(k===0&&(corner||(street&&(j===0||j===Math.floor(n/2)))))continue
+   pane(pitch*(j+.5),-hw*(k+.82),Math.min(pitch*.64,1.65*s),hw*.58,litWindow(b.id,kind,f.j,j,k,a.activity,a.t))
+  }
+  const sign=(X,Y,W,label,bg,fg)=>{box(X-W/2,Y,W,.46*s,tone(bg));if(s>=1.5){c.fillStyle=fg;c.font='bold '+Math.max(2,.30*s)+'px sans-serif';c.textAlign='center';c.fillText(label,X,Y+.34*s,W-.12*s)}}
+  const door=(X,W)=>{box(X-W/2,-hw*.82,W,hw*.82,wood);pane(X,-hw*.77,W*.78,hw*.22,false);box(X-.05*s,-hw*.48,.10*s,hw*.48,frame);box(X-W*.65,-.18*s,W*1.3,.18*s,frame)}
+  if(corner){const X=L/2,W=Math.min(L*.72,2.1*s);door(X,W);poly([[X-W*.62,-hw*.88],[X-W*.45,-hw*1.02],[X,-hw*1.08],[X+W*.45,-hw*1.02],[X+W*.62,-hw*.88]],tone('#73594b'));sign(X,-hw*1.20,L*.94,'ČESKÁ POŠTA','#164c91','#ffe34a')}
+  if(street){const X=pitch*.5;door(X,Math.min(pitch*.64,1.65*s));sign(X+pitch*.46,-hw*.72,Math.min(pitch*.44,1.4*s),'MP LETOVICE','#24548c','#ffffff');const M=pitch*(Math.floor(n/2)+.5);door(M,Math.min(pitch*.60,1.5*s));box(M+pitch*.35,-hw*.55,.60*s,hw*.40,tone('#294e75'))}
+  c.restore();return
+ }
  if(kind==='primary'){
   const tint=clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65),tone=col=>mix(col,P.shadow,tint)
   const frame=tone('#f2eee5'),glass=tone('#526b78'),base=tone('#a6a09e'),orange=tone('#c65c39')
