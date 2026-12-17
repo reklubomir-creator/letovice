@@ -9,6 +9,9 @@ import {clockHands} from './clock-time.js'
 import {litWindow,pickNightWindows,deepNight,stableRoll,windowRate} from './day-rhythm.js'
 const plaster=['#e6b486','#f4e3bf','#ec9992','#f9ce87','#d1d9ca','#bbadaf','#fae2cf','#dfafa1','#f5d69c','#d29c7b','#9abcbf','#efd4b1']
 const tiles=['#ad5144','#bc543f','#8b4744','#98403d','#ad5144','#75505b','#555169','#8a4550']
+const artsSchoolId=113988539
+const artsSchoolAnnex=['#eee4c9','#665d54',1,3.8,'arts-annex']
+const artsBays=10,artsEntranceBay=6
 const shops={
  113990097:[3,'SALENAtéka','#4c2946','#7c9a64'],
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
@@ -39,7 +42,7 @@ export const special=new Map([
  [113989518,['#eee9d6','#55534f',3,10.2,'monastery']],
  [282549737,['#eee9d6','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
- [113988539,['#eee4c9','#a13d39',2,9.3,'arts']],
+ [artsSchoolId,['#eee4c9','#a13d39',2,9.3,'arts']],
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
  [113989492,['#fff6df','#726375',4,13.8,'school']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
@@ -318,29 +321,55 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
- if(kind==='arts'){
+ if(kind==='arts'||kind==='arts-annex'){
   const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
   const frame=tone('#742f30'),glass=tone('#43545b'),cream=tone('#f4ead5'),stone=tone('#a69b8a')
   const front=f.j===civicFrontEdge(b.id)
   box(0,-.55*s,L,.55*s,stone)
   const pane=(X,Y,W,D,arch,lit)=>{
-   const shape=arch?[[X-W/2,Y+D],[X-W/2,Y+W*.45],[X-W*.35,Y+W*.12],[X,Y],[X+W*.35,Y+W*.12],[X+W/2,Y+W*.45],[X+W/2,Y+D]]:[[X-W/2,Y],[X+W/2,Y],[X+W/2,Y+D],[X-W/2,Y+D]]
+    const spring=arch?W*.45:0
+    const shape=arch?[[X-W/2,Y+D],[X-W/2,Y+spring],[X-W*.35,Y+W*.12],[X,Y],[X+W*.35,Y+W*.12],[X+W/2,Y+spring],[X+W/2,Y+D]]:[[X-W/2,Y],[X+W/2,Y],[X+W/2,Y+D],[X-W/2,Y+D]]
+    poly(shape,cream,cream,.28*s)
    poly(shape,lit?P.gold:glass,frame,.15*s)
-   box(X-.045*s,Y+W*.42,.09*s,D-W*.42,frame)
+    box(X-.045*s,Y+spring,.09*s,D-spring,frame)
+    box(X-W/2,Y+D*.54,W,.085*s,frame)
   }
   if(front){
-   const pitch=L/10,W=Math.min(pitch*.56,1.8*s)
-   for(let j=0;j<10;j++){
-    const X=pitch*(j+.5),door=j===6
+    const pitch=L/artsBays,W=Math.min(pitch*.56,1.8*s)
+    // Rusticated joints sit behind the arched surrounds and the door.
+    for(let j=1;j<=6;j++){
+     const Y=-h*.46+j*h*.061
+     line([[0,Y],[L,Y]],stone,.055*s)
+     for(let k=j%2?0:1;k<artsBays;k+=2){
+      const X=pitch*(k+.5)
+      line([[X,Y],[X,Y+h*.061]],stone,.055*s)
+     }
+    }
+    for(let j=0;j<artsBays;j++){
+     const X=pitch*(j+.5),door=j===artsEntranceBay
     pane(X,-h*.83,W,h*.30,false,litWindow(b.id,kind,f.j,j,1,a.activity,a.t))
     box(X-W*.65,-h*.86,W*1.3,.16*s,cream)
-    pane(X,-h*.43,W,door?h*.43:h*.33,true,litWindow(b.id,kind,f.j,j,0,a.activity,a.t))
+     pane(X,-h*.43,door?W*1.12:W,door?h*.43:h*.33,true,!door&&litWindow(b.id,kind,f.j,j,0,a.activity,a.t))
+     if(door){
+      box(X-W*.52,-h*.22,W*1.04,h*.22,frame)
+      box(X-W*.39,-h*.19,W*.32,h*.174,tone('#8c5141'))
+      box(X+W*.07,-h*.19,W*.32,h*.174,tone('#8c5141'))
+      box(X-W*.72,-.16*s,W*1.44,.16*s,stone)
+     }
+    }
+    for(const Y of [-h*.49,-h*.46,-h+.18*s]){
+     box(0,Y,L,.19*s,cream)
+     box(0,Y+.19*s,L,.08*s,stone)
    }
-   for(const Y of [-h*.49,-h*.46,-h+.18*s])box(0,Y,L,.15*s,cream)
-   for(let j=1;j<5;j++)line([[0,-h*.47+j*h*.085],[L,-h*.47+j*h*.085]],stone,.045*s)
   }else if(len>5){
-   const n=Math.max(1,Math.round(len/3.8)),pitch=L/n
-   for(let j=0;j<n;j++)pane(pitch*(j+.5),-h*.23,Math.min(pitch*.45,.85*s),h*.12,false,false)
+    const annex=kind==='arts-annex'
+    const n=Math.max(1,Math.round(len/(annex?2.45:4.1))),pitch=L/n
+    for(let j=0;j<n;j++){
+     const X=pitch*(j+.5),W=Math.min(pitch*.42,1.26*s)
+     pane(X,-h*(annex?.66:.31),W,h*(annex?.25:.20),false,litWindow(b.id,kind,f.j,j,0,a.activity,a.t))
+     if(!annex)pane(X,-h*.83,W,h*.23,false,litWindow(b.id,kind,f.j,j,1,a.activity,a.t))
+    }
+    if(!annex)box(0,-h*.46,L,.16*s,cream)
   }
   c.restore();return
  }
@@ -1031,36 +1060,54 @@ function chapelGable(a,b){
 // Fixed OSM footprint edges: north frontage of the town hall and the
 // north frontage of the arts school facing Masarykovo namesti.
 export function civicFrontEdge(id){
- return id===113989407?1:id===113988539?8:-1
+ return id===113989407?1:id===artsSchoolId?8:-1
 }
-export function civicGableFrame(b,s){
+export function civicGableFrame(b,s,offset=.5){
  const j=civicFrontEdge(b.id)
  const f=j<0?null:b.faces.find(f=>f.j===j)
  if(!f||f.len<=0)return null
  const dx=(f.B[0]-f.A[0])/(f.len*s),dy=(f.B[1]-f.A[1])/(f.len*s)
  if(dx<=.012)return null
- const [x,y]=xy(f.A,f.B,.5)
+ const [x,y]=xy(f.A,f.B,offset)
  return {x,y:y-b.H*s*UP,dx,dy}
 }
 function civicGable(a,b){
  const {s,c,poly,line,box,P,zbuf}=a
  if(s<=.78)return null
- const f=civicGableFrame(b,s)
- if(!f)return null
- const shape=b.kind==='arts'?[[-2.2,0],[-2.2,-1.1],[-1.8,-2.1],[-1,-2.7],[0,-2.9],[1,-2.7],[1.8,-2.1],[2.2,-1.1],[2.2,0]]:[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]
+ const arts=b.kind==='arts'
+ const pediments=arts?[
+  [.125,[[-2.7,0],[-2.7,-.38],[0,-2.1],[2.7,-.38],[2.7,0]]],
+  [.5,[[-2.2,0],[-2.2,-1.1],[-1.8,-2.1],[-1,-2.7],[0,-2.9],[1,-2.7],[1.8,-2.1],[2.2,-1.1],[2.2,0]]],
+  [.875,[[-2.7,0],[-2.7,-.38],[0,-2.1],[2.7,-.38],[2.7,0]]]
+ ]:[[.5,[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]]]
  const zh=(b.base-329)*RELIEF*s+b.H*s*UP
- const vs=shape.map(([u,v])=>[f.x+u*s*f.dx,f.y+u*s*f.dy+v*s,zh-v*s])
- const key=zbuf?.face(b.id,vs)
- return ()=>a.paint(key,()=>{
+ const details=[]
+ for(const [offset,shape] of pediments){
+  const f=civicGableFrame(b,s,offset)
+  if(!f)return null
+  const vs=shape.map(([u,v])=>[f.x+u*s*f.dx,f.y+u*s*f.dy+v*s,zh-v*s])
+  details.push({offset,shape,f,key:zbuf?.face(b.id,vs)})
+ }
+ return ()=>{for(const {offset,shape,f,key} of details)a.paint(key,()=>{
   c.save();c.transform(f.dx,f.dy,0,1,f.x,f.y)
   poly(shape.map(([u,v])=>[u*s,v*s]),b.color,P.ink,.23*s)
-  line(shape.slice(1,-1).map(([u,v])=>[u*s,v*s]),P.bright,.43*s)
-  if(b.kind==='town'){
+  line(shape.slice(1,-1).map(([u,v])=>[u*s,v*s]),arts?b.trim:P.bright,(arts?.34:.43)*s)
+  if(!arts){
    box(-.5*s,-2.36*s,s,s,'#d7a540')
    c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
-  }else {a.ellipse(0,-1.35*s,.48*s,.55*s,P.ink);box(-.12*s,-1.60*s,.24*s,.45*s,P.bright)}
+  }else if(offset===.5){
+   a.ellipse(0,-1.35*s,.48*s,.55*s,P.ink)
+   box(-.12*s,-1.60*s,.24*s,.45*s,P.bright)
+  }
   c.restore()
- })
+ })}
+}
+
+// The flat, one-storey courtyard infill is a separate volume. Its depth
+// is approximate; the two side joins follow the OSM courtyard edges.
+export function artsAnnexRing(ring){
+ const east=xy(ring[2],ring[1],.38),west=xy(ring[3],ring[4],.41)
+ return [ring[3],ring[2],east,west]
 }
 function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
@@ -1079,8 +1126,24 @@ function surfaces(a,b){
  b.pts=pts
  b.order=faces.map(f=>{
   const ps=f.map(i=>pts[i])
-  return {ps,key3d:zbuf?.face(b.id,ps),depth:ps.reduce((a,p)=>a+p[1]+p[2],0)/ps.length}
+   return {ps,indices:f,key3d:zbuf?.face(b.id,ps),depth:ps.reduce((a,p)=>a+p[1]+p[2],0)/ps.length}
  }).sort((u,v)=>u.depth-v.depth)
+}
+function drawArtsSkylights(a,ps,indices,xyz){
+ const [i,j]=indices,s=a.s
+ const front=i===8&&j===9,courtyard=(i===1&&j===2)||(i===3&&j===4)
+ if(!front&&!courtyard)return
+ const [A,B]=ps,vx=xyz[j*3]-xyz[i*3],vy=xyz[j*3+1]-xyz[i*3+1]
+ const length=Math.hypot(vx,vy),ridge=ps[3]
+ const k=indices[3],u=((xyz[k*3]-xyz[i*3])*vx+(xyz[k*3+1]-xyz[i*3+1])*vy)/(length*length)
+ const eave=xy(A,B,u),dx=ridge[0]-eave[0],dy=ridge[1]-eave[1]
+ const at=(t,h)=>{const [x,y]=xy(A,B,t);return [x+h*dx,y+h*dy]}
+ const width=5.8/length
+ for(const t of front?[.23,.36,.64,.77]:[.25,.5,.75]){
+  const frame=[at(t-width,.45),at(t+width,.45),at(t+width,.64),at(t-width,.64)]
+  a.poly(frame,mix('#522f30',a.P.ink,.36),a.P.ink,.105*s)
+  a.poly([at(t-width*.71,.48),at(t+width*.71,.48),at(t+width*.71,.60),at(t-width*.71,.60)],mix('#80929a',a.P.shadow,.62*a.t))
+ }
 }
 function drawRoof(a,b){
  const {s,c,poly,P,line,box,point}=a,{rings,base,H,rng,roof,kind}=b
@@ -1109,6 +1172,10 @@ function drawRoof(a,b){
      }
     }
    }
+   if(j===0&&kind==='arts-annex'){
+    poly(ps,mix('#746e6a',P.snow,.5),roof,.22*s)
+    line([...ps,ps[0]],mix('#b4a797',P.shade,.24),.32*s)
+   }
    if(j===0&&kind==='primary'){
     poly(ps,mix('#a65c4b',P.snow,.72),roof,.22*s)
     line([...ps,ps[0]],mix('#974f40',P.ink,.17),Math.max(.5,.32*s))
@@ -1125,7 +1192,7 @@ function drawRoof(a,b){
   })
  }else{
   const [xyz]=b.roofData,{pts,order}=b
-  for(let {ps,key3d} of order){
+  for(let {ps,indices,key3d} of order){
    a.paint(key3d,()=>{
    const [A,B]=ps
    let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)
@@ -1161,10 +1228,11 @@ function drawRoof(a,b){
      }
     }
    }
+   if(kind==='arts'&&s>1.3)drawArtsSkylights(a,ps,indices,xyz)
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1289,6 +1357,11 @@ export function buildings(a,city){
  drawCeramicChimney(a)
  function* parts(){
   for(const b of city.buildings){
+   if(b.id===artsSchoolId){
+    yield b
+    yield {...b,wing:'arts-annex',rings:[artsAnnexRing(b.rings[0])]}
+    continue
+   }
    if(b.id!==113989789){yield b;continue}
    const r=b.rings[0]
    yield {...b,wing:'hall',rings:[[r[5],r[6],r[7],r[8],r[9],r[0]]]}
@@ -1310,7 +1383,7 @@ export function buildings(a,city){
    continue
   }
   if(id===FORTNA_ID){fortna(a,b);continue}
-  const rng=random(Math.imul(166561,id)),spec=special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
+  const rng=random(Math.imul(166561,id)),spec=b.wing==='arts-annex'?artsSchoolAnnex:special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   const profile=spec?null:(b.profile||buildingProfile(b))
   let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
   let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
@@ -1318,7 +1391,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
