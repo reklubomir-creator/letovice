@@ -45,3 +45,9 @@ Verze jsou orientační; priorita železnice po bezpečném checkpointu je záva
 - Rozšířit paletu oblečení chodců, omezit převahu červené, stabilní barvy jednotlivých postav bez přebarvování mezi snímky.
 - Cíleně prověřit uživatelem hlášený chybějící dům sousedící s poštou směrem k řece, v místě lékárny. Identifikovat skutečnou budovu podle ortofota, OSM/ČÚZK a dostupných fotografií; doplnit ověřený půdorys a vzhled, zachovat okolní ruční korekce. Neodhadovat adresu bez ověření.
 - Stav: nové požadavky uživatele, zatím plán. Číslo 1.9.6 orientační, ověřit aktuální verzi. Dodržet úsporný režim z úvodu, cílené testy, checkpointy, build a ověření nasazení.
+
+## 1.9.7 – plán: plynulé otáčení mapy
+
+- Nahradit skokové otočení o 90° plynulým přechodem kamery, návrhově 400–600 ms s ease-in/out. Zachovat střed pohledu, zoom a možnost posunu; ověřit desktopové ovladače i mobilní gesto dvěma prsty.
+- Nejprve cíleně ověřit projekci, renderer a hloubkové řazení při mezilehlých úhlech. Pokud skutečná interpolace úhlu není kompatibilní se současnou geometrií/sprity, navrhnout bezpečný vizuální přechod bez falešného dojmu skutečného otáčení. Zachovat ruční korekce a plynulou simulaci dopravy.
+- Ošetřit opakované stisky, změnu směru, přerušení gestem, režimy sledování a Letovice Live; respektovat omezení animací a výkon mobilu. Testovat všechny orientace, překrývání, stabilitu středu a FPS. Stav: plán; číslo verze orientační. Priorita železnice beze změny.
