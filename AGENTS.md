@@ -18,3 +18,7 @@
 
 ## Aktuální změny
 - 18.12.2026 | 1.9.12.1 | P6816, společné stožáry a delší ramena | 5a9abd5 | Actions #452 úspěšné, čtyři soubory Pages shodné s buildem | čeká
+
+## Veřejné osvětlení – požadavek 18.12.2026
+- Samostatná etapa před 2.0.0, po aktuální železniční etapě; číslo vydání určit podle NEXT. Prověřit městský pasport VO a veřejné vrstvy DTM JMK včetně licence, spočítat OSM highway=street_lamp ve správním území (relace 441762), ověřit pokrytí. Ecoled dokládá modernizaci 350 svítidel v roce 2022 včetně parkových a kruhového objezdu, nikoli celkový počet ani polohy: https://www.verejneosvetleni.eu/cs/reference/?region=11&service=2 . Pasport zatím nenalezen.
+- Audit generátoru lamp a nočního rendereru; nahradit plošné generování ověřenými body, deduplikovat, zachovat ruční korekce. lit=yes není poloha lampy, lit=no respektovat; při neúplných datech pouze střídmý výslovně označený odhad na doložených osvětlených komunikacích, nikoli automaticky všude. Rozlišit typ, stranu vozovky, výšku, směr a barvu světla podle dostupných podkladů; neznámé parametry označit jako stylizaci. Osvětlení podle denní doby, omezit přesvit, zachovat vánoční dekorace. Statické lokální geodata, atribuce, prostorové filtrování a cache. Testy deduplikace, neosvětlených úseků, den/noc ve čtyřech orientacích, mobilní výkon, build a Pages; checkpoint a STOP pro přejímku. Promítnout do ROADMAP/NEXT při plánování etapy. Zatím pouze zadání, nikoli implementace.
