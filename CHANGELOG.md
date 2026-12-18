@@ -1,3 +1,7 @@
+# 1.9.12.2
+
+- P6818 – obě závory pokrývají celou vozovku. Délky jsou odhadnuté z místního směru a šířky silnice podle uspořádání na ortofotu ČÚZK.
+
 # 1.9.12.1
 
 - P6816 U Kolářova mlýna má závory na společných stožárech s výstražníky. Délky 6 a 6,5 m podle projektu SŽ, přiřazení stran a polohy stožárů jsou odhady podle mapy.

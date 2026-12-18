@@ -242,9 +242,11 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
     let best=null
     for(const e of roadFind(mid,14)){
      const q=segmentCross(e.a,e.b,world(u,-12),world(u,12))
-     if(!q||Math.abs(Math.cos(nearest(q,e).angle-z.angle))<.55)continue
+     if(!q)continue
+     const cosine=Math.abs(Math.cos(nearest(q,e).angle-z.angle))
+     if(cosine<.55)continue
      const v=-(q[0]-z.x)*si+(q[1]-z.y)*co
-     if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:e.l.w}
+     if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:z.number==='P6818'?e.l.w/cosine:e.l.w}
     }
     if(!best)continue
     for(let edge=.75;edge<=3.75;edge+=.5){
@@ -269,6 +271,11 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    // mast positions are estimates fitted to the mapped road.
    z.sharedMast=true
    z.barrierConfig={[-1]:{length:6},1:{length:6.5}}
+  }
+  if(z.number==='P6818'){
+   // ČÚZK orthophoto: estimate full booms from the road width projected
+   // along each arm above. The west approach bends before the tracks.
+   z.barrierConfig={[-1]:{coverage:'full'},1:{coverage:'full'}}
   }
   if(z.number==='P6815'){
    // July 2026 panorama: an opposing pair by the bridge and one longer
