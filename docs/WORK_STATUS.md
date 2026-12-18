@@ -199,3 +199,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | 1.9.12.1 | 5a9abd5 | P6816 společné stožáry, ramena 6 a 6,5 m, strany a polohy odhadnuty. 279 testů, build, renderer 4×2, Actions #452 a čtyři soubory Pages ověřeny. Čeká na snímek a přejímku. Historie vstupních dokumentů v de819e8.
 
 - 18.12.2026 | audit P6816 na 1.9.12.1 | Ortofoto ČÚZK a obě přiřazení délek zkontrolovány. Minimální modelový odstup 2,67 m, po záměně 2,64 m. Skutečné strany a čepy vyžadují další podklad, viz NEXT. Kód a nasazení beze změny.
+
+- P6816 | Mapy.com 16. 8. 2016 – jeden příjezd, sklopená závora přes vozovku. Opačný pohled není k dispozici. Model 1.9.12.1 beze změny.
