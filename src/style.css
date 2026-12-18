@@ -83,7 +83,9 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 #loading{background:#14263f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;z-index:5;pointer-events:auto}
 #loading .pixel{width:58px;height:70px}
 #status{margin:0;font-size:.92rem;color:#d1dcf0}
-progress{width:145px;height:5px;accent-color:var(--gold)}
+#progress{width:145px;height:5px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.35)}
+#progress span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left center;transition:transform 420ms ease-out;will-change:transform}
+@media(prefers-reduced-motion:reduce){#progress span{transition:none}}
 #busy{position:absolute;top:0;height:3px;width:100%;pointer-events:none;overflow:hidden;display:none}
 #busy span{display:block;background:#ffdd85;height:100%;width:33%;animation:sliding 1s linear infinite}
 @keyframes sliding{from{transform:translateX(-100%)}to{transform:translateX(310%)}}

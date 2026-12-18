@@ -833,7 +833,18 @@ function bind(M){
 }
 
 try{
- const raw=await load(()=>$('progress').value++)
- const M=createMap(raw,config,()=>{$('progress').value=7;$('loading').hidden=true},fail)
+ const progress=$('progress'),bar=progress.firstElementChild
+ let loaded=0
+ const advance=value=>{
+  loaded=Math.max(loaded,Math.min(7,value))
+  progress.setAttribute('aria-valuenow',String(loaded))
+  bar.style.transform='scaleX('+loaded/7+')'
+ }
+ const raw=await load(()=>advance(Math.min(6,loaded+1)))
+ const M=createMap(raw,config,()=>{
+  advance(7)
+  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450
+  setTimeout(()=>{$('loading').hidden=true},delay)
+ },fail)
  bind(M)
 }catch(e){fail(e)}

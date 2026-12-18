@@ -35,3 +35,5 @@
 ## Adventní administrace – prioritní zadání 18.12.2026
 - Navrhované vydání 1.9.13 (ověřit HEAD). Mobilní formulář v nastavení mapy: bezpečné přihlášení, seznam, přidání/editace/mazání, adresa s geokódováním a ruční korekcí, více fotografií z galerie/fotoaparátu, komprese a odstranění EXIF, název, popis, datum, náhled a zveřejnění. Zachovat stávající data a výkon.
 - Preferovat GitHub jako úložiště veřejných dat a fotografií, bezpečný serverový zápis s ověřením správce; prověřit bezplatný backend bez fakturace (např. Cloudflare Workers). Žádný token ani heslo v klientském kódu či veřejném repozitáři. Ověřit limity, ochranu proti zneužití, konflikty zápisu, validaci obrázků a skutečnou latenci zveřejnění; nevyžadovat placený tarif. Pokud je nutné založit účet či nastavit tajné údaje, zastavit a vyžádat pouze nezbytný krok. Testovat nepřihlášený zápis, CRUD, mobilní upload a regresi stávajících okének. Zatím pouze schválené zadání, nikoli implementace.
+
+- 18.12.2026 | 1.9.12.10 | Plynulá načítací linka, CSS transform, 100 % až při připravené mapě, reduced motion | commit této změny | CI a přejímka čekají
