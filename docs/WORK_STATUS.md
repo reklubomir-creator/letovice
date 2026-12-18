@@ -223,3 +223,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - Křetínka 8ec4b99 | 288/288, build, Chromium 4×3. Na 5916d6c oba testy mostů prošly, Actions #466 úspěšné, pět souborů Pages shodných s buildem.
 
 - Advent 1.9.13 – ověřeny limity Workers Free, veřejný repozitář a konfigurace radaru. Čeká na ověření přístupu k účtu dle AGENTS.md. Bez změny aplikace 1.9.12.12.
+
+- Advent | e6d5d15 | oddělený Worker pro ověření vlastníka, bez zápisu, pouze mock OAuth. 290 testů, build a Wrangler dry-run. Actions #467 úspěšné, tři soubory Pages včetně okének shodné s buildem. Čeká na adresu Workeru.
