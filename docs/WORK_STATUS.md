@@ -207,3 +207,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | 1.9.12.2 | 4694f7e | P6818, odhad délek podle šířky a úhlu příjezdů. 281/281, build, Chromium 4×2, Actions #455 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
 
 - 18.12.2026 | 1.9.12.3 | 6bca3c7 | P6819, OSM 3476687113 a 3476687114, délky odhadnuty na 4,05 m. 282/282, build, Chromium 4×2, Actions #456 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
+
+- 18.12.2026 | 1.9.12.4 | be68159 | P6820, OSM 2817509751 a 2817509752, model 5,96 a 5,95 m, posun SV o 4 m kvůli 261121133. 283/283, build, Chromium 4×2, Actions #457 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
