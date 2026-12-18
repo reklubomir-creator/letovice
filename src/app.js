@@ -834,11 +834,21 @@ function bind(M){
 
 try{
  const progress=$('progress'),bar=progress.firstElementChild
- let loaded=0
+ let loaded=0,percentFrame=0
+ const percent=$('progressPercent')
  const advance=value=>{
   loaded=Math.max(loaded,Math.min(7,value))
   progress.setAttribute('aria-valuenow',String(loaded))
   bar.style.transform='scaleX('+loaded/7+')'
+  cancelAnimationFrame(percentFrame)
+  const from=Number.parseInt(percent.textContent,10)||0,target=Math.round(loaded/7*100),start=performance.now()
+  const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420
+  const tick=now=>{
+   const t=duration?Math.min(1,(now-start)/duration):1
+   percent.textContent=Math.floor(from+(target-from)*(1-(1-t)**3))+' %'
+   if(t<1)percentFrame=requestAnimationFrame(tick)
+  }
+  if(duration)percentFrame=requestAnimationFrame(tick);else tick(start)
  }
  const raw=await load(()=>advance(Math.min(6,loaded+1)))
  const M=createMap(raw,config,()=>{

@@ -440,3 +440,5 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
  .clean.tablet-fullscreen #tools>div:nth-of-type(2){order:2}
  .clean.tablet-fullscreen #tools>div:first-of-type{order:0}
 }
+
+#progressPercent{font-size:.75rem;font-variant-numeric:tabular-nums;line-height:1;opacity:.85}
