@@ -1,3 +1,7 @@
+# 1.9.12.7
+
+- P6813 ve Zboňku – úplné závory podle OpenStreetMap na obou příjezdech. Polohy a délky ramen jsou odhadnuté podle šířky silnice, nástupišť a budovy zastávky.
+
 # 1.9.12.6
 
 - P6822 – úplné závory na obou příjezdech podle OpenStreetMap. Na západním příjezdu vozidla zastavují před závorou ještě před zatáčkou. Poloha a délky ramen jsou odhadnuté podle ortofota a mapové šířky silnice.

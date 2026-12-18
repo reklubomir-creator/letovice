@@ -234,15 +234,20 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   z.approaches={}
   // Full-width estimates: ČÚZK orthophoto (P6818), OSM crossing:barrier=full
   // P6819 (3476687113/4), P6820 (2817509751/2), P6821 (2817509759/60), P6822 (25770933/2817509777).
-  const fullWidth=['P6818','P6819','P6820','P6821','P6822'].includes(z.number)
+  // P6813 (1602219891/2784435153).
+  const fullWidth=['P6813','P6818','P6819','P6820','P6821','P6822'].includes(z.number)
   const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
   const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
   for(const sign of [-1,1]){
    let chosen=null
+   // Zboněk: clear the platform ends and leave room by the NE station wall.
+   const zbonek=z.number==='P6813'
+   const edgeStart=zbonek&&sign===-1 ? .5 : .75
+   let setback=0
+   if(zbonek)setback=sign===-1?4:3
+   if(z.number==='P6816')setback=1 // skew tracks
+   if(z.number==='P6820'&&sign===-1)setback=6 // building 261121133
    for(let extra=0;extra<=8&&!chosen;extra+=.5){
-    // Allow space for the long P6816 booms beside the skew tracks.
-    // On P6820 the NE boom must also clear the corner of building 261121133.
-    const setback=z.number==='P6816'?1:z.number==='P6820'&&sign===-1?6:0
     const u=sign*(spread+3.3+setback+extra),mid=world(u,0)
     let best=null
     for(const e of roadFind(mid,14)){
@@ -254,7 +259,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
      if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:fullWidth?e.l.w/cosine:e.l.w}
     }
     if(!best)continue
-    for(let edge=.75;edge<=3.75;edge+=.5){
+    for(let edge=edgeStart;edge<=3.75;edge+=.5){
      const offset=best.w/2+edge,v=best.v-sign*offset,base=world(u,v),signal=world(u+sign*.85,v)
      if(!clearRoad(base,.35)||!clearRoad(signal,.35)||!clearOfLines(base,railFind,.9)||!clearOfLines(signal,railFind,.9))continue
      chosen={u,v,arm:offset+.15,roadWidth:best.w,roadCenter:best.v};break

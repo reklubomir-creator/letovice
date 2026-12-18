@@ -213,7 +213,7 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  }
 })
 
-for(const number of ['P6817','P6818','P6819','P6820','P6821','P6822'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
+for(const number of ['P6813','P6817','P6818','P6819','P6820','P6821','P6822'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
  const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
@@ -263,7 +263,24 @@ for(const number of ['P6817','P6818','P6819','P6820','P6821','P6822'])test(numbe
  }
  if(number!=='P6817')for(const sign of [-1,1]){
   const {base,tip}=gateGeometry(z,sign,1)
-  if(number==='P6820'||number==='P6821'||number==='P6822')for(const building of data.buildings){
+  if(number==='P6813'){
+   const {signalBase}=gateGeometry(z,sign,1)
+   const platforms=data.lines.filter(l=>[277226883,277226888].includes(l.id))
+   assert.equal(platforms.length,2)
+   for(const {pts,w} of platforms)for(let k=1;k<pts.length;k++){
+    const a=pts[k-1],b=pts[k]
+    assert.ok(!segmentCross(base,tip,a,b))
+    assert.ok(Math.min(distanceToSegment(base,a,b),distanceToSegment(tip,a,b),
+     distanceToSegment(signalBase,a,b),distanceToSegment(a,base,tip),
+     distanceToSegment(b,base,tip))>w/2+.35,'Keep gate and signal clear of the platform')
+   }
+   const station=data.buildings.find(b=>b.id===258574678).rings[0]
+   for(const p of [base,signalBase]){
+    assert.ok(!pointIn(p,station))
+    assert.ok(station.every((a,k)=>distanceToSegment(p,a,station[(k+1)%station.length])>.4))
+   }
+  }
+  if(number==='P6813'||number==='P6820'||number==='P6821'||number==='P6822')for(const building of data.buildings){
    const ring=building.rings[0]
    assert.ok(!pointIn(base,ring)&&!pointIn(tip,ring)&&
     !ring.some((p,k)=>segmentCross(base,tip,p,ring[(k+1)%ring.length])),
