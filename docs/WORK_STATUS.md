@@ -217,3 +217,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | 1.9.12.7 | 29f7072 | P6813, OSM 1602219891 a 2784435153, odhady SV 5,70 m, JZ 5,96 m. 286/286, build, Chromium 4×2, Actions #460 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
 
 - 18.12.2026 | audit 1.9.12.7 | 9df2556 | docs/RAIL-INVENTORY.md a tools/rail-inventory.mjs. 15 skupin mostů, 11 přejezdů, 3 nejasná místa. Aplikace beze změny. 286/286 a build, Actions #461 úspěšné, soupis i čtyři soubory Pages ověřeny.
+
+- 18.12.2026 | 1.9.12.8 | ba1cb03 | Svitava, odstraněn propad kolejí asi 1,8 m v modelu, sjednocení mostovky a napojení na náspy. 287/287, build, Chromium 4×3, Actions #462 úspěšné, šest souborů Pages shodných s buildem. Ruční přejímka čeká.

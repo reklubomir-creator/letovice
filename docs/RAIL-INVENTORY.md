@@ -4,7 +4,7 @@ Soupis z 18. 12. 2026 vychází z geometrie aplikace a 443 záznamů výškovýc
 
 ## Co zbývá prověřit
 
-1. Začít mostem přes Svitavu (102310647 a 277218800). Ověřit napojení mostovky na násep, opěry a průjezd vlaku ve čtyřech natočeních. Poté Křetínka a další objekty v tabulce.
+1. Svitava (102310647 a 277218800) – opraveno v 1.9.12.8, čeká na ruční přejímku. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.55632,49.57694,16.55722,49.57750&bboxSR=4326&imageSR=3857&size=510,490&format=jpg&f=image). Následuje Křetínka a další objekty v tabulce.
 2. U [340440972](https://www.openstreetmap.org/way/340440972) a [340441004](https://www.openstreetmap.org/way/340441004) uvádí OSM most a vrstvu 1. V mapě chybí protínající linie, na ortofotu ČÚZK zakrývají okolí stromy. Ověřit účel otvoru.
 3. Dva potoky mimo vykreslené mostovky – [1282706904](https://www.openstreetmap.org/way/1282706904) u 49.60144, 16.53256 protíná dvě koleje a [81926043](https://www.openstreetmap.org/way/81926043) u 49.56113, 16.56891 čtyři. OSM uvádí pouze vodní tok, ortofoto ČÚZK nerozlišuje konstrukci pod tratí. Před změnou ověřit propustek, most nebo nepřesnou polohu toku.
 

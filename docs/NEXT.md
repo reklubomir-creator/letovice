@@ -1,6 +1,6 @@
-# Checkpoint 18.12.2026 – 1.9.12.7
+# Checkpoint 18.12.2026 – 1.9.12.8
 
-- Aplikace 29f7072, inventura 9df2556. Místně 286/286 a build. Actions #461 úspěšné, soupis i čtyři soubory Pages ověřeny.
-- [Soupis křížení](RAIL-INVENTORY.md) – 11 přejezdů, nečíslovaná větev patří k P6812. Z 15 skupin mostů je šest nad komunikacemi, osm nad vodou a jedna bez průsečíku. Dva další potoky prověřit, typ konstrukce není doložen. Opakování kontroly viz konec soupisu.
-- Příště pouze most přes Svitavu (49.57722, 16.55677, koleje OSM 102310647 a 277218800). Ověřit podklady, návaznost mostovky na náspy, opěry a průjezd vlaku ve čtyřech natočeních dle ROADMAP. Zachovat korekce přejezdů. Veřejné osvětlení po železniční etapě před 2.0.0.
+- Kód ba1cb030ceb0dcf50dcd24eb84a09b854e8ece4a, základ 1.9.12. Místně 287/287 a build. Actions #462 úspěšné, šest souborů Pages shodných s buildem.
+- Svitava (102310647, 277218800) – společná výška obou kolejí, mostovky a vlaku podle terénu na březích. Výška je modelová. Test tools/svitava-bridge.test.mjs. Chromium – místní vykreslení vozu u obou opěr a uprostřed ve čtyřech natočeních. Ruční přejímka čeká.
+- Příště pouze most přes Křetínku (49.53633, 16.57600, koleje OSM 113988902 a 273610405). Ověřit profil, podklady, napojení a průjezd vlaku podle [soupisu](RAIL-INVENTORY.md). Zachovat opravené mosty a přejezdy. Veřejné osvětlení po železniční etapě před 2.0.0.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. Další plán viz ROADMAP § Navazující plán. STOP.
