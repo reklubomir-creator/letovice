@@ -209,3 +209,50 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
   assert.ok(state.d>stop.at)
  }
 })
+
+test('P6817 Stvolová keeps both approaches closed between trains on adjacent tracks',()=>{
+ const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
+ const data=prepareCity(read('city'),read('square'))
+ const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
+ const index=crossings.findIndex(z=>z.number==='P6817'),z=crossings[index]
+ assert.deepEqual(crossingGateSigns(z),[-1,1])
+ const windows=crossings.map(()=>[])
+ for(const raw of data.tracks){
+  const track=alignment(raw,()=>329),range=crossingTrackRange(z,track)
+  assert.ok(range)
+  // Place the next train six seconds after the previous tail clears.
+  const entry=windows[index].length?windows[index][0][1]+6:30
+  const window=crossingTrainWindow(range,5,t=>range[0]-8.7+(t-entry)*10,0,100)
+  assert.ok(window)
+  windows[index].push(window)
+  for(const sign of [-1,1]){
+   const {base,tip,signalBase}=gateGeometry(z,sign,1)
+   assert.ok(gateGeometry(z,sign,0).tip[2]>tip[2])
+   for(let k=1;k<track.pts.length;k++){
+    const a=track.pts[k-1],b=track.pts[k]
+    if(distanceToSegment(base,a,b)>18)continue
+    assert.ok(!segmentCross(base,tip,a,b))
+    assert.ok(Math.min(distanceToSegment(base,a,b),distanceToSegment(tip,a,b),
+     distanceToSegment(signalBase,a,b),distanceToSegment(a,base,tip),distanceToSegment(b,base,tip))>=1.9)
+   }
+  }
+ }
+ assert.equal(windows[index].length,2)
+ const [[start],[,end]]=windows[index]
+ const stateAt=t=>crossingStates(crossings,windows,t)[index]
+ for(let t=start;t<=end;t+=.25)assert.deepEqual(stateAt(t),{mode:'red',blocked:true,arm:1})
+ assert.deepEqual(stateAt(end+10),{mode:'white',blocked:false,arm:0})
+ const road=data.lines.find(l=>l.id===z.intersectingRoadId)
+ for(const path of [road.pts,road.pts.slice().reverse()]){
+  const l=distancePath(path),gates=routeGates(l,crossings).filter(g=>g.k===index)
+  assert.equal(gates.length,1)
+  const {gate,at}=gates[0],origin=gate-5,state={d:origin,time:0,speed:5}
+  const bus={l,gates,state,target:t=>origin+t*10,half:2,width:1,maxSpeed:12}
+  for(let t=start;t<end+16;t+=.1){
+   const {blocked}=stateAt(t)
+   advanceRoad([bus],blocked?new Set([index]):new Set(),.1)
+   if(blocked)assert.ok(state.d+bus.half<gate)
+  }
+  assert.ok(state.d>at)
+ }
+})
