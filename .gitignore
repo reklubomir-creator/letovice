@@ -5,3 +5,8 @@ node_modules/
 *.pyc
 .DS_Store
 data/osm-attributes.json
+
+.wrangler/
+.dev.vars*
+.env
+.env.*
