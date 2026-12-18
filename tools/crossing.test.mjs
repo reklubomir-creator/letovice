@@ -7,6 +7,10 @@ import {alignment,coach} from '../src/rail.js'
 import {routeGates,advanceRoad} from '../src/road-traffic.js'
 import {drawGates} from '../src/traffic.js'
 import {readFileSync} from 'node:fs'
+function gateContext(){
+  const noop=()=>{}
+  return Object.fromEntries(['beginPath','moveTo','lineTo','stroke','fill','closePath','save','transform','restore','fillRect','arc','fillText'].map(key=>[key,noop]))
+}
 const w=[[100,120]]
 const distanceToSegment=(p,a,b)=>{
  const dx=b[0]-a[0],dy=b[1]-a[1]
@@ -184,8 +188,7 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  }
  for(const q of [0,1,2,3])for(const arm of [0,1]){
   const cam=camera(()=>329,q),enqueued=[]
-  const noop=()=>{}
-  const ctx=Object.fromEntries(['beginPath','moveTo','lineTo','stroke','fill','closePath','save','transform','restore','fillRect','arc','fillText'].map(key=>[key,noop]))
+  const ctx=gateContext()
   const M={cam,c:ctx,z:9,screen:(...p)=>cam.proj(...p).map(v=>v*9)}
   const queue=(p,paint)=>{assert.ok(p.every(Number.isFinite));enqueued.push(paint)}
   for(const z of [main,fork])drawGates(M,z,{mode:arm?'red':'white',arm},0,queue,main.number)
@@ -210,7 +213,7 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  }
 })
 
-for(const number of ['P6817','P6818','P6819','P6820'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
+for(const number of ['P6817','P6818','P6819','P6820','P6821'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
  const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
@@ -243,9 +246,24 @@ for(const number of ['P6817','P6818','P6819','P6820'])test(number+' keeps both a
  for(let t=start;t<=end;t+=.25)assert.deepEqual(stateAt(t),{mode:'red',blocked:true,arm:1})
  assert.deepEqual(stateAt(end+10),{mode:'white',blocked:false,arm:0})
  const road=data.lines.find(l=>l.id===z.intersectingRoadId)
- if(number==='P6818'||number==='P6819'||number==='P6820')for(const sign of [-1,1]){
+ if(number==='P6821'){
+  const east=z.approaches[-1]
+  assert.ok(gateGeometry(z,-1,1).base[0]>z.x)
+  assert.ok(east.mainHead<0&&east.sideHead>0)
+  assert.ok(!z.approaches[1].sideHead)
+  for(const q of [0,1,2,3]){
+   const cam=camera(()=>329,q),c=gateContext()
+   let fronts=0,backs=0
+   c.arc=()=>fronts++
+   c.fillText=()=>backs++
+   drawGates({cam,c,z:9,screen:(...p)=>cam.proj(...p).map(v=>v*9)},z,
+    {mode:'red',arm:1},0,(_,paint)=>paint())
+   assert.equal(fronts/3+backs,3,'Three panels with three lamps per visible front')
+  }
+ }
+ if(number!=='P6817')for(const sign of [-1,1]){
   const {base,tip}=gateGeometry(z,sign,1)
-  if(number==='P6820')for(const building of data.buildings){
+  if(number==='P6820'||number==='P6821')for(const building of data.buildings){
    const ring=building.rings[0]
    assert.ok(!pointIn(base,ring)&&!pointIn(tip,ring)&&
     !ring.some((p,k)=>segmentCross(base,tip,p,ring[(k+1)%ring.length])),

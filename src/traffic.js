@@ -534,7 +534,8 @@ export function drawGates(M,z,state,now,queue,number=z.number){
   })
   if(sideHead){
    const [dx,dy]=approachNormal(g.angle+sideHead,side)
-   head(x+.76*unit*ny,y-.76*unit*nx,nx,ny)
+   const [mx,my]=approachNormal(g.angle+(z.approaches[sign].mainHead??0),side)
+   head(x+.76*unit*ny,y-.76*unit*nx,mx,my)
    head(x-.90*unit*ny,y+.90*unit*nx,dx,dy)
   }else head(x,y,nx,ny)
   })

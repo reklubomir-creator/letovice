@@ -233,8 +233,8 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
  for(const z of crossings){
   z.approaches={}
   // Full-width estimates: ČÚZK orthophoto (P6818), OSM crossing:barrier=full
-  // P6819 (3476687113/4) and P6820 (2817509751/2). Project width along the boom.
-  const fullWidth=z.number==='P6818'||z.number==='P6819'||z.number==='P6820'
+  // P6819 (3476687113/4), P6820 (2817509751/2), P6821 (2817509759/60).
+  const fullWidth=z.number==='P6818'||z.number==='P6819'||z.number==='P6820'||z.number==='P6821'
   const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
   const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
   for(const sign of [-1,1]){
@@ -279,6 +279,12 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   }
   if(fullWidth){
    z.barrierConfig={[-1]:{coverage:'full'},1:{coverage:'full'}}
+  }
+  if(z.number==='P6821'){
+   // SŽ: three heads on two posts. Estimate the split toward both
+   // directions of the main road on the east (negative local axis).
+   z.approaches[-1].mainHead=-Math.PI/3
+   z.approaches[-1].sideHead=Math.PI/3
   }
   if(z.number==='P6815'){
    // July 2026 panorama: an opposing pair by the bridge and one longer

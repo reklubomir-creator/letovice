@@ -1,3 +1,7 @@
+# 1.9.12.5
+
+- P6821 – úplné závory a tři výstražné hlavy na dvou stožárech. Dvojice na východě míří k oběma směrům hlavní silnice. Umístění dvojice, úhly a délky ramen jsou odhadnuté podle mapy.
+
 # 1.9.12.4
 
 - P6820 – úplné závory podle OpenStreetMap na obou příjezdech. Severovýchodní závora je dál od kolejí, aby se při sklopení vyhnula budově. Polohy a délky kolem 6 m jsou modelové.
