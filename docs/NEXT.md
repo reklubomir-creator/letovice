@@ -8,3 +8,5 @@
 - [Limity Workers Free](https://developers.cloudflare.com/workers/platform/limits/) – 100 000 požadavků/den, 10 ms CPU, 128 MB. Návrh: mobilní komprese, serverové ověření správce, neveřejné ověření a překódování snímků před publikací. Do veřejného GitHubu jen schválené výstupy, zápis s kontrolou výchozího SHA. Ověřit bezpečnost, limity a latenci před vydáním.
 - Po návratu k železnici prověřit otvor u OSM 340440972 a 340441004 dle [soupisu](RAIL-INVENTORY.md). Bez podkladů neměnit geometrii. Veřejné osvětlení po železniční etapě před 2.0.0.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. STOP.
+
+- 18.12.2026: uživatel odložil Cloudflare a doménu do práce u počítače. Pokračovat nezávislými částmi administrace. Izolovaná validace návrhu src/advent-admin-draft.js (3b33578), tři testy (6b39c9f); CI zatím neověřeno, bez integrace do mapy. Další krok: mobilní formulář využívající validaci, bez publikace a bez obcházení autentizace.
