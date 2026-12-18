@@ -1,3 +1,7 @@
+# 1.9.12.6
+
+- P6822 – úplné závory na obou příjezdech podle OpenStreetMap. Na západním příjezdu vozidla zastavují před závorou ještě před zatáčkou. Poloha a délky ramen jsou odhadnuté podle ortofota a mapové šířky silnice.
+
 # 1.9.12.5
 
 - P6821 – úplné závory a tři výstražné hlavy na dvou stožárech. Dvojice na východě míří k oběma směrům hlavní silnice. Umístění dvojice, úhly a délky ramen jsou odhadnuté podle mapy.

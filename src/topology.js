@@ -233,8 +233,8 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
  for(const z of crossings){
   z.approaches={}
   // Full-width estimates: ČÚZK orthophoto (P6818), OSM crossing:barrier=full
-  // P6819 (3476687113/4), P6820 (2817509751/2), P6821 (2817509759/60).
-  const fullWidth=z.number==='P6818'||z.number==='P6819'||z.number==='P6820'||z.number==='P6821'
+  // P6819 (3476687113/4), P6820 (2817509751/2), P6821 (2817509759/60), P6822 (25770933/2817509777).
+  const fullWidth=['P6818','P6819','P6820','P6821','P6822'].includes(z.number)
   const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
   const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
   for(const sign of [-1,1]){
@@ -279,6 +279,21 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   }
   if(fullWidth){
    z.barrierConfig={[-1]:{coverage:'full'},1:{coverage:'full'}}
+  }
+  if(z.number==='P6822'&&z.intersectingRoadId===1178590454){
+   // ČÚZK: the west gate spans the south leg before the sharp bend.
+   // Estimate distance along the road so routeGates stops at the same arm.
+   const road=motor.find(l=>l.id===z.intersectingRoadId)
+   const path=distancePath(road.pts),offset=14.5
+   const i=path.pts.findIndex((p,k)=>k>0&&nearest([z.x,z.y],{a:path.pts[k-1],b:p}).d<.1)
+   if(i>0){
+    const [ex,ey]=path.pts[i],at=path.d[i]-Math.hypot(ex-z.x,ey-z.y)
+    if(at>offset){
+     const [x,y,dx,dy]=along(path,at-offset)
+     z.approaches[-1]={center:[x,y],angle:Math.atan2(dy,dx),u:-offset,
+      v:road.w/2+.75,roadWidth:road.w,roadCenter:0}
+    }
+   }
   }
   if(z.number==='P6821'){
    // SŽ: three heads on two posts. Estimate the split toward both

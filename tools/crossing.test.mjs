@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {crossingState,crossingStates,crossingLights,crossingTrackRange,crossingTrainWindow} from '../src/crossing.js'
 import {crossingGateSigns,gateGeometry,prepareCity,segmentCross,transportDetails} from '../src/topology.js'
-import {camera,clamp,geo,cityData,distancePath,pointIn} from '../src/geo.js'
+import {camera,clamp,geo,cityData,distancePath,pointIn,along} from '../src/geo.js'
 import {alignment,coach} from '../src/rail.js'
 import {routeGates,advanceRoad} from '../src/road-traffic.js'
 import {drawGates} from '../src/traffic.js'
@@ -213,7 +213,7 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  }
 })
 
-for(const number of ['P6817','P6818','P6819','P6820','P6821'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
+for(const number of ['P6817','P6818','P6819','P6820','P6821','P6822'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
  const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
@@ -263,7 +263,7 @@ for(const number of ['P6817','P6818','P6819','P6820','P6821'])test(number+' keep
  }
  if(number!=='P6817')for(const sign of [-1,1]){
   const {base,tip}=gateGeometry(z,sign,1)
-  if(number==='P6820'||number==='P6821')for(const building of data.buildings){
+  if(number==='P6820'||number==='P6821'||number==='P6822')for(const building of data.buildings){
    const ring=building.rings[0]
    assert.ok(!pointIn(base,ring)&&!pointIn(tip,ring)&&
     !ring.some((p,k)=>segmentCross(base,tip,p,ring[(k+1)%ring.length])),
@@ -279,7 +279,14 @@ for(const number of ['P6817','P6818','P6819','P6820','P6821'])test(number+' keep
  for(const path of [road.pts,road.pts.slice().reverse()]){
   const l=distancePath(path),gates=routeGates(l,crossings).filter(g=>g.k===index)
   assert.equal(gates.length,1)
-  const {gate,at}=gates[0],origin=gate-5,state={d:origin,time:0,speed:5}
+  const {gate,at,dir}=gates[0],origin=gate-5,state={d:origin,time:0,speed:5}
+  if(number==='P6822'){
+   const {base,tip}=gateGeometry(z,-dir,1)
+   const [x,y,dx,dy]=along(l,gate)
+   assert.ok(distanceToSegment([x,y],base,tip)<.01)
+   assert.ok(Math.abs(dx*(tip[0]-base[0])+dy*(tip[1]-base[1]))<.01)
+   if(dir===1)assert.ok(dy<-.95,'West gate is before the bend')
+  }
   const bus={l,gates,state,target:t=>origin+t*10,half:2,width:1,maxSpeed:12}
   for(let t=start;t<end+16;t+=.1){
    const {blocked}=stateAt(t)
