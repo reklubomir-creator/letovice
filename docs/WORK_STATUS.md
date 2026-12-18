@@ -201,3 +201,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | audit P6816 na 1.9.12.1 | Ortofoto ČÚZK a obě přiřazení délek zkontrolovány. Minimální modelový odstup 2,67 m, po záměně 2,64 m. Skutečné strany a čepy vyžadují další podklad, viz NEXT. Kód a nasazení beze změny.
 
 - P6816 | Mapy.com 16. 8. 2016 – jeden příjezd, sklopená závora přes vozovku. Opačný pohled není k dispozici. Model 1.9.12.1 beze změny.
+
+- 18.12.2026 | audit P6817 Stvolová | 1.9.12.1 | e17f40b | dva vlaky na sousedních kolejích, oba příjezdy, 280/280, build, renderer 4×2. Actions #453 úspěšné, pět souborů Pages shodných s buildem. Délky 3,5 m modelové. Geometrie beze změny.

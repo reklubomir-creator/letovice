@@ -1,9 +1,7 @@
 # Checkpoint 18.12.2026 – 1.9.12.1
 
-- Kód 5a9abd5943b43312f345312f72b9c7c703a0b088, základ 1.9.12. Actions #452 úspěšné, čtyři soubory Pages shodné s buildem.
-- P6816 U Kolářova mlýna má společné stožáry s výstražníky a ramena bez svítilen. Podle auditu ze 17.12. má [projekt SŽ PS 03 §4.6.3](https://smlouvy.gov.cz/smlouva/soubor/30540527/2149_2023_ZTP.pdf#page=15) délky 6 a 6,5 m. Západ 6 m, východ 6,5 m a posun obou stožárů o 1 m dál od kolejí jsou modelové odhady.
-- Místně 279/279 testů a build. tools/crossing.test.mjs kontroluje odstup ≥1,9 m od obou os kolejí, překrytí vozovky, zastavení a rozjezd z obou stran. Chromium – samostatný renderer závor, otevřeno i zavřeno ve čtyřech natočeních.
-- Kontrola 18.12. [Ortofoto ČR © ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56543,49.56488,16.56635,49.56536&bboxSR=4326&imageSR=3857&size=768,616&format=jpg&f=image) potvrzuje šikmé křížení dvou kolejí. Čepy ani délky nelze spolehlivě odečíst. Nejmenší vzdálenost sklopeného ramena od osy koleje v modelu (západ/východ) je 2,81/2,67 m, po prohození délek 2,64/2,84 m. Obě varianty splňují 1,9 m, z výpočtu nelze vybrat skutečnou.
-- Mapy.com 16. 8. 2016 (snímek v chatu) ukazuje vpravo výstražník a sklopené rameno přes vozovku. Společné uchycení ani dnešní rozměry ze snímku nelze potvrdit. Uživatel opačný pohled nemá. Strany a čepy zpřesnit až s novým podkladem. Ruční přejímka čeká.
-- Další technický krok – audit P6817 ve Stvolové podle ROADMAP.
+- Aplikace 5a9abd5, základ 1.9.12. Test e17f40b, místně 280/280 a build. Actions #453 úspěšné, pět souborů Pages shodných s buildem.
+- P6817 Stvolová – dvě ramena a dva výstražníky podle popisu SŽ z roku 2023 v PERFORMANCE-1.9.8.md. [Ortofoto ČR © ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.54234,49.58900,16.54330,49.58956&bboxSR=4326&imageSR=3857&size=700,630&format=jpg&f=image) zachycuje vlak, část přejezdu zakrytá. Model má oddělené sloupky a dvě ramena po 3,5 m přes příjezdové pruhy. Skutečné délky, uchycení a rozsah uzavření po opravě neověřeny. Geometrii měnit až podle průkazného podkladu.
+- tools/crossing.test.mjs ověřuje obě koleje, odstup ≥1,9 m, výstrahu bez zvednutí mezi vlaky s mezerou 6 s a zastavení i rozjezd z obou stran. Chromium – samostatný renderer otevřeno/zavřeno ve čtyřech natočeních. Ruční přejímka čeká.
+- Příště audit P6818. U P6816 zůstávají polohy a přiřazení délek odhadem, viz WORK_STATUS.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. Další plán viz ROADMAP § Navazující plán. STOP.

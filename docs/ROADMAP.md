@@ -6,7 +6,7 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 1. Adventní okénka: po dodání ZIPu nejdřív zkontrolovat čísla dnů, adresy a fotky. Zápis a zveřejnění skutečných podkladů až po schválení. Při čekání na ZIP může pokračovat technický plán.
 2. P6816 U Kolářova mlýna – kontrola dostupných podkladů dokončena, model a testy 1.9.12.1. Polohy stožárů a přiřazení délek zůstávají odhadem, viz NEXT.
-3. P6817 ve Stvolové: prověřit skutečné uspořádání a porovnat s mapou. Potom zbývající úrovňová a mimoúrovňová křížení podle doložených podkladů.
+3. P6817 ve Stvolové: audit a testy v 1.9.12.1, délky a uchycení po opravě neověřeny. Dále audit P6818, potom zbývající úrovňová a mimoúrovňová křížení podle doložených podkladů.
 4. GPS IDS JMK: při nejbližší příležitosti ručně ověřit plynulost konkrétního živého spoje na iPhonu.
 5. Nákladní vlaky: v roce 2027 ověřit zdroj, jeho pokrytí a podmínky zveřejnění.
 
