@@ -213,3 +213,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | 1.9.12.5 | 38df384 | P6821, OSM 2817509759 a 2817509760, model 5,95 a 6,15 m, tři hlavy dle SŽ, umístění dvojice odhadnuto. 284/284, build, Chromium 4×2, Actions #458 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
 
 - 18.12.2026 | 1.9.12.6 | 5a036ff | P6822, OSM 25770933 a 2817509777, obě ramena 4,05 m, západní před zatáčkou 14,5 m po silnici od středu (odhady). 285/285, build, Chromium 4×2, Actions #459 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
+
+- 18.12.2026 | 1.9.12.7 | 29f7072 | P6813, OSM 1602219891 a 2784435153, odhady SV 5,70 m, JZ 5,96 m. 286/286, build, Chromium 4×2, Actions #460 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
