@@ -205,3 +205,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | audit P6817 Stvolová | 1.9.12.1 | e17f40b | dva vlaky na sousedních kolejích, oba příjezdy, 280/280, build, renderer 4×2. Actions #453 úspěšné, pět souborů Pages shodných s buildem. Délky 3,5 m modelové. Geometrie beze změny.
 
 - 18.12.2026 | 1.9.12.2 | 4694f7e | P6818, odhad délek podle šířky a úhlu příjezdů. 281/281, build, Chromium 4×2, Actions #455 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.
+
+- 18.12.2026 | 1.9.12.3 | 6bca3c7 | P6819, OSM 3476687113 a 3476687114, délky odhadnuty na 4,05 m. 282/282, build, Chromium 4×2, Actions #456 úspěšné, pět souborů Pages shodných s buildem. Ruční přejímka čeká.

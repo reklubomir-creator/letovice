@@ -1,7 +1,7 @@
-# Checkpoint 18.12.2026 – 1.9.12.2
+# Checkpoint 18.12.2026 – 1.9.12.3
 
-- Kód 4694f7e6e8717eb4abf1742098e090aa61b8b1f4, základ 1.9.12. Místně 281/281 a build. Actions #455 úspěšné, pět souborů Pages shodných s buildem.
-- P6818 – [ortofoto ČR © ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.54070,49.59136,16.54104,49.59161&bboxSR=4326&imageSR=3857&size=620,700&format=jpg&f=image) naznačuje uzavření celé vozovky. Model podle místního úhlu a šířky 3,3 m má ramena asi 4,20 m a 4,06 m místo 2,55 m. Skutečné délky a uchycení neověřeny, PDF SŽ vrátilo 503.
-- tools/crossing.test.mjs kontroluje dosah k protější hraně, odstup od kolejí ≥1,9 m, dva vlaky po sobě a zastavení i rozjezd oběma směry. Chromium – závory na půdorysu vozovky otevřené a zavřené ve čtyřech natočeních. Ruční přejímka čeká.
-- Příště audit P6819 podle mapových dat a podkladů. Po železniční etapě veřejné osvětlení dle AGENTS.md před 2.0.0.
+- Kód 6bca3c7e6655a7686bfc87eda5b2ba07c99dcc3e, základ 1.9.12. Místně 282/282 a build. Actions #456 úspěšné, pět souborů Pages shodných s buildem.
+- P6819 – úplné závory podle OSM [3476687113](https://www.openstreetmap.org/node/3476687113) a [3476687114](https://www.openstreetmap.org/node/3476687114), oba crossing:barrier=full. [Ortofoto ČR © ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.53809,49.59383,16.53873,49.59429&bboxSR=4326&imageSR=3857&size=590,650&format=jpg&f=image). Délka obou ramen 4,05 m místo 2,55 m podle šířky 3,3 m a odstupu 0,75 m. Délky a uchycení jsou modelové.
+- tools/crossing.test.mjs kontroluje dosah k protější hraně podle úseku pod ramenem, odstup od kolejí ≥1,9 m, dva vlaky za sebou a oba směry dopravy. Chromium – závory na půdorysu vozovky otevřené a zavřené ve čtyřech natočeních. Ruční přejímka čeká.
+- Příště audit P6820 podle mapových dat a podkladů. Po železniční etapě veřejné osvětlení dle AGENTS.md před 2.0.0.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. Další plán viz ROADMAP § Navazující plán. STOP.
