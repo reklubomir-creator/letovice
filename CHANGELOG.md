@@ -1,3 +1,7 @@
+# 1.9.12.1
+
+- P6816 U Kolářova mlýna má závory na společných stožárech s výstražníky. Délky 6 a 6,5 m podle projektu SŽ, přiřazení stran a polohy stožárů jsou odhady podle mapy.
+
 # 1.9.12
 
 - Místní import adventních okének z jednoho ZIPu s tabulkou a fotkami. Kontrola ověří dny a adresy před zápisem, fotografie se zmenší a zbaví metadat.

@@ -62,12 +62,12 @@ test('Only the mapped Tyršova crossing P6815 has active barrier LEDs',()=>{
  assert.ok(Math.hypot(led[0].x-x,led[0].y-y)<20)
 })
 
-test('Letovice stop and Tyršova use their observed gate layouts and one stop line per direction',()=>{
+test('P6814–P6816 use configured gate layouts and one stop line per direction',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
  const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
  const tracks=data.tracks.map(raw=>alignment(raw,()=>329))
- for(const [number,signs] of [['P6814',[-1,1]],['P6815',[-1,-2,1]]]){
+ for(const [number,signs] of [['P6814',[-1,1]],['P6815',[-1,-2,1]],['P6816',[-1,1]]]){
   const index=crossings.findIndex(z=>z.number===number),z=crossings[index]
   assert.deepEqual(crossingGateSigns(z),signs)
   const arms=signs.map(sign=>{
@@ -91,9 +91,10 @@ test('Letovice stop and Tyršova use their observed gate layouts and one stop li
    assert.ok(Math.min(...offsets)<=roadCenter-roadWidth/2+1e-8)
    assert.ok(Math.max(...offsets)>=roadCenter+roadWidth/2-1e-8)
   }
-  if(number==='P6814'){
+  if(number!=='P6815'){
+   assert.ok(!z.armLights)
    const lengths=arms.map(g=>Math.hypot(g.tip[0]-g.hinge[0],g.tip[1]-g.hinge[1]))
-   assert.deepEqual(lengths.map(n=>Math.round(n*10)/10),[6,5.5])
+   assert.deepEqual(lengths.map(n=>Math.round(n*10)/10),number==='P6814'?[6,5.5]:[6,6.5])
   }else{
    const [right,left]=arms
    assert.ok(localV(right.tip)<=localV(left.tip),'West arms meet across the road')

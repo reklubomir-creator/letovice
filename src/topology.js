@@ -237,7 +237,8 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   for(const sign of [-1,1]){
    let chosen=null
    for(let extra=0;extra<=8&&!chosen;extra+=.5){
-    const u=sign*(spread+3.3+extra),mid=world(u,0)
+    // Allow space for the long P6816 booms beside the skew tracks.
+    const u=sign*(spread+3.3+(z.number==='P6816'?1:0)+extra),mid=world(u,0)
     let best=null
     for(const e of roadFind(mid,14)){
      const q=segmentCross(e.a,e.b,world(u,-12),world(u,12))
@@ -262,6 +263,12 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    z.sharedMast=true
    z.barrierConfig={[-1]:{length:6},1:{length:5.5}}
    east.v=east.roadCenter-east.roadWidth/2-.30
+  }
+  if(z.number==='P6816'){
+   // SŽ PS 03: combined masts, unlit booms. Side assignment and
+   // mast positions are estimates fitted to the mapped road.
+   z.sharedMast=true
+   z.barrierConfig={[-1]:{length:6},1:{length:6.5}}
   }
   if(z.number==='P6815'){
    // July 2026 panorama: an opposing pair by the bridge and one longer
