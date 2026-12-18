@@ -9,7 +9,7 @@ import {flowTracks,rippleSites} from './water-life.js'
 import {forestStart} from './performance.js'
 import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
-import {railLift,viaduct,otherDecks,spans,roadId,stationBlend} from './bridge.js'
+import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,svitavaBlend} from './bridge.js'
 import {railPoint} from './rail.js'
 import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
@@ -509,7 +509,7 @@ export function ground(a,data,trees){
   }run=[]}
   for(let i=0;i<=n;i++){
    const d=l.len*i/n,[x,y]=along(l,d)
-   if(stationBlend(x,y)>.001)run.push(d)
+   if(stationBlend(x,y)>.001||svitavaBlend(x,y)>.001)run.push(d)
    else bed()
   }
   bed()

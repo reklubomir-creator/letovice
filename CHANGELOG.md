@@ -1,3 +1,7 @@
+# 1.9.12.8
+
+- Železniční most přes Svitavu – obě koleje a vlaky drží výšku mostovky i nad korytem. Na obou březích navazuje kolejové lože na násep. Výška mostu je modelová.
+
 # 1.9.12.7
 
 - P6813 ve Zboňku – úplné závory podle OpenStreetMap na obou příjezdech. Polohy a délky ramen jsou odhadnuté podle šířky silnice, nástupišť a budovy zastávky.

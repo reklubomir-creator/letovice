@@ -102,9 +102,31 @@ export function stationDeckElevation(height){
  const road=(height(...localPoint(g,-g.w-4,0))+height(...localPoint(g,g.w+4,0)))/2
  return Math.max(terrainZ(approach),terrainZ(road)+g.h)
 }
+// The Svitava valley terrain describes the riverbed, not the track surface.
+// Use one level from the two banks and ease into the original embankments.
+const svitava=axes.find(a=>a.ids.includes(102310647))
+const bankLevels=new WeakMap()
+function svitavaLevel(height){
+ if(!bankLevels.has(height)){
+  const g=svitava,d=g.b+15
+  const banks=height(...localPoint(g,0,-d))+height(...localPoint(g,0,d))
+  bankLevels.set(height,terrainZ(banks/2)+g.h)
+ }
+ return bankLevels.get(height)
+}
+export function svitavaBlend(x,y){
+ const g=svitava
+ if(Math.abs(x-g.x)>70||Math.abs(y-g.y)>70)return 0
+ const v=Math.abs(down(g,x,y)),u=Math.abs(across(g,x,y))
+ if(v>=g.b+46||u>=g.w+8)return 0
+ return (1-smooth(Math.max(0,(v-g.b-4)/42)))*(1-smooth(Math.max(0,(u-g.w)/8)))
+}
 export function railElevation(x,y,height,ground=height(x,y)){
  const f=stationBlend(x,y)
- if(!f)return terrainZ(ground)+railLift(x,y)
+ if(!f){
+  const original=terrainZ(ground)+railLift(x,y),blend=svitavaBlend(x,y)
+  return blend?original+(svitavaLevel(height)-original)*blend:original
+ }
  return terrainZ(ground)*(1-f)+stationDeckElevation(height)*f
 }
 
@@ -123,10 +145,13 @@ export function otherDecks(a){
  for(const g of axes){
   if(!a.visible(...point(g.x,g.y),s*48))continue
   const {h,b}=g,w=(-cam.S*g.C+cam.C*g.S>0?1:-1)*g.w
-  const station=g===stationBridge,deckZ=station?stationDeckElevation(cam.height):null
+  const station=g===stationBridge,river=g===svitava
+  const deckZ=station?stationDeckElevation(cam.height):river?svitavaLevel(cam.height):null
   const p=(u,v,z)=>{
    const xy=localPoint(g,u,v)
-   if(!station)return point(...xy,z)
+   if(!station&&!river)return point(...xy,z)
+   // Keep the fascia parallel to the slab even when the banks differ.
+   if(river&&Math.abs(v)<=b&&z>=h-.48)return point(...xy,deckZ+z-h,329)
    const base=terrainZ(cam.height(...xy))
    const top=Math.abs(v)<=b+1?deckZ:railElevation(...xy,cam.height)
    const fraction=z/Math.max(.001,rise(g,v))
@@ -148,6 +173,14 @@ export function otherDecks(a){
   }
   poly([p(w,-b,h-thickness),p(w,b,h-thickness),p(w,b,h),p(w,-b,h)],P.wall,P.ink,.15*s)
   line([p(w,-b,h-thickness),p(w,b,h-thickness)],P.dark,.24*s)
+  if(river){
+   // Close the gap between the slab and the two separate ballast strips.
+   for(const sign of [-1,1])for(let j=0;j<20;j+=2){
+    const v=sign*(b+j),end=v+sign*2
+    const a=rise(g,v),e=rise(g,end)
+    poly([p(-w,v,a),p(w,v,a),p(w,end,e),p(-w,end,e)],P.stone)
+   }
+  }
   // Opaque ballast across the whole slab, with no inferred railings.
   poly(quad(-w,-b,w,b,h),P.stone,P.edge,.14*s)
   for(const u of [-w,w])line([p(u,-b,h),p(u,b,h)],P.wall,.28*s)
