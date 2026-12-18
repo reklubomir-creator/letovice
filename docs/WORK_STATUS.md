@@ -221,3 +221,5 @@ Veřejná interaktivní přejímka 1.8.9 dokončena na přejímací URL v Chromi
 - 18.12.2026 | 1.9.12.8 | ba1cb03 | Svitava, odstraněn propad kolejí asi 1,8 m v modelu, sjednocení mostovky a napojení na náspy. 287/287, build, Chromium 4×3, Actions #462 úspěšné, šest souborů Pages shodných s buildem. Ruční přejímka čeká.
 
 - Křetínka 8ec4b99 | 288/288, build, Chromium 4×3. Na 5916d6c oba testy mostů prošly, Actions #466 úspěšné, pět souborů Pages shodných s buildem.
+
+- Advent 1.9.13 – ověřeny limity Workers Free, veřejný repozitář a konfigurace radaru. Čeká na ověření přístupu k účtu dle AGENTS.md. Bez změny aplikace 1.9.12.12.
