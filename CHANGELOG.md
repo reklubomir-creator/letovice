@@ -1,3 +1,7 @@
+# 1.9.12.3
+
+- P6819 – závory na obou příjezdech uzavírají celou vozovku podle údajů OpenStreetMap. Délka 4,05 m je odhad podle šířky silnice v mapě.
+
 # 1.9.12.2
 
 - P6818 – obě závory pokrývají celou vozovku. Délky jsou odhadnuté z místního směru a šířky silnice podle uspořádání na ortofotu ČÚZK.

@@ -232,6 +232,9 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
  const clearRoad=(p,margin)=>clearOfLines(p,roadFind,margin)
  for(const z of crossings){
   z.approaches={}
+  // Full-width estimates: ČÚZK orthophoto (P6818), OSM crossing:barrier=full
+  // on nodes 3476687113 and 3476687114 (P6819). Project width along the boom.
+  const fullWidth=z.number==='P6818'||z.number==='P6819'
   const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
   const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
   for(const sign of [-1,1]){
@@ -246,7 +249,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
      const cosine=Math.abs(Math.cos(nearest(q,e).angle-z.angle))
      if(cosine<.55)continue
      const v=-(q[0]-z.x)*si+(q[1]-z.y)*co
-     if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:z.number==='P6818'?e.l.w/cosine:e.l.w}
+     if(!best||Math.abs(v)<Math.abs(best.v))best={v,w:fullWidth?e.l.w/cosine:e.l.w}
     }
     if(!best)continue
     for(let edge=.75;edge<=3.75;edge+=.5){
@@ -272,9 +275,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    z.sharedMast=true
    z.barrierConfig={[-1]:{length:6},1:{length:6.5}}
   }
-  if(z.number==='P6818'){
-   // ČÚZK orthophoto: estimate full booms from the road width projected
-   // along each arm above. The west approach bends before the tracks.
+  if(fullWidth){
    z.barrierConfig={[-1]:{coverage:'full'},1:{coverage:'full'}}
   }
   if(z.number==='P6815'){
