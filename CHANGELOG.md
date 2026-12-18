@@ -1,3 +1,7 @@
+# 1.9.12.4
+
+- P6820 – úplné závory podle OpenStreetMap na obou příjezdech. Severovýchodní závora je dál od kolejí, aby se při sklopení vyhnula budově. Polohy a délky kolem 6 m jsou modelové.
+
 # 1.9.12.3
 
 - P6819 – závory na obou příjezdech uzavírají celou vozovku podle údajů OpenStreetMap. Délka 4,05 m je odhad podle šířky silnice v mapě.

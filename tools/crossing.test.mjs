@@ -210,7 +210,7 @@ test('Sasina has three synchronised assemblies across both mapped branches',()=>
  }
 })
 
-for(const number of ['P6817','P6818','P6819'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
+for(const number of ['P6817','P6818','P6819','P6820'])test(number+' keeps both approaches closed between trains on adjacent tracks',()=>{
  const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
  const data=prepareCity(read('city'),read('square'))
  const {crossings}=transportDetails(data.lines,data.props,data.buildings,data.zones)
@@ -243,8 +243,14 @@ for(const number of ['P6817','P6818','P6819'])test(number+' keeps both approache
  for(let t=start;t<=end;t+=.25)assert.deepEqual(stateAt(t),{mode:'red',blocked:true,arm:1})
  assert.deepEqual(stateAt(end+10),{mode:'white',blocked:false,arm:0})
  const road=data.lines.find(l=>l.id===z.intersectingRoadId)
- if(number==='P6818'||number==='P6819')for(const sign of [-1,1]){
+ if(number==='P6818'||number==='P6819'||number==='P6820')for(const sign of [-1,1]){
   const {base,tip}=gateGeometry(z,sign,1)
+  if(number==='P6820')for(const building of data.buildings){
+   const ring=building.rings[0]
+   assert.ok(!pointIn(base,ring)&&!pointIn(tip,ring)&&
+    !ring.some((p,k)=>segmentCross(base,tip,p,ring[(k+1)%ring.length])),
+    'Closed boom clears building '+building.id)
+  }
   const i=road.pts.findIndex((p,k)=>k+1<road.pts.length&&segmentCross(base,tip,p,road.pts[k+1]))
   assert.ok(i>=0,'Boom crosses the road centreline')
   const [x,y]=road.pts[i],[u,v]=road.pts[i+1]

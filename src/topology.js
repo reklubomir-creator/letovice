@@ -233,15 +233,17 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
  for(const z of crossings){
   z.approaches={}
   // Full-width estimates: ČÚZK orthophoto (P6818), OSM crossing:barrier=full
-  // on nodes 3476687113 and 3476687114 (P6819). Project width along the boom.
-  const fullWidth=z.number==='P6818'||z.number==='P6819'
+  // P6819 (3476687113/4) and P6820 (2817509751/2). Project width along the boom.
+  const fullWidth=z.number==='P6818'||z.number==='P6819'||z.number==='P6820'
   const co=Math.cos(z.angle),si=Math.sin(z.angle),spread=crossingSpread(z)
   const world=(u,v)=>[z.x+u*co-v*si,z.y+u*si+v*co]
   for(const sign of [-1,1]){
    let chosen=null
    for(let extra=0;extra<=8&&!chosen;extra+=.5){
     // Allow space for the long P6816 booms beside the skew tracks.
-    const u=sign*(spread+3.3+(z.number==='P6816'?1:0)+extra),mid=world(u,0)
+    // On P6820 the NE boom must also clear the corner of building 261121133.
+    const setback=z.number==='P6816'?1:z.number==='P6820'&&sign===-1?6:0
+    const u=sign*(spread+3.3+setback+extra),mid=world(u,0)
     let best=null
     for(const e of roadFind(mid,14)){
      const q=segmentCross(e.a,e.b,world(u,-12),world(u,12))
