@@ -1,6 +1,7 @@
-# Checkpoint 18.12.2026 – 1.9.12.9
+# Checkpoint 18.12.2026 – 1.9.12.12
 
-- Kód 8ec4b99043d958a90c051139b5879a3c49385063, základ 1.9.12. Actions #463 úspěšné. Nezávislé ověření Pages a vizuální kontrola zatím neprovedeny; ruční přejímka čeká.
-- Křetínka (113988902, 273610405) a Svitava: společná modelová výška mostovky, kolejí a vlaků; test tools/svitava-bridge.test.mjs rozšířen na obě řeky. Svitava dříve ověřena na Pages v 1.9.12.8.
-- Příště dokončit ověření Pages a vizuální kontrolu Křetínky ve čtyřech natočeních. Poté samostatně prověřit účel otvoru u OSM 340440972 a 340441004 podle [soupisu](RAIL-INVENTORY.md); bez podkladů neměnit geometrii. Veřejné osvětlení po železniční etapě před 2.0.0.
+- Načítání mapy 5916d6c, Actions #464–466 úspěšné. Místní build a pět souborů Pages včetně bridge.js shodných. Ruční přejímka čeká.
+- Křetínka 1.9.12.9 (8ec4b99) zachována. 288/288, build a Actions #463 prošly. Místní Chromium – vůz u obou opěr a uprostřed ve čtyřech natočeních. Oba testy říčních mostů prošly i na 1.9.12.12. Výška odhadnuta podle břehů.
+- Priorita podle AGENTS.md – adventní administrace (návrh 1.9.13). Nejprve ověřit bezpečný serverový zápis a přihlášení bez fakturace a karty. Při nutnosti založení účtu nebo nastavení tajných údajů zastavit podle AGENTS.md.
+- Po návratu k železnici prověřit otvor u OSM 340440972 a 340441004 dle [soupisu](RAIL-INVENTORY.md). Bez podkladů neměnit geometrii. Veřejné osvětlení po železniční etapě před 2.0.0.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. STOP.

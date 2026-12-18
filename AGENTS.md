@@ -26,7 +26,7 @@
 - 18.12.2026 | 1.9.12.7 | P6813 Zboněk, úplné závory mimo nástupiště | 29f7072 | Actions #460 úspěšné, pět souborů Pages shodných s buildem | čeká
 - 18.12.2026 | 1.9.12.8 | Svitava, výška mostovky a kolejí | ba1cb03 | Actions #462 úspěšné, šest souborů Pages shodných s buildem | čeká
 
-- 18.12.2026 | 1.9.12.9 | Křetínka, společná výška mostovky, kolejí a vlaků | 8ec4b99 | Actions #463 úspěšné, nezávislé ověření Pages a vizuální kontrola neprovedeny | čeká
+- 18.12.2026 | 1.9.12.9 | Křetínka, společná výška mostovky, kolejí a vlaků | 8ec4b99 | Actions #463 úspěšné, Chromium 4×3, Pages ověřeny na 1.9.12.12 | čeká
 
 ## Veřejné osvětlení – požadavek 18.12.2026
 - Samostatná etapa před 2.0.0, po aktuální železniční etapě; číslo vydání určit podle NEXT. Prověřit městský pasport VO a veřejné vrstvy DTM JMK včetně licence, spočítat OSM highway=street_lamp ve správním území (relace 441762), ověřit pokrytí. Ecoled dokládá modernizaci 350 svítidel v roce 2022 včetně parkových a kruhového objezdu, nikoli celkový počet ani polohy: https://www.verejneosvetleni.eu/cs/reference/?region=11&service=2 . Pasport zatím nenalezen.
@@ -36,8 +36,8 @@
 - Navrhované vydání 1.9.13 (ověřit HEAD). Mobilní formulář v nastavení mapy: bezpečné přihlášení, seznam, přidání/editace/mazání, adresa s geokódováním a ruční korekcí, více fotografií z galerie/fotoaparátu, komprese a odstranění EXIF, název, popis, datum, náhled a zveřejnění. Zachovat stávající data a výkon.
 - Preferovat GitHub jako úložiště veřejných dat a fotografií, bezpečný serverový zápis s ověřením správce; prověřit bezplatný backend bez fakturace (např. Cloudflare Workers). Žádný token ani heslo v klientském kódu či veřejném repozitáři. Ověřit limity, ochranu proti zneužití, konflikty zápisu, validaci obrázků a skutečnou latenci zveřejnění; nevyžadovat placený tarif. Pokud je nutné založit účet či nastavit tajné údaje, zastavit a vyžádat pouze nezbytný krok. Testovat nepřihlášený zápis, CRUD, mobilní upload a regresi stávajících okének. Zatím pouze schválené zadání, nikoli implementace.
 
-- 18.12.2026 | 1.9.12.10 | Plynulá načítací linka, CSS transform, 100 % až při připravené mapě, reduced motion | commit této změny | CI a přejímka čekají
+- 18.12.2026 | 1.9.12.10 | Plynulá načítací linka, CSS transform, 100 % až při připravené mapě, reduced motion | ae60819 | Actions #464 úspěšné | přejímka čeká
 
-- 18.12.2026 | 1.9.12.11 | Procenta pod načítací linkou, animace dle dokončených fází, 100 % až při připravené mapě | commit této změny | CI a přejímka čekají
+- 18.12.2026 | 1.9.12.11 | Procenta pod načítací linkou, animace dle dokončených fází, 100 % až při připravené mapě | 07d911a | Actions #465 úspěšné | přejímka čeká
 
-- 18.12.2026 | 1.9.12.12 | Nezávislá CSS animace čekání na načítací lince a tři tečky, zastavení při chybě, reduced motion | commit této změny | CI a přejímka čekají
+- 18.12.2026 | 1.9.12.12 | Nezávislá CSS animace čekání na načítací lince a tři tečky, zastavení při chybě, reduced motion | 5916d6c | Actions #466 úspěšné | přejímka čeká

@@ -4,9 +4,11 @@ Verze jsou orientační; nejvyšší priorita je plynulost mapy po bezpečném c
 
 ## Navazující plán po 1.9.12
 
+Priorita 18.12.2026 – bezplatná adventní administrace dle AGENTS.md, návrh 1.9.13. Zachovat ZIP import.
+
 1. Adventní okénka: po dodání ZIPu nejdřív zkontrolovat čísla dnů, adresy a fotky. Zápis a zveřejnění skutečných podkladů až po schválení. Při čekání na ZIP může pokračovat technický plán.
 2. P6816 U Kolářova mlýna – kontrola dostupných podkladů dokončena, model a testy 1.9.12.1. Polohy stožárů a přiřazení délek zůstávají odhadem, viz WORK_STATUS.
-3. P6817–P6822 prošly auditem v 1.9.12.1–6 (podrobnosti WORK_STATUS, délky P6817 neověřeny). P6813 ve Zboňku má v 1.9.12.7 úplné závory mimo nástupiště. Most přes Svitavu upraven v 1.9.12.8. Dále Křetínka a další objekty podle [soupisu](RAIL-INVENTORY.md).
+3. P6817–P6822 prošly auditem v 1.9.12.1–6 (podrobnosti WORK_STATUS, délky P6817 neověřeny). P6813 ve Zboňku má v 1.9.12.7 úplné závory mimo nástupiště. Most přes Svitavu upraven v 1.9.12.8. Křetínka upravena v 1.9.12.9. Dále další objekty podle [soupisu](RAIL-INVENTORY.md).
 4. GPS IDS JMK: při nejbližší příležitosti ručně ověřit plynulost konkrétního živého spoje na iPhonu.
 5. Nákladní vlaky: v roce 2027 ověřit zdroj, jeho pokrytí a podmínky zveřejnění.
 
