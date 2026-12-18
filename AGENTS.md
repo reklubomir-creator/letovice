@@ -39,3 +39,5 @@
 - 18.12.2026 | 1.9.12.10 | Plynulá načítací linka, CSS transform, 100 % až při připravené mapě, reduced motion | commit této změny | CI a přejímka čekají
 
 - 18.12.2026 | 1.9.12.11 | Procenta pod načítací linkou, animace dle dokončených fází, 100 % až při připravené mapě | commit této změny | CI a přejímka čekají
+
+- 18.12.2026 | 1.9.12.12 | Nezávislá CSS animace čekání na načítací lince a tři tečky, zastavení při chybě, reduced motion | commit této změny | CI a přejímka čekají

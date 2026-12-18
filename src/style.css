@@ -442,3 +442,13 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 }
 
 #progressPercent{font-size:.75rem;font-variant-numeric:tabular-nums;line-height:1;opacity:.85}
+
+#progress{position:relative}
+#progress::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:loadingSweep 1.5s linear infinite;pointer-events:none}
+@keyframes loadingSweep{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+#loadingDots{display:inline-flex;gap:4px;align-items:center;height:8px}
+#loadingDots i{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:loadingDot 1.2s ease-in-out infinite}
+#loadingDots i:nth-child(2){animation-delay:.2s}#loadingDots i:nth-child(3){animation-delay:.4s}
+@keyframes loadingDot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+#loading[data-failed] #progress::after,#loading[data-failed] #loadingDots{display:none}
+@media(prefers-reduced-motion:reduce){#progress::after,#loadingDots i{animation:none}}
