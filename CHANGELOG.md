@@ -1,3 +1,7 @@
+# 1.9.12.9
+
+- Most přes Křetínku – koleje a vlaky drží výšku mostovky podle terénu na březích. Výška je modelová.
+
 # 1.9.12.8
 
 - Železniční most přes Svitavu – obě koleje a vlaky drží výšku mostovky i nad korytem. Na obou březích navazuje kolejové lože na násep. Výška mostu je modelová.

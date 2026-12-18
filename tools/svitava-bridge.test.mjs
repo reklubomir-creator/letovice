@@ -6,8 +6,9 @@ import {axes} from '../src/bridge-axes.js'
 import {alignment,fitRails,railPoint,coach} from '../src/rail.js'
 import {railElevation,otherDecks} from '../src/bridge.js'
 
-test('Svitava deck, fitted rails and both train paths share a level through the abutments',()=>{
- const g=axes.find(a=>a.ids.includes(102310647))
+for(const [name,id] of [['Svitava',102310647],['Křetínka',113988902]])
+test(name+' deck, fitted rails and both train paths share a level through the abutments',()=>{
+ const g=axes.find(a=>a.ids.includes(id))
  const bin=n=>new Uint8Array(read('data/'+n+'.bin')).buffer
  const json=n=>JSON.parse(read('data/'+n+'.json'))
  const height=terrain(bin('relief'),bin('valley'))
@@ -38,7 +39,7 @@ test('Svitava deck, fitted rails and both train paths share a level through the 
    }
    assert.ok(Math.abs(track.grades[i]-track.grades[i-1])<.08,'No step at deck ends')
   }
-  assert.ok(count>=28)
+  assert.ok(count>=Math.floor(g.b+9))
  }
  for(let q=0;q<4;q++){
   const cam=camera(height,q),caps=[]
