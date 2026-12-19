@@ -23,7 +23,7 @@ import {panel} from './oriented-props.js'
 import {drawSurveyedSigns} from './bus-stop-design.js'
 // Rasterize the very same opaque sprite geometry used for painting; light halos
 // and ground shadows must not hide walkers. Store depth at the object's feet.
-function spriteMask(a,x,y,H,draw){
+function spriteMask(a,x,y,H,draw,depthY){
  const left=Math.floor(x-H*.85-4),top=Math.floor(y-H*1.35-4)
  const w=Math.ceil(H*1.7+10),h=Math.ceil(H*1.45+10)
  if(w<1||h<1)return
@@ -32,7 +32,7 @@ function spriteMask(a,x,y,H,draw){
  brush.spark=(X,Y,R,col='#ffde75')=>brush.box(X-R*.55,Y-R*.55,R*1.14,R*1.14,col)
  draw(brush,x-left,y-top)
  const rgba=brush.c.getImageData(0,0,w,h).data
- ;(a.spriteMasks??=[]).push({left,top,w,h,y,rgba})
+ ;(a.spriteMasks??=[]).push({left,top,w,h,y:depthY,rgba})
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
@@ -224,7 +224,7 @@ export function ground(a,data,trees){
    }
    for(const [x,y,h] of [[119,81,8],[125,82,9],[132,83,10],[138,85,9],[145,87,9],[151,92,8],[153,101,8],[126,91,7]]){
     const [u,v]=point(x,y)
-    spriteMask(a,u,v,h*s,(b,X,Y)=>deciduous(b,X,Y,h*s,x*41))
+    spriteMask(a,u,v,h*s,(b,X,Y)=>deciduous(b,X,Y,h*s,x*41),a.depthY(x,y))
     add(v,()=>deciduous(a,u,v,h*s,x*41))
    }
   }
@@ -621,7 +621,7 @@ export function ground(a,data,trees){
     }
    }
    add(v,()=>draw(a,u,v))
-   spriteMask(a,u,v,Math.max(h*s,1.3*s),draw)
+   spriteMask(a,u,v,Math.max(h*s,1.3*s),draw,a.depthY(x,y))
    continue
   }
   else add(v,()=>{
@@ -671,7 +671,7 @@ export function ground(a,data,trees){
    if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
    else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
    add(y,()=>lamp(a,x,y,H))
-   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
+   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H),a.depthY(...p))
 
   }
  }
@@ -708,14 +708,14 @@ export function ground(a,data,trees){
    }
    const left=Math.round(x)-R,top=Math.round(y)-K
    if(!sprite.maskPixels)sprite.maskPixels=sprite.getContext('2d').getImageData(0,0,sprite.width,sprite.height).data
-   ;(a.spriteMasks??=[]).push({left,top,w:sprite.width,h:sprite.height,y,rgba:sprite.maskPixels})
+   ;(a.spriteMasks??=[]).push({left,top,w:sprite.width,h:sprite.height,y:a.depthY(X,Y),rgba:sprite.maskPixels})
    shadow(x,y,b*.35,b*.148)
    const draw=()=>c.drawImage(sprite,left,top)
    if(s<1.1)draw()
    else add(y,draw)
    return
   }
-  spriteMask(a,x,y,b,(brush,X,Y)=>pine?spruce(brush,X,Y,b,seed):deciduous(brush,X,Y,b,seed))
+  spriteMask(a,x,y,b,(brush,X,Y)=>pine?spruce(brush,X,Y,b,seed):deciduous(brush,X,Y,b,seed),a.depthY(X,Y))
   shadow(x,y,b*.35,b*.148)
   add(y,()=>pine?spruce(a,x,y,b,seed):deciduous(a,x,y,b,seed))
  }
@@ -787,7 +787,7 @@ export function ground(a,data,trees){
   for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p)){
    on(p,(x,y)=>lamp(a,x,y,4.8*s))
    const [x,y]=point(...p),H=4.8*s
-   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
+   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H),a.depthY(...p))
   }
   on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
   for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
@@ -799,6 +799,6 @@ export function ground(a,data,trees){
  }
  const [tx,ty]=proj(sq.xmasTree)
  shadow(tx,ty,s*7,s*3);glow(tx,ty,s*10,'#b7e9ff',.28)
- spriteMask(a,tx,ty,21.5*s,(b,X,Y)=>spruce(b,X,Y,21.5*s,1214,true))
+ spriteMask(a,tx,ty,21.5*s,(b,X,Y)=>spruce(b,X,Y,21.5*s,1214,true),a.depthY(...sq.xmasTree))
  add(ty+.4*s,()=>spruce(a,tx,ty,21.5*s,1214,true))
 }

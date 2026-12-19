@@ -76,7 +76,7 @@ export function drawRailSignal(M,s,aspect){
  const {c}=M,z=railLift(s.x,s.y),p=M.screen(s.x,s.y,z),top=M.screen(s.x,s.y,z+s.height)
  const radius=Math.max(2,M.z*.5)
  c.save()
- M.clipStatic?.(p[0],p[1],top[0]-radius*3,top[1]-radius*3,p[0]+radius*3,p[1]+radius)
+ M.clipStatic?.(M.depthY(s.x,s.y),top[0]-radius*3,top[1]-radius*3,p[0]+radius*3,p[1]+radius)
  const stroke=(A,B,color,width)=>{c.beginPath();c.moveTo(...A);c.lineTo(...B);c.strokeStyle=color;c.lineWidth=Math.max(.65,width*M.z);c.stroke()}
  stroke(p,top,'#454957',.23);stroke(p,top,'#c7c9c7',.12)
  if(s.height>1.5&&!s.distant)for(let i=0;i<5;i++){

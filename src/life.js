@@ -49,7 +49,7 @@ export function pedestrianProfile(seed,allowStroller=true,still=false){
   trousers:['#243144','#3b3c43','#384c59','#4b4241'][(h>>>14)%4],
   skin:['#f0c4a0','#d3a07e','#ab7759','#e2b48a'][(h>>>18)%4],hat:(h>>>22)%5,bag:((h>>>25)%4===0)}
 }
-function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianProfile(seed,true,freeze)){
+export function person(M,world,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianProfile(seed,true,freeze)){
  const {z,c}=M,s=clamp(z*.224,.64,4.35)*profile.height
  const [dx,dy]=heading,side=dx<0?-1:1,step=freeze?0:Math.sin(time*7*profile.speed+seed%100)
  if(profile.seated)y+=s*1.6
@@ -59,7 +59,7 @@ function person(M,x,y,seed,time,freeze=false,heading=[1,0],profile=pedestrianPro
  const oval=(X,Y,rx,ry,color)=>{c.beginPath();c.ellipse(x+X*s,y-Y*s,Math.max(.5,rx*s),Math.max(.5,ry*s),0,0,Math.PI*2);c.fillStyle=color;c.fill()}
  const point=(u,v,h=0)=>[dx*u-dy*v,-dy*u-dx*v+h]
  const stroller=profile.type==='stroller',cane=profile.type==='cane'
- c.save();M.clipStatic?.(x,y,x-8*s,y-12*s,x+8*s,y+3*s);c.lineCap='round';c.lineJoin='round'
+ c.save();M.clipStatic?.(M.depthY(...world),x-8*s,y-12*s,x+8*s,y+3*s);c.lineCap='round';c.lineJoin='round'
  oval(0,.1,2.1,.65,'#15183455')
  // Separate legs, shoes, shoulders, sleeves, head and winter accessories.
  for(const k of [-1,1]){
@@ -188,7 +188,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   const maxElevation=(Math.max(carriage.point(-L,0)[2],carriage.point(L,0)[2])+H+1.2)*.89*z
   trainGround=trainClipDepth(corners,maxElevation)
  }
- M.clipStatic?.(x,y,...screenBounds(clipPoints,Math.max(4,z*2.5)),trainGround)
+ M.clipStatic?.(M.depthY(X,Y),...screenBounds(clipPoints,Math.max(4,z*2.5)),trainGround)
  const limits=train||extra.parked?[[-L,L]]:exposed(X,Y,tx,ty,L)
  for(const [lo,hi] of limits){
  const mid=(lo+hi)*.5
@@ -643,7 +643,7 @@ export function animate(M){
     if(!M.riverFeeding||v.attract>M.riverFeeding.attract)M.riverFeeding=v
     const lift=visitLift(M.height,v),[x,y]=M.screen(...v.p,lift),target=v.staying?v.water:[v.p[0]+(v.t>54?1:-1),v.p[1]],B=M.screen(...target),L=Math.hypot(B[0]-x,B[1]-y)||1
     const profile={...pedestrianProfile(1412+id,false,true),seated:v.seated,feeding:v.throwing,throwPhase:v.phase}
-    parkedDraws.push({p:v.p,r:.48,draw:()=>{person(M,x,y,1412+id,time,v.staying||!config.motion,[(B[0]-x)/L,(B[1]-y)/L],profile);feedParticles(M,v,time)}})
+    parkedDraws.push({p:v.p,r:.48,draw:()=>{person(M,v.p,x,y,1412+id,time,v.staying||!config.motion,[(B[0]-x)/L,(B[1]-y)/L],profile);feedParticles(M,v,time)}})
    }
   }
   const allowed=(key,kind,extra,profile)=>{
@@ -686,7 +686,7 @@ export function animate(M){
    const [u,v]=M.screen(...o.p),[a,b]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
    const length=Math.hypot(a-u,b-v)||1
    const profile={...pedestrianProfile(820+i,false,true),type:'adult',police:true,coat:'#26364b',trousers:'#233149',height:1.04,hat:2,bag:false}
-   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
+   parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,o.p,u,v,820+i,time,!o.walking,[(a-u)/length,(b-v)/length],profile)})
   }
   // Fictional group stroll, pausing for passing pedestrians and vehicles.
   if(civicOnDuty()&&s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
@@ -713,7 +713,7 @@ export function animate(M){
     if(!inside(o.p,walkBounds))continue
     const target=civicTalk?.agent.p||[o.p[0]+o.heading[0],o.p[1]+o.heading[1]]
     const [u,v]=M.screen(...o.p),[a,b]=M.screen(...target),length=Math.hypot(a-u,b-v)||1
-    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,u,v,910+i,time,!!civicTalk||!clear||!config.motion||!o.walking,[(a-u)/length,(b-v)/length],{...o.profile,talking:!!civicTalk&&config.motion&&(i===Math.floor(time/2)%3),crossed:!civicTalk&&!o.walking&&o.profile.crossed})})
+    parkedDraws.push({p:o.p,r:o.r,draw:()=>person(M,o.p,u,v,910+i,time,!!civicTalk||!clear||!config.motion||!o.walking,[(a-u)/length,(b-v)/length],{...o.profile,talking:!!civicTalk&&config.motion&&(i===Math.floor(time/2)%3),crossed:!civicTalk&&!o.walking&&o.profile.crossed})})
    }
   }
   else if(civicTalk){civicTalk=null;civicCooldown=12}
@@ -730,14 +730,14 @@ export function animate(M){
     const heading=[(a-u)/len,(b-v)/len],profile={...pedestrianProfile(137,false,!own.moving),coat:'#278fe4',bag:false}
     if(own.mode==='bike'){
      const c=M.c,z=M.z,point=(d,h)=>M.screen(p[0]+dx*d,p[1]+dy*d,h)
-     c.save();M.clipStatic?.(u,v,u-2*z,v-3*z,u+2*z,v+z)
+     c.save();M.clipStatic?.(M.depthY(...p),u-2*z,v-3*z,u+2*z,v+z)
      const [a,b]=point(-.8,.34),[x,y]=point(.8,.34)
      for(const [x,y] of [[a,b],[x,y]]){c.beginPath();c.ellipse(x,y,Math.max(.7,z*.30),Math.max(.6,z*.27),0,0,Math.PI*2);c.strokeStyle='#243043';c.lineWidth=Math.max(.7,z*.12);c.stroke()}
      const frame=[point(-.8,.34),point(0,.92),point(.8,.34),point(-.15,.34)]
      c.beginPath();frame.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.strokeStyle='#278fe4';c.lineWidth=Math.max(.8,z*.13);c.stroke();c.restore()
-     person(M,u,v-z*.6,137,time,true,heading,{...profile,seated:true});return
+     person(M,p,u,v-z*.6,137,time,true,heading,{...profile,seated:true});return
     }
-    person(M,u,v,137,time,!own.moving,heading,profile)
+    person(M,p,u,v,137,time,!own.moving,heading,profile)
    }
    parkedDraws.push({p,r:own.mode==='vehicle'?2.4:.6,draw})
   }
@@ -755,7 +755,7 @@ export function animate(M){
    const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
    if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
     occupied.push(bear)
-    queue(bear.p,()=>{c.save();M.clipStatic?.(u,v,u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
+    queue(bear.p,()=>{c.save();M.clipStatic?.(M.depthY(...bear.p),u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
    }
   }
   // At most one new trip per displayed frame: graph construction and route
@@ -830,7 +830,7 @@ export function animate(M){
    const talking=civicTalk?.agent===a, target=talking?civic[1].p:[a.p[0]+a.heading[0],a.p[1]+a.heading[1]]
    const B=M.screen(...target),L=Math.hypot(B[0]-u,B[1]-v)||1
    const heading=[(B[0]-u)/L,(B[1]-v)/L]
-   queue(a.p,()=>person(M,u,v,a.i,time,talking||!config.motion||a.dwell>0||a.wait>0||a.finished,heading,talking?{...a.profile,talking:config.motion&&Math.floor(time/2)%2===0}:a.profile))
+   queue(a.p,()=>person(M,a.p,u,v,a.i,time,talking||!config.motion||a.dwell>0||a.wait>0||a.finished,heading,talking?{...a.profile,talking:config.motion&&Math.floor(time/2)%2===0}:a.profile))
   }
   }
  }

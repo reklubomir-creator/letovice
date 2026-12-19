@@ -1,3 +1,7 @@
+# 1.9.14.20
+
+- Opraven chybný zákryt chodců, kteří stáli před vyšší fasádou. Výška terénu už neposouvá hloubku sprite vůči zdím a městskému mobiliáři.
+
 # 1.9.14.19
 
 - Při sérii otočení na počítači připravuje vykreslování náhled cílového úhlu ještě během pohybu. Použije jej až po dosažení stejné polohy kamery, pak přejde na ostrý obraz.

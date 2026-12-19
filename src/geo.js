@@ -32,6 +32,10 @@ export function terrain(reg,local){
  }
 }
 export const TILT=.58, UP=.89, RELIEF=.68
+// Ground depth along an orthographic ray does not depend on terrain height
+// or sprite height. At any screen row, subtract that row for the depth buffer.
+export const groundDepthY=(cam,x,y,scale,origin)=>(-cam.S*x+cam.C*y)*TILT*scale+origin
+
 export function camera(height,q=0){
  const ang=2.69+q*Math.PI/2,C=Math.cos(ang),S=Math.sin(ang)
  function proj(x,y,z=0,level=height(x,y)){return [C*x+S*y,(-S*x+C*y)*TILT-(level-329)*RELIEF-z*UP]}

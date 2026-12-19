@@ -150,7 +150,7 @@ export function winterLife(M,airport){
    if(p){
     const [u,v]=M.screen(p.x,p.y),s=Math.max(M.z,5)
     if(u>=-35&&u<=M.w+35&&v>=-35&&v<=M.h+45&&((M.clipStatic&&M.view?.depth)||!M.obscured?.(u,v)))queue.push({kind:'skater',p:[p.x,p.y],draw:()=>{
-     M.c.save();M.clipStatic?.(u,v,u-2*s-3,v-3*s-3,u+2*s+3,v+2*s+3)
+     M.c.save();M.clipStatic?.(M.depthY(p.x,p.y),u-2*s-3,v-3*s-3,u+2*s+3,v+2*s+3)
      skater(M,p,time);M.c.restore()
     }})
    }
@@ -161,7 +161,7 @@ export function winterLife(M,airport){
     r.x-=r.dy*.91;r.y+=r.dx*.91
     const [x,y]=M.screen(r.x,r.y),m=M.z*2+3
     if(x>=-m&&x<M.w+m&&y>=-m&&y<M.h+m&&((M.clipStatic&&M.view?.depth)||!M.obscured?.(x,y)))queue.push({kind:'bike',p:[r.x,r.y],draw:()=>{
-     M.c.save();M.clipStatic?.(x,y,x-m,y-m,x+m,y+m);cyclist(M,r,time);M.c.restore()
+     M.c.save();M.clipStatic?.(M.depthY(r.x,r.y),x-m,y-m,x+m,y+m);cyclist(M,r,time);M.c.restore()
     }})
    }
   }

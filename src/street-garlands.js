@@ -29,7 +29,7 @@ export function drawStreetGarlands(a,spans){
   if(!a.visible(...point(...mid),25*s+2))continue
   let prev=null
   for(const [i,p] of span.entries()){
-   const [x,y,z]=p,screen=point(x,y,z),foot=point(x,y)[1]
+   const [x,y,z]=p,screen=point(x,y,z),foot=point(x,y)[1],ground=a.depthY(x,y)
    if(prev){
     const from=prev.screen,depth=(prev.foot+foot)/2
     const radius=Math.max(.55,.14*s)
@@ -42,11 +42,11 @@ export function drawStreetGarlands(a,spans){
     const nx=-dy/len*radius,ny=dx/len*radius
     const v=(p,ground,k)=>[p[0]+nx*k,p[1]+ny*k,ground-p[1]-ny*k]
     const faces=(a.garlandFaces??=[])
-    faces.push([v(from,prev.foot,1),v(screen,foot,1),v(screen,foot,-1),v(from,prev.foot,-1)])
+    faces.push([v(from,prev.ground,1),v(screen,ground,1),v(screen,ground,-1),v(from,prev.ground,-1)])
     const r=Math.max(.5,s*.16)
-    faces.push([[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>[screen[0]+u,screen[1]+v,foot-screen[1]-v]))
+    faces.push([[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>[screen[0]+u,screen[1]+v,ground-screen[1]-v]))
    }
-   prev={screen,foot}
+   prev={screen,foot,ground}
   }
  }
 }

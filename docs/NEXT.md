@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.19
+# Checkpoint 19.12.2026 – 1.9.14.20
+
+- Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
 
 - Plynulost: první náhled konečného úhlu se připravuje dřív; [porovnání a další krok](CAMERA-STRESS.md).
 

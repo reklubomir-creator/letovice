@@ -81,7 +81,7 @@ export function yardGround(a){
     line([p(x,y-d/2,h+.2),p(x,y+d/2,h+.2)],P.edge,.12*s)
    }
   })
-  ;(a.occluders??=[]).push({y:depth,ps:top})
+  ;(a.occluders??=[]).push({y:Math.max(...ring.map(q=>a.depthY(...yardPoint(...q)))),ps:top})
  }
  for(let i=1;i<yardFence.length;i++){
   const A=yardFence[i-1],B=yardFence[i],n=Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/3)
@@ -108,7 +108,7 @@ export function yardLife(M,time,activity,queue,vehicle,person){
    const [u,v,dx,dy]=along(yardPath,d-3.98)
    add([u,v],1.45,()=>{
     const c=M.c,z=M.z,pr=(a,b,h=0)=>M.screen(u+a*dx-b*dy,v+a*dy+b*dx,h)
-    c.save();const [X,Y]=pr(0,0);M.clipStatic?.(X,Y,X-3*z,Y-3*z,X+3*z,Y+3*z)
+    c.save();const [X,Y]=pr(0,0);M.clipStatic?.(M.depthY(u,v),X-3*z,Y-3*z,X+3*z,Y+3*z)
     const shape=(pts,col)=>{c.beginPath();for(const q of pts)c.lineTo(...pr(...q));c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#364550';c.lineWidth=Math.max(.6,.09*z);c.stroke()}
     shape([[1,-.7,.45],[1.9,0,.4],[1,.7,.45]],'#65717a')
     for(const side of [-.9,.9]){
@@ -123,6 +123,6 @@ export function yardLife(M,time,activity,queue,vehicle,person){
  }
  if(M.z>1.3)for(const [i,[u,v]] of [[-56,-25+Math.sin(time*.49)*4],[-8,-31+Math.sin(time*.31)*5],[-8,-16+Math.sin(time*.43)*3]].entries()){
   const p=yardPoint(u,v)
-  add(p,.6,()=>person(M,...M.screen(...p),40+i,time,false,[1,0],{type:'adult',speed:1,skin:'#dfab86',height:1,coat:i===2?'#2561ac':'#c3e53b',trousers:'#404d5b',hat:1}))
+  add(p,.6,()=>person(M,p,...M.screen(...p),40+i,time,false,[1,0],{type:'adult',speed:1,skin:'#dfab86',height:1,coat:i===2?'#2561ac':'#c3e53b',trousers:'#404d5b',hat:1}))
  }
 }

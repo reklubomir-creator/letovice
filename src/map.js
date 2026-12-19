@@ -2,7 +2,7 @@ import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
 import {animationDue,animationInterval,sceneWaiting,sceneRequest,previewScene,mousePanLead,rotationPreviewAngle,easedPhase,hitGrid} from './performance.js'
-import {terrain,camera,tree,clamp,pointIn} from './geo.js'
+import {terrain,camera,tree,clamp,pointIn,groundDepthY} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
 // Isolate restored datasets from cached releases with a smaller map extent.
@@ -69,6 +69,7 @@ export function createMap(raw,config,ready,fail){
  M.z=M.homeZoom()
  ;[M.u,M.v]=M.cam.proj(...tree,6)
  M.screen=(x,y,z=0)=>{const [u,v]=M.cam.proj(x,y,z);return [(u-M.u)*M.z+M.w/2,(v-M.v)*M.z+M.h/2]}
+ M.depthY=(x,y)=>groundDepthY(M.cam,x,y,M.z,M.h/2-M.v*M.z)
  M.world=(x=M.w/2,y=M.h/2)=>M.cam.inverse(M.u+(x-M.w/2)/M.z,M.v+(y-M.h/2)/M.z)
  M.bake=(x,y)=>[(x-M.view.x)/M.view.k,(y-M.view.y)/M.view.k]
  const roofAt=([x,y])=>prev.picks&&x>=0&&x<prev.spec.w&&y>=0&&y<prev.spec.h?prev.picks.hit[(y>>1)*prev.picks.stride+(x>>1)]:0
@@ -81,7 +82,7 @@ export function createMap(raw,config,ready,fail){
  }
  // Clip only the pixels behind static geometry; never discard an entire sprite
  // merely because its centre projects onto a facade.
- M.clipStatic=(x,y,left,top,right,bottom,groundAt)=>{
+ M.clipStatic=(sortY,left,top,right,bottom,groundAt)=>{
   const V=M.view,D=V?.depth
   if(!D||!V.k)return
   const {w,h}=V.spec,k=V.k
@@ -91,7 +92,7 @@ export function createMap(raw,config,ready,fail){
   const x0=Math.max(0,Math.floor((left-V.x)/k)),x1=Math.min(w,Math.ceil((right-V.x)/k))
   const y0=Math.max(0,Math.floor((top-V.y)/k)),y1=Math.min(h,Math.ceil((bottom-V.y)/k))
   if(x0>=x1||y0>=y1)return
-  const bias=.015*V.spec.s,front=(y-V.y)/k+bias
+  const bias=.015*V.spec.s,front=(sortY-V.y)/k+bias
   if(!groundAt&&clearDepthTiles(V.tiles,x0,y0,x1,y1,front))return
   const p=new Path2D()
   p.rect(left,top,Math.max(0,x0*k+V.x-left),bottom-top)
