@@ -1,3 +1,7 @@
+# 1.9.14.88
+
+- U Delikasu odstraněn chybný asfaltový klín vytvářející dojem druhého výjezdu, navázán obrubník. Jižní chodník u lavičky pokračuje pod viaduktem. Trasám vozidel ani západnímu parkování se poloha nemění.
+
 # 1.9.14.87
 
 - Blok od ZUŠ k viaduktu podle leteckého snímku: vyšší červená školní střecha do L, nízké světlé křídlo k Tyršově, plechová střecha s fotovoltaikou v zázemí, členění zahrad a odstín cest u Havlovy busty. Průčelí k náměstí a doprava se nemění.

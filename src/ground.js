@@ -8,7 +8,7 @@ import {drawTyrsovaSouth} from './tyrsova-south.js'
 import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
-import {westLampHead,delikasInteriorRoads,iceYardTrees} from './west-square-layout.js'
+import {westLampHead,delikasInteriorRoads,iceYardTrees,viaductWalkCurb,viaductPedestrianApron} from './west-square-layout.js'
 import {paintDelikasClosedCurb,westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
@@ -487,7 +487,6 @@ export function ground(a,data,trees){
  }
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
- paintDelikasClosedCurb(a)
  paintWestBayMarkings(a)
  paintWestBalisets(a)
  paintPivniceBankRail(a)
@@ -503,10 +502,8 @@ export function ground(a,data,trees){
   poly(terrainRing(zusBoardSidewalk).map(proj),mix(P.pave,P.snow,.77))
   line(terrainRing(zusBoardCurb,false).map(proj),mix(P.edge,P.snow,.24),.21*s)
   const area=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
-  poly([[-184,-44],[-178,-50.6],[-168,-51.2],[-149,-49.4],[-141,-46.8],[-132,-39.1]].map(proj),P.road)
   area([[-174,-39.7],[-159,-39.1],[-135,-35.1],[-128.4,-32.8],[-131,-30.7],[-158.5,-35.4]],P.pave)
   if(s>1){
-   line([[-178,-47.7],[-166,-47.8],[-150,-46.4],[-139,-42.9]].map(proj),P.bright,.15*s,[.6*s,.6*s])
     const [A,B]=squareParkingRow,co=Math.cos(squareParkingAngle),si=Math.sin(squareParkingAngle)
     const p=(u,v)=>proj([A[0]+u*co-v*si,A[1]+u*si+v*co])
     const length=Math.hypot(B[0]-A[0],B[1]-A[1]),paint=mix(P.snow,'#ffffff',.4)
@@ -543,6 +540,11 @@ export function ground(a,data,trees){
      if(i)line([at(posts[i-1],side,.95),top],P.dark,.12*s)})
    }
   }
+ }
+ paintDelikasClosedCurb(a)
+ if(intersects(a.bounds,[-240,-71,-205,-43])){
+  poly(terrainRing(viaductPedestrianApron).map(proj),mix(P.pave,P.snow,.77))
+  line(terrainRing(viaductWalkCurb,false).map(p=>point(...p,.095)),mix(P.edge,P.snow,.24),.21*s)
  }
  viaduct(a)
  otherDecks(a)

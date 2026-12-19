@@ -92,6 +92,17 @@ export const delikasPlanter=[-135.90,-44.12]
 export const viaductBench={p:[-208.9,-45.4],dx:.13,dy:-.992}
 export const viaductBenchPoint=(u,v)=>[viaductBench.p[0]+u*viaductBench.dx-v*viaductBench.dy,viaductBench.p[1]+u*viaductBench.dy+v*viaductBench.dx]
 export const viaductOneWay=[-202.3,-42.25]
+// Continuous south-side walkway through the viaduct. The last two
+// points widen into the established sidewalk beside the flowers/bench.
+export const viaductWalkCurb=[
+ [-237,-66.75],[-231.7,-62.55],[-229.6,-60.65],[-222.9,-56.05],
+ [-212.35,-50.75],[-208.85,-48.3],[-205,-43.8],
+]
+export const viaductPedestrianApron=[
+ ...viaductWalkCurb,
+ [-212,-44.5],[-215,-47.4],[-223.9,-54.4],[-230.6,-58.95],[-232.9,-60.95],[-238.4,-65.15],
+]
+
 
 // ČÚZK's RÚIAN boundary follows the long wall; the orthophoto and street
 // images show the slightly projecting roof and wall of the north wing.
@@ -132,10 +143,10 @@ export const delikasApron=[
 // Continuous raised sidewalk on the north edge of II/365, alongside the
 // dead end by Delikas. End it at the west flank of the one real exit.
 const delikasMainY=x=>-43.8+(x+160.2)*6.6/39.3
-export const delikasClosedCurb=[-155.4,-128.25].map(x=>[x,delikasMainY(x)-4.00])
+export const delikasClosedCurb=[-157.5,-128.25].map(x=>[x,delikasMainY(x)-4.00])
 export const delikasClosedWalk=[
  ...delikasClosedCurb,
- ...delikasClosedCurb.slice().reverse().map(([x,y])=>[x,y-1.10]),
+ ...delikasClosedCurb.slice().reverse().map(([x,y])=>[x,y-1.15]),
 ]
 export const westBalisetRows=[
  [[-118.2,-41.15],[-113.5,-40.27]],

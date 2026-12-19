@@ -245,3 +245,16 @@ test('ice-shop courtyard has separate winter garden and paving with no added roa
  for(const p of annex.rings[0])assert.ok(!pointIn(p,neighbour.rings[0]))
  assert.ok(!pointIn([-181,1],annex.rings[0])&&!pointIn([-181,1],house.rings[0]))
 })
+
+test('viaduct sidewalk continues at ground level, next to the road and into the old sidewalk',async()=>{
+ const {viaductWalkCurb,viaductPedestrianApron,delikasExitId}=await import('../src/west-square-layout.js')
+ const {zusBoardSidewalk}=await import('../src/geo.js')
+ assert.ok(pointIn([-213,-47.85],viaductPedestrianApron))
+ assert.ok(pointIn([-221.1,-54.2],viaductPedestrianApron))
+ assert.ok(pointIn([-207,-44.8],viaductPedestrianApron)&&pointIn([-207,-44.8],zusBoardSidewalk))
+ assert.ok(!pointIn([-220.6,-59.4],viaductPedestrianApron))
+ for(const p of viaductWalkCurb)assert.ok(!clear.inRoad(p),String(p))
+ const foot=m.lines.find(l=>l.id===133610016)
+ assert.equal(foot.k,'secondary')
+ assert.equal(m.lines.find(l=>l.id===delikasExitId).detail[4],1)
+})

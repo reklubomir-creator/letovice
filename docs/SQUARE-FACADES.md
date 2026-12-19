@@ -111,3 +111,7 @@ V **1.9.14.85** je podle stejného ortofota rozlišený šedý zpevněný dvůr,
 ### ZUŠ až k železničnímu viaduktu (1.9.14.87)
 
 Dodaný letecký pohled Mapy.com z 30. 7. 2024 a [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.57141,49.54610,16.57256,49.54704&bboxSR=4326&imageSR=4326&size=700,880&format=jpg&f=image) shodně odlišují červené L vyšší ZUŠ, světlou nízkou část při Tyršově a střešní panely na dlouhém nízkém objektu za domy 199–200. [Pohled z Tyršovy z května 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=OdYYOrNQIGraMmECuKOgBw&heading=304) potvrzuje krémovou uliční stěnu nízkého křídla a skupinu malých otvorů u severního konce. Počet panelů, výšky a hranice výsadby jsou modelové. Povrch doložených cest u památníku je zbarvený do cihlové, beze změny tras. K památníku nepřibývá nové parkování, zachováno čelní průčelí ZUŠ, sousední výdejní okénko zmrzliny i železnice.
+
+### Obrubník u Delikasu a jižní chodník pod viaduktem (1.9.14.88)
+
+Dva uživatelské snímky z 19. 12. 2026: neexistující druhý výjezd byl jen kreslený asfaltový klín přes obrubník, nikoli dopravní větev. Jediné silniční napojení zůstává u křižovatky naproti Tyršově. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.5707,49.54702,16.57191,49.54754&bboxSR=4326&imageSR=4326&size=1000,482&format=jpg&f=image) s navazujícími okraji chodníku, jehož skrytá část pod mostovkou je interpolovaná. Doplňuje se kresba při zemi, ne úroveň kolejí a ne jízdní dráha.

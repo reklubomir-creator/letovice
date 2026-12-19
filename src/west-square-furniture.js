@@ -41,8 +41,8 @@ export function paintDelikasClosedCurb(a){
  if(!a.visible(...point(-142,-43),20*s))return
  const p=(xy,z=0)=>point(...xy,z)
  poly(delikasClosedWalk.map(xy=>p(xy,.09)),mix(P.pave,P.snow,.66))
- poly([...delikasClosedCurb.map(xy=>p(xy)),...delikasClosedCurb.slice().reverse().map(xy=>p(xy,.11))],mix(P.edge,P.snow,.37))
- line(delikasClosedCurb.map(xy=>p(xy,.11)),mix(P.edge,P.snow,.71),.16*s)
+ poly([...delikasClosedCurb.map(xy=>p(xy)),...delikasClosedCurb.slice().reverse().map(xy=>p(xy,.11))],mix(P.edge,P.snow,.22))
+ line(delikasClosedCurb.map(xy=>p(xy,.11)),mix(P.edge,P.snow,.42),.19*s)
 }
 
 export function westDelikasTerrace(a){
