@@ -1,7 +1,7 @@
 {
   "name": "vanocni-letovice",
   "version": "1.9.14",
-  "microversion": "1.9.14.28",
+  "microversion": "1.9.14.29",
   "type": "module",
   "private": true,
   "scripts": {

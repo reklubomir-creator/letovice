@@ -1,3 +1,4 @@
+import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
@@ -13,7 +14,7 @@ import {ducks} from './ducks.js'
 import {riverVisit,visitLift,feedParticles} from './river-terrace.js'
 import {winterLife} from './winter-life.js'
 import {pedestrianClearance,walkerRadius,roomFor} from './pedestrian-space.js'
-import {walkingGraph,planTrip,advanceTrip} from './pedestrian-trips.js'
+import {walkingGraphSteps,planTrip,advanceTrip} from './pedestrian-trips.js'
 import {buildingEntrances} from './pedestrian-entrances.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide,portalAt} from './bridge.js'
@@ -588,19 +589,34 @@ export function animate(M){
   }
   return pedestrianSlots.get(l)
  }
+ let pendingGraph=false
  const graphAt=(p,r,accessible)=>{
   const size=350,margin=250,x=Math.floor(p[0]/size),y=Math.floor(p[1]/size),key=[x,y,r,accessible].join(':')
-  if(!graphs.has(key)){
+  if(graphs.has(key))return graphs.get(key)
+  if(!pendingGraph){
+   pendingGraph=true
    const area=[x*size-margin,y*size-margin,(x+1)*size+margin,(y+1)*size+margin]
-   const graph=walkingGraph(network,area,r,walkSafe,accessible,destinations,buildingEntrances(data.buildings,area,r))
-   // Keep crossing links, but never schedule a dwell in a traffic lane.
-   for(const id of graph.targets)if(clearance.inRoad(graph.nodes[id].p))graph.targets.delete(id)
-   graph.doorNodes=graph.doorNodes.filter(id=>graph.targets.has(id))
-   graphs.set(key,graph)
-   if(graphs.size>18)graphs.delete(graphs.keys().next().value)
+   const people=civicOnDuty()?civic:null
+   const safe=(p,r)=>clearance.safe(p,r)&&(!people||civicWalkClear(p,r,people))
+   function* build(){
+    const graph=yield* walkingGraphSteps(network,area,r,safe,accessible,destinations,buildingEntrances(data.buildings,area,r))
+    let i=0
+    // Keep crossing links, but never schedule a dwell in a traffic lane.
+    for(const id of graph.targets){
+     if((++i&31)===0)yield
+     if(clearance.inRoad(graph.nodes[id].p))graph.targets.delete(id)
+    }
+    graph.doorNodes=graph.doorNodes.filter(id=>graph.targets.has(id))
+    return graph
+   }
+   runSlices(build(),graph=>{
+    graphs.set(key,graph)
+    if(graphs.size>18)graphs.delete(graphs.keys().next().value)
+    pendingGraph=false;M.update()
+   })
   }
-  return graphs.get(key)
  }
+
  function update(){
   const {spec}=M.view
   const b=viewBounds(M.cam,spec.u,spec.v,spec.w/spec.s,spec.h/spec.s,30)
@@ -778,6 +794,7 @@ export function animate(M){
     profile={...profile,type:'child',height:kind==='preschool'?.58:.76,speed:.88,bag:kind!=='preschool'}
    if(profile.type==='child'&&(activity.hour<6||activity.hour>=21))return
    const r=walkerRadius(profile),graph=graphAt(anchor,r,profile.type==='stroller'||profile.type==='cane')
+   if(!graph)return // Existing actors continue while this route grid is prepared.
    const ids=graph.sources.get(l)||[]
    let node=-1,dd=Infinity
    for(const id of ids){const n=graph.nodes[id],d=Math.hypot(n.p[0]-anchor[0],n.p[1]-anchor[1]);if(n.edges.size&&d<dd&&!clearance.inRoad(n.p)){dd=d;node=id}}

@@ -1,3 +1,7 @@
+# 1.9.14.29
+
+- Krátké dávky pro stavbu pěších tras a odstranění nadbytečné přípravy tras aut: méně dlouhých pauz krátce po zobrazení mapy.
+
 # 1.9.14.28
 
 - Dvě protější fasády 1097/3 a 1098/3a podle panoramatu: samostatně modelovaný oblý štít, dvojice vikýřů na každém křídle, výlohy a podélné parkování v zálivu. Vánoční řetězy jen na průčelích.

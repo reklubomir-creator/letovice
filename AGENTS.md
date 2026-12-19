@@ -45,6 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.29 | škubání chodců a aut po načtení mapy | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.28 | dva domy 1097/3 a 1098/3a u přechodu a podélný záliv | e4b74fd | 340/340, tři natočení, pěší zákryt mobil a desktop, HTTPS Pages #502 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.27 | veřejné odemčení 24. 12. v poledne, popis a zachované heslo; zvětšená ikona sdílení | 3dde2ee | 338/338, test 11:59:59 a 12:00 ve dvou zónách, HTTPS Pages #501 a PNG ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.26 | šikmé stání u pekárny, volno u přechodu a řetězy pouze na průčelích | 82f248c | 338/338, mobilní i stolní pohledy a HTTPS Pages #500 ověřeny | ruční přejímka čeká

@@ -127,7 +127,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  const transport=M.osmTransport||{},applyRoadRules=routeRules(transport.roads,transport.restrictions),matchRail=networkMatcher(transport.railways),switches=sharedSwitches(M.data.tracks,transport.switches),railLengths=M.data.tracks.map(t=>t.len)
  M.osmTrafficInfo={roads:Object.keys(transport.roads||{}).length,restrictions:transport.restrictions?.length||0,railways:Object.keys(transport.railways||{}).length,switches:transport.switches?.length||0,shared:switches.length}
  const followingCache={}
- const paths=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
+ const paths=new Map(),geometry=new Map(),rails=new Map(),gates=new Map(),states=new Map(),tripIds=new Map(data.services.map((v,i)=>[v,i]))
  let previousFrame=null,gpsRevision
  const trainStates=new Map(),pendingRoad=new Map(),gpsMotion=new Map(),retiredRoad=new Set(),deferredRoad=new Map()
  const queues=new Map()
@@ -151,8 +151,12 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  const matchLane=laneMatcher(M.data?.lines,transport.roads)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
  const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return applyRoadRules(matchLane(l))}
+ const geometryOf=id=>{
+  if(!geometry.has(id))geometry.set(id,distancePath(coords(data.paths[id])))
+  return geometry.get(id)
+ }
  const road=id=>{
-  if(!paths.has(id))paths.set(id,markRoad(distancePath(coords(data.paths[id]))))
+  if(!paths.has(id))paths.set(id,markRoad(geometryOf(id)))
   return paths.get(id)
  }
  // Use the very same stop distances and geometry for matching and drawing.
@@ -207,7 +211,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     cars.push({id,start,speed:kind==='semi'?speed*.90:speed,color,truck,kind})
    }
   }
-  if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>road(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
+  if(!emergencyRoutes)emergencyRoutes=[...new Set(data.drives.map(v=>v[0]))].filter(id=>geometryOf(id).pts.some(([x,y])=>Math.hypot(x,y)<350))
   for(const e of emergencyTrips(d,h,emergencyRoutes).filter(e=>e.kind!=='police')){
    const start=h*3600+e.minute*60+(d-day)*86400
    cars.push({id:e.id,start,speed:e.speed,color:0,truck:e.kind==='fire',kind:e.kind,active:e.active})
@@ -352,10 +356,11 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
    if(age<0)continue
+   const key='car:'+id+':'+Math.round((day*86400+start)*1000)
+   // Finished timetable entries never need expensive lane/rule matching.
+   if(age*speed>geometryOf(id).len&&!states.has(key)&&!pendingRoad.has(key))continue
    const l=road(id)
    if(!['ambulance','fire','police'].includes(kind)&&l.osmRules?.reasons.length)continue
-   const key='car:'+id+':'+Math.round((day*86400+start)*1000)
-   if(age*speed>l.len&&!states.has(key)&&!pendingRoad.has(key))continue
    enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
   }
   for(const v of police){

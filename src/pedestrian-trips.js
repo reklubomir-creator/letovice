@@ -10,6 +10,14 @@ function clearLink(a,b,r,safe){
 // Local graph of actual pedestrian lines. Never join across an unmapped gap
 // longer than 1.15 m, and check the whole link against world-space obstacles.
 export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entrances=[]){
+ const steps=walkingGraphSteps(lines,area,r,safe,accessible,places,entrances)
+ let state=steps.next()
+ while(!state.done)state=steps.next()
+ return state.value
+}
+// Yield only between complete steps; node order and links are unchanged.
+export function* walkingGraphSteps(lines,area,r,safe,accessible=false,places=[],entrances=[]){
+ let work=0
  const nodes=[],cells=new Map(),sources=new Map()
  const add=(p,l,terminal)=>{
   const id=nodes.length,n={id,p,l,terminal,width:l.w||2,edges:new Map(),goal:null}
@@ -26,13 +34,16 @@ export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entran
   a.edges.set(b.id,cost);b.edges.set(a.id,cost)
  }
  for(const l of lines){
+  if((++work&31)===0)yield
   if(accessible&&l.k==='steps'||!intersects(area,l.b||bounds(l.pts)))continue
   let prev=null
   for(let i=1;i<l.pts.length;i++){
+   if((++work&31)===0)yield
    const a=l.pts[i-1],b=l.pts[i],L=dist(a,b)
    if(!intersects(area,bounds([a,b]))){prev=null;continue}
    const n=Math.max(1,Math.ceil(L/1.05))
    for(let j=0;j<=n;j++){
+    if((++work&31)===0)yield
     if(i>1&&j===0&&prev&&dist(prev.p,a)<.01)continue
     const p=[a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]
     if(!inside(p,area)||!safe(p,r)){prev=null;continue}
@@ -43,8 +54,10 @@ export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entran
   }
  }
  for(const n of nodes){
+  if((++work&15)===0)yield
   const [x,y]=n.p,cx=Math.floor(x/cell),cy=Math.floor(y/cell)
   for(let i=cx-1;i<=cx+1;i++)for(let j=cy-1;j<=cy+1;j++)for(const q of cells.get(key(i,j))||[]){
+   if((++work&31)===0)yield
    if(q.id<=n.id||q.l===n.l)continue
    const gap=dist(n.p,q.p)
    // Do not connect separate levels or invent a crossing of a roadway.
@@ -54,11 +67,18 @@ export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entran
   }
  }
  const targets=new Set(),doorNodes=[]
- const walkNodes=nodes.slice()
+ const walkCount=nodes.length
  for(const e of entrances){
+  if((++work&31)===0)yield
   if(!inside(e.p,area)||!safe(e.p,r))continue
   let best=null,dd=7
-  for(const n of walkNodes){
+  const nearby=[]
+  for(let x=Math.floor((e.p[0]-7)/cell);x<=Math.floor((e.p[0]+7)/cell);x++)
+   for(let y=Math.floor((e.p[1]-7)/cell);y<=Math.floor((e.p[1]+7)/cell);y++)
+    for(const n of cells.get(key(x,y))||[])if(n.id<walkCount)nearby.push(n)
+  nearby.sort((a,b)=>a.id-b.id)
+  for(const n of nearby){
+   if((++work&31)===0)yield
    if(!n.edges.size||n.l.k==='steps'&&accessible)continue
    const d=dist(n.p,e.p)
    if(d<dd&&clearLink(e.p,n.p,r,safe)){best=n;dd=d}
@@ -73,10 +93,17 @@ export function walkingGraph(lines,area,r,safe,accessible=false,places=[],entran
   const p=[place.x,place.y]
   if(!inside(p,area))continue
   let best=null,dd=place.reach||45
-  for(const n of nodes){if(!n.edges.size||n.entrance)continue;const d=dist(n.p,p);if(d<dd){best=n;dd=d}}
+  for(const n of nodes){
+   if((++work&63)===0)yield
+   if(!n.edges.size||n.entrance)continue
+   const d=dist(n.p,p);if(d<dd){best=n;dd=d}
+  }
   if(best){best.goal=place.id;targets.add(best.id)}
  }
- for(const n of nodes)if(n.edges.size&&(n.terminal||[...n.edges.keys()].some(id=>nodes[id].l!==n.l)||n.id%31===0))targets.add(n.id)
+ for(const n of nodes){
+  if((++work&63)===0)yield
+  if(n.edges.size&&(n.terminal||[...n.edges.keys()].some(id=>nodes[id].l!==n.l)||n.id%31===0))targets.add(n.id)
+ }
  return {nodes,sources,targets,doorNodes}
 }
 class Heap{

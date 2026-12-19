@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.28
+# Checkpoint 19.12.2026 – 1.9.14.29
+
+- Po načtení se pěší grafy dopočítávají v krátkých dávkách; dopravní trasy se nemapují předčasně. [Měření](STARTUP-MOTION.md).
 
 - Dva protější domy u přechodu 1097/3 a 1098/3a: oblý štít, vikýře, průčelí a podélná zálivová stání bez zásahu do chodníku.
 
