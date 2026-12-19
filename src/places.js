@@ -1,3 +1,4 @@
+import {decemberEvents} from './square-december-events.js'
 import {riverTerraceId,terracePlace,terraceContains} from './river-terrace.js'
 import {square216} from './square-216.js'
 import {crossPhoto,square1097,square1098} from './square-cross-houses.js'
@@ -72,6 +73,8 @@ export const places=[
  ['pivnice-u-reky','Pivnice U Řeky',-74.86,-95.28,15,2,[113989092],'Masarykovo náměstí 158/30','Od veřejného WC pokračuj podél domu. Dveře jsou čelem v zalomeném vstupu pod tmavou vývěskou.','hospoda pivnice reka u svitavy',['https://d48-a.sdn.cz/d_48/c_img_m3_A/nPt0vAiT3tBh4bTZsBvQ5QC/a14f.jpeg']],
  ['zelezarstvi-bednar','Železářství u Bednářů',-162.12,-56.35,15,3,[113988456],'Masarykovo náměstí 164/42','Zelené průčelí mezi Delikas a Karlov Gym. Ke střednímu vchodu se jde po nízkých schodech.','zelezo zelezarstvi bednar',['https://www.pilulka.cz/letovice-masarykovo-nam']],
  ['kvetiny-u-mostu','Květiny u mostu',-207.5,-41.8,14,2,[217203657],'Masarykovo náměstí 704/39','Nízké květinářství těsně u železničního viaduktu. Na chodníku u opěry je lavička.','květiny kvetiny květinářství lavička',['https://www.kvetinovka.eu/kvetiny-u-mostu']],
+ ['zlata-nedele','Zlatá letovická neděle',...decemberEvents[0].focus,14,2,[decemberEvents[0].id],'Masarykovo náměstí · 20. 12. 2026, 12:00–15:00','Adventní zabijačka, setkání u svařáku a vánoční fotokoutek. Rozmístění v mapě je výtvarná stylizace.','advent adventní zabijačka svařák fotokoutek',['https://www.boskovicko.info/kalendar-akci/obec/4659-letovice/75678-zlata-letovicka-nedele-letovice.html']],
+ ['stedrodenni-polevka','Polévka pro chudé a bohaté',...decemberEvents[1].focus,14,2,[decemberEvents[1].id],'Masarykovo náměstí · 24. 12. 2026 od 12:00','Dobročinný výdej polévky, živá kapela, koledy a Betlémské světlo. Pořadatelé prosí o vlastní lžíci. Čas 12:00–13:00 na mapě je doba stylizované scény.','štědrý den polevka chude bohate Betlémské světlo',['https://www.boskovicko.info/kalendar-akci/obec/4659-letovice/75686-polevka-pro-chude-a-bohate-letovice.html']],
  ['cafe-kk','Kavárna K+K',30,29,13,3,[113989072],'Masarykovo náměstí 514/13','Okrové nároží s proskleným přízemím a nápisem nad vstupem do kavárny.','kavarna kavarna kk kavarna k+k masarykovo namesti',['https://kavarnakk.eatbu.com/?lang=cs','https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2028034']],
  ['namesti-213','Dům Masarykovo náměstí 213/15',19,31.9,13,3,[113988569],'Masarykovo náměstí 213/15','Úzký třípodlažní dům s pásovými okny a řadou výloh směrem do náměstí.','obuv namesti vyloha'],
  ['namesti-209','Dům Masarykovo náměstí 209/21',-46.2,22,13,3,[113989852],'Masarykovo náměstí 209/21','Dům v okru mezi radnicí a lékárnou, jednoduchá okna a vstupy do náměstí.','dum u radnice',['https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2024985']],

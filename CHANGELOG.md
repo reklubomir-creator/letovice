@@ -1,3 +1,7 @@
+# 1.9.14.55
+
+- Dvě jednorázové scény: 20. prosince 2026 od 12:00 do 15:00 Zlatá letovická neděle se stánky a fotokoutkem; 24. prosince od 12:00 do 13:00 stylizovaný výdej dobročinné polévky, koledy a Betlémské světlo. Řídí se skutečným pražským časem, nikoli ruční volbou den/noc.
+
 # 1.9.14.54
 
 - Doplněné železářství U Bednářů 164/42: široké výlohy, střední zelený vstup a schodky. Zahrádka Delikas má plot, posezení a světlé slunečníky.

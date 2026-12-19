@@ -1,3 +1,4 @@
+import {eventAt} from './square-december-events.js'
 import {sweeperRoutes,sweeperDaylight,sweeperFrame,sweeperProfile} from './street-sweeper.js'
 import {animatedTownHallFlags} from './town-hall-cloth.js'
 import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
@@ -805,6 +806,24 @@ export function animate(M){
    parkedDraws.push({p,r:own.mode==='vehicle'?2.4:.6,draw})
   }
   parkedDraws.push(...winter(time,activity))
+  const december=eventAt(Math.floor(Date.now()/60000))
+  if(december&&s>=1.38&&intersects(walkBounds,[-52,-16,10,10])){
+   for(const {p,w,d,kind} of december.props){
+    for(const offset of [-.30,0,.30])parkedDraws.push({p:[p[0]+w*offset,p[1]],r:d*.52,draw:()=>{}})
+    if(config.motion&&['food','soup','drink'].includes(kind))parkedDraws.push({p,r:0,draw:()=>{
+     for(let j=0;j<3;j++){
+      const n=(time*.57+j/3)%1,[u,v]=M.screen(p[0]-1.05+.19*Math.sin(n*4+j),p[1],.95+1.2*n)
+      c.save();c.globalAlpha=.16*(1-n);haze(c,u,v,Math.max(1,s*(.18+n*.15)),'#fff0dd');c.restore()
+     }
+    }})
+   }
+   for(const [i,p] of december.visitors.entries()){
+    if(!inside(p,walkBounds)||!clearance.safe(p,.42)||clearance.inRoad(p)||!roomFor(p,.42,parkedDraws.map(o=>({p:o.p,r:o.r??.7}))))continue
+    const [u,v]=M.screen(...p),profile=pedestrianProfile(950+i,false,true)
+    parkedDraws.push({p,r:.47,draw:()=>person(M,p,u,v,950+i,time,true,[i%3?-1:1,0],profile)})
+   }
+  }
+  M.animationStats={...M.animationStats,decemberScene:december?.key??null}
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
   if(s>=1.38&&sweeperDaylight(activity.hour)){
    sweeperPaths??=sweeperRoutes(clearance)
