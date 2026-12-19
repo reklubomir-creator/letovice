@@ -1,3 +1,4 @@
+import {square1065Parking,square1065Walk} from './square-1065-layout.js'
 import {albertParking} from './albert-layout.js'
 import {bakeryParking,crossFrontParking,lotexForecourtId,square216Courtyard} from './square-east-parking.js'
 import {stands,terminalStands} from './square-stops.js'
@@ -275,6 +276,7 @@ export function cityData(city,sq){
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }
+ zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
  zones.push({id:crossFrontParking.id,k:'parking',rings:[crossFrontParking.ring],b:bounds(crossFrontParking.ring),parallelRow:crossFrontParking.row})
  zones.push(...estateParkingRows.map(estateParkingZone),...stationForecourtRows.map(stationForecourtZone))
@@ -426,7 +428,7 @@ export function cityData(city,sq){
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
- for(const {id,w,pts} of stationFootways)lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
+ for(const {id,w,pts} of [...stationFootways,square1065Walk])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

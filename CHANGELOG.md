@@ -1,3 +1,7 @@
+# 1.9.14.37
+
+- Vinotéka na Masarykově náměstí 1065/11 má kruhové okno, průchozí podloubí a upravené průčelí. U obruby jsou dvě podélná modelová stání bez zásahu do cesty a průchodu.
+
 # 1.9.14.36
 
 - Na širokém mobilním displeji se náměstí otevře v širším záběru s řekou a výlohami. Složení nebo rozložení displeje přerámuje jen výchozí pohled; odkazy a ruční pohyb zůstanou beze změny.

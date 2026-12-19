@@ -1,3 +1,4 @@
+import {square1065,square1065Arcade} from './square-1065-layout.js'
 import {albert,albertFrontPoint,albertApproach} from './albert-layout.js'
 import {square216} from './square-216.js'
 import {squareCrossHouses} from './square-cross-houses.js'
@@ -15,6 +16,7 @@ export function buildingEntrances(buildings,area,r){
   const profile=buildingProfile(b)
   if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
   const ring=b.rings[0]
+  if(b.id===square1065.id){const door=square1065Arcade(ring).door;result.push({id:'door:'+b.id+':vinoteka',door,p:[door[0]-.96,door[1]],normal:[-1,0]});continue}
   if(b.id===albert.id){
    const door=albertFrontPoint(ring,albert.entrance),p=albertApproach(ring),d=albert.steps+.57
    result.push({id:'door:'+b.id+':'+albert.front+':stairs',door,p,normal:[(p[0]-door[0])/d,(p[1]-door[1])/d]});continue

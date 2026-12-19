@@ -1,3 +1,4 @@
+import {square1065,square1065Arcade} from './square-1065-layout.js'
 import {albert,albertPlatform} from './albert-layout.js'
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
 import {surveyedShelters,albinaShelterFrame,isSurveyedShelterBuilding} from './bus-stop-design.js'
@@ -41,7 +42,8 @@ export function pedestrianClearance(data){
  }
  const polygon=rings=>{if(rings?.[0]?.length>2)insert({rings},bounds(rings[0]))}
  for(const b of data.buildings||[])if(b.id!==55935891&&!isSurveyedShelterBuilding(b.id)){
-  polygon(b.rings)
+  if(b.id===square1065.id){const arcade=square1065Arcade(b.rings[0]);polygon([arcade.solid]);for(const o of arcade.piers)circle(o.p,o.r)}
+  else polygon(b.rings)
   if(b.id===albert.id)for(const ring of albertPlatform(b.rings[0]))polygon([ring])
  }
  const school=(data.buildings||[]).find(b=>b.id===55935891)

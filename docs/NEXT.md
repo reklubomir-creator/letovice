@@ -1,8 +1,9 @@
-# Checkpoint 19.12.2026 – 1.9.14.36
+# Checkpoint 19.12.2026 – 1.9.14.37
 
+- Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím. Příště navázat sousedním domem 514/13 na jižní straně a zkontrolovat další řadu parkování západně od ní.
 - Na širokém, skoro čtvercovém displeji se úvodní náměstí rámuje mezi ovládacími prvky, s oběma řadami domů a řekou. Při rozložení se upraví jen úvodní pohled, ne ručně zvolený záběr ani sdílený odkaz.
-- Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování. Po této odbočce navázat na 1065/11.
-- U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza. Další je sousední 1065/11; před úpravou ověřit čelní i boční průčelí, stávající podloubí, průchod a parkování.
+- Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování.
+- U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza.
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.

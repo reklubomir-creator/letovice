@@ -1,3 +1,5 @@
+import {square1065,square1065Opening} from './square-1065-layout.js'
+import {drawSquare1065Wall,drawSquare1065Details} from './square-1065.js'
 import {albert} from './albert-layout.js'
 import {drawAlbertWall,drawAlbertFront} from './albert-front.js'
 import {square215,drawSquare215Awning} from './square-215.js'
@@ -41,7 +43,7 @@ export const special=new Map([
  [113989799,['#e7c2bd','#87544d',3,10.8,'post-office']],
  [113989493,['#ead8be','#865443',3,12.4,'mas7']],
  [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
- [113989184,['#dca79e','#7c7472',3,10.7,'mas11']],
+ [square1065.id,['#d9b7ac','#7c7472',3,10.7,'mas11']],
  [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
  [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
  [albert.id,['#e7e8e4','#394651',1,albert.height,'albert']],
@@ -263,61 +265,6 @@ function wallVertices({A,B,outline},zh){
  const L=outline.at(-2)[0]
  return outline.map(([x,y])=>[A[0]+(B[0]-A[0])*x/L,A[1]+(B[1]-A[1])*x/L+y,zh-y])
 }
-// Wrap the recessed shop around the short bevel between the two frontages.
-// Project the same interior through each visible face's depth mask.
-function wineArcade(a,b,f){
- const {c,s,point,poly,line,ellipse}=a
- const [nw,n,e,,,,,,,,w]=b.rings[0]
- const P=([x,y],z=0)=>point(x,y,z,b.base)
- const between=(p,q,t)=>p.map((x,i)=>x+(q[i]-x)*t)
- const start=between(e,n,.29)
- const fronts=[[start,n,[0,.48,1]],[n,nw,[0,1]],[nw,w,[0,.18,.36,.59,.79,.99]]]
- const [left,right,piers]=fronts.find((_,i)=>[1,0,10][i]===f.j)
- const foot=t=>between(left,right,t)
- const rim=[]
- for(let i=1;i<piers.length;i++)for(let j=0;j<=16;j++){
-  const t=j/16
-  rim.push(P(foot(piers[i-1]+(piers[i]-piers[i-1])*t),2.65+.47*4*t*(1-t)))
- }
- c.save()
- c.beginPath();c.moveTo(...P(left));c.lineTo(...P(right))
- for(const p of rim.reverse())c.lineTo(...p)
- c.closePath();c.clip()
- c.fillStyle='#433b3b';c.fillRect(0,0,a.w,a.h)
- const corner=[57.65,22.15],end=[56.24,43.25],door=[start[0],22.12]
- const floor=[start,n,nw,w,end,corner,door]
- poly(floor.map(p=>P(p)),'#9b9090')
- const walls=[[door,corner,4],[corner,end,13]]
- for(const [p,q,count] of walls){
-  const at=(t,z)=>P(between(p,q,t),z)
-  for(let i=0;i<count;i++){
-   const u=i/count,v=(i+1)/count
-   const panel=(lo,hi,col)=>poly([at(u,lo),at(v,lo),at(v,hi),at(u,hi)],col)
-   panel(0,3.3,'#574944')
-   panel(.18,2.77,i%3?'#293542':'#384b54')
-   panel(2.2,2.3,'#b4aea2')
-   if(i===1)panel(1.13,1.27,'#ab3937')
-   else if(i%3===0)panel(.41,.82,'#425c47')
-   line([at(u,0),at(u,2.8)],'#d0c8b9',.105*s)
-   const outside=p===door?[start,n]:[nw,w]
-   line([at(u,0),P(between(...outside,u))],'#746d72',.04*s)
-  }
- }
- line(rim,'#463738',.26*s)
- c.restore()
- // Round columns stay vertical and retain their diameter at oblique angles.
- for(const t of piers){
-  const [x,y]=P(foot(t)),r=.205*s,h=2.76*UP*s
-  const metal=(f.j===0||f.j===10&&t===0||f.j===1&&t===1)
-  ellipse(x,y,r*1.65,r*.52,'#463b3b80')
-  for(const [u,width,col] of [[-1,2,'#78787a'],[-.95,1.5,metal?'#9ea6ad':'#d5d3cb'],[-.66,.53,'#fff9e9']]){
-   c.fillStyle=col;c.fillRect(x+u*r,y-h,width*r,h)
-  }
-  c.fillStyle='#595959';c.fillRect(x-r,y-.34*s,2*r,.34*s)
-  ellipse(x,y,r,r*.3,'#555459')
- }
-}
-
 // Ground plan: 206/25 faces the square on edge 0, 208/23 on edge 5.
 export function pharmacyFrontEdge(id){
  return id===113988631?0:id===113988508?5:null
@@ -467,8 +414,11 @@ function facade(a,b,f){
  if(kind==='mas7'){
   drawSquare216Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
  }
- if((kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
-  const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
+ if(kind==='mas11'){
+  drawSquare1065Wall(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
+ }
+ if(kind==='mas9'&&f.j===0){
+  const trim='#f6e5ca',glass='#33485d',oak='#714035'
   const pane=(x,y,w,d,col=oak)=>{
    box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
    box(x-w/2,y,w,d,glass)
@@ -480,51 +430,12 @@ function facade(a,b,f){
    pane(x,-d,w*.77,d-.15*s)
   }
   box(0,-h,L,.21*s,trim)
-  if(kind==='mas9'){
    box(0,-.4*s,L,.4*s,'#b76043')
    for(const u of [.08,.32,.53,.9])pane(L*u,-2.14*s,2.28*s,1.72*s,u===.9?'#25588a':oak)
    for(const u of [.2,.67,.8])arch(u*L,1.45*s,2.07*s)
    box(.693*L,-3.37*s,L*.24,.59*s,'#245385')
    c.fillStyle='#ffda65';c.font='bold '+s*.46+'px sans-serif';c.textAlign='center'
    c.fillText('TRAFIKA',L*.813,-2.92*s,L*.21)
-  }else if(f.j===10){
-   // Western frontage, from the glazed north corner towards the south.
-   box(0,-h,L,h,'#ce9f94')
-   if(s>3){
-    for(let x=0;x<L;x+=.6*s)box(x,-h,.033*s,h-3*s,'#dbb4a8')
-    for(let y=-h;y< -3*s;y+=.62*s)box(0,y,L,.03*s,'#dfbbae')
-   }
-   box(0,-h,L,.23*s,white)
-   box(0,-6.59*s,.61*L,.17*s,white)
-   box(0,-h,.087*L,h,white)
-   for(let j=0;j<7;j++)pane(.044*L,(-9.12+j*1.28)*s,1.12*s,1.14*s,white)
-   for(const u of [.205,.345,.48,.59,.714,.835,.94]){
-    for(const z of [5.82,8.85]){
-     const w=1.39*s,x=L*u,y=-z*s,d=(z>7?1.42:1.75)*s
-     box(x-w/2-.08*s,y-.08*s,w+.16*s,d+.16*s,white)
-     box(x-w/2,y,w,d,'#506374')
-     box(x-w/2,y+d*.31,w,.075*s,white)
-     if(z<7)box(x-w/2,y+d*.63,w,.075*s,white)
-    }
-   }
-   box(.23*L,-3.58*s,.27*L,.7*s,'#273d32')
-   c.fillStyle='#ffcb9c';c.textAlign='center';c.font='bold '+s*.49+'px sans-serif'
-   c.fillText('VESELÁ VINOTÉKA',.365*L,-2.96*s,.26*L)
-  }else if(f.j===0){
-   box(0,-h,L,h,'#c5988d')
-   for(const z of [5.82,8.85])pane(L/2,-z*s,L*.76,1.8*s,white)
-   for(const z of [6.59,9.42])box(0,-z*s,L,.17*s,white)
-  }else{
-   box(0,-h,L*.24,h,'#ebe6dc')
-   for(let j=0;j<6;j++)pane(L*.12,-h+(.32+1.5*j)*s,L*.19,1.32*s,white)
-   const x=L*.605,y=-h*.61,r=1.36*s
-   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=glass;c.fill();c.strokeStyle=white;c.lineWidth=.11*s;c.stroke()
-   box(x-.05*s,y-r,.1*s,2*r,white);box(x-r,y-.05*s,2*r,.1*s,white)
-   pane(x,-2.3*s,3.3*s,2.25*s,white)
-   box(x-1.94*s,-3.54*s,3.88*s,.63*s,'#4e303a')
-   c.fillStyle=trim;c.textAlign='center';c.font='bold '+s*.45+'px sans-serif'
-   c.fillText('VINOTÉKA',x,-3.05*s,3.52*s)
-  }
   c.restore();return
  }
  if(kind==='albert'){
@@ -1439,13 +1350,14 @@ export function buildings(a,city){
     let len=Math.hypot(p[0]-q[0],p[1]-q[1])
     const entry=kind==='church'?Math.min(p[0],q[0])<239&&len>3:kind==='chapel'&&j===3
     const passage=schoolPassage(id,p,q)
-    const outline=sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s)
+    const outline=(id===square1065.id?square1065Opening(j,len*s,H*s*UP,s,UP):null)??(sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s))
     const mappedDoors=ring===rings[0]&&b.osm?.entrances?(b.osm.entrances[j]||[]).map(t=>({t,y:sloped?-(cam.height(q[0]+(p[0]-q[0])*t,q[1]+(p[1]-q[1])*t)-base)*RELIEF*s:0})):[]
     faces.push({A,B,len,j,entry,passage,sloped,outline,mappedDoors,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
+  const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
   const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):null
@@ -1456,10 +1368,10 @@ export function buildings(a,city){
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
    for(const f of faces)a.paint(f.key3d,()=>{
     facade(a,b,f)
-    if(kind==='mas11'&&s>=1.15&&[0,1,10].includes(f.j))wineArcade(a,b,f)
    })
    drawRoof(a,b)
    crossDetails?.()
+   wineDetails?.()
    if(kind==='square-150')drawSquare150Chimney(a,b)
    canopy?.()
    if(b.wing==='office')fireStationTower(a,b)
