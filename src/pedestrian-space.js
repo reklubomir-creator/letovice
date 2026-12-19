@@ -1,3 +1,4 @@
+import {squareRenewalBins} from './square-renewal.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
 import {albert,albertPlatform} from './albert-layout.js'
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
@@ -75,8 +76,9 @@ export function pedestrianClearance(data){
  for(const p of sq.trees||[]){const h=p[0]<-40&&p[1]>2?8:3.3+Math.abs(p[0])%1.3;circle(p,.7,h,h*.4,'tree')}
  for(const p of sq.benches||[])circle([p[0]+.9,p[1]+.1],1.2,.8,1.3,'bench')
  for(const r of sq.beds||[])polygon([r])
- if(sq.water)polygon([sq.water])
+ // The square fountain is a flush dry deck in the winter scene.
  if(sq.square){
+  for(const p of squareRenewalBins)circle(p,.34,1.02,.37,'bin')
   for(const p of marketLamps)circle(p,.4,4.8,.55,'lamp')
   for(const p of marketSnowmen)circle(p,.85,2.65,.9,'snowman')
   for(const p of marketCones)circle(p,.60,2.1,.65,'decoration')

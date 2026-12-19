@@ -1,3 +1,4 @@
+import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
 import {square679} from './square-679.js'
 import {drawStreetGarlands} from './street-garlands.js'
 import {drawHavelPaving,havelParkTree,isReplacedHavelParkTree} from './havel-bust.js'
@@ -669,14 +670,17 @@ export function ground(a,data,trees){
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   drawStreetGarlands(a,details.garlands||[])
-  for(const {p,h,attachment,source} of details.lamps||[]){
+  for(const {p,h,attachment,source,id} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
-   if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
+   const inPark=isSquareParkAnchor(p,source,data.square?.square),road=!inPark&&isSquareRoadAnchor(p,source,id)
+   const draw=inPark?squareRingLamp:road?squareRoadLamp:lamp
+   if(inPark||road){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}
+   else if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
    else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
-   add(y,()=>lamp(a,x,y,H))
-   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H),a.depthY(...p))
+   add(y,()=>draw(a,x,y,H))
+   spriteMask(a,x,y,H,(b,X,Y)=>draw(b,X,Y,H),a.depthY(...p))
 
   }
  }
@@ -753,14 +757,8 @@ export function ground(a,data,trees){
  drawHavelPaving(a)
  if(!intersects(B,[-95,-45,60,55]))return
  const sq=data.square
- poly(sq.square.map(proj),mix(P.pave,P.snow,.48),P.snow,s*.65)
- if(s>1){
-  c.save();c.clip()
-  for(let j=-15;j<=12;j+=1.65)line([point(-66,j-8),point(45,j+5)],P.shade+'61',.11*s)
-  for(let j=-62;j<47;j+=1.65)line([point(j,-25),point(j-5,21)],P.shade+'45',.08*s)
-  for(let j=-60;j<46;j+=8.25)line([point(j,-25),point(j-5,21)],P.snow,.46*s)
-  c.restore()
- }
+ poly(sq.square.map(proj),mix(P.pave,P.snow,.35),mix(P.pave,P.snow,.67),s*.27)
+ squarePavingBands(a,sq.square)
  // Restore only the part hidden by the square's paving. Outside this polygon,
  // the regular road renderer owns the surface and its junctions (including the bridge).
  c.save();c.beginPath();for(const [i,p] of sq.square.map(proj).entries()){if(i===0)c.moveTo(...p);else c.lineTo(...p)}c.closePath();c.clip()
@@ -779,20 +777,17 @@ export function ground(a,data,trees){
  }
  c.restore()
  drawRiverTerrace(a)
- poly(sq.water.map(proj),P.shade+'85',P.snow,s*.33)
- for(let r of sq.beds)poly(r.map(proj),P.park,P.snow,s*.55)
+ paintSquareDryJets(a,sq.water)
+ paintSquarePlanters(a,sq.beds)
  for(let [x,y] of sq.trees)plant(x,y,x<-40&&y>2?8:3.3+Math.abs(x)%1.3,x*300|0,false)
- for(let [X,Y] of sq.benches){
-  let [x,y]=point(X,Y),[u,v]=point(X+1.8,Y+.2)
-  shadow(x,y,s,s*.3)
-  add(y,()=>{line([[x,y],[u,v]],P.bark,s*.72);line([[x,y-.35*s],[u,v-.35*s]],P.snow,s*.4)})
- }
+ for(let [X,Y] of sq.benches)squareSlatBench(a,X,Y)
+ for(const [X,Y] of squareRenewalBins)paintSquareBin(a,X,Y)
  if(s>.45){
   const on=([X,Y],fn)=>{const [x,y]=point(X,Y);add(y,()=>fn(x,y));shadow(x,y,2.4*s,1.2*s)}
   for(let p of marketLamps)if(!data.furnitureClearance||data.furnitureClearance.lamp(p)){
-   on(p,(x,y)=>lamp(a,x,y,4.8*s))
+   on(p,(x,y)=>squareRingLamp(a,x,y,4.8*s))
    const [x,y]=point(...p),H=4.8*s
-   spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H),a.depthY(...p))
+   spriteMask(a,x,y,H,(b,X,Y)=>squareRingLamp(b,X,Y,H),a.depthY(...p))
   }
   on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
   for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))

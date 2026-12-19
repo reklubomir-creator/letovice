@@ -21,3 +21,10 @@ Radnice s delší zadní přístavbou k jihu je OSM way 113989407. Severní prů
 ## Nábřeží Svitavy (1.8.5)
 
 Projekt [Dotknout se vody](https://janakastankova.cz/) (2011), [referenční fotografie](https://www.pinterest.com/pin/444237950719798494/). Světlé žulové pobytové stupně, jemnější schodiště, kovové zábradlí a zapuštěná svítidla. Poloha a rozměry jsou orientační rekonstrukce podle fotografie a existujících os mostů, nikoli geodetické zaměření. Krmení a pohyb postav jsou ilustrativní.
+
+
+## Pěší plocha po rekonstrukci · fotografie z roku 2024
+
+- [Fotogalerie dodavatele](https://www.streetpark.eu/en/detail-of-realization/letovice-masaryk-square/), zejména snímky 10, 14 a 16, a referenční pohled od uživatele z 22. 8. 2024: štíhlé tmavé sloupky s kruhovou hlavicí, světlejší pásy v žulové dlažbě, nízké světlé ostrovy s dřevěnými sedáky, lavičky NISHA a koše BEKO. Tvar je stylizovaný. Místa vycházejí ze stávajícího modelu a nejsou pasportem svítidel; dvojice košů je orientační.
+- [Usnesení města 2023-RM-14-12 a 13](https://www.letovice.net/file/722234#page=2) rozlišuje silniční osvětlení podél II/365 od parkových svítidel. Na sousedních doložených místech u silnice jsou směrová ramena, na pěší ploše prstencové hlavice. Madla výzdoby ani jejich výška se nemění.
+- [Letovický zpravodaj 6/2024, strana 5](https://www.mks-letovice.cz/sites/default/files/stranky/aktualni-letovicky-zpravodaj/lz-a4-cerven-2024_0.pdf#page=5) uvádí, že vypnuté trysky nechávají plochu průchozí. Mapa je zobrazuje v zimě vypnuté a zapuštěné v dlažbě, ne jako vodní nádrž. Počet modelových trysek je stylizační. Zachované jsou půdorysy, vánoční smrk, betlém, trasy vozidel, přechody a parkování.

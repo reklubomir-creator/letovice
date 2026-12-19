@@ -1,3 +1,7 @@
+# 1.9.14.44
+
+- Rekonstruované náměstí: štíhlé kruhové lampy v pěší části, jiná světla u silnice, světlejší pásy dlažby, nízké žulové ostrůvky s dřevěnými sedáky a zapuštěné zimní trysky místo zdánlivé nádrže.
+
 # 1.9.14.43
 
 - Radnice: při čelním pohledu je vlevo česká vlajka a vpravo vlajka EU. Obě jemně vlají, pokud jsou zapnuté animace. Ve štítu je znak Letovic a v nadsvětlíku nad dveřmi velký státní znak.
