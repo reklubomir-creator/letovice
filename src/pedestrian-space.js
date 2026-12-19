@@ -1,5 +1,5 @@
 import {bellPoint,wishingBell} from './wishing-bell.js'
-import {viaductBenchPoint,viaductOneWay,delikasSeating,westBalisets,pivniceBankRail} from './west-square-layout.js'
+import {viaductBenchPoint,viaductOneWay,delikasSeating,westDelikasRail,delikasPlanter,westBalisets,pivniceBankRail} from './west-square-layout.js'
 import {squareBankRailFootprint} from './square-bridge-layout.js'
 import {squareRenewalBins} from './square-renewal.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
@@ -54,6 +54,11 @@ export function pedestrianClearance(data){
  polygon([[viaductBenchPoint(-1.24,-.35),viaductBenchPoint(1.24,-.35),viaductBenchPoint(1.24,.37),viaductBenchPoint(-1.24,.37)]])
  circle(viaductOneWay,.085,2.43,.30,'sign')
  for(const {p} of delikasSeating)circle(p,.43,.75,.45,"terrace-table")
+ for(const [A,B] of westDelikasRail){
+  const n=Math.ceil(distance(A,B)/.22)
+  for(let i=0;i<=n;i++)circle([A[0]+(B[0]-A[0])*i/n,A[1]+(B[1]-A[1])*i/n],.08)
+ }
+ circle(delikasPlanter,.44,.78,.9,'planter')
  for(const p of westBalisets)circle(p,.12,.72,.10,"baliset")
  for(let i=1;i<pivniceBankRail.length;i++){
   const [A,B]=pivniceBankRail.slice(i-1,i+1),n=Math.ceil(distance(A,B)/.25)

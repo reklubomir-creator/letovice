@@ -1,3 +1,8 @@
+# 1.9.14.61
+
+- U Delikas má parkoviště jediný výjezd naproti Tyršově; mezi koncem uličky a silnicí je průběžný obrubník.
+- Zahrádka podle Street View ze srpna 2026: souvislý bílý laťkový plůtek, tři světlé slunečníky a podlouhlý květináč směrem k výjezdu.
+
 # 1.9.14.60
 
 - U vánočního stromu stojí vyhledatelná a klikací zvonička přání podle letošní fotografie MKS: nápis Letovice, tmavá stříška, oblouk a zavěšený zvonek. Poloha vedle stromu je přibližná.

@@ -66,3 +66,7 @@ Osvětlení nábřeží podle stejné noční fotografie: čtyři teplé zapušt
 ### Zvonička přání (advent 2026)
 
 [Fotografie č. 51, MKS Letovice, jarmark 29. 11. 2026](https://mksletovice.cz/ImageViewer/4750687#image4750687) zachycuje dřevěnou zvoničku se světlým štítem, obloukem, nápisem Letovice, tmavou nízkou valbovou stříškou a zavěšeným zvonkem. Umístění u stromu potvrdil uživatel; rozměry a přesný bod jsou v mapě odhad.
+
+### Delikas a výjezd proti Tyršově
+
+[Snímek Delikasu, Google Street View, srpen 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=t98ioeJjAiMrmo2aJ7NB4Q&heading=352&pitch=-4) ukazuje souvislý bílý plot, tři velké světlé slunečníky a květináč. Zahrádka je stylizovaná. Podle upřesnění uživatele vede ulička až k Delikasu, ale napojuje se ven jen naproti Tyršově. U zahrádky je souvislý obrubník, nikoli druhý výjezd.

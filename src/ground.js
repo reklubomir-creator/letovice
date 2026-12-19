@@ -1,7 +1,7 @@
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
 import {westLampHead,delikasInteriorRoads} from './west-square-layout.js'
-import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
+import {paintDelikasClosedCurb,westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
@@ -475,6 +475,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
+ paintDelikasClosedCurb(a)
  paintWestBayMarkings(a)
  paintWestBalisets(a)
  paintPivniceBankRail(a)

@@ -53,8 +53,14 @@ export const westSquareHouses=new Map([
  [217203657,{address:'704/39',front:6,side:5,H:3.88,levels:1,flat:true,wall:'#b88575',roof:'#776358',doors:[.18,.80],style:'viaduct-flowers'}],
 ])
 
-// Delikas terrace outline by the building; keep its central entrance open.
-export const westDelikasRail=[[[-149.69,-50.77],[-145.32,-50.47]],[[-143.25,-50.31],[-138.43,-50.0]]]
+// August 2026 panorama: continuous white pickets along the street,
+// with returns at both ends and access on the frontage side.
+export const delikasFenceFront=[[-150.55,-50.86],[-138.32,-49.83]]
+export const westDelikasRail=[
+ [[-151.02,-52.48],delikasFenceFront[0]], delikasFenceFront,
+ [delikasFenceFront[1],[-138.00,-51.74]],
+]
+export const delikasPlanter=[-135.90,-44.12]
 
 // At the sheltered abutment, parallel to the stone retaining wall.
 export const viaductBench={p:[-208.9,-45.4],dx:.13,dy:-.992}
@@ -71,15 +77,13 @@ export function pivnicePlan(original){
  const xyz=[...ring.map(p=>[...p,0]),north,south].flatMap(p=>p.map(v=>v*10))
  return {ring,roof:[xyz,[[0,1,6,7],[1,2,3,6],[3,4,5,7,6],[5,0,7]]]}
 }
-// Stair footprint and two separate seating groups, clear of the lane and
-// outside the 2 m passage between the fences in front of Delikas.
+// Stair footprint and terrace furniture clear of the vehicle aisle.
 export const bednarStep={door:[-162.105,-57.0735],dx:.9964,dy:.0843}
 export const bednarPoint=(u,v)=>[bednarStep.door[0]+u*bednarStep.dx-v*bednarStep.dy,bednarStep.door[1]+u*bednarStep.dy+v*bednarStep.dx]
 export const delikasSeating=[
- {p:[-148.35,-52.64],umbrella:true},
- {p:[-146.44,-52.34]},
- {p:[-141.70,-53.10],umbrella:true},
- {p:[-141.40,-51.67]}
+ {p:[-148.80,-52.97],umbrella:true},
+ {p:[-144.52,-52.72],umbrella:true},
+ {p:[-141.25,-52.85],umbrella:true}
 ]
 
 // 2026 panorama and ČÚZK: both rows separate the frontage aisle from
@@ -89,15 +93,23 @@ export const delikasExitTurn=[-125.8,-44.85]
 export const delikasExitId=-1168439646
 export const delikasWestAisleId=-11684396460
 export const delikasInteriorRoads=new Set([delikasExitId,delikasWestAisleId])
-export const delikasWestAisle=[delikasExitTurn,[-135.4,-46.11],[-143.0,-47.13],[-146.55,-47.68]]
+export const delikasWestAisle=[delikasExitTurn,[-135.4,-46.11],[-143.0,-47.75],[-146.55,-48.35]]
 // A single paved apron has no interior road-stroke borders between the
 // parking bays, the continuation towards Delikas, and the exit spur.
 export const delikasApron=[
  [-148.05,-49.10],[-144.8,-49.96],[-140.10,-50.52],
  ...westShopsParking.ring.slice(0,7),
  [-83.21,-33.95],[-89.32,-34.9],[-106.42,-38.23],[-119.2,-40.61],
- [-119.70,-38.6],delikasExitJunction,[-127.35,-38.35],[-131.75,-40.03],
- [-134.25,-44.12],[-143.10,-46.02],[-147.53,-47.15]
+ [-119.70,-38.6],delikasExitJunction,[-126.30,-39.90],[-127.35,-43.05],
+ [-137,-45.14],[-147.90,-47.10]
+]
+// Continuous raised sidewalk on the north edge of II/365, alongside the
+// dead end by Delikas. End it at the west flank of the one real exit.
+const delikasMainY=x=>-43.8+(x+160.2)*6.6/39.3
+export const delikasClosedCurb=[-155.4,-128.25].map(x=>[x,delikasMainY(x)-4.00])
+export const delikasClosedWalk=[
+ ...delikasClosedCurb,
+ ...delikasClosedCurb.slice().reverse().map(([x,y])=>[x,y-1.10]),
 ]
 export const westBalisetRows=[
  [[-118.2,-41.15],[-113.5,-40.27]],

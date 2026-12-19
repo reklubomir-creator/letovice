@@ -127,7 +127,7 @@ test('new square cards use distinct riverside entries and leave the one-way lane
  }
 })
 
-test('Bednar treads and both terrace groups leave a public approach; pub door faces down the bank',()=>{
+test('Bednar treads and all three terrace groups leave a public approach; pub door faces down the bank',()=>{
  for(const u of [-.94,.94])for(const v of [.05,.72])assert.ok(!clear.inRoad(bednarPoint(u,v)))
  for(const {p:[x,y]} of delikasSeating)for(const d of [-.95,.95])assert.ok(!clear.inRoad([x+d,y])&&!pointIn([x+d,y],westShopsParking.ring))
  const cfg=westSquareHouses.get(113989092),b=m.buildings.find(o=>o.id===113989092)
@@ -191,4 +191,21 @@ test('pub occupies a true L projection with a south-facing entrance and a clear 
   calls.length=0;assert.ok(drawWestSquareFront(brush,b,{j:face},{L:face===3?99:11,h:32,shade:.1}))
   assert.deepEqual(calls,face===3?[]:['PIVNICE','U ŘEKY'])
  }
+})
+
+test('Delikas has one directed exit opposite Tyršova and a continuous kerb along the sealed end',async()=>{
+ const {delikasExitId,delikasWestAisleId,delikasExitJunction,delikasClosedCurb,delikasClosedWalk,delikasPlanter,delikasApron}=await import('../src/west-square-layout.js')
+ const branches=m.lines.filter(l=>[1168439646,delikasExitId,delikasWestAisleId].includes(l.id))
+ assert.deepEqual(branches.filter(l=>[1168439645,359950132].some(id=>m.lines.find(r=>r.id===id).pts.some(p=>Math.hypot(p[0]-l.pts.at(-1)[0],p[1]-l.pts.at(-1)[1])<.001))).map(l=>l.id),[delikasExitId])
+ const [A,B]=delikasClosedCurb
+ for(let i=0;i<=25;i++){
+  const p=A.map((x,j)=>x+(B[j]-x)*i/25)
+  assert.ok(!clear.inRoad(p)&&!pointIn(p,delikasApron),String(p))
+ }
+ assert.ok(B[0]<delikasExitJunction[0]-7)
+ assert.ok(!pointIn(delikasExitJunction,delikasClosedWalk))
+ assert.equal(westDelikasRail[0][1],westDelikasRail[1][0])
+ assert.equal(westDelikasRail[1][1],westDelikasRail[2][0])
+ assert.equal(delikasSeating.filter(o=>o.umbrella).length,3)
+ assert.ok(!clear.inRoad(delikasPlanter)&&!blocked(delikasPlanter))
 })

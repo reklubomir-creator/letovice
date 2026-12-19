@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating,westBalisets,pivniceBankRail,pivniceWalk} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating,westBalisets,pivniceBankRail,pivniceWalk,delikasClosedCurb,delikasClosedWalk,delikasPlanter} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -36,27 +36,47 @@ export function paintWestBayMarkings(a){
  }
 }
 
+export function paintDelikasClosedCurb(a){
+ const {s,point,line,poly,P}=a
+ if(!a.visible(...point(-142,-43),20*s))return
+ const p=(xy,z=0)=>point(...xy,z)
+ poly(delikasClosedWalk.map(xy=>p(xy,.09)),mix(P.pave,P.snow,.66))
+ poly([...delikasClosedCurb.map(xy=>p(xy)),...delikasClosedCurb.slice().reverse().map(xy=>p(xy,.11))],mix(P.edge,P.snow,.37))
+ line(delikasClosedCurb.map(xy=>p(xy,.11)),mix(P.edge,P.snow,.71),.16*s)
+}
+
 export function westDelikasTerrace(a){
  const {s,point,line,poly,add,P}=a
  if(s<.9||!a.visible(...point(-144,-50),16*s))return
- const col=mix('#babdb7',P.snow,.5)
+ const post=mix('#dedcd0',P.snow,.53),slat=mix('#f6f1e7',P.snow,.30)
  for(const [[x,y],[X,Y]] of westDelikasRail){
   const at=(u,z)=>point(x+(X-x)*u,y+(Y-y)*u,z)
-  add(at(.5,0)[1],()=>{
-   for(const z of [.23,.78])line([at(0,z),at(1,z)],col,.087*s)
-   for(let i=0;i<=7;i++)line([at(i/7,0),at(i/7,.8)],col,.072*s)
-  })
+  const panels=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/2.75))
+  for(let i=0;i<panels;i++){
+   const L=i/panels,R=(i+1)/panels
+   add(at((L+R)/2,0)[1],()=>{
+    for(const z of [.19,.61])line([at(L,z),at(R,z)],post,.073*s)
+    const n=Math.max(8,Math.round(Math.hypot(X-x,Y-y)/(panels*.16)))
+    for(let j=1;j<n;j++){
+     const v=j/n,u=L+(R-L)*v,h=.85-.10*Math.sin(v*Math.PI)
+     line([at(u,.055),at(u,h)],slat,Math.max(.7,.075*s))
+    }
+    line([at(L,0),at(L,.94)],post,.118*s)
+    if(i===panels-1)line([at(R,0),at(R,.94)],post,.118*s)
+   })
+  }
  }
- for(const [x,y] of [westDelikasRail[0][0],westDelikasRail[1][1]]){
-  const at=(u,v,z)=>point(x+u,y+v,z)
-  add(at(0,0,0)[1],()=>{
-   for(const j of [-.36,.36]){
-    poly([at(-.52,j,0),at(.52,j,0),at(.52,j,.52),at(-.52,j,.52)],mix('#8d8c86',P.shade,.24))
-   }
-   poly([at(-.52,-.36,.52),at(.52,-.36,.52),at(.52,.36,.52),at(-.52,.36,.52)],mix('#b3b0a7',P.snow,.48))
-   poly([at(-.41,-.25,.54),at(.41,-.25,.54),at(.41,.25,.54),at(-.41,.25,.54)],mix('#514942',P.snow,.46))
-  })
- }
+ const [x,y]=delikasPlanter
+ const at=(u,v,z)=>point(x+u,y+.12*u+v,z)
+ add(at(0,.35,0)[1],()=>{
+  const base=[[-.95,-.31],[.95,-.31],[.95,.31],[-.95,.31]]
+  for(let i=0;i<4;i++){const A=base[i],B=base[(i+1)%4]
+   poly([at(...A,0),at(...B,0),at(...B,.55),at(...A,.55)],mix('#c0ab91',P.shadow,.16+i*.06))
+  }
+  poly(base.map(p=>at(...p,.58)),mix('#c8b59b',P.snow,.48))
+  poly([[-.84,-.23],[.84,-.23],[.84,.23],[-.84,.23]].map(p=>at(...p,.61)),mix('#514b3c',P.snow,.18))
+  poly([[-.86,-.10],[-.65,-.28],[-.32,-.33],[.22,-.23],[.76,-.28],[.88,.04],[.65,.21],[.21,.26],[-.32,.21],[-.85,.23]].map(([u,v],i)=>at(u,v,.75+(i%3)*.10)),mix(P.spruce,P.snow,.38))
+ })
 }
 
 export function paintKarlovPlanters(a){
@@ -133,8 +153,11 @@ export function paintDelikasSeating(a){
    ellipse(...at(0,0,.76),.44*s,.25*s,snow)
    if(umbrella){
     line([at(0,0,.74),at(0,0,2.25)],iron,.078*s)
-    const ring=[[-.99,-.92],[.99,-.92],[.99,.92],[-.99,.92]],tip=at(0,0,2.56)
-    for(let i=0;i<4;i++)poly([at(...ring[i],2.08),at(...ring[(i+1)%4],2.08),tip],mix('#e8e2d2',P.snow,.19+i*.18))
+    const ring=[[-1.85,-1.47],[1.85,-1.47],[1.85,1.47],[-1.85,1.47]],tip=at(0,0,2.76)
+    for(let i=0;i<4;i++){const A=ring[i],B=ring[(i+1)%4],z=2.15
+     poly([at(...A,z),at(...B,z),tip],mix('#f2ece1',P.snow,.17+i*.15))
+     poly([at(...A,z-.16),at(...B,z-.16),at(...B,z),at(...A,z)],mix('#d6c9b2',P.snow,.4+i*.06))
+    }
    }
   })
  }
