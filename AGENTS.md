@@ -45,7 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.40 | 210/19: zachovat české vlajky na průčelí radnice, celý list a poměr 2:3 | připraveno | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.40 | 210/19: zachovat české vlajky na průčelí radnice, celý list a poměr 2:3 | fb542f5 | 369/369, build, mobilní a desktopový Chromium, HTTPS a 2 moduly Pages #514 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.39 | 212/17: Česká spořitelna namísto chybného nápisu, oddělená výloha a dveře. Policie i zbytek řady beze změny | acbce55 | 368/368, build, mobilní a desktopový Chromium, HTTPS a 2 moduly Pages #513 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.38 | pět průčelí na řadě 514/13 až 209/21 kolem radnice; nové vstupní cíle a průchod, veřejné parkování před radnicí nepřidáno | 0a7a225 | 367/367, build, mobilní a desktopový Chromium, HTTPS a 7 modulů Pages #512 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.37 | 1065/11, kruhové okno, průchozí podloubí a dvě modelová podélná stání mimo křižovatku | ded6a8b | 363/363, build, mobilní a desktopový Chromium, HTTPS a 6 modulů Pages #511 ověřeny | ruční přejímka čeká
