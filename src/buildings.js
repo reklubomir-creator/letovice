@@ -1,4 +1,5 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
+import {drawElps,squareElpReflection} from './elp.js'
 import {square150,drawSquare150Facade,drawSquare150Chimney} from './square-150.js'
 import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
 import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
@@ -381,6 +382,7 @@ function facade(a,b,f){
     }
     if(!annex)box(0,-h*.46,L,.16*s,cream)
   }
+  if(kind==='arts'&&front)squareElpReflection(a,L,s,fac)
   c.restore();return
  }
  if(kind==='post-office'){
@@ -1368,6 +1370,7 @@ export function buildings(a,city){
  drawHavelBust(a)
  drawHavelBenches(a)
  drawSurveyedShelters(a)
+ drawElps(a)
  drawSchoolObjects(a)
  drawPublicPlayEquipment(a)
  function* parts(){

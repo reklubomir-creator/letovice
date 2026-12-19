@@ -5,7 +5,7 @@ import {mix} from './palette.js'
 // Position/size approximated from both views; GTFS retains its own stop points.
 export const albinaShelters=[
  {stop:'U12706Z1',sign:[808.24,111.04],p:[803.9,108.7],buildingId:708044391,front:[.96244,-.27149],benches:1,timetable:2},
- {stop:'U12706Z2',sign:[815.76,95.35],p:[819.3,105.6],buildingId:708044392,front:[-.96244,.27149],benches:2,timetable:1}
+ {stop:'U12706Z2',sign:[815.76,95.35],p:[819.3,105.6],buildingId:708044392,openNorth:true,front:[-.96244,.27149],benches:2,timetable:1}
 ]
 export const schoolShelter={stop:'U12732Z1/Z2',sign:[647.8,306.2],p:[646.8,303.3],front:[1,0],benches:1,timetable:2,school:true}
 export const isSurveyedShelterBuilding=id=>id===708044391||id===708044392
@@ -67,7 +67,7 @@ export function albinaShelterFrame(q){
  const at=(u,v)=>[x+ny*u+nx*v,y-nx*u+ny*v]
  const extent=q.school?2.54:2.01
  const back=[at(-extent,-.74),at(extent,-.74)]
- const walls=q.school?[back]:[back,[back[0],at(-extent,.68)],[back[1],at(extent,.68)]]
+ const walls=q.school?[back]:[back,...(q.openNorth?[]:[[back[0],at(-extent,.68)]]),[back[1],at(extent,.68)]]
  return {at,walls}
 }
 export function drawSurveyedShelters(a){
@@ -102,7 +102,8 @@ export function drawSurveyedShelters(a){
    }
   }
   const h=2.2,sides=[[[sideW,-.74],[-sideW,-.74],h],[[-sideW,-.74],[-sideW,.68],h],[[sideW,.68],[sideW,-.74],h]]
-  for(const [A,B,h] of (q.school?[]:sides)){
+  for(const [i,[A,B,h]] of (q.school?[]:sides).entries()){
+   if(q.openNorth&&i===1)continue
    const f=[[...A,.11],[...B,.11],[...B,h],[...A,h]]
    face(f,stone,()=>corr(A,B,h))
   }

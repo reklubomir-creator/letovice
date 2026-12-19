@@ -1,3 +1,7 @@
+# 1.9.14.13
+
+- Dva elektronické odjezdové panely: náměstí proti ZUŠ s červeným odleskem, autobusový panel na fasádě hlavního nádraží. Kliknutí otevře plánované odjezdy a dostupné odhady IDS JMK. Východní čekárna na Družstevní je ze severu otevřená.
+
 # 1.9.14.12
 
 - První vizuální korekce na Masarykově náměstí: dům 150/12, lososová výloha Kebab House, krémová část fasády, výlohy a šedá nízká střecha podle snímků.

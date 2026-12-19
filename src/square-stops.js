@@ -1,4 +1,5 @@
 // Approximate ground positions from the supplied aerial image.
+import {isRailTrip} from './rail-service.js'
 // Platform assignments: https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf
 export const stands=[
  [1,-139.8,-14.2],[2,-152,-18.9],[3,-163.8,-23.45],[4,-175.6,-28],[5,-167.6,-51.7]
@@ -40,21 +41,27 @@ export function standOf(id){
  return match?groups[match[1]]:undefined
 }
 export function departures(data,stand,day,sec,delayFor=()=>null){
+ const area=stand==='center'||stand==='terminal',terminal=stand==='terminal'||stand>=100
  const list=[],start=Date.parse(data.start)/86400000
  if(day<start||day>=Date.parse(data.end)/86400000)return null
  for(const trip of data.services){
+  if(area&&isRailTrip(trip))continue
   const [line,num,dest,calendar,,,,marks,,last]=trip
   for(const [i,[id,,time]] of marks.entries()){
-   if((stand>=100?terminalStandOf(id):standOf(id))!==stand||last&&i===marks.length-1||stand<100&&dest==='Letovice, náměstí')continue
+   const platform=terminal?terminalStandOf(id):standOf(id)
+   if((area?!platform:platform!==stand)||last&&i===marks.length-1||!terminal&&dest==='Letovice, náměstí')continue
    for(let delta=-1;delta<=1;delta++){
     if(data.days[calendar][day-start+delta]!=='1')continue
     const serviceDay=day+delta,delay=delayFor(trip,serviceDay),wait=delta*86400+time+(delay??0)-sec
     if(wait<0||wait>=86400)continue
-    list.push({trip,serviceDay,line,num,dest,time,wait,tomorrow:sec+wait>=86400})
+    list.push({trip,serviceDay,line,num,dest,time,wait,tomorrow:sec+wait>=86400,...(area?{platform,delay}:{})})
    }
   }
  }
- return list.sort((a,b)=>a.wait-b.wait).slice(0,6)
+ list.sort((a,b)=>a.wait-b.wait)
+ if(!area)return list.slice(0,6)
+ const seen=new Map()
+ return list.filter(r=>{let ds=seen.get(r.trip);if(!ds)seen.set(r.trip,ds=new Set());if(ds.has(r.serviceDay))return false;ds.add(r.serviceDay);return true}).slice(0,8)
 }
 // Divert only the bus serving this stop. Keep the timetable distances of
 // the rest of the route aligned with the modified polyline.

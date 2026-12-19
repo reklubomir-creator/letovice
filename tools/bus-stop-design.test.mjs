@@ -34,3 +34,12 @@ test('new sign style is limited to photographed locations, not terminal or far-s
  const cityDetails=transportDetails(city.lines,city.props,city.buildings,city.zones)
  assert.ok(cityDetails.propHeadings.has('bus_stop:'+schoolShelter.sign.join(':')))
 })
+
+test('only the field-side shelter has a north passage to the crossing',()=>{
+ const [west,east]=albinaShelters
+ assert.equal(albinaShelterFrame(west).walls.length,3)
+ const {at,walls}=albinaShelterFrame(east)
+ assert.equal(walls.length,2)
+ assert.ok(at(-2,.4)[1]<east.p[1])
+ assert.ok(!walls.some(q=>q.every(([x,y])=>y<east.p[1])))
+})

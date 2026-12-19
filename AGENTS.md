@@ -36,6 +36,9 @@
 ## Fasády náměstí – průběžný požadavek 19.12.2026
 - Po zastávkách pokračovat na Masarykově náměstí postupně po jednotlivých domech. Začíná se zatím obecně modelovaným rohovým domem 150/12; zachovat půdorys i schválené sousedy. [Zdroje a stav](docs/SQUARE-FACADES.md).
 
+## Elektronické odjezdové panely a průchod u přechodu – 19.12.2026
+- Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.12 | první dům na náměstí 150/12, lososová a krémová fasáda, výlohy a šedá střecha | e625b01 | 318/318, build, 6 vizuálních scén a HTTPS Pages #486 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.11 | označníky náměstí u ZUŠ, Albína Krejčího, u školy a u hřiště; skutečné přístřešky místo obecných budek | 87cf919 | 316/316, build, 6 vizuálních scén a HTTPS Pages #485 ověřeny | ruční přejímka čeká

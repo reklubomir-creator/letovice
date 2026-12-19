@@ -3,6 +3,7 @@ import {register} from './place-register.js'
 import {formatHours,safeWebsite} from './osm-places.js'
 import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
+import {elpBoards,elpByKey,officialDepartures} from './elp.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows,adventPublic,adventAccess} from './advent.js'
 import {adventOrigin,mergePublishedWindows} from './advent-online.js'
@@ -480,10 +481,10 @@ function bind(M){
  let board=null
  function updateStand(){
   if(type!=='stand'||!board)return
-  const {n,body}=board,rows=M.squareDepartures?.(n)
+  const {n,body}=board,rows=M.squareDepartures?.(n),area=typeof n==='string'
   const key=rows?.map(row=>{
    const live=findLiveRun(M.live,row)
-   return [row.serviceDay,row.line,row.num,row.time,row.dest,live?.gpsFix?.stamp,delayReport(live).seconds].join('|')
+   return [row.serviceDay,row.line,row.num,row.time,row.dest,row.platform,row.delay,live?.gpsFix?.stamp,delayReport(live).seconds].join('|')
   }).join('/')??String(rows)+M.noData
   if(board.key===key)return
   board.key=key
@@ -492,19 +493,26 @@ function bind(M){
   else if(rows===null)element('p',body,'Pro dnešek není uložen platný jízdní řád.')
   else if(!rows.length)element('p',body,n===110?'Výstupní stanoviště – bez plánovaných odjezdů.':'V příštích 24 hodinách tu není uveden odjezd.')
   else for(const row of rows){
-   const {seconds}=delayReport(findLiveRun(M.live,row))
+   const seconds=area?row.delay:delayReport(findLiveRun(M.live,row)).seconds
    const shift=seconds?(' → '+hm((row.time+seconds+86400)%86400)):''
-   runButton(body,row,(row.tomorrow?'Zítra ':'')+hm(row.time)+shift+' · '+row.line+' → '+row.dest,()=>showStand(n))
+   if(!area)runButton(body,row,(row.tomorrow?'Zítra ':'')+hm(row.time)+shift+' · '+row.line+' → '+row.dest,()=>showStand(n))
+   else{
+    const hh=(row.time+(seconds??0)+86400)%86400,time=(row.tomorrow?'Zítra ':'')+hm(hh)
+    runButton(body,row,time+' · '+row.line+' → '+row.dest+' · st. '+standNumber(row.platform)+' · '+(seconds===null?'plán':'odhad IDS JMK'),()=>showStand(n))
+   }
   }
  }
  function showStand(n){
-  open('stand','Stanoviště '+standNumber(n),n>=100?'Letovice, železniční stanice':'Letovice, náměstí')
+  const elp=elpBoards.find(b=>b.group===n),terminal=n==='terminal'||n>=100
+  open('stand',elp?elp.name:'Stanoviště '+standNumber(n),elp?elp.sub:terminal?'Letovice, železniční stanice':'Letovice, náměstí')
+  if(elp){clicked=byId[elp.key];small(elp.description)}
   board={n,body:element('div',panel,null,'connection-list')}
   updateStand()
-  if(n!==110)small('Klepnutím na spoj zobrazíš zastávky, plán a dostupný odhad podle hlášení IDS JMK.')
-  if(n>=100)small('Poloha označníků je orientační. Přednost má značení na místě.')
-  const link=element('a',panel,'Schéma zastávek IDS JMK','row')
-  link.href=n>=100?'https://content.idsjmk.cz/mapa/Uzel-Letovicezelst.pdf':'https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
+  if(elp)small('Náhled autobusových odjezdů v mapě, ne kopie fyzického displeje. Bez čerstvého hlášení je uveden jízdní řád.')
+  else if(n!==110)small('Klepnutím na spoj zobrazíš zastávky, plán a dostupný odhad podle hlášení IDS JMK.')
+  if(!elp&&n>=100)small('Poloha označníků je orientační. Přednost má značení na místě.')
+  const link=element('a',panel,elp?'Oficiální online odjezdy IDS JMK':'Schéma zastávek IDS JMK','row')
+  link.href=elp?officialDepartures:terminal?'https://content.idsjmk.cz/mapa/Uzel-Letovicezelst.pdf':'https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
   link.target='_blank';link.rel='noopener'
  }
  function settings(){
@@ -670,10 +678,16 @@ function bind(M){
  setInterval(()=>{const el=panel.querySelector('[data-opening]');if(el)refreshHours(el)},15000)
  function info(p,pin=false){
   if(!p)return
+  const elp=elpByKey.get(p.id)
+  if(elp){showStand(elp.group);return}
   if(!p.related&&p.id&&!p.registry&&index.catalog.byId.has(p.id))p=index.catalog.byId.get(p.id)
   open('place',p.name,p.sub)
   clicked=p
   if(p.text)para(p.text)
+  if(['namesti','vlak','autobus'].includes(p.id)){
+   const b=element('button',panel,'Autobusové odjezdy · ELP','row');b.type='button'
+   b.onclick=()=>navigate(()=>showStand(p.id==='namesti'?'center':'terminal'))
+  }
   if(['sberny-dvur','reuse'].includes(p.id)){
    element('h3',panel,'Běžná doba sběrného dvora')
    para('Po–Pá 7–12 a 13–15 h, od dubna do října v pondělí a středu až do 17 h. V sobotu 8–12 h. V neděli je zavřeno.')
@@ -785,6 +799,8 @@ function bind(M){
  M.onTap=(x,y)=>{
   if(block||M.waiting){block=false;return}
   if(M.z>1){
+   const hit=M.z>2?M.hit(x,y):0,elp=hit&&elpBoards.find(b=>hit===b.id)
+   if(elp){showStand(elp.group);return}
    let best=0,dist=Math.max(9,1.35*M.z)
    for(const [kind,sx,sy,,n] of M.data.props){
     if(kind!=='bus_stop'||!n)continue

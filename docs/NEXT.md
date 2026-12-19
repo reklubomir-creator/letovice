@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.12
+# Checkpoint 19.12.2026 – 1.9.14.13
+
+- U ZUŠ a na vlakovém nádraží jsou klikací ELPy s autobusovými odjezdy a odděleným plánem/odhadem. Náměstí v noci vrhá červené světlo na fasádu. Východní čekárna na Družstevní je ze severu průchozí. [Podklady a omezení](ELP.md).
 
 - Náměstí, první dům: přízemní nároží Masarykovo náměstí 150/12. Pod společnou střechou lososová výloha a krémová část. Sousední pekárna a schválené fasády beze změny.
 

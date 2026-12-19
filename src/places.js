@@ -1,4 +1,5 @@
 import {ceramicChimney} from './ceramic-chimney.js'
+import {elpPlaces} from './elp.js'
 import {square150} from './square-150.js'
 import {havelBust} from './havel-bust.js'
 import {schoolBears} from './school-grounds.js'
@@ -69,7 +70,7 @@ export const places=[
  ['sberny-dvur','Sběrný dvůr Letovice',210,-2450,4.6,0,[394959629],'Třebětín 276 · Červený vrch','Technické služby Malá Haná. Příjezdy, vykládka a lidé jsou simulace. Poloha vybavení je přibližná podle ortofota ČÚZK.','tsmh odpad sberny dvur cerveny vrch kontejnery sako'],
  ['reuse','RE-USE centrum Letovice',246,-2476,9,2,[],'Sběrný dvůr · Třebětín 276','Prostor pro předávání funkčních věcí k dalšímu využití. Poloha uvnitř areálu je orientační. Leták centra neuvádí polední přestávku, aktuální provoz dvora ji má.','reuse re-use centrum darovani knihy trebetin'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
-].map(([id,name,x,y,z,up,ids,sub,text,alias,sources])=>({id,name,x,y,z,up,ids,sub,text,alias,sources,kind:'place'})).concat(playgroundPlaces)
+].map(([id,name,x,y,z,up,ids,sub,text,alias,sources])=>({id,name,x,y,z,up,ids,sub,text,alias,sources,kind:'place'})).concat(playgroundPlaces,elpPlaces)
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
 export function makeSearch(data,index,osmSource=[],register=[]){
  const catalog=prepareOsmPlaces(data,osmSource,places,register),allPlaces=catalog.all
