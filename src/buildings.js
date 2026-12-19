@@ -1401,7 +1401,7 @@ export function buildings(a,city){
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallPoles(a,b):null
   const westGable=kind==='west-square-row'?westSquareGable(a,b):null
-  const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):null
+  const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):spektrumRoofDetails(a,b)
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)

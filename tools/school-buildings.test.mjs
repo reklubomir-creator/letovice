@@ -46,3 +46,17 @@ test('reviewed perpendicular school bays leave building outlines and traffic lan
  }
  assert.equal(schoolBayMarkings.length,schoolParking.reduce((a,p)=>a+p.bays.length,0))
 })
+
+test('Spektrum has two north and four south dormers with depth-registered roof faces',async()=>{
+ const {spektrumRoofDetails}=await import('../src/school-buildings.js')
+ const b=data.buildings.find(o=>o.id===113989461)
+ const plan=[]
+ const a={
+  s:3,point:(x,y,h)=>[x,y-h],P:{shadow:'#171717',snow:'#ffffff',ink:'#000000'},t:0,
+  zbuf:{face:(id,ps)=>{assert.equal(id,113989461);assert.ok(ps.every(v=>v.every(Number.isFinite)));plan.push(ps);return plan.length}},paint:(k,draw)=>{assert.ok(k>0);draw()},poly:()=>{},
+ }
+ const draw=spektrumRoofDetails(a,{...b,H:9.25,base:345,roofData:b.roof,pts:[]})
+ assert.equal(typeof draw,'function')
+ assert.equal(plan.length,6*7)
+ draw()
+})

@@ -47,6 +47,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.64 | vykreslení šesti doložených vikýřů Spektra | nasazení se ověřuje | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.63 | fasády a střechy čtyř školek a škol, doložená kolmá stání, zachované půdorysy a chodníky | nasazení se ověřuje | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.62 | zvonička má podle uživatele čtvercovou základnu a rozteč sloupků, zachovaná poloha, nápis a zvonek | [293766d](https://github.com/reklubomir-creator/letovice/commit/293766dd405cb55b74a4d1f4963d692ec68c2369) | 407/407, mobil včetně klepnutí a stolní Chromium, čtyři shodné živé moduly, [nasazení #536](https://github.com/reklubomir-creator/letovice/actions/runs/50501770685) ověřeno | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.60 | priorita zvonička přání u stromu podle [letošní fotografie MKS](https://mksletovice.cz/ImageViewer/4750687#image4750687); přesná poloha odhad | [18340fa](https://github.com/reklubomir-creator/letovice/commit/18340fa7222ba6e44884bed2598c78a7dc88ee2f) | 405/405, tři pohledy v Chromium, čtyři shodné živé moduly, [nasazení #534](https://github.com/reklubomir-creator/letovice/actions/runs/50501139080) ověřeno | ruční přejímka čeká

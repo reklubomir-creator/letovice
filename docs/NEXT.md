@@ -1,4 +1,4 @@
-# Checkpoint 19.12.2026 – 1.9.14.63
+# Checkpoint 19.12.2026 – 1.9.14.64
 
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 

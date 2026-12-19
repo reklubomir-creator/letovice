@@ -1,3 +1,7 @@
+# 1.9.14.64
+
+- Zapojení ověřených šesti vikýřů budovy Spektra do skutečného vykreslování střechy. Poloha vstupu, zahrady a parkování se nemění.
+
 # 1.9.14.63
 
 - Čtyři mateřské školy, ZŠ Komenského, pracoviště ve Spektru a Masarykova SŠ včetně dílen mají fasády a střechy podle fotografií a ortofota. U Čapkovy a Spektra doplněna pouze doložená kolmá stání. Školní zahrady, sportoviště a síť chodníků zůstaly.
