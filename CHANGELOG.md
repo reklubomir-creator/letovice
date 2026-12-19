@@ -1,3 +1,7 @@
+# 1.9.14.92
+
+- Halasova: silniční mostovka navazuje na oba nájezdy mimo říční koryto. Silnice i projíždějící vozidla používají stejný výškový profil; přejezd a lávka se nemění.
+
 # 1.9.14.91
 
 - Halasova: doplněna mostovka s modrým zábradlím a samostatná úzká lávka přes Křetínku podle uličního snímku a ortofota. Přístupy, průjezd i železniční přejezd zůstávají na stejném místě.

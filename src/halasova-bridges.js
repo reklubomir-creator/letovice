@@ -13,13 +13,31 @@ export function halasovaPoint(g,u,v=0){
  const dx=g.q[0]-g.p[0],dy=g.q[1]-g.p[1],L=Math.hypot(dx,dy)
  return [g.p[0]+u*dx-dy/L*v,g.p[1]+u*dy+dx/L*v]
 }
+// The DTM is the river bed, not a road survey. Use the existing tarmac
+// on the two banks to set the deck grade and ease back before the rail crossing.
+const roadRun=Math.hypot(halasovaRoad.q[0]-halasovaRoad.p[0],halasovaRoad.q[1]-halasovaRoad.p[1])
+const ramp=3.35/roadRun
+const roadBanks=new WeakMap()
+function roadDeckLevel(height,u){
+ if(!roadBanks.has(height))roadBanks.set(height,[-ramp,1+ramp].map(t=>height(...halasovaPoint(halasovaRoad,t))))
+ const [a,b]=roadBanks.get(height)
+ return a+(b-a)*Math.max(0,Math.min(1,u))+.04
+}
+export function halasovaRoadLevel(height,x,y){
+ const g=halasovaRoad,dx=(g.q[0]-g.p[0])/roadRun,dy=(g.q[1]-g.p[1])/roadRun
+ const X=x-g.p[0],Y=y-g.p[1],u=(X*dx+Y*dy)/roadRun
+ if(u<=-ramp||u>=1+ramp||Math.abs(-X*dy+Y*dx)>g.half+.14)return null
+ const t=Math.max(0,Math.min(1,1+Math.min(u,1-u)/ramp)),f=t*t*(3-2*t)
+ const h=roadDeckLevel(height,u)
+ return f===1?h:height(x,y)*(1-f)+h*f
+}
 export function drawHalasovaBridges(a,lines){
  const {s,P,point,visible,cam,poly,line}=a
  if(s<.47||!visible(...point(-318,446),34*s))return
  for(const g of halasovaSpans){
   if(!lines.some(l=>l.id===g.id))continue
   const road=g===halasovaRoad,top=road?.036:.008,h0=cam.height(...g.p),h1=cam.height(...g.q)
-  const p=(u,v,z=0)=>{const B=h0+(h1-h0)*u;return [...point(...halasovaPoint(g,u,v),z,B),((B-329)*RELIEF+z*UP)*s]}
+  const p=(u,v,z=0)=>{const B=road?roadDeckLevel(cam.height,u):h0+(h1-h0)*u;return [...point(...halasovaPoint(g,u,v),z,B),((B-329)*RELIEF+z*UP)*s]}
   const stone=mix('#9da4a5',P.shadow,.16+a.t*.38),edge=mix(stone,P.dark,.34),paint=mix(g.metal,P.shadow,.14+a.t*.28)
   const walkway=mix(road?'#bdbbb2':'#918d83',P.snow,road?.42:.28)
   const steel=[]
@@ -37,7 +55,7 @@ export function drawHalasovaBridges(a,lines){
   if(road){
    // Cover the full rectangular deck between the kerbs; leaving the
    // generic stroke exposed produces triangular gaps below the railings.
-   poly(deck(-.015,1.015,-g.road-.04,g.road+.04,.003),P.road)
+   poly(deck(-.012,1.012,-g.road-.04,g.road+.04,.003),P.road)
    for(const u of [.019,.981])line([p(u,-g.road,.007),p(u,g.road,.007)],mix(P.road,P.edge,.34),.060*s)
    for(const w of [-g.half,g.half]){
     const kerb=Math.sign(w)*g.road
@@ -63,6 +81,7 @@ export function drawHalasovaBridges(a,lines){
    }
   }
   const pick=deck(0,1,-g.half,g.half,top+.01)
+  if(road)steel.push(deck(0,1,-g.road,g.road,.003))
   if(s>=1.15){
    ;(a.staticDepthFaces??=[]).push(...steel)
    ;(a.surfacePicks??=[]).push({id:g.id,faces:[pick]})

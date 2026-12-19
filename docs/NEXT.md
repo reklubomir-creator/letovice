@@ -1,11 +1,11 @@
-# Checkpoint 19.12.2026 – 1.9.14.91
+# Checkpoint 19.12.2026 – 1.9.14.92
 
 - ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné červený přístavek za zmrzlinou, fotovoltaika hospodářské stavby, stromy v zahradách a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
 - [Česká ulice](CESKA.md): čtyři doložená průčelí včetně ZEKO a Ikebany, sedm ověřených karet od viaduktu po západní část. Neověřené provozovny ani stání nepřibývají.
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově. Jižní úsek až k přejezdu: [spojité chodníky, klubovna AFK a kontrast výzdoby](TYRSOVA-SOUTH.md).
-- Halasova: samostatné konstrukce přes Křetínku, modré silniční zábradlí a nízká lávka; přejezd a trasy beze změny. U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
+- Halasova: mostovka podle výšky vozovky na nájezdech, silniční animace používá stejnou výšku; samostatné konstrukce přes Křetínku, modré silniční zábradlí a nízká lávka; přejezd a trasy beze změny. U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.

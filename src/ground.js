@@ -1,4 +1,4 @@
-import {halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
+import {halasovaRoad,halasovaRoadLevel,halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
 import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
 import {westOfRailTrees} from './west-of-rail.js'
 import {tyrsovaTrees} from './tyrsova-trees.js'
@@ -293,9 +293,9 @@ export function ground(a,data,trees){
    return {...l,path:Array.from({length:n+1},(_,i)=>point(...railPoint(l,l.len*i/n,0,cam.height),329))}
   }
   let pts=[]
-  const project=(x,y)=>point(x,y,l.k==='rail'?railLift(x,y):0)
+  const project=(x,y)=>point(x,y,l.k==='rail'?railLift(x,y):0,l.id===halasovaRoad.id?(halasovaRoadLevel(cam.height,x,y)??cam.height(x,y)):undefined)
   for(let i=1;i<l.pts.length;i++){
-   let A=l.pts[i-1],B=l.pts[i],n=Math.min(300,Math.max(1,Math.ceil((l.d[i]-l.d[i-1])/(s>1?4:12))))
+   let A=l.pts[i-1],B=l.pts[i],n=Math.min(300,Math.max(1,Math.ceil((l.d[i]-l.d[i-1])/(l.id===halasovaRoad.id?1:s>1?4:12))))
    for(let j=0;j<n;j++){let t=j/n;pts.push(project(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t))}
   }
   pts.push(project(...l.pts.at(-1)))
@@ -312,7 +312,8 @@ export function ground(a,data,trees){
    const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1
    return point(u-(B[1]-A[1])/L*side,v+(B[0]-A[0])/L*side,z,329)
   }
-  return point(x-dy*side,y+dx*side,l.k==='rail'?railLift(x,y):0)
+  const X=x-dy*side,Y=y+dx*side
+  return point(X,Y,l.k==='rail'?railLift(x,y):0,l.id===halasovaRoad.id?(halasovaRoadLevel(cam.height,X,Y)??cam.height(X,Y)):undefined)
  }
  const water=lines.filter(l=>!l.buried).filter(l=>['stream','river','canal'].includes(l.k))
  const details=data.transport||{roadJoins:[],waterJoins:[],crossings:[],zebras:[]}

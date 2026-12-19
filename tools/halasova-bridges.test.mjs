@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {camera,wgs} from '../src/geo.js'
+import {camera,wgs,terrain} from '../src/geo.js'
 import {prepareCity,transportDetails,furnitureClearance} from '../src/topology.js'
-import {halasovaRoad,halasovaFoot,halasovaPoint,halasovaBankTrees,drawHalasovaBridges} from '../src/halasova-bridges.js'
+import {halasovaRoad,halasovaFoot,halasovaRoadLevel,halasovaPoint,halasovaBankTrees,drawHalasovaBridges} from '../src/halasova-bridges.js'
 
 const data=name=>JSON.parse(read('data/'+name+'.json')),m=prepareCity(data('city'),data('square'))
 test('Halasova decks stay on independent crossings and stop west of the existing rail gates',()=>{
@@ -35,4 +35,19 @@ test('concrete deck sides and two distinct railing styles register opaque geomet
   assert.equal(new Set(lines.map(q=>q[1])).size>=2,true)
   assert.ok(a.staticDepthFaces.flat(2).every(Number.isFinite))
  }
+})
+test('road deck clears the riverbed and meets its historic approaches without lifting the rail crossing',()=>{
+ const get=name=>Uint8Array.from(read('data/'+name+'.bin')).buffer, h=terrain(get('relief'),get('valley'))
+ const road=u=>halasovaPoint(halasovaRoad,u), level=u=>halasovaRoadLevel(h,...road(u))??h(...road(u))
+ assert.ok(level(.5)-h(...road(.5))>2.9)
+ assert.ok(Math.abs(level(1)-level(0))<.2)
+ assert.equal(halasovaRoadLevel(h,...road(-.2)),null)
+ assert.equal(halasovaRoadLevel(h,...road(1.2)),null)
+ assert.equal(halasovaRoadLevel(h,...halasovaPoint(halasovaRoad,.5,4)),null)
+ for(let i=-16;i<116;i++){
+  const u=i/100
+  assert.ok(Math.abs(level(u+.01)-level(u))<.06, 'approach cannot jump at '+u)
+ }
+ const detail=transportDetails(m.lines,m.props,m.buildings,m.zones).crossings.find(c=>c.number==='P6815')
+ assert.equal(halasovaRoadLevel(h,detail.x,detail.y),null)
 })
