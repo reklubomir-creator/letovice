@@ -5,3 +5,5 @@
 - U Zámecké je před fasádou nevyznačené štěrkové stání podle panoramatu, schody ani průjezd nezabírají vozy. Stávající parkoviště na protější straně zůstává samostatné. [Oficiální web Valea](https://valeacaffe.cz/) uvádí u sálu vlastní soukromé parkování; model ho nepřeznačuje jako veřejné.
 - [Severní pohled ze Zámecké](https://www.google.com/maps/@?api=1&map_action=pano&pano=5FERp4YgUMJrECxmnUsEfA&heading=295) potvrzuje okrovou historickou bránu nad stávající příjezdovou cestou Zámek. Model má otevřený oblouk a stupňovitou korunu, bez nového průjezdu či změny vedení dopravy.
 - Podle [památkového katalogu](https://www.archmap.cz/cs/objekt/6522) zůstávají historické budovy a jejich otevřený hospodářský dvůr samostatným celkem.
+
+- Detail: [bližší srpnové panorama 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=-1PD54aV4_r9KF1VhdGh1w&heading=308) ukazuje zvlněný barokní nástavec portálu; stupňovitá silueta patří připojené stodole. Rozlišujeme dvě odstínově odlišné zídky, světlé zdvojené pilastry, cihelné partie ostění a průjezd bez zavřených vrat.

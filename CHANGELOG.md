@@ -1,3 +1,7 @@
+# 1.9.14.96
+
+- U Alberta tři modrobílé komety, AK Elektro s výlohami a rampouchy, modré osmihroté hvězdy na silničních lampách náměstí a noční výlohy Kavárny K+K. Brána a štít sousední stodoly jsou nově oddělené a napojené na ohradní zdi.
+
 # 1.9.14.95
 
 - Zámecká podle srpnového panoramatu: skutečné východní křídlo Valea Caffé, odlišené dvojí průčelí, dvorní zahrádka, nevyznačené štěrkové stání a historická průjezdná brána.

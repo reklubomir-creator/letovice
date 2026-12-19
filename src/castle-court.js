@@ -131,7 +131,7 @@ export const valeaParking={
 }
 export const castleCourtGate={
  id:-170398,position:[302.0,363.7],through:282549770,
- pano:'https://www.google.com/maps/@?api=1&map_action=pano&pano=5FERp4YgUMJrECxmnUsEfA&heading=295'
+ pano:'https://www.google.com/maps/@?api=1&map_action=pano&pano=-1PD54aV4_r9KF1VhdGh1w&heading=308',heritage:'https://www.archmap.cz/cs/objekt/79789'
 }
 export function paintValeaRail(a,b){
  if(a.s<1.1||!b.faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>.4*a.s))return
@@ -150,36 +150,92 @@ export function paintValeaRail(a,b){
 export function paintCourtGate(a){
  const {s,point,visible,cam,zbuf,poly,line,P}=a
  const {position:[x,y],id}=castleCourtGate
- if(s<.7||!visible(...point(x,y),10*s))return
+ if(s<.7||!visible(...point(x,y),18*s))return
  const base=cam.height(x,y),z0=(base-329)*RELIEF*s,depth=point(x,y)[1],posts=[]
  const at=(u,v,h)=>[...point(x+u*.16+v*.99,y+u*.99-v*.16,h,base),z0+h*UP*s]
  const face=(pts,tone)=>{const pp=pts.map(p=>at(...p));posts.push({pp,tone,key:zbuf?.face(id,pp),depth:pp.reduce((s,p)=>s+p[1]+p[2],0)/pp.length})}
- const stone='#ba9260',front='#dbb584',edge='#8b6b49',top='#ba9571',cornice='#e4c098'
- const block=(u,U,v,V,h,H)=>{
-  face([[u,v,h],[U,v,h],[U,v,H],[u,v,H]],front)
-  face([[u,V,h],[U,V,h],[U,V,H],[u,V,H]],stone)
-  face([[u,v,h],[u,V,h],[u,V,H],[u,v,H]],edge)
-  face([[U,v,h],[U,V,h],[U,V,H],[U,v,H]],edge)
-  face([[u,v,H],[U,v,H],[U,V,H],[u,V,H]],top)
+ const stone='#ba9a73',front='#d2b185',dark='#93775b',tile='#905746',cornice='#ead7b8',plinth='#a88360'
+ const block=(u,U,v,V,h,H,c=front,cap=c)=>{
+  face([[u,v,h],[U,v,h],[U,v,H],[u,v,H]],c)
+  face([[u,V,h],[U,V,h],[U,V,H],[u,V,H]],c)
+  face([[u,v,h],[u,V,h],[u,V,H],[u,v,H]],mix(c,dark,.24))
+  face([[U,v,h],[U,V,h],[U,V,H],[U,v,H]],mix(c,dark,.29))
+  face([[u,v,H],[U,v,H],[U,V,H],[u,V,H]],cap)
  }
- const W=2.66,F=.72
+ const W=1.77,F=.68
+ // Wings abut the actual north barn and corner of the Valea wing. They
+ // are the wall returns, not extra freestanding pillars in the carriageway.
+ block(-5.27,-2.62,-.52,.47,0,3.54,stone,tile)
+ block(2.62,6.70,-.47,.50,0,2.38,'#c9ad8b',tile)
+ block(-5.29,-2.62,-.63,.55,3.52,3.69,cornice,tile)
+ block(2.62,6.73,-.60,.62,2.37,2.51,cornice,tile)
  for(const sign of [-1,1]){
-  const span=(lo,hi,z,h)=>block(Math.min(sign*lo,sign*hi),Math.max(sign*lo,sign*hi),-F,F,z,h)
-  span(W,3.54,0,3.66);span(3.54,4.35,0,2.65)
-  span(3.57,4.24,2.65,2.96)
+  const span=(lo,hi,z,h,c)=>block(Math.min(sign*lo,sign*hi),Math.max(sign*lo,sign*hi),-F,F,z,h,c)
+  span(W,2.66,0,3.86,front)
+  for(const [lo,hi] of [[W+.11,W+.30],[W+.39,W+.55]]){
+   block(Math.min(sign*lo,sign*hi),Math.max(sign*lo,sign*hi),.68,.78,.26,3.88,cornice)
+  }
+  span(W,2.64,0,.24,plinth)
+  span(W+.07,2.66,3.82,3.99,cornice)
  }
- const arch=h=>Math.sqrt(Math.max(0,1-h*h))*1.67+2.56
- for(let i=0;i<16;i++){
-  const l=-1+i/8,r=-1+(i+1)/8,u=W*l,U=W*r,h=arch(l),H=arch(r)
-  for(const v of [-F,F])face([[u,v,h],[U,v,H],[U,v,4.67],[u,v,4.67]],i%2?cornice:front)
-  face([[u,-F,h],[U,-F,H],[U,F,H],[u,F,h]],edge)
+ // Segmental arch: an open reveal, two molding rings and exposed brick
+ // patches on its inside. No solid shutter spans the access.
+ const arch=f=>2.79+1.23*Math.sqrt(Math.max(0,1-f*f))
+ for(let i=0;i<24;i++){
+  const l=-1+i/12,r=-1+(i+1)/12,u=W*l,U=W*r,h=arch(l),H=arch(r)
+  for(const v of [-F,F]){
+   face([[u,v,h],[U,v,H],[U,v,4.59],[u,v,4.59]],front)
+   for(const [d,c] of [[.06,cornice],[.14,stone]])face([[u,v+Math.sign(v)*.021,h+d],[U,v+Math.sign(v)*.021,H+d],[U,v+Math.sign(v)*.021,H+d+.048],[u,v+Math.sign(v)*.021,h+d+.048]],c)
+  }
+  face([[u,-F,h],[U,-F,H],[U,F,H],[u,F,h]],i%8===1||i%11===2?tile:dark)
  }
- block(-3.56,3.56,-.88,.88,4.65,4.86)
- block(-1.22,1.22,-.76,.76,4.84,5.09)
- block(-.81,.81,-.68,.68,5.09,5.33)
+ face([[-.17,F+.045,4.02],[.17,F+.045,4.02],[.23,F+.045,4.22],[-.23,F+.045,4.22]],cornice)
+ block(-2.81,2.81,-.83,.81,4.57,4.72,cornice)
+ block(-2.91,2.91,-.94,.92,4.70,4.82,stone,tile)
+ block(-2.73,2.73,-.84,.85,4.81,4.93,cornice)
+ const cap=u=>{
+  const f=Math.abs(u)/2.69
+  if(f>.91)return 4.98
+  if(f<.29)return 5.37+.17*Math.cos(f/.29*Math.PI*.5)
+  const t=(f-.29)/.62;return 4.98+.39*(1-t*t*(3-2*t))
+ }
+ for(let i=0;i<36;i++){
+  const l=-2.69+i*5.38/36,r=l+5.38/36,L=cap(l),R=cap(r)
+  for(const v of [-.68,.68]){
+   face([[l,v,4.91],[r,v,4.91],[r,v,R],[l,v,L]],front)
+   face([[l,v,L],[r,v,R],[r,v,R+.074],[l,v,L+.074]],tile)
+  }
+  face([[l,-.73,L+.074],[r,-.73,R+.074],[r,.73,R+.074],[l,.73,L+.074]],tile)
+ }
+ // Pale notice board on the wall south of the arch, not in the opening.
+ face([[3.47,.527,.76],[4.4,.527,.76],[4.4,.527,1.58],[3.47,.527,1.58]],cornice)
+ face([[-3.63,.506,1.0],[-3.11,.506,1.0],[-3.11,.506,1.36],[-3.63,.506,1.36]],'#c5a15e')
  posts.sort((p,q)=>p.depth-q.depth)
  a.add(depth,()=>{
-  for(const o of posts)a.paint(o.key,()=>poly(o.pp,mix(o.tone,P.shadow,.34*a.t),mix(edge,P.shadow,.31),.075*s))
+  for(const o of posts)a.paint(o.key,()=>poly(o.pp,mix(o.tone,P.shadow,.32*a.t)))
   if(!zbuf)for(const o of posts)a.hits.push([id,o.pp,depth])
  })
+}
+export function paintCourtRamp(a){
+ const {point,s,visible,poly,line,P}=a
+ if(s<.76||!visible(...point(305,364),25*s))return
+ const p=(u,v)=>point(302+u,363.7+v+.09*u,.025)
+ const pos=(u,v)=>p(u,v)
+ const c=mix('#ada08e',P.snow,.39),edge=mix(c,P.stone,.24)
+ poly([pos(1.0,-1.7),pos(12.1,-2.3),pos(12.4,2.4),pos(1.0,1.7)],c,edge,.12*s)
+ if(s>1.8)for(let i=1;i<23;i++){
+  const u=1+i*.48
+  for(let j=0;j<5;j+=2){
+   const v=-1.52+j*.63
+   line([p(u,v),p(u,v+.63)],edge,.05*s)
+  }
+ }
+}
+export function paintNorthBarnGable(a,b){
+ if(b.id!==69728074||!b.faces.some(f=>f.j===5))return null
+ const {point,s,zbuf,poly,line,P}=a, U=b.rings[0][5],V=b.rings[0][6],z0=(b.base-329)*RELIEF*s
+ const steps=[[0,0],[.09,0],[.09,.73],[.18,.73],[.18,1.38],[.26,1.38],[.26,2.12],[.34,2.12],[.34,2.87],[.43,2.87],[.43,3.44],[.57,3.44],[.57,2.87],[.66,2.87],[.66,2.12],[.74,2.12],[.74,1.38],[.82,1.38],[.82,.73],[.91,.73],[.91,0],[1,0]]
+ const at=([f,h])=>[...point(U[0]+(V[0]-U[0])*f,U[1]+(V[1]-U[1])*f,b.H+h,b.base),z0+(b.H+h)*UP*s]
+ const pp=steps.map(at),key=zbuf?.face(b.id,pp)
+ return ()=>a.paint(key,()=>{poly(pp,mix('#d0b38b',P.shadow,.26+.36*a.t));line(pp,mix('#976648',P.shadow,.30),.17*s)})
 }

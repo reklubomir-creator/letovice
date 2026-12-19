@@ -31,7 +31,7 @@ test('documented spans are bounded and the map no longer guesses on unrelated ro
  const known=geo([16.5768515,49.5469945])
  assert.ok(lamps.some(l=>l.source==='osm'&&Math.hypot(l.p[0]-known[0],l.p[1]-known[1])<.02))
  assert.equal(lamps.filter(l=>l.source==='decoration').length,12)
- assert.equal(t.garlands.length,4)
+ assert.equal(t.garlands.length,1) // Photographed blue stars replace the former eastern spans.
 })
 
 test('an explicit unlit road stays unlit even if it is in the tender map',()=>{

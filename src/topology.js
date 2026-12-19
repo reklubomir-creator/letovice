@@ -1,3 +1,4 @@
+import {elektroComets,photoSquareStar} from './photo-holiday-lights.js'
 import {valeaParking} from './castle-court.js'
 import {tyrsovaAxis,tyrsovaBells} from './tyrsova-centre.js'
 import {streetGarlands} from './street-garlands.js'
@@ -461,6 +462,8 @@ function streetFurniture(lines,crossings,buildings,zones,props){
    lamps.push({p,h:5.25,id:784328451,name:'Tyršova',source:'tyrsova-bell',side});break
   }
  }
+ // The three photographed comets belong to existing west-side curb poles.
+ for(const p of elektroComets)if(clearance.lamp(p)&&reserve(p))lamps.push({p,h:5.7,id:36932431,name:'Českobratrská',source:'elektro-comet'})
  // Keep real mapped positions when clear; do not snap the pole into another place.
  for(const [k,x,y] of props){
   const p=[x,y]
@@ -487,7 +490,7 @@ function streetFurniture(lines,crossings,buildings,zones,props){
   }
  }
  const guardedBridges=new Set(lines.filter(l=>l.bridge&&l.level?.railing==='yes').map(l=>l.id))
- return {lamps,guardedBridges,garlands:streetGarlands(lamps)}
+ return {lamps,guardedBridges,garlands:streetGarlands(lamps.filter(l=>!photoSquareStar(l)))}
 }
 
 export function separated(a={},b={}){

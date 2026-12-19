@@ -88,7 +88,7 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
   band(3.40,.17,tint('#c6bcaa'))
   band(h/s-.08,.15,white)
   if(cafe&&!front){
-   for(const u of [.15,.37,.59,.81])panes(u,Math.min(L/s*.203,2.25),2.88,2.23)
+   for(const u of [.15,.37,.59,.81])panes(u,Math.min(L/s*.203,2.25),2.88,2.23,{fill:a.t>.25?mix('#a98055','#ffe5ad',.6):glass})
    strip(.41,.90,5.88,1.43,7)
    return true
   }
@@ -104,9 +104,21 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
    band(4.02,.105,white)
   }
   if(cafe){
-   for(const u of [.097,.268,.435,.80,.935])panes(u,Math.min(L/s*.128,1.8),2.69,2.11)
-   panes(row.doors[0],Math.min(1.65,L/s*.17),2.57,2.57,{columns:2,door:true})
-   label(.585,3.17,Math.min(L/s*.65,7.8),'Kavárna K+K','italic bold','#273143','#e9e8e4',.49)
+   const lit=a.t>.23,amber=mix('#94683f','#fff0bc',.70)
+   for(const u of [.097,.268,.435,.80,.935])panes(u,Math.min(L/s*.145,2.12),2.69,2.11,{fill:lit?amber:glass})
+   panes(row.doors[0],Math.min(1.65,L/s*.17),2.57,2.57,{columns:2,door:true,fill:lit?mix('#675b45','#e4c69e',.32):glass})
+   const X=.585*L,W=Math.min(L*.69,8.0*s),Y=-2.765*s
+   if(s>1.45){
+    c.save();c.textAlign='center';c.font='italic bold '+Math.max(3,.58*s)+'px Georgia'
+    c.fillStyle=lit?'#4c83ff':tint('#28468b')
+    if(lit){c.shadowColor='#104bfc';c.shadowBlur=.55*s}
+    c.fillText('Kavárna K+K',X,Y,W);c.restore()
+   }
+   if(lit&&s>=1.8)for(const u of [.268,.80]){
+    const x=u*L,y=-1.64*s
+    const star=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,r=(i%2?.15:.37)*s;return [x+Math.sin(a)*r,y+Math.cos(a)*r]})
+    poly(star,'#ffe398','#f7b664',.046*s)
+   }
   }else if(shops){
    panes(.13,2.49,2.85,2.32,{columns:2})
    panes(.29,1.53,2.66,2.66,{door:true})

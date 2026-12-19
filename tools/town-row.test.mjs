@@ -56,7 +56,7 @@ test('public plaza remains unparked, existing illustrative police bays leave the
 })
 test('main front paintings render five distinct layouts without inventing shop labels on backs',()=>{
  const draw=[]
- const scene={s:4,box(){},poly(){},line(){},spark(){},glow(){},ellipse(){},P:{shadow:'#111e32'},c:{fillText(label){draw.push(label)}}}
+ const scene={s:4,box(){},poly(){},line(){},spark(){},glow(){},ellipse(){},P:{shadow:'#111e32'},c:{save(){},restore(){},fillText(label){draw.push(label)}}}
  for(const [id,m] of townRow){
   assert.ok(drawTownRowFront(scene,{id},{j:m.front},{L:112,h:34,shade:.1}))
   assert.equal(drawTownRowFront(scene,{id},{j:(m.front+4)%8+10},{L:112,h:34,shade:.1}),false)

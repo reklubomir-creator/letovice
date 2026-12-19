@@ -27,8 +27,8 @@ export function squareRoadLamp(a,x,y,H){
  const {line,glow,t}=a,dark='#374047',Y=y-H
  line([[x,y],[x,Y+H*.085],[x+H*.05,Y+H*.015],[x+H*.155,Y-H*.01]],dark,H*.032)
  line([[x,Y+H*.25],[x-H*.055,Y+H*.198],[x-H*.105,Y+H*.196]],dark,H*.025)
- line([[x+H*.102,Y],[x+H*.167,Y-H*.016]],'#505960',H*.034)
- if(t>.18)glow(x+H*.129,Y,H*.29,'#e1d3ab',.19*t)
+ line([[x+H*.102,Y],[x+H*.167,Y-H*.016]],t>.18?'#ffe0a2':'#505960',Math.max(.8,H*.034))
+ if(t>.18)glow(x+H*.132,Y,H*.31,'#ffb850',.24*t)
 }
 
 export function paintSquareBin(a,X,Y){

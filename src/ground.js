@@ -1,5 +1,6 @@
+import {paintPhotoMotif,photoSquareStar} from './photo-holiday-lights.js'
 import {fireGardenTrees} from './fire-station.js'
-import {valea,paintValeaTerrace} from './castle-court.js'
+import {valea,paintValeaTerrace,paintCourtRamp} from './castle-court.js'
 import {halasovaRoad,halasovaRoadLevel,halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
 import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
 import {westOfRailTrees} from './west-of-rail.js'
@@ -481,6 +482,7 @@ export function ground(a,data,trees){
   if(bridge)drawSquareBridges(a,dry,true)
  }
  if(visible(...point(302,408),58*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))
+ paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
@@ -713,12 +715,13 @@ export function ground(a,data,trees){
     const draw=(brush,X,Y)=>tyrsovaBellLamp(brush,X,Y,H,side)
     add(y,()=>draw(a,x,y));spriteMask(a,x,y,H,draw,a.depthY(...p));continue
    }
-   const inPark=isSquareParkAnchor(p,source,data.square?.square),road=!inPark&&isSquareRoadAnchor(p,source,id)
+   const star=photoSquareStar({p,source,id}),comet=source==='elektro-comet'
+   const inPark=!star&&isSquareParkAnchor(p,source,data.square?.square),road=!inPark&&(star||comet||isSquareRoadAnchor(p,source,id))
    const west=westLampHead(p,source),draw=west?((a,x,y,H)=>westSquareLamp(a,x,y,H,west)):inPark?squareRingLamp:road?squareRoadLamp:lamp
    if(inPark||road||west){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}
    else if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
    else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
-   add(y,()=>draw(a,x,y,H))
+   add(y,()=>{draw(a,x,y,H);if(star||comet)paintPhotoMotif(a,p,comet?'comet':'star')})
    spriteMask(a,x,y,H,(b,X,Y)=>draw(b,X,Y,H),a.depthY(...p))
 
   }
