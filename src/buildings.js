@@ -1,4 +1,5 @@
 import {tyrsovaFacades,tyrsovaFlat} from './tyrsova-centre.js'
+import {tyrsovaSouthRoofs} from './tyrsova-south.js'
 import {schoolBuildingSpecs,flatSchoolRoof,trebetinskaRoof,secondaryVolumes,schoolWingRoof,spektrumRoofDetails,schoolPorch,drawReviewedSchool} from './school-buildings.js'
 import {westSquareHouses} from './west-square-layout.js'
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
@@ -1358,7 +1359,8 @@ export function buildings(a,city){
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   if(b.schoolWing){H=9.95;levels=3}
-  let roof=mix((b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
+  const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
+  const roof=mix(tyrsovaSouthRoofs.get(id)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
   b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){

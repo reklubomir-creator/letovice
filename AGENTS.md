@@ -10,6 +10,11 @@
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
+## Tyršova ke kolejím a popis radnice 19.12.2026
+- Navázat na část Tyršovy od SŠ k P6815: ověřené dlažby s mezerami u vjezdů a barvy střech podle ortofota. Neměnit vozovku, přejezd, parkování, jízdní ani pěší trasy. [Podklady](docs/TYRSOVA-SOUTH.md).
+- V kartě radnice výslovně vysvětlit, že vstup je mimo osu štítu i ve skutečnosti a nejde o chybu mapy.
+- U přechodu na I/43 v mapě nesmí najíždět dvě protijedoucí nákladní vozidla k sobě kvůli předčasnému přepnutí na jednosměrnou větev. Zarovnat přiřazení pruhů na doložené rozdělení vozovky; neměnit její šířku, přechod ani rozměry vozidel.
+
 ## Průčelí radnice a Tyršova 19.12.2026
 - Radnice: podle dodaného uličního snímku doplnit římsy, okenní ostění, bosáž, štuk a portál. Uživatel potvrdil skutečný nesouosý vstup a štít; obě polohy zachovat. [Podklady](docs/TOWN-HALL.md).
 - Tyršova: u Masarykovy SŠ od roku 2026 není plot; odstranit jen západní úseky a zachovat chodník i výzdobu. Navázat na část směrem ke kolejím.

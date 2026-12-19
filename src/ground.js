@@ -1,5 +1,6 @@
 import {tyrsovaBayMarkings} from './tyrsova-centre.js'
 import {drawTyrsovaCentre,tyrsovaBellLamp} from './tyrsova-centre-paint.js'
+import {drawTyrsovaSouth} from './tyrsova-south.js'
 import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
@@ -462,6 +463,7 @@ export function ground(a,data,trees){
  }
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id))
  const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ drawTyrsovaSouth(a)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
   const list=dry.filter(l=>l.bridge===bridge)

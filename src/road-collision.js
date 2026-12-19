@@ -22,10 +22,16 @@ export function laneMatcher(lines=[],mappedRoads={}){
    }
   }
  }
+ // The two branches north of the I/43 zebra share the last surveyed
+ // point of the two-way road. Timetable paths can skip that point, so
+ // a midpoint-only match applies the one-way offset too early.
+ const main=lines.find(l=>l.id===113989420),north=lines.find(l=>l.id===1370663845),south=lines.find(l=>l.id===784325667)
+ const merge=main?.pts.find(([x,y])=>north?.pts.some(([u,v])=>x===u&&y===v)&&south?.pts.some(([u,v])=>x===u&&y===v))
  return route=>{
   route.centered=[];route.lanes=[]
-  for(let i=1;i<route.pts.length;i++){
-   const lo=route.d[i-1],hi=route.d[i],[x,y,dx,dy]=along(route,(lo+hi)/2)
+  const match=(lo,hi)=>{
+   if(hi-lo<.001)return
+   const [x,y,dx,dy]=along(route,(lo+hi)/2)
    let best=Infinity,offset=1.35
    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)
     for(const p of cells.get(key(x+24*a,y+24*b))||[]){
@@ -33,14 +39,24 @@ export function laneMatcher(lines=[],mappedRoads={}){
      if(lateral>=1.25||lateral>=best||Math.abs(dx*p.dx+dy*p.dy)<=.96||Math.hypot(x-p.x,y-p.y)>=5)continue
      best=lateral;offset=p.offset
     }
-   if(hi-lo<.001)continue
    const prev=route.lanes.at(-1)
    if(prev&&prev[2]===offset)prev[1]=hi
    else route.lanes.push([lo,hi,offset])
-   if(offset!==0)continue
+   if(offset!==0)return
    const last=route.centered.at(-1)
    if(last&&last[1]===lo)last[1]=hi
    else route.centered.push([lo,hi])
+  }
+  for(let i=1;i<route.pts.length;i++){
+   const lo=route.d[i-1],hi=route.d[i]
+   if(merge&&hi-lo>2){
+    const [x,y]=route.pts[i-1],[u,v]=route.pts[i],dx=(u-x)/(hi-lo),dy=(v-y)/(hi-lo)
+    const mx=merge[0]-x,my=merge[1]-y,d=mx*dx+my*dy
+    if(d>.15&&d<hi-lo-.15&&Math.abs(mx*dy-my*dx)<.8){
+     match(lo,lo+d);match(lo+d,hi);continue
+    }
+   }
+   match(lo,hi)
   }
   for(const lane of route.lanes){
    if(lane[2]!==0)continue

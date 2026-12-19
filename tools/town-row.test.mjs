@@ -9,7 +9,7 @@ import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
 import {policeFleetLayout} from '../src/police-fleet.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
-import {makeSearch} from '../src/places.js'
+import {makeSearch,byId} from '../src/places.js'
 import {along,intersects,pointIn} from '../src/geo.js'
 
 const data=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square')),A=[-61,6,40,44]
@@ -113,4 +113,9 @@ test('town hall portal and roof gable preserve distinct verified facade anchors'
  }
  assert.ok(labels.filter(p=>p.name==='MĚSTSKÝ ÚŘAD').every(p=>Math.abs(p.x/p.L-.548)<1e-8))
  assert.ok(boxes.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.y>=-p.h-1e-7))
+})
+
+test('radnice card explicitly identifies the real facade asymmetry',()=>{
+ assert.match(byId.radnice.text,/Vstup je i ve skutečnosti mimo osu štítu.*nejde o chybu mapy/)
+ assert.match(byId.radnice.text,/státní znak.*znak města/)
 })

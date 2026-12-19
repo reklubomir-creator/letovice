@@ -1,3 +1,10 @@
+# 1.9.14.80
+
+- Tyršova od Masarykovy SŠ k přejezdu P6815: osm úseků dlažby podle ortofota s mezerami u vjezdů a čtyři opravy barev střech včetně AFK. Vyznačení přejezdu, trasy a parkování se nemění.
+- Karta radnice vysvětluje, že vstup je i na skutečné budově mimo osu štítu a nejde o chybu mapy.
+
+- Opraveno přiřazení jízdních pruhů u modelového přechodu na I/43 před rozdělením vozovky, kde se mohly překrývat protijedoucí nákladní vozy.
+
 # 1.9.14.79
 
 - Průčelí radnice: plastické orámování oken, římsy, bosáž, štuk a detail vstupu. Skutečné odsazení portálu proti štítu a vánoční výzdoba zachovány.
