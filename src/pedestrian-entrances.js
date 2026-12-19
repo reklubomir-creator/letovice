@@ -1,3 +1,4 @@
+import {square679} from './square-679.js'
 import {busTerminal} from './bus-terminal-building.js'
 import {shopFronts} from './retail.js'
 import {buildingProfile} from './building-types.js'
@@ -6,7 +7,7 @@ import {pointIn,intersects} from './geo.js'
 export function buildingEntrances(buildings,area,r){
  const result=[]
  for(const b of buildings){
-  if(!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
+  if(b.id===square679.id||!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
   const profile=buildingProfile(b)
   if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
   const ring=b.rings[0]

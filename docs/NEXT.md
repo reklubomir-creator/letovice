@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.20
+# Checkpoint 19.12.2026 – 1.9.14.21
+
+- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Další je 148/6. [Podklady a kontrola](SQUARE-FACADES.md).
 
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 

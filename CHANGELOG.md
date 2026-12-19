@@ -1,3 +1,7 @@
+# 1.9.14.21
+
+- Masarykovo náměstí 679/8: dvě patra oken ve světlé fasádě, tmavý sokl a nižší tašková střecha. Skutečný půdorys i průjezd u parkování beze změny.
+
 # 1.9.14.20
 
 - Opraven chybný zákryt chodců, kteří stáli před vyšší fasádou. Výška terénu už neposouvá hloubku sprite vůči zdím a městskému mobiliáři.

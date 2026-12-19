@@ -1,3 +1,4 @@
+import {square679} from './square-679.js'
 import {drawStreetGarlands} from './street-garlands.js'
 import {drawHavelPaving,havelParkTree,isReplacedHavelParkTree} from './havel-bust.js'
 import {yardGround} from './yard.js'
@@ -487,6 +488,10 @@ export function ground(a,data,trees){
     ellipse(x,y,.76*s,.49*s,'#685645');ellipse(x,y-.22*s,.64*s,.41*s,P.spruce)
    }
   }
+ }
+ if(intersects(a.bounds,[93,-31,108,-26])){
+  poly(terrainRing(square679.walk).map(proj),mix(P.pave,P.snow,.66))
+  line(terrainRing([square679.walk[3],square679.walk[2]],false).map(proj),mix(P.edge,P.snow,.51),.12*s)
  }
  // Short concrete stairs with metal handrails, fixed to the world coordinates.
  const cornerStairs=data.lines.find(l=>l.id===bartovaStairsId)
