@@ -141,4 +141,4 @@
 
 - 19.12.2026 | 1.9.14.58 | Vystupující křídlo pivnice do L podle ortofota ČÚZK a červencových snímků; vstup i vývěska na čelní stěně; oddělené WC a průchozí lávka | [b903eb8](https://github.com/reklubomir-creator/letovice/commit/b903eb8e2a1ccbecab7d55342c783912717f27b6) | 403/403; [#532](https://github.com/reklubomir-creator/letovice/actions/runs/50497979452) úspěšné; mapa ověřena | uživatel schválil hospodu a tvar do L 19.12.2026 v 15:22
 
-- 19.12.2026 | 1.9.14.59 | Souvislá obslužná plocha až k Delikas, výjezd odbočkou proti Tyršově, zelenobílé balisety i podél parkoviště u pošty | připraveno | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.59 | Souvislá obslužná plocha až k Delikas, výjezd odbočkou proti Tyršově, zelenobílé balisety i podél parkoviště u pošty | [43119ed](https://github.com/reklubomir-creator/letovice/commit/43119ed8ebb59796cba6d67e61e10151358b944c) | 403/403; [#533](https://github.com/reklubomir-creator/letovice/actions/runs/50498811851) úspěšné; mapa ověřena | ruční přejímka čeká
