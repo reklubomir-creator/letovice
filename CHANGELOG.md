@@ -1,3 +1,7 @@
+# 1.9.14.17
+
+- Čtyři označníky autobusových stanovišť u ZUŠ těsně za schválenou hranou chodníku, bez změny jízdních tras.
+
 # 1.9.14.16
 
 - Souvislý obrubník a zimní dlažba od viaduktu po roh ZUŠ, dle ortofota a panoramatu. Lokální výstupek pod tabulí nahrazen průběžnou hranou.

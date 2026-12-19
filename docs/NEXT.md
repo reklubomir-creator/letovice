@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.16
+# Checkpoint 19.12.2026 – 1.9.14.17
+
+- Čtyři označníky u ZUŠ jsou těsně za obrubníkem. Stanoviště 05 a jízdní řády beze změny.
 
 - Jižní chodník od viaduktu po ZUŠ sleduje průběžný obrubník a zaoblení do Tyršovy. Viz [zdroje](ELP.md).
 

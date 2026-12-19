@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {departures} from '../src/square-stops.js'
+import {departures,stands} from '../src/square-stops.js'
 import {elpBoards,elpByKey,officialDepartures} from '../src/elp.js'
 import {prepareCity} from '../src/topology.js'
-import {pointIn,squareParkingRoadId,zusBoardCurb,zusBoardSidewalk} from '../src/geo.js'
+import {pointIn,squareParkingRoadId,zusBoardCurb,zusBoardSidewalk,zusStandPosition} from '../src/geo.js'
 import {makeSearch} from '../src/places.js'
 const read=n=>JSON.parse(readFileSync(new URL('../data/'+n+'.json',import.meta.url)))
 const city=prepareCity(read('city'),read('square'))
@@ -56,4 +56,17 @@ test('the south sidewalk is continuous from the viaduct to the ZUŠ corner',()=>
  }
  for(const p of [[-139.8,-14.2],[-152,-18.9],[-163.8,-23.45],[-175.6,-28]])
   assert.ok(pointIn(p,zusBoardSidewalk),'platform markers on paving: '+p)
+})
+
+test('all four south stop poles stay just behind the curb, with stand five unchanged',()=>{
+ const asphalt=city.lines.find(l=>l.id===squareParkingRoadId).pavement[0][0]
+ for(const [n,x,y] of stands){
+  const [p,q]=zusStandPosition(n,x,y)
+  const prop=city.props.find(([k,,, ,id])=>k==='bus_stop'&&id===n)
+  assert.deepEqual(prop.slice(1,3),[p,q])
+  if(n===5){assert.deepEqual([p,q],[x,y]);continue}
+  assert.ok(pointIn([p,q],zusBoardSidewalk))
+  assert.ok(!pointIn([p,q-.38],asphalt))
+  assert.ok(pointIn([p,q-.78],asphalt))
+ }
 })

@@ -108,6 +108,14 @@ export const squareParkingRoadId=1168439642
 export const zusBoardCurb=[[-212,-47.6],[-205,-43.8],[-195,-39.55],[-181,-33.95],[-165,-27.54],[-145,-19.35],[-135,-15.25],[-132.3,-13.7],[-131.0,-11.6],[-131.1,-9.6]]
 export const zusBoardSidewalk=[...zusBoardCurb,[-134.5,-8.7],[-162.3,-20.4],[-180.3,-27.4],[-191.7,-32.7],[-203.8,-39.1],[-210.3,-41.8],[-212.1,-43.1]]
 const squareBayCurb=zusBoardCurb.slice(2,8)
+// Keep platform order and transit data; move only the visible pole.
+export function zusStandPosition(n,x,y){
+ if(n<1||n>4)return [x,y]
+ const i=zusBoardCurb.findIndex(p=>p[0]>=x)
+ if(i<1)return [x,y]
+ const a=zusBoardCurb[i-1],b=zusBoardCurb[i]
+ return [x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])+.62]
+}
 export const squareParkingStep=2.85
 export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
 export const squareParkingRing=(()=>{
@@ -406,7 +414,7 @@ export function cityData(city,sq){
  for(let i=props.length-1;i>=0;i--){const [k,x,y]=props[i];if(k==='bus_stop'&&x>-240&&x<-175&&y>-1200&&y<-1070)props.splice(i,1)}
  for(const [n,x,y] of terminalStands)props.push(['bus_stop',x,y,0,n])
  if(zones.some(z=>z.id===69728111)){
-  for(const [n,x,y] of stands)props.push(['bus_stop',x,y,0,n])
+  for(const [n,x,y] of stands)props.push(['bus_stop',...zusStandPosition(n,x,y),0,n])
   const bay=lines.find(l=>l.id===squareParkingRoadId)
   if(bay){
    const pts=[[-191.1,-43.8],[-187,-39],[-184,-36.72],[-136,-18.24],[-131,-18.8],[-123.7,-19.3]]

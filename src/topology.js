@@ -109,7 +109,7 @@ function clearFurniture(data,find){
  const used=terminalShelters.flatMap(t=>t.posts.map(p=>({p,r:.24})))
  data.props=data.props.map(prop=>{
   const [k,x,y,...detail]=prop,r=radius[k]
-  if(!r)return prop
+  if(!r||k==='bus_stop'&&detail[1]>=1&&detail[1]<=4)return prop
   const edges=[...find([x,y],14)]
   const open=p=>edges.every(e=>nearest(p,e).d>=e.l.w/2+r+.14)
   const p=[x,y]
