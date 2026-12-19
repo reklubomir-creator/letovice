@@ -1,4 +1,5 @@
 import {halasovaSpans} from '../src/halasova-bridges.js'
+import {florian} from '../src/fire-station.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
 import {mrazekStack,mrazekWorks} from '../src/mrazek-works.js'
 import {masarykStatue} from '../src/masaryk-statue.js'
@@ -87,6 +88,9 @@ test('Vazby staveb a památek',()=>{
   }else if(id===masarykStatue.id){
    assert.equal(p.id,'masaryk-socha')
    assert.deepEqual([p.x,p.y],masarykStatue.position)
+  }else if(id===florian.id){
+   assert.equal(p.id,'svaty-florian')
+   assert.deepEqual([p.x,p.y],florian.position)
   }else if(id===havelBust.id){
    assert.equal(p.id,'busta-vaclava-havla')
    assert.deepEqual([p.x,p.y],havelBust.position)

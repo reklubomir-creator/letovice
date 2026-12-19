@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.93
+# Checkpoint 19.12.2026 – 1.9.14.94
 
+- [Hasičská zbrojnice](HASICKA.md): doložená čtvery vrata, krytý vstup, sv. Florián a stromy mimo výjezdy; současná sezónní fasádní výzdoba není doložená.
 - [Zámecká a podzámčí](ZAMECKA.md): samostatná Valea Caffé, doložené portály, schody a nižší střechy zámeckého hospodářského dvora.
 - ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné červený přístavek za zmrzlinou, fotovoltaika hospodářské stavby, stromy v zahradách a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
 - [Česká ulice](CESKA.md): čtyři doložená průčelí včetně ZEKO a Ikebany, sedm ověřených karet od viaduktu po západní část. Neověřené provozovny ani stání nepřibývají.

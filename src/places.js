@@ -1,3 +1,4 @@
+import {fireStation,florian} from './fire-station.js'
 import {valea,farmSource} from './castle-court.js'
 import {rybnikyNativity} from './rybniky-nativity.js'
 import {mrazekWorks,mrazekStack} from './mrazek-works.js'
@@ -39,7 +40,8 @@ export const places=[
  ['kostel','Farní kostel sv. Prokopa',261,-138,9,13,[283440785],'Nad Podkostelním náměstím','Gotický kostel s pozdějšími barokními úpravami, hranolovou věží, opěrnými pilíři a krytým schodištěm z města.','svaty prokop fara'],
  ['vlak','Vlakové nádraží',-231,-1043,6,6,[273611448],'Nádražní 256/9','Stanici Letovice najdeš severně od centra. Koleje vedou údolím Svitavy směrem k Brnu a České Třebové. Jízdy na mapě jsou animované.','zeleznicni stanice vlaky nadrazi'],
  ['prehrada','Letovická přehrada',-1366,-920,2.1,0,[],'Vodní nádrž Letovice','Nádrž na Křetínce se rozkládá západně od města. Oddal si mapu a sleduj její členité břehy směrem ke Křetínu.','kretinka prehrada hraz voda'],
- ['hasici','Hasičská zbrojnice SDH Letovice',136.5,119.55,9,4,[113989789],'Nové Město 243/11','Zbrojnice dobrovolných hasičů s garážemi a věží na sušení hadic. Vzhled stylizovaný podle fotografie z roku 2011.','hasici hasicska zbrojnice sdh'],
+ ['hasici','Hasičská zbrojnice SDH Letovice',136.5,119.55,9,4,[113989789],'Nové Město 243/11','Čtyři červená vrata, krytý vstup a věž na sušení hadic. Na trávníku před zbrojnicí stojí socha sv. Floriána.','hasici hasicska zbrojnice sdh',fireStation.photos],
+ ['svaty-florian','Socha sv. Floriána',...florian.position,16,1.9,[florian.id],'Před hasičskou zbrojnicí · Nové Město','Kamenná socha patrona hasičů z druhé poloviny 19. století. Podle městské kroniky byla roku 2005 restaurována. Podstavec, plášť, přilba a žerď jsou v mapě stylizované podle fotografií.','florian hasici patron socha zbrojnice',[florian.history,florian.figure,fireStation.photos[0]]],
  ['ceska-sporitelna-letovice','Česká spořitelna',3.65,25.15,14,2,[113990012],'Masarykovo náměstí 212/17','Pobočka České spořitelny se světle modrou cedulí má vlastní prosklený vstup vedle služebny Policie ČR.','ceska sporitelna banka pobocka',['https://smlouvy.gov.cz/smlouva/soubor/38598548/sml_o_najmu_KRPB-79895-3_%C4%8CJ-2024_Letovice_banka_Ceska_sporitelna.pdf','https://www.csas.cz/cs/pobocky-a-bankomaty/']],
  ['policie-cr','Policie ČR – obvodní oddělení',-6.15,24.25,12,5,[113990012],'Masarykovo náměstí 212/17','Služebna Policie ČR. Vozidla v mapě jsou pouze ilustrativní simulace.','policie statni policie pcr sluzebna'],
  ['mestska-policie','Městská policie Letovice',-122.6,31,12,5,[113989799],'Tyršova 205/1','Služebna městské policie. Vozidlo a strážníci jsou pouze ilustrativní simulace.','mestská policie straznici sluzebna'],

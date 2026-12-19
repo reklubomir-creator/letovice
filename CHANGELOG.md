@@ -1,3 +1,7 @@
+# 1.9.14.94
+
+- Hasičská zbrojnice: čtyři prosklená vrata, krytý vstup a věž podle fotografií. Na trávníku doplněna socha sv. Floriána s vlastní kartou, zeleň ověřena podle ortofota.
+
 # 1.9.14.93
 
 - Zámecká: podzámčí s vlastní kartou Valea Caffé, protilehlými doloženými fasádami, střechami podle ortofota a otevřeným zámeckým hospodářským dvorem.

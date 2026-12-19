@@ -1,3 +1,4 @@
+import {drawFlorian} from './fire-station.js'
 import {valea,castleCourtSpecs,farmHip,paintValeaWall,valeaLanding} from './castle-court.js'
 import {ceskaFronts,drawCeskaFront,paintCeskaFences} from './ceska-front.js'
 import {artsSchoolVolumes,artsCourtyardInfill,viaductLowVolumes,viaductSolarId,viaductSolarRoof,paintViaductSolar} from './viaduct-block.js'
@@ -499,11 +500,12 @@ function facade(a,b,f){
  }
  if(kind==='firestation'){
   const office=b.wing==='office',front=office&&f.j===3
-  if(front)box(.07*L,-h,.34*L,h,'#606976')
+  if(front)box(0,-h,.49*L,h,mix('#626c78',P.shadow,.26*a.t))
   box(0,-h,L,.24*s,'#343f49');box(0,-.24*s,L,.24*s,'#747679')
   if(!office&&f.j===0){
    const pitch=L/4,D=h-.91*s
    box(0,-h,L,.91*s,'#465668')
+   if(s>1.45)for(let x=.17*s;x<L-.05*s;x+=.29*s)line([[x,-h+.065*s],[x,-h+.84*s]],'#6d8294a0',.035*s)
    if(s>1.3){
     c.fillStyle='#f6fafc';c.font='bold '+(.78*s)+'px sans-serif';c.textAlign='center'
     c.fillText('HASIČI LETOVICE',L/2,-h+.73*s,L*.8)
@@ -512,9 +514,11 @@ function facade(a,b,f){
     const X=pitch*(j+.5),W=pitch*.84,left=X-W/2
     box(left,-D,W,D,'#3b4149')
     box(left+.12*s,-D+.12*s,W-.24*s,D-.12*s,'#aa3028')
-    for(let k=0;k<4;k++)box(left+W*(.05+k*.23),-D+.32*s,W*.21,.54*s,'#354759')
+    box(left+.09*s,-D+.30*s,W-.18*s,.63*s,'#969fa1')
+    for(let k=0;k<4;k++)box(left+W*(.034+k*.235),-D+.34*s,W*.226,.55*s,'#344554')
     for(let k=1;k<5;k++)box(left,-D+k*D/5,W,.045*s,'#792e2c')
-    if(j===3){box(X-.56*s,-2*s,1.12*s,2*s,'#dac8b9');box(X-.45*s,-1.89*s,.9*s,1.89*s,'#9b3029')}
+    if(j===3){box(X-.56*s,-2*s,1.12*s,2*s,'#969fa1');box(X-.49*s,-1.93*s,.98*s,1.93*s,'#9b3029')}
+    if(j<3){const q=(j+1)*pitch;box(q-.16*s,-D+.24*s,.32*s,.30*s,a.t>.22?'#f8ce81':'#e6d6c6')}
    }
   }else if(len>4){
    const n=front?4:Math.floor(len/3.5)
@@ -524,7 +528,11 @@ function facade(a,b,f){
     box(X-.87*s,Y,1.74*s,1.48*s,'#e1e3df')
     for(let m of [-.74,.06])box(X+m*s,Y+.1*s,.68*s,1.22*s,'#425c71')
    }
-  }else if(office&&f.j===4){box(.3*L,-2.3*s,.4*L,2.3*s,'#60342d');box(.34*L,-2.1*s,.32*L,1.3*s,'#87a0ab')}
+  }else if(office&&f.j===4){
+   const W=Math.min(2.6*s,.76*L),X=(L-W)/2
+   box(X,-3.05*s,W,3.05*s,'#a4a8a4');box(X+.09*s,-2.93*s,W-.18*s,2.93*s,a.t>.28?'#657d92':'#426575')
+   box(X+W*.48,-2.92*s,.10*s,2.91*s,'#bec2bf');box(X,-.96*s,W,.09*s,'#a9b5b4')
+  }
   c.restore();return
  }
  if(kind==='garage'||kind==='utility'){
@@ -1364,6 +1372,7 @@ export function buildings(a,city){
  drawCeramicChimney(a,mrazekStack)
  drawHavelBust(a)
  drawMasarykStatue(a)
+ drawFlorian(a)
  drawHavelBenches(a)
  paintCeskaFences(a,city.buildings)
  drawSurveyedShelters(a)
@@ -1414,7 +1423,7 @@ export function buildings(a,city){
   let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
   let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
-  if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
+  if(b.wing==='office'){H=7.6;levels=2;color='#c25538'}
   if(b.schoolWing){H=9.95;levels=3}
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??(!spec?westOfRailRoofs.get(id):undefined)??roofColor,P.ink,.21*a.t)
@@ -1479,7 +1488,7 @@ export function buildings(a,city){
    wineDetails?.()
    if(kind==='square-150')drawSquare150Chimney(a,b)
    canopy?.()
-   if(b.wing==='office')fireStationTower(a,b)
+   if(b.wing==='office'){fireStationTower(a,b);fireStationEntry(a,b)}
    balconies?.()
    gable?.()
    flags?.()
@@ -1509,6 +1518,16 @@ export function buildings(a,city){
 }
 
 // Approximate hose-drying tower from the dated SDH photo, at the junction of the two wings.
+function fireStationEntry(a,b){
+ const f=b.faces.find(f=>f.j===4)
+ if(!f)return
+ const {s,P,point,poly}=a,r=b.rings[0],A=r[4],B=r[5],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)
+ if(L<.1)return
+ const p=(u,v,h)=>point(A[0]+u*dx+v*dy/L,A[1]+u*dy-v*dx/L,h,b.base)
+ const h=3.48
+ poly([p(.03,0,h),p(.97,0,h),p(.97,1.72,h),p(.03,1.72,h)],mix('#7c7472',P.snow,.66),P.ink,.10*s)
+ poly([p(.03,1.72,h-.18),p(.97,1.72,h-.18),p(.97,1.72,h),p(.03,1.72,h)],'#9e5541',P.ink,.08*s)
+}
 function fireStationTower(a,b){
  const {point,poly,line,s,P}=a,base=b.base,cx=128.9,cy=115.6,H=12.8
  const ring=[[cx-1.42,cy-2.48],[cx+2.48,cy-1.42],[cx+1.42,cy+2.48],[cx-2.48,cy+1.42]]
@@ -1522,7 +1541,10 @@ function fireStationTower(a,b){
   for(const f of [.35,.65]){const pt=(z,t)=>p([q[0]+(n[0]-q[0])*t,q[1]+(n[1]-q[1])*t],z);poly([pt(H-2,f-.12),pt(H-2,f+.12),pt(H-1,f+.12),pt(H-1,f-.12)],'#415361','#e1e2db',.08*s)}
  }
  poly(ring.map(q=>p(q,H)),P.snow,'#4e5657',.18*s)
- const Q=p([cx,cy],H);line([Q,[Q[0],Q[1]-3.2*s]],'#40464b',.15*s)
+ const service=p([cx-.65,cy+.62],H),Q=p([cx+1.23,cy-.32],H)
+ line([service,[service[0],service[1]-.56*s]],'#39434a',.48*s)
+ line([Q,[Q[0],Q[1]-2.12*s]],'#615f60',.13*s)
+ line([[Q[0]-.36*s,Q[1]-1.71*s],[Q[0]+.37*s,Q[1]-1.81*s]],'#6f7070',.085*s)
 }
 
 function squareGable(a,b){

@@ -1,3 +1,4 @@
+import {fireGardenTrees} from './fire-station.js'
 import {valea,paintValeaTerrace} from './castle-court.js'
 import {halasovaRoad,halasovaRoadLevel,halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
 import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
@@ -227,7 +228,7 @@ export function ground(a,data,trees){
  drawSchoolGround(a,data)
  drawPlaygroundSurfaces(a)
  recreation(a,data)
- if(intersects(a.bounds,[99,73,155,151])){
+ if(intersects(a.bounds,[99,62,185,151])){
   // Wide apron against the neighbouring wall, with a triangular lawn to the east.
   const pad=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
   pad([[127.6,127.2],[138.6,130.4],[141.4,130.6],[140.2,134.8],[123,138],[121.1,136.6],[124,126.2]],mix(P.park,P.snow,.32))
@@ -241,24 +242,15 @@ export function ground(a,data,trees){
      line([[u,v],[u+2.55,v+.73]].map(proj),'#875f45',.42*s)
     }
    }
-   for(const [x,y,h] of [[119,81,8],[125,82,9],[132,83,10],[138,85,9],[145,87,9],[151,92,8],[153,101,8],[126,91,7]]){
-    const [u,v]=point(x,y)
-    spriteMask(a,u,v,h*s,(b,X,Y)=>deciduous(b,X,Y,h*s,x*41),a.depthY(x,y))
-    add(v,()=>deciduous(a,u,v,h*s,x*41))
-   }
   }
-  if(s>1){
-   const [u,v]=point(136.8,132.5)
-   add(v,()=>{
-    const stone='#90775c'
-    ellipse(u,v,1.15*s,.42*s,P.shadow+'88')
-    box(u-.8*s,v-.34*s,1.6*s,.34*s,stone)
-    box(u-.46*s,v-2.2*s,.92*s,1.9*s,'#b49772')
-    box(u-.64*s,v-2.42*s,1.28*s,.28*s,stone)
-    poly([[-.41,-2.42],[-.34,-3.6],[0,-3.84],[.31,-3.56],[.46,-2.42]].map(([x,y])=>[u+x*s,v+y*s]),'#695949')
-    ellipse(u,v-3.98*s,.23*s,.28*s,stone)
-   })
-  }
+ }
+ if(s>.66&&intersects(a.bounds,[120,60,185,146]))for(const [x,y,h,pine] of fireGardenTrees){
+  const [u,v]=point(x,y),H=h*s,seed=Math.round(x*391+y*31)
+  if(!visible(u,v,H))continue
+  const paint=pine?spruce:deciduous
+  spriteMask(a,u,v,H,(brush,X,Y)=>paint(brush,X,Y,H,seed),a.depthY(x,y))
+  ellipse(u,v,H*.33,H*.14,P.shadow+'53')
+  add(v,()=>paint(a,u,v,H,seed))
  }
  if(intersects(a.bounds,[-68,103,-5,157])){
   const pad=(x,y,w,d,col)=>poly([[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(proj),col,P.stone,.12*s)
@@ -794,7 +786,8 @@ export function ground(a,data,trees){
  // reviewed position. Ground furniture/rail clearance still applies.
  const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
- const hasReviewedTree=(x,y)=>reviewedTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
+ const exclusionTrees=intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees
+ const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)
  // Forest samples sorted by y with a 9 m jitter band.
  for(let i=forestStart(trees,B[1]-10);i<trees.length;i+=2){
