@@ -1,3 +1,4 @@
+import {schoolParking} from './school-parking.js'
 import {westParking,karlovParking,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
@@ -304,6 +305,7 @@ export function cityData(city,sq){
  const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
  zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),reviewedBays:squareParkingBays})
+ for(const lot of schoolParking)zones.push({id:lot.id,k:'parking',rings:[lot.ring],b:bounds(lot.ring),reviewedBays:lot.bays})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   if(id===pivniceId){const plan=pivnicePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}

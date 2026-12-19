@@ -23,6 +23,8 @@
 
 - Uživatel připomněl, že celá mapa je zimní. Školní zahrady, záhon, kurty a horní plochy vybavení používat ve sněhové paletě nezávisle na tom, zda zrovna padá sníh.
 
+- Pokračování 19.12.2026: uživatel dal přednost budovám škol a školek. Projít čtyři MŠ, ZŠ Komenského a Tyršova, Masarykovu SŠ a doložené sousední dílny. Podklady ke konkrétním fasádám, střechám a parkování viz [Školní areály](docs/SCHOOL-GROUNDS.md#budovy-průčelí-a-stání-191463).
+
 ## Družstevní 2 – vizuální korekce 19.12.2026
 - Opravit stávající model Družstevní 904/2 (budova 55936026) podle [východního uličního snímku](https://www.google.com/maps/@?api=1&map_action=pano&pano=wMxs0eHtTc-1NfLjQOtSRQ&heading=296&pitch=0) a [fotografie provozovny](https://www.studiomaiaa.cz/kontakt/). Dvě podlaží, tmavý sokl, úzké lososové pruhy, východní vstup blíže severnímu konci, nízká střecha s atikami. Ponechat skutečný půdorys, polohu adresy i sousední panelák a garáž. Sklon střechy je odhad.
 
@@ -45,6 +47,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.63 | fasády a střechy čtyř školek a škol, doložená kolmá stání, zachované půdorysy a chodníky | nasazení se ověřuje | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.62 | zvonička má podle uživatele čtvercovou základnu a rozteč sloupků, zachovaná poloha, nápis a zvonek | [293766d](https://github.com/reklubomir-creator/letovice/commit/293766dd405cb55b74a4d1f4963d692ec68c2369) | 407/407, mobil včetně klepnutí a stolní Chromium, čtyři shodné živé moduly, [nasazení #536](https://github.com/reklubomir-creator/letovice/actions/runs/50501770685) ověřeno | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.60 | priorita zvonička přání u stromu podle [letošní fotografie MKS](https://mksletovice.cz/ImageViewer/4750687#image4750687); přesná poloha odhad | [18340fa](https://github.com/reklubomir-creator/letovice/commit/18340fa7222ba6e44884bed2598c78a7dc88ee2f) | 405/405, tři pohledy v Chromium, čtyři shodné živé moduly, [nasazení #534](https://github.com/reklubomir-creator/letovice/actions/runs/50501139080) ověřeno | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.61 | jediný výjezd naproti Tyršově, uzavřený obrubník a zahrádka Delikas podle [snímku ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=t98ioeJjAiMrmo2aJ7NB4Q&heading=352&pitch=-4): souvislý bílý laťkový plůtek a tři světlé slunečníky | [aa44a55](https://github.com/reklubomir-creator/letovice/commit/aa44a556ab46ac43ffdc76a7f8bc3d31c48d21f7) | 406/406, tři pohledy v Chromium, čtyři shodné živé moduly, [nasazení #535](https://github.com/reklubomir-creator/letovice/actions/runs/50501475242) ověřeno | ruční přejímka čeká

@@ -1,3 +1,4 @@
+import {schoolBuildingSpecs,flatSchoolRoof,trebetinskaRoof,secondaryVolumes,schoolWingRoof,spektrumRoofDetails,schoolPorch,drawReviewedSchool} from './school-buildings.js'
 import {westSquareHouses} from './west-square-layout.js'
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
 import {townHallCrest} from './town-hall-emblems.js'
@@ -42,6 +43,7 @@ const shops={
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
 }
 export const special=new Map([
+ ...schoolBuildingSpecs,
  ...Array.from(squareCrossHouses,([id,p])=>[id,['#e3dda8','#8e5140',2,p.eave,'square-cross']]),
  [square148.id,['#8d8069','#965342',square148.levels,square148.eave,'square-148']],
  [square679.id,['#e3e1da','#79504c',2,square679.eave,'square-679']],
@@ -50,8 +52,7 @@ export const special=new Map([
  [113989493,['#ead8be','#865443',3,12.4,'mas7']],
  [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
  [square1065.id,['#d9b7ac','#7c7472',3,10.7,'mas11']],
- [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
- [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
+ [113988941,['#e2d9a8','#a7aaab',1,3.8,'school-workshops']],
  [albert.id,['#e7e8e4','#394651',1,albert.height,'albert']],
  [570907968,['#f2dfc0','#a84e38',1,5.35,'penny']],
  [640382219,['#f3e5ce','#a84e38',1,5.35,'retail-east']],
@@ -72,13 +73,10 @@ export const special=new Map([
  [282549737,['#eee9d6','#55534f',1,13,'chapel']],
  [283440785,['#f5f0e2','#a94732',1,12.4,'church']],
  [artsSchoolId,['#eee4c9','#a13d39',2,9.3,'arts']],
- [113989454,['#f4cd96','#934933',2,8.7,'library']],
- [113989492,['#fff6df','#726375',4,13.8,'school']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
  [113990104,['#777e78','#55594f',1,1.58,'station-shed']],
  [273611448,['#fff1d2','#504958',2,8.4,'station']],
  [busTerminal.id,busTerminal.spec],
- [113989971,['#ead79d','#535c61',1,4.1,'capkova']],
  [113989789,['#b7b9b4','#424a4e',1,4.4,'firestation']],
  [113988467,['#f4ebcb','#6c5261',2,8,'hospital']],
  [113988606,['#eabe85','#995043',2,9,'museum']]
@@ -302,6 +300,7 @@ function facade(a,b,f){
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(kind==='station-shed'){c.restore();return}
+ if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='bus-terminal'){
   drawBusTerminalFacade(a,L,h,f.j,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return
  }
@@ -389,8 +388,12 @@ function facade(a,b,f){
  }
  if(kind==='primary'){
   const tint=clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65),tone=col=>mix(col,P.shadow,tint)
-  const frame=tone('#f2eee5'),glass=tone('#526b78'),base=tone('#a6a09e'),orange=tone('#c65c39')
+  const frame=tone('#f2eee5'),glass=tone('#526b78'),base=tone('#a6a09e'),orange=tone('#bc4c43')
   box(0,-h*.43,L,h*.43,base)
+  if(f.schoolEntry!==null){
+   box(0,-h*.86,L,h*.38,tone('#d7c9c4'))
+   for(const [u,w] of [[.025,.11],[.31,.10],[.68,.125],[.88,.085]])box(L*u,-h*.44,L*w,h*.44,tone('#b87f79'))
+  }
   box(0,-h,L,.24*s,tone('#93483b'))
   const pane=(X,Y,W,H,cols=2,lit=false)=>{
    box(X-W/2-.16*s,Y-.13*s,W+.32*s,H+.26*s,frame)
@@ -405,7 +408,12 @@ function facade(a,b,f){
    pane(X,-h*.84,W,h*.30,W>2*s?3:2,litWindow(b.id,kind,f.j,j,1,a.activity,a.t))
    if(f.schoolEntry!==null&&Math.abs(X-L*f.schoolEntry)<4.8*s)continue
    if(f.passage&&Math.abs(X-L*f.passage.t)<(f.passage.width*.5+.7)*s)continue
-   pane(X,-h*.29,Math.min(W,1.25*s),h*.13,2,false)
+   if(f.schoolEntry!==null){
+    if(j%5===0)pane(X,-h*.37,Math.min(W,1.6*s),h*.28,2,false)
+    else if(j%3===0)pane(X,-h*.20,Math.min(W,1.5*s),h*.077,1,false)
+    else if(j%3===1)pane(X,-h*.35,Math.min(W,.50*s),h*.24,1,false)
+    else pane(X,-h*(j%2?.34:.24),Math.min(W,.53*s),h*.073,1,false)
+   }else pane(X,-h*.29,Math.min(W,1.25*s),h*.13,2,false)
   }
   if(f.schoolEntry!==null){
    const X=L*f.schoolEntry,W=8.6*s
@@ -1039,7 +1047,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735)
+ const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='school-workshops'?.16:.735)
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(kind!=='square-cross'&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1096,6 +1104,11 @@ function drawRoof(a,b){
    if(j===0&&kind==='arts-annex'){
     poly(ps,mix('#746e6a',P.snow,.5),roof,.22*s)
     line([...ps,ps[0]],mix('#b4a797',P.shade,.24),.32*s)
+   }
+   if(j===0&&kind==='capkova'){
+    poly(ps,mix('#7a807d',P.snow,.77),roof,.22*s)
+    line([point(-38.2,100.9,H,base),point(-29.2,100.9,H,base)],mix('#7c807a',P.snow,.35),.145*s)
+    line([point(-28.5,116.8,H,base),point(-8.35,116.95,H,base)],mix('#788078',P.snow,.40),.15*s)
    }
    if(j===0&&kind==='primary'){
     poly(ps,mix('#a65c4b',P.snow,.72),roof,.22*s)
@@ -1155,7 +1168,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1174,7 +1187,7 @@ function drawRoof(a,b){
     box(x-W*.6,y-H,W*1.2,.14*s,mix('#58534a',P.snow,.6))
    }
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1305,6 +1318,13 @@ export function buildings(a,city){
     yield {...b,wing:'arts-annex',rings:[artsAnnexRing(b.rings[0])]}
     continue
    }
+   if(b.id===113989492){
+    const volumes=secondaryVolumes(b.rings[0])
+    if(volumes){
+     for(const part of volumes)yield {...b,rings:[part.ring],schoolWing:part.wing,originalSchoolEdges:part.edges}
+     continue
+    }
+   }
    if(b.id!==113989789){yield b;continue}
    const r=b.rings[0]
    yield {...b,wing:'hall',rings:[[r[5],r[6],r[7],r[8],r[9],r[0]]]}
@@ -1334,9 +1354,10 @@ export function buildings(a,city){
   let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
   let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
-  let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
+  if(b.schoolWing){H=9.95;levels=3}
+  let roof=mix((b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:['albert','coop','firestation','capkova','mas11','primary','arts-annex','station-shed'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
@@ -1367,7 +1388,7 @@ export function buildings(a,city){
     const passage=schoolPassage(id,p,q)
     const outline=(id===square1065.id?square1065Opening(j,len*s,H*s*UP,s,UP):null)??(sloped?slopeOutline(q,p,base,cam.height,H,s):passageOutline(len*s,H*s*UP,passage,s))
     const mappedDoors=ring===rings[0]&&b.osm?.entrances?(b.osm.entrances[j]||[]).map(t=>({t,y:sloped?-(cam.height(q[0]+(p[0]-q[0])*t,q[1]+(p[1]-q[1])*t)-base)*RELIEF*s:0})):[]
-    faces.push({A,B,len,j,entry,passage,sloped,outline,mappedDoors,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
+    faces.push({A,B,len,j:b.originalSchoolEdges?.[j]??j,entry,passage,sloped,outline,mappedDoors,schoolEntry:schoolEntrance(id,p,q),gate:kind==='monastery'?monasteryGate(p,q):null,key:(A[1]+B[1])*.5})
    }
   }
   faces.sort((u,v)=>u.key-v.key)
@@ -1375,7 +1396,7 @@ export function buildings(a,city){
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
-  const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):null
+  const canopy=b.schoolWing?null:kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):schoolPorch(a,b)
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallPoles(a,b):null

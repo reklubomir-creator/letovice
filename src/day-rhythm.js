@@ -27,7 +27,7 @@ export function windowRate(kind,hour,weekend=false,level=0){
  if(['garage','utility','shed','barn','industrial','warehouse'].includes(kind))return 0
  if(['church','chapel','small-sacred','castle'].includes(kind))return .015
  if(['hospital','station','bus','firestation','monastery'].includes(kind))return dailyCurve(hour,always)
- if(['school','primary','arts','library','town','capkova','office','civic','commercial'].includes(kind))return dailyCurve(hour,work)*(weekend?.18:1)
+ if(['school','primary','arts','library','town','capkova','nursery-komenskeho','nursery-trebetinska','letokruh','office','civic','commercial'].includes(kind))return dailyCurve(hour,work)*(weekend?.18:1)
  if(['albert','penny','coop','retail','supermarket','shop'].includes(kind)||level===0&&['arcade','wine','bread','cake','ice','mas7','mas9','mas11'].includes(kind))return dailyCurve(hour,shop)
  return dailyCurve(hour,home)
 }

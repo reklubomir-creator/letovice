@@ -1,3 +1,4 @@
+import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
 import {westLampHead,delikasInteriorRoads} from './west-square-layout.js'
@@ -618,7 +619,7 @@ export function ground(a,data,trees){
   }
  }
  // Outline only individual mapped polygons accepted by the parking solver.
- if(s>.85)for(const ring of data.parkingMarkings||[]){
+ if(s>.85)for(const ring of [...(data.parkingMarkings||[]),...schoolBayMarkings]){
   if(!ring.some(p=>inside(p,a.bounds)))continue
   line([...ring,ring[0]].map(proj),mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
  }

@@ -1,3 +1,7 @@
+# 1.9.14.63
+
+- Čtyři mateřské školy, ZŠ Komenského, pracoviště ve Spektru a Masarykova SŠ včetně dílen mají fasády a střechy podle fotografií a ortofota. U Čapkovy a Spektra doplněna pouze doložená kolmá stání. Školní zahrady, sportoviště a síť chodníků zůstaly.
+
 # 1.9.14.62
 
 - Zvonička přání má podle upřesnění čtvercový půdorys, včetně základny, sloupků a nízké valbové střechy. Poloha, nápis a zvon zůstávají.
