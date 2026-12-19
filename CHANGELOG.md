@@ -1,3 +1,7 @@
+# 1.9.14.65
+
+- Ledního medvěda u zmrzlinového okénka nahrazuje Krajánek s krajkovými květy, zelenou šálou a zlatou cívkou podle obrázku od uživatele. Zachován denní výskyt a bezpečná trasa. Maskot je dohledatelný přes kartu Zmrzlina Letovice.
+
 # 1.9.14.64
 
 - Zapojení ověřených šesti vikýřů budovy Spektra do skutečného vykreslování střechy. Poloha vstupu, zahrady a parkování se nemění.

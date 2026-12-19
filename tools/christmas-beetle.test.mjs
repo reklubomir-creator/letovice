@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {cityData,squareParkingId,squareParkingAngle,squareBaySkew,squareParkingRoadId,distancePath} from '../src/geo.js'
 import {parkedVehicles} from '../src/vehicle-life.js'
-import {beetleFrame,bearDaylight} from '../src/christmas-beetle.js'
+import {beetleFrame} from '../src/christmas-beetle.js'
 import {roadPlanner} from '../src/police-fleet.js'
 import {bodyClass} from '../src/vehicle-style.js'
 test('square parking produces a cleared bay for the New Beetle',()=>{
@@ -19,10 +19,7 @@ test('square parking produces a cleared bay for the New Beetle',()=>{
  assert.ok(road.pts[0][0]<road.pts.at(-1)[0],'towards Svitava')
  assert.equal(bodyClass(1,'newbeetle'),'newbeetle')
 })
-test('bear only appears during daylight; beetle stays parked overnight',()=>{
- assert.equal(bearDaylight(12,0),true)
- assert.equal(bearDaylight(18,.55),false)
- assert.equal(bearDaylight(2,1),false)
+test('beetle stays parked overnight',()=>{
  const bay={path:{len:10},at:5}
  assert.equal(beetleFrame({bay,outings:[]},Date.parse('2026-12-16T01:00:00+01:00')).moving,false)
 })

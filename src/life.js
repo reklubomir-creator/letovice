@@ -10,8 +10,8 @@ import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabP
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
-import {bearStep,drawBear} from './ice-bear.js'
-import {beetleLayout,beetleFrame,bearDaylight} from './christmas-beetle.js'
+import {krajStep,drawKrajanek,krajDaylight} from './ice-krajanek.js'
+import {beetleLayout,beetleFrame} from './christmas-beetle.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
 import {ducks} from './ducks.js'
@@ -871,11 +871,11 @@ export function animate(M){
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
-  if(bearDaylight(activity.hour,M.t)&&inside([-171,-24],walkBounds)){
-   const bear=bearStep(config.motion?time:0),[u,v]=M.screen(...bear.p)
-   if(free(bear.p,bear.r)&&roomFor(bear.p,bear.r,occupied)&&clearance.safe(bear.p,bear.r)){
-    occupied.push(bear)
-    queue(bear.p,()=>{c.save();M.clipStatic?.(M.depthY(...bear.p),u-4*s,v-5*s,u+4*s,v+2*s);drawBear(M,bear);c.restore()})
+  if(krajDaylight(activity.hour,M.t)&&inside([-171,-24],walkBounds)){
+   const mascot=krajStep(config.motion?time:0),[u,v]=M.screen(...mascot.p)
+   if(free(mascot.p,mascot.r)&&roomFor(mascot.p,mascot.r,occupied)&&clearance.safe(mascot.p,mascot.r)){
+    occupied.push(mascot)
+    queue(mascot.p,()=>{c.save();M.clipStatic?.(M.depthY(...mascot.p),u-4*s,v-5*s,u+4*s,v+2*s);drawKrajanek(M,mascot);c.restore()})
    }
   }
   // At most one new trip per displayed frame: graph construction and route

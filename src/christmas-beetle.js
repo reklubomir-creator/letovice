@@ -1,7 +1,6 @@
 import {activityTime,stableRoll} from './day-rhythm.js'
 import {squareParkingId,clamp} from './geo.js'
 import {roadPlanner} from './police-fleet.js'
-export const bearDaylight=(hour,darkness)=>hour>=8&&hour<20&&darkness<.5
 // One simulated car, not real GPS data.
 export function beetleLayout(data,parking,reserved=new Set()){
  const bay=parking.filter(p=>p.lot===squareParkingId&&!reserved.has(p)).sort((a,b)=>Math.abs(a.x+149)-Math.abs(b.x+149))[0]

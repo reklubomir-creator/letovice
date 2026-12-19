@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.64
+# Checkpoint 19.12.2026 – 1.9.14.65
+
+- U Zmrzliny Letovice 201/33 je místo ledního medvěda Krajánek dle fotografie uživatele. Pohyb pouze za světla po původní bezpečné ploše, bez změny průčelí, stání a školního sousoší.
 
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 
