@@ -1,3 +1,7 @@
+# 1.9.14.87
+
+- Blok od ZUŠ k viaduktu podle leteckého snímku: vyšší červená školní střecha do L, nízké světlé křídlo k Tyršově, plechová střecha s fotovoltaikou v zázemí, členění zahrad a odstín cest u Havlovy busty. Průčelí k náměstí a doprava se nemění.
+
 # 1.9.14.86
 
 - Pohyblivý betlém v Rybníkách v místě označeném na mapě: stylizovaný model s animací a vyhledatelnou kartou, oddělený od betléma na náměstí.

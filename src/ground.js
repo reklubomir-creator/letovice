@@ -1,3 +1,4 @@
+import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
 import {westOfRailTrees} from './west-of-rail.js'
 import {tyrsovaTrees} from './tyrsova-trees.js'
 import {paintAfkApron} from './afk-front.js'
@@ -171,6 +172,7 @@ export function ground(a,data,trees){
  prazskaWash(a,data)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
+ const brick=mix('#b3856e',P.snow,.57+.12*a.t)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
@@ -398,7 +400,7 @@ export function ground(a,data,trees){
     }
     if(pass===0){c.strokeStyle=P.edge;c.lineWidth=.22*s;c.stroke()}
     else{
-     c.fillStyle=k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+     c.fillStyle=havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
      c.fill('evenodd')
      if(major&&s>1){c.save();c.clip('evenodd');stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s]);c.restore()}
     }
@@ -431,10 +433,10 @@ export function ground(a,data,trees){
    stroke(path,P.stone,W)
    if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
-   stroke(path,l.bridge?P.wall:k==='track'?P.pave:P.snow,W)
+   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:P.snow,W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
   }else{
-   stroke(path,k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
+   stroke(path,havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
    if(major&&s>1)stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])
    if(major&&s>2){for(let side of [-.32,.32]){
     const p=l.pts.map((_,i)=>at(l,l.d[i],side*l.w))
@@ -465,7 +467,7 @@ export function ground(a,data,trees){
   }
  }
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id))
- const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
@@ -783,7 +785,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const hasReviewedTree=(x,y)=>reviewedTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)

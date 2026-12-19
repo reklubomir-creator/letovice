@@ -1,3 +1,4 @@
+import {viaductYardSurfaces} from './viaduct-block.js'
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
 import {schoolParking} from './school-parking.js'
 import {westParking,karlovParking,iceHouseId,iceYardAnnexId,iceYardSurfaces,iceHousePlan,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
@@ -293,7 +294,7 @@ export function cityData(city,sq){
   if(z.id===northSquareParking.id){z.rings=[northSquareParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=northSquareParking.bays}
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }
- for(const {id,k,ring} of iceYardSurfaces)zones.push({id,k,rings:[ring],b:bounds(ring)})
+ for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring)})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
