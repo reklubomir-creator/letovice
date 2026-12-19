@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.102
+# Checkpoint 19.12.2026 – 1.9.14.103
 
+- Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Navázat na střední úsek až k předprostoru železniční stanice, před úpravou ověřit vchody, chodníky a režim stání.
 - Železniční most u Stvolové: ověřen betonový otvor a světlé zábradlí, bez doložené cesty či vodoteče pod ním. [Inventář](RAIL-INVENTORY.md).
 - Animace složení a rozložení dotykového displeje zachovává polohu, zoom i natočení; [ověření](FOLD-VIEWPORT.md).
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
@@ -47,4 +48,3 @@
 - U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza.
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
-- Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.

@@ -1,3 +1,4 @@
+import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset} from './nadrazni-front.js'
 import {viaductYardSurfaces} from './viaduct-block.js'
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
 import {schoolParking} from './school-parking.js'
@@ -112,7 +113,7 @@ export function along({pts,d,len},at){
 export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,residential:5.2,unclassified:4.7,living_street:4.4,service:3.3,cycleway:2.5,track:2.7,footway:1.75,steps:1.9,path:1.25,bridleway:1.7,pedestrian:4,platform:3.3,rail:3,river:9.5,stream:1.65,canal:3,weir:1.8,dam:6,wall:.65}
 // Local corrections to the historical OSM snapshot (December 2026).
 export const removedBytexIds=[113988768,113990187,113989522,113989552]
-export const nadrazniParkingId=-20408
+export const nadrazniParkingId=nadrazniFront.parking
 export const stationRiversideShed=113990104
 // Model metres from the June 2026 panorama and ČÚZK ortho; the covered
 // passage is the real gap between two buildings, not through either one.
@@ -305,8 +306,8 @@ export function cityData(city,sq){
   const rings=r.map(coords);zones.push({id:bytexGroundId,k:'cleared',rings,b:bounds(rings[0])})
  }
  // Small parking lot between no. 8 and the next building to the south; set back from the road.
- const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
- zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
+ const parking=nadrazniLot.ring
+ zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking),unmarked:true,reviewedBays:nadrazniLot.bays})
  zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),reviewedBays:squareParkingBays})
  for(const lot of [...schoolParking,tyrsovaParking])zones.push({id:lot.id,k:'parking',rings:[lot.ring],b:bounds(lot.ring),reviewedBays:lot.bays})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
@@ -332,7 +333,7 @@ export function cityData(city,sq){
   // Nádražní 167/6: trim the erroneous street-side footprint to the
   // eastern side of the road, with a larger sidewalk clearance.
   if(id===113988580){
-   const side=([x,y])=>x+172.9+(29.3/137.7)*(y+213.2)-9.0
+   const side=sixStreetOffset
    rings=rings.map(ring=>ring.flatMap((p,i)=>{
     const q=ring[(i+1)%ring.length],a=side(p),b=side(q),out=[]
     if(a>=0)out.push(p)
@@ -343,6 +344,18 @@ export function cityData(city,sq){
   }
   const b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   return {id,k,l,rings,roof,b,x,y}
+ }).flatMap(b=>{
+  const volumes=nadrazniVolumes(b.id,b.rings[0])
+  if(!volumes)return [b]
+  return volumes.map(([id,ring])=>{
+   const bb=bounds(ring),x=(bb[0]+bb[2])/2,y=(bb[1]+bb[3])/2
+   const score=ring.map((p,j)=>{
+    const q=ring[(j+1)%ring.length]
+    return (p[0]+q[0])/2+10*Math.abs(p[0]-q[0])/Math.max(1,Math.abs(p[1]-q[1]))
+   })
+   const streetFace=score.indexOf(Math.min(...score))
+   return {...b,id,x,y,b:bb,rings:[ring],roof:[],streetFace}
+  })
  })
  const ice=city.buildings.find(([id])=>id===iceHouseId)
  if(ice){
@@ -466,7 +479,7 @@ export function cityData(city,sq){
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
- for(const {id,w,pts} of [...stationFootways,square1065Walk,townRowWalk,northSquareWalk,...tyrsovaWalks])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
+ for(const {id,w,pts} of [...stationFootways,nadrazniSidewalk,square1065Walk,townRowWalk,northSquareWalk,...tyrsovaWalks])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
  // The road bridge has joined sidewalks on both sides. The OSM north
  // edge and the separate southern cycle bridge remain independent routes.
  const {id:bridgeWalkId,w:bridgeWalkW,pts:bridgeWalkPts}=squareSouthBridgeWalk

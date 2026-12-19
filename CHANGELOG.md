@@ -1,3 +1,7 @@
+# 1.9.14.103
+
+- Nádražní 6 a 8: nízké růžové průčelí, vyšší výrobní křídlo, štěrkové parkoviště bez falešných čar, doložená část plotu a východního chodníku. Vozovka a obsluha nádraží beze změny.
+
 # 1.9.14.102
 
 - U železničního mostu na okraji Stvolové je podle dubnového panoramatu doplněna betonová hrana a světlé zábradlí ze strany silnice. Koleje, výšky a trasy beze změny.

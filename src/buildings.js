@@ -1,3 +1,4 @@
+import {nadrazniFront,nadrazniStyles,paintNadrazniFront} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniFront,pruchodniParts,paintPruchodniSolar} from './pruchodni-front.js'
 import {elektroStyles,paintElektro,paintElektroBox} from './photo-holiday-lights.js'
 import {drawFlorian} from './fire-station.js'
@@ -60,6 +61,7 @@ export const special=new Map([
  ...castleCourtSpecs,
  [pruchodni.id,['#e4e0d8','#797b7c',pruchodni.levels,pruchodni.eave,'apartments']],
  ...elektroStyles,
+ ...nadrazniStyles,
  ...viaductLowVolumes,
  ...Array.from(ceskaFronts,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,'ceska-front']]),
  ...tyrsovaFacades,
@@ -324,6 +326,7 @@ function facade(a,b,f){
  if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar'].includes(kind)){c.restore();return}
  if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if((kind==='nadrazni-six'||kind==='nadrazni-eight')&&paintNadrazniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='elektro'){paintElektro(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return}
  if(kind==='valea'){paintValeaWall(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
  if(kind==='mrazek-works'&&paintMrazekFront(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))){c.restore();return}
@@ -1413,7 +1416,7 @@ export function buildings(a,city){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
   if(isSurveyedShelterBuilding(id))continue
-  let base=id===113988580?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
+  let base=(id===113988580||id===nadrazniFront.low)?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
   if(!visible(X,Y,(size+Math.max(42,b.osm?.wall||0))*s))continue
 
   if(id===1193193125||id===640382215){

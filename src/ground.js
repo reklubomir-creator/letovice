@@ -1,3 +1,4 @@
+import {paintNadrazniFence} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniParking} from './pruchodni-front.js'
 import {paintPhotoMotif,photoSquareStar} from './photo-holiday-lights.js'
 import {fireGardenTrees} from './fire-station.js'
@@ -192,10 +193,6 @@ export function ground(a,data,trees){
   c.fillStyle=col;c.fill('evenodd')
   if(wet||court&&z.id!==47198367||k==='parking'||k==='farmland'){
    c.lineWidth=wet?Math.max(s*.83,1):Math.max(s*.22,.6);c.strokeStyle=wet?P.ice:court?P.bright:P.shade+'60';c.stroke()
-  }
-  if(z.id===-20408&&s>.65){
-   const ring=z.rings[0],A=ring[0],B=ring[1],D=ring[3],p=(u,v)=>point(A[0]+u*(B[0]-A[0])+v*(D[0]-A[0]),A[1]+u*(B[1]-A[1])+v*(D[1]-A[1]))
-   for(let j=1;j<=4;j++)line([p(.51,j/5),p(.96,j/5)],mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
   }
   if(wet){
    c.save();c.clip('evenodd')
@@ -709,6 +706,7 @@ export function ground(a,data,trees){
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   drawStreetGarlands(a,details.garlands||[])
+  paintNadrazniFence(a)
   for(const {p,h,attachment,source,id,side,towardRoad} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
