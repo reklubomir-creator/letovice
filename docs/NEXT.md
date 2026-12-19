@@ -1,7 +1,9 @@
 # Checkpoint 19.12.2026 – 1.9.14.107
 
+- Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
-- Noční revize, U Královce: [dvě plochy hřiště, prolézačka, stůl a jehličnan](PLAYGROUNDS.md). Přejímka čeká. Další krok: jižní chodník křižovatky Halasova / U Královce, pak Halasova od křižovatky k Podlesí; do mostu znovu nezasahovat bez nové evidence.
+- Noční revize, U Královce: [dvě plochy hřiště, prolézačka, stůl a jehličnan](PLAYGROUNDS.md). Přejímka čeká. Další krok: jižní chodník křižovatky Halasova / U Královce, pak Halasova západně od společné křižovatky s Podlesím (49.5425705, 16.5697509), potom Podlesí; do mostu znovu nezasahovat bez nové evidence.
+- Podklad k další etapě: [Halasova, panorama z července 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=ynhzckVAuDP-pAFicKueKA&heading=250) a [ČÚZK, západní Halasova](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56573,49.54205,16.57058,49.54331&bboxSR=4326&imageSR=4326&size=1000,402&format=jpg&f=image). Na jihu u křižovatky dlažba, na severu krátká travnatá hrana, ne potvrzený chodník do U Královce; zakreslit až po kontrole návazností.
 - U č. 8 východ bez plotu, dvě rovnoběžná ramena navázaná do zdi; chodník od Karlova až za č. 8 a doplněná dvorní křídla. [Podklady a omezení](NADRAZNI.md).
 - Karlov Gym nezasahuje do Nádražní. U č. 8 má parkoviště obvodový plot a otevřený vjezd, přední vstup odstraněn. [Podklady](NADRAZNI.md).
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
@@ -46,5 +48,3 @@
 - Radnice 210/19: ČR vlevo z pohledu z náměstí, EU vpravo, obě vlají pouze při zapnutých animacích. Městský znak ve štítu a velký státní znak v nadsvětlíku nad dveřmi.
 - Dům 212/17: opravená výloha a nápis České spořitelny u samostatného vstupu. Služebna Policie ČR zůstává vedle ní.
 - Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Trojúhelníkové parkoviště na protějším břehu ověřeno v 1.9.14.48.
-- Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.
-- Na širokém, skoro čtvercovém displeji se úvodní náměstí rámuje mezi ovládacími prvky, s oběma řadami domů a řekou. Při rozložení se upraví jen úvodní pohled, ne ručně zvolený záběr ani sdílený odkaz.
