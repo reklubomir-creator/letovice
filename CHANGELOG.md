@@ -1,3 +1,9 @@
+# 1.9.13
+
+- Adventní správa po přihlášení, vyhledání adresy a nahrání fotografií. Uložený návrh zůstává soukromý; zveřejnění a stažení z mapy jsou samostatné kroky.
+- Stávající okénka, archiv ZIP i odemykání zůstávají. Při výpadku správní služby zůstane statický kalendář dostupný.
+- Ověření: Cloudflare Worker f723d13d, lokální testy 300/300, GitHub Pages Actions #471 (`d3a892d`).
+
 # 1.9.12.9
 
 - Most přes Křetínku – koleje a vlaky drží výšku mostovky podle terénu na březích. Výška je modelová.

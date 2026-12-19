@@ -38,3 +38,6 @@
 | tools/import-advent.py | Kontrola ZIPu, rozlišení adres stejně jako mapa, optimalizace fotografií a místní zápis src/advent-windows.js |
 
 Index vychází z dříve čtených souborů a importů traffic.js, není úplný audit. Konkrétní implementaci a aktuální symboly ověř cíleně. Při změně doplň umístění vykreslování vozidel, chodců a datových importů.
+
+
+Advent 1.9.13: `src/advent-online.js` slučuje výhradně zveřejněná okénka se statickými. `advent-admin/worker.mjs` hlídá přihlášení a `advent-admin/admin-store.mjs` odděluje návrhy a zveřejněné verze v D1.
