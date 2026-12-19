@@ -11,6 +11,12 @@
 
 `src/topology.js` generuje lampy podél silnic po cca 27 m a zkouší střídavě několik odstupů; ze základních dat revize 1.9.14.2 vyšlo **5 017 modelových lamp v celém výřezu mapy**, nikoli v hranici města. Nejde o inventář. `src/ground.js` používá obecný model a světelný efekt. Původní OSM props a generovaný seznam jsou různé vrstvy; při importu se musí deduplikovat. `lit=yes` nesmí být strojově vydáváno za zaměřenou lampu.
 
-## Rozhodnutí a další krok
+## Původní rozhodnutí před schválením odhadu
 
 Nevkládat souřadnice podle mapy zatřídění ani nenahrazovat celou síť jedním bodem. Lampy teď bez nových podkladů neměnit. Nejlepší zdroj je bodový export z pasportu města / správce: pouze stožáry nebo jednotlivá světelná místa, bez kabeláže a rozvaděčů, ideálně GeoJSON/SHP/CSV se souřadnicovým systémem, identifikátorem, datem zaměření a případně výškou či orientací. Ověřit podmínky veřejného použití a místní části. Do importu převzít jen doložené body; při částečném pokrytí ověřit po ulicích, kde lze generované lampy nahradit, a hlídat ručně schválené objekty a vánoční dekorace. Město dosud kontaktováno nebylo.
+
+## Změna po schválení odhadu
+
+Uživatel 19. 12. schválil stylizované rozmístění místo čekání na geodetické body. V 1.9.14.3 se barevné tahy z přílohy 5 přiřadily k osám ulic z OSM. Registrace kontrolována na průběhu Pražské a nezávisle na navazujících ulicích; většina použitých tahů leží v převodu do 10 m od osy. Konce úseků, křižovatky a některé úseky jsou proto přibližné; nejednoznačný tah západně od V Zahradách nebyl použit. Kód ukládá jen rozsahy po stávajících osách, nikoli odhadnuté polohy jako geodetické body. Třiceti- až čtyřicetimetrové rozestupy a výšky jsou stylizace. Polohy prochází kontrolou odstupu od silnice, kolejí, cest, budov a přejezdů. Úseky s lit=no se nepřisvětlují. Ostatní ulice bez potvrzení nedostávají automatické lampy; jejich neosvětlený vzhled v mapě nedokazuje skutečný stav. Ověřený bod OSM a stávající vánoční kotvy na náměstí se zachovaly.
+
+Na základním výřezu se vykreslí 175 modelových lamp na doložených úsecích, jeden bod OSM a 12 dosavadních kotvicích lamp vánočního osvětlení; ruční dekorace zůstávají. Počet je počet modelovaných prvků, nikoli inventář města.

@@ -585,7 +585,7 @@ export function ground(a,data,trees){
  if(s>1)for(const [k,x,y,t,stand]of data.props){
   let [u,v]=point(x,y)
   if(!visible(u,v,10*s))continue
-  if(k==='crossing')continue
+  if(k==='crossing'||k==='street_lamp')continue // Mapped lamps are resolved and drawn once with street furniture.
   if(['waste_basket','fire_hydrant','bicycle_parking'].includes(k)){
    const h=k==='waste_basket'?1:.85
    const dx=Math.cos(t||0),dy=Math.sin(t||0)
@@ -653,11 +653,13 @@ export function ground(a,data,trees){
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   drawStreetGarlands(a,details.garlands||[])
-  for(const {p,h,attachment} of details.lamps||[]){
+  for(const {p,h,attachment,source} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
-   glow(x,y,6*s,'#ffb040',.2+.22*a.t);add(y,()=>lamp(a,x,y,H))
+   if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
+   else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
+   add(y,()=>lamp(a,x,y,H))
    spriteMask(a,x,y,H,(b,X,Y)=>lamp(b,X,Y,H))
 
   }

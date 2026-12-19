@@ -1,4 +1,5 @@
 import {streetGarlands} from './street-garlands.js'
+import {documentedLighting,squareLightAnchors} from './public-lighting.js'
 import {splitSurveyedWater} from './water-cover.js'
 import {clamp,bounds,along,pointIn,geo,cityData,distancePath} from './geo.js'
 import {terminalShelters} from './square-stops.js'
@@ -375,7 +376,7 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
    place(branch,north,[16.5852342,49.5146608],[16.5851806,49.5146650],true)
   }
  }
- return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,propHeadings,...streetFurniture(lines,crossings,buildings,zones)}
+ return {roadJoins:joins(roads,1.2,true),waterJoins:joins(water,2),crossings,zebras,propHeadings,...streetFurniture(lines,crossings,buildings,zones,props)}
 }
 
 const crossingSpread=z=>Math.max(0,...z.points.map(q=>Math.abs((q[0]-z.x)*Math.cos(z.angle)+(q[1]-z.y)*Math.sin(z.angle))))
@@ -433,7 +434,7 @@ export function furnitureClearance(lines,crossings,buildings=[],zones=[],lamps=[
   tree:(p,r=1.5)=>clearOfLines(p,motor,r+.65)&&clearOfLines(p,rail,r+1.25)&&clearOfLines(p,water,.4)&&solids(p,r+.45)&&clearOfLines(p,walks,.95)&&!nearGate(p,r+2)&&clearOfLines(p,lampIndex,r+1)
  }
 }
-function streetFurniture(lines,crossings,buildings,zones){
+function streetFurniture(lines,crossings,buildings,zones,props){
  const motor=lines.filter(l=>motorKinds.has(l.k))
  const clearance=furnitureClearance(lines,crossings,buildings,zones)
  const lamps=[],used=new Map(),cell=10
@@ -442,18 +443,33 @@ function streetFurniture(lines,crossings,buildings,zones){
   for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)if((used.get(i+','+j)||[]).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<10))return false
   const k=x+','+y;if(!used.has(k))used.set(k,[]);used.get(k).push(p);return true
  }
+ // The square's existing decorative lanterns and garland attachments stay fixed.
+ for(const [id,x,y,h] of squareLightAnchors){
+  const p=[x,y]
+  if(clearance.lamp(p)&&reserve(p))lamps.push({p,h,id,name:'Masarykovo náměstí',source:'decoration'})
+ }
+ // Keep real mapped positions when clear; do not snap the pole into another place.
+ for(const [k,x,y] of props){
+  const p=[x,y]
+  if(k==='street_lamp'&&clearance.lamp(p)&&reserve(p))lamps.push({p,h:4.7,source:'osm'})
+ }
  for(const l of motor.slice().sort((a,b)=>b.w-a.w||a.id-b.id)){
-  if(l.bridge||l.id===roadId||l.pavement||l.w<4.4||!l.d||l.len<14)continue
-  let n=Math.max(1,Math.round(l.len/27))
-  for(let i=0;i<n;i++){
-   const [x,y,dx,dy]=along(l,(i+.5)*l.len/n)
-   if(Math.hypot(x+215,y+56)<23)continue
-   let placed=false
-   for(const offset of [2.05,2.65,3.25])for(const side of [1,-1]){
-    if(placed)break
-    const p=[x-dy*side*(l.w/2+offset),y+dx*side*(l.w/2+offset)]
-    if(!clearance.lamp(p)||!reserve(p))continue
-    lamps.push({p,h:l.w>6?5.25:4.15,id:l.id,name:l.name});placed=true
+  const spans=documentedLighting.get(l.id)
+  if(!spans||l.bridge||l.id===roadId||l.pavement||l.level?.lit==='no'||!l.d)continue
+  for(const [a,b] of spans){
+   const start=clamp(a,0,l.len),end=clamp(b,0,l.len),length=end-start
+   if(length<13)continue
+   const spacing=l.w>=7?31:37,n=Math.max(1,Math.round(length/spacing))
+   for(let i=0;i<n;i++){
+    const dist=start+(i+.5)*length/n,[x,y,dx,dy]=along(l,dist)
+    let placed=false
+    const preferred=l.id%2===0?1:-1
+    for(const offset of [2.05,2.65,3.25])for(const side of [preferred,-preferred]){
+     if(placed)break
+     const p=[x-dy*side*(l.w/2+offset),y+dx*side*(l.w/2+offset)]
+     if(!clearance.lamp(p)||!reserve(p))continue
+     lamps.push({p,h:l.w>=7?5.8:4.6,id:l.id,name:l.name,source:'estimated',dist});placed=true
+    }
    }
   }
  }

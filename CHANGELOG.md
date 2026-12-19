@@ -1,3 +1,7 @@
+# 1.9.14.3
+
+- Veřejné osvětlení už nevzniká automaticky podél každé silnice. Modelové lampy jsou na úsecích doložených městskou mapou; skutečné body OSM a vánoční kotvy mají přednost.
+
 # 1.9.14.2
 
 - Dva úseky potoků pod tratí se podle ZABAGED nekreslí na povrchu. Otevřené části a koleje zůstávají beze změny.

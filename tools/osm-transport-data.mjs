@@ -7,7 +7,7 @@ export function compactTransport(objects){
   const t=w.tags||{}
   if(!w.nodes?.length||!w.nodes.every(n=>Array.isArray(nodes[n]?.coord)))continue
   if(t.railway||t.highway||t.waterway){
-   const attrs=pick(t,['bridge','layer','tunnel','covered','waterway','railing'])
+   const attrs=pick(t,['bridge','layer','tunnel','covered','waterway','railing','lit'])
    if(Object.keys(attrs).length)levels[id]=attrs
   }
   if(roadKinds.has(t.highway)){
