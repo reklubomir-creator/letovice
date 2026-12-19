@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.22
+# Checkpoint 19.12.2026 – 1.9.14.23
+
+- Holá adresa mapy vrací pohled na náměstí; sdílené odkazy nadále vedou na své místo.
 
 - Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
 

@@ -1,3 +1,7 @@
+# 1.9.14.23
+
+- Po otevření holé adresy, odstranění pozice z odkazu nebo návratu k holé adrese v obnovené kartě se mapa vrací na Masarykovo náměstí. Sdílené odkazy zachovávají cíl.
+
 # 1.9.14.22
 
 - Opravené vykreslení obou polovin střechy betlému při otáčení kamery na náměstí.

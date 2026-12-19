@@ -754,7 +754,13 @@ function bind(M){
  }
  function restore(){
   const h=new URLSearchParams(location.hash.slice(1)),p=(h.get('map')||'').split(',').map(Number)
-  if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651)return
+  if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651){
+   // A bare address is Home, even within the same tab after a shared link.
+   stopFollow();done();close();M.turn(0)
+   const home=byId.namesti
+   M.fly(home.x,home.y,M.homeZoom(),home.up||0,false)
+   return
+  }
   const [x,y]=geo([p[1],p[0]])
   if(h.has('era'))config.future=h.get('era')==='future'
   const project=config.future&&Object.hasOwn(futureById,h.get('projekt'))?futureById[h.get('projekt')]:null
@@ -769,6 +775,7 @@ function bind(M){
   }else M.fly(x,y,p[2],0,false)
  }
  addEventListener('hashchange',restore)
+ addEventListener('pageshow',e=>{if(e.persisted&&!location.hash)restore()})
  restore()
  function search(){
   close();finder.classList.add('open');results.hidden=false;query.setAttribute('aria-expanded','true')

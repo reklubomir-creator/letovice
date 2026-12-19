@@ -41,6 +41,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.23 | holá adresa otevírá náměstí i po sdíleném odkazu | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.22 | mizející polovina střechy betlému dle mobilního snímku | 9ef3852 | 333/333, 360 úhlů, 5 pohledů v Chromium a HTTPS Pages #496 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.21 | první další fasáda od kebabu: Masarykovo náměstí 679/8 | 2f072f6 | 332/332, 4 vizuální pohledy, kontrola průchodu, vozidel, značek a HTTPS Pages #495 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.20 | oprava hloubky chodců před fasádou dle mobilního snímku | a0c2e82 | 330/330, 3 mobilní pohledy před/po a HTTPS Pages #494 ověřeny | ruční přejímka čeká
