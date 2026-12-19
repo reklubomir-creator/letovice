@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.11
+# Checkpoint 19.12.2026 – 1.9.14.12
+
+- Náměstí, první dům: přízemní nároží Masarykovo náměstí 150/12. Pod společnou střechou lososová výloha a krémová část. Sousední pekárna a schválené fasády beze změny.
 
 - Autobusové zastávky: první ověřená skupina označníků a přístřešků podle panoramat. Jízdní řády a trasy beze změny. [Zdroje a pokrytí](BUS-STOP-DESIGN.md).
 

@@ -33,6 +33,9 @@
 ## Autobusové zastávky – požadavek 19.12.2026
 - Ověřit podobu označníků a přístřešků, neměnit trasy a jízdní řády. První doložená sada u ZUŠ, Albína Krejčího, u školy a u hřiště. Další místa jen s použitelným podkladem. [Zdroje a pokrytí](docs/BUS-STOP-DESIGN.md).
 
+## Fasády náměstí – průběžný požadavek 19.12.2026
+- Po zastávkách pokračovat na Masarykově náměstí postupně po jednotlivých domech. Začíná se zatím obecně modelovaným rohovým domem 150/12; zachovat půdorys i schválené sousedy. [Zdroje a stav](docs/SQUARE-FACADES.md).
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.11 | označníky náměstí u ZUŠ, Albína Krejčího, u školy a u hřiště; skutečné přístřešky místo obecných budek | 87cf919 | 316/316, build, 6 vizuálních scén a HTTPS Pages #485 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.10 | busta Václava Havla, kamenné pásy a zimní parčík; zátěžová kontrola kamery dle rozpisu | e097b0a | 314/314, build, 6 vizuálních scén a HTTPS Pages #484 ověřeny | ruční přejímka čeká

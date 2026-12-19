@@ -1,4 +1,5 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
+import {square150,drawSquare150Facade,drawSquare150Chimney} from './square-150.js'
 import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
 import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {drawSchoolObjects} from './school-grounds.js'
@@ -23,6 +24,7 @@ const shops={
  113990326:[5,'DELIKAS','#a83c58','#ffacb4']
 }
 export const special=new Map([
+ [square150.id,['#e1d3bb','#514f52',square150.levels,square150.eave,'square-150']],
  [113989799,['#e7c2bd','#87544d',3,10.8,'post-office']],
  [113989493,['#ead8be','#865443',3,12.4,'mas7']],
  [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
@@ -326,6 +328,9 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='square-150'){
+  drawSquare150Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
+ }
  if(kind==='arts'||kind==='arts-annex'){
   const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
   const frame=tone('#742f30'),glass=tone('#43545b'),cream=tone('#f4ead5'),stone=tone('#a69b8a')
@@ -1123,7 +1128,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='square-150'?.48:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1237,7 +1242,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1246,7 +1251,7 @@ function drawRoof(a,b){
    }
    })
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1450,6 +1455,7 @@ export function buildings(a,city){
     if(kind==='mas11'&&s>=1.15&&[0,1,10].includes(f.j))wineArcade(a,b,f)
    })
    drawRoof(a,b)
+   if(kind==='square-150')drawSquare150Chimney(a,b)
    canopy?.()
    if(b.wing==='office')fireStationTower(a,b)
    if(kind==='mas7')cornerBalconies(a,b)

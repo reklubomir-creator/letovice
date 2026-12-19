@@ -1,3 +1,7 @@
+# 1.9.14.12
+
+- První vizuální korekce na Masarykově náměstí: dům 150/12, lososová výloha Kebab House, krémová část fasády, výlohy a šedá nízká střecha podle snímků.
+
 # 1.9.14.11
 
 - Světlejší úzké označníky u ZUŠ, fyzické přístřešky na Albína Krejčího a u školy a samotný označník u hřiště podle panoramat z roku 2026.
