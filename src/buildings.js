@@ -1,5 +1,5 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
-import {drawHavelBust} from './havel-bust.js'
+import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
 import {drawSchoolObjects} from './school-grounds.js'
 import {drawPublicPlayEquipment} from './playgrounds.js'
 import {drawDruzstevni2,druzstevni2} from './druzstevni-2.js'
@@ -1360,6 +1360,7 @@ export function buildings(a,city){
  })
  drawCeramicChimney(a)
  drawHavelBust(a)
+ drawHavelBenches(a)
  drawSchoolObjects(a)
  drawPublicPlayEquipment(a)
  function* parts(){

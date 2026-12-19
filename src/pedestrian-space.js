@@ -1,5 +1,5 @@
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
-import {havelBust,havelParkTree,isReplacedHavelParkTree} from './havel-bust.js'
+import {havelBust,havelParkTree,havelParkBenches,isReplacedHavelParkTree} from './havel-bust.js'
 // Shared with the static renderer; all dimensions and positions are local metres.
 export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
@@ -46,6 +46,7 @@ export function pedestrianClearance(data){
  for(const p of data.trees||[])if(ordinary(p))circle(p,1.05,8,3,'tree')
  circle(bartovaChestnut.p,1.1,bartovaChestnut.height,5.4,'tree')
  circle(havelBust.position,havelBust.radius,havelBust.height,havelBust.radius,'statue')
+ for(const b of havelParkBenches)polygon([b.ring])
  circle(havelParkTree.position,havelParkTree.trunkRadius,havelParkTree.height,havelParkTree.height*.38,'tree')
  for(const l of data.lines||[])if(l.id===bartovaStairsId)for(const side of [-.94,.94])for(let i=0;i<=Math.ceil(l.len/.45);i++){
   const [x,y,dx,dy]=along(l,l.len*i/Math.ceil(l.len/.45))

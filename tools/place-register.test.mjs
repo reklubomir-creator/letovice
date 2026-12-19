@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {register} from '../src/place-register.js'
 import {prepareOsmPlaces,safeWebsite} from '../src/osm-places.js'
 import {camera,cityData,pointIn,wgs} from '../src/geo.js'
-import {havelBust,havelParkTree} from '../src/havel-bust.js'
+import {havelBust,havelParkTree,havelParkBenches,havelQuoteSlabs} from '../src/havel-bust.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {makeSearch,places} from '../src/places.js'
 const empty={buildings:[]}
@@ -45,6 +45,12 @@ test('Havel bust is searchable, clickable and clear of buildings and traffic',()
   const cam=camera(()=>329,q)
   assert.ok(Math.abs(cam.proj(...tree)[0]-cam.proj(...p)[0])>havelParkTree.height*.38,
    'Crown clears the bust at the four map bearings')
+ }
+ assert.equal(havelQuoteSlabs.length,5)
+ assert.ok(havelQuoteSlabs.every((q,i,a)=>!i||q[1]-q[3]/2>a[i-1][1]+a[i-1][3]/2))
+ for(const b of havelParkBenches){
+  assert.ok(pointIn(b.position,park.rings[0]))
+  assert.ok(!clearance.inRoad(b.position)&&!clearance.safe(b.position),'benches block walkers in the park, never in the road')
  }
  const index=makeSearch(data,read('search'))
  const place=index.lookup(id,...p,12)

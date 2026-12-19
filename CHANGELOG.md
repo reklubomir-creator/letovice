@@ -1,3 +1,7 @@
+# 1.9.14.10
+
+- Věrnější busta Václava Havla a zimní okolí mezi knihovnou a ZUŠ: bronz, červené srdce, hladký hranatý podstavec, kamenné pásy a kládové lavičky.
+
 # 1.9.14.9
 
 - Karty 16 dohledaných dětských hřišť a herních koutků, 13 rozpoznaných půdorysů se sněhem. Sezónní či návštěvnické areály a neověřené polohy jsou odlišené od běžných hřišť.

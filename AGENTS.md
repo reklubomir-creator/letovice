@@ -27,6 +27,9 @@
 ## Dětská hřiště – požadavek 19.12.2026
 - Dohledat dětská hřiště v Letovicích včetně místních částí a aktualizovat mapu. Přednost mají doložená hřiště, charakter a zimní vzhled. Míčová sportoviště bez herních prvků nepřeznačovat, neověřené body a přístup označit. Viz [inventář](docs/PLAYGROUNDS.md).
 
+## Busta Václava Havla – vizuální korekce 19.12.2026
+- Upravit bustu a okolí podle [fotografií z roku 2026](https://www.stredni-skola.cz/cs/90-vyroci-narozeni-vaclava-havla), [katalogu ÚSD AV ČR](https://www.pametnimista.usd.cas.cz/letovice-busta-vaclava-havla/) a ortofota ČÚZK. Zachovat bod, směr k Tyršově, strom za bustou a zimní motiv. Přidat světlé pásy v trávě a červenohnědé kládové lavičky. Rozměry a polohy detailů jsou odhady.
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.9 | 16 dětských hřišť a herních koutků, 13 zasněžených ploch, karty se zdroji | afa4835 | 314/314, build, 8 vizuálních scén a mobilní karta, HTTPS Pages #483 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.8 | fasáda, východní vstup a nízká střecha Družstevní 904/2 | fd734ef | 312/312, build, 4 vizuální orientace a HTTPS Pages #482 ověřeny | ruční přejímka čeká

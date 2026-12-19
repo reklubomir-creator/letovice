@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.9
+# Checkpoint 19.12.2026 – 1.9.14.10
+
+- Busta Václava Havla a zimní parčík podle fotografií z roku 2026 a ortofota: zachovaný GPS bod, směr k Tyršově, pět kamenných pásů a kládové lavičky.
 
 - Dohledaná dětská hřiště v Letovicích a místních částech jsou vyhledatelná a mají zdroj v kartě. Nejasný přístup a zaměněné staré body jsou popsány v [inventáři](PLAYGROUNDS.md).
 
@@ -7,6 +9,8 @@
 - Školní zahrady, záhon i kurty používají sněhovou paletu mapy; zasněžené jsou také střechy herních domků. Polohy prvků se nemění.
 
 - Před veřejným sdílením jsme doplnili zahrady MŠ, sportovní areál ZŠ, ocelové Medvědy před ZŠ a zahradu u domova mládeže SŠ. [Doklady a omezení](SCHOOL-GROUNDS.md).
+
+- Z rozpisu: [kombinovaný zátěžový test kamery](CAMERA-STRESS.md) zaznamenal v místním Chromium prodlevy při rychlém střídání úkonů, ale žádný neúplně vykreslený podklad.
 
 - Otáčení: po ustálení úhlu rychlý náhled před ostrým vykreslením, bez změny kroku šipek či středu.
 
