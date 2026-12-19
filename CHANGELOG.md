@@ -1,3 +1,7 @@
+# 1.9.14.42
+
+- Domy 151/14–157/28 od kebabu ke Svitavě mají samostatná průčelí, doložené vstupy a v zimě řetězy jen nad hlavní fasádou. Šikmá parkovací řada nechává volné ostrůvky, průchod a přechod.
+
 # 1.9.14.41
 
 - Vlajky na radnici míří z držáků ven do náměstí. Při otáčení zůstávají prostorově ukotvené a zachovávají poměr 2:3.

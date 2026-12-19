@@ -1,3 +1,5 @@
+import {northSquareRow} from './north-square-row-layout.js'
+import {drawNorthSquareFront,paintNorthSquareRoofObjects} from './north-square-row-front.js'
 import {townRow} from './town-row-layout.js'
 import {drawTownRowFront,drawTownHallFlags} from './town-row-front.js'
 import {square1065,square1065Opening} from './square-1065-layout.js'
@@ -59,6 +61,7 @@ export const special=new Map([
  [113988674,['#f1dea9','#9c5035',2,7.4,'bread']],
  [113990326,['#edcfbd','#9c5035',2,7.4,'cake']],
  // id OSM, fasáda, krytina, počet viditelných podlaží, výška po římsu, druh výzdoby
+ ...Array.from(northSquareRow,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,'north-square-row']]),
  ...Array.from(townRow,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,m.style==='town'?'town':'town-row']]),
  [282549739,['#f6d69d','#c35130',3,13,'castle']],
  [282983784,['#ffe7ca','#bb5137',2,8,'arcade']],
@@ -286,6 +289,7 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(northSquareRow.has(b.id)&&drawNorthSquareFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(townRow.has(b.id)){
   if(drawTownRowFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  }
@@ -798,7 +802,7 @@ function facade(a,b,f){
  if(len>6&&s>=1.55){
   let x=L*.5
   if(hasSquareFrontGarland(b.id))drawSquareFrontGarland(a,b.id,f.j,L,h)
-  else if(!townRow.has(b.id)&&!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
+  else if(!townRow.has(b.id)&&!northSquareRow.has(b.id)&&!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    const {y,bend}=facadeGarlandPlacement(b.id,h,hw,s)
     for(let j=0;j<n;j++)garland(a,j*L/n,y,(j+1)*L/n,y,bend,Math.max(4,Math.floor(len/n*1.38)))
@@ -1020,7 +1024,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735)
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(kind!=='square-cross'&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1360,6 +1364,7 @@ export function buildings(a,city){
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallFlags(a,b):null
+  const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
@@ -1367,6 +1372,7 @@ export function buildings(a,city){
     facade(a,b,f)
    })
    drawRoof(a,b)
+   northRoof?.()
    crossDetails?.()
    wineDetails?.()
    if(kind==='square-150')drawSquare150Chimney(a,b)
