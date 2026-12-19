@@ -8,6 +8,11 @@ const showcase=new Map([
  [113988974,{side:12,spans:[[.04,.96]],height:.55,sag:.18}],
  [113989388,{side:8,spans:[[.04,.96]],height:.49,sag:.17}],
  [113989506,{side:2,spans:[[.04,.96]],height:.49,sag:.17}],
+ [113989072,{side:2,spans:[[.035,.965]],height:.48,sag:.11}],
+ [113988569,{side:2,spans:[[.035,.965]],height:.46,sag:.11}],
+ [113990012,{side:3,spans:[[.035,.956]],height:.43,sag:.11}],
+ [113989407,{side:1,spans:[[.15,.42],[.67,.965]],height:.45,sag:.12}],
+ [113989852,{side:7,spans:[[.048,.955]],height:.42,sag:.12}],
  [113989184,{side:10,spans:[[.135,.94]],height:.54,sag:.11}],
  [113989493,{side:4,spans:[[.04,.43],[.57,.96]],height:.52,sag:.16}]
 ])

@@ -1,3 +1,4 @@
+import {townRow} from './town-row-layout.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
 import {albert,albertFrontPoint,albertApproach} from './albert-layout.js'
 import {square216} from './square-216.js'
@@ -26,6 +27,7 @@ export function buildingEntrances(buildings,area,r){
    if(L<3||L>60)continue
    let fs=[]
    if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
+   else if(townRow.has(b.id)){const f=townRow.get(b.id);if(j===f.front)fs=f.doors}
    else if(b.id===square216.id){if(j===square216.main)fs=square216.doors}
    else if(squareCrossHouses.has(b.id))fs=squareCrossHouses.get(b.id).doors[j]||[]
    else if(b.id===square148.id){if(j===square148.south)fs=[square148.door]}

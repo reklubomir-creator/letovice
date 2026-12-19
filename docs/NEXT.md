@@ -1,6 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.37
+# Checkpoint 19.12.2026 – 1.9.14.38
 
-- Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím. Příště navázat sousedním domem 514/13 na jižní straně a zkontrolovat další řadu parkování západně od ní.
+- Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Příště kontrola trojúhelníkového parkoviště na protějším břehu a navazujících průchodů.
+- Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.
 - Na širokém, skoro čtvercovém displeji se úvodní náměstí rámuje mezi ovládacími prvky, s oběma řadami domů a řekou. Při rozložení se upraví jen úvodní pohled, ne ručně zvolený záběr ani sdílený odkaz.
 - Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování.
 - U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza.

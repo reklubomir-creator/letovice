@@ -1,3 +1,5 @@
+import {townRow} from './town-row-layout.js'
+import {drawTownRowFront} from './town-row-front.js'
 import {square1065,square1065Opening} from './square-1065-layout.js'
 import {drawSquare1065Wall,drawSquare1065Details} from './square-1065.js'
 import {albert} from './albert-layout.js'
@@ -57,7 +59,7 @@ export const special=new Map([
  [113988674,['#f1dea9','#9c5035',2,7.4,'bread']],
  [113990326,['#edcfbd','#9c5035',2,7.4,'cake']],
  // id OSM, fasáda, krytina, počet viditelných podlaží, výška po římsu, druh výzdoby
- [113989407,['#ffdebe','#50465a',2,9.3,'town']],
+ ...Array.from(townRow,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,m.style==='town'?'town':'town-row']]),
  [282549739,['#f6d69d','#c35130',3,13,'castle']],
  [282983784,['#ffe7ca','#bb5137',2,8,'arcade']],
  [1193193124,['#fae3c2','#bc5136',2,8,'arcade']],
@@ -284,6 +286,9 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(townRow.has(b.id)){
+  if(drawTownRowFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ }
  // Keep decoration inside the actual facade even at overview zoom,
  // where the per-pixel building depth mask is not available.
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
@@ -793,7 +798,7 @@ function facade(a,b,f){
  if(len>6&&s>=1.55){
   let x=L*.5
   if(hasSquareFrontGarland(b.id))drawSquareFrontGarland(a,b.id,f.j,L,h)
-  else if(!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
+  else if(!townRow.has(b.id)&&!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    const {y,bend}=facadeGarlandPlacement(b.id,h,hw,s)
     for(let j=0;j<n;j++)garland(a,j*L/n,y,(j+1)*L/n,y,bend,Math.max(4,Math.floor(len/n*1.38)))
@@ -1321,7 +1326,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex','station-shed'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):townRow.get(id)?.flat?[]:['albert','coop','firestation','capkova','mas11','primary','arts-annex','station-shed'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){

@@ -1,3 +1,7 @@
+# 1.9.14.38
+
+- Řada u radnice má pět odlišených průčelí, doložené výlohy, vstupní cíle a souvislý chodník. Před radnicí zůstává volná plocha; sousední podélná stání u vinotéky beze změny.
+
 # 1.9.14.37
 
 - Vinotéka na Masarykově náměstí 1065/11 má kruhové okno, průchozí podloubí a upravené průčelí. U obruby jsou dvě podélná modelová stání bez zásahu do cesty a průchodu.
