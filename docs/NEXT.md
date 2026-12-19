@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.58
+# Checkpoint 19.12.2026 – 1.9.14.59
 
+- Západní parkoviště: souvislá ulička k Delikas s odděleným výjezdem proti Tyršově; balisety také v oblouku u parkoviště na straně pošty. Hospodu uživatel schválil.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Delikas: průjezd proti Tyršově, zelenobílé balisety s mezerami u výjezdu a zebry. Doladěný reliéf ZUŠ a čelo pivnice se zábradlím.

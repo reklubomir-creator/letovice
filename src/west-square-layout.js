@@ -86,14 +86,37 @@ export const delikasSeating=[
 // the through lane. Leave the mouth opposite Tyršova and the zebra open.
 export const delikasExitJunction=[-120.9,-37.2]
 export const delikasExitTurn=[-125.8,-44.85]
+export const delikasExitId=-1168439646
+export const delikasWestAisleId=-11684396460
+export const delikasInteriorRoads=new Set([delikasExitId,delikasWestAisleId])
+export const delikasWestAisle=[delikasExitTurn,[-135.4,-46.11],[-143.0,-47.13],[-146.55,-47.68]]
+// A single paved apron has no interior road-stroke borders between the
+// parking bays, the continuation towards Delikas, and the exit spur.
+export const delikasApron=[
+ [-148.05,-49.10],[-144.8,-49.96],[-140.10,-50.52],
+ ...westShopsParking.ring.slice(0,7),
+ [-83.21,-33.95],[-89.32,-34.9],[-106.42,-38.23],[-119.2,-40.61],
+ [-119.70,-38.6],delikasExitJunction,[-127.35,-38.35],[-131.75,-40.03],
+ [-134.25,-44.12],[-143.10,-46.02],[-147.53,-47.15]
+]
 export const westBalisetRows=[
  [[-118.2,-41.15],[-113.5,-40.27]],
  [[-108.65,-39.38],[-90.55,-35.83]],
 ]
-export const westBalisets=westBalisetRows.flatMap(([[x,y],[X,Y]])=>{
- const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/1.14))
- return Array.from({length:n+1},(_,i)=>[x+(X-x)*i/n,y+(Y-y)*i/n])
-})
+// East of Tyršova, the same type follows the road-facing edge and
+// the rounded west shoulder of the triangular car park near the post office.
+const postOfficeBalisetRows=[
+ [[-118.12,-17.35],[-117.44,-20.98],[-115.55,-23.86]],
+ [[-110.70,-27.10],[-106.67,-28.02],[-101.2,-27.60],[-94.5,-26.60],[-89.75,-25.03],[-88.8,-23.9]],
+]
+function sampleBalisets(path){
+ return path.slice(1).flatMap(([X,Y],i)=>{
+  const [x,y]=path[i],n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/1.14))
+  return Array.from({length:n+(i===path.length-2?1:0)},(_,j)=>[x+(X-x)*j/n,y+(Y-y)*j/n])
+ })
+}
+export const postOfficeBalisets=postOfficeBalisetRows.flatMap(sampleBalisets)
+export const westBalisets=[...westBalisetRows.flatMap(sampleBalisets),...postOfficeBalisets]
 
 // Narrow signed access from the bridge along the recessed southern wing.
 export const pivniceBankRail=[[-75.70,-49.05],[-74.35,-61.00],[-72.57,-75.62]]

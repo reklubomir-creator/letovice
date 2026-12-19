@@ -1,3 +1,8 @@
+# 1.9.14.59
+
+- Ulička parkoviště plynule pokračuje k Delikas, výjezd proti Tyršově je samostatná odbočka. Souvislý povrch se nekreslí jako zalomená čára přes parkoviště.
+- Zelenobílé balisety také u parkoviště u pošty, po doloženém oblouku a mimo přejezdy, vjezdy a stání.
+
 # 1.9.14.58
 
 - Pivnice má prostorový tvar L podle ortofota a snímků z července 2026. Vstup i černá vývěska jsou na čelní stěně vystupujícího křídla, nikoli na stěně k řece. Tam jsou dvě řady oken.

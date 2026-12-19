@@ -1,4 +1,4 @@
-import {westParking,karlovParking,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction} from './west-square-layout.js'
+import {westParking,karlovParking,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -342,7 +342,7 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
-  if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn,delikasExitJunction]
+  if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn]
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
   const detail=city.details?.[id]
@@ -358,6 +358,14 @@ export function cityData(city,sq){
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
   return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
+ // The one-way exit is a branch, not the end of the service aisle.
+ const delikas=lines.find(l=>l.id===1168439646)
+ if(delikas){
+  delikas.pavement=[[delikasApron]]
+  for(const [id,pts,oneway] of [[delikasExitId,[delikasExitTurn,[-124.3,-43.13],[-122.43,-40.61],delikasExitJunction],1],[delikasWestAisleId,delikasWestAisle,0]]){
+   lines.push({id,k:'service',name:'',bridge:0,detail:[null,'paving_stones',null,null,oneway],w:delikas.w,b:bounds(pts),...distancePath(pts)})
+  }
+ }
  // The original yard axis cuts through a barn. Route between the corners
  // of the two barns and use the full service width on the corrected axis.
  const farm=lines.find(l=>l.id===1049820432)

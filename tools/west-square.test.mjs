@@ -139,12 +139,22 @@ test('Bednar treads and both terrace groups leave a public approach; pub door fa
 })
 
 test('Delikas one-way aisle empties into the Tyršova junction and balisets clear the zebra, traffic and parking',async()=>{
- const {westBalisets,delikasExitJunction,delikasExitTurn}=await import('../src/west-square-layout.js')
- const exit=m.lines.find(l=>l.id===1168439646),turn=m.lines.find(l=>l.id===784328454),road=m.lines.find(l=>l.id===359950132)
+ const {westBalisets,postOfficeBalisets,delikasExitJunction,delikasExitTurn,delikasExitId,delikasWestAisleId,delikasApron}=await import('../src/west-square-layout.js')
+ const east=m.lines.find(l=>l.id===1168439646),exit=m.lines.find(l=>l.id===delikasExitId),west=m.lines.find(l=>l.id===delikasWestAisleId)
+ const turn=m.lines.find(l=>l.id===784328454),road=m.lines.find(l=>l.id===359950132)
+ assert.equal(east.detail[4],1)
  assert.equal(exit.detail[4],1)
- assert.deepEqual(exit.pts.slice(-2),[delikasExitTurn,delikasExitJunction])
+ assert.equal(west.detail[4],0,'the dead-end section allows cars to return to the exit')
+ assert.deepEqual(east.pts.at(-1),delikasExitTurn)
+ assert.deepEqual(exit.pts[0],delikasExitTurn)
+ assert.deepEqual(west.pts[0],delikasExitTurn)
+ assert.deepEqual(exit.pts.at(-1),delikasExitJunction)
  assert.deepEqual(exit.pts.at(-1),turn.pts.at(-1))
  assert.deepEqual(exit.pts.at(-1),road.pts[0])
+ assert.deepEqual(east.pavement,[[delikasApron]])
+ assert.ok(west.pts.at(-1)[0]<-145 && west.pts.every(p=>pointIn(p,delikasApron)))
+ const bearing=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+ assert.ok(Math.abs(bearing(west.pts[0],west.pts[1])-bearing(east.pts.at(-2),east.pts.at(-1)))<.10,'the through aisle does not bend into the exit')
  const crossing=m.transport.zebras.find(z=>Math.abs(z.x+111.15)<.03&&Math.abs(z.y+35.39)<.03)
  assert.ok(crossing)
  assert.ok(westBalisets.length>=18)
@@ -154,8 +164,12 @@ test('Delikas one-way aisle empties into the Tyršova junction and balisets clea
   assert.ok(!clear.safe(p,.2),'bollard is an actual pedestrian obstacle')
   assert.ok(Math.abs((p[0]-crossing.x)*Math.cos(crossing.angle)+(p[1]-crossing.y)*Math.sin(crossing.angle))>1.55)
  }
- for(const v of cars)for(const p of parkingFootprint(v.x,v.y,v.angle))
-  assert.ok(!clear.inRoad(p),'the routable exit does not intersect parked cars')
+ assert.ok(postOfficeBalisets.length>=20&&postOfficeBalisets.every(p=>p[1]>-30))
+ for(const v of [...cars,...parkedVehicles(m).filter(v=>v.lot===westTriangle.id)]) {
+  const shape=parkingFootprint(v.x,v.y,v.angle)
+  assert.ok(!shape.some(clear.inRoad),'the routable exit does not intersect parked cars')
+  assert.ok(!westBalisets.some(p=>pointIn(p,shape)),'balisets clear parked vehicles')
+ }
 })
 
 test('pub occupies a true L projection with a south-facing entrance and a clear west-bank walk',async()=>{

@@ -142,7 +142,7 @@ export function paintDelikasSeating(a){
 
 export function paintWestBalisets(a){
  const {s,point,visible,add,ellipse,line,P}=a
- if(s<.58||!visible(...point(-103,-39),23*s))return
+ if(s<.58||!visible(...point(-104,-29),31*s))return
  const green=mix('#397a50',P.shadow,.16),reflective=mix('#f4f4e3',P.snow,.23)
  const w=Math.max(.85,.18*s)
  for(const [x,y] of westBalisets){

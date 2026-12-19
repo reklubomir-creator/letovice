@@ -1,5 +1,5 @@
 import {drawDecemberScene} from './square-december-events.js'
-import {westLampHead} from './west-square-layout.js'
+import {westLampHead,delikasInteriorRoads} from './west-square-layout.js'
 import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
@@ -379,7 +379,7 @@ export function ground(a,data,trees){
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
   const stroke=rail||k==='platform'?line:streetLine
-  if(spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id))return
+  if(spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
@@ -456,7 +456,7 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id))
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id))
  const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
