@@ -88,6 +88,18 @@ const down=(a,x,y)=>(y-a.y)*a.C-(x-a.x)*a.S
 const localPoint=(a,u,v)=>[a.x+u*a.C-v*a.S,a.y+u*a.S+v*a.C]
 const smooth=t=>t*t*(3-2*t)
 export const stationBridge=axes.find(a=>a.ids.includes(273611464))
+// April 2026 side photograph from I/43. Only the east railing is visible.
+export const stvolovaBridge=axes.find(a=>a.ids.includes(340440972))
+export function stvolovaRailings(g){
+ if(g!==stvolovaBridge)return []
+ const u=g.w-.11,b=g.b-.18,z=g.h
+ const run=h=>[[u,-b,z+h],[u,b,z+h]]
+ return [
+  ...[.28,.56,.85].map(run),
+  ...Array.from({length:7},(_,i)=>{const v=-b+2*b*i/6;return [[u,v,z],[u,v,z+.85]]})
+ ]
+}
+
 const terrainZ=z=>(z-329)*.68/.89
 // The deck has one absolute elevation, independent of the terrain sample
 // beneath each sleeper. Blend back into the existing approach gradually.
@@ -151,7 +163,7 @@ export function otherDecks(a){
  for(const g of axes){
   if(!a.visible(...point(g.x,g.y),s*48))continue
   const {h,b}=g,w=(-cam.S*g.C+cam.C*g.S>0?1:-1)*g.w
-  const station=g===stationBridge,river=bankCaches.has(g)
+  const station=g===stationBridge,river=bankCaches.has(g),stvolova=g===stvolovaBridge
   const deckZ=station?stationDeckElevation(cam.height):river?riverLevel(g,cam.height):null
   const p=(u,v,z)=>{
    const xy=localPoint(g,u,v)
@@ -177,7 +189,7 @@ export function otherDecks(a){
    poly([p(w,y,0),p(w,back,0),p(w,back,h),p(w,y,h)],P.stone,P.ink,.13*s)
    if(s>1)for(let k=.52;k<h;k+=.64)line([p(w,y,k),p(w,back,k)],P.edge,.075*s)
   }
-  poly([p(w,-b,h-thickness),p(w,b,h-thickness),p(w,b,h),p(w,-b,h)],P.wall,P.ink,.15*s)
+  poly([p(w,-b,h-thickness),p(w,b,h-thickness),p(w,b,h),p(w,-b,h)],stvolova?P.stone:P.wall,P.ink,.15*s)
   line([p(w,-b,h-thickness),p(w,b,h-thickness)],P.dark,.24*s)
   if(river){
    // Close the gap between the slab and the two separate ballast strips.
@@ -190,6 +202,11 @@ export function otherDecks(a){
   // Opaque ballast across the whole slab, with no inferred railings.
   poly(quad(-w,-b,w,b,h),P.stone,P.edge,.14*s)
   for(const u of [-w,w])line([p(u,-b,h),p(u,b,h)],P.wall,.28*s)
+  if(stvolova&&s>=.85)for(const bar of stvolovaRailings(g)){
+   const path=bar.map(x=>p(...x))
+   line(path,a.t>.55?'#35434e':'#626c72',.14*s)
+   line(path,a.t>.55?'#aab4bc':'#e0e1d8',.065*s)
+  }
  }
 }
 export function portalAt(x,y,margin=0){

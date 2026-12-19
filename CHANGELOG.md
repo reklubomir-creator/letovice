@@ -1,3 +1,7 @@
+# 1.9.14.102
+
+- U železničního mostu na okraji Stvolové je podle dubnového panoramatu doplněna betonová hrana a světlé zábradlí ze strany silnice. Koleje, výšky a trasy beze změny.
+
 # 1.9.14.101
 
 - U skládacího dotykového displeje plynule odkryje rozložení širší mapu a složení přejde na užší výřez. Střed, zoom a natočení se nemění. Běžné otočení displeje ani snížený pohyb efekt nespouštějí.

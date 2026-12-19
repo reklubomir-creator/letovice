@@ -1,10 +1,11 @@
-# Checkpoint 19.12.2026 – 1.9.14.101
+# Checkpoint 19.12.2026 – 1.9.14.102
 
+- Železniční most u Stvolové: ověřen betonový otvor a světlé zábradlí, bez doložené cesty či vodoteče pod ním. [Inventář](RAIL-INVENTORY.md).
 - Animace složení a rozložení dotykového displeje zachovává polohu, zoom i natočení; [ověření](FOLD-VIEWPORT.md).
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
 - Při opakování rotační šipky má přednost průběžný náhled; po uvolnění přesný úhel. [Měření](CAMERA-STRESS.md).
 - Dotykové posunutí, zoom a rotace změřeny v emulaci; dvouprstý průběžný náhled s menším přesahem. [Měření](CAMERA-STRESS.md).
-- Další přesný krok: při příležitosti ruční zkouška ve skutečném Safari na iPhonu; mezitím lze pokračovat inventářem železnice dle ROADMAP. Neměnit animace a vrstvu hloubky naslepo.
+- Další přesný krok: vizuálně zkontrolovat železniční mosty přes Svitavu a Křetínku ve více natočeních podle [inventáře](RAIL-INVENTORY.md). Ruční zkouška animace na fyzickém skládacím telefonu zůstává otevřená.
 - [Průchodní a Družstevní 2](PRUCHODNI.md): fotografie, balkony, překreslená stání, přilehlá garáž a světelná reklama.
 - [Výzdoba z večerních snímků](PROSINCOVA-SVETLA.md): AK Elektro, tři komety u Alberta, náměstí a Kavárna K+K; detail brány navazuje na sousední stavby.
 - [Hasičská zbrojnice](HASICKA.md): doložená čtvery vrata, krytý vstup, sv. Florián a stromy mimo výjezdy; současná sezónní fasádní výzdoba není doložená.
@@ -47,4 +48,3 @@
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.
-- Po načtení se pěší grafy dopočítávají v krátkých dávkách; dopravní trasy se nemapují předčasně. [Měření](STARTUP-MOTION.md).
