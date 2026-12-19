@@ -9,6 +9,7 @@
     "test": "node --test tools/*.test.mjs",
     "hosted": "npm run build && node tools/host.mjs",
     "dev": "node --use-env-proxy tools/dev.mjs",
-    "import:okna": "node tools/import-advent.mjs"
+    "import:okna": "node tools/import-advent.mjs",
+    "preview:advent": "npm run build && node tools/serve-advent-preview.mjs"
   }
 }

@@ -17,6 +17,9 @@ import {followSelection} from './follow-run.js'
 import {bindMyLocation} from './my-location.js'
 import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
 const $=id=>document.getElementById(id)
+// This entry point is injected only by the loopback preview server, not by the Pages build.
+const localAdventPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
+ && document.querySelector('meta[name="letovice-advent-preview"]')?.content==='local'
 for(let e of document.querySelectorAll('[data-px]'))e.innerHTML=pixel(e.dataset.px)
 for(let e of document.querySelectorAll('[data-icon]')){e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)}
 const fail=e=>{$('loading').setAttribute('data-failed','');console.error(e);$('status').textContent='Mapu se nepodařilo načíst. '+e.message;$('loading').hidden=false}
@@ -501,6 +504,17 @@ function bind(M){
   choice('hand','Ovládání mapy',[['left','Levák'],['right','Pravák']])
   choice('theme','Vzhled aplikace',[['system','Podle zařízení'],['light','Světlý'],['dark','Tmavý']])
   small('Vzhled ovládání je nezávislý na denní době města.')
+  if(localAdventPreview){
+   element('h3',panel,'Adventní správa')
+   const preview=element('button',panel,'Adventní okénko · zkušební formulář','row')
+   preview.type='button'
+   preview.onclick=async()=>{
+    try{
+     const {openForm}=await import('./advent-form-dialog.js')
+     if(preview.isConnected)openForm(preview)
+    }catch{toast('Náhled formuláře se nepodařilo otevřít.')}
+   }
+  }
   element('h3',panel,'Další nastavení')
 
   element('button',panel,'Vlaky a autobusy','row').onclick=()=>navigate(connections)
@@ -820,6 +834,7 @@ function bind(M){
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
  document.addEventListener('keydown',e=>{
+  if(localAdventPreview&&document.querySelector('#local-advent-dialog[open]'))return
   if(e.key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
   if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
   const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]

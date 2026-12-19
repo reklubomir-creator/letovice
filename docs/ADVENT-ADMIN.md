@@ -20,6 +20,15 @@ Přihlášení neuděluje právo publikovat. Bezpečné zveřejnění, editace, 
 
 ## Mobilní náhled formuláře bez nasazení
 
+Na větvi `advent-mobile-form` spusť z kořene repozitáře `npm run preview:advent`
+a otevři [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
+V mapě otevři **Nastavení mapy → Adventní okénko · zkušební formulář**.
+Tlačítko **Zpět na mapu** zavře formulář, zahodí rozepsaný náhled a vrátí fokus do nastavení.
+Volba se zobrazuje jen při tomto místním spuštění, nikoli ve standardním sestavení Pages.
+Není to přihlášení správce ani způsob publikace.
+
+Samostatnou stránku lze zkoušet i bez spuštění mapy:
+
 Z kořene repozitáře spusť `python3 -m http.server 8765 --bind 127.0.0.1`
 (na Windows lze použít `py -m http.server 8765 --bind 127.0.0.1`) a otevři
 [http://127.0.0.1:8765/tools/advent-form/](http://127.0.0.1:8765/tools/advent-form/).
@@ -28,5 +37,5 @@ Přidej popis a případně až čtyři snímky (JPG, PNG nebo WebP, max. 10 MB 
 
 Náhled používá stávající veřejné adresy a validaci návrhu. Fotografie pouze
 zobrazuje pomocí dočasných místních URL, nic se neodesílá ani neukládá. Obnovení
-stránky návrh zahodí. Formulář není součástí produkční mapy ani Workeru.
-Zbývá integrace do mapy po přihlášení a zabezpečený zápis i zpracování fotografií.
+stránky návrh zahodí. Ve veřejné mapě ani ve Workeru formulář zatím není aktivní.
+Zbývá ostré přihlášení, zabezpečený zápis a zpracování fotografií.

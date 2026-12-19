@@ -452,3 +452,11 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 @keyframes loadingDot{0%,80%,100%{opacity:.3}40%{opacity:1}}
 #loading[data-failed] #progress::after,#loading[data-failed] #loadingDots{display:none}
 @media(prefers-reduced-motion:reduce){#progress::after,#loadingDots i{animation:none}}
+
+/* Only rendered by the local Advent preview entry point. */
+#local-advent-dialog{padding:0;width:min(34rem,calc(100% - 1rem));height:min(52rem,calc(100% - 1rem));height:min(52rem,calc(100dvh - 1rem));max-width:none;max-height:none;overflow:hidden;border:1px solid #546962;border-radius:1rem;background:#101c18;color:#f4f4eb}
+#local-advent-dialog[open]{display:flex;flex-direction:column}
+#local-advent-dialog::backdrop{background:#0b1417a8}
+.local-advent-bar{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.45rem .7rem;border-bottom:1px solid #546962;font-size:.86rem}
+.local-advent-bar button{min-height:44px;padding:.35rem .65rem;border:1px solid #768985;border-radius:.55rem;color:#f9d488}
+#local-advent-dialog iframe{display:block;width:100%;flex:1;min-height:0;border:0}
