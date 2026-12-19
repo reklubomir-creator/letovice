@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
 import {townRow,townRowWalk} from '../src/town-row-layout.js'
-import {drawTownRowFront,townHallFlags,drawTownHallFlags} from '../src/town-row-front.js'
+import {drawTownRowFront,townHallFlags,drawTownHallPoles} from '../src/town-row-front.js'
 import {squareFrontSegments} from '../src/square-front-garland.js'
 import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
@@ -78,6 +78,8 @@ test('both complete Czech flags point outward from the town hall into the square
  const b=row.find(b=>townRow.get(b.id).style==='town'),H=townRow.get(b.id).H
  const flags=townHallFlags(b.rings[0],H)
  assert.equal(flags.length,2)
+ assert.deepEqual(flags.map(f=>f.kind),['cz','eu'])
+ assert.ok(flags[0].rod[0][0]>flags[1].rod[0][0])
  for(const {rod,outline,bands:[white,red,blue]} of flags){
   const [a,b0,c,d]=outline
   eq(dist(a,d)/dist(a,b0),2/3)
@@ -89,9 +91,9 @@ test('both complete Czech flags point outward from the town hall into the square
   assert.ok(a[1]<rod[0][1]-.8 && b0[1]<a[1]-1)
   for(const p of outline)assert.ok(!pointIn(p,b.rings[0])&&p[2]>4)
  }
- const polygons=[],buffer=[],scene={s:4,t:0,point:(x,y,z)=>[x,y-z],P:{shadow:'#111e32'},poly:p=>polygons.push(p),line(){},paint:(_,fn)=>fn()}
- assert.equal(drawTownHallFlags(scene,{...b,H,base:329,faces:[]}),null)
+ const rods=[],buffer=[],scene={s:4,t:0,point:(x,y,z)=>[x,y-z],P:{shadow:'#111e32'},line:pts=>rods.push(pts),paint:(_,fn)=>fn()}
+ assert.equal(drawTownHallPoles(scene,{...b,H,base:329,faces:[]}),null)
  const zbuf={face:(_,v)=>buffer.push(v)}
- drawTownHallFlags({...scene,zbuf},{...b,H,base:329,faces:[]})()
- assert.equal(polygons.length,6);assert.equal(buffer.length,4)
+ drawTownHallPoles({...scene,zbuf},{...b,H,base:329,faces:[]})()
+ assert.equal(rods.length,2);assert.equal(buffer.length,2)
 })

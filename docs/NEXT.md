@@ -1,7 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.42
+# Checkpoint 19.12.2026 – 1.9.14.43
 
 - Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).
-- Radnice 210/19: obnovené české vlajky na držácích vyložené směrem do náměstí, celý list v poměru výšky k délce 2:3.
+- Radnice 210/19: ČR vlevo z pohledu z náměstí, EU vpravo, obě vlají pouze při zapnutých animacích. Městský znak ve štítu a velký státní znak v nadsvětlíku nad dveřmi.
 - Dům 212/17: opravená výloha a nápis České spořitelny u samostatného vstupu. Služebna Policie ČR zůstává vedle ní.
 - Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Příště kontrola trojúhelníkového parkoviště na protějším břehu a navazujících průchodů.
 - Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.

@@ -1,3 +1,7 @@
+# 1.9.14.43
+
+- Radnice: při čelním pohledu je vlevo česká vlajka a vpravo vlajka EU. Obě jemně vlají, pokud jsou zapnuté animace. Ve štítu je znak Letovic a v nadsvětlíku nad dveřmi velký státní znak.
+
 # 1.9.14.42
 
 - Domy 151/14–157/28 od kebabu ke Svitavě mají samostatná průčelí, doložené vstupy a v zimě řetězy jen nad hlavní fasádou. Šikmá parkovací řada nechává volné ostrůvky, průchod a přechod.

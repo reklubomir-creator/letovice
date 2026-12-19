@@ -1,3 +1,4 @@
+import {stateCrest} from './town-hall-emblems.js'
 import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
@@ -15,30 +16,36 @@ export function townHallFlags(ring,H){
   const dx=nx*.8+ux*.6*side,dy=ny*.8+uy*.6*side
   const at=(d,z)=>[ax+dx*d,ay+dy*d,z]
   const angle=Math.PI/9,c=Math.cos(angle),s=Math.sin(angle)
+  // The brackets remain symmetric, but cloth on both follows the same breeze.
+  const lateral=side===-1?.60:.73,normal=Math.sqrt(1-lateral*lateral)
+  const fx=nx*normal-ux*lateral,fy=ny*normal-uy*lateral
+  const hoist=at(1.33,H*.82)
   // 3:2 fly to hoist; the wedge reaches halfway across the fly.
-  const v=(u,z)=>at(1.33+u*c-z*s,H*.82-u*s-z*c)
+  const v=(u,z)=>[hoist[0]+fx*(u*c-z*s),hoist[1]+fy*(u*c-z*s),hoist[2]-u*s-z*c]
   const A=v(0,0),B=v(2.4,0),C=v(2.4,1.6),D=v(0,1.6)
   const E=v(0,.8),F=v(2.4,.8)
   const rod=[at(.025,H*.46),A]
-  return {rod,outline:[A,B,C,D],bands:[[A,B,F,E],[E,F,C,D],[A,v(1.2,.8),D]]}
+  const sample=(u,z,time,strength)=>{
+   const p=v(u,z)
+   const wave=strength*(u/2.4)**1.35*Math.sin(3.2*time-2.7*u+.55*z+.42*side)
+   return [p[0]-fy*wave,p[1]+fx*wave,p[2]+wave*.22]
+  }
+  // Facing the north facade: the eastern (viewer-left) bracket is the place of honour.
+  const kind=side===-1?'cz':'eu'
+  return {kind,rod,outline:[A,B,C,D],bands:[[A,B,F,E],[E,F,C,D],[A,v(1.2,.8),D]],sample}
  })
 }
 
-export function drawTownHallFlags(a,b){
- const {s,point,P,zbuf,line,poly}=a
+export function drawTownHallPoles(a,b){
+ const {s,point,P,zbuf,line}=a
  if(s<.85||(!zbuf&&!b.faces.some(f=>f.j===townRow.get(b.id).front)))return null
  const v=([x,y,z])=>[...point(x,y,z,b.base),((b.base-329)*RELIEF+z*UP)*s]
- const colors=['#fffdf7','#d72732','#23498c'].map(k=>mix(k,P.shadow,.10+.16*a.t))
- const flags=townHallFlags(b.rings[0],b.H).map(({rod,outline,bands})=>{
+ const rods=townHallFlags(b.rings[0],b.H).map(({rod})=>{
   const [A,B]=rod.map(v),width=.075*s
   const sh=(p,d)=>[p[0],p[1]+d,p[2]-d]
-  const keyRod=zbuf?.face(b.id,[sh(A,-width),sh(B,-width),sh(B,width),sh(A,width)])
-  return {keyRod,rod:[A,B],keyFlag:zbuf?.face(b.id,outline.map(v)),bands:bands.map(q=>q.map(v))}
+  return {key:zbuf?.face(b.id,[sh(A,-width),sh(B,-width),sh(B,width),sh(A,width)]),rod:[A,B]}
  })
- return ()=>{for(const {keyRod,rod,keyFlag,bands} of flags){
-  a.paint(keyRod,()=>line(rod,mix('#4a4140',P.shadow,.16),.15*s))
-  a.paint(keyFlag,()=>bands.forEach((q,i)=>poly(q,colors[i])))
- }}
+ return ()=>{for(const {key,rod} of rods)a.paint(key,()=>line(rod,mix('#4a4140',P.shadow,.16),.15*s))}
 }
 
 export function drawTownRowFront(a,b,f,{L,h,shade}){
@@ -73,19 +80,6 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
   if(s<1.46)return
   c.textAlign='center';c.font=weight+' '+Math.max(3,s*size)+'px sans-serif';c.fillStyle=tint(color)
   c.fillText(text,u*L,(-z+size*1.17)*s,W*s*.96)
- }
- function arch(t,z,w,doors=false){
-  const X=t*L,w2=w*s/2,base=doors?0:-(z-1.42)*s,head=-z*s+w2,Y=base-head
-  const shape=(d,h0)=>[[X-d,base],...Array.from({length:15},(_,i)=>[X-d*Math.cos(i*Math.PI/14),h0-d*Math.sin(i*Math.PI/14)]),[X+d,base]]
-  poly(shape(w2+.12*s,head),white)
-  poly(shape(w2,head),doors?wood:glass)
-  box(X-.041*s,head,.082*s,Y,doors?white:tint('#e0dbd9'))
-  box(X-w2,head,w2*2,.056*s,white)
-  if(doors){
-   box(X-w2,head+.44*s,2*w2,.10*s,white)
-   box(X-.25*s,base-.92*s,.14*s,.28*s,tint('#cab792'))
-   box(X+.11*s,base-.92*s,.14*s,.28*s,tint('#cab792'))
-  }
  }
  if(row.style==='cafe'||row.style==='shops'||row.style==='police'){
   const cafe=row.style==='cafe',shops=row.style==='shops',police=row.style==='police'
@@ -168,8 +162,19 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
    box(X+u*D/4+.058*s,-h+.39*s+v*(h-.55*s)/8,D*.25-.116*s,(h-.66*s)/8-.077*s,tint(v%2?'#46515b':'#657277'))
   }
   for(const t of [.131,.469,.611,.972]){box(t*L-.107*s,-h+.24*s,.214*s,h-.64*s,white);box(t*L-.21*s,-4.5*s,.42*s,.24*s,white)}
-  arch(row.doors[0],3.37,2.16,true)
-  label(row.doors[0],4.03,4.9,'MĚSTSKÝ ÚŘAD','bold','#4e4943','#e5d6c6',.36)
+  const door=row.doors[0],center=door*L/s,W=3.18,X0=center-W/2
+  R(X0-.17,4.20,W+.34,4.20,white)
+  R(X0,4.02,W,4.02,tint('#924a31'))
+  R(X0+.083,3.94,W-.166,1.22,tint('#4a5357'))
+  R(center-.49,3.95,.069,.76,tint('#8f432d'));R(center+.424,3.95,.069,.76,tint('#8f432d'))
+  R(X0+.07,3.23,W-.14,.052,tint('#91492e'))
+  label(door,3.13,W-.26,'MĚSTSKÝ ÚŘAD','bold','#f7eedb','#383333',.29)
+  for(const [u,width] of [[.033,.125],[.18,.306],[.514,.306],[.843,.125]]){
+   R(X0+u*W,2.63,width*W,2.02,tint('#485357'))
+   R(X0+u*W,1.02,width*W,.075,tint('#c3b9a2'))
+  }
+  R(center-.11,1.46,.047,.29,tint('#c8c0af'));R(center+.062,1.46,.047,.29,tint('#c8c0af'))
+  stateCrest(a,center*s,-3.88*s,.45*s,.53*s)
  }else{
   band(.38,.38,tint('#806f5b'))
   band(h/s-.08,.14,tint('#ae8059'))

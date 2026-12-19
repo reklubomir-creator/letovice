@@ -1,7 +1,8 @@
+import {townHallCrest} from './town-hall-emblems.js'
 import {northSquareRow} from './north-square-row-layout.js'
 import {drawNorthSquareFront,paintNorthSquareRoofObjects} from './north-square-row-front.js'
 import {townRow} from './town-row-layout.js'
-import {drawTownRowFront,drawTownHallFlags} from './town-row-front.js'
+import {drawTownRowFront,drawTownHallPoles} from './town-row-front.js'
 import {square1065,square1065Opening} from './square-1065-layout.js'
 import {drawSquare1065Wall,drawSquare1065Details} from './square-1065.js'
 import {albert} from './albert-layout.js'
@@ -999,7 +1000,7 @@ function civicGable(a,b){
   poly(shape.map(([u,v])=>[u*s,v*s]),b.color,P.ink,.23*s)
   line(shape.slice(1,-1).map(([u,v])=>[u*s,v*s]),arts?b.trim:P.bright,(arts?.34:.43)*s)
   if(!arts){
-   box(-.5*s,-2.36*s,s,s,'#d7a540')
+   townHallCrest(a,0,-2.37*s,1.04*s,.98*s)
    c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
   }else if(offset===.5){
    a.ellipse(0,-1.35*s,.48*s,.55*s,P.ink)
@@ -1363,7 +1364,7 @@ export function buildings(a,city){
   const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
-  const flags=kind==='town'?drawTownHallFlags(a,b):null
+  const flags=kind==='town'?drawTownHallPoles(a,b):null
   const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.

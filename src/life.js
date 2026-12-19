@@ -1,3 +1,4 @@
+import {animatedTownHallFlags} from './town-hall-cloth.js'
 import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
 import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
@@ -545,6 +546,7 @@ function routes(data){
 }
 export function animate(M){
  const {c,data,config}=M
+ const flags=animatedTownHallFlags(M,data.buildings.find(b=>b.id===113989407))
  const r=random(1111)
  let flakes=Array.from({length:360},()=>[r(),r(),r(),r()*200]),particles=[],finale=0,flurry=0
  let foot=[],labels=[],ref=null,elapsed=0,drawn=false
@@ -908,6 +910,7 @@ export function animate(M){
   drawn=true;c.clearRect(0,0,w,h)
   const S=V.spec.s*V.k
   drawWater(M,time)
+  flags?.(time)
   move(time,dt)
   flock(time)
   if(z>1.34){
