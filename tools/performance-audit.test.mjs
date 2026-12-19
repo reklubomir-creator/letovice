@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sceneWaiting,sceneRequest,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
+import {sceneWaiting,sceneRequest,mousePanLead,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
 import {depthTiles,DEPTH_TILE} from '../src/depth.js'
 import {recoverTrip} from '../src/pedestrian-trips.js'
 import {pointIn} from '../src/geo.js'
@@ -62,4 +62,17 @@ test('blocked pedestrian can choose a shorter connected alternative without tele
  assert.deepEqual(a.trip.path,[0,2])
  assert.deepEqual(a.p,[.3,0])
  assert.equal(a.next,0)
+})
+
+test('mouse preview looks ahead without exposing blanks, including reversals',()=>{
+ const view={u:100,v:100,w:1440,h:900,z:8,q:0,ratio:.84,future:false}
+ assert.deepEqual(mousePanLead(100,100,{u:98,v:101,now:100},120,102),[12,-6])
+ assert.deepEqual(mousePanLead(100,100,{u:98,v:101,now:100},220,102),[0,0])
+ for(const pan of [[1000,0],[-1000,0],[1000,1000],[-1000,-1000]]){
+  const legacy=sceneRequest(view,true,140,pan)
+  const predicted=sceneRequest(view,true,140,pan,true)
+  assert.ok(sceneWaiting(predicted,view)===false)
+  assert.ok(Math.abs(predicted.u-view.u)>=Math.abs(legacy.u-view.u))
+  assert.equal(predicted.w*predicted.h,legacy.w*legacy.h)
+ }
 })

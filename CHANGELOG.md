@@ -1,3 +1,7 @@
+# 1.9.14.1
+
+- Rychlé tažení mapy myší: předkreslování ve směru pohybu začíná dříve, bez změny gest na dotykové obrazovce.
+
 # 1.9.14
 
 - Správa podle okénka č. 16: dvě samostatné fotografie, jedna okénka a druhá nápovědy. Text se nepřepisuje. Původní kalendář i import ZIPu zůstávají.

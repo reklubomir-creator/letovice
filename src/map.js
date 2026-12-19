@@ -1,7 +1,7 @@
 import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
-import {animationDue,animationInterval,sceneWaiting,sceneRequest,easedPhase,hitGrid} from './performance.js'
+import {animationDue,animationInterval,sceneWaiting,sceneRequest,mousePanLead,easedPhase,hitGrid} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -223,6 +223,7 @@ export function createMap(raw,config,ready,fail){
   else {zoomTween=null;M.z=z;M.u=pu-dx/z;M.v=pv-dy/z;clampCam()}
   dirty=true
  }
+ let desktopPan=false
  function moving(now=performance.now()){return !!(shifting||turnTween||zoomTween||tween||panTime&&now-panTime<180)}
  function accepts(spec){return !sceneWaiting(spec,{...M,future:!!config.future})}
  function useScene(res){
@@ -288,7 +289,7 @@ export function createMap(raw,config,ready,fail){
  function redraw(now){
   const {u,v,w,h,z,t,q,ratio}=M,S=prev?.spec
   const future=!!config.future,clockMinute=Math.floor(Date.now()/60000),activityMode=config.time
-  const active=moving(now)
+  const active=moving(now),ahead=active&&desktopPan,margin=ahead?.10:.24
   const view={u,v,w,h,z,t,q,ratio,future,clockMinute,activityMode}
   const waiting=sceneWaiting(S,view)
   M.waiting=waiting
@@ -297,7 +298,7 @@ export function createMap(raw,config,ready,fail){
   // Panning a partial bitmap over a gray fill was the visible gray-frame bug.
   if(S&&!waiting){
    const k=z/S.s
-   need||=Math.abs(u-S.u)*z>(k*S.w-w)*.24||Math.abs(v-S.v)*z>(k*S.h-h)*.24||(!active&&(S.preview||Math.abs(S.s/(ratio*z)-1)>.14))
+   need||=Math.abs(u-S.u)*z>(k*S.w-w)*margin||Math.abs(v-S.v)*z>(k*S.h-h)*margin||(!active&&(S.preview||Math.abs(S.s/(ratio*z)-1)>.14))
    const x=(S.u-u)*z+w/2-S.w*k/2,y=(S.v-v)*z+h/2-S.h*k/2
    M.view={...prev,x,y,k}
    const current=[prev,x,y,k,w,h,ratio]
@@ -312,8 +313,9 @@ export function createMap(raw,config,ready,fail){
   }
   if(need&&!building&&!backup?.loading){
    const preview=!!S&&active
-   const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120?[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
-   const spec=sceneRequest(view,preview,previewCost,velocity)
+   const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120
+    ?ahead?mousePanLead(u,v,lastPose,now,previewCost):[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
+   const spec=sceneRequest(view,preview,previewCost,velocity,ahead)
    const equivalent=lastRequest&&['q','u','v','s','w','h','t','preview','future','clockMinute','activityMode'].every(k=>lastRequest[k]===spec[k])
    if(!equivalent||!S||waiting){
     lastRequest=spec;building=true
@@ -380,6 +382,7 @@ export function createMap(raw,config,ready,fail){
   if(e.button!==0)return
   M.onBeforeMove();tween=turnTween=zoomTween=null;city.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,[e.clientX,e.clientY]);drag=gesture();act=pointers.size===1?[...drag]:null
+  desktopPan=pointers.size===1&&e.pointerType==='mouse'
   if(pointers.size===2){
    anchor={point:M.world(drag[0],drag[1]),angle:drag[3],q:M.q,z:M.z,span:drag[2]}
    tap=null
@@ -404,7 +407,7 @@ export function createMap(raw,config,ready,fail){
  }
  function release(e){
   if(!pointers.has(e.pointerId))return
-  pointers.delete(e.pointerId)
+  pointers.delete(e.pointerId);desktopPan=false
   if(pointers.size<2){shifting=false;anchor=null}
   else {const g=gesture();anchor={point:M.world(g[0],g[1]),angle:g[3],q:M.q,z:M.z,span:g[2]}}
   if(e.type==='pointerup'&&act){

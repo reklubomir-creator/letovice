@@ -45,14 +45,22 @@ export function sceneWaiting(spec,view){
 }
 // Keep preview frames small. Overscan covers the predicted pan without
 // allocating another full-resolution image, depth buffer and pick grid.
-export function sceneRequest(view,preview,previewCost=0,pan=[0,0]){
+export function sceneRequest(view,preview,previewCost=0,pan=[0,0],mousePan=false){
  const {w,h,z,ratio}=view
  const scale=preview?ratio*Math.min(.66,780/Math.max(w,h))*Math.max(.55,Math.min(1,Math.sqrt(100/Math.max(100,previewCost)))):ratio
  const xMargin=preview?1.38:1.41,yMargin=preview?1.42:1.49
  const width=Math.ceil(w*scale*xMargin),height=Math.ceil(h*scale*yMargin)
  const bound=(n,m)=>Math.max(-m,Math.min(m,n))
+ const marginDivisor=mousePan?3:4
  return {...view,preview,width:w,height:h,zoom:z,w:width,h:height,s:z*scale,
-  u:view.u+bound(pan[0],(xMargin-1)*w/(4*z)),v:view.v+bound(pan[1],(yMargin-1)*h/(4*z))}
+  u:view.u+bound(pan[0],(xMargin-1)*w/(marginDivisor*z)),v:view.v+bound(pan[1],(yMargin-1)*h/(marginDivisor*z))}
+}
+// Estimate where a mouse drag will be when the worker finishes, not just next frame.
+export function mousePanLead(u,v,prior,now,cost){
+ const dt=now-prior.now
+ if(dt<=0||dt>=120)return [0,0]
+ const factor=Math.max(34,Math.min(170,(cost||120)+18))/Math.max(dt,8)
+ return [(u-prior.u)*factor,(v-prior.v)*factor]
 }
 export function easedPhase(now,start,duration){
  const f=Math.max(0,Math.min(1,(now-start)/duration))

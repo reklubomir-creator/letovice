@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – adventní správa 1.9.14
+# Checkpoint 19.12.2026 – 1.9.14.1
+
+- Rychlý posun myší předkresluje terén podle aktuální rychlosti a času vykreslení; dotyková gesta zůstávají.
 
 - Nová okénka: fotografie okénka a pod ní samostatný snímek nápovědy podle č. 16. Stávající č. 16 je beze změny.
 
