@@ -37,6 +37,7 @@
 - Po zastávkách pokračovat na Masarykově náměstí postupně po jednotlivých domech. Začíná se zatím obecně modelovaným rohovým domem 150/12; zachovat půdorys i schválené sousedy. [Zdroje a stav](docs/SQUARE-FACADES.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.12 | první dům na náměstí 150/12, lososová a krémová fasáda, výlohy a šedá střecha | e625b01 | 318/318, build, 6 vizuálních scén a HTTPS Pages #486 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.11 | označníky náměstí u ZUŠ, Albína Krejčího, u školy a u hřiště; skutečné přístřešky místo obecných budek | 87cf919 | 316/316, build, 6 vizuálních scén a HTTPS Pages #485 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.10 | busta Václava Havla, kamenné pásy a zimní parčík; zátěžová kontrola kamery dle rozpisu | e097b0a | 314/314, build, 6 vizuálních scén a HTTPS Pages #484 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.9 | 16 dětských hřišť a herních koutků, 13 zasněžených ploch, karty se zdroji | afa4835 | 314/314, build, 8 vizuálních scén a mobilní karta, HTTPS Pages #483 a čtyři moduly ověřeny | ruční přejímka čeká
