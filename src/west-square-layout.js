@@ -54,11 +54,21 @@ export const iceYardSurfaces=[
  {id:-20134,k:'garden',ring:[[-189.8,-2.1],[-185.45,-1.7],[-181.5,4.0],[-177.65,7.85],[-176.95,13.4],[-179,19.65],[-180.35,24.3],[-180.4,29.3],[-181.45,34.8],[-187.05,33.85],[-192.2,31.25],[-196.3,28.25],[-199.7,26.6],[-197.2,21.5],[-194.35,13.15]]},
  {id:-20135,k:'paved',ring:[[-183.65,-19.05],[-171.2,-15.15],[-175.05,4.9],[-177.35,9.3],[-179.75,8.75],[-183.35,6.35],[-184.4,3.4],[-185.05,.75],[-188.75,-1.65],[-187.2,-6.45],[-185.6,-12.1]]}
 ]
+// The terracotta roof is low, not a second storey. Main and narrow
+// southern return are separate shallow pitches over the existing footprint.
+export function iceYardRoof(r){
+ const mid=(i,j,z)=>[(r[i][0]+r[j][0])/2,(r[i][1]+r[j][1])/2,z]
+ return [[...r.map(p=>[...p,0]),mid(0,7,1.14),mid(2,5,1.07),mid(2,5,.53),mid(3,4,.53)]
+   .flatMap(p=>p.map(v=>Math.round(v*10))),
+  [[7,0,8],[0,1,2,9,8],[2,5,9],[5,6,7,8,9],[2,3,11,10],[3,4,11],[4,5,10,11],[5,2,10]]]
+}
 export const iceYardTrees=[
  [-187.05,2.25,2.7,false],
  [-189.65,10.55,5.9,false],
  [-192.5,16.3,3.4,false],
- [-184.55,31.75,4.0,false]
+ [-184.55,31.75,4.0,false],
+ [-188.7,6.65,4.1,false],[-193.55,21.5,4.0,false],[-182.55,17.4,5.4,false],
+ [-191.1,28.5,6.35,false],[-187.2,24.5,5.25,false]
 ]
 
 export const westSquareHouses=new Map([
@@ -86,7 +96,10 @@ export const westDelikasRail=[
  [[-151.02,-52.48],delikasFenceFront[0]], delikasFenceFront,
  [delikasFenceFront[1],[-138.00,-51.74]],
 ]
-export const delikasPlanter=[-135.90,-44.12]
+export const delikasPlanter=[-136.6,-44.19]
+export const delikasPlanters=[
+ [-152.1,-48.5],[-149,-47.37],[-145.9,-46.10],[-142.8,-45.47],[-139.7,-44.80],delikasPlanter
+]
 
 // At the sheltered abutment, parallel to the stone retaining wall.
 export const viaductBench={p:[-208.9,-45.4],dx:.13,dy:-.992}
@@ -118,9 +131,9 @@ export function pivnicePlan(original){
 export const bednarStep={door:[-162.105,-57.0735],dx:.9964,dy:.0843}
 export const bednarPoint=(u,v)=>[bednarStep.door[0]+u*bednarStep.dx-v*bednarStep.dy,bednarStep.door[1]+u*bednarStep.dy+v*bednarStep.dx]
 export const delikasSeating=[
- {p:[-148.80,-52.97],umbrella:true},
- {p:[-144.52,-52.72],umbrella:true},
- {p:[-141.25,-52.85],umbrella:true}
+ {p:[-148.80,-52.97],umbrella:true,canvas:'#bd5543'},
+ {p:[-144.52,-52.72],umbrella:true,canvas:'#d49848'},
+ {p:[-141.25,-52.85],umbrella:true,canvas:'#bd5543'}
 ]
 
 // 2026 panorama and ČÚZK: both rows separate the frontage aisle from
@@ -147,6 +160,15 @@ export const delikasClosedCurb=[-157.5,-128.25].map(x=>[x,delikasMainY(x)-4.00])
 export const delikasClosedWalk=[
  ...delikasClosedCurb,
  ...delikasClosedCurb.slice().reverse().map(([x,y])=>[x,y-1.15]),
+]
+export const delikasBusBay=[
+ [-185.7,-43.5],[-181.5,-45.75],[-177,-48.62],[-172.1,-50.2],
+ [-165,-49.92],[-157.1,-48.4],[-151.4,-46.45],[-145.4,-44.3],[-140.3,-41.8],[-135.1,-39.81],
+ [-143,-40.91],[-153.2,-42.62],[-160.2,-43.8],[-168.8,-44],[-177,-43.75]
+]
+export const delikasBusBayDash=[
+ [-184.2,-45.6],[-177.8,-46.1],[-171.3,-46.15],[-164.5,-46.0],[-157.1,-45.32],
+ [-149.7,-44.0],[-143.7,-42.56],[-137.9,-40.92]
 ]
 export const westBalisetRows=[
  [[-118.2,-41.15],[-113.5,-40.27]],

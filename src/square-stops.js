@@ -93,7 +93,7 @@ export function bayRoute(trip,original,measure){
  if(a<0||b<0||original.d[b]-original.d[a]>105)return null
  const x=stands[n-1][1]+(north?4:-3)
  const bay=u=>[u,-36.6+(u+183.7)*.385]
- const detour=north?[[-137,-39.9],[-144,-44.5],[-153,-46.5],[x,-47.6],[-174,-48.3],[-180,-45.2]]:
+ const detour=north?[[-137,-39.9],[-144,-42.25],[-153,-45.30],[x,-47.6],[-174,-48.3],[-180,-45.2]]:
  [[-187,-39],bay(-184),bay(x),bay(-136),[-131,-18.8]]
  if(reverse)detour.push([-180,-42],[-174,-43.8],[-160.2,-43.8])
  if(!north&&pts[b][0]===-120.9)detour.push([-126,-20],[-122.5,-25])

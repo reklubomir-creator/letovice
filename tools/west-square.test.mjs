@@ -216,7 +216,8 @@ test('ice shop keeps its surveyed frontage and the yard loses only the false tra
  const house=m.buildings.find(b=>b.id===iceHouseId),annex=m.buildings.find(b=>b.id===iceYardAnnexId)
  assert.deepEqual(house.rings[0].slice(0,2),[old.slice(18,20),old.slice(20,22)].map(p=>p.map(x=>x/10)))
  assert.equal(annex.l,1)
- assert.equal(annex.roof.length,0)
+ assert.equal(annex.roof.length,2)
+ assert.ok(annex.roof[0].some((v,i)=>i%3===2&&v>0))
  const open=[-182,-2]
  assert.ok(!m.buildings.some(b=>pointIn(open,b.rings[0])))
  assert.ok(pointIn([-172,-4],annex.rings[0]))
@@ -229,6 +230,7 @@ test('ice shop keeps its surveyed frontage and the yard loses only the false tra
 test('ice-shop courtyard has separate winter garden and paving with no added road or parking',async()=>{
  const {iceYardTrees,iceYardSurfaces,iceHouseId,iceYardAnnexId}=await import('../src/west-square-layout.js')
  const [garden,court]=iceYardSurfaces
+ assert.equal(iceYardTrees.length,9)
  const {furnitureClearance}=await import('../src/topology.js')
  const f=furnitureClearance(m.lines,m.transport.crossings,m.buildings,m.zones,m.transport.lamps)
  assert.deepEqual(iceYardSurfaces.map(({id})=>m.zones.find(z=>z.id===id)?.k),['garden','paved'])
@@ -256,5 +258,17 @@ test('viaduct sidewalk continues at ground level, next to the road and into the 
  for(const p of viaductWalkCurb)assert.ok(!clear.inRoad(p),String(p))
  const foot=m.lines.find(l=>l.id===133610016)
  assert.equal(foot.k,'secondary')
+ assert.equal(m.lines.find(l=>l.id===delikasExitId).detail[4],1)
+})
+
+test('Delikas has a separate marked bus bay with planter boxes outside both paved paths',async()=>{
+ const {delikasPlanters,delikasBusBay,delikasBusBayDash,delikasExitId}=await import('../src/west-square-layout.js')
+ assert.equal(delikasPlanters.length,6)
+ for(const [x,y] of delikasPlanters)for(const u of [-.9,0,.9])for(const v of [-.36,.36]){
+  const p=[x+u,y+.18*u+v]
+  assert.ok(!clear.inRoad(p)&&!pointIn(p,delikasBusBay),String(p))
+ }
+ for(const p of [[-174,-48.3],[-163.6,-47.6],[-153,-45.30],[-144,-42.25]])assert.ok(pointIn(p,delikasBusBay),String(p))
+ assert.equal(delikasBusBayDash.length,8)
  assert.equal(m.lines.find(l=>l.id===delikasExitId).detail[4],1)
 })

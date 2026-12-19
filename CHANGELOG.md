@@ -1,3 +1,7 @@
+# 1.9.14.90
+
+- Za zmrzlinou nízký přístavek s čitelnou cihlově červenou střechou a pět doplněných korun v zahradě. U Delikasu podle podkladů řada betonových květináčů místo nesprávného obrubníku, zachovaný jediný výjezd a obnovený oddělený autobusový záliv stanoviště č. 5.
+
 # 1.9.14.89
 
 - Česká ulice: věrnější průčelí rybářských potřeb ZEKO, květinářství Ikebana, Rybářského domečku a holičství Straka ze srpnového Street View 2026. Dále vyhledatelné Technické služby, autoservis Foler a FERROKONT; půdorysy, trasy a parkování zůstávají.

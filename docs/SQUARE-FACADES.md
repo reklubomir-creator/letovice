@@ -115,3 +115,9 @@ Dodaný letecký pohled Mapy.com z 30. 7. 2024 a [ortofoto ČÚZK](https://ags.c
 ### Obrubník u Delikasu a jižní chodník pod viaduktem (1.9.14.88)
 
 Dva uživatelské snímky z 19. 12. 2026: neexistující druhý výjezd byl jen kreslený asfaltový klín přes obrubník, nikoli dopravní větev. Jediné silniční napojení zůstává u křižovatky naproti Tyršově. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.5707,49.54702,16.57191,49.54754&bboxSR=4326&imageSR=4326&size=1000,482&format=jpg&f=image) s navazujícími okraji chodníku, jehož skrytá část pod mostovkou je interpolovaná. Doplňuje se kresba při zemi, ne úroveň kolejí a ne jízdní dráha.
+
+### Přístavek, Delikas a záliv stanoviště 5 (1.9.14.90)
+
+Uživatelský snímek Mapy.com z 30. 7. 2024 upřesňuje terakotovou barvu a nízké členění střechy zahradního přístavku u zmrzliny; sníh ve scéně má zůstat hlavně u okapů, aby barva nezanikala. Srovnáním se snímkem ČÚZK doplněno pět orientačních pozic korun mimo již zakreslený průjezd. Přístavek není dřívější neexistující vysoké příčné křídlo.
+
+Dva dodané uliční pohledy Mapy.com z 29. 5. 2023 a letecký snímek z 30. 7. 2024 potvrzují místo zvýšeného obrubníku u Delikasu řadu betonových květináčů podél bílé čáry, zelenobílé sloupky dále na východ a autobusový záliv západně od zahrádky. Jde o [stanoviště 5](https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf). Dopravní simulace má dokreslenou existující odbočku obsluhy tohoto stanoviště, její vjezdový oblouk je posunut o necelé dva metry k vozovce, aby se autobus nekřížil s modelovými květináči. Výjezd parkoviště je nadále pouze proti Tyršově. Polohy a rozměry jsou modelové, nejde o navigační podklad.

@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.89
+# Checkpoint 19.12.2026 – 1.9.14.90
 
-- ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné členění střech a fotovoltaika hospodářské stavby, zahrady a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
+- ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné červený přístavek za zmrzlinou, fotovoltaika hospodářské stavby, stromy v zahradách a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
 - [Česká ulice](CESKA.md): čtyři doložená průčelí včetně ZEKO a Ikebany, sedm ověřených karet od viaduktu po západní část. Neověřené provozovny ani stání nepřibývají.
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.
@@ -12,7 +12,7 @@
 - Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 - Zvonička přání u stromu má po upřesnění čtvercový půdorys; ostatní detaily podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
-- Západní parkoviště: u Delikasu je souvislý obrubník bez falešné asfaltové odbočky, jediný výjezd proti Tyršově. Jižní chodník u lavičky navazuje pod viaduktem.
+- Delikas: oddělovací bílá čára a květináče, autobusový záliv stanoviště č. 5, jediný výjezd proti Tyršově. Jižní chodník nadále navazuje pod viaduktem.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.

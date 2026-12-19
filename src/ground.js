@@ -9,7 +9,7 @@ import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
 import {westLampHead,delikasInteriorRoads,iceYardTrees,viaductWalkCurb,viaductPedestrianApron} from './west-square-layout.js'
-import {paintDelikasClosedCurb,westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
+import {paintDelikasBay,westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
@@ -541,7 +541,7 @@ export function ground(a,data,trees){
    }
   }
  }
- paintDelikasClosedCurb(a)
+ paintDelikasBay(a)
  if(intersects(a.bounds,[-240,-71,-205,-43])){
   poly(terrainRing(viaductPedestrianApron).map(proj),mix(P.pave,P.snow,.77))
   line(terrainRing(viaductWalkCurb,false).map(p=>point(...p,.095)),mix(P.edge,P.snow,.24),.21*s)

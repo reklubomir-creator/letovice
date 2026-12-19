@@ -73,7 +73,7 @@ export const special=new Map([
  [273805369,['#e7d8c6','#777b70',1,4.3,'coop']],
  [113989527,['#e8a36f','#536451',1,3.8,'coop']],
  [113988425,['#c4c9cc','#575552',2,7.2,'bartova']],
- [iceYardAnnexId,['#cfb699','#b48248',1,2.65,'ice-yard-annex']],
+ [iceYardAnnexId,['#cfb699','#b04c37',1,2.65,'ice-yard-annex']],
  [113990097,['#f6deb7','#804632',2,7.1,'wine']],
  [113988674,['#f1dea9','#9c5035',2,7.4,'bread']],
  // id OSM, fasáda, krytina, počet viditelných podlaží, výška po římsu, druh výzdoby
@@ -1163,6 +1163,23 @@ function drawRoof(a,b){
     line([ps[0],ps[2],ps[1]],roof,.22*s)
     return
    }
+   if(kind==='ice-yard-annex'){
+    poly(ps,roof,mix(roof,P.dark,.22),Math.min(1.2,s*.20))
+    if(ps.length>=4){
+     // Thin snow along the eaves; leave the main terracotta planes readable.
+     const tails=ps.slice(2).reverse(),K=tails[0],N=tails.at(-1),q=[]
+     for(let i=0;i<=14;i++){
+      const u=i/14,t=.19+.10*Math.sin(i*1.07)+.055*rng()
+      q.push(xy(xy(A,B,u),xy(K,N,u),t))
+     }
+     poly([A,B,...q.reverse()],mix(P.snow,roof,.13))
+     if(s>2){
+      line([A,B],mix(roof,P.stone,.35),.14*s)
+      for(const row of [.38,.60,.82])line([xy(A,K,row),xy(B,N,row)],mix(roof,P.dark,.16),.055*s)
+     }
+    }
+    return
+   }
    poly(ps,roof,edge,Math.min(1.28,s*.3))
    if(!a.zbuf&&(s>2||b.spec))a.hits.push([b.id,ps,Math.max(...ps.map(p=>p[1]))])
    if(l<1||ps.length<3)return
@@ -1216,7 +1233,7 @@ function drawRoof(a,b){
     box(x-W*.6,y-H,W*1.2,.14*s,mix('#58534a',P.snow,.6))
    }
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ice-yard-annex'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1392,7 +1409,7 @@ export function buildings(a,city){
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??(!spec?westOfRailRoofs.get(id):undefined)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===iceHouseId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
