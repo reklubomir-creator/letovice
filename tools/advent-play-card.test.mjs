@@ -80,3 +80,13 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'missing')
  assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })
+
+test('the public Jiráskova correction keeps the same writable position ID and does not overlap its neighbor',async()=>{
+ const {cardMove}=await import('../src/advent-play-card.js')
+ const spot=cardSpots.find(p=>p.id===cardMove.id),neighbor=cardSpots.find(p=>p.id==='21')
+ assert.deepEqual([spot.x0,spot.y0,spot.x1,spot.y1],cardMove.next)
+ assert.deepEqual([(spot.x0+spot.x1)/2,(spot.y0+spot.y1)/2],[819,828])
+ assert.ok(spot.y0>neighbor.y1)
+ assert.deepEqual(cleanCard({22:15,21:6}),{22:15,21:6})
+ assert.ok(!cardSpots.some(p=>p.x0===cardMove.previous[0]&&p.y0===cardMove.previous[1]))
+})

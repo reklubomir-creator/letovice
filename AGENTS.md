@@ -13,6 +13,9 @@
 ## Nápovědy v hrací kartě 19.12.2026
 - Uživatel chce přiřadit veřejné nápovědy k číslům bez zveřejnění řešení. [Oficiální web města](https://www.letovice.net/letovicky-adventni-kalendar) odkazuje na [stránku pořadatelů](https://www.facebook.com/letovicky.adventni.kalendar). V kartě je odkaz a přepis veřejných karet č. 1–19 ze snímků dodaných uživatelem. Další čísla doplnit pouze z ověřených příspěvků, bez řešení či přiřazení k poloze. Podle upřesnění skrýt nápovědy k číslům již zapsaným v kartě, po smazání je znovu ukázat. V přehledu vždy zobrazit čísla 1–24, dostupnou nápovědu odemknout v den okénka o české půlnoci a nenahrazovat chybějící text odhadem. Místní ukládání a uzamčení fotek zachovat.
 
+## Hrací karta – Jiráskova 19.12.2026
+- Na veřejné kartě posunout pouze označené políčko na [Jiráskovu 871/28](https://mapy.com/s/barukazeho), přesně podle zaslaného bodu (49.5406684, 16.5831996). ID pozice 22 se nemění a není to řešení okénka. Ostatní polohy a místní postup zachovat. Vektorová návaznost ulice pouze zakrývá starý tisk.
+
 ## Trvalá omezení
 - Při každé další úpravě domu ověř podle snímků i sousední parkoviště a typ stání (podélné/kolmé/šikmé), zkontroluj průjezd i průchod a doloženou chybu oprav. V zimní podobě nech vánoční řetězy jen na potvrzené pohledové fasádě, mimo nápisy a výlohy; na bočních a zadních stěnách je vynechej (19.12.2026).
 - Při každé změně budovy ověř půdorys i vizuální přesahy vůči chodníkům a jízdním pruhům. Zkontroluj také odstup aut a značek, jejich viditelnost a skutečné pěší trasy. Ověř zákryt: chodec před stavbou je vidět, za ní se správně schová. Otestuj z různých natočení; nevytvářej průchody ani dveře bez podkladu (zadání 19.12.2026).

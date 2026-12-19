@@ -1,3 +1,7 @@
+# 1.9.14.72
+
+- Označené pole hrací karty přesunuto na Jiráskovu 871/28 pro všechny návštěvníky. Ostatní pole, nápovědy a dřívější zápisy stejné.
+
 # 1.9.14.71
 
 - Přehled ukazuje všech 24 čísel. Nápověda je dostupná od české půlnoci daného dne, pokud je v kartě její ověřený text. U zapsaných čísel se zobrazuje fajfka místo nápovědy.

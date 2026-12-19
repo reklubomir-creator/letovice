@@ -12,7 +12,14 @@ const rectangles=[
  [183,500,231,550],[39,505,86,555],[669,625,717,675],[5,679,53,729],
  [784,753,832,803],[684,802,732,852],[551,1115,598,1165],[756,1209,803,1259]
 ]
-export const cardSpots=rectangles.map(([x0,y0,x1,y1,fixed],i)=>({id:String(i+1),x0,y0,x1,y1,fixed}))
+// Token 22 is the template slot ID, not an advent number.
+// The supplied Mapy.com point projects to (819, 828) in the source map's artwork.
+export const cardMove=Object.freeze({id:'22',previous:[684,802,732,852],next:[797,807,841,849]})
+export const cardSpots=rectangles.map(([a,b,c,d,fixed],i)=>{
+ const id=String(i+1)
+ const [x0,y0,x1,y1]=id===cardMove.id?cardMove.next:[a,b,c,d]
+ return {id,x0,y0,x1,y1,fixed}
+})
 const writable=cardSpots.filter(p=>!p.fixed).map(p=>p.id),editable=new Set(writable)
 export const cardNumbers=Array.from({length:23},(_,i)=>i+1)
 // Calendar 2026: Czech local midnight in December is 23:00 UTC the preceding day.
@@ -88,6 +95,13 @@ export function mountAdventPlayCard(parent,mapURL){
  const problem=el('small',shell,'Mapku se nepodařilo načíst. Načti stránku znovu.','play-card-error');problem.hidden=true
  img.addEventListener('error',()=>{problem.hidden=false;view.hidden=true})
  img.src=mapURL
+ // Repair only the baked-in old square. Position it in map pixels so it tracks every zoom.
+ const patch=el('img',board,'','play-map-correction')
+ patch.alt='';patch.draggable=false
+ const artworkURL=new URL(mapURL,d.baseURI),patchURL=new URL('./hraci-karta-jiraskova.svg',artworkURL)
+ patchURL.search=artworkURL.search;patch.src=patchURL.href
+ patch.style.left=(682/cardWidth*100)+'%';patch.style.top=(800/cardHeight*100)+'%'
+ patch.style.width=(52/cardWidth*100)+'%';patch.style.height=(54/cardHeight*100)+'%'
  const info=el('small',shell,'','play-card-save')
  const rules=el('details',shell,'','play-card-rules')
  el('summary',rules,'Pravidla hry')
@@ -115,6 +129,7 @@ export function mountAdventPlayCard(parent,mapURL){
  for(const spot of cardSpots){
   if(spot.fixed)continue // 24 stays in the source image, never an editable marker.
   const pin=button(board,'',()=>choose(spot,pin),'play-map-spot');pin.dataset.spot=spot.id
+  if(spot.id===cardMove.id)pin.dataset.moved='true'
   pin.style.left=(spot.x0/cardWidth*100)+'%';pin.style.top=(spot.y0/cardHeight*100)+'%'
   pin.style.width=((spot.x1-spot.x0)/cardWidth*100)+'%';pin.style.height=((spot.y1-spot.y0)/cardHeight*100)+'%'
   pins.set(spot.id,pin)
