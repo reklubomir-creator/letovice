@@ -25,6 +25,7 @@
 - Opravit stávající model Družstevní 904/2 (budova 55936026) podle [východního uličního snímku](https://www.google.com/maps/@?api=1&map_action=pano&pano=wMxs0eHtTc-1NfLjQOtSRQ&heading=296&pitch=0) a [fotografie provozovny](https://www.studiomaiaa.cz/kontakt/). Dvě podlaží, tmavý sokl, úzké lososové pruhy, východní vstup blíže severnímu konci, nízká střecha s atikami. Ponechat skutečný půdorys, polohu adresy i sousední panelák a garáž. Sklon střechy je odhad.
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.8 | fasáda, východní vstup a nízká střecha Družstevní 904/2 | fd734ef | 312/312, build, 4 vizuální orientace a HTTPS Pages #482 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.6 | čtyři zahrady MŠ, sportoviště ZŠ a Medvědi podle panoramatu, zahrada SŠ | bf907d5 | 309/309, build, vizuální desktop a mobilní karta, HTTPS Pages #480 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.5 | první pokus o školní areály | 493c2c1 | CI #479 spadlo kvůli neúplně zapsanému souboru při přenosu, verze nebyla nasazená | nahrazeno verzí 1.9.14.6
