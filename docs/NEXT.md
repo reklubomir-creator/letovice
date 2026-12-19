@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.96
+# Checkpoint 19.12.2026 – 1.9.14.97
 
+- [Průchodní a Družstevní 2](PRUCHODNI.md): fotografie, balkony, překreslená stání, přilehlá garáž a světelná reklama.
 - [Výzdoba z večerních snímků](PROSINCOVA-SVETLA.md): AK Elektro, tři komety u Alberta, náměstí a Kavárna K+K; detail brány navazuje na sousední stavby.
 - [Hasičská zbrojnice](HASICKA.md): doložená čtvery vrata, krytý vstup, sv. Florián a stromy mimo výjezdy; současná sezónní fasádní výzdoba není doložená.
 - [Zámecká a podzámčí](ZAMECKA.md): Valea Caffé na doloženém východním křídle, rozdílné portály k ulici a dvorní zahrádka, štěrkové stání a historická brána.

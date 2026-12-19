@@ -1,3 +1,4 @@
+import {pruchodni,paintPruchodniParking} from './pruchodni-front.js'
 import {paintPhotoMotif,photoSquareStar} from './photo-holiday-lights.js'
 import {fireGardenTrees} from './fire-station.js'
 import {valea,paintValeaTerrace,paintCourtRamp} from './castle-court.js'
@@ -226,6 +227,7 @@ export function ground(a,data,trees){
  }
  const burial=data.zones.find(z=>z.id===47198373)
  if(burial&&near(burial))drawCemetery(a,data,burial)
+ if(visible(...point(743,205),32*s))paintPruchodniParking(a,zones.find(z=>z.id===pruchodni.parking))
  drawSchoolGround(a,data)
  drawPlaygroundSurfaces(a)
  recreation(a,data)

@@ -4,6 +4,11 @@ import {mix} from './palette.js'
 // Družstevní 904/2, ČSÚ/RÚIAN + tenant photograph and Street View Aug 2026.
 // Footprint stays in city geometry. Heights and the low roof rise are estimated.
 export const druzstevni2={id:55936026,levels:2,eave:6.05,ridgeRise:.73,parapetRise:1.04,eastEdge:2,doorFromSouth:.72}
+// The shared wall follows the surveyed main building's southern edge.
+export const druzstevniGarage={
+ id:-170400,ring:[[742.5,179.83],[749.19,178.91],[749.94,184.11],[743.22,185.03]],
+ path:437501998,detour:[[754.6,182.2],[751.6,185.32],[749.7,186.65],[742.25,187.26],[738.20,186.0],[734.7,185.5]]
+}
 const walls={cream:'#d7d1c7',grey:'#969496',pink:'#cb736d',dark:'#51525a',glass:'#526475',white:'#e5e3dd',lip:'#767680'}
 export function druzstevni2Frame([sw,nw,ne,se]){
  const at=(u,v)=>[sw[0]+u*(se[0]-sw[0])+v*(nw[0]-sw[0]),sw[1]+u*(se[1]-sw[1])+v*(nw[1]-sw[1])]
@@ -11,7 +16,7 @@ export function druzstevni2Frame([sw,nw,ne,se]){
  return {at,edge}
 }
 export function drawDruzstevni2(a,b,base){
- const {point,s,P,poly,line,add,zbuf,t}=a,{eave,ridgeRise,parapetRise,id}=druzstevni2
+ const {point,s,P,poly,line,add,zbuf,t,c}=a,{eave,ridgeRise,parapetRise,id}=druzstevni2
  const {at,edge}=druzstevni2Frame(b.rings[0]),depth=(base-329)*RELIEF*s
  const p=(u,v,z)=>[...point(...at(u,v),z,base),depth+z*s*UP]
  const faces=[]
@@ -63,6 +68,20 @@ export function drawDruzstevni2(a,b,base){
     window(.145,3.15,.058,1.48)
     window(.42,3.54,.048,.77);window(.59,3.57,.048,.77)
     if(s>2)for(const u of [.16,.33,.51,.69,.79])pane(u,5.24,.014,.12,walls.dark)
+    const b=.903,W=.147,y=4.05,r=.396
+    const swatches=['#f9f2da','#976e43','#f0eadc','#69ab40','#3a393c','#f0e2b9']
+    pane(b,y-.09,W+.017,2.52,'#40433f')
+    for(let i=0;i<swatches.length;i++){
+     const cc=t>.15?mix(swatches[i],i===3?'#7fff36':'#fff4d4',i===4?.07:.33):swatches[i]
+     const z=y+i*r,rr=W*.91
+     poly([q(b-rr/2,z),q(b+rr/2,z),q(b+rr/2,z+r-.026),q(b-rr/2,z+r-.026)],cc)
+     const txt=i===3?'MAiAA':i===1?'RBW':''
+     if(txt&&s>2.65){
+      const U=q(b-rr/2,z),V=q(b+rr/2,z),X=(V[0]+U[0])/2,Y=q(b,z+.12)[1]
+      c.save();c.textAlign='center';c.font='bold '+(.21*s)+'px sans-serif';c.fillStyle='#fff9d5'
+      c.fillText(txt,X,Y,Math.abs(V[0]-U[0])*.78);c.restore()
+     }
+    }
    }else{
     // Only the street-facing east and south sides have documented exact openings.
     for(const u of [.35,.66])window(u,3.62,.075,1.16)
@@ -84,5 +103,36 @@ export function drawDruzstevni2(a,b,base){
  add(Math.max(...keyApproach.map(p=>p[1])),()=>{
   for(const f of faces)a.paint(f.key,()=>{poly(f.pts,f.fill,mix(P.edge,P.ink,.22),Math.min(s*.13,.87));f.detail?.()})
   if(!zbuf)for(const f of faces)a.hits.push([id,f.pts,Math.max(...f.pts.map(p=>p[1]))])
+ })
+}
+
+
+export function drawDruzstevniGarage(a,base){
+ const {id,ring}=druzstevniGarage,{point,cam,s,P,t,zbuf,poly,line,visible}=a
+ if(s<.55||!visible(...point(746,182),12*s))return
+ const Z=(base-329)*RELIEF*s,H=2.40,faces=[]
+ const q=([x,y],z)=>[...point(x,y,z,base),Z+z*s*UP]
+ const face=(p,c,fn)=>{
+  const d=p.reduce((s,[x,y,z])=>s+y+z,0)/p.length
+  faces.push({p,c,fn,d,key:zbuf?.face(id,p)})
+ }
+ for(let i=0;i<4;i++){
+  const A=ring[i],B=ring[(i+1)%4]
+  const at=(u,h)=>q(A.map((v,j)=>v+(B[j]-v)*u),h)
+  face([q(A,0),q(B,0),q(B,H),q(A,H)],i===0?'#ada191':'#c6b7a0',()=>{
+   if(i!==1||s<.81)return
+   const frame=mix('#693a38',P.shadow,.16+.34*t)
+   for(const [a,b] of [[.06,.497],[.503,.94]]){
+    poly([at(a,.055),at(b,.055),at(b,2.25),at(a,2.25)],mix('#ad5349',P.shadow,.15+.37*t),frame,.105*s)
+    line([at(a+.018,1.16),at(b-.018,1.16)],mix('#8b3e39',P.shadow,.34*t),.073*s)
+   }
+   line([at(.5,.14),at(.5,2.24)],frame,.12*s)
+   line([at(.48,1.12),at(.522,1.12)],mix('#dfbf98',P.shadow,.34*t),.10*s)
+  })
+ }
+ face(ring.map(p=>q(p,H+.025)),mix('#9b968f',P.snow,.66))
+ faces.sort((a,b)=>a.d-b.d)
+ a.add(Math.max(...ring.map(r=>point(...r)[1])),()=>{
+  for(const f of faces)a.paint(f.key,()=>{poly(f.p,mix(f.c,P.shadow,.32*t),'#72685fad',.073*s);f.fn?.()})
  })
 }

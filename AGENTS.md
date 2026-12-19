@@ -83,6 +83,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.97 | Průchodní 1001/2 a přilehlá garáž se světelnou tabulí na Družstevní 904/2 podle uživatelských snímků | ruční přejímka čeká.
 - 19.12.2026 | 1.9.14.96 | Výzdoba u Alberta a na náměstí, AK Elektro a Kavárna K+K; napojený barokní portál a samostatný štít stodoly | ruční přejímka čeká. Nasazeno: GitHub Pages #570; 465/465 testů, noční pohledy a shoda osmi živých modulů ověřeny.
 - 19.12.2026 | 1.9.14.95 | Valea na východním křídle, vstupy, zahrádka, štěrkové stání a brána podle panoramatu; předchozí nepřesné umístění odstraněno | ruční přejímka čeká. Nasazeno: GitHub Pages #569; 464/464 testů, oba pohledy, noc a živé moduly ověřeny.
 - 19.12.2026 | 1.9.14.94 | Zbrojnice, socha sv. Floriána a zeleň podle fotografií a ČÚZK; vánoční výzdoba fasády pro 2026 nedoložena | ruční přejímka čeká. Nasazeno: GitHub Pages #568; 461/461 testů a živé vykreslení ověřeny.

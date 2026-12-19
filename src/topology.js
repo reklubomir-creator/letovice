@@ -1,3 +1,4 @@
+import {druzstevniGarage} from './druzstevni-2.js'
 import {elektroComets,photoSquareStar} from './photo-holiday-lights.js'
 import {valeaParking} from './castle-court.js'
 import {tyrsovaAxis,tyrsovaBells} from './tyrsova-centre.js'
@@ -134,6 +135,15 @@ function clearFurniture(data,find){
 export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
  data.zones.push(valeaParking)
+ // The attached photographed garage is not in the base extract. Keep
+ // the same footway and endpoints, with a short detour around its south side.
+ const access=lines.find(l=>l.id===druzstevniGarage.path)
+ if(access?.pts.length>2){
+  const pts=[...druzstevniGarage.detour,...access.pts.slice(2)]
+  Object.assign(access,distancePath(pts),{b:bounds(pts)})
+ }
+ const ring=druzstevniGarage.ring
+ buildings.push({id:druzstevniGarage.id,k:'garage',l:1,x:746.2,y:182.1,b:bounds(ring),rings:[ring],roof:[]})
  for(const row of extraSurveyedSigns)if(!data.props.some(([k,x,y])=>k===row[0]&&Math.hypot(x-row[1],y-row[2])<5))data.props.push(row)
  for(const l of lines){
   const t=levels?.[l.id]

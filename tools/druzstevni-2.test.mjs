@@ -22,7 +22,7 @@ test('Družstevní 904/2 uses the existing footprint and its eastern entrance, n
 })
 test('custom winter house renders and keeps address-building pick geometry',()=>{
  const P=palette(0),faces=[],painted=[],hits=[]
- drawDruzstevni2({point:(x,y,z)=>[x,y-z],s:3,t:0,P,hits,
+ drawDruzstevni2({point:(x,y,z)=>[x,y-z],s:3,t:0,P,hits,c:{save(){},restore(){},fillText(){}},
   poly:(pts,col)=>painted.push([pts,col]),line:()=>{},add:(_,fn)=>fn(),paint:(_,fn)=>fn(),
   zbuf:{face:(id,pts)=>{faces.push([id,pts]);return 1}},},b,345)
  assert.ok(faces.length>=10&&faces.every(([id,pts])=>id===druzstevni2.id&&pts.every(p=>p.every(Number.isFinite))))

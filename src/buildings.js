@@ -1,3 +1,4 @@
+import {pruchodni,paintPruchodniFront,pruchodniParts,paintPruchodniSolar} from './pruchodni-front.js'
 import {elektroStyles,paintElektro,paintElektroBox} from './photo-holiday-lights.js'
 import {drawFlorian} from './fire-station.js'
 import {valea,castleCourtSpecs,farmHip,paintValeaWall,valeaLanding,paintValeaRail,paintCourtGate,paintNorthBarnGable} from './castle-court.js'
@@ -35,7 +36,7 @@ import {drawMasarykStatue} from './masaryk-statue.js'
 import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {drawSchoolObjects} from './school-grounds.js'
 import {drawPublicPlayEquipment} from './playgrounds.js'
-import {drawDruzstevni2,druzstevni2} from './druzstevni-2.js'
+import {drawDruzstevni2,druzstevni2,drawDruzstevniGarage,druzstevniGarage} from './druzstevni-2.js'
 import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
@@ -57,6 +58,7 @@ const shops={
 export const special=new Map([
  ...schoolBuildingSpecs,
  ...castleCourtSpecs,
+ [pruchodni.id,['#e4e0d8','#797b7c',pruchodni.levels,pruchodni.eave,'apartments']],
  ...elektroStyles,
  ...viaductLowVolumes,
  ...Array.from(ceskaFronts,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,'ceska-front']]),
@@ -320,6 +322,7 @@ function facade(a,b,f){
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar'].includes(kind)){c.restore();return}
+ if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='elektro'){paintElektro(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return}
  if(kind==='valea'){paintValeaWall(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
@@ -1423,6 +1426,7 @@ export function buildings(a,city){
   }
   if(id===FORTNA_ID){fortna(a,b);continue}
   if(id===druzstevni2.id){drawDruzstevni2(a,b,base);continue}
+  if(id===druzstevniGarage.id){drawDruzstevniGarage(a,base);continue}
   const rng=random(Math.imul(166561,id)),spec=b.wing==='arts-annex'?artsSchoolAnnex:b.wing==='arts-street'?artsStreetWing:special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   const profile=spec?null:(b.profile||buildingProfile(b))
   let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
@@ -1433,7 +1437,7 @@ export function buildings(a,city){
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??(!spec?westOfRailRoofs.get(id):undefined)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===69728067?(farmHip(rings[0])||b.roof):id===valea.id?b.roof:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club','elektro'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===pruchodni.id?[]:id===69728067?(farmHip(rings[0])||b.roof):id===valea.id?b.roof:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club','elektro'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
@@ -1471,6 +1475,7 @@ export function buildings(a,city){
   surfaces(a,b)
   const landing=id===valea.id&&faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>s*.85)?valeaLanding(a,b):null
   const valeaRail=id===valea.id?paintValeaRail(a,b):null
+  const pruchodniDetail=pruchodniParts(a,b)
   const barnGable=paintNorthBarnGable(a,b)
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
@@ -1488,6 +1493,8 @@ export function buildings(a,city){
     facade(a,b,f)
    })
    drawRoof(a,b)
+   paintPruchodniSolar(a,b)
+   pruchodniDetail?.()
    barnGable?.()
    valeaRail?.()
    landing?.()
