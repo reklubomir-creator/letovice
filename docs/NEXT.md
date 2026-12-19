@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.14
+# Checkpoint 19.12.2026 – 1.9.14.15
+
+- Odbavovací budova autobusového terminálu podle [fotek DOPAZ](BUS-TERMINAL-BUILDING.md). Železniční budova beze změny.
 
 - U ZUŠ se chodník lokálně rozšiřuje pod ELP. Osa autobusu, označníky a parkování beze změny.
 

@@ -1,3 +1,7 @@
+# 1.9.14.15
+
+- Odbavovací budova autobusového nádraží Nádražní 1146/38 podle fotografií: světlá omítka, šedé pásy, dvě podlaží a štítové podkroví, nízký sokl, sedlová střecha a vstup od nástupišť.
+
 # 1.9.14.14
 
 - Místní rozšíření zasněženého chodníku pod ELP u ZUŠ. Sloup i tabule jsou za obrubníkem, dopravní trasa beze změny.

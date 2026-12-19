@@ -1,0 +1,4 @@
+# Odbavovací budova, Nádražní 1146/38
+- [Provozovatel DOPAZ](https://dopaz.cz/autobusova-linkova-doprava/), [letecký snímek](https://dopaz.cz/wp-content/uploads/2025/03/terminal.jpg) a [snímek od nástupišť](https://dopaz.cz/wp-content/uploads/2025/03/dji-20240904180243-0375-d.jpg): dvě plná podlaží a otvor ve štítovém podkroví, světlá fasáda s vodorovnými šedými pásy, tmavá sedlová střecha se střešními okny, modrý nápis na štítu a prosklený vstup od nástupišť.
+- [Uliční panorama 08/2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=RkTu6v00Zg1yCx6T4-nj0A&heading=44) potvrzuje odlišné uspořádání oken a jednoduchý šedý vstup od ulice. Neověřená zadní strana zůstává schematická; výšky a rozměry detailů jsou modelové.
+- OSM 432451779: beze změny půdorysu, tras, stanovišť nebo sousední budovy železniční stanice. Střecha zůstává v zimním stylu.

@@ -1,3 +1,4 @@
+import {busTerminal,busTerminalRoof,drawBusTerminalFacade,drawBusTerminalGable,drawBusTerminalSkylights} from './bus-terminal-building.js'
 import {drawCeramicChimney} from './ceramic-chimney.js'
 import {drawElps,squareElpReflection} from './elp.js'
 import {square150,drawSquare150Facade,drawSquare150Chimney} from './square-150.js'
@@ -55,7 +56,7 @@ export const special=new Map([
  [113989492,['#fff6df','#726375',4,13.8,'school']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
  [273611448,['#fff1d2','#504958',2,8.4,'station']],
- [432451779,['#ece6d8','#515068',1,4.7,'bus']],
+ [busTerminal.id,busTerminal.spec],
  [113989971,['#ead79d','#535c61',1,4.1,'capkova']],
  [113989789,['#b7b9b4','#424a4e',1,4.4,'firestation']],
  [113988467,['#f4ebcb','#6c5261',2,8,'hospital']],
@@ -329,6 +330,9 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='bus-terminal'){
+  drawBusTerminalFacade(a,L,h,f.j,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return
+ }
  if(kind==='square-150'){
   drawSquare150Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
  }
@@ -1130,7 +1134,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=kind==='bartova'?1:kind==='square-150'?.48:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
+ const [xyz,faces]=b.roofData,pts=[],r=['bartova','bus-terminal'].includes(kind)?1:kind==='square-150'?.48:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:.735
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1210,6 +1214,7 @@ function drawRoof(a,b){
    let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)
    let col=dy>0?(dx>0?P.ground:P.snow):dx>0?P.shade:mix(P.shade,P.snow,.5)
    let edge=mix(roof,P.dark,.28)
+   if(kind==='bus-terminal'&&ps.length===3){drawBusTerminalGable(a,b,ps,indices);return}
    if((kind==='retail-east'||kind==='penny')&&ps.length===3){
     poly(ps,b.color,edge,.13*s)
     line([ps[0],ps[2],ps[1]],roof,.22*s)
@@ -1240,11 +1245,12 @@ function drawRoof(a,b){
      }
     }
    }
+   if(kind==='bus-terminal'&&s>1.3)drawBusTerminalSkylights(a,ps)
    if(kind==='arts'&&s>1.3)drawArtsSkylights(a,ps,indices,xyz)
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1253,7 +1259,7 @@ function drawRoof(a,b){
    }
    })
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1411,7 +1417,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
