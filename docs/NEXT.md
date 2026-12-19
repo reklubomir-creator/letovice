@@ -1,5 +1,7 @@
 # Checkpoint 19.12.2026 – 1.9.14.20
 
+- Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
+
 - Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
 
 - Plynulost: první náhled konečného úhlu se připravuje dřív; [porovnání a další krok](CAMERA-STRESS.md).

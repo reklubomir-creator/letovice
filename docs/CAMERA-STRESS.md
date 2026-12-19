@@ -25,3 +25,15 @@ A/B proti aktuální 1.9.14.18: lokální desktop Chromium 1440 × 900, softwaro
 | Neúplný vykreslený podklad, součet | 0 | 0 |
 
 Kombinované tažení, zoom a Shift+otáčení také bez neúplných snímků (3 běhy na verzi a velikost 1440 × 900 / 390 × 844); konečné úhly se mírně liší, nepoužívat jako přesný výkonový A/B test. Bez měření na fyzickém iPhonu. Další krok: změřit delší podržení rotační šipky a střídání směru při zapnuté animaci dopravy; teprve podle výsledku upravovat cenu průběžného náhledu.
+
+
+## 1.9.14.20 – delší otáčení s dopravou po opravě chodců
+
+Lokální desktop Chromium 1440 × 900, softwarový renderer, zoom 10 nad náměstím. Simulace načetla místní dopravní data (226–231 silničních vozidel ve výpočetní frontě podle scénáře, ne počet vozidel na obrazovce); externí živá GPS se neměřila. Tři běhy na scénář. Držení rotační šipky přibližně 2,9 s; test změn střídal levou a pravou šipku po 0,95 / 0,9 / 0,5 / 0,38 s. Nejde o porovnání verzí.
+
+| Scénář | Nejdelší mezera podkladu během každého běhu | Odezva prvního náhledu po uvolnění | Neúplné snímky |
+| --- | ---: | ---: | ---: |
+| Držení šipky | 1 002–1 517 ms | 103–522 ms | 0 |
+| Změny směru | 509–737 ms | 292–421 ms | 0 |
+
+Animační smyčka přitom měla 49–60 volání za sekundu; tento údaj neznamená stejně plynulý podklad. Další krok: změřit zvlášť čas renderu workeru a prodlevu mezi hotovým náhledem a jeho použitím. Dlouhé držení je nejhorší scénář; žádný nový výkonový zásah se tímto měřením nenasazuje.

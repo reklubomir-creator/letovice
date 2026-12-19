@@ -41,7 +41,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.20 | oprava hloubky chodců před fasádou dle mobilního snímku | v práci | čeká na ověření | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.20 | oprava hloubky chodců před fasádou dle mobilního snímku | a0c2e82 | 330/330, 3 mobilní pohledy před/po a HTTPS Pages #494 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.19 | navazující krok plynulosti: předčasný výpočet náhledu cílového otočení | 31358bd | 328/328, A/B a mobilní gesto v Chromium, HTTPS Pages #493 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.18 | nádražní pěší koridory, přístupy a zákryt pod přístřešky | 80ee39f | 327/327, build, 4 vizuální pohledy a HTTPS Pages #492 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.17 | označníky 01–04 k obrubníku u ZUŠ | 1945f04 | 325/325, build, mobilní i desktopový náhled a HTTPS Pages #491 ověřeny | ruční přejímka čeká

@@ -5,3 +5,5 @@
 
 ## Revize po snímku uživatele, 1.9.14.20
 Půdorysy terminálu a pěší trasa byly v pořádku. Mobilní snímek ukázal jiný jev: fasáda odřízla postavě hlavu, přestože stála před ní. Při hloubkovém testu se výška terénu odečítala od polohy chodce, ale masky zdí zahrnovaly absolutní výšku. Nyní se srovnává vodorovná hloubka podle skutečné pozice v mapě. Stromy, mobiliář, přístřešky, světelné řetězy a postavy používají stejnou souřadnici; vlaky dál používají hloubku své stávající promítnuté stopy. Správný zákryt za skutečnou překážkou se zachovává.
+
+V mobilním Chromium (430 × 845) byl A/B test se třemi kontrolními chodci u vstupu a jedním za budovou, ve třech úhlech. V jednom čelním pohledu původní verze zobrazila asi 64 % kresby každého chodce před zdí, opravená vykreslila všechny celé; kontrolní postava za zdí v tomtéž pohledu zůstala skrytá. Jde o kontrolní pozice, nikoliv změnu pěších tras.
