@@ -1,6 +1,30 @@
+import {UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
 import {townRow} from './town-row-layout.js'
+
+// Czech flag: width along the fly is 3 units, height at the hoist is 2.
+export function townHallFlag(u,z,side){
+ const w=2.4,h=1.6,angle=Math.PI/9
+ const dx=Math.cos(angle),dy=Math.sin(angle)
+ const at=(x,y)=>[u+side*(x*dx-y*dy),-(z-x*dy-y*dx)*UP]
+ return [
+  [at(0,0),at(w,0),at(w,h/2),at(0,h/2)],
+  [at(0,h/2),at(w,h/2),at(w,h),at(0,h)],
+  [at(0,0),at(w/2,h/2),at(0,h)],
+ ]
+}
+
+function drawTownHallFlags(a,L,h,tint){
+ const {s,line,poly}=a
+ for(const side of [-1,1]){
+  const anchor=L/(2*s)+side*6,hoist=anchor+side*1.33,z=h/s/UP*.82
+  const p=([x,y])=>[x*s,y*s]
+  line([p([anchor,-h/s*.46]),p([hoist,-z*UP])],tint('#4a4140'),.13*s)
+  const flag=townHallFlag(hoist,z,side)
+  for(const [i,color] of ['#fffdf7','#d72732','#23498c'].entries())poly(flag[i].map(p),tint(color))
+ }
+}
 
 export function drawTownRowFront(a,b,f,{L,h,shade}){
  const row=townRow.get(b.id),j=f.j,{s,c,box,poly,P}=a
@@ -139,5 +163,6 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
   for(const t of row.doors)panes(t,1.28,2.35,2.35,{frame:tint('#665047'),door:true,columns:2})
  }
  drawSquareFrontGarland(a,b.id,j,L,h)
+ if(row.style==='town'&&s>=.85&&L/s>24)drawTownHallFlags(a,L,h,tint)
  return true
 }

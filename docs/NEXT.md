@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.39
+# Checkpoint 19.12.2026 – 1.9.14.40
 
+- Radnice 210/19: obnovené české vlajky na průčelí, celý list v poměru výšky k délce 2:3.
 - Dům 212/17: opravená výloha a nápis České spořitelny u samostatného vstupu. Služebna Policie ČR zůstává vedle ní.
 - Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Příště kontrola trojúhelníkového parkoviště na protějším břehu a navazujících průchodů.
 - Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
 import {townRow,townRowWalk} from '../src/town-row-layout.js'
-import {drawTownRowFront} from '../src/town-row-front.js'
+import {drawTownRowFront,townHallFlag} from '../src/town-row-front.js'
 import {squareFrontSegments} from '../src/square-front-garland.js'
 import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
 import {policeFleetLayout} from '../src/police-fleet.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {makeSearch} from '../src/places.js'
-import {along,intersects,pointIn} from '../src/geo.js'
+import {along,intersects,pointIn,UP} from '../src/geo.js'
 
 const data=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square')),A=[-61,6,40,44]
 m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
@@ -71,4 +71,27 @@ test('Česká spořitelna and the police are separate places behind distinct doo
  assert.ok(bank.x>police.x)
  const menu=search.lookup(113990012,bank.x,bank.y,12)
  assert.deepEqual(new Set(menu.related.map(p=>p.id)),new Set([bank.id,police.id]))
+})
+
+test('the town hall draws complete Czech flags only on its public front',()=>{
+ const dist=([x,y],[X,Y])=>Math.hypot(X-x,(Y-y)/UP),eq=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+ for(const side of [-1,1]){
+  const [white,red,blue]=townHallFlag(6,7,side)
+  const [a,b,c,d]=white,[e,f,g,h]=red
+  assert.deepEqual([d,c],[e,f]);assert.deepEqual([blue[0],blue[2]],[a,h])
+  eq(dist(a,h)/dist(a,b),2/3)
+  eq(dist(a,d),dist(d,h));eq(dist(d,blue[1]),dist(d,c)/2)
+  eq(dist(b,c)+dist(f,g),dist(a,h))
+  eq(dist(a,g),dist(b,h))
+ }
+ const polygons=[],s=4,scene={s,box(){},line(){},spark(){},glow(){},ellipse(){},P:{shadow:'#111e32'},c:{fillText(){}},poly(pts,col){polygons.push({pts,col})}}
+ const [id,cfg]=[...townRow].find(([,m])=>m.style==='town')
+ const W=30*s,h=cfg.H*s*UP,colors=['#fffdf7','#d72732','#23498c']
+ assert.ok(drawTownRowFront(scene,{id},{j:cfg.front},{L:W,h,shade:0}))
+ const flags=polygons.filter(p=>colors.includes(p.col))
+ assert.deepEqual(flags.map(p=>p.col),[...colors,...colors])
+ for(const {pts} of flags)for(const [x,y] of pts)assert.ok(x>0&&x<W&&y>-h&&y<0)
+ polygons.length=0
+ assert.equal(drawTownRowFront(scene,{id},{j:cfg.front+1},{L:W,h,shade:0}),false)
+ assert.ok(!polygons.some(p=>colors.includes(p.col)))
 })

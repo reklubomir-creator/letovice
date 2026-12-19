@@ -1,3 +1,7 @@
+# 1.9.14.40
+
+- Na průčelí radnice jsou opět obě české vlajky. Celý list má poměr 2:3, stejně široké bílé a červené pole a modrý klín do poloviny délky.
+
 # 1.9.14.39
 
 - U samostatného proskleného vstupu v domě 212/17 je správná modrá cedule České spořitelny; služebna Policie ČR má vedlejší vstup. Obě místa lze najít zvlášť.

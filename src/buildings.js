@@ -821,15 +821,6 @@ function facade(a,b,f){
    }
    c.restore()
   }
-  if(kind==='town'&&f.j===civicFrontEdge(b.id)&&len>24){
-   for(let side of [-1,1]){
-    let X=x+side*s*6
-    line([[X,-h*.46],[X+side*1.33*s,-h*.82]],P.ink,s*.13)
-    poly([[X+side*1.33*s,-h*.82],[X+side*2.78*s,-h*.76],[X+side*2.58*s,-h*.52],[X+side*1.13*s,-h*.58]],'#fbece3')
-    poly([[X+side*1.25*s,-h*.7],[X+side*2.62*s,-h*.64],[X+side*2.58*s,-h*.52],[X+side*1.13*s,-h*.58]],'#d72732')
-    poly([[X+side*1.33*s,-h*.82],[X+side*1.95*s,-h*.68],[X+side*1.13*s,-h*.58]],'#23498c')
-   }
-  }
   if(kind==='station'||kind==='bus'||kind==='school'||kind==='primary'){
    if(len>9){
     let label=kind==='station'?'LETOVICE':kind==='bus'?'BUS':kind==='primary'?'ZŠ':'MASARYKOVA  SŠ'
