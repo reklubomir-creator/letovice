@@ -1,3 +1,7 @@
+# 1.9.14.19
+
+- Při sérii otočení na počítači připravuje vykreslování náhled cílového úhlu ještě během pohybu. Použije jej až po dosažení stejné polohy kamery, pak přejde na ostrý obraz.
+
 # 1.9.14.18
 
 - Průchozí chodník a mezera u vlakové stanice, napojení vstupu bus terminálu a správný hloubkový zákryt přístřešků. Nízká kůlna zůstává za chodníkem u řeky.

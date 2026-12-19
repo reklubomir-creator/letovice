@@ -67,6 +67,14 @@ export function mousePanLead(u,v,prior,now,cost){
  const factor=Math.max(34,Math.min(170,(cost||120)+18))/Math.max(dt,8)
  return [(u-prior.u)*factor,(v-prior.v)*factor]
 }
+// Request the exact landing angle only when the current tween is likely to
+// finish while the worker is preparing this one frame. Never snap the camera.
+export function rotationPreviewAngle(turn,now,cost=0){
+ if(!turn)return null
+ const remaining=turn.start+turn.duration-now
+ const lead=Math.max(70,Math.min(190,(cost||115)+23))
+ return remaining>0&&remaining<=lead?((turn.to%4)+4)%4:null
+}
 export function easedPhase(now,start,duration){
  const f=Math.max(0,Math.min(1,(now-start)/duration))
  return {f,m:1-(1-f)**3}

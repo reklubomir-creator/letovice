@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.18
+# Checkpoint 19.12.2026 – 1.9.14.19
+
+- Plynulost: první náhled konečného úhlu se připravuje dřív; [porovnání a další krok](CAMERA-STRESS.md).
 
 - Pěší napojení u nádraží a zákryt přístřešků ověřen vůči půdorysům a jízdním pruhům. [Podklady](STATION-WALKS.md).
 

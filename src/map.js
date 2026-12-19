@@ -1,7 +1,7 @@
 import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
-import {animationDue,animationInterval,sceneWaiting,sceneRequest,previewScene,mousePanLead,easedPhase,hitGrid} from './performance.js'
+import {animationDue,animationInterval,sceneWaiting,sceneRequest,previewScene,mousePanLead,rotationPreviewAngle,easedPhase,hitGrid} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -30,6 +30,7 @@ export function createMap(raw,config,ready,fail){
  const ctx=city.getContext('2d',{alpha:false}),c=fx.getContext('2d'),busy=document.querySelector('#busy')
  const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq,raw.buildingAttributes?.transport?.levels)
  let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,overlayDirty=true,lastPaint=null,panTime=0,tween=null,turnTween=null,zoomTween=null,shifting=false
+ let landingPreview=null,turnSerial=0
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
   update(){dirty=overlayDirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
@@ -167,7 +168,7 @@ export function createMap(raw,config,ready,fail){
   const prior=turnTween?.to??M.q
   const from=M.q+Math.round((prior-M.q)/4)*4
   tween=zoomTween=null
-  turnTween={from,to:prior+degrees/90,point:M.world(),start:performance.now(),duration:230}
+  turnTween={from,to:prior+degrees/90,point:M.world(),start:performance.now(),duration:230,serial:++turnSerial}
   dirty=true;M.onMove()
  }
  angle.onclick=()=>{stopSpin();M.onBeforeMove();M.turn(0);M.onMove()}
@@ -233,12 +234,25 @@ export function createMap(raw,config,ready,fail){
   if(!initDone){initDone=true;ready()}
   M.renderMs=Math.round(res.ms);M.renderPixels=res.spec.w*res.spec.h
  }
+ function matchesLanding(spec){
+  return spec.turnSerial===turnSerial&&spec.future===!!config.future&&M.w===spec.width&&M.h===spec.height&&spec.t===M.t&&spec.activityMode===config.time
+ }
  function done(res){
   if(res.error){console.error(res.error,res.trace);fallback();return}
   building=false;busy.style.display='none'
   const {w,h,s,q,t,u,v}=res.spec
   if(res.spec.preview){
    previewCost=previewCost?previewCost*.7+res.ms*.3:res.ms
+   if(res.spec.turnSerial!=null){
+    if(matchesLanding(res.spec)){
+     if(accepts(res.spec)){useScene(res);return}
+     if(turnTween?.serial===res.spec.turnSerial){
+      landingPreview?.bitmap?.close?.()
+      landingPreview=res;dirty=true;return
+     }
+    }
+    res.bitmap.close?.();dirty=true;return
+   }
    if(res.spec.future===!!config.future&&M.w===res.spec.width&&M.h===res.spec.height){
     if(accepts(res.spec)){useScene(res);return}
     if(moving()){
@@ -287,6 +301,11 @@ export function createMap(raw,config,ready,fail){
  }else fallback()
  let lastPose=null
  function redraw(now){
+  if(landingPreview){
+   const {spec}=landingPreview,valid=matchesLanding(spec)
+   if(valid&&accepts(spec)){useScene(landingPreview);landingPreview=null}
+   else if(!valid||turnTween?.serial!==spec.turnSerial){landingPreview.bitmap.close?.();landingPreview=null}
+  }
   const {u,v,w,h,z,t,q,ratio}=M,S=prev?.spec
   const future=!!config.future,clockMinute=Math.floor(Date.now()/60000),activityMode=config.time
   const active=moving(now),ahead=active&&desktopPan,margin=ahead?.10:.24
@@ -311,12 +330,17 @@ export function createMap(raw,config,ready,fail){
    if(painted||overlayDirty)M.onDraw()
    if(!tween&&!turnTween&&!zoomTween&&!need&&M.arrived){const show=M.arrived;M.arrived=null;show()}
   }
-  if(need&&!building&&!backup?.loading){
+  if(need&&!building&&!landingPreview&&!backup?.loading){
    const preview=previewScene(S,view,active)
    const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120
     ?ahead?mousePanLead(u,v,lastPose,now,previewCost):[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
-   const spec=sceneRequest(view,preview,previewCost,velocity,ahead)
-   const equivalent=lastRequest&&['q','u','v','s','w','h','t','preview','future','clockMinute','activityMode'].every(k=>lastRequest[k]===spec[k])
+   const landing=worker&&preview&&waiting?rotationPreviewAngle(turnTween,now,previewCost):null
+   let spec
+   if(landing!=null){
+    const [u,v]=camera(height,landing).proj(...turnTween.point)
+    spec=sceneRequest({...view,u,v,q:landing,turnSerial:turnTween.serial},true,previewCost)
+   }else spec=sceneRequest(view,preview,previewCost,velocity,ahead)
+   const equivalent=lastRequest&&['q','u','v','s','w','h','t','preview','future','clockMinute','activityMode','turnSerial'].every(k=>lastRequest[k]===spec[k])
    if(!equivalent||!S||waiting){
     lastRequest=spec;building=true
     if(worker)worker.postMessage(spec)
@@ -345,7 +369,7 @@ export function createMap(raw,config,ready,fail){
   }
   if(turnTween){
    const {f,m}=easedPhase(now,turnTween.start,turnTween.duration)
-   bearing(turnTween.from+(turnTween.to-turnTween.from)*m,turnTween.point)
+   bearing(f===1?turnTween.to:turnTween.from+(turnTween.to-turnTween.from)*m,turnTween.point)
    if(f===1){turnTween=null;dirty=true}
   }
   if(zoomTween){

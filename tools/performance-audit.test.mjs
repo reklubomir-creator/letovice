@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sceneWaiting,sceneRequest,previewScene,mousePanLead,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
+import {sceneWaiting,sceneRequest,previewScene,rotationPreviewAngle,mousePanLead,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
 import {depthTiles,DEPTH_TILE} from '../src/depth.js'
 import {recoverTrip} from '../src/pedestrian-trips.js'
 import {pointIn} from '../src/geo.js'
@@ -89,4 +89,15 @@ test('settled rotation renders one fast frame at the final angle, then sharpens'
  assert.equal(sceneWaiting(interim,view),false)
  assert.equal(previewScene(interim,view,false),false)
  assert.ok(interim.w*interim.h<sceneRequest(view,false).w*sceneRequest(view,false).h)
+})
+
+test('desktop rotation previews target the exact wrapped angle once inside measured lead time',()=>{
+ const turn={start:100,duration:230,to:-5/90}
+ assert.equal(rotationPreviewAngle(turn,100,60),null)
+ assert.equal(rotationPreviewAngle(turn,200,60),null)
+ assert.equal(rotationPreviewAngle(turn,250,60),4-5/90)
+ assert.equal(rotationPreviewAngle(turn,190,170),4-5/90)
+ assert.equal(rotationPreviewAngle(turn,330,170),null)
+ assert.equal(rotationPreviewAngle(null,250,170),null)
+ assert.equal(rotationPreviewAngle({...turn,to:4.5},250,60),.5)
 })
