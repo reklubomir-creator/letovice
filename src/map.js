@@ -1,3 +1,4 @@
+import {viewportFold} from './fold-viewport.js'
 import {squareHomeFrame,refitSquareHome} from './square-home.js'
 import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
@@ -29,6 +30,7 @@ export async function load(onload){
 export function createMap(raw,config,ready,fail){
  const city=document.querySelector('#city'),fx=document.querySelector('#weather')
  const ctx=city.getContext('2d',{alpha:false}),c=fx.getContext('2d'),busy=document.querySelector('#busy')
+ const fold=viewportFold(city,fx)
  const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq,raw.buildingAttributes?.transport?.levels)
  let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,overlayDirty=true,lastPaint=null,panTime=0,tween=null,turnTween=null,zoomTween=null,shifting=false
  let landingPreview=null,turnSerial=0,homeFocus=null
@@ -53,6 +55,7 @@ export function createMap(raw,config,ready,fail){
  function resize(){
   let w=city.clientWidth,h=city.clientHeight
   if(!w||!h||(w===M.w&&h===M.h))return
+  const folding=initDone&&fold.start({w:M.w,h:M.h},{w,h},config.motion)
   M.w=w;M.h=h
   M.ratio=Math.min(1.05,Math.max(.63,Math.min(1,1480/w)),w<720?1:.84)
   city.width=Math.round(w*M.ratio);city.height=Math.round(h*M.ratio)
@@ -63,7 +66,8 @@ export function createMap(raw,config,ready,fail){
   }
   fx.width=w;fx.height=h;c.imageSmoothingEnabled=false
   lastPaint=null;dirty=overlayDirty=true
-  if(homeFocus&&refitSquareHome(homeFocus.frame,squareHomeFrame(w,h,homeFocus.place)))M.showHome(homeFocus.place,false)
+  if(folding&&homeFocus)homeFocus.frame=squareHomeFrame(w,h,homeFocus.place)
+  if(!folding&&homeFocus&&refitSquareHome(homeFocus.frame,squareHomeFrame(w,h,homeFocus.place)))M.showHome(homeFocus.place,false)
  }
  resize()
  new ResizeObserver(resize).observe(city)
@@ -339,6 +343,7 @@ export function createMap(raw,config,ready,fail){
     const l=Math.floor(x*ratio),top=Math.floor(y*ratio)
     ctx.drawImage(prev.bitmap,l,top,Math.ceil((x+S.w*k)*ratio)-l,Math.ceil((y+S.h*k)*ratio)-top)
     lastPaint=current
+    fold.show()
    }
    if(painted||overlayDirty)M.onDraw()
    if(!tween&&!turnTween&&!zoomTween&&!need&&M.arrived){const show=M.arrived;M.arrived=null;show()}

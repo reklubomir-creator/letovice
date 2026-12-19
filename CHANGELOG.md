@@ -1,3 +1,7 @@
+# 1.9.14.101
+
+- U skládacího dotykového displeje plynule odkryje rozložení širší mapu a složení přejde na užší výřez. Střed, zoom a natočení se nemění. Běžné otočení displeje ani snížený pohyb efekt nespouštějí.
+
 # 1.9.14.100
 
 - Při otáčení dvěma prsty se kreslí menší okolí mimo viditelný výřez. Náhled stále pokrývá celý displej, výsledný ostrý obraz i ovládání zůstávají stejné.
