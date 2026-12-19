@@ -9,6 +9,7 @@ import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
 import {policeFleetLayout} from '../src/police-fleet.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
+import {makeSearch} from '../src/places.js'
 import {along,intersects,pointIn} from '../src/geo.js'
 
 const data=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square')),A=[-61,6,40,44]
@@ -60,5 +61,14 @@ test('main front paintings render five distinct layouts without inventing shop l
   assert.ok(drawTownRowFront(scene,{id},{j:m.front},{L:112,h:34,shade:.1}))
   assert.equal(drawTownRowFront(scene,{id},{j:(m.front+4)%8+10},{L:112,h:34,shade:.1}),false)
  }
- for(const label of ['Kavárna K+K','OBUV','POLICIE','MĚSTSKÝ ÚŘAD'])assert.ok(draw.includes(label))
+ for(const label of ['Kavárna K+K','OBUV','POLICIE','ČESKÁ','spořitelna','MĚSTSKÝ ÚŘAD'])assert.ok(draw.includes(label))
+ assert.ok(!draw.includes('MÓDNÍ DOPLŇKY'))
+})
+
+test('Česká spořitelna and the police are separate places behind distinct doors in 212/17',()=>{
+ const search=makeSearch(m,data('search')),bank=search.search('Česká spořitelna')[0],police=search.search('Policie ČR')[0]
+ assert.equal(bank.id,'ceska-sporitelna-letovice');assert.equal(police.id,'policie-cr')
+ assert.ok(bank.x>police.x)
+ const menu=search.lookup(113990012,bank.x,bank.y,12)
+ assert.deepEqual(new Set(menu.related.map(p=>p.id)),new Set([bank.id,police.id]))
 })

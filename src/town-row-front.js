@@ -82,11 +82,34 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
    panes(.926,1.18,2.64,1.98)
    label(.235,3.18,3.27,'OBUV','bold','#423e34','#eddfc9')
   }else if(police){
-   for(const u of [.11,.24,.52,.67,.95])panes(u,2.24,2.79,1.91,{columns:2})
-   panes(.38,1.65,2.70,2.70,{columns:2,door:true})
-   panes(.857,1.72,2.70,2.70,{columns:2,door:true})
-   label(.857,3.19,3.15,'POLICIE','bold','#25252a','#e6c668')
-   label(.31,3.22,5.9,'MÓDNÍ DOPLŇKY','bold','#e6eef4','#4e7598',.34)
+   band(.68,.68,tint('#513c37'))
+   if(s>2.7){
+    const mortar=tint('#94837c')
+    for(let i=1;i<4;i++){
+     const y=i*.165
+     band(y,.021,mortar)
+     for(let x=(i%2)*.24;x<L/s;x+=.48)R(x,y,.021,.167,mortar)
+    }
+   }
+   strip(.027,.326,2.77,2.04,3)
+   strip(.434,.741,2.77,2.04,3)
+   panes(row.doors[0],1.79,2.77,2.77,{columns:2,door:true})
+   panes(row.doors[1],1.52,2.57,2.57,{columns:2,door:true})
+   for(const u of [.765,.793])R(u*L/s-.18,1.31,.36,1.20,tint('#524034'))
+   label(.827,3.10,1.20,'POLICIE','bold','#25252a','#e6c668',.30)
+   const W=Math.min(8.7,.45*L/s),X=.36*L/s,C='#174d82'
+   R(X-W/2,3.71,W,.70,tint('#82b4de'))
+   if(s>=1.46){
+    c.fillStyle=tint(C);c.textAlign='left'
+    c.font='bold '+Math.max(3,.365*s)+'px sans-serif'
+    c.fillText('ČESKÁ',(X-.76)*s,-3.36*s,1.27*s)
+    c.font=''+Math.max(2,.265*s)+'px sans-serif'
+    c.fillText('spořitelna',(X-.76)*s,-3.10*s,1.31*s)
+    const red=tint('#c5372e')
+    R(X+.61,3.54,.34,.083,red);R(X+.61,3.40,.34,.088,red)
+    R(X+.87,3.48,.082,.15,red);R(X+.615,3.42,.09,.13,red)
+    a.ellipse((X+.78)*s,-3.61*s,.058*s,.051*s,red)
+   }
   }
  }else if(row.style==='town'){
   band(.54,.54,tint('#8d7e76'))

@@ -1,3 +1,7 @@
+# 1.9.14.39
+
+- U samostatného proskleného vstupu v domě 212/17 je správná modrá cedule České spořitelny; služebna Policie ČR má vedlejší vstup. Obě místa lze najít zvlášť.
+
 # 1.9.14.38
 
 - Řada u radnice má pět odlišených průčelí, doložené výlohy, vstupní cíle a souvislý chodník. Před radnicí zůstává volná plocha; sousední podélná stání u vinotéky beze změny.
