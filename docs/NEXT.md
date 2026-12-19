@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.34
+# Checkpoint 19.12.2026 – 1.9.14.35
 
+- Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování. Po této odbočce navázat na 1065/11.
 - U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza. Další je sousední 1065/11; před úpravou ověřit čelní i boční průčelí, stávající podloubí, průchod a parkování.
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.

@@ -1,3 +1,5 @@
+import {albert} from './albert-layout.js'
+import {drawAlbertWall,drawAlbertFront} from './albert-front.js'
 import {square215,drawSquare215Awning} from './square-215.js'
 import {square216,drawSquare216Facade,drawSquare216Balconies} from './square-216.js'
 import {squareCrossHouses,drawCrossFacade,crossRoof,crossRoofDetails} from './square-cross-houses.js'
@@ -42,7 +44,7 @@ export const special=new Map([
  [113989184,['#dca79e','#7c7472',3,10.7,'mas11']],
  [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
  [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
- [113988594,['#e7e8e4','#687783',1,5.3,'albert']],
+ [albert.id,['#e7e8e4','#394651',1,albert.height,'albert']],
  [570907968,['#f2dfc0','#a84e38',1,5.35,'penny']],
  [640382219,['#f3e5ce','#a84e38',1,5.35,'retail-east']],
  [273805369,['#e7d8c6','#777b70',1,4.3,'coop']],
@@ -525,7 +527,10 @@ function facade(a,b,f){
   }
   c.restore();return
  }
- if(['albert','penny','coop','retail-east'].includes(kind)){
+ if(kind==='albert'){
+  drawAlbertWall(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
+ }
+ if(['penny','coop','retail-east'].includes(kind)){
   retailWall(a,b,f.j,L,h,len)
   c.restore();return
  }
@@ -1443,7 +1448,7 @@ export function buildings(a,city){
   surfaces(a,b)
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
-  const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):null
+  const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   add(sort,()=>{

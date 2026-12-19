@@ -1,3 +1,4 @@
+import {albert,albertPlatform} from './albert-layout.js'
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
 import {surveyedShelters,albinaShelterFrame,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {havelBust,havelParkTree,havelParkBenches,isReplacedHavelParkTree} from './havel-bust.js'
@@ -39,7 +40,10 @@ export function pedestrianClearance(data){
   const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h){const k=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell));if(!visual.has(k))visual.set(k,[]);visual.get(k).push(o)}
  }
  const polygon=rings=>{if(rings?.[0]?.length>2)insert({rings},bounds(rings[0]))}
- for(const b of data.buildings||[])if(b.id!==55935891&&!isSurveyedShelterBuilding(b.id))polygon(b.rings)
+ for(const b of data.buildings||[])if(b.id!==55935891&&!isSurveyedShelterBuilding(b.id)){
+  polygon(b.rings)
+  if(b.id===albert.id)for(const ring of albertPlatform(b.rings[0]))polygon([ring])
+ }
  const school=(data.buildings||[]).find(b=>b.id===55935891)
  const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)

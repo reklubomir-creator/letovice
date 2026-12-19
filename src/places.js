@@ -70,7 +70,7 @@ export const places=[
  ['ms-komenskeho','Mateřská škola – Komenského',664.5,227.3,9,7,[55935890],'Komenského 671/11','Pracoviště Mateřské školy Letovice.','ms skolka materska skola komenskeho'],
  ['ms-capkova','Mateřská škola – Čapkova',-23.2,115.8,9,4,[113989971],'Čapkova 802/10','Pracoviště Mateřské školy Letovice.','ms skolka materska skola capkova'],
  ['ms-trebetinska','Mateřská škola – Třebětínská',916.4,-1377.8,9,7,[394959882],'Třebětínská 28/19','Pracoviště Mateřské školy Letovice v Třebětíně.','ms skolka materska skola trebetin'],
- ['albert','Albert supermarket',86.7,-85.4,8,5,[113988594],'Českobratrská 1028/2a','Prodejna na této adrese byla podle investora otevřena 1. listopadu 2025. Vzhled je stylizovaný podle dostupných podkladů.','potraviny supermarket obchod'],
+ ['albert','Albert supermarket',86.7,-85.4,8,5,[113988594],'Českobratrská 1028/2a','Prodejna na této adrese byla podle investora otevřena 1. listopadu 2025. Průčelí, schody a zábradlí jsou stylizované podle uličních fotografií.','potraviny supermarket obchod'],
  ['penny','PENNY Market',34.6,-475.4,7,5,[570907968],'Pražská 1120/25','Supermarket s červeným značením a krytým prostorem pro nákupní vozíky.','potraviny supermarket obchod kik'],
  ['coop-albina','COOP Jednota – Albína Krejčího',513.7,231.3,9,7,[273805369],'Albína Krejčího 840/2','Prodejna potravin.','coop jednota potraviny obchod'],
  ['coop-prazska','COOP Jednota – Pražská',126,-746.9,10,4,[113989527],'Pražská 807/48','Prodejna s oranžovou fasádou a krytým vstupem.','coop jednota potraviny obchod'],

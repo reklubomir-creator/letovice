@@ -1,3 +1,7 @@
+# 1.9.14.35
+
+- Albert na Českobratrské má tmavé průčelí se zelenou linkou, prosklený vstup vpravo, kruhové logo, vyvýšený chodník se schody a kolmou parkovací řadu.
+
 # 1.9.14.34
 
 - Trafika 215/9 vypadá opět jako před úpravou. Původní výloha, vstupy, modrá cedule, výška a střecha jsou zpět; jediný přidaný prvek je markýza.

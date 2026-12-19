@@ -1,3 +1,4 @@
+import {albert,albertFrontPoint,albertApproach} from './albert-layout.js'
 import {square216} from './square-216.js'
 import {squareCrossHouses} from './square-cross-houses.js'
 import {square148} from './square-148.js'
@@ -14,6 +15,10 @@ export function buildingEntrances(buildings,area,r){
   const profile=buildingProfile(b)
   if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
   const ring=b.rings[0]
+  if(b.id===albert.id){
+   const door=albertFrontPoint(ring,albert.entrance),p=albertApproach(ring),d=albert.steps+.57
+   result.push({id:'door:'+b.id+':'+albert.front+':stairs',door,p,normal:[(p[0]-door[0])/d,(p[1]-door[1])/d]});continue
+  }
   for(let j=0;j<ring.length;j++){
    const p=ring[j],q=ring[(j+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
    if(L<3||L>60)continue
