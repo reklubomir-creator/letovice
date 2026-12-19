@@ -1,3 +1,7 @@
+# 1.9.14.81
+
+- Tyršova podle Street View z července 2026: navazující chodníky i přes snížené vjezdy, skutečná dvoupodlažní klubovna AFK s plochou střechou, nápisem, znakem a dlážděným předpolím. Modré zvonky a Masarykova socha mají lepší kontrast proti sněhu. Doplněno pět doložených stromů. Přejezd a řízení dopravy beze změny.
+
 # 1.9.14.80
 
 - Tyršova od Masarykovy SŠ k přejezdu P6815: osm úseků dlažby podle ortofota s mezerami u vjezdů a čtyři opravy barev střech včetně AFK. Vyznačení přejezdu, trasy a parkování se nemění.

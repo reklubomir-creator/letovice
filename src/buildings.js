@@ -1,3 +1,4 @@
+import {afkClub,paintAfkFacade} from './afk-front.js'
 import {tyrsovaFacades,tyrsovaFlat} from './tyrsova-centre.js'
 import {tyrsovaSouthRoofs} from './tyrsova-south.js'
 import {schoolBuildingSpecs,flatSchoolRoof,trebetinskaRoof,secondaryVolumes,schoolWingRoof,spektrumRoofDetails,schoolPorch,drawReviewedSchool} from './school-buildings.js'
@@ -48,6 +49,7 @@ const shops={
 export const special=new Map([
  ...schoolBuildingSpecs,
  ...tyrsovaFacades,
+ [afkClub.id,[afkClub.wall,afkClub.roof,2,afkClub.height,'afk-club']],
  ...Array.from(squareCrossHouses,([id,p])=>[id,['#e3dda8','#8e5140',2,p.eave,'square-cross']]),
  [square148.id,['#8d8069','#965342',square148.levels,square148.eave,'square-148']],
  [square679.id,['#e3e1da','#79504c',2,square679.eave,'square-679']],
@@ -305,6 +307,7 @@ function facade(a,b,f){
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(kind==='station-shed'){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(kind==='afk-club'){paintAfkFacade(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
  if(kind==='bus-terminal'){
   drawBusTerminalFacade(a,L,h,f.j,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return
  }
@@ -1362,7 +1365,7 @@ export function buildings(a,city){
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed','afk-club'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){

@@ -28,7 +28,7 @@ export function drawMasarykStatue(a){
   for(let i=0;i<lo.length;i++){const j=(i+1)%lo.length;face([lo[i],lo[j],hi[j],hi[i]],palette[i%palette.length])}
   if(cap)face(hi,palette[1])
  }
- const stone=['#a6a59c','#e1dfd5','#c6c5bb','#a9a9a1'],figure=['#aba99f','#c6c1b4','#d8d5ca','#ebe6d8','#dfdbcf','#c9c7bc','#b8b7ae','#b2b0a7']
+ const stone=['#81807a','#c9c6ba','#a7a69d','#92918b'],figure=['#9d9b91','#bbb7ab','#d4d0c4','#e5e0d2','#dad5c9','#c5c1b7','#adaaa2','#a5a197']
  const block=(u,v,w,d,z,h,pal)=>layer(corners(u,v,w,d,z),corners(u,v,w,d,z+h),pal,true)
  block(0,0,.53,.45,0,.11,stone)
  block(0,0,.365,.325,.11,.99,stone)
@@ -59,7 +59,7 @@ export function drawMasarykStatue(a){
  }
  faces.sort((a,b)=>a.depth-b.depth)
  a.add(y,()=>{
-  for(const f of faces)a.paint(f.key,()=>a.poly(f.pts,mix(f.fill,P.shadow,t*.24)))
+  for(const f of faces)a.paint(f.key,()=>a.poly(f.pts,mix(f.fill,P.shadow,t*.13),s>=1.45?mix('#574e48',P.ink,.28)+'c8':undefined,.105*s))
   if(!zbuf)for(const f of faces)a.hits.push([id,f.pts,y])
  })
 }

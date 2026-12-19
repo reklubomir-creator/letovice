@@ -40,7 +40,7 @@ test('warm road lamps and cool bell outlines render from four headings and glow 
  for(let angle=0;angle<7;angle+=Math.PI/2)for(const t of [0,.9]){
   const ink=[],glows=[]
   tyrsovaBellLamp({cam:{C:Math.cos(angle),S:Math.sin(angle)},s:5,t,P:{ink:'#253049',dark:'#293047',stone:'#878c7d'},line:(p,c)=>ink.push([p,c]),ellipse:()=>{},glow:(...a)=>glows.push(a)},50,75,25,-1)
-  assert.ok(ink.some(([p,c])=>p.length>20&&(t===0?c==='#e0e5e9':c==='#eeffff')))
+  assert.ok(ink.some(([p,c])=>p.length>20&&(t===0?c==='#33496f':c==='#233b78')))
   assert.equal(glows.length,t===0?0:2)
  }
 })

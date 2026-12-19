@@ -10,6 +10,9 @@
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
+## Tyršova – návaznost, AFK, kontrast a zeleň 19.12.2026
+- Uživatel žádá opravit nenavazující chodníky a klubovnu AFK podle Street View. Zvonky a socha T. G. Masaryka na světlém podkladu splývají, zvýšit kontrast bez změny polohy. Do navazující revize celé části za kolejemi zahrnout i doložené stromy. [Prameny](docs/TYRSOVA-SOUTH.md).
+
 ## Tyršova ke kolejím a popis radnice 19.12.2026
 - Navázat na část Tyršovy od SŠ k P6815: ověřené dlažby s mezerami u vjezdů a barvy střech podle ortofota. Neměnit vozovku, přejezd, parkování, jízdní ani pěší trasy. [Podklady](docs/TYRSOVA-SOUTH.md).
 - V kartě radnice výslovně vysvětlit, že vstup je mimo osu štítu i ve skutečnosti a nejde o chybu mapy.

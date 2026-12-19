@@ -16,13 +16,15 @@ export function tyrsovaBellLamp(a,x,y,H,side){
  const bx=x+.87*s*swing,by=top+1.52*s
  line([[x,by-.46*s],[bx,by-.46*s],[x,by+.14*s]],mix(P.dark,P.stone,.30),Math.max(.35,.07*s))
  const path=ps=>ps.map(([u,v])=>[bx+u*s*swing,by-v*s*.81])
- if(t>.18){
-  glow(bx,by,s*1.72,'#455eff',t*.36)
-  line(path(profile),'#4083ff',Math.max(1.05,.40*s))
-  line(path(rim),'#5698ff',Math.max(.7,.19*s))
- }
- line(path(profile),t>.18?'#eeffff':'#e0e5e9',Math.max(.55,.18*s))
- line(path(rim),t>.18?'#c5ecff':'#a6bbce',Math.max(.38,.09*s))
+ // A dark outer contour separates the light tubes from snow and light walls.
+ const night=t>.18
+ if(night)glow(bx,by,s*1.35,'#3758dc',t*.21)
+ line(path(profile),night?'#233b78':'#33496f',Math.max(1.02,.37*s))
+ line(path(rim),night?'#233b78':'#33496f',Math.max(.69,.24*s))
+ line(path(profile),night?'#3c7bff':'#506a9e',Math.max(.71,.24*s))
+ line(path(rim),night?'#619bff':'#5e79ac',Math.max(.48,.15*s))
+ line(path(profile),night?'#a6cbff':'#b8c5dd',Math.max(.38,.09*s))
+ line(path(rim),night?'#a0caff':'#9aaed2',Math.max(.34,.06*s))
 }
 const samples=(a,b)=>{const n=Math.max(1,Math.ceil((b-a)/4));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)}
 const groundPath=(a,side,start,end,offset)=>samples(start,end).map(y=>a.point(...tyrsovaAxis(y,offset*side)))
