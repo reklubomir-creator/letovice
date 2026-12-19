@@ -1,3 +1,4 @@
+// Advent administration 1.9.13: authenticated drafts and explicit publication.
 import {storageRoute} from './admin-store.mjs'
 // Separate origin, top-level navigation only. No GitHub token in browser storage.
 const owner=340604736 // reklubomir-creator, verified via GitHub repository metadata
