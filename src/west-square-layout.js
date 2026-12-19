@@ -36,11 +36,11 @@ export const westLampHead=([x,y],source)=>source==='decoration'&&y< -20&&x>=-180
  ? (x>=-112&&x< -106?'double':'single') : null
 
 export const westSquareHouses=new Map([
- [113988735,{address:'158/30',front:4,side:3,H:8.45,levels:2,wall:'#d9b6b5',roof:'#a25c4c',scale:.78,doors:[.266],style:'food'}],
- [113989470,{address:'159/32',front:1,H:6.16,levels:2,wall:'#cfb28a',roof:'#555251',scale:.69,doors:[.215,.765],style:'green-awning'}],
- [113990046,{address:'160/34',front:2,H:7.32,levels:2,wall:'#d6af87',roof:'#41605b',scale:.71,doors:[.25],style:'ornate'}],
- [113989438,{address:'161/36',front:5,H:6.91,levels:2,wall:'#bfcfc1',roof:'#a86551',scale:.70,doors:[.74],style:'clinic-east'}],
- [113989542,{address:'162/38',front:3,H:6.91,levels:2,wall:'#bacabf',roof:'#a86551',scale:.70,doors:[.46],style:'clinic-west'}],
+ [113988735,{address:'158/30',front:4,side:3,H:8.45,levels:2,wall:'#e5d9d4',roof:'#a25c4c',scale:.78,doors:[.24,.865],style:'food'}],
+ [113989470,{address:'159/32',front:1,H:6.42,levels:2,wall:'#d9c7c5',roof:'#9c604e',scale:.70,doors:[.15,.52],style:'small-market'}],
+ [113990046,{address:'160/34',front:2,H:6.74,levels:2,wall:'#dfbd8d',roof:'#6b6761',scale:.71,doors:[.30],style:'produce'}],
+ [113989438,{address:'161/36',front:5,H:7.89,levels:2,wall:'#dbc5a3',roof:'#52665e',scale:.71,doors:[.24],style:'ornate'}],
+ [113989542,{address:'162/38',front:3,H:6.91,levels:2,wall:'#bacabf',roof:'#a86551',scale:.70,doors:[.26,.78],style:'clinic-west'}],
  [113990326,{address:'163/40',front:5,H:6.35,levels:2,wall:'#d9c18c',roof:'#895746',scale:.66,doors:[.48],style:'delikas'}],
  [113988456,{address:'164/42',front:5,second:6,H:7.49,levels:2,wall:'#c0cec2',roof:'#73584f',scale:.70,doors:[.59],style:'pilasters'}],
  [69728064,{address:'165/44',front:0,side:1,H:10.85,levels:3,wall:'#dfbcae',roof:'#746c66',scale:.62,doors:[.48],style:'karlov'}],
@@ -49,7 +49,14 @@ export const westSquareHouses=new Map([
  [113989593,{address:'199/37',front:0,H:6.25,levels:2,wall:'#ddd9cb',roof:'#674d45',scale:.73,doors:[.76],style:'viaduct-white'}],
  [113990114,{address:'200/35',front:4,H:6.55,levels:2,wall:'#ceb68a',roof:'#785a49',scale:.71,doors:[.68,.18],style:'viaduct-arch'}],
  [113990252,{address:'201/33',front:9,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.10,.245,.55,.85],style:'viaduct-ice'}],
+ [113989092,{river:true,front:2,H:7.20,levels:2,wall:'#ddd0c2',roof:'#73584f',scale:.54,doors:[.15,.91],style:'river-wc'}],
+ [217203657,{address:'704/39',front:6,side:5,H:3.88,levels:1,flat:true,wall:'#b88575',roof:'#776358',doors:[.18,.80],style:'viaduct-flowers'}],
 ])
 
 // Delikas terrace outline by the building; keep its central entrance open.
 export const westDelikasRail=[[[-149.69,-50.77],[-145.32,-50.47]],[[-143.25,-50.31],[-138.43,-50.0]]]
+
+// At the sheltered abutment, parallel to the stone retaining wall.
+export const viaductBench={p:[-210.8,-46.55],dx:.13,dy:-.992}
+export const viaductBenchPoint=(u,v)=>[viaductBench.p[0]+u*viaductBench.dx-v*viaductBench.dy,viaductBench.p[1]+u*viaductBench.dy+v*viaductBench.dx]
+export const viaductOneWay=[-202.3,-42.25]

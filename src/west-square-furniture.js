@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -76,4 +76,31 @@ export function paintKarlovPlanters(a){
     .map(([u,v],i)=>at(u,v,.76+(i%3)*.10)),mix(P.spruce,P.snow,.20))
   })
  }
+}
+
+export function paintViaductFurniture(a){
+ const {s,P,point,visible,add,poly,line}=a
+ if(s<.75||!visible(...point(-209,-45),18*s))return
+ const bench=(u,v,z)=>point(...viaductBenchPoint(u,-v),z)
+ const wood=mix('#906044',P.snow,.17),frame=mix('#626c72',P.shadow,.26)
+ add(bench(0,0,0)[1],()=>{
+  for(const u of [-.90,.90]){
+   line([bench(u,-.28,0),bench(u,-.32,.42),bench(u,.25,.48),bench(u,.35,.87)],frame,.09*s)
+   line([bench(u,.24,0),bench(u,.25,.48)],frame,.09*s)
+  }
+  for(const v of [-.255,-.12,.02,.15]){
+   const z=.42+Math.abs(v+.025)*.28
+   poly([bench(-1.23,v,z),bench(1.23,v,z),bench(1.23,v+.12,z),bench(-1.23,v+.12,z)],wood)
+  }
+  for(const [i,z] of [.56,.65,.74,.83].entries())
+   line([bench(-1.19,.25+i*.025,z),bench(1.19,.25+i*.025,z)],wood,.084*s)
+ })
+ const [X,Y]=viaductOneWay
+ const p=(u,z)=>point(X+.34*u,Y+.94*u,z)
+ add(p(0,0)[1],()=>{
+  line([p(0,0),p(0,2.43)],frame,.081*s)
+  const front=(p(.29,1.5)[0]-p(-.29,1.5)[0])>0
+  poly([p(-.29,1.42),p(.29,1.42),p(.29,2.01),p(-.29,2.01)],front?'#315f9e':'#78808a',P.snow,.045*s)
+  if(front)poly([p(-.034,1.53),p(.034,1.53),p(.034,1.78),p(.127,1.78),p(0,1.94),p(-.127,1.78),p(-.034,1.78)],'#f5f6ef')
+ })
 }

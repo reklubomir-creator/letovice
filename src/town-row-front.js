@@ -106,7 +106,7 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
   if(cafe){
    for(const u of [.097,.268,.435,.80,.935])panes(u,Math.min(L/s*.128,1.8),2.69,2.11)
    panes(row.doors[0],Math.min(1.65,L/s*.17),2.57,2.57,{columns:2,door:true})
-   label(.585,3.184,Math.min(L/s*.65,7.8),'Kavárna K+K','italic bold','#243c55','#e9e3d6',.43)
+   label(.585,3.17,Math.min(L/s*.65,7.8),'Kavárna K+K','italic bold','#273143','#e9e8e4',.49)
   }else if(shops){
    panes(.13,2.49,2.85,2.32,{columns:2})
    panes(.29,1.53,2.66,2.66,{door:true})

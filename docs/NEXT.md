@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.51
+# Checkpoint 19.12.2026 – 1.9.14.52
 
+- Výlohy 158/30–162/38, průjezd s mříží, kavárna K+K, samostatné vstupy WC a pivnice u Svitavy. Květinářství 704/39 a lavička u viaduktu; jednosměrka od viaduktu k východu zachována a označena.
 - Okénko Zmrzlina Letovice 201/33 znovu podle detailní fotky a srpnového panoramatu; na severozápadním rohu má Karlov Gym 165/44 skutečný obloukový vchod, vývěsní štít a doložené podélné parkování.
 - Nábřeží: čtyři zapuštěná teplá svítidla u konce schodů, světlo pod zábradlím a slabé odlesky u břehu podle noční fotografie.
 - Jižní západní řada: 199/37–201/33 od viaduktu k ZUŠ, šikmá stání u ostrůvku. Na mostě dvě řady světelných rampouchů; lampy před kresbou budov, bez přemalování dlažbou. Konce chodníků na obou přemostěních plynule navazují na břeh.

@@ -1,3 +1,8 @@
+# 1.9.14.52
+
+- Západní náměstí: světelný nápis Potraviny, modrá optika, průjezd s mříží, zelenina a hračky. Veřejné WC a Pivnice U Řeky dostaly oddělené vstupy a karty. U Kavárny K+K doladěn nápis.
+- Od zmrzliny k viaduktu doplněno nízké květinářství 704/39, lavička a modrá značka jednosměrky. Jízdní směr na východ zůstává stejný.
+
 # 1.9.14.51
 
 - Dům 201/33 má znovu okénko Zmrzlina Letovice s pruhovaným štítem, kornouty a tabulemi podle dostupných fotek. Vstupy osazené podle srpnového panoramatu.

@@ -4,7 +4,7 @@ import {garland} from './winter.js'
 
 // Confirmed street-facing edges only, away from shop names and glazing.
 const showcase=new Map([
- ...Array.from(westSquareHouses,([id,m])=>[id,{side:m.front,spans:[[.04,.96]],height:.42,sag:.11}]),
+ ...[...westSquareHouses].filter(([,m])=>!m.river).map(([id,m])=>[id,{side:m.front,spans:[[.04,.96]],height:.42,sag:.11}]),
  ...Array.from(northSquareRow,([id,m])=>[id,{side:m.front,spans:[[.04,.96]],height:.43,sag:.11}]),
  [113988461,{side:6,spans:[[.56,.96]],height:.44,sag:.11}],
  [113988674,{side:0,spans:[[.04,.96]],height:.49,sag:.18}],

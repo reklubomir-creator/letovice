@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as r} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
-import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail,karlovParking,karlovPlanters} from '../src/west-square-layout.js'
+import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail,karlovParking,karlovPlanters,viaductBenchPoint,viaductBench,viaductOneWay} from '../src/west-square-layout.js'
 import {westSquareLamp} from '../src/west-square-furniture.js'
 import {drawWestSquareFront} from '../src/west-square-front.js'
 import {squareRoadBridge,squareRoadBridgeLamps,squareBridgePoint,squareSouthBridgeWalk} from '../src/square-bridge-layout.js'
@@ -14,7 +14,7 @@ import {pointIn,intersects,along,squareParkingId,squareParkingRing} from '../src
 
 const data=n=>JSON.parse(r('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square'))
 m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
-const area=[-207,-115,-75,-34],row=m.buildings.filter(b=>westSquareHouses.has(b.id)&&Number(westSquareHouses.get(b.id).address.split('/')[0])<170)
+const area=[-207,-115,-75,-34],row=m.buildings.filter(b=>westSquareHouses.has(b.id)&&!westSquareHouses.get(b.id).river&&Number(westSquareHouses.get(b.id).address.split('/')[0])<170)
 const clear=pedestrianClearance(m),blocked=p=>row.some(b=>pointIn(p,b.rings[0]))
 
 test('the eight western houses match RÚIAN without replacing the approved pharmacy, post office and ZUŠ',()=>{
@@ -28,7 +28,7 @@ test('the eight western houses match RÚIAN without replacing the approved pharm
   for(let j=0;j<r.length;j++)assert.equal(!!squareFrontSegments(b.id,j,50,24,4).length,j===house.front)
   assert.ok(drawWestSquareFront(scene,b,{j:house.front},{L:65,h:house.H*3.56,shade:.1}))
  }
- assert.deepEqual(titles.sort(),['DELIKAS','KARLOV GYM','STOMATOLOGIE'])
+ assert.deepEqual(titles.sort(),['DELIKAS','HRAČKY','KARLOV GYM','OVOCE ZELENINA','OČNÍ OPTIKA','POTRAVINY','Potraviny','STOMATOLOGIE'].sort())
  for(const id of [113989799,113988508,113988631,113988539])assert.ok(!westSquareHouses.has(id))
 })
 
@@ -106,5 +106,23 @@ test('the ice window and Karlov Gym sign sit on the documented frontages without
  for(const [x,y] of karlovPlanters)for(const u of [-.84,.84])for(const v of [-.68,.68]){
   const p=[x+u,y+v]
   assert.ok(!clear.inRoad(p)&&!pointIn(p,karlovParking.ring))
+ }
+})
+
+
+test('new square cards use distinct riverside entries and leave the one-way lane clear',async()=>{
+ const {makeSearch}=await import('../src/places.js')
+ const view=makeSearch(m,data('search'))
+ for(const [term,id] of [['veřejné wc','namesti-wc'],['pivnice u řeky','pivnice-u-reky'],['květiny u mostu','kvetiny-u-mostu'],['hračky a papírnictví','namesti-hracky'],['Oční optika Doctor Optic','namesti-optika']])
+  assert.equal(view.search(term)[0]?.id,id)
+ for(const [id,p] of [[113989092,'door:113989092:2:0.15'],[113989092,'door:113989092:2:0.91'],[217203657,'door:217203657:6:0.18']]){
+  const e=buildingEntrances(m.buildings.filter(b=>b.id===id),[-218,-113,-70,-35],.42).find(v=>v.id===p)
+  assert.ok(e&&!clear.inRoad(e.p)&&clear.safe(e.p,.30),p)
+ }
+ assert.ok(!clear.inRoad(viaductOneWay))
+ assert.ok(!clear.safe(viaductBench.p,.3),'bench collision registered')
+ for(const u of [-1.25,1.25])for(const v of [-.35,.35]){
+  const p=viaductBenchPoint(u,v)
+  assert.ok(!clear.inRoad(p)&&p[0]>-211.8,"bench beyond the railway deck")
  }
 })
