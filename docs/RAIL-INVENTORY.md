@@ -2,6 +2,12 @@
 
 Soupis z 18. 12. 2026 vychází z geometrie aplikace a 443 záznamů výškových úrovní z Pages. Jde o kontrolu dat. Skutečné provedení, průjezdný profil a vzhled v jednotlivých natočeních je třeba ověřit po objektech.
 
+## Kontrola živých dat 19. 12. 2026 – 1.9.14.101
+
+Znovu spuštěn `tools/rail-inventory.mjs` nad [daty nasazené verze](https://letovice.lubarek.cz/data/1.9.14.101/building-attributes.json.gz), zdrojový výřez Geofabrik 15. 12. 2026 21:21 UTC, 491 záznamů výškových úrovní. Výsledek souhlasí s předchozím inventářem: 11 číslovaných přejezdů P6812–P6822 a samostatná větev v Sasině, 15 skupin mostovek, dva krátké úseky na okraji a dva dříve doložené podzemní vodní průchody. Žádné nové nevysvětlené křížení linií. Jde o geometrickou kontrolu, ne ověření konstrukcí na místě.
+
+Další konkrétní krok: zjistit, co přemosťuje objekt ZABAGED 2275 na km u 49.59098 N, 16.54135 E, pouze ze snímku z boku nebo z pasportu Správy železnic. Bez takového dokladu zachovat provedení bez domýšleného podjezdu.
+
 ## Co zbývá prověřit
 
 1. Svitava (102310647 a 277218800) – opraveno v 1.9.12.8, čeká na ruční přejímku. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.55632,49.57694,16.55722,49.57750&bboxSR=4326&imageSR=3857&size=510,490&format=jpg&f=image). Křetínka opravena v 1.9.12.9, čeká na ruční přejímku.
