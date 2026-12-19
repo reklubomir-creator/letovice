@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sceneWaiting,sceneRequest,mousePanLead,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
+import {sceneWaiting,sceneRequest,previewScene,mousePanLead,easedPhase,trafficStep,hitGrid,screenBounds} from '../src/performance.js'
 import {depthTiles,DEPTH_TILE} from '../src/depth.js'
 import {recoverTrip} from '../src/pedestrian-trips.js'
 import {pointIn} from '../src/geo.js'
@@ -75,4 +75,18 @@ test('mouse preview looks ahead without exposing blanks, including reversals',()
   assert.ok(Math.abs(predicted.u-view.u)>=Math.abs(legacy.u-view.u))
   assert.equal(predicted.w*predicted.h,legacy.w*legacy.h)
  }
+})
+
+test('settled rotation renders one fast frame at the final angle, then sharpens',()=>{
+ const view={u:0,v:0,w:1440,h:900,z:8,q:1/18,ratio:.84,future:false}
+ assert.equal(previewScene(null,view,false),false)
+ const prior=sceneRequest({...view,q:0},false)
+ assert.equal(previewScene(prior,view,false),true)
+ assert.equal(previewScene(prior,{...view,future:true},false),false)
+ assert.equal(previewScene(prior,{...view,w:1200},false),false)
+ assert.equal(previewScene(prior,{...view,q:0,u:100},false),false)
+ const interim=sceneRequest(view,true)
+ assert.equal(sceneWaiting(interim,view),false)
+ assert.equal(previewScene(interim,view,false),false)
+ assert.ok(interim.w*interim.h<sceneRequest(view,false).w*sceneRequest(view,false).h)
 })

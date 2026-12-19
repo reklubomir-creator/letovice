@@ -1,3 +1,7 @@
+# 1.9.14.4
+
+- Po otočení mapy se konečný úhel zobrazí nejprve rychlým náhledem a potom se doostří. Krok šipek 5° a střed mapy zůstávají.
+
 # 1.9.14.3
 
 - Veřejné osvětlení už nevzniká automaticky podél každé silnice. Modelové lampy jsou na úsecích doložených městskou mapou; skutečné body OSM a vánoční kotvy mají přednost.

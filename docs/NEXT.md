@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.3
+# Checkpoint 19.12.2026 – 1.9.14.4
+
+- Otáčení: po ustálení úhlu rychlý náhled před ostrým vykreslením, bez změny kroku šipek či středu.
 
 - Lampy mají stylizované polohy jen na doložených úsecích; přesné body OSM a náměstí zůstávají. [Metoda a zdroje](PUBLIC-LIGHTING.md).
 

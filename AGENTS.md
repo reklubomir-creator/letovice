@@ -17,6 +17,7 @@
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.4 | rychlý náhled po dokončení otočení | ověření probíhá
 - 19.12.2026 | 1.9.14.3 | dle schválení modelové pozice lamp jen na doložených úsecích, vánoční náměstí zachováno | 43acc00 | 306/306, build, 3 místa × 4 natočení a HTTPS Pages #477 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.2 | dva doložené zakryté úseky potoků, bez změny kolejí | a2e3ded | 304/304, build, 2 místa × 4 natočení a HTTPS Pages #476 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.1 | předkreslení mapy při tažení myší, dotyková gesta beze změny | c5ec139 | 302/302, build, desktop Chromium a Pages #475 na vlastní HTTPS adrese ověřeny | ruční přejímka čeká

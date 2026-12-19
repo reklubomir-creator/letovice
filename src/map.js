@@ -1,7 +1,7 @@
 import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
-import {animationDue,animationInterval,sceneWaiting,sceneRequest,mousePanLead,easedPhase,hitGrid} from './performance.js'
+import {animationDue,animationInterval,sceneWaiting,sceneRequest,previewScene,mousePanLead,easedPhase,hitGrid} from './performance.js'
 import {terrain,camera,tree,clamp,pointIn} from './geo.js'
 import {localLight} from './palette.js'
 import {prepareCity,transportDetails} from './topology.js'
@@ -312,7 +312,7 @@ export function createMap(raw,config,ready,fail){
    if(!tween&&!turnTween&&!zoomTween&&!need&&M.arrived){const show=M.arrived;M.arrived=null;show()}
   }
   if(need&&!building&&!backup?.loading){
-   const preview=!!S&&active
+   const preview=previewScene(S,view,active)
    const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120
     ?ahead?mousePanLead(u,v,lastPose,now,previewCost):[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
    const spec=sceneRequest(view,preview,previewCost,velocity,ahead)

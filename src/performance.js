@@ -43,6 +43,11 @@ export function sceneWaiting(spec,view){
   Math.abs(spec.u-u)*z+w/2>spec.w*scale/2||
   Math.abs(spec.v-v)*z+h/2>spec.h*scale/2
 }
+// Once the camera settles, an old angle cannot be repainted. Show a quick
+// frame at the final angle before refining it at full resolution.
+export function previewScene(spec,view,active){
+ return !!spec&&(active||spec.q!==view.q&&spec.future===view.future&&spec.width===view.w&&spec.height===view.h)
+}
 // Keep preview frames small. Overscan covers the predicted pan without
 // allocating another full-resolution image, depth buffer and pick grid.
 export function sceneRequest(view,preview,previewCost=0,pan=[0,0],mousePan=false){
