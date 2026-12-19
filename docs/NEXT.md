@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.7
+# Checkpoint 19.12.2026 – 1.9.14.8
+
+- Družstevní 904/2 má podle snímků z ulice ručně modelovanou fasádu, východní vstup a nízkou zasněženou střechu s atikami; sousední blok 865 je beze změny.
 
 - Školní zahrady, záhon i kurty používají sněhovou paletu mapy; zasněžené jsou také střechy herních domků. Polohy prvků se nemění.
 

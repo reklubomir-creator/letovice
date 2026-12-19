@@ -21,6 +21,9 @@
 
 - Uživatel připomněl, že celá mapa je zimní. Školní zahrady, záhon, kurty a horní plochy vybavení používat ve sněhové paletě nezávisle na tom, zda zrovna padá sníh.
 
+## Družstevní 2 – vizuální korekce 19.12.2026
+- Opravit stávající model Družstevní 904/2 (budova 55936026) podle [východního uličního snímku](https://www.google.com/maps/@?api=1&map_action=pano&pano=wMxs0eHtTc-1NfLjQOtSRQ&heading=296&pitch=0) a [fotografie provozovny](https://www.studiomaiaa.cz/kontakt/). Dvě podlaží, tmavý sokl, úzké lososové pruhy, východní vstup blíže severnímu konci, nízká střecha s atikami. Ponechat skutečný půdorys, polohu adresy i sousední panelák a garáž. Sklon střechy je odhad.
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.6 | čtyři zahrady MŠ, sportoviště ZŠ a Medvědi podle panoramatu, zahrada SŠ | bf907d5 | 309/309, build, vizuální desktop a mobilní karta, HTTPS Pages #480 a čtyři moduly ověřeny | ruční přejímka čeká

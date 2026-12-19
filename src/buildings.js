@@ -1,6 +1,7 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
 import {drawHavelBust} from './havel-bust.js'
 import {drawSchoolObjects} from './school-grounds.js'
+import {drawDruzstevni2,druzstevni2} from './druzstevni-2.js'
 import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
 import {buildingProfile,roofGeometry} from './building-types.js'
@@ -1387,6 +1388,7 @@ export function buildings(a,city){
    continue
   }
   if(id===FORTNA_ID){fortna(a,b);continue}
+  if(id===druzstevni2.id){drawDruzstevni2(a,b,base);continue}
   const rng=random(Math.imul(166561,id)),spec=b.wing==='arts-annex'?artsSchoolAnnex:special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   const profile=spec?null:(b.profile||buildingProfile(b))
   let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)

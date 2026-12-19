@@ -1,3 +1,7 @@
+# 1.9.14.8
+
+- Družstevní 904/2: nízký dvoupodlažní dům s šedo-krémovou fasádou, lososovými pruhy a zapuštěným vstupem od východu podle uličních snímků.
+
 # 1.9.14.7
 
 - Školní zahrady, sportovní areál a záhon u Medvědů mají sněhovou pokrývku; část povrchů a značení zůstává pod sněhem čitelná.
