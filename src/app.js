@@ -748,7 +748,8 @@ function bind(M){
  function go(p,show=false){
   if(!p)return
   done();close()
-  const z=p.id==='namesti'?M.homeZoom():p.z*(M.w<650&&p.kind==='place'?.72:1)
+  if(p.id==='namesti'){stopFollow();M.showHome(p);if(show)info(p,true);return}
+  const z=p.z*(M.w<650&&p.kind==='place'?.72:1)
   if(['pekarna','delikas'].includes(p.id))M.turn(2)
   if(['zmrzlina','pivoteka'].includes(p.id))M.turn(0)
   M.fly(p.x,p.y,z,p.up||0)
@@ -758,9 +759,7 @@ function bind(M){
   const h=new URLSearchParams(location.hash.slice(1)),p=(h.get('map')||'').split(',').map(Number)
   if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651){
    // A bare address is Home, even within the same tab after a shared link.
-   stopFollow();done();close();M.turn(0)
-   const home=byId.namesti
-   M.fly(home.x,home.y,M.homeZoom(),home.up||0,false)
+   stopFollow();done();close();M.showHome(byId.namesti,false)
    return
   }
   const [x,y]=geo([p[1],p[0]])
@@ -846,7 +845,7 @@ function bind(M){
   }
  }
  for(let e of shortcuts)e.onclick=()=>go(byId[e.dataset.place])
- $('brand').onclick=()=>{M.turn(0);go(byId.namesti)}
+ $('brand').onclick=()=>go(byId.namesti)
  $('zoomIn').onclick=()=>M.zoom(1.4)
  $('zoomOut').onclick=()=>M.zoom(1/1.4)
  bindMyLocation(M,{button:$('myLocation'),marker:$('myLocationMarker'),label:$('myLocationLabel'),notify:toast,close,onCameraStart:()=>stopFollow()})

@@ -1,3 +1,4 @@
+import {squareHomeFrame,refitSquareHome} from './square-home.js'
 import {followStep} from './follow-run.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {clearDepthTiles} from './depth.js'
@@ -30,7 +31,7 @@ export function createMap(raw,config,ready,fail){
  const ctx=city.getContext('2d',{alpha:false}),c=fx.getContext('2d'),busy=document.querySelector('#busy')
  const height=terrain(raw.reg,raw.local),data=prepareCity(raw.city,raw.sq,raw.buildingAttributes?.transport?.levels)
  let worker,backup,prev=null,building=false,initDone=false,frame=0,last=0,dirty=true,overlayDirty=true,lastPaint=null,panTime=0,tween=null,turnTween=null,zoomTween=null,shifting=false
- let landingPreview=null,turnSerial=0
+ let landingPreview=null,turnSerial=0,homeFocus=null
  const state={data,index:raw.index,config,city,ctx,fx,c,height,cam:camera(height,0),q:0,u:0,v:0,z:8,w:0,h:0,t:0,ratio:1,view:null,
   update(){dirty=overlayDirty=true},effect(){},onMove(){},onTap(){},onDraw(){},onBeforeMove(){}}
  const M=state
@@ -51,7 +52,7 @@ export function createMap(raw,config,ready,fail){
  setInterval(()=>{if(config.time==='auto')M.light()},60000)
  function resize(){
   let w=city.clientWidth,h=city.clientHeight
-  if(!w||!h)return
+  if(!w||!h||(w===M.w&&h===M.h))return
   M.w=w;M.h=h
   M.ratio=Math.min(1.05,Math.max(.63,Math.min(1,1480/w)),w<720?1:.84)
   city.width=Math.round(w*M.ratio);city.height=Math.round(h*M.ratio)
@@ -62,11 +63,11 @@ export function createMap(raw,config,ready,fail){
   }
   fx.width=w;fx.height=h;c.imageSmoothingEnabled=false
   lastPaint=null;dirty=overlayDirty=true
+  if(homeFocus&&refitSquareHome(homeFocus.frame,squareHomeFrame(w,h,homeFocus.place)))M.showHome(homeFocus.place,false)
  }
  resize()
  new ResizeObserver(resize).observe(city)
- M.homeZoom=()=>clamp(M.w/(M.w<650?76:168),5.2,10.5)
- M.z=M.homeZoom()
+ M.z=squareHomeFrame(M.w,M.h,{x:tree[0],y:tree[1]}).z
  ;[M.u,M.v]=M.cam.proj(...tree,6)
  M.screen=(x,y,z=0)=>{const [u,v]=M.cam.proj(x,y,z);return [(u-M.u)*M.z+M.w/2,(v-M.v)*M.z+M.h/2]}
  M.depthY=(x,y)=>groundDepthY(M.cam,x,y,M.z,M.h/2-M.v*M.z)
@@ -147,6 +148,7 @@ export function createMap(raw,config,ready,fail){
   dirty=true
  }
  M.turn=(q=M.q+5/90)=>{
+  homeFocus=null
   const p=M.world()
   tween=turnTween=zoomTween=null
   bearing(q,p)
@@ -165,6 +167,7 @@ export function createMap(raw,config,ready,fail){
   held=null;wheelEnd=0;shifting=false;dirty=true
  }
  function rotateBy(degrees){
+  homeFocus=null
   if(!config.motion){M.turn(M.q+degrees/90);M.onMove();return}
   const prior=turnTween?.to??M.q
   const from=M.q+Math.round((prior-M.q)/4)*4
@@ -201,6 +204,7 @@ export function createMap(raw,config,ready,fail){
  window.addEventListener('blur',stopSpin)
  city.parentElement.append(rotation)
  M.fly=(x,y,z=M.z,up=0,animate=true)=>{
+  homeFocus=null
   turnTween=zoomTween=null
   const [u,v]=M.cam.proj(x,y,up)
   const dist=Math.hypot(u-M.u,v-M.v)*M.z
@@ -209,14 +213,22 @@ export function createMap(raw,config,ready,fail){
   else {tween=null;M.u=u;M.v=v;M.z=z;clampCam()}
   dirty=true
  }
+ M.showHome=(place,animate=true)=>{
+  const frame=squareHomeFrame(M.w,M.h,place)
+  if(Math.abs(M.q-frame.q)>1e-8)M.turn(frame.q)
+  M.fly(frame.x,frame.y,frame.z,frame.up,animate)
+  homeFocus={place,frame}
+ }
  M.cancelFlight=()=>{if(tween){tween=null;dirty=true}}
  M.followAt=(x,y,up,dt)=>{
+  homeFocus=null
   if(tween||turnTween||zoomTween||shifting)return
   const [u,v]=M.cam.proj(x,y,up)
   const next=followStep(M.u,M.v,u,v,M.z,dt,config.motion)
   if(next){[M.u,M.v]=next;clampCam();panTime=performance.now();dirty=true}
  }
  M.zoom=(by,x=M.w/2,y=M.h/2)=>{
+  homeFocus=null
   const old=M.z,z=clamp((zoomTween?.to??old)*by,.22,22)
   const dx=x-M.w/2,dy=y-M.h/2
   tween=turnTween=null
@@ -418,6 +430,7 @@ export function createMap(raw,config,ready,fail){
   pointers.set(e.pointerId,[e.clientX,e.clientY]);let g=gesture()
   if(act&&Math.hypot(g[0]-act[0],g[1]-act[1])>5)act=null
   if(!act){
+   homeFocus=null
    if(g[2]>8&&drag[2]>8){
     const focus=anchor.point
     const da=Math.atan2(Math.sin(g[3]-anchor.angle),Math.cos(g[3]-anchor.angle))
@@ -454,6 +467,6 @@ export function createMap(raw,config,ready,fail){
   }
   e.preventDefault();M.onBeforeMove();M.zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?.06:.0022),-.55,.55)),e.clientX,e.clientY);panTime=performance.now()
  },{passive:false})
- M.move=(dx,dy)=>{tween=turnTween=zoomTween=null;panTime=performance.now();M.u+=dx/M.z;M.v+=dy/M.z;clampCam();M.onMove();dirty=true}
+ M.move=(dx,dy)=>{homeFocus=null;tween=turnTween=zoomTween=null;panTime=performance.now();M.u+=dx/M.z;M.v+=dy/M.z;clampCam();M.onMove();dirty=true}
  return M
 }

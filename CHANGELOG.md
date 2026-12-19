@@ -1,3 +1,7 @@
+# 1.9.14.36
+
+- Na širokém mobilním displeji se náměstí otevře v širším záběru s řekou a výlohami. Složení nebo rozložení displeje přerámuje jen výchozí pohled; odkazy a ruční pohyb zůstanou beze změny.
+
 # 1.9.14.35
 
 - Albert na Českobratrské má tmavé průčelí se zelenou linkou, prosklený vstup vpravo, kruhové logo, vyvýšený chodník se schody a kolmou parkovací řadu.
