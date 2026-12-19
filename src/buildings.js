@@ -1,3 +1,4 @@
+import {tyrsovaFacades,tyrsovaFlat} from './tyrsova-centre.js'
 import {schoolBuildingSpecs,flatSchoolRoof,trebetinskaRoof,secondaryVolumes,schoolWingRoof,spektrumRoofDetails,schoolPorch,drawReviewedSchool} from './school-buildings.js'
 import {westSquareHouses} from './west-square-layout.js'
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
@@ -21,6 +22,7 @@ import {drawCeramicChimney} from './ceramic-chimney.js'
 import {drawElps,squareElpReflection} from './elp.js'
 import {square150,drawSquare150Facade,drawSquare150Chimney} from './square-150.js'
 import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
+import {drawMasarykStatue} from './masaryk-statue.js'
 import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {drawSchoolObjects} from './school-grounds.js'
 import {drawPublicPlayEquipment} from './playgrounds.js'
@@ -44,6 +46,7 @@ const shops={
 }
 export const special=new Map([
  ...schoolBuildingSpecs,
+ ...tyrsovaFacades,
  ...Array.from(squareCrossHouses,([id,p])=>[id,['#e3dda8','#8e5140',2,p.eave,'square-cross']]),
  [square148.id,['#8d8069','#965342',square148.levels,square148.eave,'square-148']],
  [square679.id,['#e3e1da','#79504c',2,square679.eave,'square-679']],
@@ -813,7 +816,7 @@ function facade(a,b,f){
  if(len>6&&s>=1.55){
   let x=L*.5
   if(hasSquareFrontGarland(b.id))drawSquareFrontGarland(a,b.id,f.j,L,h)
-  else if(!townRow.has(b.id)&&!northSquareRow.has(b.id)&&!westSquareHouses.has(b.id)&&!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
+  else if(!townRow.has(b.id)&&!northSquareRow.has(b.id)&&!westSquareHouses.has(b.id)&&!church&&kind!=='bartova'&&kind!=='tyrsova-front'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    const {y,bend}=facadeGarlandPlacement(b.id,h,hw,s)
     for(let j=0;j<n;j++)garland(a,j*L/n,y,(j+1)*L/n,y,bend,Math.max(4,Math.floor(len/n*1.38)))
@@ -1306,6 +1309,7 @@ export function buildings(a,city){
  })
  drawCeramicChimney(a)
  drawHavelBust(a)
+ drawMasarykStatue(a)
  drawHavelBenches(a)
  drawSurveyedShelters(a)
  drawElps(a)
@@ -1357,7 +1361,7 @@ export function buildings(a,city){
   if(b.schoolWing){H=9.95;levels=3}
   let roof=mix((b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','station-shed'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){

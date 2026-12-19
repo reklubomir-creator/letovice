@@ -87,7 +87,7 @@ test('south row keeps ZUŠ unchanged, frees doorways and separates diagonal park
 
 test('the ice window and Karlov Gym sign sit on the documented frontages without moving their walls',()=>{
  const seen=[]
- const scene={s:4,box(){},poly(){},line(){},glow(){},spark(){},P:{shadow:'#22313f'},c:{strokeText(){},fillText:t=>seen.push(t)}}
+ const scene={s:4,box(){},poly(){},line(){},glow(){},spark(){},P:{shadow:'#22313f'},c:{save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(){},strokeText(){},fillText:t=>seen.push(t)}}
  const buildings=[113990252,69728064].map(id=>m.buildings.find(o=>o.id===id))
  for(const b of buildings){
   const cfg=westSquareHouses.get(b.id)

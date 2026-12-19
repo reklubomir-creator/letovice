@@ -16,6 +16,9 @@
 ## Hrací karta – Jiráskova 19.12.2026
 - Na veřejné kartě posunout pouze označené políčko na [Jiráskovu 871/28](https://mapy.com/s/barukazeho), přesně podle zaslaného bodu (49.5406684, 16.5831996). ID pozice 22 se nemění a není to řešení okénka. Ostatní polohy a místní postup zachovat. Vektorová návaznost ulice pouze zakrývá starý tisk. Výchozí zobrazení přizpůsobit výřezu od prvního do posledního políčka, aby bylo všech 24 vidět bez posunu; přiblížení ponechat.
 
+## Tyršova a okénko U zmrzliny 19.12.2026
+- Na úseku náměstí–Masarykova SŠ doladit modrobílé zvonky, chodníky, parkování, průčelí a oplocení dle podkladů; doplnit sochu T. G. Masaryka u školy s kartou. Výdejní okénko Zmrzlina Letovice podle aktuální fotografie. [Zdroje a odhady](docs/TYRSOVA.md). Zachovat potvrzené vstupy pošty a MP, knihovnu, školu, bezpečné trasy a Krajánka.
+
 ## Trvalá omezení
 - Při každé další úpravě domu ověř podle snímků i sousední parkoviště a typ stání (podélné/kolmé/šikmé), zkontroluj průjezd i průchod a doloženou chybu oprav. V zimní podobě nech vánoční řetězy jen na potvrzené pohledové fasádě, mimo nápisy a výlohy; na bočních a zadních stěnách je vynechej (19.12.2026).
 - Při každé změně budovy ověř půdorys i vizuální přesahy vůči chodníkům a jízdním pruhům. Zkontroluj také odstup aut a značek, jejich viditelnost a skutečné pěší trasy. Ověř zákryt: chodec před stavbou je vidět, za ní se správně schová. Otestuj z různých natočení; nevytvářej průchody ani dveře bez podkladu (zadání 19.12.2026).

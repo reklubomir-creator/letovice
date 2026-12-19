@@ -1,3 +1,5 @@
+import {tyrsovaBayMarkings} from './tyrsova-centre.js'
+import {drawTyrsovaCentre,tyrsovaBellLamp} from './tyrsova-centre-paint.js'
 import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
@@ -476,6 +478,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
+ drawTyrsovaCentre(a)
  paintDelikasClosedCurb(a)
  paintWestBayMarkings(a)
  paintWestBalisets(a)
@@ -619,7 +622,7 @@ export function ground(a,data,trees){
   }
  }
  // Outline only individual mapped polygons accepted by the parking solver.
- if(s>.85)for(const ring of [...(data.parkingMarkings||[]),...schoolBayMarkings]){
+ if(s>.85)for(const ring of [...(data.parkingMarkings||[]),...schoolBayMarkings,...tyrsovaBayMarkings]){
   if(!ring.some(p=>inside(p,a.bounds)))continue
   line([...ring,ring[0]].map(proj),mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
  }
@@ -695,10 +698,14 @@ export function ground(a,data,trees){
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   drawStreetGarlands(a,details.garlands||[])
-  for(const {p,h,attachment,source,id} of details.lamps||[]){
+  for(const {p,h,attachment,source,id,side} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
+   if(source==='tyrsova-bell'){
+    const draw=(brush,X,Y)=>tyrsovaBellLamp(brush,X,Y,H,side)
+    add(y,()=>draw(a,x,y));spriteMask(a,x,y,H,draw,a.depthY(...p));continue
+   }
    const inPark=isSquareParkAnchor(p,source,data.square?.square),road=!inPark&&isSquareRoadAnchor(p,source,id)
    const west=westLampHead(p,source),draw=west?((a,x,y,H)=>westSquareLamp(a,x,y,H,west)):inPark?squareRingLamp:road?squareRoadLamp:lamp
    if(inPark||road||west){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}

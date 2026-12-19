@@ -1,3 +1,4 @@
+import {masarykStatue} from './masaryk-statue.js'
 import {bellPoint,wishingBell} from './wishing-bell.js'
 import {viaductBenchPoint,viaductOneWay,delikasSeating,westDelikasRail,delikasPlanter,westBalisets,pivniceBankRail} from './west-square-layout.js'
 import {squareBankRailFootprint} from './square-bridge-layout.js'
@@ -71,6 +72,7 @@ export function pedestrianClearance(data){
  for(const p of data.trees||[])if(ordinary(p))circle(p,1.05,8,3,'tree')
  circle(bartovaChestnut.p,1.1,bartovaChestnut.height,5.4,'tree')
  circle(havelBust.position,havelBust.radius,havelBust.height,havelBust.radius,'statue')
+ circle(masarykStatue.position,masarykStatue.radius,masarykStatue.height,masarykStatue.radius,'statue')
  for(const b of havelParkBenches)polygon([b.ring])
  for(const a of surveyedShelters)for(const [A,B] of albinaShelterFrame(a).walls){
   const n=Math.ceil(distance(A,B)/.43)

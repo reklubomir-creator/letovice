@@ -1,3 +1,4 @@
+import {tyrsovaAxis,tyrsovaBells} from './tyrsova-centre.js'
 import {streetGarlands} from './street-garlands.js'
 import {extraSurveyedSigns} from './bus-stop-design.js'
 import {documentedLighting,squareLightAnchors} from './public-lighting.js'
@@ -449,6 +450,14 @@ function streetFurniture(lines,crossings,buildings,zones,props){
  for(const [id,x,y,h] of squareLightAnchors){
   const p=[x,y]
   if(clearance.lamp(p)&&reserve(p))lamps.push({p,h,id,name:'Masarykovo náměstí',source:'decoration'})
+ }
+ // Visual reference shows independent bells on both sides, not a joined garland.
+ for(const {side,y,offsets} of tyrsovaBells){
+  for(const off of offsets){
+   const p=tyrsovaAxis(y,side*off)
+   if(!clearance.lamp(p)||!reserve(p))continue
+   lamps.push({p,h:5.25,id:784328451,name:'Tyršova',source:'tyrsova-bell',side});break
+  }
  }
  // Keep real mapped positions when clear; do not snap the pole into another place.
  for(const [k,x,y] of props){

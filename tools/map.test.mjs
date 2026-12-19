@@ -1,3 +1,4 @@
+import {masarykStatue} from '../src/masaryk-statue.js'
 import {wishingBell} from '../src/wishing-bell.js'
 import {decemberEvents} from '../src/square-december-events.js'
 import {riverTerraceId,terracePlace} from '../src/river-terrace.js'
@@ -76,6 +77,9 @@ test('Vazby staveb a památek',()=>{
    assert.equal(p.id,'komin-keramika')
    assert.deepEqual([p.x,p.y],ceramicChimney.position)
    assert.equal(search.lookup(id,p.x,p.y,8)?.id,p.id)
+  }else if(id===masarykStatue.id){
+   assert.equal(p.id,'masaryk-socha')
+   assert.deepEqual([p.x,p.y],masarykStatue.position)
   }else if(id===havelBust.id){
    assert.equal(p.id,'busta-vaclava-havla')
    assert.deepEqual([p.x,p.y],havelBust.position)

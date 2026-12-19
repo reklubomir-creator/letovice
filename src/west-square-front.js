@@ -1,3 +1,4 @@
+import {drawIceWindowSign} from './ice-window.js'
 import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
@@ -194,33 +195,21 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
    }
   }
   R(X-1.39,2.68,2.78,2.39,wood)
-  R(X-1.28,2.49,1.17,1.83,'#647177');R(X+.05,2.49,1.23,1.40,'#382b26')
+  R(X-1.28,2.49,1.17,1.83,'#647177');R(X+.05,2.49,1.23,1.40,'#4e382f')
+  R(X-.035,2.57,.085,2.05,wood)
   R(X+.08,1.32,1.27,.13,'#ad845c')
   stripe(X-1.27,2.56,2.54,.35)
   stripe(X-1.27,1.02,2.54,.69)
-  stripe(X-1.53,3.37,3.06,.69)
   const cone=(x,z,col)=>{
    G([[x-.11,z],[x+.11,z],[x+.025,z-.23]],'#aa733d')
    G([[x-.13,z],[x-.12,z+.14],[x+.01,z+.28],[x+.12,z+.12],[x+.11,z]],col)
   }
-  cone(X-1.23,2.91,'#eadfc1');cone(X+1.23,2.91,'#906d9b')
   cone(X-.59,.62,'#9c7d80');cone(X+.61,.63,'#e8cea6')
-  for(const [x,w,z] of [[X-2.10,.44,2.45],[X+1.59,.48,2.45],[X+2.17,.49,2.45]]){
-   R(x,z,w,1.80,'#af987b');R(x+.045,z-.045,w-.09,1.70,'#333339')
-   for(let i=0;i<8;i++)R(x+.10,z-.19-i*.16,i%3?.22:.29,.029,'#c7c1af')
-  }
   // The striped poster further west is in a separate, narrow window.
   R(.685*W-.47,2.62,.94,2.28,wood)
   stripe(.685*W-.40,2.55,.80,.52);stripe(.685*W-.40,1.14,.80,.66)
   R(.685*W-.40,2.00,.80,.83,'#667579')
-  if(s>=1.55){
-   c.textAlign='center';c.textBaseline='middle'
-   c.font='900 '+Math.max(.32*s,2.3)+'px serif'
-   for(const [label,z,col] of [['ZMRZLINA',3.13,'#253e76'],['LETOVICE',2.86,'#b73939']]){
-    c.strokeStyle=cream;c.lineWidth=.09*s
-    c.strokeText(label,X*s,-z*s,2.20*s);c.fillStyle=tone(col);c.fillText(label,X*s,-z*s,2.20*s)
-   }
-  }
+  drawIceWindowSign(a,{X,R,G,tone})
  }else if(cfg.style==='delikas'){
   for(const u of [.204,.505,.80])window(u,H-.67,1.16,1.84,2)
   for(const u of [.23,.75])window(u,2.91,2.39,2.55,3)

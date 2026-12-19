@@ -1,3 +1,4 @@
+import {masarykStatue} from './masaryk-statue.js'
 import {wishingBell} from './wishing-bell.js'
 import {decemberEvents} from './square-december-events.js'
 import {riverTerraceId,terracePlace,terraceContains} from './river-terrace.js'
@@ -42,6 +43,7 @@ export const places=[
  ['medvedi-zs','Medvědi – Petr Schenk',...schoolBears.position,15,1,[schoolBears.id],'Před ZŠ · Komenského 902/5','Ocelové sousoší Petra Schenka z roku 1980. Stojí v zeleni před jižním průčelím školy. Je vysoké 2,1 m, široké 3,25 m a hluboké 0,76 m. Prostorový model je stylizovaný.','medvedi socha sousosi plastika zakladni skola albina krejciho',[schoolBears.source]],
  ['sport-zs','Sportovní areál ZŠ – Komenského',374,309,7,0,[],'Západně od ZŠ · Komenského','Víceúčelové hřiště s běžeckou drahou a vedle něj menší fotbalové hřiště. Pro návštěvu ověř podmínky na webu školy.','zs komenskeho skola hriste beh draha fotbal',['https://www.zsletovice.cz/sportovni-areal']],
  ['zs-tyrsova','Základní škola – Tyršova 25',-193.9,412.4,8,5,[],'Tyršova 1069/25 · Letokruh','Odloučené pracoviště ZŠ v budově střediska volného času. Sousední fotbalový areál není označen jako hřiště školy.','zs skola letokruh tyrsova komenskeho',['https://www.zsletovice.cz/informace-o-skole']],
+ ['masaryk-socha','Socha Tomáše Garrigua Masaryka',...masarykStatue.position,16,1.4,[masarykStatue.id],'Předzahrádka Masarykovy SŠ · Tyršova 500/6','Sochu prvního československého prezidenta vytvořil letovický sochař Jan Komárek. Poprvé ji odhalili na náměstí roku 1928. V červnu 2024 ji znovu odhalili v zahradě Masarykovy střední školy.','tgm tomas garrigue masaryk pomnik socha tyrsova',[masarykStatue.source,masarykStatue.history]],
  ['stredni-zahrada','Školní zahrada Masarykovy střední školy',-222,170,10,0,[],'U domova mládeže · Tyršova','Školní zahrada u domova mládeže slouží i ke sportovním aktivitám. Poloha plochy je orientační; nejde o mapový bod veřejného hřiště.','mss tyrsova sport skola zahrada domov mladeze',['https://www.stredni-skola.cz/cs/ubytovani']],
  ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Krémové průčelí k náměstí má oblouková přízemní okna a tři ozdobné štíty.','zus'],
  ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
@@ -64,7 +66,7 @@ export const places=[
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
  ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],
  ['komin','Komín Tylexu',326.51,949.43,5.5,35,[11540140264],'Areál Tylex · 82 m','Vysoký průmyslový komín stojí u textilního areálu mezi řekou a Zámeckou ulicí.','tylex telex tovarna'],
- ['zmrzlina','Zmrzlina Letovice',-171,-24,15,3,[113990252],'Masarykovo náměstí 201/33','Na průčelí hledej pruhovanou markýzu a zmrzlinový kornout. Okénko je sezónní. U okénka skáče maskot Krajánek, i za šera až do 18:00.','zmrzlinove okenko krajanek maskot krajka'],
+ ['zmrzlina','Zmrzlina Letovice',-171,-24,15,3,[113990252],'Masarykovo náměstí 201/33','Na průčelí hledej žlutobílý štít a barevně osvětlené tabule. Okénko je sezónní. U okénka skáče maskot Krajánek, i za šera až do 18:00.','zmrzlinove okenko krajanek maskot krajka'],
  ['pivoteka','SALENAtéka Letovice',111,-837,16,3,[113990097],'Pražská 419/58','Pivotéka a vinotéka na Pražské. V mapě ji poznáš podle výlohy s lahvemi.','pivoteka vinoteka pivo'],
  ['kebab-150','Dům Masarykovo náměstí 150/12',69,-28.9,17,1.3,[square150.id],'Masarykovo náměstí 150/12 · nároží Českobratrské','Přízemní nárožní dům s lososovou výlohou Kebab House a krémovou částí průčelí pod společnou střechou. Model podle snímků ze srpna 2026.','kebab house namesti ceskobratrska rohovy dum',[square150.source,square150.corner]],
  ['namesti-optika','Oční optika Doctor Optic',-79.48,-47.47,14,3,[113988735],'Masarykovo náměstí 158/30','Vpravo od průjezdu při pohledu z náměstí, výloha s modrým štítem.','optika brýle bryle optik',['https://doctoroptic.cz/ocni-optika/optik-letovice-masarykovo-nam-30/']],
