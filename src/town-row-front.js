@@ -1,29 +1,44 @@
-import {UP} from './geo.js'
+import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
 import {townRow} from './town-row-layout.js'
 
-// Czech flag: width along the fly is 3 units, height at the hoist is 2.
-export function townHallFlag(u,z,side){
- const w=2.4,h=1.6,angle=Math.PI/9
- const dx=Math.cos(angle),dy=Math.sin(angle)
- const at=(x,y)=>[u+side*(x*dx-y*dy),-(z-x*dy-y*dx)*UP]
- return [
-  [at(0,0),at(w,0),at(w,h/2),at(0,h/2)],
-  [at(0,h/2),at(w,h/2),at(w,h),at(0,h)],
-  [at(0,0),at(w/2,h/2),at(0,h)],
- ]
+// Two brackets on the north (square-facing) wall. Use world coordinates so
+// the flags point into the square and never swivel with the camera.
+export function townHallFlags(ring,H){
+ const j=townRow.get(113989407).front
+ const [x,y]=ring[j+1],[X,Y]=ring[j],L=Math.hypot(X-x,Y-y)
+ const ux=(X-x)/L,uy=(Y-y)/L
+ const nx=-uy,ny=ux
+ return [-1,1].map(side=>{
+  const u=L/2+side*6,ax=x+u*ux,ay=y+u*uy
+  const dx=nx*.8+ux*.6*side,dy=ny*.8+uy*.6*side
+  const at=(d,z)=>[ax+dx*d,ay+dy*d,z]
+  const angle=Math.PI/9,c=Math.cos(angle),s=Math.sin(angle)
+  // 3:2 fly to hoist; the wedge reaches halfway across the fly.
+  const v=(u,z)=>at(1.33+u*c-z*s,H*.82-u*s-z*c)
+  const A=v(0,0),B=v(2.4,0),C=v(2.4,1.6),D=v(0,1.6)
+  const E=v(0,.8),F=v(2.4,.8)
+  const rod=[at(.025,H*.46),A]
+  return {rod,outline:[A,B,C,D],bands:[[A,B,F,E],[E,F,C,D],[A,v(1.2,.8),D]]}
+ })
 }
 
-function drawTownHallFlags(a,L,h,tint){
- const {s,line,poly}=a
- for(const side of [-1,1]){
-  const anchor=L/(2*s)+side*6,hoist=anchor+side*1.33,z=h/s/UP*.82
-  const p=([x,y])=>[x*s,y*s]
-  line([p([anchor,-h/s*.46]),p([hoist,-z*UP])],tint('#4a4140'),.13*s)
-  const flag=townHallFlag(hoist,z,side)
-  for(const [i,color] of ['#fffdf7','#d72732','#23498c'].entries())poly(flag[i].map(p),tint(color))
- }
+export function drawTownHallFlags(a,b){
+ const {s,point,P,zbuf,line,poly}=a
+ if(s<.85||(!zbuf&&!b.faces.some(f=>f.j===townRow.get(b.id).front)))return null
+ const v=([x,y,z])=>[...point(x,y,z,b.base),((b.base-329)*RELIEF+z*UP)*s]
+ const colors=['#fffdf7','#d72732','#23498c'].map(k=>mix(k,P.shadow,.10+.16*a.t))
+ const flags=townHallFlags(b.rings[0],b.H).map(({rod,outline,bands})=>{
+  const [A,B]=rod.map(v),width=.075*s
+  const sh=(p,d)=>[p[0],p[1]+d,p[2]-d]
+  const keyRod=zbuf?.face(b.id,[sh(A,-width),sh(B,-width),sh(B,width),sh(A,width)])
+  return {keyRod,rod:[A,B],keyFlag:zbuf?.face(b.id,outline.map(v)),bands:bands.map(q=>q.map(v))}
+ })
+ return ()=>{for(const {keyRod,rod,keyFlag,bands} of flags){
+  a.paint(keyRod,()=>line(rod,mix('#4a4140',P.shadow,.16),.15*s))
+  a.paint(keyFlag,()=>bands.forEach((q,i)=>poly(q,colors[i])))
+ }}
 }
 
 export function drawTownRowFront(a,b,f,{L,h,shade}){
@@ -163,6 +178,5 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
   for(const t of row.doors)panes(t,1.28,2.35,2.35,{frame:tint('#665047'),door:true,columns:2})
  }
  drawSquareFrontGarland(a,b.id,j,L,h)
- if(row.style==='town'&&s>=.85&&L/s>24)drawTownHallFlags(a,L,h,tint)
  return true
 }

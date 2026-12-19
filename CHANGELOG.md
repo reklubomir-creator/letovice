@@ -1,3 +1,7 @@
+# 1.9.14.41
+
+- Vlajky na radnici míří z držáků ven do náměstí. Při otáčení zůstávají prostorově ukotvené a zachovávají poměr 2:3.
+
 # 1.9.14.40
 
 - Na průčelí radnice jsou opět obě české vlajky. Celý list má poměr 2:3, stejně široké bílé a červené pole a modrý klín do poloviny délky.

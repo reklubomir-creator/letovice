@@ -1,5 +1,5 @@
 import {townRow} from './town-row-layout.js'
-import {drawTownRowFront} from './town-row-front.js'
+import {drawTownRowFront,drawTownHallFlags} from './town-row-front.js'
 import {square1065,square1065Opening} from './square-1065-layout.js'
 import {drawSquare1065Wall,drawSquare1065Details} from './square-1065.js'
 import {albert} from './albert-layout.js'
@@ -1359,6 +1359,7 @@ export function buildings(a,city){
   const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
+  const flags=kind==='town'?drawTownHallFlags(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
     if(id===55935891)line([[587.5,289.1],[588.7,294.9]].map(p=>point(...p,0,base)),mix(P.snow,P.shade,.48),1.75*s)
@@ -1373,6 +1374,7 @@ export function buildings(a,city){
    if(b.wing==='office')fireStationTower(a,b)
    balconies?.()
    gable?.()
+   flags?.()
    tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
     let top=ground.map(([u,v])=>[u,v-s*UP*H])
