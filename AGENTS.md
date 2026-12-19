@@ -40,6 +40,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.13 | oba odjezdové panely ELP, červený odlesk na ZUŠ a otevřený sever východního přístřešku Albína Krejčího | eb31e78 | 321/321, build, 6 vizuálních scén, 2 mobilní přehledy a HTTPS Pages #487 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.12 | první dům na náměstí 150/12, lososová a krémová fasáda, výlohy a šedá střecha | e625b01 | 318/318, build, 6 vizuálních scén a HTTPS Pages #486 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.11 | označníky náměstí u ZUŠ, Albína Krejčího, u školy a u hřiště; skutečné přístřešky místo obecných budek | 87cf919 | 316/316, build, 6 vizuálních scén a HTTPS Pages #485 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.10 | busta Václava Havla, kamenné pásy a zimní parčík; zátěžová kontrola kamery dle rozpisu | e097b0a | 314/314, build, 6 vizuálních scén a HTTPS Pages #484 ověřeny | ruční přejímka čeká
