@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.44
+# Checkpoint 19.12.2026 – 1.9.14.45
 
+- Velký státní znak nad dveřmi radnice nyní používá oficiální vyobrazení Pražského hradu, nikoli ruční zjednodušení.
 - Dlážděná část náměstí podle snímků po rekonstrukci: kruhová parková svítidla, žulové ostrůvky, dřevěné sedáky a zimní vypnuté trysky v úrovni dlažby. [Zdroje](../NAMESTI.md).
 - Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).
 - Radnice 210/19: ČR vlevo z pohledu z náměstí, EU vpravo, obě vlají pouze při zapnutých animacích. Městský znak ve štítu a velký státní znak v nadsvětlíku nad dveřmi.

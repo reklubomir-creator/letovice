@@ -1,3 +1,7 @@
+# 1.9.14.45
+
+- Velký státní znak v nadsvětlíku radnice je převzatý z oficiálního vyobrazení Pražského hradu, se zachováním všech čtyř polí a jejich figur.
+
 # 1.9.14.44
 
 - Rekonstruované náměstí: štíhlé kruhové lampy v pěší části, jiná světla u silnice, světlejší pásy dlažby, nízké žulové ostrůvky s dřevěnými sedáky a zapuštěné zimní trysky místo zdánlivé nádrže.

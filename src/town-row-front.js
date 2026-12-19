@@ -1,4 +1,4 @@
-import {stateCrest} from './town-hall-emblems.js'
+import {paintStateArms} from './town-hall-state-arms.js'
 import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
@@ -174,7 +174,7 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
    R(X0+u*W,1.02,width*W,.075,tint('#c3b9a2'))
   }
   R(center-.11,1.46,.047,.29,tint('#c8c0af'));R(center+.062,1.46,.047,.29,tint('#c8c0af'))
-  stateCrest(a,center*s,-3.88*s,.45*s,.53*s)
+  paintStateArms(a,center*s,-3.91*s,.50*s,.59*s)
  }else{
   band(.38,.38,tint('#806f5b'))
   band(h/s-.08,.14,tint('#ae8059'))

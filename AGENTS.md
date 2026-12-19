@@ -45,6 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.45 | velký státní znak v nadsvětlíku podle oficiálního vyobrazení Pražského hradu, beze změny ostatních symbolů a náměstí | připraveno | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.44 | náměstí po rekonstrukci: kruhové parkové lampy, dlažba, sedací hrany a průchozí plocha vypnutých trysek | 5c5233b | 380/380, build, mobilní noc a desktopový den v Chromium, HTTPS a 3 moduly Pages #518 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.43 | 210/19: vlající vlajka ČR vlevo a EU vpravo z pohledu návštěvníka, městský znak ve štítu a velký státní znak v nadsvětlíku | 0bdc7b0 | 375/375, build, mobilní a desktopový Chromium, HTTPS a 5 modulů Pages #517 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.42 | od kebabu k řece: sedm domů 151/14–157/28, průběžný chodník, doložené vstupy a šikmé parkování | 8a2d437 | 372/372, build, mobilní a desktopový Chromium, HTTPS a 6 modulů Pages #516 ověřeny | ruční přejímka čeká
