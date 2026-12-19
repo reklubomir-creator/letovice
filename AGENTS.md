@@ -83,7 +83,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.105 | Uživatel reklamuje vznášející se plot na dvou pohledech a žádá doplnit zástavbu Karlov–Nádražní 6. Plot a stěna ukotveny výškově, doplněn dům č. 4 a dvojice nízkých křídel. | ruční přejímka čeká.
+- 19.12.2026 | 1.9.14.105 | Uživatel reklamuje vznášející se plot na dvou pohledech a žádá doplnit zástavbu Karlov–Nádražní 6. Plot a stěna ukotveny výškově, doplněn dům č. 4 a dvojice nízkých křídel. | kód `3d9952f` | nasazeno GitHub Pages #579, 480/480 testů, šest pohledů a shoda tří živých modulů | ruční přejímka čeká.
 - 19.12.2026 | 1.9.14.104 | Karlov Gym mimo průjezdný profil; Nádražní 8 bez vstupu z ulice, oplocení až k budově a otevřený vjezd podle upřesnění | ruční přejímka čeká. Nasazeno: GitHub Pages #578; 477/477 testů, čtyři pohledy a shoda živých modulů ověřeny.
 - 19.12.2026 | 1.9.14.103 | Uživatel žádá projít a opravovat Nádražní; první etapa domy 6/8, štěrkové parkoviště, plot a přilehlá část chodníku podle snímků | ruční přejímka čeká. Nasazeno: GitHub Pages #577; 475/475 testů, čtyři natočení a shoda živých modulů ověřeny.
 - 19.12.2026 | 1.9.14.102 | Stvolová, most 2275: betonová hrana a východní zábradlí podle bočního snímku, bez domýšlené komunikace či toku | ruční přejímka čeká. Nasazeno: GitHub Pages #576; 473/473 testů, čtyři natočení a shoda živého modulu ověřeny.
