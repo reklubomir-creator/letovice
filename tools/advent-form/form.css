@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --text: #f4f4eb;
+  --muted: #becac3;
+  --line: #546962;
+  --card: #192923;
+  --gold: #f9d488;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #101c18;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 33rem); margin: clamp(1.2rem, 4vw, 3rem) auto; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.65rem, 6vw, 2.4rem); line-height: 1.15; }
+.eyebrow { color: var(--gold); font-weight: 750; letter-spacing: .13em; font-size: .75rem; margin-bottom: .4rem; }
+.notice { color: var(--muted); margin: .55rem 0 1.1rem; }
+form, section { padding: clamp(.85rem, 4vw, 1.4rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+label { display: block; font-weight: 650; margin: 1rem 0 .28rem; }
+label:first-child { margin-top: 0; }
+.optional, small { color: var(--muted); font-weight: 400; }
+small { display: block; margin-top: .25rem; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select { display: block; min-width: 0; width: 100%; padding: .55rem .65rem; min-height: 2.8rem; color: var(--text); background: #101c18; border: 1px solid var(--line); border-radius: .55rem; }
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+[aria-invalid="true"] { border-color: #ffb6ad; }
+.error { color: #ffb6ad; }
+button { min-height: 2.8rem; border: 1px solid transparent; border-radius: .55rem; padding: .5rem .85rem; cursor: pointer; }
+button[type="submit"] { display: block; width: 100%; margin-top: 1.3rem; background: var(--gold); color: #201807; font-weight: 750; }
+button:disabled, input:disabled, select:disabled { opacity: .6; cursor: not-allowed; }
+.secondary { margin-top: .55rem; background: transparent; color: var(--text); border-color: var(--line); }
+section { margin-top: 1rem; overflow-wrap: anywhere; }
+section p { margin-top: .45rem; }
+#preview-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .55rem; }
+#preview-photos:not(:empty) { margin-top: .65rem; }
+#preview-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .55rem; background: #101c18; }

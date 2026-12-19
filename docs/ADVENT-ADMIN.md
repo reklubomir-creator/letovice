@@ -17,3 +17,16 @@ Přihlášení na `/login` probíhá přímo na doméně Workeru. Ověřuje čí
 ## Rozsah
 
 Přihlášení neuděluje právo publikovat. Bezpečné zveřejnění, editace, mazání, mobilní formulář a zpracování fotografií zůstávají dalšími kroky dle AGENTS.md. Pro kontrolu bez nasazení spusť z kořene `node --test tools/advent-admin.test.mjs` a ze složky advent-admin `npx wrangler@4 deploy --dry-run`.
+
+## Mobilní náhled formuláře bez nasazení
+
+Z kořene repozitáře spusť `python3 -m http.server 8765 --bind 127.0.0.1`
+(na Windows lze použít `py -m http.server 8765 --bind 127.0.0.1`) a otevři
+[http://127.0.0.1:8765/tools/advent-form/](http://127.0.0.1:8765/tools/advent-form/).
+Zadej den 1 až 24, vyhledej například Družstevní 865/8 a adresu potvrď ze seznamu.
+Přidej popis a případně až čtyři snímky (JPG, PNG nebo WebP, max. 10 MB na snímek).
+
+Náhled používá stávající veřejné adresy a validaci návrhu. Fotografie pouze
+zobrazuje pomocí dočasných místních URL, nic se neodesílá ani neukládá. Obnovení
+stránky návrh zahodí. Formulář není součástí produkční mapy ani Workeru.
+Zbývá integrace do mapy po přihlášení a zabezpečený zápis i zpracování fotografií.

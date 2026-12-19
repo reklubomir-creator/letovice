@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src blob:; form-action 'none'; base-uri 'none'">
+<title>Adventní okénko | Vánoční Letovice</title>
+<link rel="stylesheet" href="./form.css">
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">VÁNOČNÍ LETOVICE</p>
+<h1>Adventní okénko</h1>
+<p class="notice">Zkušební formulář. Údaje a fotografie zůstávají v této kartě. Nic se neukládá ani nezveřejňuje.</p>
+</header>
+<form id="draft" novalidate>
+<label for="day">Den adventu</label>
+<input id="day" type="number" inputmode="numeric" min="1" max="24" step="1" required aria-describedby="day-error">
+<small id="day-error" class="error" hidden></small>
+
+<label for="query">Vyhledat adresu</label>
+<input id="query" type="search" placeholder="Např. Družstevní 865/8" autocomplete="off" disabled aria-describedby="address-status">
+<small id="address-status" role="status">Načítám adresy…</small>
+<label for="address">Adresa okénka</label>
+<select id="address" required disabled aria-describedby="address-error"><option value="">Nejdřív vyhledej adresu</option></select>
+<small id="address-error" class="error" hidden></small>
+
+<label for="alt">Popis fotografie</label>
+<textarea id="alt" required maxlength="200" rows="3" placeholder="Např. Rozsvícená hvězda v okně" aria-describedby="alt-error"></textarea>
+<small id="alt-error" class="error" hidden></small>
+
+<label for="photos">Fotografie pro náhled <span class="optional">(nepovinné)</span></label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photos-help photos-error">
+<small id="photos-help">Max. 4 snímky, každý do 10 MB. JPG, PNG nebo WebP.</small>
+<small id="photos-error" class="error" role="status" hidden></small>
+<button type="button" class="secondary" id="remove-photos" hidden>Odebrat fotografie</button>
+
+<button type="submit" id="preview-button" disabled>Zobrazit náhled</button>
+</form>
+<section id="preview" hidden aria-labelledby="preview-title" tabindex="-1">
+<h2 id="preview-title">Náhled okénka</h2>
+<p id="preview-address"></p>
+<p id="preview-alt"></p>
+<div id="preview-photos"></div>
+</section>
+</main>
+<script type="module" src="./form.js"></script>
+</body>
+</html>
