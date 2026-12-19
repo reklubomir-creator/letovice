@@ -48,6 +48,23 @@ async function run(job){
  try{await job()}catch(error){say(error.message)}
  finally{inFlight=false;controls()}
 }
+function stripJpegMetadata(encoded){
+ const raw=atob(encoded),out=[raw.slice(0,2)]
+ if(raw.charCodeAt(0)!==255||raw.charCodeAt(1)!==216)throw new Error('Prohlížeč nevytvořil JPEG.')
+ let cursor=2
+ while(cursor+4<raw.length){
+  const start=cursor
+  if(raw.charCodeAt(cursor++)!==255)break
+  let marker=raw.charCodeAt(cursor++)
+  while(marker===255&&cursor<raw.length)marker=raw.charCodeAt(cursor++)
+  if(marker===218){out.push(raw.slice(start));return btoa(out.join(''))}
+  const length=raw.charCodeAt(cursor)*256+raw.charCodeAt(cursor+1)
+  if(length<2||cursor+length>raw.length)break
+  if(!((marker>=225&&marker<=239)||marker===254))out.push(raw.slice(start,cursor+length))
+  cursor+=length
+ }
+ throw new Error('Fotografii se nepodařilo převést na JPEG.')
+}
 async function compress(file){
  if(!file.size||file.size>12_000_000||!/^image\/(?:jpeg|png|webp)$/.test(file.type))throw new Error('Použij JPG, PNG nebo WebP do 12 MB.')
  const path=URL.createObjectURL(file)
@@ -58,7 +75,7 @@ async function compress(file){
    const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight))
    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale))
    const context=canvas.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(img,0,0,canvas.width,canvas.height)
-   const result=canvas.toDataURL('image/jpeg',.76).slice('data:image/jpeg;base64,'.length)
+   const result=stripJpegMetadata(canvas.toDataURL('image/jpeg',.76).slice('data:image/jpeg;base64,'.length))
    if(result.length<=260_000)return result
   }
   throw new Error('Fotografii se nepodařilo dostatečně zmenšit.')
