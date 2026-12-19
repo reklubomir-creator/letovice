@@ -5,6 +5,7 @@ import {osmStatus} from './osm-status.js'
 import {number as standNumber} from './square-stops.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows,adventPublic,adventAccess} from './advent.js'
+import {adventOrigin,mergePublishedWindows} from './advent-online.js'
 import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
 import {hm,findLiveRun,clockAt} from './traffic.js'
@@ -207,15 +208,26 @@ function bind(M){
    b.onclick=()=>{config.time=k;M.light();mode();if(panelHistory.length)backPanel();else settings();toast(v)}
   }
  }
- const days=calendar(windows,index.addrs)
+ const fixedDays=calendar(windows,index.addrs)
+ let days=fixedDays,adventLoad=0
  let adventUnlocked=false
  function openAdvent(){
-  if(adventPublic()||adventUnlocked){showCalendar();return}
+  if(adventPublic()||adventUnlocked){openAvailableCalendar();return}
   open('advent','Adventní okna','Testovací přístup do 24. prosince')
   const form=element('form',panel,null,'advent-login'),input=element('input',form),status=element('p',form)
   input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true;status.setAttribute('role','status')
   const submit=element('button',form,'Otevřít kalendář','row');submit.type='submit'
-  form.onsubmit=e=>{e.preventDefault();if(adventAccess(input.value)){adventUnlocked=true;showCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
+  form.onsubmit=e=>{e.preventDefault();if(adventAccess(input.value)){adventUnlocked=true;openAvailableCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
+ }
+ function openAvailableCalendar(){
+  const stamp=++adventLoad
+  const grid=showCalendar()
+  fetch(adventOrigin+'/api/published',{credentials:'omit',signal:AbortSignal.timeout(3000)})
+   .then(r=>r.ok?r.json():null).then(data=>{
+    if(!data||adventLoad!==stamp)return
+    days=mergePublishedWindows(fixedDays,data.windows,index.addrs)
+    if(grid.isConnected)showCalendar()
+   }).catch(()=>{})
  }
  function showCalendar(){
   open('advent','Adventní okna','Letovice · Prosinec 2026')
@@ -230,20 +242,24 @@ function bind(M){
     M.fly(p.x,p.y,14,p.up||4,'advent')
     M.pin=clicked=p
     action('Zobrazit dům na mapě',()=>{close();M.pin=p;M.fly(p.x,p.y,14,p.up||4,'advent');M.update()},'pin')
-    function photoBlock(label,file,description){
+    function photoBlock(label,url,description){
      element('small',panel,label,'window-label')
-     const link=element('a',panel);link.href='./okna/'+file;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
+     const link=element('a',panel);link.href=url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
      const img=element('img',link,null,'window-photo')
      img.alt=description
      img.onerror=()=>{if(img.isConnected){const error=document.createElement('p');error.textContent='Snímek se nepodařilo načíst.';img.replaceWith(error)}}
-     img.src='./okna/'+file
+     img.src=url
     }
-    photoBlock('Fotografie okénka',photo,alt)
-    if(item.hint)photoBlock('Původní nápověda',item.hint,'Původní nápověda k okénku '+day)
+    if(item.urls)item.urls.forEach((url,i)=>photoBlock('Fotografie '+(i+1),url,alt))
+    else{
+     photoBlock('Fotografie okénka','./okna/'+photo,alt)
+     if(item.hint)photoBlock('Původní nápověda','./okna/'+item.hint,'Původní nápověda k okénku '+day)
+    }
     section=null;action('Zpět na kalendář',backPanel)
     M.update()
    })
   }
+  return grid
  }
  $('adventToggle').onclick=openAdvent
  function timing(parent,v){
@@ -515,6 +531,9 @@ function bind(M){
     }catch{toast('Náhled formuláře se nepodařilo otevřít.')}
    }
   }
+  const manageAdvent=element('a',panel,'Přihlásit se do správy adventu','row')
+  manageAdvent.href=adventOrigin+'/login'
+  manageAdvent.target='_blank';manageAdvent.rel='noopener'
   element('h3',panel,'Další nastavení')
 
   element('button',panel,'Vlaky a autobusy','row').onclick=()=>navigate(connections)

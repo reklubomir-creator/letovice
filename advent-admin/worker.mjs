@@ -1,3 +1,4 @@
+import {storageRoute} from './admin-store.mjs'
 // Separate origin, top-level navigation only. No GitHub token in browser storage.
 const owner=340604736 // reklubomir-creator, verified via GitHub repository metadata
 const encoder=new TextEncoder()
@@ -36,6 +37,10 @@ async function handle(request,env){
  const get=request.method==='GET'
  if(protocol!=='https:')return reply(403,'Použijte HTTPS.')
  if(get&&pathname==='/health')return reply(200,'letovice-advent')
+ if(get&&env.ADVENT_DB&&(pathname==='/api/published'||pathname.startsWith('/api/photos/'))){
+  const response=await storageRoute(request,env.ADVENT_DB,pathname)
+  if(response)return response
+ }
  const {GITHUB_CLIENT_ID:id,GITHUB_CLIENT_SECRET:secret}=env
  if(!id||!secret)return reply(503,'Správa zatím není nastavena.')
  const callback=origin+'/callback'
@@ -50,18 +55,30 @@ async function handle(request,env){
   const code=searchParams.get('code')
   if(!state||!verifier||state!==searchParams.get('state')||!code)return reply(403,'Neplatné přihlášení.',[clearFlow])
   const headers={Accept:'application/json','User-Agent':'letovice-advent'}
-  const exchange=await fetch('https://github.com/login/oauth/access_token',{method:'POST',headers,redirect:'error',
+  const exchange=await fetch('https://github.com/login/oauth/access_token',{method:'POST',headers,redirect:'manual',
    body:new URLSearchParams({client_id:id,client_secret:secret,code,redirect_uri:callback,code_verifier:verifier})})
   const token=exchange.ok?await exchange.json():null
   if(!token?.access_token||token.scope)return reply(403,'Přihlášení odmítnuto.',[clearFlow])
-  const user=await fetch('https://api.github.com/user',{redirect:'error',headers:{...headers,Authorization:'Bearer '+token.access_token}})
+  const user=await fetch('https://api.github.com/user',{redirect:'manual',headers:{...headers,Authorization:'Bearer '+token.access_token}})
   if(!user.ok||(await user.json()).id!==owner)return reply(403,'Přístup odepřen.',[clearFlow])
   return reply(303,'',[clearFlow,cookie('advent',await session(secret,origin),900)],'/')
  }
  if(!get&&request.headers.get('Origin')!==origin)return reply(403,'Nepovolený původ.')
  if(!await authenticated(request,secret,origin))return reply(401,'Přihlaste se na /login.')
  if(request.method==='POST'&&pathname==='/logout')return reply(200,'Odhlášeno.',[cookie('advent','',0)])
- if(get&&pathname==='/')return reply(200,'Přihlášení správce ověřeno. Publikování zatím není dostupné.')
+ if(env.ADVENT_DB&&((get&&pathname==='/')||pathname.startsWith('/admin/'))){
+  const {document,css,script,addresses}=await import('./ui.bundle.mjs')
+  const page=(body,type)=>new Response(body,{headers:{
+   'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
+   'Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data: blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}})
+  if(get&&pathname==='/')return page(document,'text/html')
+  if(get&&pathname==='/admin/style.css')return page(css,'text/css')
+  if(get&&pathname==='/admin/form.js')return page(script,'text/javascript')
+  if(get&&pathname==='/admin/addresses')return page(JSON.stringify(addresses),'application/json')
+  const response=await storageRoute(request,env.ADVENT_DB,pathname,addresses)
+  if(response)return response
+ }
+ if(get&&pathname==='/')return reply(200,'Přihlášení správce ověřeno. Úložiště zatím není připojené.')
  return reply(404,'Nenalezeno.')
 }
 export default {async fetch(request,env){

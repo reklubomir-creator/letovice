@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Správa adventu | Letovice</title><link rel="stylesheet" href="/admin/style.css">
+</head><body><main>
+<header><p class="eyebrow">VÁNOČNÍ LETOVICE</p><h1>Správa adventních okének</h1>
+<p class="notice">Uložení návrhu mapu nemění. Fotky a adresu uvidí návštěvníci až po zveřejnění a otevření kalendáře.</p>
+<p><a href="https://reklubomir-creator.github.io/letovice/">Zpět na mapu</a> · <button class="secondary" id="logout" type="button">Odhlásit se</button></p></header>
+<form id="draft">
+<label for="day">Den adventu</label><select id="day"></select>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<fieldset id="fields" disabled>
+<label for="query">Vyhledat adresu</label><input id="query" type="search" placeholder="Např. Družstevní 865/8" autocomplete="off">
+<label for="address">Adresa okénka</label><select id="address" required></select>
+<label for="alt">Popis fotografie</label><textarea id="alt" required maxlength="200" rows="3"></textarea>
+<label for="photos">Fotografie (max. 4)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<small>Nový výběr nahradí stávající fotografie. Snímky se zmenší a uloží bez metadat.</small>
+<div id="saved-photos"></div>
+<div class="actions">
+<button type="submit" id="save">Uložit návrh</button>
+<button type="button" id="publish" disabled>Zveřejnit uložený návrh</button>
+<button type="button" id="unpublish" disabled>Stáhnout z mapy</button>
+</div></fieldset></form>
+</main><script type="module" src="/admin/form.js"></script></body></html>

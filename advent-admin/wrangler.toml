@@ -6,3 +6,11 @@ preview_urls = false
 
 [observability]
 enabled = false
+
+[build]
+command = "node build-ui.mjs"
+
+[[d1_databases]]
+binding = "ADVENT_DB"
+database_name = "letovice-advent"
+database_id = "1ea4c928-6610-4f39-b8c0-bb1f4d7a8d0d"

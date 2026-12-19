@@ -45,3 +45,5 @@
 - 19.12.2026 | cílová 1.9.13; bez vydání | mobilní formulář, ověření adresy a místní náhled více snímků | větev `advent-mobile-form` | 297/297, build a místní Chromium 320/390/1280 px prošly; bez nasazení | přejímka čeká
 
 - 19.12.2026 | cílová 1.9.13; bez vydání | místní nastavení mapy otevírá formulář; standardní Pages bez vstupu | větev `advent-mobile-form` | místní kontrola, bez nasazení a ostrého zápisu | přejímka čeká
+
+- 19.12.2026 | 1.9.13 | správa v autentizovaném Workeru, D1, oddělené ukládání a publikování, veřejné fotografie jen ze zveřejněné verze; statický import zachován | ruční přejímka čeká.

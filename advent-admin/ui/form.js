@@ -1,0 +1,98 @@
+const $=id=>document.getElementById(id)
+const day=$('day'),field=$('fields'),query=$('query'),addr=$('address'),input=$('photos'),status=$('status')
+let addresses=[],photos=[],revision=null,live=null,changed=false,inFlight=false,ready=false
+const url=()=>'/admin/entries/'+day.value
+const say=text=>{status.textContent=text}
+function controls(){
+ day.disabled=inFlight||!ready
+ field.disabled=inFlight||!ready
+ $('publish').disabled=!revision||!photos.length||changed||inFlight||revision===live
+ $('unpublish').disabled=!live||inFlight
+}
+async function request(path,data){
+ const response=await fetch(path,{...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),redirect:'error'})
+ if(response.status===401){location.assign('/login');throw new Error('Znovu se přihlas.')}
+ const body=await response.json()
+ if(!response.ok)throw new Error(body.error||'Nastala chyba.')
+ return body
+}
+const norm=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/\s*\/\s*/g,'/')
+function setOptions(matches,selected=''){
+ addr.replaceChildren(new Option('Vyber adresu',''))
+ for(const i of matches){const a=addresses[i];addr.add(new Option(a[0]+' · '+a[1],String(i)))}
+ addr.value=selected
+}
+query.addEventListener('input',()=>{
+ const key=norm(query.value)
+ const terms=key.split(/\s+/)
+ const matches=key?addresses.map((a,i)=>[i,norm(a.join(' ')),norm(a[0])]).filter(([,label])=>terms.every(t=>label.includes(t)))
+   .sort((a,b)=>Number(b[2]===key)-Number(a[2]===key)).slice(0,20).map(([i])=>i):[]
+ setOptions(matches)
+})
+function pictures(){
+ $('saved-photos').replaceChildren(...photos.map((s,i)=>{const img=document.createElement('img');img.src='data:image/jpeg;base64,'+s;img.alt='Náhled fotografie '+(i+1);return img}))
+}
+async function loadDay(){
+ const {draft,published}=await request(url())
+ revision=draft?.rev??null;live=published;changed=false;photos=draft?.photos??[];input.value=''
+ $('alt').value=draft?.alt??''
+ const selected=draft?addresses.findIndex(a=>a[0]===draft.address&&a[1]===draft.part):-1
+ query.value=selected>=0?addresses[selected][0]:''
+ setOptions(selected<0?[]:[selected],selected<0?'':String(selected))
+ pictures()
+ say(live?'Okénko je zveřejněné.':draft?'Načten uložený návrh.':'Zatím není uložený návrh.')
+}
+async function run(job){
+ if(inFlight)return
+ inFlight=true;controls()
+ try{await job()}catch(error){say(error.message)}
+ finally{inFlight=false;controls()}
+}
+async function compress(file){
+ if(!file.size||file.size>12_000_000||!/^image\/(?:jpeg|png|webp)$/.test(file.type))throw new Error('Použij JPG, PNG nebo WebP do 12 MB.')
+ const path=URL.createObjectURL(file)
+ try{
+  const img=new Image();img.src=path;await img.decode()
+  if(img.naturalWidth*img.naturalHeight>42_000_000)throw new Error('Fotografie je příliš velká.')
+  for(const max of [1200,1000,800,600,450]){
+   const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight))
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale))
+   const context=canvas.getContext('2d',{alpha:false});context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(img,0,0,canvas.width,canvas.height)
+   const result=canvas.toDataURL('image/jpeg',.76).slice('data:image/jpeg;base64,'.length)
+   if(result.length<=260_000)return result
+  }
+  throw new Error('Fotografii se nepodařilo dostatečně zmenšit.')
+ }finally{URL.revokeObjectURL(path)}
+}
+for(let n=1;n<=24;n++)day.add(new Option(n+'. prosince',n))
+day.addEventListener('change',()=>run(async()=>{ready=false;controls();await loadDay();ready=true}))
+for(const el of [query,addr,$('alt')])el.addEventListener('input',()=>{changed=true;controls()})
+input.addEventListener('change',()=>run(async()=>{
+ if(!input.files.length)return
+ const files=Array.from(input.files)
+ if(files.length>4){input.value='';throw new Error('Vyber nejvýše čtyři fotografie.')}
+ const next=[]
+ try{for(const file of files)next.push(await compress(file))}catch(e){input.value='';throw e}
+ photos=next;changed=true;pictures();say('Fotografie jsou připravené k uložení.')
+}))
+$('draft').addEventListener('submit',event=>{
+ event.preventDefault()
+ run(async()=>{
+  const selected=addr.value!==''?addresses[Number(addr.value)]:null
+  if(!selected)throw new Error('Vyber adresu ze seznamu.')
+  const result=await request(url(),{address:selected[0],part:selected[1],alt:$('alt').value,photos,rev:revision})
+  revision=result.rev;changed=false;say('Návrh uložen. Na mapě se zatím nic nezměnilo.')
+ })
+})
+$('publish').addEventListener('click',()=>run(async()=>{
+ if(!confirm('Zveřejnit adresu a fotografie tohoto okénka?'))return
+ await request(url()+'/publish',{rev:revision});live=revision;say('Okénko zveřejněno.')
+}))
+$('unpublish').addEventListener('click',()=>run(async()=>{
+ if(!confirm('Stáhnout zveřejněnou verzi? Uložený návrh zůstane.'))return
+ await request(url()+'/unpublish',{rev:live});live=null;say('Verze ze správy byla stažena z mapy.')
+}))
+$('logout').addEventListener('click',async()=>{
+ await fetch('/logout',{method:'POST'});location.assign('/login')
+})
+run(async()=>{addresses=await request('/admin/addresses');await loadDay();ready=true})

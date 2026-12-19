@@ -1,6 +1,6 @@
 # Správa adventu – první připojení
 
-Samostatný Worker `letovice-advent` je zatím jen pro ověření identity. Nepřijímá zápisy ani fotografie. Radar má vlastní konfiguraci a zůstává beze změny.
+Samostatný Worker `letovice-advent` přihlašuje správce přes GitHub a ukládá adventní okénka do D1. Radar má vlastní konfiguraci a zůstává beze změny.
 
 ## 1. Nasazení bez tajných údajů
 
@@ -14,28 +14,21 @@ Pro správu použij samostatnou GitHub OAuth App bez oprávnění k repozitář�
 
 Přihlášení na `/login` probíhá přímo na doméně Workeru. Ověřuje číselné ID vlastníka repozitáře, platnost podepsané relace je 15 minut. Odhlášení je POST na `/logout` ze stejného původu. Před připojením mapy vyzkoušet oba účty (správce i cizí) a odhlášení na mobilu.
 
-## Rozsah
+## Správa okének ve verzi 1.9.13
 
-Přihlášení neuděluje právo publikovat. Bezpečné zveřejnění, editace, mazání, mobilní formulář a zpracování fotografií zůstávají dalšími kroky dle AGENTS.md. Pro kontrolu bez nasazení spusť z kořene `node --test tools/advent-admin.test.mjs` a ze složky advent-admin `npx wrangler@4 deploy --dry-run`.
+V nastavení mapy otevři **Přihlásit se do správy adventu** a přihlas se
+účtem správce repozitáře. V aplikaci vyber den, vyhledej adresu z katalogu
+města, přidej popis a maximálně čtyři fotografie (JPEG, PNG nebo WebP).
+Prohlížeč je převádí na zmenšené JPEG bez původních metadat.
 
-## Mobilní náhled formuláře bez nasazení
+**Uložit návrh** je soukromá akce. Po kontrole náhledů klikni **Zveřejnit
+uložený návrh**, pokud máš souhlas se zveřejněním adresy a snímků.
+Návštěvníkům se projeví po opětovném otevření kalendáře; krátká cache seznamu
+může zobrazení zpozdit. **Stáhnout z mapy** smaže veřejnou kopii, návrh zachová.
+Statická okénka z původního ZIPu nejsou přepisována; po stažení online verze
+se obnoví původní statické okénko, pokud existovalo.
 
-Na větvi `advent-mobile-form` spusť z kořene repozitáře `npm run preview:advent`
-a otevři [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
-V mapě otevři **Nastavení mapy → Adventní okénko · zkušební formulář**.
-Tlačítko **Zpět na mapu** zavře formulář, zahodí rozepsaný náhled a vrátí fokus do nastavení.
-Volba se zobrazuje jen při tomto místním spuštění, nikoli ve standardním sestavení Pages.
-Není to přihlášení správce ani způsob publikace.
-
-Samostatnou stránku lze zkoušet i bez spuštění mapy:
-
-Z kořene repozitáře spusť `python3 -m http.server 8765 --bind 127.0.0.1`
-(na Windows lze použít `py -m http.server 8765 --bind 127.0.0.1`) a otevři
-[http://127.0.0.1:8765/tools/advent-form/](http://127.0.0.1:8765/tools/advent-form/).
-Zadej den 1 až 24, vyhledej například Družstevní 865/8 a adresu potvrď ze seznamu.
-Přidej popis a případně až čtyři snímky (JPG, PNG nebo WebP, max. 10 MB na snímek).
-
-Náhled používá stávající veřejné adresy a validaci návrhu. Fotografie pouze
-zobrazuje pomocí dočasných místních URL, nic se neodesílá ani neukládá. Obnovení
-stránky návrh zahodí. Ve veřejné mapě ani ve Workeru formulář zatím není aktivní.
-Zbývá ostré přihlášení, zabezpečený zápis a zpracování fotografií.
+Server nepovoluje zápis bez ověřené relace vlastníka a stejného původu.
+D1 databáze v EU se připojuje jako `ADVENT_DB`; tabulku vytváří `schema.sql`.
+Sestavení Workeru zkompiluje UI a katalog adres příkazem `node build-ui.mjs`.
+OAuth údaje zůstávají jen v tajemstvích Workeru. Není zapotřebí tarif Workers Paid.

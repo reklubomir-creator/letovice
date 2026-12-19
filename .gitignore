@@ -10,3 +10,5 @@ data/osm-attributes.json
 .dev.vars*
 .env
 .env.*
+
+/advent-admin/ui.bundle.mjs
