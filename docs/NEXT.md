@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.1
+# Checkpoint 19.12.2026 – 1.9.14.2
+
+- Ve správě domény je ověřené HTTPS a přesměrování z HTTP na letovice.lubarek.cz.
 
 - Rychlý posun myší předkresluje terén podle aktuální rychlosti a času vykreslení; dotyková gesta zůstávají.
 
@@ -8,6 +10,6 @@
 - Křetínka 1.9.12.9 (8ec4b99) zachována. 288/288, build a Actions #463 prošly. Místní Chromium – vůz u obou opěr a uprostřed ve čtyřech natočeních. Oba testy říčních mostů prošly i na 1.9.12.12. Výška odhadnuta podle břehů.
 - Worker `letovice-advent`: GitHub OAuth správce, D1 pro soukromé návrhy a výslovně zveřejněné kopie. Administrace je na samostatném původu Workeru; z nastavení mapy vede odkaz.
 - Mapa načítá jen seznam zveřejněných okének při otevření kalendáře. Při výpadku zůstává fungovat dosavadní statický kalendář i import ZIPu. Po stažení online verze se případné statické okénko opět použije.
-- Správa je bez placeného tarifu; limity a obsluha viz [návod](ADVENT-ADMIN.md). Neměnit Radar ani vlastní doménu.
-- ČÚZK potvrdil most 340440972/340441004, nikoli účel otvoru; geometrie beze změny. Dále prověřit potoky 1282706904 a 81926043 podle [soupisu](RAIL-INVENTORY.md). Veřejné osvětlení po železniční etapě před 2.0.0.
+- Správa je bez placeného tarifu; limity a obsluha viz [návod](ADVENT-ADMIN.md). V tomto vydání neměnit Radar ani DNS.
+- ČÚZK potvrdil most 340440972/340441004, nikoli účel otvoru; geometrie beze změny. Potoky 1282706904 a 81926043 jsou dle [soupisu](RAIL-INVENTORY.md) zakryté v doložené délce. Další etapa: dostupnost pasportu veřejného osvětlení a pokrytí DTM/OSM před změnou modelu.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. STOP.

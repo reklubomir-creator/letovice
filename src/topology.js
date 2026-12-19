@@ -1,4 +1,5 @@
 import {streetGarlands} from './street-garlands.js'
+import {splitSurveyedWater} from './water-cover.js'
 import {clamp,bounds,along,pointIn,geo,cityData,distancePath} from './geo.js'
 import {terminalShelters} from './square-stops.js'
 import {railLift,roadId} from './bridge.js'
@@ -145,7 +146,7 @@ export function prepareCity(city,sq,levels={}){
   }
   if(!parts.length)l.hidden=true
  }
- data.lines=lines.filter(l=>!l.hidden).concat(extra)
+ data.lines=lines.filter(l=>!l.hidden).flatMap(splitSurveyedWater).concat(extra)
  data.terminalShelters=terminalShelters
  clearFurniture(data,find)
  // Walks and tracks are stroked, so even a path ending exactly at a door
@@ -170,7 +171,7 @@ export function prepareCity(city,sq,levels={}){
 }
 
 export function transportDetails(lines,props=[],buildings=[],zones=[]){
- const roads=lines.filter(isRoad),water=lines.filter(isWater),motor=roads.filter(l=>motorKinds.has(l.k)&&!l.bridge&&l.id!==roadId)
+ const roads=lines.filter(isRoad),water=lines.filter(l=>isWater(l)&&!l.buried),motor=roads.filter(l=>motorKinds.has(l.k)&&!l.bridge&&l.id!==roadId)
  const find=index(motor),crossings=[]
  for(const rail of lines.filter(l=>l.k==='rail'&&!l.bridge))for(let i=1;i<rail.pts.length;i++){
   const a=rail.pts[i-1],b=rail.pts[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]

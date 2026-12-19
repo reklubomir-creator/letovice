@@ -1,3 +1,7 @@
+# 1.9.14.2
+
+- Dva úseky potoků pod tratí se podle ZABAGED nekreslí na povrchu. Otevřené části a koleje zůstávají beze změny.
+
 # 1.9.14.1
 
 - Rychlé tažení mapy myší: předkreslování ve směru pohybu začíná dříve, bez změny gest na dotykové obrazovce.
