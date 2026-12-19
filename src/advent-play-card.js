@@ -15,9 +15,15 @@ const rectangles=[
 export const cardSpots=rectangles.map(([x0,y0,x1,y1,fixed],i)=>({id:String(i+1),x0,y0,x1,y1,fixed}))
 const writable=cardSpots.filter(p=>!p.fixed).map(p=>p.id),editable=new Set(writable)
 export const cardNumbers=Array.from({length:23},(_,i)=>i+1)
-export function unreadCardClues(data){
+// Calendar 2026: Czech local midnight in December is 23:00 UTC the preceding day.
+export function cardClueSlots(data,now=Date.now(),clues=cardClues){
  const used=new Set(Object.values(cleanCard(data)))
- return Object.entries(cardClues).filter(([number])=>!used.has(Number(number)))
+ return Array.from({length:24},(_,i)=>{
+  const number=i+1
+  const status=used.has(number)?'solved':now<Date.UTC(2026,11,i,23)?'locked':
+   Object.hasOwn(clues,number)?'ready':'missing'
+  return {number,status,text:status==='ready'?clues[number]:null}
+ })
 }
 
 export function cleanCard(data){
@@ -133,23 +139,47 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  function showHints(){
   begin('Nápovědy k okénkům',hintButton)
-  const pending=unreadCardClues(state.state)
-  el('p',modal,pending.length?'Klepni na číslo. Nápovědy k zapsaným číslům jsou skryté.':'Ke všem číslům s dostupnou nápovědou už máš vyplněné políčko.')
-  const grid=el('div',modal,'','play-card-choices')
+  el('p',modal,'Nápovědy se odemykají v den okénka o půlnoci českého času. U zapsaných čísel zůstávají skryté.')
+  const grid=el('div',modal,'','play-card-choices play-clue-grid')
   const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
   const selectedTitle=el('strong',result)
   const verse=el('p',result,'','play-card-verse')
   result.hidden=true
-  let selected
-  for(const [number,clue] of pending){
-   const b=button(grid,number,()=>{
-    selected?.setAttribute('aria-pressed','false')
-    selected=b;b.setAttribute('aria-pressed','true')
-    result.hidden=false
-    selectedTitle.textContent='Nápověda č. '+number
-    verse.textContent=clue
-   },'play-clue-number')
-   b.setAttribute('aria-label','Nápověda '+number);b.setAttribute('aria-pressed','false')
+  let selected,signature,timer
+  const statusText={solved:'zapsáno',locked:'zamčeno',missing:'nápověda zatím není v kartě'}
+  function refreshHints(){
+   const slots=cardClueSlots(state.state)
+   const next=slots.map(({status})=>status).join(',')
+   if(next===signature)return
+   signature=next
+   if(selected?.isConnected)selected=null
+   result.hidden=true
+   grid.replaceChildren()
+   for(const {number,status,text} of slots){
+    const b=button(grid,'',()=>{
+     selected?.setAttribute('aria-pressed','false')
+     selected=b;b.setAttribute('aria-pressed','true')
+     result.hidden=false
+     selectedTitle.textContent='Nápověda č. '+number
+     verse.textContent=text
+    },'play-clue-number')
+    b.dataset.state=status
+    el('span',b,String(number))
+    b.disabled=status!=='ready'
+    const suffix=status==='locked'?', od '+number+'. prosince 00:00':b.disabled?', '+statusText[status]:''
+    b.setAttribute('aria-label','Nápověda '+number+suffix)
+    b.title=b.getAttribute('aria-label')
+    if(!b.disabled)b.setAttribute('aria-pressed','false')
+    if(status==='locked')el('small',b,number+'. 12.')
+    if(status==='solved')el('small',b,'✓')
+    if(status==='missing')el('small',b,'—')
+   }
+   if(!slots.some(({status})=>status==='locked'))clearInterval(timer)
+  }
+  refreshHints()
+  if(grid.querySelector('[data-state=locked]')){
+   timer=setInterval(()=>{if(!modal.open||!modal.isConnected){clearInterval(timer);return}refreshHints()},1000)
+   modal.addEventListener('close',()=>clearInterval(timer),{once:true})
   }
   const link=el('a',modal,'Letovický adventní kalendář na Facebooku ↗','play-card-hint-source')
   link.href=clueSource;link.target='_blank';link.rel='noopener noreferrer'

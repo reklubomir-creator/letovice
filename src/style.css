@@ -509,3 +509,9 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 @media(max-height:500px){.play-map-view{max-height:55dvh}}
 
 .play-card-choices .play-clue-number[aria-pressed=true]{background:#e8c77d;color:#162338;border-color:#e8c77d}
+
+.play-clue-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.play-clue-grid .play-clue-number{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.play-clue-grid .play-clue-number small{font-size:.64rem;line-height:1.1;margin:2px 0 0}
+.play-clue-grid .play-clue-number:disabled{text-decoration:none;opacity:1;color:#c1cfe2;background:#20354e}
+.play-clue-grid .play-clue-number[data-state=solved]{color:#c6efd5;background:#244737}

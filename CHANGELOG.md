@@ -1,3 +1,7 @@
+# 1.9.14.71
+
+- Přehled ukazuje všech 24 čísel. Nápověda je dostupná od české půlnoci daného dne, pokud je v kartě její ověřený text. U zapsaných čísel se zobrazuje fajfka místo nápovědy.
+
 # 1.9.14.70
 
 - Nápovědy k číslům zapsaným v hrací kartě se skryjí. Po vymazání nebo změně zapsaného čísla se příslušná nápověda zase ukáže.

@@ -47,12 +47,12 @@ test('verified clues use publication numbers and preserve separate verses',async
 })
 
 test('recorded numbers hide only their own clues, including after reload and deletion',async()=>{
- const {unreadCardClues}=await import('../src/advent-play-card.js')
+ const {cardClueSlots}=await import('../src/advent-play-card.js')
  const memory=new Map()
  const io=()=>({getItem:key=>memory.get(key),setItem:(key,value)=>memory.set(key,value),removeItem:key=>memory.delete(key)})
  const card=cardStore(io)
  const id=cardSpots.find(p=>!p.fixed).id
- const pending=store=>unreadCardClues(store.state).map(([number])=>Number(number))
+ const pending=store=>cardClueSlots(store.state,Date.UTC(2026,11,19)).filter(entry=>entry.status==='ready').map(entry=>entry.number)
  assert.equal(pending(card).length,19)
  card.update(id,8)
  assert.equal(pending(card).length,18)
@@ -63,4 +63,20 @@ test('recorded numbers hide only their own clues, including after reload and del
  assert.ok(!pending(card).includes(19))
  card.update(id,null)
  assert.equal(pending(card).length,19)
+})
+
+test('24 clue tiles respect the Czech midnight boundary and missing source content',async()=>{
+ const {cardClueSlots}=await import('../src/advent-play-card.js')
+ const before=Date.UTC(2026,11,19,22,59,59,999),midnight=before+1
+ assert.equal(cardClueSlots({},before).length,24)
+ assert.equal(cardClueSlots({},before)[18].status,'ready')
+ assert.equal(cardClueSlots({},before)[19].status,'locked')
+ assert.equal(cardClueSlots({},midnight)[19].status,'missing')
+ assert.equal(cardClueSlots({},midnight)[23].status,'locked')
+ const example={20:'Testovací text, nikoli zveřejněná nápověda.'}
+ assert.equal(cardClueSlots({},before,example)[19].text,null)
+ assert.equal(cardClueSlots({},midnight,example)[19].text,example[20])
+ assert.equal(cardClueSlots({1:20},midnight,example)[19].status,'solved')
+ assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'missing')
+ assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })
