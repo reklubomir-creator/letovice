@@ -1,3 +1,4 @@
+import {square215} from './square-215.js'
 import {square216} from './square-216.js'
 import {squareCrossHouses} from './square-cross-houses.js'
 import {square148} from './square-148.js'
@@ -19,6 +20,7 @@ export function buildingEntrances(buildings,area,r){
    if(L<3||L>60)continue
    let fs=[]
    if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
+   else if(b.id===square215.id){if(j===square215.front)fs=[square215.door]}
    else if(b.id===square216.id){if(j===square216.main)fs=square216.doors}
    else if(squareCrossHouses.has(b.id))fs=squareCrossHouses.get(b.id).doors[j]||[]
    else if(b.id===square148.id){if(j===square148.south)fs=[square148.door]}

@@ -37,3 +37,9 @@ Před domem živé snímky ukazují pěší pás s výsadbou, ne řadu stání. 
 ### Kontrola otvorů u 216/7
 
 [Bližší panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=P4uX95bIRARcnfS21wWUPg&heading=197.88) mezi dvěma obloukovými výkladci a západním portálem dokládá ještě zapuštěný prosklený dvoukřídlý vstup v širokém oblouku. Doplněn jako třetí skutečný cíl pěších tras z veřejného chodníku, bez zásahu do půdorysu fasády. Ve dvoře zůstávají dvě příčná stání, třetí by v pokračování řady přesáhlo ověřený dvůr.
+
+## 215/9 · trafika s markýzou
+
+- [Česká pošta](https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/67954) potvrzuje provozovnu; [RÚIAN](https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2025035) adresu. OSM 113988516: zachován půdorys i průchod náměstím.
+- [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer) ukazuje světlý předsazený pás na části průčelí směrem k 216/7 a volný dlážděný předprostor s ostrůvky zeleně. [Starší uliční snímek](https://www.tourismato.cz/foto/letovice-masarykovo-namesti-291969.jpg) je podkladem pro tři horní okna a tvar markýzy, ne pro současnou barevnost nebo organizaci parkování.
+- Rozměry jsou odhady: vysunutí 2,55 m, spodní okraj 2,62 m nad úrovní modelu. Látka a čelo mají zákryt, nejsou zde sloupky. Řetěz je pouze pod římsou průčelí; nápis není zakrytý řetězem. Před trafiku nepřidáváme stání podle historické fotografie. Stávající šikmá stání na protější straně a příčná stání ve dvoře 216/7 se nemění.

@@ -1,3 +1,7 @@
+# 1.9.14.33
+
+- Průčelí trafiky 215/9 má předsazenou zasněženou markýzu bez sloupků, ověřený průchod pod ní a řetěz jen pod průčelní římsou.
+
 # 1.9.14.32
 
 - Střecha betlému správně zakrývá chodce za ní. Rodina se prochází ve volných dvojicích; šedý kabát doplňují krátké vlnité vlasy pod čepicí.

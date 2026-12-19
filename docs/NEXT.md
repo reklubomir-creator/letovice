@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.32
+# Checkpoint 19.12.2026 – 1.9.14.33
 
+- U 215/9 upraveno průčelí trafiky, doplněna předsazená markýza a prověřen prostor před domem. Další je sousední 1065/11; před úpravou ověřit čelní i boční průčelí, stávající podloubí, průchod a parkování.
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.
@@ -10,7 +11,7 @@
 - Sdílení: vánoční stromek jako ikona kompaktního náhledu; po Vánocích se k podobě mapy a znaku města teprve vrátit. Bez automatického přepnutí.
 - Holá adresa mapy vrací pohled na náměstí; sdílené odkazy nadále vedou na své místo.
 - Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
-- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Příště navazuje 215/9, po ověření jeho průčelí, trasy a parkování. [Podklady a kontrola](SQUARE-FACADES.md).
+- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Navázal dům 215/9 s markýzou. [Podklady a kontrola](SQUARE-FACADES.md).
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 - Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
 - Plynulost: první náhled konečného úhlu se připravuje dřív; [porovnání a další krok](CAMERA-STRESS.md).
