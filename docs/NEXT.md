@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.61
+# Checkpoint 19.12.2026 – 1.9.14.62
 
-- Zvonička přání u stromu podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
+- Zvonička přání u stromu má po upřesnění čtvercový půdorys; ostatní detaily podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
 - Západní parkoviště: souvislá ulička k Delikas s odděleným výjezdem proti Tyršově; balisety také v oblouku u parkoviště na straně pošty. Hospodu uživatel schválil.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.

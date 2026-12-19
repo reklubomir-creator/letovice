@@ -1,3 +1,7 @@
+# 1.9.14.62
+
+- Zvonička přání má podle upřesnění čtvercový půdorys, včetně základny, sloupků a nízké valbové střechy. Poloha, nápis a zvon zůstávají.
+
 # 1.9.14.61
 
 - U Delikas má parkoviště jediný výjezd naproti Tyršově; mezi koncem uličky a silnicí je průběžný obrubník.

@@ -2,12 +2,15 @@ import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 
 // MKS November 2026 photos show the bell's shape, not a surveyed footprint.
+const half=.60, post=.52, overhang=.12
+const cos=Math.cos(.09),sin=Math.sin(.09)
 export const wishingBell={
  id:-170629,p:[-32.5,-4.1],height:2.66,
  source:'https://mksletovice.cz/ImageViewer/4750687#image4750687',
- posts:[[-.52,-.30],[.52,-.30],[.52,.30],[-.52,.30]],
+ footprint:[[-half,-half],[half,-half],[half,half],[-half,half]],
+ posts:[[-post,-post],[post,-post],[post,post],[-post,post]],
 }
-export const bellPoint=(u,v)=>[wishingBell.p[0]+u,wishingBell.p[1]+.09*u+v]
+export const bellPoint=(u,v)=>[wishingBell.p[0]+cos*u-sin*v,wishingBell.p[1]+sin*u+cos*v]
 
 export function drawWishingBell(a){
  const {s,c,point,line,poly,ellipse,visible,P,add}=a
@@ -32,11 +35,11 @@ export function drawWishingBell(a){
  }
  const feet=paint(0,0),wood=mix('#8f5a37',P.shade,.22)
  const warm=mix('#e2c89d',P.snow,.26),roof=mix('#35373f',P.shadow,.26)
- a.shadow(...feet,.83*s,.47*s)
+ a.shadow(...feet,.86*s,.61*s)
  add(feet[1],()=>{
   const front=([u,v])=>paint(u,v)[1]
   const posts=wishingBell.posts.slice().sort((u,v)=>front(u)-front(v))
-  const picks=[boxAt(0,0,1.20,.76,0,.115,wood,mix('#47413b',P.snow,.27))]
+  const picks=[boxAt(0,0,2*half,2*half,0,.115,wood,mix('#47413b',P.snow,.27))]
   const post=([u,v])=>{
    boxAt(u,v,.09,.09,.115,2.13,wood)
    if(s>=3)for(let i=0;i<7;i++){
@@ -53,32 +56,32 @@ export function drawWishingBell(a){
   line([[X,Y+.155*k],paint(0,0,1.22)],mix('#614b3b',P.shadow,.18),Math.max(.5,.026*s))
   ellipse(X,Y+.196*k,.023*k,.025*k,'#63503b')
   for(const p of posts.slice(2))post(p)
-  for(const v of [-.35,.35]){
+  for(const v of [-half,half]){
+   if(front([0,v])<front([0,-v]))continue
    const A=paint(-.6,v,2.55),B=paint(.6,v,2.55)
-   if((B[0]-A[0])*Math.sign(v)>0)continue
    const arch=[[-.60,2.16],[-.44,2.20],[-.29,2.285],[-.15,2.34],[0,2.36],[.15,2.34],[.29,2.285],[.44,2.20],[.60,2.16]]
    picks.push(face([[-.60,v,2.55],[.60,v,2.55],...arch.slice().reverse().map(([u,z])=>[u,v,z])],warm))
    if(s>5 && v<0){
-    const C=paint(0,v,2.425),dx=(B[0]-A[0])/1.2,dy=(B[1]-A[1])/1.2
-    c.save();c.transform(dx,dy,0,s*UP,...C);c.font='bold .205px Georgia, serif'
+    const C=paint(0,v,2.425),dx=(B[0]-A[0])/1.2,dy=(B[1]-A[1])/1.2,flip=Math.sign(dx)||1
+    c.save();c.transform(flip*dx,flip*dy,0,s*UP,...C);c.font='bold .205px Georgia, serif'
     c.textAlign='center';c.textBaseline='middle';c.fillStyle=mix('#422719',P.shadow,.20);c.fillText('Letovice',0,0,1.05);c.restore()
    }
   }
   for(const u of [-.6,.6]){
-   if((paint(u,.35)[0]-paint(u,-.35)[0])*Math.sign(u)<0)continue
-   face([[u,-.35,2.20],[u,.35,2.20],[u,.35,2.55],[u,-.35,2.55]],mix(warm,P.shadow,.23))
+   if(front([u,0])<front([-u,0]))continue
+   face([[u,-half,2.20],[u,half,2.20],[u,half,2.55],[u,-half,2.55]],mix(warm,P.shadow,.23))
   }
-  const eaves=[[-.72,-.44,2.55],[.72,-.44,2.55],[.72,.44,2.55],[-.72,.44,2.55]]
-  const cap=[[-.38,-.07,2.66],[.38,-.07,2.66],[.38,.07,2.66],[-.38,.07,2.66]]
+  const eaves=wishingBell.footprint.map(([u,v])=>[u+Math.sign(u)*overhang,v+Math.sign(v)*overhang,2.55])
+  const cap=wishingBell.footprint.map(([u,v])=>[Math.sign(u)*.115,Math.sign(v)*.115,2.66])
   for(let i=0;i<4;i++){
    const j=(i+1)%4
    picks.push(face([eaves[i],eaves[j],cap[j],cap[i]],mix(roof,P.snow,.045+i*.038)))
    line([paint(...eaves[i]),paint(...eaves[j])],mix(roof,P.shadow,.20),.072*s)
   }
   face(cap,mix(roof,P.snow,.22))
-  face([[-.36,-.073,2.665],[-.17,-.078,2.665],[-.12,.017,2.665],[-.41,.03,2.665]],mix(P.snow,roof,.12))
+  face([[-.135,-.145,2.657],[-.032,-.157,2.657],[-.029,.025,2.666],[-.115,.040,2.666]],mix(P.snow,roof,.12))
   // The open centre remains visually transparent, but the object is tappable.
-  const v=front([0,-.34])>front([0,.34])?-.34:.34
+  const v=front([0,-half])>front([0,half])?-half:half
   const pick=[[-.59,v,.08],[.59,v,.08],[.59,v,2.54],[-.59,v,2.54]].map(depth)
   ;(a.surfacePicks??=[]).push({id:wishingBell.id,faces:[...picks,pick]})
   for(const f of [...picks,pick])a.hits.push([wishingBell.id,f,feet[1]])

@@ -65,7 +65,7 @@ Osvětlení nábřeží podle stejné noční fotografie: čtyři teplé zapušt
 
 ### Zvonička přání (advent 2026)
 
-[Fotografie č. 51, MKS Letovice, jarmark 29. 11. 2026](https://mksletovice.cz/ImageViewer/4750687#image4750687) zachycuje dřevěnou zvoničku se světlým štítem, obloukem, nápisem Letovice, tmavou nízkou valbovou stříškou a zavěšeným zvonkem. Umístění u stromu potvrdil uživatel; rozměry a přesný bod jsou v mapě odhad.
+[Fotografie č. 51, MKS Letovice, jarmark 29. 11. 2026](https://mksletovice.cz/ImageViewer/4750687#image4750687) zachycuje dřevěnou zvoničku se světlým štítem, obloukem, nápisem Letovice, tmavou nízkou valbovou stříškou a zavěšeným zvonkem. Umístění u stromu a čtvercový půdorys potvrdil uživatel; rozměry a přesný bod jsou v mapě odhad.
 
 ### Delikas a výjezd proti Tyršově
 

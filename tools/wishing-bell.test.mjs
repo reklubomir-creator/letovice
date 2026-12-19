@@ -20,6 +20,15 @@ test('wishing bell stands on square next to Christmas tree, outside road and the
  assert.deepEqual([byId['zvonicka-prani'].x,byId['zvonicka-prani'].y],wishingBell.p)
  assert.ok(geo(wgs(wishingBell.p)).every((v,i)=>Math.abs(v-wishingBell.p[i])<1e-6))
 })
+test('wishing bell base and four supports form exact squares on the map',()=>{
+ const dist=([ax,ay],[bx,by])=>Math.hypot(ax-bx,ay-by)
+ for(const shape of [wishingBell.footprint,wishingBell.posts]){
+  const points=shape.map(p=>bellPoint(...p)),edge=dist(points[0],points[1])
+  for(let i=0;i<4;i++)assert.ok(Math.abs(dist(points[i],points[(i+1)%4])-edge)<1e-10)
+  assert.ok(Math.abs(dist(points[0],points[2])-Math.SQRT2*edge)<1e-10)
+  assert.ok(Math.abs(dist(points[1],points[3])-Math.SQRT2*edge)<1e-10)
+ }
+})
 test('roof and card stay pickable at four rotations without making the gap under the arch visually solid',()=>{
  for(const q of [.36,1.9,3.55,5.2]){
   const shapes=[],cam=camera(()=>329,q),s=11
