@@ -27,6 +27,20 @@ export const karlovParking={
  ring:[[-198.0,-57.7],[-176.1,-54.4],[-175.1,-51.1],[-198.7,-53.8]],
  bays:[[-194.4,-55.5,.137],[-188.3,-54.7,.137],[-182.3,-53.85,.137]],
 }
+// Along Nádražní the orthophoto shows a narrow paved strip, not a wall in the
+// carriageway. The rear corner alone drifted across the road's east boundary.
+export const karlovCornerId=69728064
+export function karlovStreetEdge([x,y]){
+ if(y < -110 || y > -75.5)return [x,y]
+ const grade=29.3/137.7
+ const road=-202.2-grade*(y+75.5)
+ return [Math.max(x,road+4.70*Math.hypot(1,grade)),y]
+}
+export function karlovRoofClearance(roof){
+ if(!roof.length)return roof
+ const [vertices,polys]=roof
+ return [vertices.map((v,i)=>i%3?v:Math.round(10*karlovStreetEdge([v/10,vertices[i+1]/10])[0])),polys]
+}
 export const karlovPlanters=[[-196.8,-51.7],[-192.8,-51.3],[-186.2,-50.6],[-182.5,-50.2],[-178.4,-49.7]]
 export const westParking=new Map([westTriangle,westShopsParking].map(o=>[o.id,o]))
 

@@ -5,3 +5,8 @@
 - Odstraněny smyšlené bílé čáry parkoviště. Tři pozice vozidel jsou simulace podle ortofota, ne údaj o počtu nebo volnosti míst. Krátká část drátěného plotu je jen na doložené hraně, vjezd zůstává otevřený.
 - Přidán přibližně 52m díl východního chodníku u těchto domů, mimo vozovku, domy a plochu stání. Délka není tvrzením o celém chodníku Nádražní. Centrální trasa aut ani organizace stání, zastávky a vstupy u stanice se v této etapě nemění.
 - Nádražní dále: u hlavního nádraží doložen žlutý uliční plášť, modrý nápis a dva zapuštěné vstupy pod nízkou markýzou; [plánek Českých drah](https://www.cd.cz/assets/dalsi-sluzby/sluzby-ve-stanici/letovice.pdf) ukazuje pěší přístupy a autobusová stanoviště na obou koncích předprostoru. Pro další etapu ověřit aktuální značení a jednotlivé směry, neobnovovat skončenou [dočasnou výluku](https://shop.idsjmk.cz/lockouts/detail/4735).
+
+## Korekce po kontrole uživatele (1.9.14.104)
+
+- [ČÚZK, detail nároží Karlov Gymu](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.57110,49.54704,16.57233,49.54782&bboxSR=4326&imageSR=3857&size=750,730&format=jpg&f=image) potvrzuje úzký zpevněný pás podél západní stěny. Upraven nejbližší zadní roh a odpovídající body střechy; v baked ploše vyrovnán starý zářez, střed i šířka vozovky 6,4 m a hlavní průčelí k náměstí se nemění. Odstup modelu není zaměření hranic.
+- U Nádražní 204/8 odstraněn domýšlený pěší vstup. Dle místního upřesnění je plot po obvodu, končí u stěny keramičky a nechává jediný vjezd volný. Tři simulované vozy se plotu ani chodníku nedotýkají. Vjezd na parkoviště není vstupem do budovy; další přístup se nedomýšlel.

@@ -2,7 +2,7 @@ import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffs
 import {viaductYardSurfaces} from './viaduct-block.js'
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
 import {schoolParking} from './school-parking.js'
-import {westParking,karlovParking,iceHouseId,iceYardAnnexId,iceYardSurfaces,iceHousePlan,iceYardRoof,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
+import {westParking,karlovParking,karlovCornerId,karlovStreetEdge,karlovRoofClearance,iceHouseId,iceYardAnnexId,iceYardSurfaces,iceHousePlan,iceYardRoof,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -314,6 +314,10 @@ export function cityData(city,sq){
   let rings=r.map(coords)
   if(id===iceHouseId){const plan=iceHousePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}
   if(id===pivniceId){const plan=pivnicePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}
+  if(id===karlovCornerId){
+   rings=rings.map(ring=>ring.map(karlovStreetEdge))
+   roof=karlovRoofClearance(roof)
+  }
   if(id===stationRiversideShed){
    // The small roof is behind the railing and below street grade, not
    // a house sitting on the sidewalk. Keep its narrow bank-side footprint.
@@ -404,6 +408,11 @@ export function cityData(city,sq){
  const street=lines.find(l=>l.id===283082965)
  const edge=street?.pavement?.[0]?.[0]
  if(edge){
+  // The old clipped road polygon retained an indentation at the Karlov corner.
+  // Join the two unchanged east-curb points on either side of that cut.
+  const karlovCut=edge.findIndex(([X,Y])=>Math.abs(X+192.915)<.001&&Math.abs(Y+108.4643)<.001)
+  if(karlovCut>0&&Math.abs(edge[karlovCut+4]?.[0]+191.8573)<.001)
+   edge.splice(karlovCut,4)
   const [a,b,c]=street.pts.slice(-3)
   const normal=([x,y],[u,v])=>{const d=Math.hypot(u-x,v-y);return [(v-y)/d,(x-u)/d]}
   const [x,y]=normal(a,b),[u,v]=normal(b,c),r=street.w/2/(1+x*u+y*v)

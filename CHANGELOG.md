@@ -1,3 +1,7 @@
+# 1.9.14.104
+
+- U Karlov Gymu je plná šířka Nádražní a ustoupený zadní roh i střecha. U č. 8 zmizel domyšlený vstup a plot uzavírá štěrkové parkoviště kromě otevřeného vjezdu.
+
 # 1.9.14.103
 
 - Nádražní 6 a 8: nízké růžové průčelí, vyšší výrobní křídlo, štěrkové parkoviště bez falešných čar, doložená část plotu a východního chodníku. Vozovka a obsluha nádraží beze změny.

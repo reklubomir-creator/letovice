@@ -84,7 +84,7 @@ export const places=[
  ['shell-prazska','Shell – Pražská 84b',-115.6,-1798.2,15,4,[260571535],'Pražská 1050/84b','Čerpací stanice Shell s otevřeným žlutočerveným přístřeškem, prodejnou a mycím boxem.','shell benzinka cerpaci stanice palivo'],
  ['prazska-wash','Bezkontaktní myčka',58,-1393,15,3,[],'Pražská · naproti 558/85','Dvouboxová bezkontaktní myčka s červenými sloupy a světlým přístřeškem. Poloha a rozměry jsou orientační podle dodané fotografie.','mycka automycka bezkontaktni wash'],
  ['prazska-fuel','Samoobslužná čerpací stanice',-60.5,-1520.5,12,4,[],'Pražská','Otevřený přístřešek s modrým lemem, červenými sloupy a samoobslužnými stojany.','cerpacka benzinka palivo'],
- ['parking-nadrazni','Parkoviště u Nádražní 8',-158.5,-226,12,0,[],'Nádražní · vedle č. 204/8','Malé štěrkové parkoviště bez vyznačených stání u Nádražní. Poloha podle ortofota a panoramatu; nejde o údaj o volných místech.','parkoviste nadrazni'],
+ ['parking-nadrazni','Parkoviště u Nádražní 8',-158.5,-226,12,0,[],'Nádražní · vedle č. 204/8','Malé štěrkové parkoviště bez vyznačených stání u Nádražní. Oplocené, s volným vjezdem. Do budovy č. 8 se nevstupuje přímo z ulice. Nejde o údaj o volných místech.','parkoviste nadrazni'],
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
  ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],

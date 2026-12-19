@@ -2,6 +2,7 @@ import {mix} from './palette.js'
 export const nadrazniFront={
  six:113988580,low: -170416,eight:113989544,back: -170417,parking: -20408,walk: -170418
 }
+export const noNadrazniStreetDoor=id=>id===nadrazniFront.eight||id===nadrazniFront.back
 export const nadrazniStyles=[
  [nadrazniFront.low,['#df8d73','#57534d',1,3.54,'nadrazni-six']],
  [nadrazniFront.eight,['#e7d4a9','#555657',3,10.05,'nadrazni-eight']],
@@ -29,7 +30,8 @@ export const nadrazniLot={
  ring:[[-164,-235],[-152.65,-231.8],[-157.05,-217.1],[-167,-220.2]],
  // Actual parked orientations, not painted or counted bays. Leave the west approach clear.
  bays:[[-159.1,-230.3,1.8],[-155.9,-229.45,1.8],[-158.7,-221.2,1.8]],
- fence:[[-157.5,-217.55],[-166.6,-220.25],[-165.5,-225.8]]
+ // A single perimeter trace; its two ends are the ends of the open entrance.
+ fence:[[-164.6,-230.3],[-163.9,-235.1],[-151.81,-233.5],[-156.58,-217.55],[-166.6,-220.25],[-165.5,-225.8]]
 }
 export const nadrazniSidewalk={id:nadrazniFront.walk,w:1.55,pts:[[-162.90,-236],[-168.15,-213.2],[-174.25,-185]]}
 export function paintNadrazniFence(a){

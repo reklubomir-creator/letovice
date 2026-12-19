@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {prepareCity,segmentCross} from '../src/topology.js'
 import {pointIn} from '../src/geo.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
-import {nadrazniFront as n,nadrazniLot,nadrazniSidewalk,paintNadrazniFront} from '../src/nadrazni-front.js'
+import {nadrazniFront as n,nadrazniLot,nadrazniSidewalk,paintNadrazniFront,noNadrazniStreetDoor} from '../src/nadrazni-front.js'
 
 const d=name=>JSON.parse(read('data/'+name+'.json'))
 const data=prepareCity(d('city'),d('square'))
@@ -36,4 +36,28 @@ test('only the measured street-facing edges receive custom windows',()=>{
   for(let j=0;j<b.rings[0].length;j++)
    assert.equal(paintNadrazniFront(a,b,{j},{L:38,h:b.H*1.78,shade:.1}),j===b.streetFace)
  }
+})
+
+test('Karlov Gym rear corner and roof clear the restored 6.4 m road profile',()=>{
+ const b=house(69728064),l=line(283082965)
+ const [p,q]=l.pts.slice(-2),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)
+ assert.deepEqual([p,q],[[-172.9,-213.2],[-202.2,-75.5]])
+ assert.equal(l.w,6.4)
+ assert.deepEqual(b.rings[0].slice(0,2),[[-173.3,-59],[-199.6,-62.6]])
+ for(let t=L-53;t<L-4;t+=.25)for(const d of [-3.19,3.19]){
+  const pt=[p[0]+(t*dx+d*dy)/L,p[1]+(t*dy-d*dx)/L]
+  assert.ok(pointIn(pt,l.pavement[0][0])&&!pointIn(pt,b.rings[0]))
+ }
+ assert.ok(b.rings[0].filter(([x,y])=>y<=-75.5).every(p=>gap(p,l)>1.4))
+ const pts=b.roof[0]
+ for(let i=0;i<pts.length;i+=3)if(pts[i+1]<=-755)assert.ok(gap([pts[i]/10,pts[i+1]/10],l)>1.39)
+})
+test('no inferred door at no. 8 and exactly one fence opening, on the street side',()=>{
+ assert.ok(noNadrazniStreetDoor(n.eight)&&noNadrazniStreetDoor(n.back))
+ assert.ok(!noNadrazniStreetDoor(n.low))
+ const f=nadrazniLot.fence,first=f[0],last=f.at(-1),wall=house(n.eight).rings[0]
+ assert.ok(first[0]<-163&&last[0]<-163&&Math.hypot(first[0]-last[0],first[1]-last[1])>4)
+ assert.ok([f[2],f[3]].every(p=>dist(p,wall[0],wall[1])<.2))
+ for(const v of parkedVehicles(data).filter(v=>v.lot===n.parking))
+  for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(f.slice(1).every((q,i)=>dist(p,f[i],q)>.08))
 })
