@@ -1,3 +1,7 @@
+# 1.9.14.5
+
+- Školní zahrady všech čtyř pracovišť MŠ, sportoviště a předprostor ZŠ včetně sousoší Medvědi, zahrada SŠ a odloučená pracoviště.
+
 # 1.9.14.4
 
 - Po otočení mapy se konečný úhel zobrazí nejprve rychlým náhledem a potom se doostří. Krok šipek 5° a střed mapy zůstávají.

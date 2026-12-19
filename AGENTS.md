@@ -16,6 +16,9 @@
 - U přejezdů ověř skutečný typ, délky, čepy, směry, výstražníky, světla a synchronizaci. Odhady označ. Testuj pokrytí pruhů, odstup od kolejí a okolí, zastavení i rozjezd z obou stran a oba stavy ve čtyřech natočeních. Na mimoúrovňová křížení závory nepatří.
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
+## Školní areály – prioritní zadání 19.12.2026
+- Před sdílením mapy mimo rozpis zkontrolovat MŠ, ZŠ a SŠ, doplnit školní zahrady a hřiště a předprostor ZŠ s dílem Medvědi; ortofoto a dostupné snímky, modelové polohy označit. Viz [zdroje](docs/SCHOOL-GROUNDS.md).
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.4 | rychlý náhled po dokončení otočení | 16848f1 | 307/307, build, desktop Chromium se zachovaným úhlem a HTTPS Pages #478 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.3 | dle schválení modelové pozice lamp jen na doložených úsecích, vánoční náměstí zachováno | 43acc00 | 306/306, build, 3 místa × 4 natočení a HTTPS Pages #477 ověřeny | ruční přejímka čeká

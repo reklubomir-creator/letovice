@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.4
+# Checkpoint 19.12.2026 – 1.9.14.5
+
+- Před veřejným sdílením jsme doplnili zahrady MŠ, sportovní areál ZŠ, ocelové Medvědy před ZŠ a zahradu u domova mládeže SŠ. [Doklady a omezení](SCHOOL-GROUNDS.md).
 
 - Otáčení: po ustálení úhlu rychlý náhled před ostrým vykreslením, bez změny kroku šipek či středu.
 

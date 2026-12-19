@@ -1,5 +1,6 @@
 import {ceramicChimney} from './ceramic-chimney.js'
 import {havelBust} from './havel-bust.js'
+import {schoolBears} from './school-grounds.js'
 import {yardLocal,yardFence} from './yard.js'
 import {correctedAddresses} from './address-corrections.js'
 import {prepareOsmPlaces} from './osm-places.js'
@@ -21,8 +22,12 @@ export const places=[
  ['autobus','Autobusové nádraží',-202,-1152,6,2,[432451779],'U železniční stanice','Autobusový terminál leží severně od nádražní budovy. Řady nástupišť směřují šikmo k Nádražní ulici.','autobusy terminal bus'],
  ['park','Zámecký park',122,503,3.8,1,[],'Pod zámkem','Cesty se mezi stromy klikatí po svahu pod zámeckým areálem. Přiblížením uvidíš pěšiny i menší zákoutí.','zahrada'],
  ['soutok','Soutok Svitavy a Křetínky',305.7,1261,6,0,[],'Jižně od centra','Křetínka přitéká od přehrady. Za železniční zastávkou se její voda spojuje se Svitavou.','reka řeky svitava kretinka'],
- ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. V sousedství školy jsou sportovní hřiště.','zs komenskeho'],
- ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí.','stredni skola mss stredni skola stavebni'],
+ ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. Západně jsou školní sportoviště. U hlavního vstupu z Komenského stojí ocelové sousoší Medvědi.','zs komenskeho'],
+ ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí. Vedle domova mládeže je školní zahrada využívaná i ke sportu.','stredni skola mss stredni skola stavebni'],
+ ['medvedi-zs','Medvědi – Petr Schenk',...schoolBears.position,15,1,[schoolBears.id],'Před ZŠ · Komenského 902/5','Ocelové sousoší Petra Schenka z roku 1980. Stojí v zeleni před jižním průčelím školy. Je vysoké 2,1 m, široké 3,25 m a hluboké 0,76 m. Prostorový model je stylizovaný.','medvedi socha sousosi plastika zakladni skola albina krejciho',[schoolBears.source]],
+ ['sport-zs','Sportovní areál ZŠ – Komenského',374,309,7,0,[],'Západně od ZŠ · Komenského','Víceúčelové hřiště s běžeckou drahou a vedle něj menší fotbalové hřiště. Pro návštěvu ověř podmínky na webu školy.','zs komenskeho skola hriste beh draha fotbal',['https://www.zsletovice.cz/sportovni-areal']],
+ ['zs-tyrsova','Základní škola – Tyršova 25',-193.9,412.4,8,5,[],'Tyršova 1069/25 · Letokruh','Odloučené pracoviště ZŠ v budově střediska volného času. Sousední fotbalový areál není označen jako hřiště školy.','zs skola letokruh tyrsova komenskeho',['https://www.zsletovice.cz/informace-o-skole']],
+ ['stredni-zahrada','Školní zahrada Masarykovy střední školy',-222,170,10,0,[],'U domova mládeže · Tyršova','Školní zahrada u domova mládeže slouží i ke sportovním aktivitám. Poloha plochy je orientační; nejde o mapový bod veřejného hřiště.','mss tyrsova sport skola zahrada domov mladeze',['https://www.stredni-skola.cz/cs/ubytovani']],
  ['zus','Základní umělecká škola',-149,-9,8,6,[113988539],'Masarykovo náměstí 203/29','Krémové průčelí k náměstí má oblouková přízemní okna a tři ozdobné štíty.','zus'],
  ['knihovna','Městská knihovna',-157,61,7.8,4,[113989454],'Tyršova 336/2','Ve stejné budově sídlí také mateřská škola Tyršova a turistické informační centrum.','infocentrum mks'],
  ['busta-vaclava-havla','Busta Václava Havla',...havelBust.position,17,1.1,[havelBust.id],'Tyršova 336/2 · park mezi knihovnou a ZUŠ','Bronzovou bustu vytvořil akademický sochař Kryštof Hošek. Podnět vzešel od spolku PaLetA, park navrhla Hana Matějková. Bustu odhalili 8. října 2016 k nedožitým 80. narozeninám Václava Havla a k 80. výročí povýšení Letovic na město. V kamenných deskách v parku jsou Havlovy citáty a červené srdce na bustě v noci svítí.','havel vaclav pomnik pamatnik',[
@@ -30,7 +35,7 @@ export const places=[
   'https://www.literarnimuzea.cz/busta-vaclava-havla-v-letovicich/'
  ]],
  ['letokruh','SVČ Letokruh',-193.9,412.4,8,5,[113989461],'Tyršova','Středisko volného času u severní branky fotbalového hřiště.','svc letokruh tyrsova'],
- ['skola-tyrsova','Masarykova střední škola – Tyršova',-186.8,379.7,7,5,[113988941],'U SVČ Letokruh','Budova Masarykovy střední školy severně od hřiště.','masarykova stredni skola tyrsova'],
+ ['skola-tyrsova','Masarykova střední škola – Tyršova',-186.8,379.7,7,5,[113988941],'Tyršova 23 · U Letokruhu','Odloučené dílny Masarykovy střední školy pro keramické a elektrikářské obory.','masarykova stredni skola tyrsova'],
  ['sport','Fotbalové hřiště',-210,494,4,0,[],'U Tyršovy ulice','Krytá tribuna stojí u železniční trati. Severní branka je na straně SVČ Letokruh.','fotbal stadion sportoviste'],
  ['bazen','Koupaliště',475,-797,5,0,[],'U Koupaliště','Venkovní bazén 50 × 20 m se světlým otevřeným spirálovým tobogánem na modrých podpěrách, žlutou skluzavkou a červeným vodním hřibem. V areálu je občerstvení a dětské hřiště.','plovarna bazen'],
  ['bytex','Bývalý Bytex – plánovaný kulturní dům',16,-179,8,0,[],'Českobratrská · záměr města','V roce 2026 byly zbourány dva rozsáhlé objekty bývalého Bytexu a bývalý Dům dětí a mládeže. Na části uvolněné plochy město plánuje nový kulturní dům; zvažuje také byty, obchody a stezku podél Svitavy. Podoba a termín stavby zatím nejsou definitivní. ELIM a část zástavby zůstávají.','fabrika bytex kulturni centrum demolice ddm'],

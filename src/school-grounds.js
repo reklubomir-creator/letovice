@@ -1,0 +1,171 @@
+import {geo,RELIEF,UP} from './geo.js'
+import {mix} from './palette.js'
+import {pitchFrame} from './pitch-markings.js'
+
+// Buildings and paths are unchanged. Garden outlines are visually interpreted
+// from ČÚZK orthophotos; the metres and equipment placement are approximate.
+export const schoolGardens=[
+ {id:'ms-tyrsova',outline:[[-210,42],[-185,39],[-184,53],[-189,83],[-192,91],[-213,88]],
+  pieces:[['wood',-193,49,-.25],['beds',-199,58,.12],['balance',-204,68,1.34]]},
+ {id:'ms-komenskeho',outline:[[640,249],[652,242],[665,238],[680,237],[692,234],[688,257],[642,262]],
+  path:[[640,254],[648,247],[655,244],[665,241],[684,239],[691,236]],
+  pieces:[['shed',652,253,-.12],['sand',670,250,-.16],['hill',680,246,-.15],['swing',683,244,-.1],['beds',683,253,-.16]]},
+ {id:'ms-capkova',outline:[[-66,111],[-42,113],[-41,131],[-17,132],[-9,132],[-11,154],[-31,156],[-46,158],[-61,151]],
+  path:[[-44,114],[-45,126],[-45,136],[-46,143]],
+  pieces:[['play',-53,124,.05],['sand',-40,140,.18],['wood',-43,146,.22]]},
+ {id:'ms-trebetinska',outline:[[907,-1409],[922,-1411],[939,-1412],[944,-1396],[942,-1389],[933,-1388],[930,-1392],[916,-1396],[909,-1392]],
+  path:[[914,-1392],[916,-1404],[926,-1405],[937,-1407]],
+  pieces:[['sand',936,-1394,-.17],['wood',927,-1399,-.15],['beds',930,-1406,-.12]]},
+ {id:'stredni-zahrada',outline:[[-236,163],[-219,160],[-211,163],[-211,173],[-217,180],[-232,181]],pieces:[]}
+]
+
+const fromGps=([lat,lon])=>geo([lon,lat])
+export const schoolBears={
+ id:-170307,position:fromGps([49.54385855645566,16.58199514094042]),
+ height:2.1,width:3.25,depth:.76,angle:-.13,
+ source:'https://sochyamesta.cz/zaznam/4621'
+}
+// Planting island and surrounding paths, not a fully paved square.
+export const schoolPlaza={
+ bed:[[49.5438807,16.5818307],[49.5439055,16.5821024],[49.5438154,16.5821288],[49.5437968,16.5818385]].map(fromGps),
+ diagonal:[[49.5437471,16.5818882],[49.5438046,16.5821164]].map(fromGps)
+}
+const inView=(a,p,r)=>a.visible(...a.point(...p),r*a.s)
+const track={id:282549819,center:[373.2,311],angle:-.09}
+
+export function drawSchoolGround(a,data){
+ const {s,P,point,poly,line}=a, project=p=>point(...p)
+ const ground=(ring,c,edge,width=.14)=>poly(ring.map(project),c,edge,Math.max(.4,s*width))
+ for(const site of schoolGardens){
+  if(!inView(a,site.outline[0],64)||s<.42)continue
+  ground(site.outline,mix('#7a8a62',P.snow,.45),mix('#5e755b',P.stone,.32))
+  if(site.path)line(site.path.map(project),mix('#b0a994',P.snow,.52),Math.max(.65,s*.95))
+ }
+ if(inView(a,schoolBears.position,26)&&s>.6){
+  const [A,B,C,D]=schoolPlaza.bed
+  ground([A,B,[B[0]+1.5,B[1]+1.7],[C[0]+1.4,C[1]+1.8],[D[0]-1.5,D[1]+1.7],[A[0]-1.5,A[1]-1.2]],mix('#b4b1a7',P.snow,.43),P.edge)
+  ground(schoolPlaza.bed,mix('#768458',P.snow,.40),mix('#515a3f',P.ink,.26))
+  line([D,C].map(project),mix('#b4b1a7',P.snow,.50),Math.max(.5,s*1.25))
+  line(schoolPlaza.diagonal.map(project),mix('#b4b1a7',P.snow,.55),Math.max(.5,s*1.45))
+  if(s>1.3)for(const [u,v] of [[.13,.34],[.24,.43],[.38,.73],[.51,.24],[.69,.55],[.84,.77],[.9,.45]]){
+   const f=(i)=>(A[i]*(1-u)+B[i]*u)*(1-v)+(D[i]*(1-u)+C[i]*u)*v
+   const [x,y]=point(f(0),f(1))
+   a.ellipse(x,y,Math.max(.6,s*.42),Math.max(.45,s*.27),mix('#879768',P.shadow,a.t*.45))
+  }
+ }
+ if(!inView(a,track.center,48))return
+ const small=data.zones.find(z=>z.id===437497915)
+ if(small&&s>.9){
+  const f=pitchFrame(small.rings[0])
+  if(f)for(const dir of [-1,1]){
+   const u=dir*(f.length/2-1),v=Math.min(8.9,f.width*.34)
+   const arc=Array.from({length:25},(_,i)=>{const a=Math.PI*(i/24-.5);return f.at(u-dir*v*.64*Math.cos(a),v*Math.sin(a))})
+   line(arc.map(project),mix('#e3e7d0',P.snow,.5),Math.max(.5,s*.1))
+  }
+ }
+ const zone=data.zones.find(z=>z.id===track.id)
+ if(!zone)return
+ const [outer,inner]=zone.rings
+ ground(outer,mix('#a65748',P.snow,.23))
+ if(inner)ground(inner,mix('#a9aa88',P.snow,.37))
+ if(s>.85&&inner){
+  const ring=inner.map(([x,y])=>[track.center[0]+(x-track.center[0])*1.06,track.center[1]+(y-track.center[1])*1.06])
+  line(ring.concat([ring[0]]).map(project),P.snow,Math.max(.54,s*.10))
+  const cs=Math.cos(track.angle),sn=Math.sin(track.angle)
+  const frame=(u,v)=>[track.center[0]+cs*u-sn*v,track.center[1]+sn*u+cs*v]
+  const within=[frame(-24,-9),frame(24,-9),frame(24,9),frame(-24,9),frame(-24,-9)]
+  line(within.map(project),mix('#e6e1bf',P.snow,.58),Math.max(.5,s*.1))
+  line([frame(0,-9),frame(0,9)].map(project),P.snow,Math.max(.5,s*.1))
+ }
+}
+
+function mesh(a,{x,y,angle=0,id=0}){
+ const {cam,point,s,t,P,poly,add,zbuf}=a, h=cam.height(x,y)
+ const cs=Math.cos(angle),sn=Math.sin(angle)
+ const at=([u,v,z])=>[...point(x+cs*u-sn*v,y+sn*u+cs*v,z,h),((h-329)*RELIEF+z*UP)*s]
+ const faces=[]
+ const face=(local,color)=>{
+  const pts=local.map(at)
+  faces.push({pts,color,key:zbuf?.face(id,pts),sort:pts.reduce((sum,p)=>sum+p[1]+p[2],0)/pts.length})
+ }
+ const prism=(local,depth,color,edge)=>{
+  const back=local.map(([x,y,z])=>[x,y-depth/2,z]),front=local.map(([x,y,z])=>[x,y+depth/2,z])
+  face(back,color);face(front,color)
+  for(let i=0;i<local.length;i++){const j=(i+1)%local.length;face([back[i],back[j],front[j],front[i]],edge)}
+ }
+ const cube=(u,v,w,d,h,col,z=0)=>prism([[u-w/2,v,z],[u+w/2,v,z],[u+w/2,v,z+h],[u-w/2,v,z+h]],d,col,mix(col,'#28332a',.26))
+ const bar=(A,B,col,w=.14)=>{
+  const [dx,dy,dz]=B.map((q,i)=>q-A[i]),d=Math.hypot(dx,dy,dz)
+  if(d<.001)return
+  const p=Math.abs(dz/d)<.9?[-dy,dx,0]:[dz,0,-dx]
+  const f=w/2/Math.hypot(...p),offset=p.map(q=>q*f)
+  const n=[dy*offset[2]-dz*offset[1],dz*offset[0]-dx*offset[2],dx*offset[1]-dy*offset[0]].map(q=>q/d)
+  const side=C=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>C.map((q,k)=>q+i*offset[k]+j*n[k]))
+  const q=side(A),r=side(B)
+  for(let k=0;k<4;k++){const l=(k+1)%4;face([q[k],q[l],r[l],r[k]],k%2?col:mix(col,'#293228',.22))}
+  face(r,col)
+ }
+ const finish=()=>{
+  const [px,py]=at([0,0,0])
+  faces.sort((u,v)=>u.sort-v.sort)
+  add(py,()=>{
+   for(const f of faces){
+    a.paint(f.key,()=>poly(f.pts,mix(f.color,P.shadow,t*.23),undefined,0))
+   }
+   if(id&&!zbuf)a.hits.push([id,[[px-2*s,py],[px-2*s,py-2*s],[px+2*s,py-2*s],[px+2*s,py]],py])
+  })
+ }
+ return {face,cube,bar,prism,finish}
+}
+
+export function drawSchoolObjects(a){
+ const {s}=a
+ if(s<.75)return
+ const wood='#a78556',roof='#795040',light='#dcc19b'
+ for(const site of schoolGardens)for(const [type,x,y,angle] of site.pieces){
+  if(!inView(a,[x,y],9))continue
+  const m=mesh(a,{x,y,angle}),{face,cube,bar,prism}=m
+  switch(type){
+   case 'sand':
+    cube(0,0,4.0,3.2,.19,'#9b7955');cube(0,0,3.52,2.7,.035,'#ccb78d',.19);break
+   case 'beds':
+    for(const d of [-.65,.65]){cube(0,d,2.05,.75,.32,'#967455');cube(0,d,1.7,.51,.025,'#6f7551',.32)}
+    break
+   case 'shed':
+    cube(0,0,2.7,2.45,1.7,light)
+    prism([[-1.52,0,1.7],[1.52,0,1.7],[0,0,2.43]],2.68,roof,'#915f47')
+    cube(.3,1.23,.56,.035,1.11,roof);break
+   case 'wood':
+   case 'play':
+    for(const u of [-.6,.6])for(const v of [-.55,.55])bar([u,v,0],[u,v,2.42],wood,.16)
+    cube(0,0,1.47,1.25,.18,wood,1.13)
+    prism([[-.83,0,2.36],[.83,0,2.36],[0,0,2.88]],1.47,type==='play'?'#ad5949':roof,roof)
+    for(const dz of [-.29,.29])bar([.63,dz,1.28],[2.25,dz,.15],type==='play'?'#dca748':'#a79165',.18)
+    face([[.63,-.31,1.25],[.63,.31,1.25],[2.25,.31,.16],[2.25,-.31,.16]],type==='play'?'#dbae48':light);break
+   case 'balance':
+    for(const u of [-1.4,0,1.4])bar([u,0,0],[u,0,.53],wood,.22)
+    bar([-1.8,0,.48],[1.8,0,.68],wood,.27);break
+   case 'swing':
+    for(const u of [-1.15,1.15])for(const v of [-.68,.68])bar([u,v,0],[u,0,2.15],wood,.13)
+    bar([-1.3,0,2.14],[1.3,0,2.14],wood,.14)
+    for(const u of [-.62,.62]){for(const d of [-.18,.18])bar([u+d,0,2.1],[u+d,0,.59],'#6b6b5b',.055);cube(u,0,.48,.28,.09,wood,.52)}
+    break
+   case 'hill':
+    prism([[-1.52,0,0],[-.65,0,1.05],[.45,0,1.18],[1.69,0,0]],2.07,'#849367','#76835a')
+    for(const d of [-.5,.5])face([[.36,d-.30,1.16],[.36,d+.30,1.16],[2.02,d+.3,.15],[2.02,d-.30,.15]],'#bed3d9')
+    break
+  }
+  m.finish()
+ }
+ const {id,position:[x,y],angle}=schoolBears
+ if(!inView(a,[x,y],5))return
+ const b=mesh(a,{x,y,angle,id}),steel='#514136',edge='#3f3431'
+ b.cube(0,0,3.42,.97,.20,'#b4b2aa')
+ // Open, angled steel silhouettes, not solid animals; different view from the reverse.
+ const outline=(points,v,width)=>points.forEach((p,i)=>b.bar([p[0],v,p[1]],[points[(i+1)%points.length][0],v,points[(i+1)%points.length][1]],i%4?steel:edge,width))
+ outline([[-1.47,.22],[-1.46,1.30],[-1.27,1.49],[-1.25,1.70],[-1.16,1.77],[-1.08,1.75],[-1,1.92],[-.84,2.04],[-.67,2.10],[-.56,2.03],[-.25,1.49],[.15,1.22],[-.12,.22]],-.23,.16)
+ outline([[-.30,.26],[.01,.71],[.14,1.05],[.55,1.46],[.86,1.83],[1.02,1.87],[1.13,1.77],[1.18,1.58],[1.49,1.47],[1.58,1.33],[1.48,1.22],[1.11,1.15],[.94,.97],[1.13,.23]],.23,.15)
+ b.bar([-.94,-.23,1.72],[-.51,.18,.28],steel,.17)
+ b.bar([-.15,-.2,1.34],[.75,.23,.27],steel,.15)
+ b.finish()
+}

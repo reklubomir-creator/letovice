@@ -17,6 +17,7 @@ import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
+import {drawSchoolGround} from './school-grounds.js'
 import {panel} from './oriented-props.js'
 // Rasterize the very same opaque sprite geometry used for painting; light halos
 // and ground shadows must not hide walkers. Store depth at the object's feet.
@@ -202,6 +203,7 @@ export function ground(a,data,trees){
  }
  const burial=data.zones.find(z=>z.id===47198373)
  if(burial&&near(burial))drawCemetery(a,data,burial)
+ drawSchoolGround(a,data)
  recreation(a,data)
  if(intersects(a.bounds,[99,73,155,151])){
   // Wide apron against the neighbouring wall, with a triangular lawn to the east.
