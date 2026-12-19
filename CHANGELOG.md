@@ -1,3 +1,7 @@
+# 1.9.14.22
+
+- Opravené vykreslení obou polovin střechy betlému při otáčení kamery na náměstí.
+
 # 1.9.14.21
 
 - Masarykovo náměstí 679/8: dvě patra oken ve světlé fasádě, tmavý sokl a nižší tašková střecha. Skutečný půdorys i průjezd u parkování beze změny.

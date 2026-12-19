@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.21
+# Checkpoint 19.12.2026 – 1.9.14.22
+
+- Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
 
 - Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Další je 148/6. [Podklady a kontrola](SQUARE-FACADES.md).
 

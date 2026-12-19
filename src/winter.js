@@ -206,12 +206,15 @@ export function nativity(a,X,Y){
   const A=corners[i],B=corners[(i+1)%4]
   beam([...A,2.68],[...B,2.68],.15,wood)
  }
- for(const k of [-1,1]){
+ // The far eave can project above the ridge without the roof plane
+ // being hidden. Paint both planes back to front using world depth.
+ const eaves=cam.S<0?[-1,1]:[1,-1]
+ for(const k of eaves){
   const x=k*2.15
-  if(p(x,0,2.72)[1]>p(0,0,3.55)[1])poly([p(x,-2.14,2.72),p(x,2.14,2.72),p(0,2.14,3.55),p(0,-2.14,3.55)],mix('#465063',P.snow,k>0?.48:.68),dark,.08*s)
-  const v=cam.C>0?2.14:-2.14
-  beam([x,v,2.72],[0,v,3.55],.13,light)
+  poly([p(x,-2.14,2.72),p(x,2.14,2.72),p(0,2.14,3.55),p(0,-2.14,3.55)],mix('#465063',P.snow,k>0?.48:.68),dark,.08*s)
  }
+ const v=cam.C>0?2.14:-2.14
+ for(const k of [-1,1])beam([k*2.15,v,2.72],[0,v,3.55],.13,light)
  if(cam.C>0)for(let i=-6;i<=6;i++)spark(...p(i*.29,1.9,2.59),s*.065,'#ffe7a4',false)
 }
 export function decoratedCone(a,X,Y,seed){
