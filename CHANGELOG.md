@@ -1,3 +1,7 @@
+# 1.9.14.99
+
+- Při souvislém držení šipky se vykresluje průběžný úhel místo předčasných koncových náhledů. Po uvolnění se připraví přesný výsledný záběr. Krok 5° a mobilní gesto se nemění.
+
 # 1.9.14.98
 
 - Modré hvězdy na silničních lampách náměstí jsou zavěšené směrem do vozovky i v obloucích. Polohy lamp a jiná výzdoba se nemění.

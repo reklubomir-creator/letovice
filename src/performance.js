@@ -69,8 +69,9 @@ export function mousePanLead(u,v,prior,now,cost){
 }
 // Request the exact landing angle only when the current tween is likely to
 // finish while the worker is preparing this one frame. Never snap the camera.
-export function rotationPreviewAngle(turn,now,cost=0){
- if(!turn)return null
+export function rotationPreviewAngle(turn,now,cost=0,repeatingArrow=false){
+ // A held arrow advances the target again before this tween can land.
+ if(!turn||repeatingArrow)return null
  const remaining=turn.start+turn.duration-now
  const lead=Math.max(70,Math.min(190,(cost||115)+23))
  return remaining>0&&remaining<=lead?((turn.to%4)+4)%4:null

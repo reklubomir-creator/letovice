@@ -37,3 +37,18 @@ Lokální desktop Chromium 1440 × 900, softwarový renderer, zoom 10 nad námě
 | Změny směru | 509–737 ms | 292–421 ms | 0 |
 
 Animační smyčka přitom měla 49–60 volání za sekundu; tento údaj neznamená stejně plynulý podklad. Další krok: změřit zvlášť čas renderu workeru a prodlevu mezi hotovým náhledem a jeho použitím. Dlouhé držení je nejhorší scénář; žádný nový výkonový zásah se tímto měřením nenasazuje.
+
+## 1.9.14.99 – držení rotační šipky, srovnání s 1.9.14.98
+
+Lokální desktop Chromium 1440 × 900, softwarové vykreslení, náměstí při zoomu 10, denní režim se zapnutými animacemi a místní simulovanou dopravou; požadavky mimo místní server byly blokovány. Tři čerstvé relace na scénář a verzi: držení přibližně 2,9 s; střídání šipek 950 / 900 / 500 / 380 ms. Zachyceno odeslání úlohy, čas renderu měřený workerem, doručení odpovědi a první vykreslení její bitmapy do podkladového plátna. Nebyl měřen moment fyzického zobrazení na displeji.
+
+| Scénář | Nejdelší mezera podkladu během vstupu (medián ze tří / maximum) | Render zobrazeného náhledu (medián) | Doručení → vykreslení zobrazeného náhledu (maximum) | Ostrý snímek po uvolnění (medián) | Nezobrazené koncové náhledy (součet) | Neúplný podklad |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Držení .98 | 1055 / 1173 ms | 127 ms | 13 ms | 565 ms | 27 | 0 |
+| Držení .99 | 300 / 325 ms | 136 ms | 5 ms | 592 ms | 3 | 0 |
+| Změny směru .98 | 468 / 1256 ms | 125 ms | 68 ms | 699 ms | 15 | 0 |
+| Změny směru .99 | 375 / 516 ms | 128 ms | 60 ms | 753 ms | 7 | 0 |
+
+Při delším držení byl na vině hlavně předstih koncových náhledů: worker je dokončil, ale mezitím šipka naplánovala jiný úhel. Jen při opakovaném držení šipky se proto zpracovává průběžný úhel. Po uvolnění zůstává předstih cíle, pokud do něj kamera ještě dobíhá. Krok 5°, střed, zoom, držení posledního úplného podkladu, přesné zakončení a vstup kolečkem/dotykem se nemění. Při střídání směru se konečný úhel podle počtu registrovaných opakování lišil, nejde o srovnání identických úhlů.
+
+V držení všechny běhy skončily na 250°; ostrost po uvolnění není rychlejší v každém běhu, hlavní zlepšení je během držení. Na fyzickém iPhonu neměřeno.

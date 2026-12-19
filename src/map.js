@@ -347,7 +347,7 @@ export function createMap(raw,config,ready,fail){
    const preview=previewScene(S,view,active)
    const velocity=lastPose&&active&&lastPose.q===q&&now-lastPose.now<120
     ?ahead?mousePanLead(u,v,lastPose,now,previewCost):[2*(u-lastPose.u),2*(v-lastPose.v)]:[0,0]
-   const landing=worker&&preview&&waiting?rotationPreviewAngle(turnTween,now,previewCost):null
+   const landing=worker&&preview&&waiting?rotationPreviewAngle(turnTween,now,previewCost,!!held&&shifting):null
    let spec
    if(landing!=null){
     const [u,v]=camera(height,landing).proj(...turnTween.point)

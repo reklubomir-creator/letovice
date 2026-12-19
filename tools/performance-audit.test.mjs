@@ -96,6 +96,8 @@ test('desktop rotation previews target the exact wrapped angle once inside measu
  assert.equal(rotationPreviewAngle(turn,100,60),null)
  assert.equal(rotationPreviewAngle(turn,200,60),null)
  assert.equal(rotationPreviewAngle(turn,250,60),4-5/90)
+ assert.equal(rotationPreviewAngle(turn,250,60,true),null)
+ assert.equal(rotationPreviewAngle(turn,250,60,false),4-5/90)
  assert.equal(rotationPreviewAngle(turn,190,170),4-5/90)
  assert.equal(rotationPreviewAngle(turn,330,170),null)
  assert.equal(rotationPreviewAngle(null,250,170),null)
