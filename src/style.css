@@ -473,6 +473,7 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 #panel.advent-card .close{min-width:44px;min-height:44px;z-index:1}
 #panel.advent-card h2{margin-bottom:5px}
 #panel .play-card-guide{margin:4px 0 7px;font-size:.88rem}
+.play-card-hint-source{display:flex;width:fit-content;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
 .play-card-count{font-size:.96rem;font-variant-numeric:tabular-nums}
 .play-card-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
 .play-card-controls .btn{flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 11px}

@@ -10,6 +10,9 @@
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
+## Nápovědy v hrací kartě 19.12.2026
+- Uživatel chce přiřadit veřejné nápovědy k číslům bez zveřejnění řešení. [Oficiální web města](https://www.letovice.net/letovicky-adventni-kalendar) odkazuje na [stránku pořadatelů](https://www.facebook.com/letovicky.adventni.kalendar). V kartě je odkaz. Facebook příspěvky v prohlížeči nezobrazil; čísla doplnit z ověřených příspěvků nebo snímků od uživatele. Místní ukládání a uzamčení fotek zachovat.
+
 ## Trvalá omezení
 - Při každé další úpravě domu ověř podle snímků i sousední parkoviště a typ stání (podélné/kolmé/šikmé), zkontroluj průjezd i průchod a doloženou chybu oprav. V zimní podobě nech vánoční řetězy jen na potvrzené pohledové fasádě, mimo nápisy a výlohy; na bočních a zadních stěnách je vynechej (19.12.2026).
 - Při každé změně budovy ověř půdorys i vizuální přesahy vůči chodníkům a jízdním pruhům. Zkontroluj také odstup aut a značek, jejich viditelnost a skutečné pěší trasy. Ověř zákryt: chodec před stavbou je vidět, za ní se správně schová. Otestuj z různých natočení; nevytvářej průchody ani dveře bez podkladu (zadání 19.12.2026).

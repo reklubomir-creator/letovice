@@ -60,6 +60,8 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  const shell=el('div',parent,'','play-card-shell')
  el('p',shell,'Klepni na čtvereček v mapě a vyber číslo, které jsi tam našel. Číslo 24 na náměstí je předtištěné.','play-card-guide')
+ const hint=el('a',shell,'Denní nápovědy na Facebooku ↗','play-card-hint-source')
+ hint.href='https://www.facebook.com/letovicky.adventni.kalendar';hint.target='_blank';hint.rel='noopener noreferrer'
  const count=el('strong',shell,'','play-card-count');count.setAttribute('role','status')
  const controls=el('div',shell,'','play-card-controls')
  const zoomOut=button(controls,'−',()=>scale(-1),'btn');zoomOut.setAttribute('aria-label','Zmenšit mapu')

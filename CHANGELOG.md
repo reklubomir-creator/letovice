@@ -1,3 +1,7 @@
+# 1.9.14.68
+
+- Hrací karta nabízí přímý odkaz na oficiální facebookovou stránku s denními nápovědami. Samotné příspěvky zatím nebylo možné ověřit; žádná čísla ani řešení se nemění.
+
 # 1.9.14.67
 
 - Krajánek u zmrzliny viditelně skáče a zůstává u okénka i po setmění, do 18:00 skutečného času v Letovicích.

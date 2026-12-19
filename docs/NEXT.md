@@ -1,10 +1,10 @@
-# Checkpoint 19.12.2026 – 1.9.14.67
+# Checkpoint 19.12.2026 – 1.9.14.68
 
+- Hrací karta odkazuje na oficiální denní nápovědy. Přiřazení k číslům čeká na ověřené příspěvky.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
 
-- U Zmrzliny Letovice 201/33 je místo ledního medvěda Krajánek dle fotografie uživatele. Pohyb pouze za světla po původní bezpečné ploše, bez změny průčelí, stání a školního sousoší.
 
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 
@@ -12,7 +12,6 @@
 - Západní parkoviště: souvislá ulička k Delikas s odděleným výjezdem proti Tyršově; balisety také v oblouku u parkoviště na straně pošty. Hospodu uživatel schválil.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
-- Delikas: průjezd proti Tyršově, zelenobílé balisety s mezerami u výjezdu a zebry. Doladěný reliéf ZUŠ a čelo pivnice se zábradlím.
 - Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.
 - Železářství U Bednářů se schodky, vybavená zahrádka Delikas, zalomený vstup Pivnice U Řeky proti směru příchodu a auta u okénka čelem na severovýchod.
 - Jedna anonymní pracovnice úklidu: oranžová reflexní vesta, batoh, smeták a lopatka; za dne střídá veřejné pěší úseky a zastavuje se na zametení.
@@ -46,8 +45,6 @@
 - Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Navázal dům 215/9 s markýzou. [Podklady a kontrola](SQUARE-FACADES.md).
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 - Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
-- Plynulost: první náhled konečného úhlu se připravuje dřív; [porovnání a další krok](CAMERA-STRESS.md).
-- Pěší napojení u nádraží a zákryt přístřešků ověřen vůči půdorysům a jízdním pruhům. [Podklady](STATION-WALKS.md).
 - Čtyři označníky u ZUŠ jsou těsně za obrubníkem. Stanoviště 05 a jízdní řády beze změny.
 
 - Další krok: ruční kontrola škol v mapě. Bez dalšího zadání neměnit schválené průčelí, parkování ani dopravní režim. STOP.
