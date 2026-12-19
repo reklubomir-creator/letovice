@@ -40,13 +40,26 @@ export const westLampHead=([x,y],source)=>source==='decoration'&&y< -20&&x>=-180
 export const iceHouseId=113990252
 export const iceYardAnnexId=-20133
 export function iceHousePlan(r){
- const rear=[-164.88,-12.89],join=[-170.65,-14.72]
+ const rear=[-164.96,-12.89],join=[-170.65,-14.72]
  const ring=[r[9],r[10],r[12],rear,join,r[8]]
  const ridge=[[-167.7,-18.4,4.4],[-177.4,-21.8,4.7]]
  const xyz=[...ring.map(p=>[...p,0]),...ridge].flatMap(p=>p.map(v=>Math.round(v*10)))
  return {ring,roof:[xyz,[[0,1,6,7],[1,2,6],[2,3,6],[3,4,6],[4,5,7,6],[5,0,7]]],
-  annex:[rear,r[0],r[1],[-177.3,3.41],join]}
+  annex:[rear,[-166.23,-9.2],r[1],[-173.85,14.25],[-177.4,12.95],[-174.55,5.25],[-179.05,3.45],join]}
 }
+
+// Georeferenced ČÚZK orthophoto: the paving is mostly in the upper
+// courtyard and narrows south before the yard transitions to green space.
+export const iceYardSurfaces=[
+ {id:-20134,k:'garden',ring:[[-189.8,-2.1],[-185.45,-1.7],[-181.5,4.0],[-177.65,7.85],[-176.95,13.4],[-179,19.65],[-180.35,24.3],[-180.4,29.3],[-181.45,34.8],[-187.05,33.85],[-192.2,31.25],[-196.3,28.25],[-199.7,26.6],[-197.2,21.5],[-194.35,13.15]]},
+ {id:-20135,k:'paved',ring:[[-183.65,-19.05],[-171.2,-15.15],[-175.05,4.9],[-177.35,9.3],[-179.75,8.75],[-183.35,6.35],[-184.4,3.4],[-185.05,.75],[-188.75,-1.65],[-187.2,-6.45],[-185.6,-12.1]]}
+]
+export const iceYardTrees=[
+ [-187.05,2.25,2.7,false],
+ [-189.65,10.55,5.9,false],
+ [-192.5,16.3,3.4,false],
+ [-184.55,31.75,4.0,false]
+]
 
 export const westSquareHouses=new Map([
  [113988735,{address:'158/30',front:4,side:3,sideDoors:[.81],H:8.45,levels:2,wall:'#e5d9d4',roof:'#a25c4c',scale:.78,doors:[.24,.865],style:'food'}],

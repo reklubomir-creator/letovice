@@ -1,3 +1,7 @@
+# 1.9.14.85
+
+- Dvůr za Zmrzlinou Letovice podle ortofota ČÚZK: zpevněná plocha přechází do zahrady se stromy, půdorys nízkého přístavku má skutečné zalomení.
+
 # 1.9.14.84
 
 - V hrací kartě lze rozkliknout zveřejněné nápovědy i u zapsaných čísel označených fajfkou. Půlnoční odemykání i uložený postup beze změny.

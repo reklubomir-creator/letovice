@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.84
+# Checkpoint 19.12.2026 – 1.9.14.85
 
-- Za zmrzlinou 201/33 odstraněno chybné dvorní křídlo; zachován přední dům, nízký pás přístavku a sousedé.
+- Za zmrzlinou 201/33 odstraněno chybné dvorní křídlo; podle ortofota doplněn tvar dlažby, zahrada, stromy a nízký zalomený přístavek. Průčelí a sousedé zůstávají.
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.

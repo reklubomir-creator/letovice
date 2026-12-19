@@ -7,7 +7,7 @@ import {drawTyrsovaSouth} from './tyrsova-south.js'
 import {schoolBayMarkings} from './school-parking.js'
 import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
-import {westLampHead,delikasInteriorRoads} from './west-square-layout.js'
+import {westLampHead,delikasInteriorRoads,iceYardTrees} from './west-square-layout.js'
 import {paintDelikasClosedCurb,westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
@@ -783,7 +783,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const hasReviewedTree=(x,y)=>reviewedTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)

@@ -225,3 +225,23 @@ test('ice shop keeps its surveyed frontage and the yard loses only the false tra
  assert.equal(buildingEntrances([house],doorArea,.42).length,4)
  assert.equal(buildingEntrances([annex],doorArea,.42).length,0)
 })
+
+test('ice-shop courtyard has separate winter garden and paving with no added road or parking',async()=>{
+ const {iceYardTrees,iceYardSurfaces,iceHouseId,iceYardAnnexId}=await import('../src/west-square-layout.js')
+ const [garden,court]=iceYardSurfaces
+ const {furnitureClearance}=await import('../src/topology.js')
+ const f=furnitureClearance(m.lines,m.transport.crossings,m.buildings,m.zones,m.transport.lamps)
+ assert.deepEqual(iceYardSurfaces.map(({id})=>m.zones.find(z=>z.id===id)?.k),['garden','paved'])
+ assert.ok(pointIn([-182,-6],court.ring))
+ assert.ok(!pointIn([-184,15],court.ring))
+ assert.ok(pointIn([-184,15],garden.ring))
+ for(const [x,y,h] of iceYardTrees){
+  assert.ok(pointIn([x,y],garden.ring)&&!pointIn([x,y],court.ring))
+  assert.ok(f.tree([x,y],h*.38),'tree clearance')
+ }
+ assert.ok(iceYardSurfaces.every(({id})=>!m.lines.some(l=>l.id===id)&&!m.zones.find(z=>z.id===id).reviewedBays))
+ const annex=m.buildings.find(o=>o.id===iceYardAnnexId),house=m.buildings.find(o=>o.id===iceHouseId)
+ const neighbour=m.buildings.find(o=>o.id===113988539)
+ for(const p of annex.rings[0])assert.ok(!pointIn(p,neighbour.rings[0]))
+ assert.ok(!pointIn([-181,1],annex.rings[0])&&!pointIn([-181,1],house.rings[0]))
+})

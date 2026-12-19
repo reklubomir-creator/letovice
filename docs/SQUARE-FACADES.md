@@ -105,3 +105,5 @@ Před domem živé snímky ukazují pěší pás s výsadbou, ne řadu stání. 
 ### Dvůr za Zmrzlinou Letovice (1.9.14.83)
 
 Místní oprava z 19. 12. 2026: na uživatelem označeném místě není příčné křídlo. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.57141,49.54610,16.57256,49.54704&bboxSR=4326&imageSR=4326&size=700,880&format=jpg&f=image) ukazuje otevřenou zpevněnou plochu a úzký zastřešený pás u východní strany, modelovaný jako nízký přístavek bez domýšlených otvorů. Rozměr a výška přístavku jsou orientační. Uliční hrana, hřeben hlavního domu, výdejní okénko, vánoční výzdoba, maskot, sousední budovy, pěší přístupy a parkovací místa se nemění.
+
+V **1.9.14.85** je podle stejného ortofota rozlišený šedý zpevněný dvůr, přechod do travnaté části, čtyři čitelné koruny a odstupňovaný obrys oranžové nízké střechy. Poloha korun a výšky jsou orientační; přenosné sezónní vybavení ani veřejný přístup nejsou zakreslené. Povrchy se zobrazují v zimní paletě a nepřidávají nová stání ani pěší trasu.
