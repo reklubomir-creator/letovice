@@ -163,15 +163,17 @@ export function mountAdventPlayCard(parent,mapURL){
   if(spot.id===cardMove.id)pin.dataset.moved='true'
   pin.style.left=(spot.x0/cardWidth*100)+'%';pin.style.top=(spot.y0/cardHeight*100)+'%'
   pin.style.width=((spot.x1-spot.x0)/cardWidth*100)+'%';pin.style.height=((spot.y1-spot.y0)/cardHeight*100)+'%'
-  pins.set(spot.id,pin)
+  const number=el('span',pin,'','play-map-number');number.setAttribute('aria-hidden','true')
+  pins.set(spot.id,{pin,number})
  }
  function reflect(){
   const marks=state.state;numbersUsed=Object.keys(marks).length
   count.textContent='Vyplněno '+numbersUsed+' z 23'
   info.textContent=state.available?'Ukládá se jen v tomto prohlížeči.':'Prohlížeč ukládání nepovolil. Po zavření stránky se změny ztratí.'
   reset.disabled=!numbersUsed
-  for(const [id,pin] of pins){
-   const n=marks[id];pin.textContent=n??''
+  for(const [id,{pin,number}] of pins){
+   const n=marks[id];number.textContent=n??''
+   number.classList.toggle('compact',n>=10)
    pin.classList.toggle('filled',!!n)
    pin.setAttribute('aria-label','Políčko v mapě '+id+': '+(n?'okénko '+n:'nevyplněné'))
   }

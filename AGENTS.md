@@ -13,6 +13,9 @@
 ## Nápovědy v hrací kartě 19.12.2026
 - Uživatel chce přiřadit veřejné nápovědy k číslům bez zveřejnění řešení. [Oficiální web města](https://www.letovice.net/letovicky-adventni-kalendar) odkazuje na [stránku pořadatelů](https://www.facebook.com/letovicky.adventni.kalendar). V kartě je odkaz a přepis veřejných karet č. 1–19 ze snímků dodaných uživatelem. Další čísla doplnit pouze z ověřených příspěvků, bez řešení či přiřazení k poloze. Podle upřesnění skrýt nápovědy k číslům již zapsaným v kartě, po smazání je znovu ukázat. V přehledu vždy zobrazit čísla 1–24, dostupnou nápovědu odemknout v den okénka o české půlnoci a nenahrazovat chybějící text odhadem. Místní ukládání a uzamčení fotek zachovat.
 
+## Hrací karta – čitelnost čísel 19.12.2026
+- Stáhnout mezery mezi číslicemi a zarovnat dvouciferný zápis doprostřed políčka i na malém iPhonu. Neměnit polohy, přehled ani místní zápisy.
+
 ## Hrací karta – Jiráskova 19.12.2026
 - Na veřejné kartě posunout pouze označené políčko na [Jiráskovu 871/28](https://mapy.com/s/barukazeho), přesně podle zaslaného bodu (49.5406684, 16.5831996). ID pozice 22 se nemění a není to řešení okénka. Ostatní polohy a místní postup zachovat. Vektorová návaznost ulice pouze zakrývá starý tisk. Výchozí zobrazení přizpůsobit výřezu od prvního do posledního políčka, aby bylo všech 24 vidět bez posunu; přiblížení ponechat.
 

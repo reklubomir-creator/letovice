@@ -1,3 +1,7 @@
+# 1.9.14.75
+
+- Dvouciferné zápisy v hrací kartě mají menší mezery a drží se uprostřed čtverečku. Polohy a uložená čísla se nemění.
+
 # 1.9.14.74
 
 - Tyršova od náměstí po Masarykovu SŠ: modrobílé zvonky na samostatných lampách, pěší pásy, krátká západní kolmá stání, ploty, živý plot a doladěná vybraná průčelí. Před školou stylizovaná socha T. G. Masaryka s kartou. Zmrzlina Letovice má aktuální pruhovaný štít a barevná světla kolem bočních tabulí a okénka.

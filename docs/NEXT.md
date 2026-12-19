@@ -1,7 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.74
+# Checkpoint 19.12.2026 – 1.9.14.75
 
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, ploty, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie.
-- Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Poloha na Jiráskově a místní zápisy zachovány.
+- Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Dvojciferná čísla mají těsnější sazbu uprostřed čtverečků. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; nápovědy k zapsaným číslům se skryjí.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
