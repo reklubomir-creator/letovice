@@ -19,6 +19,8 @@
 ## Školní areály – prioritní zadání 19.12.2026
 - Před sdílením mapy mimo rozpis zkontrolovat MŠ, ZŠ a SŠ, doplnit školní zahrady a hřiště a předprostor ZŠ s dílem Medvědi; ortofoto a dostupné snímky, modelové polohy označit. Viz [zdroje](docs/SCHOOL-GROUNDS.md).
 
+- Uživatel připomněl, že celá mapa je zimní. Školní zahrady, záhon, kurty a horní plochy vybavení používat ve sněhové paletě nezávisle na tom, zda zrovna padá sníh.
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.6 | čtyři zahrady MŠ, sportoviště ZŠ a Medvědi podle panoramatu, zahrada SŠ | bf907d5 | 309/309, build, vizuální desktop a mobilní karta, HTTPS Pages #480 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.5 | první pokus o školní areály | 493c2c1 | CI #479 spadlo kvůli neúplně zapsanému souboru při přenosu, verze nebyla nasazená | nahrazeno verzí 1.9.14.6

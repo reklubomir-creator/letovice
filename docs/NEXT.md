@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.6
+# Checkpoint 19.12.2026 – 1.9.14.7
+
+- Školní zahrady, záhon i kurty používají sněhovou paletu mapy; zasněžené jsou také střechy herních domků. Polohy prvků se nemění.
 
 - Před veřejným sdílením jsme doplnili zahrady MŠ, sportovní areál ZŠ, ocelové Medvědy před ZŠ a zahradu u domova mládeže SŠ. [Doklady a omezení](SCHOOL-GROUNDS.md).
 

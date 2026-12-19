@@ -1,6 +1,6 @@
 import {geo,RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
-import {pitchFrame} from './pitch-markings.js'
+import {pitchMarkings} from './pitch-markings.js'
 
 // Buildings and paths are unchanged. Garden outlines are visually interpreted
 // from ČÚZK orthophotos; the metres and equipment placement are approximate.
@@ -35,48 +35,57 @@ const track={id:282549819,center:[373.2,311],angle:-.09}
 
 export function drawSchoolGround(a,data){
  const {s,P,point,poly,line}=a, project=p=>point(...p)
+ // Snow cover is part of the winter basemap, not the falling-snow setting.
+ const cover=(col,amount=.78)=>mix(col,P.snow,amount)
+ const cleared=cover(P.pave,.42),mark=cover(P.shade,.72)
  const ground=(ring,c,edge,width=.14)=>poly(ring.map(project),c,edge,Math.max(.4,s*width))
  for(const site of schoolGardens){
   if(!inView(a,site.outline[0],64)||s<.42)continue
-  ground(site.outline,mix('#7a8a62',P.snow,.45),mix('#5e755b',P.stone,.32))
-  if(site.path)line(site.path.map(project),mix('#b0a994',P.snow,.52),Math.max(.65,s*.95))
+  ground(site.outline,cover(P.field,.82),cover(P.edge,.78))
+  if(site.path)line(site.path.map(project),cleared,Math.max(.65,s*.95))
  }
  if(inView(a,schoolBears.position,26)&&s>.6){
   const [A,B,C,D]=schoolPlaza.bed
-  ground([A,B,[B[0]+1.5,B[1]+1.7],[C[0]+1.4,C[1]+1.8],[D[0]-1.5,D[1]+1.7],[A[0]-1.5,A[1]-1.2]],mix('#b4b1a7',P.snow,.43),P.edge)
-  ground(schoolPlaza.bed,mix('#768458',P.snow,.40),mix('#515a3f',P.ink,.26))
-  line([D,C].map(project),mix('#b4b1a7',P.snow,.50),Math.max(.5,s*1.25))
-  line(schoolPlaza.diagonal.map(project),mix('#b4b1a7',P.snow,.55),Math.max(.5,s*1.45))
+  ground([A,B,[B[0]+1.5,B[1]+1.7],[C[0]+1.4,C[1]+1.8],[D[0]-1.5,D[1]+1.7],[A[0]-1.5,A[1]-1.2]],cleared,cover(P.edge,.50))
+  ground(schoolPlaza.bed,cover(P.park,.85),cover(P.edge,.73))
+  line([D,C].map(project),cleared,Math.max(.5,s*1.25))
+  line(schoolPlaza.diagonal.map(project),cleared,Math.max(.5,s*1.45))
   if(s>1.3)for(const [u,v] of [[.13,.34],[.18,.74],[.24,.43],[.31,.82],[.38,.73],[.46,.2],[.51,.24],[.56,.74],[.69,.55],[.74,.34],[.84,.77],[.9,.45],[.94,.76]]){
    const f=(i)=>(A[i]*(1-u)+B[i]*u)*(1-v)+(D[i]*(1-u)+C[i]*u)*v
    const [x,y]=point(f(0),f(1))
-   a.ellipse(x,y,Math.max(.6,s*.68),Math.max(.45,s*.36),mix('#879768',P.shadow,a.t*.45))
-   for(let j=-1;j<=1;j++)line([[x+j*s*.12,y],[x+j*s*.23,y-(.46+.14*(1-Math.abs(j)))*s]],mix('#a3a47b',P.stone,a.t*.48),Math.max(.5,s*.06))
+   a.ellipse(x,y,Math.max(.6,s*.68),Math.max(.45,s*.36),cover(P.shade,.62))
+   for(let j=-1;j<=1;j++)line([[x+j*s*.12,y],[x+j*s*.23,y-(.46+.14*(1-Math.abs(j)))*s]],cover(P.stone,.52),Math.max(.5,s*.06))
+  }
+ }
+ const small=inView(a,[431,261],28)&&data.zones.find(z=>z.id===437497915)
+ if(small){
+  ground(small.rings[0],cover(P.park,.80),cover(P.edge,.60))
+  const f=s>.9&&pitchMarkings('football',small.rings[0])
+  if(f){
+   const chalk=Math.max(.56,s*.11)
+   line(f.halfway.map(project),mark,chalk)
+   line(f.circle.map(project),mark,chalk)
+   for(const dir of [-1,1]){
+   const u=dir*(f.length/2-1),v=Math.min(8.9,f.width*.34)
+   const arc=Array.from({length:25},(_,i)=>{const a=Math.PI*(i/24-.5);return f.at(u-dir*v*.64*Math.cos(a),v*Math.sin(a))})
+    line(arc.map(project),mark,chalk)
+   }
   }
  }
  if(!inView(a,track.center,48))return
- const small=data.zones.find(z=>z.id===437497915)
- if(small&&s>.9){
-  const f=pitchFrame(small.rings[0])
-  if(f)for(const dir of [-1,1]){
-   const u=dir*(f.length/2-1),v=Math.min(8.9,f.width*.34)
-   const arc=Array.from({length:25},(_,i)=>{const a=Math.PI*(i/24-.5);return f.at(u-dir*v*.64*Math.cos(a),v*Math.sin(a))})
-   line(arc.map(project),mix('#e3e7d0',P.snow,.5),Math.max(.5,s*.1))
-  }
- }
  const zone=data.zones.find(z=>z.id===track.id)
  if(!zone)return
  const [outer,inner]=zone.rings
- ground(outer,mix('#a65748',P.snow,.23))
- if(inner)ground(inner,mix('#a9aa88',P.snow,.37))
+ ground(outer,cover(mix('#a65748',P.stone,.48),.82),cover(P.edge,.69))
+ if(inner)ground(inner,cover(P.field,.90))
  if(s>.85&&inner){
   const ring=inner.map(([x,y])=>[track.center[0]+(x-track.center[0])*1.06,track.center[1]+(y-track.center[1])*1.06])
-  line(ring.concat([ring[0]]).map(project),P.snow,Math.max(.54,s*.10))
+  line(ring.concat([ring[0]]).map(project),cover(P.stone,.68),Math.max(.54,s*.10))
   const cs=Math.cos(track.angle),sn=Math.sin(track.angle)
   const frame=(u,v)=>[track.center[0]+cs*u-sn*v,track.center[1]+sn*u+cs*v]
   const within=[frame(-24,-9),frame(24,-9),frame(24,9),frame(-24,9),frame(-24,-9)]
-  line(within.map(project),mix('#e6e1bf',P.snow,.58),Math.max(.5,s*.1))
-  line([frame(0,-9),frame(0,9)].map(project),P.snow,Math.max(.5,s*.1))
+  line(within.map(project),mark,Math.max(.5,s*.1))
+  line([frame(0,-9),frame(0,9)].map(project),mark,Math.max(.5,s*.1))
  }
 }
 
@@ -93,6 +102,13 @@ function mesh(a,{x,y,angle=0,id=0}){
   const back=local.map(([x,y,z])=>[x,y-depth/2,z]),front=local.map(([x,y,z])=>[x,y+depth/2,z])
   face(back,color);face(front,color)
   for(let i=0;i<local.length;i++){const j=(i+1)%local.length;face([back[i],back[j],front[j],front[i]],edge)}
+ }
+ const plate=(u,v,w,d,z,col)=>face([[u-w/2,v-d/2,z],[u+w/2,v-d/2,z],[u+w/2,v+d/2,z],[u-w/2,v+d/2,z]],col)
+ const cap=(u,v,w,d,z)=>plate(u,v,w,d,z+.015,P.snow)
+ const gableSnow=(w,d,base,ridge)=>{
+  const left=[[-w,-d,base],[0,-d,ridge],[0,d,ridge],[-w,d,base]]
+  const right=[[0,-d,ridge],[w,-d,base],[w,d,base],[0,d,ridge]]
+  face(left,P.snow);face(right,mix(P.snow,P.shade,.14))
  }
  const cube=(u,v,w,d,h,col,z=0)=>prism([[u-w/2,v,z],[u+w/2,v,z],[u+w/2,v,z+h],[u-w/2,v,z+h]],d,col,mix(col,'#28332a',.26))
  const bar=(A,B,col,w=.14)=>{
@@ -116,33 +132,35 @@ function mesh(a,{x,y,angle=0,id=0}){
    if(id&&!zbuf)a.hits.push([id,[[px-2*s,py],[px-2*s,py-2*s],[px+2*s,py-2*s],[px+2*s,py]],py])
   })
  }
- return {face,cube,bar,prism,finish}
+ return {face,cube,bar,prism,cap,gableSnow,finish}
 }
 
 export function drawSchoolObjects(a){
- const {s}=a
+ const {s,P}=a
  if(s<.75)return
  const wood='#a78556',roof='#795040',light='#dcc19b'
  for(const site of schoolGardens)for(const [type,x,y,angle] of site.pieces){
   if(!inView(a,[x,y],9))continue
-  const m=mesh(a,{x,y,angle}),{face,cube,bar,prism}=m
+  const m=mesh(a,{x,y,angle}),{face,cube,bar,prism,cap,gableSnow}=m
   switch(type){
    case 'sand':
-    cube(0,0,4.0,3.2,.19,'#9b7955');cube(0,0,3.52,2.7,.035,'#ccb78d',.19);break
+    cube(0,0,4.0,3.2,.19,'#9b7955');cap(0,0,3.84,3.02,.206);break
    case 'beds':
-    for(const d of [-.65,.65]){cube(0,d,2.05,.75,.32,'#967455');cube(0,d,1.7,.51,.025,'#6f7551',.32)}
+    for(const d of [-.65,.65]){cube(0,d,2.05,.75,.32,'#967455');cap(0,d,1.86,.55,.336)}
     break
    case 'shed':
     cube(0,0,2.7,2.45,1.7,light)
     prism([[-1.52,0,1.7],[1.52,0,1.7],[0,0,2.43]],2.68,roof,'#915f47')
+    gableSnow(1.47,1.30,1.76,2.46)
     cube(.3,1.23,.56,.035,1.11,roof);break
    case 'wood':
    case 'play':
     for(const u of [-.6,.6])for(const v of [-.55,.55])bar([u,v,0],[u,v,2.42],wood,.16)
     cube(0,0,1.47,1.25,.18,wood,1.13)
     prism([[-.83,0,2.36],[.83,0,2.36],[0,0,2.88]],1.47,type==='play'?'#ad5949':roof,roof)
+    gableSnow(.79,.70,2.40,2.91)
     for(const dz of [-.29,.29])bar([.63,dz,1.28],[2.25,dz,.15],type==='play'?'#dca748':'#a79165',.18)
-    face([[.63,-.31,1.25],[.63,.31,1.25],[2.25,.31,.16],[2.25,-.31,.16]],type==='play'?'#dbae48':light);break
+    face([[.63,-.31,1.25],[.63,.31,1.25],[2.25,.31,.16],[2.25,-.31,.16]],mix(type==='play'?'#dbae48':light,P.snow,.50));break
    case 'balance':
     for(const u of [-1.4,0,1.4])bar([u,0,0],[u,0,.53],wood,.22)
     bar([-1.8,0,.48],[1.8,0,.68],wood,.27);break
@@ -152,7 +170,7 @@ export function drawSchoolObjects(a){
     for(const u of [-.62,.62]){for(const d of [-.18,.18])bar([u+d,0,2.1],[u+d,0,.59],'#6b6b5b',.055);cube(u,0,.48,.28,.09,wood,.52)}
     break
    case 'hill':
-    prism([[-1.52,0,0],[-.65,0,1.05],[.45,0,1.18],[1.69,0,0]],2.07,'#849367','#76835a')
+    prism([[-1.52,0,0],[-.65,0,1.05],[.45,0,1.18],[1.69,0,0]],2.07,mix(P.edge,P.snow,.56),P.snow)
     for(const d of [-.5,.5])face([[.36,d-.30,1.16],[.36,d+.30,1.16],[2.02,d+.3,.15],[2.02,d-.30,.15]],'#bed3d9')
     break
   }
@@ -162,6 +180,7 @@ export function drawSchoolObjects(a){
  if(!inView(a,[x,y],5))return
  const b=mesh(a,{x,y,angle,id}),steel='#30342d',edge='#4a4b41'
  b.cube(0,0,3.42,.97,.20,'#b4b2aa')
+ b.cap(0,0,3.37,.91,.204)
  // The August 2026 street view shows two rounded dark lobes with an
  // opening toward the centre. Geometry below the planting is approximate.
  const lobe=(outline,v)=>b.prism(outline.map(([u,z])=>[u,v,z]),.18,steel,edge)
