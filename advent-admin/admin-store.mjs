@@ -96,10 +96,11 @@ async function routeStorage(request,db,path,addresses){
   return r.meta.changes?json({ok:true}):json({error:'Návrh byl změněn nebo nemá fotografii. Načti ho znovu.'},409)
  }
  const {address,part,photos,rev}=input
+ // The existing alt field stores the public clue; retain the API and D1 schema.
  const alt=typeof input.alt==='string'?input.alt.trim():''
  if(typeof address!=='string'||typeof part!=='string'||!addresses.some(a=>a[0]===address&&a[1]===part))
   throw new BadInput('Vyber platnou adresu z katalogu Letovic.')
- if(!alt||alt.length>200)throw new BadInput('Zadej popis fotografie do 200 znaků.')
+ if(!alt||alt.length>200)throw new BadInput('Zadej text nápovědy do 200 znaků.')
  if(!Array.isArray(photos)||photos.length>4||!photos.every(checkPhoto))throw new BadInput('Lze uložit nejvýše čtyři připravené fotografie JPG.')
  if(rev!==null&&(typeof rev!=='string'||!safeRevision.test(rev)))throw new BadInput('Neplatná verze návrhu.')
  const id=crypto.randomUUID()

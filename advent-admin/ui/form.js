@@ -35,7 +35,7 @@ function pictures(){
 async function loadDay(){
  const {draft,published}=await request(url())
  revision=draft?.rev??null;live=published;changed=false;photos=draft?.photos??[];input.value=''
- $('alt').value=draft?.alt??''
+ $('hint').value=draft?.alt??''
  const selected=draft?addresses.findIndex(a=>a[0]===draft.address&&a[1]===draft.part):-1
  query.value=selected>=0?addresses[selected][0]:''
  setOptions(selected<0?[]:[selected],selected<0?'':String(selected))
@@ -83,7 +83,7 @@ async function compress(file){
 }
 for(let n=1;n<=24;n++)day.add(new Option(n+'. prosince',n))
 day.addEventListener('change',()=>run(async()=>{ready=false;controls();await loadDay();ready=true}))
-for(const el of [query,addr,$('alt')])el.addEventListener('input',()=>{changed=true;controls()})
+for(const el of [query,addr,$('hint')])el.addEventListener('input',()=>{changed=true;controls()})
 input.addEventListener('change',()=>run(async()=>{
  if(!input.files.length)return
  const files=Array.from(input.files)
@@ -97,12 +97,12 @@ $('draft').addEventListener('submit',event=>{
  run(async()=>{
   const selected=addr.value!==''?addresses[Number(addr.value)]:null
   if(!selected)throw new Error('Vyber adresu ze seznamu.')
-  const result=await request(url(),{address:selected[0],part:selected[1],alt:$('alt').value,photos,rev:revision})
+  const result=await request(url(),{address:selected[0],part:selected[1],alt:$('hint').value,photos,rev:revision})
   revision=result.rev;changed=false;say('Návrh uložen. Na mapě se zatím nic nezměnilo.')
  })
 })
 $('publish').addEventListener('click',()=>run(async()=>{
- if(!confirm('Zveřejnit adresu a fotografie tohoto okénka?'))return
+ if(!confirm('Zveřejnit adresu, fotografie a nápovědu tohoto okénka?'))return
  await request(url()+'/publish',{rev:revision});live=revision;say('Okénko zveřejněno.')
 }))
 $('unpublish').addEventListener('click',()=>run(async()=>{

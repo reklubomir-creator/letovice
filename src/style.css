@@ -205,6 +205,8 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 .advent-login input{width:100%;padding:12px;border:1px solid currentColor;border-radius:8px;margin:6px 0 8px}
 .advent-login button{background:#ffda87;color:#22273b;justify-content:center}
 #panel .window-label{font-weight:650;margin-top:12px}
+#panel h3.window-label{font-size:.92rem;margin-bottom:6px}
+#panel .window-hint{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a356f;color:#fff;border-radius:10px;padding:12px 14px;line-height:1.55;margin:0 0 12px}
 @media(max-width:680px){#panel.advent-detail{max-height:35dvh}}
 .window-photo{width:100%;max-height:34dvh;object-fit:contain;display:block;margin:10px auto}
 .radar{display:block;width:min(100%,245px,33dvh);aspect-ratio:1;margin:10px auto;border-radius:50%}

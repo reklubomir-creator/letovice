@@ -14,15 +14,16 @@ Pro správu použij samostatnou GitHub OAuth App bez oprávnění k repozitář�
 
 Přihlášení na `/login` probíhá přímo na doméně Workeru. Ověřuje číselné ID vlastníka repozitáře, platnost podepsané relace je 15 minut. Odhlášení je POST na `/logout` ze stejného původu. Před připojením mapy vyzkoušet oba účty (správce i cizí) a odhlášení na mobilu.
 
-## Správa okének ve verzi 1.9.13
+## Správa okének ve verzi 1.9.13.1
 
 V nastavení mapy otevři **Přihlásit se do správy adventu** a přihlas se
 účtem správce repozitáře. V aplikaci vyber den, vyhledej adresu z katalogu
-města, přidej popis a maximálně čtyři fotografie (JPEG, PNG nebo WebP).
+města, nahraj maximálně čtyři fotografie (JPEG, PNG nebo WebP) a napiš
+text nápovědy do 200 znaků. Návštěvník ji uvidí pod fotkami včetně zalomení řádků.
 Prohlížeč je převádí na zmenšené JPEG bez původních metadat.
 
 **Uložit návrh** je soukromá akce. Po kontrole náhledů klikni **Zveřejnit
-uložený návrh**, pokud máš souhlas se zveřejněním adresy a snímků.
+uložený návrh**, pokud máš souhlas se zveřejněním adresy, snímků a nápovědy.
 Návštěvníkům se projeví po opětovném otevření kalendáře; krátká cache seznamu
 může zobrazení zpozdit. **Stáhnout z mapy** smaže veřejnou kopii, návrh zachová.
 Statická okénka z původního ZIPu nejsou přepisována; po stažení online verze

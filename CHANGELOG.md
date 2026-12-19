@@ -1,3 +1,7 @@
+# 1.9.13.1
+
+- U nových adventních okének je nejprve fotka a pod ní skutečný text nápovědy se zachovanými řádky. Formulář má samostatná pole pro obojí. Okénko č. 16 je beze změny.
+
 # 1.9.13
 
 - Adventní správa po přihlášení, vyhledání adresy a nahrání fotografií. Uložený návrh zůstává soukromý; zveřejnění a stažení z mapy jsou samostatné kroky.

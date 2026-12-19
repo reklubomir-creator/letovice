@@ -18,20 +18,23 @@ test('Draft is private; only an explicit publish exposes it, and unpublish remov
  const db=dbFor();t.after(()=>db.sqlite.close())
  const call=(path,data)=>storageRoute(req(path,data),db,path,addresses)
  const entry='/admin/entries/16'
- const input={address:addr,part,alt:'Hvězda',photos:[image],rev:null}
+ const clue='První řádek\n\nDruhý řádek'
+ const input={address:addr,part,alt:clue,photos:[image],rev:null}
  assert.deepEqual(await(await call(pub)).json(),{windows:[]})
  assert.equal((await call(entry,{...input,photos:['bad']})).status,400)
+ assert.match((await (await call(entry,{...input,alt:' '})).json()).error,/text nápovědy/)
  assert.equal((await call(entry,{...input,address:'mimo katalog'})).status,400)
  const saved=await call(entry,input)
  assert.equal(saved.status,200)
  const {rev}=await saved.json()
+ assert.equal((await (await call(entry)).json()).draft.alt,clue)
  assert.equal((await call(entry,input)).status,409)
  assert.equal((await call(pub)).status,200)
  assert.deepEqual((await(await call(pub)).json()).windows,[])
  assert.equal((await call('/api/photos/16/'+rev+'/0')).status,404)
  assert.equal((await call(entry+'/publish',{rev})).status,200)
  const live=(await(await call(pub)).json()).windows
- assert.deepEqual(live,[{day:16,address:addr,part,alt:'Hvězda',count:1,rev}])
+ assert.deepEqual(live,[{day:16,address:addr,part,alt:clue,count:1,rev}])
  const asset=await call('/api/photos/16/'+rev+'/0')
  assert.equal(asset.headers.get('Content-Type'),'image/jpeg')
  assert.deepEqual(Buffer.from(await asset.arrayBuffer()),Buffer.from(image,'base64'))

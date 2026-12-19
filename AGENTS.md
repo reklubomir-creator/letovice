@@ -17,6 +17,7 @@
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.13.1 | nová okénka podle č. 16: fotografie okénka a čitelný text nápovědy; původní č. 16 beze změny | ověření probíhá
 - 18.12.2026 | 1.9.12.1 | P6816, společné stožáry a delší ramena | 5a9abd5 | Actions #452 úspěšné, čtyři soubory Pages shodné s buildem | čeká
 - 18.12.2026 | 1.9.12.2 | P6818 přes celou šířku, délky odhadnuty | 4694f7e | Actions #455 úspěšné, pět souborů Pages shodných s buildem | čeká
 - 18.12.2026 | 1.9.12.3 | P6819 úplné závory podle OSM | 6bca3c7 | Actions #456 úspěšné, pět souborů Pages shodných s buildem | čeká
