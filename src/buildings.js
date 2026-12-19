@@ -1,5 +1,4 @@
-import {westSquareHouses,pivniceId} from './west-square-layout.js'
-import {drawPivniceBay} from "./pivnice-bay.js"
+import {westSquareHouses} from './west-square-layout.js'
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
 import {townHallCrest} from './town-hall-emblems.js'
 import {northSquareRow} from './north-square-row-layout.js'
@@ -1381,7 +1380,6 @@ export function buildings(a,city){
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallPoles(a,b):null
   const westGable=kind==='west-square-row'?westSquareGable(a,b):null
-  const pivniceBay=id===pivniceId?drawPivniceBay(a,b):null
   const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
@@ -1392,7 +1390,6 @@ export function buildings(a,city){
    drawRoof(a,b)
    northRoof?.()
    westGable?.()
-   pivniceBay?.()
    crossDetails?.()
    wineDetails?.()
    if(kind==='square-150')drawSquare150Chimney(a,b)

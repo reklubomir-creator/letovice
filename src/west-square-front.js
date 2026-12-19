@@ -80,6 +80,8 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
     for(const k of [-.25,0,.25])R(u*W+k-.02,2.71,.04,2.03,'#3e4144')
    }
    band(3.78,.10,'#755c50')
+   door(.81,1.06,2.50,'#b67e69','#485551')
+   sign(.81,.8,3.21,'WC','#325c4e','#f2f2e7')
   }
  }else if(cfg.style==='small-market'){
   R(.32*W,H,.29*W,H-.43,'#e4deda')
@@ -125,17 +127,21 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
   sign(.285,Math.min(2.5,.30*W),2.95,'HRAČKY','#ddd1bc','#3c5a51')
   sign(.79,Math.min(3.12,.36*W),3.68,'STOMATOLOGIE','#e2e2d5','#4a5955')
  }else if(cfg.river){
-  band(.59,.59,'#b78d7b');band(3.61,.12,'#8e736a')
+  band(.64,.64,'#9b8d7a');band(H-.07,.14,'#968272')
   if(front){
-   for(const u of [.21,.39,.61,.8])window(u,H-1.37,1.51,.91,2,cream)
-   for(const u of [.39,.58,.82]){
-    window(u,2.84,1.96,.82,2,'#c3957d')
-    if(u>.65)for(const d of [-.27,0,.27])R(u*W+d,2.80,.043,1.90,'#3e4148')
+   for(const u of [.085,.19,.297,.404,.511,.618,.725,.832,.931]){
+    window(u,H-.99,1.66,.68,1,'#d7cfc2','#697982')
+    window(u,2.81,1.73,.63,1,'#e1d6c6','#58656c')
    }
-   door(.176,1.04,2.47,'#bd8e75','#636064')
-   sign(.176,1.06,3.23,'WC','#325c4e','#f2f2e7')
   }else{
-   door(.55,1.19,2.61,'#5b5147','#454e50')
+   door(.53,Math.min(1.48,W-.40),2.72,'#544438','#3f4746')
+   const sw=Math.min(1.89,W-.16),sx=.53*W-sw/2
+   R(sx,4.87,sw,1.30,'#27282a')
+   if(s>=1.55){
+    c.fillStyle=tone('#f2e8d9');c.textAlign='center';c.textBaseline='middle'
+    c.font='bold '+(.33*s)+'px sans-serif';c.fillText('PIVNICE',.53*L,-4.50*s,.93*sw*s)
+    c.font='bold '+(.39*s)+'px sans-serif';c.fillText('U ŘEKY',.53*L,-3.96*s,.93*sw*s)
+   }
   }
  }else if(cfg.style==='viaduct-flowers'){
   band(.58,.58,'#b4a694');band(H-.01,.20,'#9b6152')

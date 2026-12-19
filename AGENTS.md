@@ -137,4 +137,6 @@
 
 - 19.12.2026 | 1.9.14.56 | U Delikas výjezd proti Tyršově a zelenobílé balisety mimo výjezd a zebru; reliéf ZUŠ; vykonzolované čelo pivnice a zábradlí podle uživatelovy fotky | [a98e7fd](https://github.com/reklubomir-creator/letovice/commit/a98e7fdf6abcc68be8b705a23589730f15704d51) | 402/402; [#530](https://github.com/reklubomir-creator/letovice/actions/runs/50497032418) úspěšné; mapa ověřena | ruční přejímka čeká
 
-- 19.12.2026 | 1.9.14.57 | Česká a evropská vlajka bez vykreslovacích švů, s původním vláním, pořadím a proporcemi | připraveno | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.57 | Česká a evropská vlajka bez vykreslovacích švů, s původním vláním, pořadím a proporcemi | [646ad64](https://github.com/reklubomir-creator/letovice/commit/646ad64b8540fd7661c6853f6809701b9f8c55f8) | 403/403; [#531](https://github.com/reklubomir-creator/letovice/actions/runs/50497650693) úspěšné; mapa ověřena | ruční přejímka čeká
+
+- 19.12.2026 | 1.9.14.58 | Vystupující křídlo pivnice do L podle ortofota ČÚZK a červencových snímků; vstup i vývěska na čelní stěně; oddělené WC a průchozí lávka | připraveno | ověření po nasazení | ruční přejímka čeká

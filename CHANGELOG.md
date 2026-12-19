@@ -1,3 +1,8 @@
+# 1.9.14.58
+
+- Pivnice má prostorový tvar L podle ortofota a snímků z července 2026. Vstup i černá vývěska jsou na čelní stěně vystupujícího křídla, nikoli na stěně k řece. Tam jsou dvě řady oken.
+- Podél jižní fasády vede samostatná lávka se zábradlím a zeleně označeným vstupem na WC ještě před pivnicí.
+
 # 1.9.14.57
 
 - České a evropské vlajky na radnici se kreslí v souvislých plochách bez svislých proužků. Zůstává animace, zákryt fasádou, pořadí, barvy a proporce.

@@ -36,7 +36,7 @@ export const westLampHead=([x,y],source)=>source==='decoration'&&y< -20&&x>=-180
  ? (x>=-112&&x< -106?'double':'single') : null
 
 export const westSquareHouses=new Map([
- [113988735,{address:'158/30',front:4,side:3,H:8.45,levels:2,wall:'#e5d9d4',roof:'#a25c4c',scale:.78,doors:[.24,.865],style:'food'}],
+ [113988735,{address:'158/30',front:4,side:3,sideDoors:[.81],H:8.45,levels:2,wall:'#e5d9d4',roof:'#a25c4c',scale:.78,doors:[.24,.865],style:'food'}],
  [113989470,{address:'159/32',front:1,H:6.42,levels:2,wall:'#d9c7c5',roof:'#9c604e',scale:.70,doors:[.15,.52],style:'small-market'}],
  [113990046,{address:'160/34',front:2,H:6.74,levels:2,wall:'#dfbd8d',roof:'#6b6761',scale:.71,doors:[.30],style:'produce'}],
  [113989438,{address:'161/36',front:5,H:7.89,levels:2,wall:'#dbc5a3',roof:'#52665e',scale:.71,doors:[.24],style:'ornate'}],
@@ -49,7 +49,7 @@ export const westSquareHouses=new Map([
  [113989593,{address:'199/37',front:0,H:6.25,levels:2,wall:'#ddd9cb',roof:'#674d45',scale:.73,doors:[.76],style:'viaduct-white'}],
  [113990114,{address:'200/35',front:4,H:6.55,levels:2,wall:'#ceb68a',roof:'#785a49',scale:.71,doors:[.68,.18],style:'viaduct-arch'}],
  [113990252,{address:'201/33',front:9,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.10,.245,.55,.85],style:'viaduct-ice'}],
- [113989092,{river:true,front:5,side:2,sideDoors:[.55],H:7.20,levels:2,wall:'#ddd0c2',roof:'#73584f',scale:.54,doors:[.176],style:'river-wc'}],
+ [113989092,{river:true,front:3,side:4,sideDoors:[.53],H:7.20,levels:2,wall:'#e9e3da',roof:'#875b4e',scale:.84,doors:[],style:'river-pub'}],
  [217203657,{address:'704/39',front:6,side:5,H:3.88,levels:1,flat:true,wall:'#b88575',roof:'#776358',doors:[.18,.80],style:'viaduct-flowers'}],
 ])
 
@@ -61,11 +61,15 @@ export const viaductBench={p:[-208.9,-45.4],dx:.13,dy:-.992}
 export const viaductBenchPoint=(u,v)=>[viaductBench.p[0]+u*viaductBench.dx-v*viaductBench.dy,viaductBench.p[1]+u*viaductBench.dy+v*viaductBench.dx]
 export const viaductOneWay=[-202.3,-42.25]
 
-// A real recessed return before the end wall of the riverside annex.
+// ČÚZK's RÚIAN boundary follows the long wall; the orthophoto and street
+// images show the slightly projecting roof and wall of the north wing.
 export const pivniceId=113989092
-export function pivniceNotch(ring){
- const [a,b,c,d]=ring
- return [a,b,c,[-76.15,-95.9],[-76.30,-92.45],[-73.97,-92.45],d]
+export function pivnicePlan(original){
+ const [a,b,c,d]=original
+ const ring=[a,b,c,[-72.02,-95.81],[-72.65,-75.8],d]
+ const [north,south]=[[(b[0]+ring[3][0])/2,(b[1]+ring[3][1])/2,1.66],[(a[0]+ring[4][0])/2,(a[1]+ring[4][1])/2,1.66]]
+ const xyz=[...ring.map(p=>[...p,0]),north,south].flatMap(p=>p.map(v=>v*10))
+ return {ring,roof:[xyz,[[0,1,6,7],[1,2,3,6],[3,4,5,7,6],[5,0,7]]]}
 }
 // Stair footprint and two separate seating groups, clear of the lane and
 // outside the 2 m passage between the fences in front of Delikas.
@@ -91,7 +95,6 @@ export const westBalisets=westBalisetRows.flatMap(([[x,y],[X,Y]])=>{
  return Array.from({length:n+1},(_,i)=>[x+(X-x)*i/n,y+(Y-y)*i/n])
 })
 
-// Narrow riverside passage. The upper bay bridges the inset at the end;
-// keep its ground-floor door and the pedestrian approach unobstructed.
-export const pivniceBankRail=[[-72.76,-75.1],[-72.06,-87.5],[-71.58,-93.8]]
-export const pivniceUpperBay=[[-76.15,-95.9],[-73.80,-95.9],[-73.97,-92.45],[-76.30,-92.45]]
+// Narrow signed access from the bridge along the recessed southern wing.
+export const pivniceBankRail=[[-75.70,-49.05],[-74.35,-61.00],[-72.57,-75.62]]
+export const pivniceWalk=[[-77.14,-48.18],[-75.47,-65.1],[-74.8,-75.8],[-72.57,-75.8],[-74.35,-61],[-75.70,-49.05],[-75.72,-47.50]]

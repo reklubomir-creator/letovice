@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.57
+# Checkpoint 19.12.2026 – 1.9.14.58
 
+- Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Delikas: průjezd proti Tyršově, zelenobílé balisety s mezerami u výjezdu a zebry. Doladěný reliéf ZUŠ a čelo pivnice se zábradlím.
 - Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.

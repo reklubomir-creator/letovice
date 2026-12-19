@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating,westBalisets,pivniceBankRail} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating,westBalisets,pivniceBankRail,pivniceWalk} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -157,8 +157,9 @@ export function paintWestBalisets(a){
 }
 
 export function paintPivniceBankRail(a){
- const {s,point,visible,add,line,P}=a
- if(s<.6||!visible(...point(-72,-85),15*s))return
+ const {s,point,visible,add,line,poly,P}=a
+ if(s<.6||!visible(...point(-74,-62),17*s))return
+ poly(pivniceWalk.map(([x,y])=>point(x,y,.025)),mix(P.pave,P.shade,.25))
  const steel=mix('#879092',P.snow,.23)
  for(let i=1;i<pivniceBankRail.length;i++){
   const [x,y]=pivniceBankRail[i-1],[X,Y]=pivniceBankRail[i]

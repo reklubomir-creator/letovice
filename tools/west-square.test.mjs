@@ -115,7 +115,7 @@ test('new square cards use distinct riverside entries and leave the one-way lane
  const view=makeSearch(m,data('search'))
  for(const [term,id] of [['veřejné wc','namesti-wc'],['pivnice u řeky','pivnice-u-reky'],['květiny u mostu','kvetiny-u-mostu'],['hračky a papírnictví','namesti-hracky'],['Oční optika Doctor Optic','namesti-optika']])
   assert.equal(view.search(term)[0]?.id,id)
- for(const [id,p] of [[113989092,'door:113989092:5:0.176'],[113989092,'door:113989092:2:0.55'],[217203657,'door:217203657:6:0.18']]){
+ for(const [id,p] of [[113988735,'door:113988735:3:0.81'],[113989092,'door:113989092:4:0.53'],[217203657,'door:217203657:6:0.18']]){
   const e=buildingEntrances(m.buildings.filter(b=>b.id===id),[-218,-113,-70,-35],.42).find(v=>v.id===p)
   assert.ok(e&&!clear.inRoad(e.p)&&clear.safe(e.p,.30),p)
  }
@@ -131,9 +131,9 @@ test('Bednar treads and both terrace groups leave a public approach; pub door fa
  for(const u of [-.94,.94])for(const v of [.05,.72])assert.ok(!clear.inRoad(bednarPoint(u,v)))
  for(const {p:[x,y]} of delikasSeating)for(const d of [-.95,.95])assert.ok(!clear.inRoad([x+d,y])&&!pointIn([x+d,y],westShopsParking.ring))
  const cfg=westSquareHouses.get(113989092),b=m.buildings.find(o=>o.id===113989092)
- assert.equal(b.rings[0].length,7)
- assert.deepEqual(cfg.sideDoors,[.55])
- const e=buildingEntrances([b],[-86,-103,-67,-74],.42).find(v=>v.id.includes(':2:'))
+ assert.equal(b.rings[0].length,6)
+ assert.deepEqual(cfg.sideDoors,[.53])
+ const e=buildingEntrances([b],[-86,-103,-67,-69],.42).find(v=>v.id.includes(':4:'))
  assert.ok(e&&e.normal[1]>.95,'door turns south and faces the riverside approach')
  assert.ok(!pointIn(e.p,b.rings[0])&&clear.safe(e.p,.30))
 })
@@ -158,11 +158,23 @@ test('Delikas one-way aisle empties into the Tyršova junction and balisets clea
   assert.ok(!clear.inRoad(p),'the routable exit does not intersect parked cars')
 })
 
-test('upper pub bay leaves the riverside access open at ground level',async()=>{
- const {pivniceUpperBay,pivniceBankRail}=await import('../src/west-square-layout.js')
- const b=m.buildings.find(o=>o.id===113989092)
- const e=buildingEntrances([b],[-86,-103,-67,-74],.42).find(v=>v.id.includes(':2:'))
- assert.ok(pointIn(e.p,pivniceUpperBay)&&clear.safe(e.p,.30))
+test('pub occupies a true L projection with a south-facing entrance and a clear west-bank walk',async()=>{
+ const {pivniceBankRail,pivniceWalk,pivnicePlan}=await import('../src/west-square-layout.js')
+ const b=m.buildings.find(o=>o.id===113989092),next=m.buildings.find(o=>o.id===113988735)
+ const [,, ,A,B,C]=b.rings[0]
+ assert.ok(Math.abs(A[1]-B[1])>19,'the wing is a building, not a shallow doorway')
+ assert.ok(B[0]-C[0]>=2.10 && B[1]===C[1])
+ for(const pt of [A,B,C])assert.ok(!pointIn(pt,next.rings[0]))
+ assert.ok(b.roof[0].some((x,i,a)=>i%3===0&&Math.abs(x-B[0]*10)<.01&&Math.abs(a[i+1]-B[1]*10)<.01))
+ const e=buildingEntrances([b],[-86,-103,-67,-69],.42).find(v=>v.id.includes(':4:'))
+ assert.ok(e.normal[1]>.99&&e.p[1]>B[1]&&pointIn(e.p,pivniceWalk)&&clear.safe(e.p,.30))
  for(const p of pivniceBankRail)assert.ok(!pointIn(p,b.rings[0])&&!clear.inRoad(p))
- for(const p of [[-73.65,-79.2],[-73.65,-86],[-73.65,-92.1],[-74.5,-93.45],e.p])assert.ok(clear.safe(p,.25),String(p))
+ for(const p of [[-76.4,-50],[-75.55,-60],[-74.48,-70],[-73.66,-74],e.p]){
+  assert.ok(pointIn(p,pivniceWalk)&&clear.safe(p,.25)&&!clear.inRoad(p),String(p))
+ }
+ const calls=[],brush={s:5,c:{fillText:t=>calls.push(t)},poly(){},box(){},P:{shadow:'#22313f'}}
+ for(const face of [3,4]){
+  calls.length=0;assert.ok(drawWestSquareFront(brush,b,{j:face},{L:face===3?99:11,h:32,shade:.1}))
+  assert.deepEqual(calls,face===3?[]:['PIVNICE','U ŘEKY'])
+ }
 })
