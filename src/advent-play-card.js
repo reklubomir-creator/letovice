@@ -1,3 +1,5 @@
+import {cardClues,clueSource} from './advent-play-clues.js'
+
 export const cardKey='vl.hraci-karta.2026.v1'
 export const cardWidth=1061,cardHeight=1500
 // Bounding boxes of the ink borders on page 2 of the organizer's card.
@@ -60,9 +62,9 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  const shell=el('div',parent,'','play-card-shell')
  el('p',shell,'Klepni na čtvereček v mapě a vyber číslo, které jsi tam našel. Číslo 24 na náměstí je předtištěné.','play-card-guide')
- const hint=el('a',shell,'Denní nápovědy na Facebooku ↗','play-card-hint-source')
- hint.href='https://www.facebook.com/letovicky.adventni.kalendar';hint.target='_blank';hint.rel='noopener noreferrer'
- const count=el('strong',shell,'','play-card-count');count.setAttribute('role','status')
+ const progress=el('div',shell,'','play-card-progress')
+ const count=el('strong',progress,'','play-card-count');count.setAttribute('role','status')
+ const hintButton=button(progress,'Nápovědy',showHints,'btn')
  const controls=el('div',shell,'','play-card-controls')
  const zoomOut=button(controls,'−',()=>scale(-1),'btn');zoomOut.setAttribute('aria-label','Zmenšit mapu')
  const zoomIn=button(controls,'+',()=>scale(1),'btn');zoomIn.setAttribute('aria-label','Zvětšit mapu')
@@ -123,6 +125,30 @@ export function mountAdventPlayCard(parent,mapURL){
  modal.addEventListener('close',()=>{if(from?.isConnected)from.focus({preventScroll:true});from=null;field=null})
  function begin(label,trigger){
   from=trigger;modal.replaceChildren(title);title.textContent=label
+ }
+ function showHints(){
+  begin('Nápovědy k okénkům',hintButton)
+  el('p',modal,'Vyber číslo. Nápověda políčko v mapě nevyplní.')
+  const grid=el('div',modal,'','play-card-choices')
+  const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
+  const selectedTitle=el('strong',result)
+  const verse=el('p',result,'','play-card-verse')
+  result.hidden=true
+  let selected
+  for(const [number,clue] of Object.entries(cardClues)){
+   const b=button(grid,number,()=>{
+    selected?.setAttribute('aria-pressed','false')
+    selected=b;b.setAttribute('aria-pressed','true')
+    result.hidden=false
+    selectedTitle.textContent='Nápověda č. '+number
+    verse.textContent=clue
+   },'play-clue-number')
+   b.setAttribute('aria-label','Nápověda '+number);b.setAttribute('aria-pressed','false')
+  }
+  const link=el('a',modal,'Letovický adventní kalendář na Facebooku ↗','play-card-hint-source')
+  link.href=clueSource;link.target='_blank';link.rel='noopener noreferrer'
+  button(modal,'Zavřít nápovědy',()=>modal.close(),'btn')
+  modal.showModal()
  }
  function choose(spot,trigger){
   const marks=state.state,n=marks[spot.id];field=spot.id

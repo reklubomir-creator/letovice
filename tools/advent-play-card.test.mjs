@@ -35,3 +35,13 @@ test('the card round-trips, resets only its own key, and handles denied local st
  assert.equal(blocked.available,false)
  assert.deepEqual(blocked.state,{2:10})
 })
+
+test('verified clues use publication numbers and preserve separate verses',async()=>{
+ const {cardClues,clueSource}=await import('../src/advent-play-clues.js')
+ assert.deepEqual(Object.keys(cardClues).map(Number),Array.from({length:19},(_,i)=>i+1))
+ assert.ok(Object.values(cardClues).every(text=>typeof text==='string'&&text.includes('\n')))
+ assert.match(cardClues[1],/budova má strany čtyři/)
+ assert.match(cardClues[16],/ze strany severní/)
+ assert.match(cardClues[19],/Na straně opačné/)
+ assert.equal(clueSource,'https://www.facebook.com/letovicky.adventni.kalendar')
+})

@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.68
+# Checkpoint 19.12.2026 – 1.9.14.69
 
-- Hrací karta odkazuje na oficiální denní nápovědy. Přiřazení k číslům čeká na ověřené příspěvky.
+- Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.

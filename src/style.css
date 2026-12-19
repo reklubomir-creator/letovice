@@ -473,6 +473,10 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 #panel.advent-card .close{min-width:44px;min-height:44px;z-index:1}
 #panel.advent-card h2{margin-bottom:5px}
 #panel .play-card-guide{margin:4px 0 7px;font-size:.88rem}
+.play-card-progress{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.play-card-progress .btn{min-height:44px}
+.play-card-clue{margin-top:12px;padding:12px 14px;background:#1d3858;color:#fff4d6;border-radius:10px}
+#panel .play-card-verse{white-space:pre-line;margin:6px 0 0;line-height:1.55}
 .play-card-hint-source{display:flex;width:fit-content;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
 .play-card-count{font-size:.96rem;font-variant-numeric:tabular-nums}
 .play-card-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
@@ -503,3 +507,5 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 :root[data-theme=light] #panel .play-card-dialog h3{color:#162e52}
 @media(min-height:750px){.play-map-view{max-height:calc(100dvh - 315px)}}
 @media(max-height:500px){.play-map-view{max-height:55dvh}}
+
+.play-card-choices .play-clue-number[aria-pressed=true]{background:#e8c77d;color:#162338;border-color:#e8c77d}

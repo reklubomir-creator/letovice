@@ -1,3 +1,7 @@
+# 1.9.14.69
+
+- V hrací kartě lze po klepnutí na Nápovědy zobrazit zveřejněnou nápovědu č. 1–19. Mapka a její místní ukládání zůstávají beze změny.
+
 # 1.9.14.68
 
 - Hrací karta nabízí přímý odkaz na oficiální facebookovou stránku s denními nápovědami. Samotné příspěvky zatím nebylo možné ověřit; žádná čísla ani řešení se nemění.
