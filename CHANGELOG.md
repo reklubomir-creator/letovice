@@ -1,3 +1,7 @@
+# 1.9.14.47
+
+- Severní konec pobytových schodů navazuje na most souvislou opěrnou stěnou a horní dlažbou; zmizel samostatný plovoucí bok a osamocený sloupek.
+
 # 1.9.14.46
 
 - Nábřeží Svitavy má široké pobytové stupně s viditelnými podstupnicemi, jemnější přístupové schody a kartu „Dotknout se vody“. Silniční most i samostatná jižní lávka mají vlastní mostovku a doložený typ zábradlí; ochrana pokračuje podél doložené hrany nábřeží.

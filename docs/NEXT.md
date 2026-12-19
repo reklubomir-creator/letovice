@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.46
+# Checkpoint 19.12.2026 – 1.9.14.47
 
+- Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.
 - Nábřeží Svitavy: skutečné stupně a úzké schodiště, klikací karta „Dotknout se vody“ a odlišený silniční most od jižní lávky. [Zdroje](../NAMESTI.md).
 - Velký státní znak nad dveřmi radnice nyní používá oficiální vyobrazení Pražského hradu, nikoli ruční zjednodušení.
 - Dlážděná část náměstí podle snímků po rekonstrukci: kruhová parková svítidla, žulové ostrůvky, dřevěné sedáky a zimní vypnuté trysky v úrovni dlažby. [Zdroje](../NAMESTI.md).

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {riverVisit,terrace,terracePoint,visitLift,terraceFaces,terraceContains} from '../src/river-terrace.js'
+import {riverVisit,terrace,terracePoint,visitLift,terraceFaces,terraceContains,terraceBridgeJoin} from '../src/river-terrace.js'
 test('daylight visit stays on the east bank and returns to the square',()=>{
  for(let t=0;t<76;t+=.25){
   const v=riverVisit(t,12,true)
@@ -39,4 +39,14 @@ test('pobytové treads have distinct real risers, a narrow stair strip and a tap
   const model=visitLift(h,{u:2.4,y,p})*.89/.68+h()
   assert.ok(fs.some(f=>f.kind==='tread'&&f.vertices.every(v=>Math.abs(v[2]-model)<1e-10)))
  }
+})
+
+test('the north wall and upper pavement meet the bridge rather than hanging over the span',()=>{
+ const h=()=>329,{guard,faces}=terraceBridgeJoin(h),[A,D]=guard
+ assert.deepEqual(D.slice(0,2),terracePoint(terrace.width,terrace.north))
+ assert.ok(A[1]<D[1])
+ assert.equal(faces.filter(f=>f.kind==='bank').length,1)
+ const wall=faces.find(f=>f.kind==='bankWall')
+ assert.deepEqual(wall.vertices.slice(0,2),guard)
+ assert.ok(wall.vertices[2][2]<D[2]-1.9)
 })

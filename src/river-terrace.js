@@ -3,6 +3,7 @@
 import {clamp,RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {makeDepth} from './depth.js'
+import {squareRoadBridge,squareBridgePoint} from './square-bridge-layout.js'
 
 export const riverTerraceId=-170365
 export const terrace={north:-17.3,south:1.55,width:5.2,steps:4,stairStart:-16.9,stairEnd:-14.4,smallSteps:12}
@@ -61,6 +62,26 @@ export function terraceFaces(height){
  section(north,stairStart,steps);section(stairStart,stairEnd,smallSteps);section(stairEnd,south,steps)
  return f
 }
+// A paved shoulder and solid retaining wall physically join the land
+// side of the road bridge to the north end of the steps, as in the photo.
+export function terraceBridgeJoin(height){
+ const upper=terrace.north
+ const water=squareBridgePoint(squareRoadBridge,1,squareRoadBridge.half)
+ const land=[water[0]+5.30,water[1]+.58]
+ const A=[...water,height(...squareRoadBridge.q)],B=[...land,height(...land)]
+ const C=[...terracePoint(0,upper),terraceLevel(height,0,upper)]
+ const D=[...terracePoint(terrace.width,upper),C[2]]
+ const d=[D[0],D[1],terraceLevel(height,terrace.width,upper)-.24]
+ const a=[A[0],A[1],A[2]-(D[2]-d[2])]
+ return {
+  guard:[A,D],
+  faces:[
+   {kind:'bank',vertices:[A,B,C,D]},
+   {kind:'bankWall',vertices:[A,D,d,a]},
+   {kind:'bankWall',vertices:[D,C,[C[0],C[1],d[2]],d]}
+  ]
+ }
+}
 export function drawRiverTerrace(a){
  const {s,c,point,cam,poly,line,ellipse,visible,P,glow}=a
  if(!visible(...point(...terracePlace),35*s))return
@@ -68,12 +89,15 @@ export function drawRiverTerrace(a){
  const colors={
   tread:mix('#d8d8d1',P.snow,.33+a.t*.22),
   nos:mix('#eae8df',P.snow,.49+a.t*.17),
-  riser:mix('#859098',P.shade,.25+a.t*.36)
+  riser:mix('#859098',P.shade,.25+a.t*.36),
+  bank:mix('#c8c8c1',P.snow,.47),
+  bankWall:mix('#989d9a',P.shade,.40+a.t*.24)
  }
  const at=(u,y,levelU=u,extra=0)=>point(...terracePoint(u,y),extra,terraceLevel(cam.height,levelU,y))
  const v=([x,y,z])=>[...point(x,y,0,z),(z-329)*RELIEF*s]
- const faces=terraceFaces(cam.height).map(({kind,vertices})=>({
-  col:colors[kind],
+ const join=terraceBridgeJoin(cam.height)
+ const faces=[...terraceFaces(cam.height),...join.faces].map(({kind,vertices})=>({
+  col:colors[kind],pick:!kind.startsWith('bank'),
   pts:vertices.map(v),depth:vertices.reduce((sum,[x,y])=>sum+a.depthY(x,y),0)/vertices.length
  }))
  // Confine exact depth sorting to the small waterfront bounding box.
@@ -90,12 +114,13 @@ export function drawRiverTerrace(a){
   c.save();c.translate(left,top)
   for(const f of local)depth.paint(c,f.key,()=>poly(f.pts,f.col))
   c.restore()
-  ;(a.surfacePicks??=[]).push({id:riverTerraceId,faces:faces.map(f=>f.pts)})
+  ;(a.surfacePicks??=[]).push({id:riverTerraceId,faces:faces.filter(f=>f.pick).map(f=>f.pts)})
+  ;(a.staticDepthFaces??=[]).push(...faces.filter(f=>!f.pick).map(f=>f.pts))
  }else{
   faces.sort((u,v)=>u.depth-v.depth)
   for(const f of faces){
    poly(f.pts,f.col)
-   if(s>=.62)a.hits.push([riverTerraceId,f.pts,Math.max(...f.pts.map(p=>p[1]))])
+   if(s>=.62&&f.pick)a.hits.push([riverTerraceId,f.pts,Math.max(...f.pts.map(p=>p[1]))])
   }
  }
  if(s<.7)return
@@ -118,7 +143,13 @@ export function drawRiverTerrace(a){
   }
   line([at(0,hi),rail(0,hi)],metal,.087*s)
  }
- guard(north,stairStart);guard(stairEnd,south)
+ // The old isolated stub at the end of the first tread was not attached
+ // to the bridge. Run one continuous guard along the bank wall instead.
+ const [A,D]=join.guard
+ const atGuard=(u,h)=>point(A[0]+(D[0]-A[0])*u,A[1]+(D[1]-A[1])*u,h,A[2]+(D[2]-A[2])*u)
+ for(const z of [.35,.85])line([atGuard(0,z),atGuard(1,z)],metal,.087*s)
+ for(const u of [.05,.46,.91])line([atGuard(u,0),atGuard(u,.85)],metal,.087*s)
+ guard(stairEnd,south)
 }
 const lerp=(a,b,f)=>a+(b-a)*f
 // Same clock drives walking, throwing and the existing flock's response.
