@@ -22,6 +22,7 @@
 - Uživatel připomněl, že celá mapa je zimní. Školní zahrady, záhon, kurty a horní plochy vybavení používat ve sněhové paletě nezávisle na tom, zda zrovna padá sníh.
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.6 | čtyři zahrady MŠ, sportoviště ZŠ a Medvědi podle panoramatu, zahrada SŠ | bf907d5 | 309/309, build, vizuální desktop a mobilní karta, HTTPS Pages #480 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.5 | první pokus o školní areály | 493c2c1 | CI #479 spadlo kvůli neúplně zapsanému souboru při přenosu, verze nebyla nasazená | nahrazeno verzí 1.9.14.6
 - 19.12.2026 | 1.9.14.4 | rychlý náhled po dokončení otočení | 16848f1 | 307/307, build, desktop Chromium se zachovaným úhlem a HTTPS Pages #478 ověřeny | ruční přejímka čeká
