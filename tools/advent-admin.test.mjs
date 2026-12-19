@@ -15,6 +15,7 @@ test('Advent admin refuses writes without configuration, identity or matching or
 test('Advent login binds OAuth state and PKCE, accepts only the owner and expires',async t=>{
  let id=1,scope='',challenge
  const api=t.mock.method(globalThis,'fetch',async(url,options)=>{
+  assert.equal(options.redirect,'manual')
   if(url==='https://github.com/login/oauth/access_token'){
    const v=options.body.get('code_verifier')
    challenge=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))).toString('base64url')

@@ -50,11 +50,12 @@ async function handle(request,env){
   const code=searchParams.get('code')
   if(!state||!verifier||state!==searchParams.get('state')||!code)return reply(403,'Neplatné přihlášení.',[clearFlow])
   const headers={Accept:'application/json','User-Agent':'letovice-advent'}
-  const exchange=await fetch('https://github.com/login/oauth/access_token',{method:'POST',headers,redirect:'error',
+  // Never follow redirects with OAuth credentials; the status checks below reject redirects.
+  const exchange=await fetch('https://github.com/login/oauth/access_token',{method:'POST',headers,redirect:'manual',
    body:new URLSearchParams({client_id:id,client_secret:secret,code,redirect_uri:callback,code_verifier:verifier})})
   const token=exchange.ok?await exchange.json():null
   if(!token?.access_token||token.scope)return reply(403,'Přihlášení odmítnuto.',[clearFlow])
-  const user=await fetch('https://api.github.com/user',{redirect:'error',headers:{...headers,Authorization:'Bearer '+token.access_token}})
+  const user=await fetch('https://api.github.com/user',{redirect:'manual',headers:{...headers,Authorization:'Bearer '+token.access_token}})
   if(!user.ok||(await user.json()).id!==owner)return reply(403,'Přístup odepřen.',[clearFlow])
   return reply(303,'',[clearFlow,cookie('advent',await session(secret,origin),900)],'/')
  }

@@ -41,3 +41,5 @@
 - 18.12.2026 | 1.9.12.11 | Procenta pod načítací linkou, animace dle dokončených fází, 100 % až při připravené mapě | 07d911a | Actions #465 úspěšné | přejímka čeká
 
 - 18.12.2026 | 1.9.12.12 | Nezávislá CSS animace čekání na načítací lince a tři tečky, zastavení při chybě, reduced motion | 5916d6c | Actions #466 úspěšné | přejímka čeká
+
+- 19.12.2026 | Worker, bez vydání mapy | kompatibilní odmítnutí přesměrování během OAuth | větev `fix/advent-worker-oauth-redirect` | ověřeno místně v Cloudflare workerd; nasazovat pouze `letovice-advent` | živá přejímka po nasazení
