@@ -28,6 +28,7 @@
 - Dohledat dětská hřiště v Letovicích včetně místních částí a aktualizovat mapu. Přednost mají doložená hřiště, charakter a zimní vzhled. Míčová sportoviště bez herních prvků nepřeznačovat, neověřené body a přístup označit. Viz [inventář](docs/PLAYGROUNDS.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.9 | 16 dětských hřišť a herních koutků, 13 zasněžených ploch, karty se zdroji | afa4835 | 314/314, build, 8 vizuálních scén a mobilní karta, HTTPS Pages #483 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.8 | fasáda, východní vstup a nízká střecha Družstevní 904/2 | fd734ef | 312/312, build, 4 vizuální orientace a HTTPS Pages #482 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.6 | čtyři zahrady MŠ, sportoviště ZŠ a Medvědi podle panoramatu, zahrada SŠ | bf907d5 | 309/309, build, vizuální desktop a mobilní karta, HTTPS Pages #480 a čtyři moduly ověřeny | ruční přejímka čeká
