@@ -1,3 +1,4 @@
+import {halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
 import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
 import {westOfRailTrees} from './west-of-rail.js'
 import {tyrsovaTrees} from './tyrsova-trees.js'
@@ -389,7 +390,7 @@ export function ground(a,data,trees){
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
   const stroke=rail||k==='platform'?line:streetLine
-  if(spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
+  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
@@ -485,6 +486,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
+ drawHalasovaBridges(a,lines)
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
  paintWestBayMarkings(a)
@@ -787,7 +789,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const hasReviewedTree=(x,y)=>reviewedTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)

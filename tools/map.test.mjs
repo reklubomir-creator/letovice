@@ -1,3 +1,4 @@
+import {halasovaSpans} from '../src/halasova-bridges.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
 import {mrazekStack,mrazekWorks} from '../src/mrazek-works.js'
 import {masarykStatue} from '../src/masaryk-statue.js'
@@ -99,6 +100,8 @@ test('Vazby staveb a památek',()=>{
   }else if(id===riverTerraceId){
    assert.equal(p.id,'dotknout-se-vody')
    assert.deepEqual([p.x,p.y],terracePlace)
+  }else if(halasovaSpans.some(b=>b.id===id)){
+   assert.ok(data.lines.some(l=>l.id===id))
   }else if(squareBridges.some(b=>b.id===id)){
    assert.equal(data.lines.find(l=>l.id===id)?.bridge,1)
   }else if(id===rybnikyNativity.id){

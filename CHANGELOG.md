@@ -1,3 +1,7 @@
+# 1.9.14.91
+
+- Halasova: doplněna mostovka s modrým zábradlím a samostatná úzká lávka přes Křetínku podle uličního snímku a ortofota. Přístupy, průjezd i železniční přejezd zůstávají na stejném místě.
+
 # 1.9.14.90
 
 - Za zmrzlinou nízký přístavek s čitelnou cihlově červenou střechou a pět doplněných korun v zahradě. U Delikasu podle podkladů řada betonových květináčů místo nesprávného obrubníku, zachovaný jediný výjezd a obnovený oddělený autobusový záliv stanoviště č. 5.
