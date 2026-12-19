@@ -1,3 +1,7 @@
+# 1.9.14.16
+
+- Souvislý obrubník a zimní dlažba od viaduktu po roh ZUŠ, dle ortofota a panoramatu. Lokální výstupek pod tabulí nahrazen průběžnou hranou.
+
 # 1.9.14.15
 
 - Odbavovací budova autobusového nádraží Nádražní 1146/38 podle fotografií: světlá omítka, šedé pásy, dvě podlaží a štítové podkroví, nízký sokl, sedlová střecha a vstup od nástupišť.

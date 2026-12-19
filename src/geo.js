@@ -103,10 +103,11 @@ export const nadrazniParkingId=-20408
 export const squareParkingId=-170304
 export const squareParkingRow=[[-159.5,-33.35],[-143.25,-30.5]]
 export const squareParkingRoadId=1168439642
-// Local curb at the ZUŠ departure board, model geometry (not a survey).
-// The shared edge keeps the snow-covered sidewalk and bus bay contiguous.
-export const zusBoardCurb=[[-170,-26.4],[-160,-25.5],[-147,-20.4],[-140,-16.2],[-133.6,-12.4]]
-export const zusBoardSidewalk=[...zusBoardCurb,[-140,-13.6],[-153.5,-18.5],[-168,-24.4],[-170,-25.7]]
+// South sidewalk: from the railway abutment to the corner by Tyršova.
+ // The straight middle follows the photographed curb, not roof shadows.
+export const zusBoardCurb=[[-212,-47.6],[-205,-43.8],[-195,-39.55],[-181,-33.95],[-165,-27.54],[-145,-19.35],[-135,-15.25],[-132.3,-13.7],[-131.0,-11.6],[-131.1,-9.6]]
+export const zusBoardSidewalk=[...zusBoardCurb,[-134.5,-8.7],[-162.3,-20.4],[-180.3,-27.4],[-191.7,-32.7],[-203.8,-39.1],[-210.3,-41.8],[-212.1,-43.1]]
+const squareBayCurb=zusBoardCurb.slice(2,8)
 export const squareParkingStep=2.85
 export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
 export const squareParkingRing=(()=>{
@@ -412,7 +413,7 @@ export function cityData(city,sq){
    // Locally confirmed: one traffic lane, from railway bridge towards Svitava.
    const detail=[...(bay.detail||[])]
    detail[0]='1';detail[4]=1
-   Object.assign(bay,distancePath(pts),{detail,w:4.5,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],...zusBoardCurb.slice().reverse(),[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
+   Object.assign(bay,distancePath(pts),{detail,w:4.5,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],...squareBayCurb.slice().reverse(),[-195,-43]]]]})
   }
  }
  return {buildings,zones,lines,square,props,tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}

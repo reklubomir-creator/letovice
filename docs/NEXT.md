@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.15
+# Checkpoint 19.12.2026 – 1.9.14.16
+
+- Jižní chodník od viaduktu po ZUŠ sleduje průběžný obrubník a zaoblení do Tyršovy. Viz [zdroje](ELP.md).
 
 - Odbavovací budova autobusového terminálu podle [fotek DOPAZ](BUS-TERMINAL-BUILDING.md). Železniční budova beze změny.
 

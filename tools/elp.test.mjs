@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {departures} from '../src/square-stops.js'
 import {elpBoards,elpByKey,officialDepartures} from '../src/elp.js'
 import {prepareCity} from '../src/topology.js'
-import {pointIn,squareParkingRoadId,zusBoardSidewalk} from '../src/geo.js'
+import {pointIn,squareParkingRoadId,zusBoardCurb,zusBoardSidewalk} from '../src/geo.js'
 import {makeSearch} from '../src/places.js'
 const read=n=>JSON.parse(readFileSync(new URL('../data/'+n+'.json',import.meta.url)))
 const city=prepareCity(read('city'),read('square'))
@@ -42,4 +42,18 @@ test('square ELP and support stand inside the snowy curb extension while the bus
   const y=ay+(by-ay)*(x-ax)/(bx-ax)
   for(const d of [-1.45,0,1.45])assert.ok(pointIn([x-(by-ay)/L*d,y+(bx-ax)/L*d],asphalt),'clear bus envelope: '+x)
  }
+})
+
+test('the south sidewalk is continuous from the viaduct to the ZUŠ corner',()=>{
+ assert.ok(zusBoardCurb[0][0]<=-211)
+ assert.ok(zusBoardCurb.at(-1)[0]>-132)
+ for(let i=1;i<zusBoardCurb.length;i++){
+  const [a,b]=zusBoardCurb.slice(i-1,i+1)
+  for(const t of [.2,.5,.8]){
+   const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t
+   assert.ok(pointIn([x-.45*(b[1]-a[1])/Math.hypot(b[0]-a[0],b[1]-a[1]),y+.45*(b[0]-a[0])/Math.hypot(b[0]-a[0],b[1]-a[1])],zusBoardSidewalk),'paving just inside curb: '+x)
+  }
+ }
+ for(const p of [[-139.8,-14.2],[-152,-18.9],[-163.8,-23.45],[-175.6,-28]])
+  assert.ok(pointIn(p,zusBoardSidewalk),'platform markers on paving: '+p)
 })

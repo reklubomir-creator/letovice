@@ -8,3 +8,5 @@
 - **Družstevní, zastávka Albína Krejčího:** [východní strana](https://www.google.com/maps/@?api=1&map_action=pano&pano=18eByma9k6lsRtpaGPkrUQ&heading=92) má volný severní bok pro přístup od přechodu, zachovaný sloupek a střechu. Západní čekárna má obě bočnice. Otevření platí i pro překážky chodců v simulaci.
 
 - **Korekce dle mobilního snímku**: chodník pod panelem je modelově rozšířený, společná hrana dlažby a autobusového průjezdu má krátký plynulý náběh. Osa jednosměrného průjezdu a stanoviště se nepřesouvají.
+
+- **Celý jižní chodník (1.9.14.16)**: [uliční panorama, srpen 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=7JgXBek4OITDsnD1twlUrg&heading=140) ukazuje průběžnou dlažbu v obou směrech od ELP, bez lokálního výstupku. [ČÚZK ortofoto](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer) je oporou pro délku a napojení u viaduktu a zaoblení u Tyršovy; podél fasád je obrubník částečně ve stínu, rozměry jsou proto přibližné. Jde o stávající stav, nikoli plánovanou přestavbu náměstí.

@@ -465,9 +465,12 @@ export function ground(a,data,trees){
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
  }
- if(intersects(a.bounds,[-196,-54,-120,-10])&&data.zones.some(z=>z.id===69728111)){
-  poly(terrainRing(zusBoardSidewalk).map(proj),P.snow)
-  line(terrainRing(zusBoardCurb,false).map(proj),mix(P.edge,P.snow,.28),.19*s)
+ if(intersects(a.bounds,[-213,-54,-120,-8])&&data.zones.some(z=>z.id===69728111)){
+  // Fill the narrow gap between the OSM road stroke and the curb at the west approach.
+  const west=zusBoardCurb.slice(0,3)
+  poly(terrainRing([...west,[-195,-44],[-205,-47.7],[-212,-51.1]]).map(proj),P.road)
+  poly(terrainRing(zusBoardSidewalk).map(proj),mix(P.pave,P.snow,.77))
+  line(terrainRing(zusBoardCurb,false).map(proj),mix(P.edge,P.snow,.24),.21*s)
   const area=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
   poly([[-184,-44],[-178,-50.6],[-168,-51.2],[-149,-49.4],[-141,-46.8],[-132,-39.1]].map(proj),P.road)
   area([[-174,-39.7],[-159,-39.1],[-135,-35.1],[-128.4,-32.8],[-131,-30.7],[-158.5,-35.4]],P.pave)
