@@ -1,3 +1,8 @@
+# 1.9.14.32
+
+- Střecha betlému správně zakrývá chodce za ní. Rodina se prochází ve volných dvojicích; šedý kabát doplňují krátké vlnité vlasy pod čepicí.
+- Zpřesněný prosklený vstup u domu 216/7 a přezkoumané umístění dvorních stání.
+
 # 1.9.14.31
 
 - Ilustrační zimní procházka anonymní rodiny po veřejném náměstí; dva dospělí v černém a šedém kabátu a dvě dětské postavy. Bez skutečných rodinných nebo lokalizačních údajů.

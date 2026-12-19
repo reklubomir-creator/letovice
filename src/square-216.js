@@ -1,8 +1,10 @@
 import {mix} from './palette.js'
 import {RELIEF,UP} from './geo.js'
 
+const archedDoorPositions=[.13,.91],recessedDoorPosition=.738
+
 export const square216={
- id:113989493,main:4,east:5,west:2,doors:[.13,.91],
+ id:113989493,main:4,east:5,west:2,doors:[archedDoorPositions[0],recessedDoorPosition,archedDoorPositions[1]],
  source:'https://www.google.com/maps/@?api=1&map_action=pano&pano=WV7_jzlrEbitlJax_2B9oQ&heading=197.88',
  corner:'https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=234'
 }
@@ -56,13 +58,25 @@ export function drawSquare216Facade(a,{j,L,h,shade}){
   return crown
  }
  if(front){
-  for(const t of square216.doors){
+  for(const t of archedDoorPositions){
    const x=t*L
    arch(x,.89*s,-1.89*s,-.25*s,tone('#49382b'))
    box(x-.63*s,-1.80*s,1.26*s,1.48*s,glass)
    box(x-.043*s,-1.8*s,.086*s,1.54*s,oak)
    for(let n=0;n<3;n++)box(x-(1.14-n*.09)*s,-(.09+n*.08)*s,(2.28-n*.18)*s,.065*s,trim)
   }
+  // Straight glazed leaves sit inside a wide arched masonry recess.
+  const x=recessedDoorPosition*L,w=2.64*s,y=-2.77*s
+  const recess=tone('#786d66'),metal=tone('#e3e1da')
+  arch(x,w/2,-1.92*s,-.06*s,recess)
+  box(x-w*.431,y+.18*s,w*.862,2.59*s,metal)
+  for(const sign of [-1,1]){
+   const leaf=x+sign*w*.209
+   box(leaf-w*.181,y+.285*s,w*.362,2.27*s,glass)
+   box(leaf-w*.181,y+1.97*s,w*.362,.073*s,metal)
+   box(x+sign*.15*s-.031*s,y+1.29*s,.062*s,.28*s,tone('#f2ece2'))
+  }
+  box(x-w*.46,-.08*s,w*.92,.08*s,trim)
   for(const t of [.363,.555]){
    const x=t*L,r=1.10*s,y=-1.87*s
    arch(x,r,y,-.73*s,glass)

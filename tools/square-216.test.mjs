@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
-import {square216,square216BalconySpecs,drawSquare216Balconies} from '../src/square-216.js'
+import {square216,square216BalconySpecs,drawSquare216Facade,drawSquare216Balconies} from '../src/square-216.js'
 import {square216Courtyard} from '../src/square-east-parking.js'
 import {squareFrontSegments} from '../src/square-front-garland.js'
 import {along,intersects,pointIn} from '../src/geo.js'
@@ -12,11 +12,11 @@ import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {makeSearch} from '../src/places.js'
 const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8')),m=prepareCity(read('city'),read('square')),search=read('search')
 const A=[77,-13,114,24],b=m.buildings.find(o=>o.id===square216.id),ring=b.rings[0],safe=pedestrianClearance(m)
-test('216/7 keeps its cadastral frontage, two actual doors and balcony clearance',()=>{
+test('216/7 keeps its cadastral frontage, three actual doors and balcony clearance',()=>{
  const addr=search.addresses.find(([s,n])=>s==='Masarykovo náměstí'&&n==='216/7'),p=addr.slice(3).map(n=>n/10)
  assert.ok(pointIn(p,ring))
  assert.equal(makeSearch(m,search).lookup(b.id,...p,16)?.id,'namesti-216')
- const e=buildingEntrances([b],A,.42);assert.equal(e.length,2)
+ const e=buildingEntrances([b],A,.42);assert.equal(e.length,3)
  for(const {p} of e)assert.ok(safe.safe(p,.42)&&!safe.inRoad(p))
  for(const o of square216BalconySpecs(ring))assert.ok(Math.min(...o.z)>4.4,'balcony leaves clear pedestrian headroom')
  for(let j=0;j<ring.length;j++){
@@ -28,6 +28,11 @@ test('216/7 keeps its cadastral frontage, two actual doors and balcony clearance
 test('frontage remains clear and parking fits only at the rear without blocking the alley',()=>{
  const lot=p=>pointIn(p,square216Courtyard.ring),cars=parkedVehicles(m).filter(v=>v.lot===square216Courtyard.id)
  assert.equal(cars.length,2)
+ const zone=m.zones.find(o=>o.id===square216Courtyard.id)
+ // A third slot continuing the observed crosswise row would overrun the reviewed courtyard.
+ const thirdBay=[107.8,21.58,-.13]
+ assert.ok(parkingFootprint(...thirdBay).some(p=>!lot(p)))
+ assert.equal(parkedVehicles({...m,zones:[{...zone,reviewedBays:[...zone.reviewedBays,thirdBay]}]}).filter(v=>v.lot===zone.id).length,2)
  assert.ok(!parkedVehicles(m).some(v=>v.x>83&&v.x<109&&v.y>-12&&v.y<4))
  for(const {x,y,angle} of cars){
   assert.ok(Math.abs(Math.cos(angle))>.97,'crosswise to alley')
@@ -56,4 +61,15 @@ test('balcony masonry and narrow iron bars enter the depth buffer before it is s
  assert.equal(painted,0)
  sealed=true;draw()
  assert.equal(painted,faces)
+})
+
+test('frontage retains the two arched portals and displays alongside the recessed double doors',()=>{
+ const boxes=[],polys=[]
+ drawSquare216Facade({s:4,box:(...args)=>boxes.push(args),poly:(...args)=>polys.push(args),ellipse(){},line(){},P:{shadow:'#14273c'}},{j:square216.main,L:180,h:48,shade:0})
+ const arches=polys.filter(([v])=>v.length===13).map(([v])=>(v[0][0]+v.at(-1)[0])/360)
+ assert.deepEqual(arches.map(t=>t.toFixed(3)),['0.130','0.910','0.738','0.363','0.555'])
+ const doorX=square216.doors[1]*180
+ const panes=boxes.filter(([x,y,w,h])=>Math.abs(h-2.27*4)<1e-8&&x<doorX+6&&x+w>doorX-6)
+ assert.equal(panes.length,2)
+ assert.ok(panes[0][0]+panes[0][2]<doorX&&panes[1][0]>doorX)
 })

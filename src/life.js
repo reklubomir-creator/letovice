@@ -79,6 +79,15 @@ export function person(M,world,x,y,seed,time,freeze=false,heading=[1,0],profile=
  line(-.83,6.6,-1.55-step*.32,4.65,col,.92)
  line(.83,6.6,1.55+step*.32,4.65,col,.92)
  if(profile.bag&&!stroller&&!cane){b(-1.6-side*.45,6.9,1.4,2.5,'#746452')}
+ if(profile.hatHair){
+  // Stylized waves sit behind the face and peek out at both sides of the cap.
+  for(const k of [-1,1]){
+   oval(k*.92,8.87,.42,.68,profile.hair)
+   oval(k*1.14,8.49,.33,.31,profile.hair)
+   oval(k*1.07,8.10,.39,.30,profile.hair)
+   if(s>2.65)oval(k*1.28,8.27,.14,.21,'#856955')
+  }
+ }
  oval(0,8.85,1.03,1.11,skin)
  if(profile.hat!==0){oval(0,9.42,1.15,.66,col);line(-1,9.15,1,9.15,ink,.27);if(profile.hat===3)oval(0,10.05,.32,.32,'#dcd5c6')}
  else oval(-side*.18,9.32,1.05,.45,profile.hair||'#655046')

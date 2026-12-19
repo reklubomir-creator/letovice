@@ -37,6 +37,7 @@ export function render(ctx,spec){
  const {hits,lights,smoke,water}=a
  const picks=a.zbuf?.picks()
  if(a.zbuf)for(const {y,ps} of a.occluders||[])a.zbuf.face(0,ps.map(([x,v])=>[x,v,y-v]))
+ if(a.zbuf)for(const face of a.staticDepthFaces||[])a.zbuf.face(0,face)
  if(a.zbuf)for(const face of a.garlandFaces||[])a.zbuf.face(0,face)
  if(a.zbuf)for(const mask of a.spriteMasks||[])a.zbuf.sprite(mask)
  // Keep the building pick grid separate from vegetation and street furniture.

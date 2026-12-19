@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.31
+# Checkpoint 19.12.2026 – 1.9.14.32
 
+- U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.
 - Po načtení se pěší grafy dopočítávají v krátkých dávkách; dopravní trasy se nemapují předčasně. [Měření](STARTUP-MOTION.md).

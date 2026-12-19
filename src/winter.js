@@ -211,7 +211,14 @@ export function nativity(a,X,Y){
  const eaves=cam.S<0?[-1,1]:[1,-1]
  for(const k of eaves){
   const x=k*2.15
-  poly([p(x,-2.14,2.72),p(x,2.14,2.72),p(0,2.14,3.55),p(0,-2.14,3.55)],mix('#465063',P.snow,k>0?.48:.68),dark,.08*s)
+  const vertices=[[x,-2.14,2.72],[x,2.14,2.72],[0,2.14,3.55],[0,-2.14,3.55]]
+  const projected=vertices.map(q=>p(...q))
+  poly(projected,mix('#465063',P.snow,k>0?.48:.68),dark,.08*s)
+  // Register only the opaque planes, with their own depth at each vertex.
+  // Never block the open shelter, the ground or the area under the eaves.
+  if(a.depthY)(a.staticDepthFaces??=[]).push(projected.map(([u,v],i)=>
+   [u,v,a.depthY(X+vertices[i][0],Y+vertices[i][1])-v]))
+
  }
  const v=cam.C>0?2.14:-2.14
  for(const k of [-1,1])beam([k*2.15,v,2.72],[0,v,3.55],.13,light)

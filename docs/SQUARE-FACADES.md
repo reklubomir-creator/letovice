@@ -33,3 +33,7 @@ Před domy je podélné stání v zálivu, nikoli na chodníku; dva modelové bo
 [Čelní panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=WV7_jzlrEbitlJax_2B9oQ&heading=197.88), [východní nároží](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=234), [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), OSM 113989493. Krémově písková omítka s geometrickým štukem a teplé pásované přízemí. Obloukové dveře po stranách hlavního průčelí, dva obloukové výkladce, kovové balkony na nárožích a mělký balkon pod zdviženým štítem. Přesná velikost vzorů a detailů je stylizovaná, půdorys a výška římsy zůstávají. Řetěz jen na dvou částech hlavního průčelí, bez zakrytí středu či výloh.
 
 Před domem živé snímky ukazují pěší pás s výsadbou, ne řadu stání. Ve dvoře jsou podložena auta kolmo k bočnímu průjezdu; mapa užívá dva orientační body mimo průjezd, nikoli rezervovaná či veřejná stání. Trasy, značky a chodník zůstávají beze změny.
+
+### Kontrola otvorů u 216/7
+
+[Bližší panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=P4uX95bIRARcnfS21wWUPg&heading=197.88) mezi dvěma obloukovými výkladci a západním portálem dokládá ještě zapuštěný prosklený dvoukřídlý vstup v širokém oblouku. Doplněn jako třetí skutečný cíl pěších tras z veřejného chodníku, bez zásahu do půdorysu fasády. Ve dvoře zůstávají dvě příčná stání, třetí by v pokračování řady přesáhlo ověřený dvůr.

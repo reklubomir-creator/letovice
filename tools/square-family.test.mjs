@@ -36,3 +36,12 @@ test('continuous walking and return are inside the public square, off the roadwa
  assert.deepEqual(familyFrame(routes,80),[])
  assert.deepEqual(squareFamilyRoutes(m.square,{safe:()=>false,inRoad:()=>false}),[])
 })
+test('the walkers form two loose pairs, not a single-file queue',()=>{
+ const cast=familyFrame(routes,5),[a,b,c,d]=cast
+ assert.ok(a&&b&&c&&d)
+ const dy=p=>a.heading[0]*(p[1]-a.p[1])-a.heading[1]*(p[0]-a.p[0])
+ const dx=p=>a.heading[0]*(p[0]-a.p[0])+a.heading[1]*(p[1]-a.p[1])
+ assert.ok(Math.abs(dy(b.p))>1.1&&Math.abs(dx(b.p))<.45,'first pair side by side')
+ assert.ok(Math.abs(dy(d.p)-dy(c.p))>1.1&&Math.abs(dx(d.p)-dx(c.p))<.45,'second pair side by side')
+ assert.ok(Math.abs(dx(c.p))>1.15,'pairs leave space between them')
+})
