@@ -1,3 +1,5 @@
+import {westLampHead} from './west-square-layout.js'
+import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace} from './west-square-furniture.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
 import {square679} from './square-679.js'
@@ -470,6 +472,8 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
+ paintWestBayMarkings(a)
+ westDelikasTerrace(a)
  if(intersects(a.bounds,[-213,-54,-120,-8])&&data.zones.some(z=>z.id===69728111)){
   // Fill the narrow gap between the OSM road stroke and the curb at the west approach.
   const west=zusBoardCurb.slice(0,3)
@@ -678,8 +682,8 @@ export function ground(a,data,trees){
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
    const inPark=isSquareParkAnchor(p,source,data.square?.square),road=!inPark&&isSquareRoadAnchor(p,source,id)
-   const draw=inPark?squareRingLamp:road?squareRoadLamp:lamp
-   if(inPark||road){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}
+   const west=westLampHead(p,source),draw=west?((a,x,y,H)=>westSquareLamp(a,x,y,H,west)):inPark?squareRingLamp:road?squareRoadLamp:lamp
+   if(inPark||road||west){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}
    else if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
    else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
    add(y,()=>draw(a,x,y,H))

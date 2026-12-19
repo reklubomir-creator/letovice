@@ -21,3 +21,7 @@ export function squareBankRailFootprint(){
   return [[u+nx,v+ny],[x+nx,y+ny],[x-nx,y-ny],[u-nx,v-ny]]
  })
 }
+
+// July 2026 panorama: paired flat-head fixtures by both end blocks.
+// At the outer edge, beyond the modelled pedestrian clear width.
+export const squareRoadBridgeLamps=[.032,.968].flatMap(u=>[-1,1].map(side=>({u,side,v:side*6.16})))

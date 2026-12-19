@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {squareRoadBridge} from '../src/square-bridge-layout.js'
 import {riverVisit,terrace,terracePoint,visitLift,terraceFaces,terraceContains,terraceBridgeJoin} from '../src/river-terrace.js'
 test('daylight visit stays on the east bank and returns to the square',()=>{
  for(let t=0;t<76;t+=.25){
@@ -45,7 +46,11 @@ test('the north wall and upper pavement meet the bridge rather than hanging over
  const h=()=>329,{guard,faces}=terraceBridgeJoin(h),[A,D]=guard
  assert.deepEqual(D.slice(0,2),terracePoint(terrace.width,terrace.north))
  assert.ok(A[1]<D[1])
- assert.equal(faces.filter(f=>f.kind==='bank').length,1)
+ assert.equal(faces.filter(f=>f.kind==='bank').length,2)
+ const {p,q}=squareRoadBridge,dx=q[0]-p[0],dy=q[1]-p[1]
+ const longitudinal=([x,y])=>(x-q[0])*dx+(y-q[1])*dy
+ for(const {vertices} of faces)for(const v of vertices)assert.ok(longitudinal(v)>-1e-8,'must not reach across the bridge end')
+ assert.equal(faces.filter(f=>f.kind==='bankRail').length,5)
  const wall=faces.find(f=>f.kind==='bankWall')
  assert.deepEqual(wall.vertices.slice(0,2),guard)
  assert.ok(wall.vertices[2][2]<D[2]-1.9)

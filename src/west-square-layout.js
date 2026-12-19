@@ -1,0 +1,42 @@
+// Confirmed parking layout facing the north row and across the road at
+// the triangle. Coordinates are schematic, from ČÚZK, not stall counts.
+const across=-1.392
+export const westTriangle={
+ id:1168440503,
+ ring:[[-114.36,-26.91],[-117.88,-22.53],[-120.15,-13.50],[-118.55,-10.65],[-96.3,-7.12],[-91.96,-11.01],[-89.30,-24.60],[-94.58,-27.10],[-107.45,-28.05]],
+ rows:[
+  [[-106.15,-25.07],[-103.35,-24.79],[-100.55,-24.35],[-97.76,-23.96],[-95.01,-23.53],[-92.25,-23.00]],
+  [[-113.40,-14.82],[-106.10,-13.90],[-103.32,-13.42],[-100.57,-12.89],[-97.80,-12.38],[-95.07,-11.89]]
+ ].map(row=>row.map(([x,y])=>[x,y,across]))
+}
+westTriangle.bays=westTriangle.rows.flat()
+
+export const westShopsParking={
+ id:37345683,
+ ring:[[-139.64,-54.4],[-93,-49.21],[-91.6,-49.06],[-91.02,-47.69],[-87.55,-47.38],[-86.88,-48.51],[-80.59,-47.81],[-81.84,-40.16],[-140.3,-46.70]],
+ rows:[
+  [[-133.70,-50.5],[-130.93,-50.38],[-128.08,-50.02],[-122.75,-49.47],[-119.96,-49.02],
+   [-115.30,-48.47],[-112.43,-47.98],[-108.96,-47.58],[-100.03,-46.7],[-96.92,-46.18],[-92.95,-45.77],[-83.18,-44.62]].map(([x,y])=>[x,y,across])
+ ]
+}
+westShopsParking.bays=westShopsParking.rows.flat()
+export const westParking=new Map([westTriangle,westShopsParking].map(o=>[o.id,o]))
+
+// Preserve the established anchor coordinates and garland mounting. Pole
+// types here are an approximation of the observed west-bank 2026 streetscape.
+export const westLampHead=([x,y],source)=>source==='decoration'&&y< -20&&x>=-180&&x<=-85
+ ? (x>=-112&&x< -106?'double':'single') : null
+
+export const westSquareHouses=new Map([
+ [113988735,{address:'158/30',front:4,side:3,H:8.45,levels:2,wall:'#d9b6b5',roof:'#a25c4c',scale:.78,doors:[.266],style:'food'}],
+ [113989470,{address:'159/32',front:1,H:6.16,levels:2,wall:'#cfb28a',roof:'#555251',scale:.69,doors:[.215,.765],style:'green-awning'}],
+ [113990046,{address:'160/34',front:2,H:7.32,levels:2,wall:'#d6af87',roof:'#41605b',scale:.71,doors:[.25],style:'ornate'}],
+ [113989438,{address:'161/36',front:5,H:6.91,levels:2,wall:'#bfcfc1',roof:'#a86551',scale:.70,doors:[.74],style:'clinic-east'}],
+ [113989542,{address:'162/38',front:3,H:6.91,levels:2,wall:'#bacabf',roof:'#a86551',scale:.70,doors:[.46],style:'clinic-west'}],
+ [113990326,{address:'163/40',front:5,H:6.35,levels:2,wall:'#d9c18c',roof:'#895746',scale:.66,doors:[.48],style:'delikas'}],
+ [113988456,{address:'164/42',front:5,second:6,H:7.49,levels:2,wall:'#c0cec2',roof:'#73584f',scale:.70,doors:[.59],style:'pilasters'}],
+ [69728064,{address:'165/44',front:0,side:1,H:10.85,levels:3,wall:'#d4b8b2',roof:'#746c66',scale:.62,doors:[.31],style:'corner'}],
+])
+
+// Delikas terrace outline by the building; keep its central entrance open.
+export const westDelikasRail=[[[-149.69,-50.77],[-145.32,-50.47]],[[-143.25,-50.31],[-138.43,-50.0]]]

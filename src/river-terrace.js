@@ -9,7 +9,10 @@ export const riverTerraceId=-170365
 export const terrace={north:-17.3,south:1.55,width:5.2,steps:4,stairStart:-16.9,stairEnd:-14.4,smallSteps:12}
 // The platform tapers towards the footbridge. Coordinates are traced from
 // the ČÚZK orthophoto; the vertical dimensions are illustrative.
-const bank=[[-17.3,-56.6,-62.7],[-10,-58.1,-63.05],[-5,-59.95,-63.71],[0,-62.26,-64.35],[1.55,-63.0,-64.50]]
+// Keep the wall on the abutment plane, not over the downstream bridge rail.
+const {p:bridgeP,q:bridgeQ}=squareRoadBridge
+const northToe=bridgeQ[0]-(terrace.north-bridgeQ[1])*(bridgeQ[1]-bridgeP[1])/(bridgeQ[0]-bridgeP[0])
+const bank=[[terrace.north,-56.6,northToe],[-10,-58.1,-63.05],[-5,-59.95,-63.71],[0,-62.26,-64.35],[1.55,-63.0,-64.50]]
 function shore(y){
  const j=bank.findIndex(([t])=>t>=y),i=j<=0?(j===0?0:bank.length-2):j-1
  const [a,x,w]=bank[i],[b,X,W]=bank[i+1],f=clamp((y-a)/(b-a),0,1)
@@ -67,18 +70,26 @@ export function terraceFaces(height){
 export function terraceBridgeJoin(height){
  const upper=terrace.north
  const water=squareBridgePoint(squareRoadBridge,1,squareRoadBridge.half)
- const land=[water[0]+5.30,water[1]+.58]
+ const span=squareRoadBridge
+ const length=Math.hypot(span.q[0]-span.p[0],span.q[1]-span.p[1])
+ // Follow the outer edge east off the bridge, then meet the plaza at grade.
+ const land=squareBridgePoint(span,1+5.30/length,span.half)
  const A=[...water,height(...squareRoadBridge.q)],B=[...land,height(...land)]
  const C=[...terracePoint(0,upper),terraceLevel(height,0,upper)]
- const D=[...terracePoint(terrace.width,upper),C[2]]
+ const D=[...terracePoint(terrace.width,upper),Math.min(A[2],C[2])]
  const d=[D[0],D[1],terraceLevel(height,terrace.width,upper)-.24]
- const a=[A[0],A[1],A[2]-(D[2]-d[2])]
+ const a=[A[0],A[1],Math.min(d[2],A[2]-1.20)]
+ const along=(u,h)=>[A[0]+(D[0]-A[0])*u,A[1]+(D[1]-A[1])*u,A[2]+(D[2]-A[2])*u+h*UP/RELIEF]
+ const bars=[.34,.83].map(h=>({kind:'bankRail',vertices:[along(0,h-.039),along(1,h-.039),along(1,h+.039),along(0,h+.039)]}))
+ for(const u of [.035,.49,.965])bars.push({kind:'bankRail',vertices:[along(u-.014,0),along(u+.014,0),along(u+.014,.85),along(u-.014,.85)]})
  return {
   guard:[A,D],
   faces:[
-   {kind:'bank',vertices:[A,B,C,D]},
+   {kind:'bank',vertices:[A,B,C]},
+   {kind:'bank',vertices:[A,C,D]},
    {kind:'bankWall',vertices:[A,D,d,a]},
-   {kind:'bankWall',vertices:[D,C,[C[0],C[1],d[2]],d]}
+   {kind:'bankWall',vertices:[D,C,[C[0],C[1],d[2]],d]},
+   ...bars
   ]
  }
 }
@@ -91,12 +102,13 @@ export function drawRiverTerrace(a){
   nos:mix('#eae8df',P.snow,.49+a.t*.17),
   riser:mix('#859098',P.shade,.25+a.t*.36),
   bank:mix('#c8c8c1',P.snow,.47),
-  bankWall:mix('#989d9a',P.shade,.40+a.t*.24)
+  bankWall:mix('#989d9a',P.shade,.40+a.t*.24),
+  bankRail:mix('#66747b',P.shade,a.t*.45)
  }
  const at=(u,y,levelU=u,extra=0)=>point(...terracePoint(u,y),extra,terraceLevel(cam.height,levelU,y))
  const v=([x,y,z])=>[...point(x,y,0,z),(z-329)*RELIEF*s]
  const join=terraceBridgeJoin(cam.height)
- const faces=[...terraceFaces(cam.height),...join.faces].map(({kind,vertices})=>({
+ const faces=[...terraceFaces(cam.height),...join.faces.filter(f=>s>=.7||f.kind!=='bankRail')].map(({kind,vertices})=>({
   col:colors[kind],pick:!kind.startsWith('bank'),
   pts:vertices.map(v),depth:vertices.reduce((sum,[x,y])=>sum+a.depthY(x,y),0)/vertices.length
  }))
@@ -110,6 +122,9 @@ export function drawRiverTerrace(a){
   const depth=makeDepth(right-left,bottom-top)
   const local=faces.map(f=>({...f,pts:f.pts.map(([x,y,z])=>[x-left,y-top,z])}))
   for(const f of local)f.key=depth.face(riverTerraceId,f.pts)
+  // The bridge is already painted. Mask out its nearer deck/rail, instead
+  // of painting the terrace in front of it simply because it renders later.
+  for(const f of (a.roadBridgeOccluders??[]))depth.face(0,f.map(([x,y,z])=>[x-left,y-top,z]))
   depth.finish()
   c.save();c.translate(left,top)
   for(const f of local)depth.paint(c,f.key,()=>poly(f.pts,f.col))
@@ -143,12 +158,6 @@ export function drawRiverTerrace(a){
   }
   line([at(0,hi),rail(0,hi)],metal,.087*s)
  }
- // The old isolated stub at the end of the first tread was not attached
- // to the bridge. Run one continuous guard along the bank wall instead.
- const [A,D]=join.guard
- const atGuard=(u,h)=>point(A[0]+(D[0]-A[0])*u,A[1]+(D[1]-A[1])*u,h,A[2]+(D[2]-A[2])*u)
- for(const z of [.35,.85])line([atGuard(0,z),atGuard(1,z)],metal,.087*s)
- for(const u of [.05,.46,.91])line([atGuard(u,0),atGuard(u,.85)],metal,.087*s)
  guard(stairEnd,south)
 }
 const lerp=(a,b,f)=>a+(b-a)*f

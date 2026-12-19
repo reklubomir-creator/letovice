@@ -1,3 +1,4 @@
+import {westSquareHouses} from './west-square-layout.js'
 import {northSquareRow} from './north-square-row-layout.js'
 import {townRow} from './town-row-layout.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
@@ -28,6 +29,7 @@ export function buildingEntrances(buildings,area,r){
    if(L<3||L>60)continue
    let fs=[]
    if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
+   else if(westSquareHouses.has(b.id)){const f=westSquareHouses.get(b.id);if(j===f.front)fs=f.doors}
    else if(northSquareRow.has(b.id)){const f=northSquareRow.get(b.id);if(j===f.front)fs=f.doors}
    else if(townRow.has(b.id)){const f=townRow.get(b.id);if(j===f.front)fs=f.doors}
    else if(b.id===square216.id){if(j===square216.main)fs=square216.doors}

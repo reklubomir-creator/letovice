@@ -60,7 +60,9 @@ export function drawElps(a){
    if(board.pole){
     const [u,v]=board.pole,ground=point(u,v)
     line([ground,point(u,v,6.12)],tint('#7a888b'),Math.max(.7,s*.10))
-    line([point(u,v,6.02),point(u-.39,v-.22,6.26),point(u-.68,v-.34,6.23)],tint('#67757c'),.09*s)
+    line([point(u,v,6.02),point(u-.39,v-.22,6.26),point(u-.68,v-.34,6.23)],tint('#879297'),.09*s)
+    line([point(u-.60,v-.30,6.25),point(u-.96,v-.46,6.24)],tint('#49555c'),.13*s)
+    if(t>.18){const [lx,ly]=point(u-.83,v-.40,6.21);a.glow(lx,ly,1.6*s,'#eddbad',.13*t)}
     line([point(u,v,2.77),point(x,y,2.77)],tint('#666f72'),.09*s)
    }else line([point(x+.03,y+.28,H+.36,base),point(x+.03,y+.28,H-.79,base)],tint('#d8dad2'),.063*s)
    for(const f of faces)a.paint(f.key,()=>{poly(f.ps,f.color,frame,Math.max(.4,s*.024));if(forward>.025)f.detail?.()})

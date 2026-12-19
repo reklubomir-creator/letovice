@@ -1,0 +1,68 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync as r} from 'node:fs'
+import {prepareCity,transportDetails} from '../src/topology.js'
+import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail} from '../src/west-square-layout.js'
+import {westSquareLamp} from '../src/west-square-furniture.js'
+import {drawWestSquareFront} from '../src/west-square-front.js'
+import {squareRoadBridge,squareRoadBridgeLamps,squareBridgePoint,squareSouthBridgeWalk} from '../src/square-bridge-layout.js'
+import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
+import {buildingEntrances} from '../src/pedestrian-entrances.js'
+import {pedestrianClearance} from '../src/pedestrian-space.js'
+import {squareFrontSegments} from '../src/square-front-garland.js'
+import {pointIn,intersects,along} from '../src/geo.js'
+
+const data=n=>JSON.parse(r('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square'))
+m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
+const area=[-207,-115,-75,-34],row=m.buildings.filter(b=>westSquareHouses.has(b.id))
+const clear=pedestrianClearance(m),blocked=p=>row.some(b=>pointIn(p,b.rings[0]))
+
+test('the eight western houses match RÚIAN without replacing the approved pharmacy, post office and ZUŠ',()=>{
+ const addresses=data('search').addresses
+ const titles=[],scene={s:4,box(){},poly(){},line(){},glow(){},spark(){},P:{shadow:'#22313f'},c:{fillText:t=>titles.push(t)}}
+ assert.equal(row.length,8)
+ for(const b of row){
+  const house=westSquareHouses.get(b.id),r=b.rings[0]
+  const addr=addresses.find(a=>a[0]==='Masarykovo náměstí'&&a[1]===house.address)
+  assert.ok(pointIn(addr.slice(3).map(n=>n/10),r))
+  for(let j=0;j<r.length;j++)assert.equal(!!squareFrontSegments(b.id,j,50,24,4).length,j===house.front)
+  assert.ok(drawWestSquareFront(scene,b,{j:house.front},{L:65,h:house.H*3.56,shade:.1}))
+ }
+ assert.deepEqual(titles.sort(),['DELIKAS','STOMATOLOGIE'])
+ for(const id of [113989799,113988508,113988631,113988539])assert.ok(!westSquareHouses.has(id))
+})
+
+test('triangle parking has two transverse rows with an open centre aisle; shop bays stay in one row',()=>{
+ const parked=parkedVehicles(m)
+ for(const lot of [westTriangle,westShopsParking]){
+  const cars=parked.filter(v=>v.lot===lot.id)
+  assert.equal(cars.length,lot.bays.length)
+  for(const v of cars)for(const p of parkingFootprint(v.x,v.y,v.angle)){
+   assert.ok(!blocked(p)&&!clear.inRoad(p)&&pointIn(p,lot.ring))
+  }
+ }
+ assert.equal(westTriangle.rows.length,2)
+ assert.equal(westShopsParking.rows.length,1)
+ for(const {p,id} of buildingEntrances(row,area,.42))assert.ok(!blocked(p)&&clear.safe(p,.42)&&!clear.inRoad(p),id)
+ for(const l of m.lines.filter(o=>intersects(o.b,area)&&['secondary','service','residential'].includes(o.k))) for(let d=0;d<l.len;d+=.3){
+  const [x,y,a,b]=along(l,d);for(const off of [-l.w/2,0,l.w/2])assert.ok(!blocked([x-b*off,y+a*off]),'lane '+l.id)
+ }
+ for(const rail of westDelikasRail)for(const p of rail)assert.ok(!blocked(p)&&!clear.inRoad(p))
+})
+
+test('west-bank road poles remain separate from ring lamps; four bridge LED heads leave the walkway free',()=>{
+ const heads=m.transport.lamps.map(({p,source})=>[p,westLampHead(p,source)]).filter(([,h])=>h)
+ assert.equal(heads.length,4)
+ assert.equal(heads.filter(([,h])=>h==='double').length,1)
+ for(const [p] of heads)assert.ok(!blocked(p)&&!clear.inRoad(p))
+ let branches=0
+ westSquareLamp({P:{shadow:'#182536',shade:'#7b8b99'},line:()=>branches++,glow(){},t:0},0,12,22,'double')
+ assert.equal(branches,5)
+ assert.equal(westLampHead([-12,-14],'decoration'),null)
+ assert.equal(squareRoadBridgeLamps.length,4)
+ for(const {u,v,side} of squareRoadBridgeLamps){
+  assert.ok(Math.abs(v)>5.1+squareSouthBridgeWalk.w/2&&Math.abs(v)<squareRoadBridge.half&&side*Math.sign(v)>0)
+  assert.ok(u<.06||u>.94)
+  assert.ok(!clear.inRoad(squareBridgePoint(squareRoadBridge,u,v)))
+ }
+})

@@ -1,3 +1,4 @@
+import {westParking} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -277,6 +278,7 @@ export function cityData(city,sq){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
+  if(westParking.has(z.id)){const o=westParking.get(z.id);z.rings=[o.ring];z.b=bounds(o.ring);z.reviewedBays=o.bays}
   if(z.id===northSquareParking.id){z.rings=[northSquareParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=northSquareParking.bays}
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }

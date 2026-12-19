@@ -1,3 +1,8 @@
+# 1.9.14.48
+
+- Na západním břehu má osm domů od č. 158/30 do 165/44 vlastní průčelí. Trojúhelníkové parkoviště má dvě kolmé řady s průjezdem uprostřed, u severních domů zůstává jedna řada. Doplněné jsou západní ploché lampy, svítidlo u ELP a čtyři lampy na silničním mostě.
+
+- Opěrná stěna a dlažba u horních schodů končí v rovině mostní opěry. Mostní chodník a zábradlí se při otáčení vykreslují ve správné hloubce.
 # 1.9.14.47
 
 - Severní konec pobytových schodů navazuje na most souvislou opěrnou stěnou a horní dlažbou; zmizel samostatný plovoucí bok a osamocený sloupek.

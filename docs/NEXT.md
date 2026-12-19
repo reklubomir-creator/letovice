@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.47
+# Checkpoint 19.12.2026 – 1.9.14.48
 
+- Západní část náměstí: osm průčelí 158/30–165/44, dvě kolmé řady na trojúhelníkovém parkovišti, severní stání a západní osvětlení včetně čtyř lamp na silničním mostě.
 - Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.
 - Nábřeží Svitavy: skutečné stupně a úzké schodiště, klikací karta „Dotknout se vody“ a odlišený silniční most od jižní lávky. [Zdroje](../NAMESTI.md).
 - Velký státní znak nad dveřmi radnice nyní používá oficiální vyobrazení Pražského hradu, nikoli ruční zjednodušení.
@@ -7,7 +8,7 @@
 - Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).
 - Radnice 210/19: ČR vlevo z pohledu z náměstí, EU vpravo, obě vlají pouze při zapnutých animacích. Městský znak ve štítu a velký státní znak v nadsvětlíku nad dveřmi.
 - Dům 212/17: opravená výloha a nápis České spořitelny u samostatného vstupu. Služebna Policie ČR zůstává vedle ní.
-- Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Příště kontrola trojúhelníkového parkoviště na protějším břehu a navazujících průchodů.
+- Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Trojúhelníkové parkoviště na protějším břehu ověřeno v 1.9.14.48.
 - Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.
 - Na širokém, skoro čtvercovém displeji se úvodní náměstí rámuje mezi ovládacími prvky, s oběma řadami domů a řekou. Při rozložení se upraví jen úvodní pohled, ne ručně zvolený záběr ani sdílený odkaz.
 - Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování.
