@@ -1,13 +1,13 @@
-# Checkpoint 19.12.2026 – 1.9.14.78
+# Checkpoint 19.12.2026 – 1.9.14.79
 
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
-- [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, ploty, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie.
+- Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu.
+- [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově.
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; nápovědy k zapsaným číslům se skryjí.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
-
 - Zvonička přání u stromu má po upřesnění čtvercový půdorys; ostatní detaily podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
 - Západní parkoviště: souvislá ulička k Delikas s odděleným výjezdem proti Tyršově; balisety také v oblouku u parkoviště na straně pošty. Hospodu uživatel schválil.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
@@ -46,5 +46,4 @@
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 - Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
 - Čtyři označníky u ZUŠ jsou těsně za obrubníkem. Stanoviště 05 a jízdní řády beze změny.
-
 - Další krok: ruční kontrola škol v mapě. Bez dalšího zadání neměnit schválené průčelí, parkování ani dopravní režim. STOP.

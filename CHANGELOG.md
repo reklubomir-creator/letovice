@@ -1,3 +1,8 @@
+# 1.9.14.79
+
+- Průčelí radnice: plastické orámování oken, římsy, bosáž, štuk a detail vstupu. Skutečné odsazení portálu proti štítu a vánoční výzdoba zachovány.
+- Na Tyršově u Masarykovy SŠ odstraněn již neexistující plot; protější živý plot, chodník, socha a osvětlení beze změny.
+
 # 1.9.14.78
 
 - Státní policie se stříbrnou karoserií a modrožlutými reflexními polepy, městská v samostatném světlém provedení, sanitky ve stylu ZZS JmK a cisterna s barvami letovické Scanie. Majáky, trasy i chování dopravy beze změny.

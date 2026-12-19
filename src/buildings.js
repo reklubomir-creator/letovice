@@ -2,7 +2,7 @@ import {tyrsovaFacades,tyrsovaFlat} from './tyrsova-centre.js'
 import {schoolBuildingSpecs,flatSchoolRoof,trebetinskaRoof,secondaryVolumes,schoolWingRoof,spektrumRoofDetails,schoolPorch,drawReviewedSchool} from './school-buildings.js'
 import {westSquareHouses} from './west-square-layout.js'
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
-import {townHallCrest} from './town-hall-emblems.js'
+import {paintTownHallGable,townHallGableOffset} from './town-hall-ornament.js'
 import {northSquareRow} from './north-square-row-layout.js'
 import {drawNorthSquareFront,paintNorthSquareRoofObjects} from './north-square-row-front.js'
 import {townRow} from './town-row-layout.js'
@@ -1012,7 +1012,7 @@ function civicGable(a,b){
   [.125,[[-2.7,0],[-2.7,-.38],[0,-2.1],[2.7,-.38],[2.7,0]]],
   [.5,[[-2.2,0],[-2.2,-1.1],[-1.8,-2.1],[-1,-2.7],[0,-2.9],[1,-2.7],[1.8,-2.1],[2.2,-1.1],[2.2,0]]],
   [.875,[[-2.7,0],[-2.7,-.38],[0,-2.1],[2.7,-.38],[2.7,0]]]
- ]:[[.5,[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]]]
+ ]:[[townHallGableOffset,[[-4.8,0],[-4.8,-1.2],[0,-3.15],[4.8,-1.2],[4.8,0]]]]
  const zh=(b.base-329)*RELIEF*s+b.H*s*UP
  const details=[]
  for(const [offset,shape] of pediments){
@@ -1026,8 +1026,7 @@ function civicGable(a,b){
   poly(shape.map(([u,v])=>[u*s,v*s]),b.color,P.ink,.23*s)
   line(shape.slice(1,-1).map(([u,v])=>[u*s,v*s]),arts?b.trim:P.bright,(arts?.34:.43)*s)
   if(!arts){
-   townHallCrest(a,0,-2.37*s,1.04*s,.98*s)
-   c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
+   paintTownHallGable(a,b.color)
   }else if(offset===.5){
    drawArtsSchoolRelief(a,0,-1.46*s)
   }

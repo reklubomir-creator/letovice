@@ -1,4 +1,4 @@
-import {paintStateArms} from './town-hall-state-arms.js'
+import {paintTownHallFacade} from './town-hall-ornament.js'
 import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 import {drawSquareFrontGarland} from './square-front-garland.js'
@@ -145,36 +145,7 @@ export function drawTownRowFront(a,b,f,{L,h,shade}){
    }
   }
  }else if(row.style==='town'){
-  band(.54,.54,tint('#8d7e76'))
-  band(4.19,.25,white);band(4.40,.12,tint('#ba9a89'))
-  band(h/s-.065,.19,white)
-  for(const u of [.164,.29,.408,.546,.673,.799,.92]){
-   const X=u*L
-   panes(u,1.52,7.18,2.16);if(Math.abs(u-.548)>.055)panes(u,1.43,3.30,1.97)
-   box(X-1.04*s,-7.42*s,2.08*s,.14*s,white)
-   box(X-1.02*s,-4.96*s,2.04*s,.19*s,white)
-   box(X-.67*s,-4.99*s,1.34*s,.12*s,tint('#8d4f43'))
-  }
-  // Slim glazed connector shared by the modern and historic streetscape.
-  const X=.022*L,D=.084*L
-  box(X,-h+.28*s,D,h-.44*s,tint('#685950'))
-  for(let u=0;u<4;u++)for(let v=0;v<8;v++){
-   box(X+u*D/4+.058*s,-h+.39*s+v*(h-.55*s)/8,D*.25-.116*s,(h-.66*s)/8-.077*s,tint(v%2?'#46515b':'#657277'))
-  }
-  for(const t of [.131,.469,.611,.972]){box(t*L-.107*s,-h+.24*s,.214*s,h-.64*s,white);box(t*L-.21*s,-4.5*s,.42*s,.24*s,white)}
-  const door=row.doors[0],center=door*L/s,W=3.18,X0=center-W/2
-  R(X0-.17,4.20,W+.34,4.20,white)
-  R(X0,4.02,W,4.02,tint('#924a31'))
-  R(X0+.083,3.94,W-.166,1.22,tint('#4a5357'))
-  R(center-.49,3.95,.069,.76,tint('#8f432d'));R(center+.424,3.95,.069,.76,tint('#8f432d'))
-  R(X0+.07,3.23,W-.14,.052,tint('#91492e'))
-  label(door,3.13,W-.26,'MĚSTSKÝ ÚŘAD','bold','#f7eedb','#383333',.29)
-  for(const [u,width] of [[.033,.125],[.18,.306],[.514,.306],[.843,.125]]){
-   R(X0+u*W,2.63,width*W,2.02,tint('#485357'))
-   R(X0+u*W,1.02,width*W,.075,tint('#c3b9a2'))
-  }
-  R(center-.11,1.46,.047,.29,tint('#c8c0af'));R(center+.062,1.46,.047,.29,tint('#c8c0af'))
-  paintStateArms(a,center*s,-3.91*s,.50*s,.59*s)
+  paintTownHallFacade(a,L,h,shade)
  }else{
   band(.38,.38,tint('#806f5b'))
   band(h/s-.08,.14,tint('#ae8059'))

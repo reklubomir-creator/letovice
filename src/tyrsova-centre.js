@@ -18,9 +18,6 @@ export const tyrsovaHedges=[
  {side:1,a:79,b:100,offset:7.34},{side:1,a:115,b:124,offset:7.38},
  {side:1,a:130,b:140,offset:7.36},{side:1,a:146,b:155,offset:7.36}
 ]
-export const tyrsovaFences=[
- {side:-1,a:116,b:146,offset:7.38},{side:-1,a:154,b:165,offset:7.42}
-]
 // Short west-side paved apron between the library and school. Do not pave the
 // school lawn or mark a continuous parallel row on the opposite curb.
 const bayCoord=(y,off)=>tyrsovaAxis(y,off)

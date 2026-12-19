@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails,furnitureClearance} from '../src/topology.js'
 import {pointIn} from '../src/geo.js'
 import {parkedVehicles} from '../src/vehicle-life.js'
-import {tyrsovaAxis,tyrsovaParking,tyrsovaWalks,tyrsovaHedges,tyrsovaFences} from '../src/tyrsova-centre.js'
+import {tyrsovaAxis,tyrsovaParking,tyrsovaWalks,tyrsovaHedges} from '../src/tyrsova-centre.js'
 import {tyrsovaBellLamp} from '../src/tyrsova-centre-paint.js'
 import {drawMasarykStatue,masarykStatue} from '../src/masaryk-statue.js'
 import {drawIceWindowSign} from '../src/ice-window.js'
@@ -23,7 +23,7 @@ test('reviewed north Tyršova has freestanding bells on both sides, clear of the
   assert.ok(clearance.lamp(l.p))
   assert.ok((x-tyrsovaAxis(y)[0])*l.side>5.5)
   assert.ok(!pointIn(l.p,tyrsovaParking.ring))
-  for(const z of [...tyrsovaHedges,...tyrsovaFences])if(z.side===l.side&&y>=z.a&&y<=z.b)
+  for(const z of tyrsovaHedges)if(z.side===l.side&&y>=z.a&&y<=z.b)
    assert.ok(Math.abs(tyrsovaAxis(y,z.offset*z.side)[0]-x)>.40)
  }
  const bikes=city.lines.filter(l=>tyrsovaWalks.some(w=>w.id===l.id))

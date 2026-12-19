@@ -97,3 +97,20 @@ test('both complete Czech flags point outward from the town hall into the square
  drawTownHallPoles({...scene,zbuf},{...b,H,base:329,faces:[]})()
  assert.equal(rods.length,2);assert.equal(buffer.length,2)
 })
+
+test('town hall portal and roof gable preserve distinct verified facade anchors',async()=>{
+ const {townHallDoorOffset,townHallGableOffset}=await import('../src/town-hall-ornament.js')
+ const model=townRow.get(113989407)
+ assert.equal(townHallGableOffset,.5)
+ assert.equal(townHallDoorOffset,.548)
+ assert.equal(model.doors[0],townHallDoorOffset)
+ assert.notEqual(townHallGableOffset,townHallDoorOffset)
+ const labels=[],boxes=[]
+ for(const s of [.8,2,6]){
+  const L=31.6*s,h=9.3*.89*s
+  const scene={s,P:{shadow:'#111e32'},box:(x,y,w,d)=>boxes.push({x,y,w,d,L,h}),poly(){},line(){},ellipse(){},spark(){},glow(){},c:{fillText:(name,x)=>labels.push({name,x,L})}}
+  assert.ok(drawTownRowFront(scene,{id:113989407},{j:model.front},{L,h,shade:.1}))
+ }
+ assert.ok(labels.filter(p=>p.name==='MĚSTSKÝ ÚŘAD').every(p=>Math.abs(p.x/p.L-.548)<1e-8))
+ assert.ok(boxes.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.y>=-p.h-1e-7))
+})

@@ -1,4 +1,4 @@
-import {tyrsovaAxis,tyrsovaPaving,tyrsovaHedges,tyrsovaFences} from './tyrsova-centre.js'
+import {tyrsovaAxis,tyrsovaPaving,tyrsovaHedges} from './tyrsova-centre.js'
 import {mix} from './palette.js'
 const profile=[[-.69,.06],[-.65,.18],[-.45,.38],[-.34,.66],[-.30,.94],[-.23,1.12],[-.12,1.24],[0,1.29],[.12,1.24],[.23,1.12],[.30,.94],[.34,.66],[.45,.38],[.65,.18],[.69,.06],[.47,-.07],[.17,-.16],[.09,-.29],[0,-.33],[-.09,-.29],[-.17,-.16],[-.47,-.07],[-.69,.06]]
 const rim=[[-.43,.17],[-.26,.04],[0,.01],[.26,.04],[.43,.17]]
@@ -30,32 +30,23 @@ function edging(a,r){
  const {s,point,visible,cam,P,t}=a,{a:start,b:end,side,offset}=r
  const mid=tyrsovaAxis((start+end)/2,offset*side)
  if(!visible(...point(...mid),s*((end-start)/2+4)))return
- const hedge=side===1,n=Math.max(1,Math.round((end-start)/3.2))
+ const n=Math.max(1,Math.round((end-start)/3.2))
  for(let i=0;i<n;i++){
   const y=start+(end-start)*i/n,yn=start+(end-start)*(i+1)/n
   const p=(Y,z,shift=0)=>point(...tyrsovaAxis(Y,offset*side+shift),z)
   const center=tyrsovaAxis((y+yn)/2,offset*side),sort=point(...center)[1]
-  const stone=mix('#928b7a',P.shadow,t*.26),metal=mix('#53565a',P.ink,.28)
+  const stone=mix('#928b7a',P.shadow,t*.26)
   a.add(sort,()=>{
    a.line([p(y,.28),p(yn,.28)],stone,Math.max(1,.38*s))
    a.line([p(y,.49),p(yn,.49)],mix(stone,P.snow,.40),Math.max(.5,.10*s))
-   if(hedge){
-    a.poly([p(y,.45),p(yn,.45),p(yn,1.48),p(y,1.48)],mix(i%3?'#5e5d43':'#67664a',P.shadow,t*.29))
-    a.poly([p(y,1.48),p(yn,1.48),p(yn,1.53,.39),p(y,1.53,.39)],mix('#89856a',P.snow,.32))
-   }else if(s>1){
-    a.line([p(y,.57),p(yn,.57)],metal,.09*s)
-    a.line([p(y,1.31),p(yn,1.31)],metal,.10*s)
-    for(let j=1;j<=7;j++){
-     const Y=y+(yn-y)*j/8
-     a.line([p(Y,.49),p(Y,1.43)],metal,Math.max(.42,.052*s))
-    }
-   }
-   a.line([p(y,.05),p(y,hedge?1.52:1.55)],mix(stone,P.edge,.24),Math.max(1,.37*s))
-   if(i===n-1)a.line([p(yn,.05),p(yn,hedge?1.52:1.55)],stone,Math.max(1,.36*s))
+   a.poly([p(y,.45),p(yn,.45),p(yn,1.48),p(y,1.48)],mix(i%3?'#5e5d43':'#67664a',P.shadow,t*.29))
+   a.poly([p(y,1.48),p(yn,1.48),p(yn,1.53,.39),p(y,1.53,.39)],mix('#89856a',P.snow,.32))
+   a.line([p(y,.05),p(y,1.52)],mix(stone,P.edge,.24),Math.max(1,.37*s))
+   if(i===n-1)a.line([p(yn,.05),p(yn,1.52)],stone,Math.max(1,.36*s))
   })
-  // Occlude walkers behind the solid base/hedge, not through the school railings.
+  // The opposite-side hedge remains a solid depth occluder.
   if(a.zbuf){
-   const h=hedge?1.48:.47,loc=[[y,0],[yn,0],[yn,h],[y,h]]
+   const loc=[[y,0],[yn,0],[yn,1.48],[y,1.48]]
    const face=loc.map(([Y,z])=>{const [X,V]=p(Y,z),dep=a.depthY(...tyrsovaAxis(Y,side*offset));return [X,V,dep-V]})
    ;(a.staticDepthFaces??=[]).push(face)
   }
@@ -76,5 +67,5 @@ export function drawTyrsovaCentre(a){
   const p=(y,o)=>point(...tyrsovaAxis(y,side*o))
   poly([p(-1.16,3.53),p(.37,3.53),p(.37,5.44),p(-1.16,5.44)],mix('#ad654f',P.pave,.42))
  }
- for(const r of [...tyrsovaHedges,...tyrsovaFences])edging(a,r)
+ for(const r of tyrsovaHedges)edging(a,r)
 }
