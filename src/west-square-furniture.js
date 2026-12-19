@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating,westBalisets,pivniceBankRail} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -137,5 +137,40 @@ export function paintDelikasSeating(a){
     for(let i=0;i<4;i++)poly([at(...ring[i],2.08),at(...ring[(i+1)%4],2.08),tip],mix('#e8e2d2',P.snow,.19+i*.18))
    }
   })
+ }
+}
+
+export function paintWestBalisets(a){
+ const {s,point,visible,add,ellipse,line,P}=a
+ if(s<.58||!visible(...point(-103,-39),23*s))return
+ const green=mix('#397a50',P.shadow,.16),reflective=mix('#f4f4e3',P.snow,.23)
+ const w=Math.max(.85,.18*s)
+ for(const [x,y] of westBalisets){
+  const at=z=>point(x,y,z),p=at(0)
+  add(p[1],()=>{
+   ellipse(...p,.16*s,.10*s,mix(green,P.edge,.25))
+   line([p,at(.72)],green,w)
+   for(const z of [.43,.61])line([at(z),at(z+.075)],reflective,w)
+   ellipse(...at(.72),w*.45,w*.35,green)
+  })
+ }
+}
+
+export function paintPivniceBankRail(a){
+ const {s,point,visible,add,line,P}=a
+ if(s<.6||!visible(...point(-72,-85),15*s))return
+ const steel=mix('#879092',P.snow,.23)
+ for(let i=1;i<pivniceBankRail.length;i++){
+  const [x,y]=pivniceBankRail[i-1],[X,Y]=pivniceBankRail[i]
+  const n=Math.ceil(Math.hypot(X-x,Y-y)/1.33)
+  const at=(u,z)=>point(x+(X-x)*u,y+(Y-y)*u,z)
+  for(let j=0;j<n;j++){
+   const u=j/n,v=(j+1)/n
+   add(at((u+v)/2,0)[1],()=>{
+    for(const z of [.47,.95])line([at(u,z),at(v,z)],steel,.067*s)
+    line([at(u,0),at(u,.95)],steel,.078*s)
+    if(i===pivniceBankRail.length-1&&j===n-1)line([at(v,0),at(v,.95)],steel,.078*s)
+   })
+  }
  }
 }

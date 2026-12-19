@@ -136,8 +136,6 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
    sign(.176,1.06,3.23,'WC','#325c4e','#f2f2e7')
   }else{
    door(.55,1.19,2.61,'#5b5147','#454e50')
-   sign(.55,Math.min(1.95,.90*W),4.48,'PIVNICE','#28272a','#ded9d0')
-   sign(.55,Math.min(1.95,.90*W),3.93,'U ŘEKY','#28272a','#ded9d0')
   }
  }else if(cfg.style==='viaduct-flowers'){
   band(.58,.58,'#b4a694');band(H-.01,.20,'#9b6152')

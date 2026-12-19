@@ -1,4 +1,4 @@
-import {westParking,karlovParking,pivniceId,pivniceNotch} from './west-square-layout.js'
+import {westParking,karlovParking,pivniceId,pivniceNotch,delikasExitTurn,delikasExitJunction} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -342,6 +342,7 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
+  if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn,delikasExitJunction]
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
   const detail=city.details?.[id]

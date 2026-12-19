@@ -45,7 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.55 | Zlatá letovická neděle a štědrodenní polévka jako dvě datované scény | připraveno | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.55 | Zlatá letovická neděle a štědrodenní polévka jako dvě datované scény | [943168e](https://github.com/reklubomir-creator/letovice/commit/943168e2b0475f890b26e66c57dcff3872170090) | 400/400; [#529](https://github.com/reklubomir-creator/letovice/actions/runs/50496482587) úspěšné; doména ověřena | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.54 | U Bednářů se schodky, zahrádka Delikas, zalomený vstup pivnice a parkování čelem na severovýchod u okénka | 83a1db9 | 398 testů, zahrádka, parkování a zalomení v Chromium, 8 živých souborů a nasazení #528 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.53 | anonymní postava úklidu, denní pěší úseky a zametání, lavička mimo mostovku | 02f0802 | 397 testů, den/noc a lavička v Chromium, 3 živé soubory a nasazení #527 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.52 | výlohy severní řady, WC, pivnice, K+K, květinářství 704/39, lavička a značka jednosměrky na východ | 031450a | 396 testů, průčelí, WC a viadukt v Chromium, 9 živých souborů a nasazení #526 ověřeny | ruční přejímka čeká
@@ -134,3 +134,5 @@
 - 19.12.2026 | cílová 1.9.13; bez vydání | místní nastavení mapy otevírá formulář; standardní Pages bez vstupu | větev `advent-mobile-form` | místní kontrola, bez nasazení a ostrého zápisu | přejímka čeká
 
 - 19.12.2026 | 1.9.13 | správa v autentizovaném Workeru, D1, oddělené ukládání a publikování, veřejné fotografie jen ze zveřejněné verze; statický import zachován | ruční přejímka čeká.
+
+- 19.12.2026 | 1.9.14.56 | U Delikas výjezd proti Tyršově a zelenobílé balisety mimo výjezd a zebru; reliéf ZUŠ; vykonzolované čelo pivnice a zábradlí podle uživatelovy fotky | připraveno | ověření po nasazení | ruční přejímka čeká

@@ -1,6 +1,6 @@
 import {drawDecemberScene} from './square-december-events.js'
 import {westLampHead} from './west-square-layout.js'
-import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating} from './west-square-furniture.js'
+import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
@@ -475,6 +475,8 @@ export function ground(a,data,trees){
   if(bridge)drawSquareBridges(a,dry,true)
  }
  paintWestBayMarkings(a)
+ paintWestBalisets(a)
+ paintPivniceBankRail(a)
  westDelikasTerrace(a)
  paintKarlovPlanters(a)
  paintViaductFurniture(a)

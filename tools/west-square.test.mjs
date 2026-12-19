@@ -137,3 +137,32 @@ test('Bednar treads and both terrace groups leave a public approach; pub door fa
  assert.ok(e&&e.normal[1]>.95,'door turns south and faces the riverside approach')
  assert.ok(!pointIn(e.p,b.rings[0])&&clear.safe(e.p,.30))
 })
+
+test('Delikas one-way aisle empties into the Tyršova junction and balisets clear the zebra, traffic and parking',async()=>{
+ const {westBalisets,delikasExitJunction,delikasExitTurn}=await import('../src/west-square-layout.js')
+ const exit=m.lines.find(l=>l.id===1168439646),turn=m.lines.find(l=>l.id===784328454),road=m.lines.find(l=>l.id===359950132)
+ assert.equal(exit.detail[4],1)
+ assert.deepEqual(exit.pts.slice(-2),[delikasExitTurn,delikasExitJunction])
+ assert.deepEqual(exit.pts.at(-1),turn.pts.at(-1))
+ assert.deepEqual(exit.pts.at(-1),road.pts[0])
+ const crossing=m.transport.zebras.find(z=>Math.abs(z.x+111.15)<.03&&Math.abs(z.y+35.39)<.03)
+ assert.ok(crossing)
+ assert.ok(westBalisets.length>=18)
+ const cars=parkedVehicles(m).filter(v=>v.lot===westShopsParking.id)
+ for(const p of westBalisets){
+  assert.ok(!clear.inRoad(p)&&!blocked(p)&&!pointIn(p,westShopsParking.ring),String(p))
+  assert.ok(!clear.safe(p,.2),'bollard is an actual pedestrian obstacle')
+  assert.ok(Math.abs((p[0]-crossing.x)*Math.cos(crossing.angle)+(p[1]-crossing.y)*Math.sin(crossing.angle))>1.55)
+ }
+ for(const v of cars)for(const p of parkingFootprint(v.x,v.y,v.angle))
+  assert.ok(!clear.inRoad(p),'the routable exit does not intersect parked cars')
+})
+
+test('upper pub bay leaves the riverside access open at ground level',async()=>{
+ const {pivniceUpperBay,pivniceBankRail}=await import('../src/west-square-layout.js')
+ const b=m.buildings.find(o=>o.id===113989092)
+ const e=buildingEntrances([b],[-86,-103,-67,-74],.42).find(v=>v.id.includes(':2:'))
+ assert.ok(pointIn(e.p,pivniceUpperBay)&&clear.safe(e.p,.30))
+ for(const p of pivniceBankRail)assert.ok(!pointIn(p,b.rings[0])&&!clear.inRoad(p))
+ for(const p of [[-73.65,-79.2],[-73.65,-86],[-73.65,-92.1],[-74.5,-93.45],e.p])assert.ok(clear.safe(p,.25),String(p))
+})

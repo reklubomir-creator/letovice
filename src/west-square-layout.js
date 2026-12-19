@@ -77,3 +77,21 @@ export const delikasSeating=[
  {p:[-141.70,-53.10],umbrella:true},
  {p:[-141.40,-51.67]}
 ]
+
+// 2026 panorama and ČÚZK: both rows separate the frontage aisle from
+// the through lane. Leave the mouth opposite Tyršova and the zebra open.
+export const delikasExitJunction=[-120.9,-37.2]
+export const delikasExitTurn=[-125.8,-44.85]
+export const westBalisetRows=[
+ [[-118.2,-41.15],[-113.5,-40.27]],
+ [[-108.65,-39.38],[-90.55,-35.83]],
+]
+export const westBalisets=westBalisetRows.flatMap(([[x,y],[X,Y]])=>{
+ const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/1.14))
+ return Array.from({length:n+1},(_,i)=>[x+(X-x)*i/n,y+(Y-y)*i/n])
+})
+
+// Narrow riverside passage. The upper bay bridges the inset at the end;
+// keep its ground-floor door and the pedestrian approach unobstructed.
+export const pivniceBankRail=[[-72.76,-75.1],[-72.06,-87.5],[-71.58,-93.8]]
+export const pivniceUpperBay=[[-76.15,-95.9],[-73.80,-95.9],[-73.97,-92.45],[-76.30,-92.45]]

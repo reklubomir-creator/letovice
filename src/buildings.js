@@ -1,4 +1,5 @@
-import {westSquareHouses} from './west-square-layout.js'
+import {westSquareHouses,pivniceId} from './west-square-layout.js'
+import {drawPivniceBay} from "./pivnice-bay.js"
 import {drawWestSquareFront,westSquareGable} from './west-square-front.js'
 import {townHallCrest} from './town-hall-emblems.js'
 import {northSquareRow} from './north-square-row-layout.js'
@@ -980,6 +981,19 @@ export function civicGableFrame(b,s,offset=.5){
  const [x,y]=xy(f.A,f.B,offset)
  return {x,y:y-b.H*s*UP,dx,dy}
 }
+// Dark scalloped surround, pale pinched cartouche and dark winged device,
+// as seen on the restored facade from Masarykovo náměstí (August 2026).
+function drawArtsSchoolRelief({s,P,poly},x,y){
+ const at=(u,v)=>[x+u*s,y+v*s]
+ const ring=Array.from({length:32},(_,i)=>{
+  const t=i*Math.PI/16,r=.46+(i%4===0?.045:i%2===0?-.029:.008)
+  return at(r*Math.cos(t),r*Math.sin(t))
+ })
+ const dark=mix('#232a26',P.shade,.15)
+ poly(ring,dark)
+ poly([[-.21,-.19],[-.13,-.25],[0,-.224],[.13,-.25],[.21,-.19],[.16,-.02],[.20,.17],[.12,.24],[0,.217],[-.12,.24],[-.20,.17],[-.16,-.02]].map(p=>at(...p)),mix('#e3d9bf',P.bright,.34))
+ poly([[-.136,-.144],[-.075,-.12],[-.034,-.061],[-.022,-.097],[.018,-.146],[.063,-.133],[.02,-.067],[.051,-.047],[.114,-.143],[.146,-.147],[.113,-.035],[.041,.033],[.04,.082],[.103,.14],[.071,.167],[0,.127],[-.069,.168],[-.102,.14],[-.039,.078],[-.04,.033],[-.109,-.035]].map(p=>at(...p)),dark)
+}
 function civicGable(a,b){
  const {s,c,poly,line,box,P,zbuf}=a
  if(s<=.78)return null
@@ -1005,8 +1019,7 @@ function civicGable(a,b){
    townHallCrest(a,0,-2.37*s,1.04*s,.98*s)
    c.fillStyle=P.ink;c.font='bold '+(.95*s)+'px serif';c.textAlign='center';c.fillText('RADNICE',0,-.2*s,6*s)
   }else if(offset===.5){
-   a.ellipse(0,-1.35*s,.48*s,.55*s,P.ink)
-   box(-.12*s,-1.60*s,.24*s,.45*s,P.bright)
+   drawArtsSchoolRelief(a,0,-1.46*s)
   }
   c.restore()
  })}
@@ -1368,6 +1381,7 @@ export function buildings(a,city){
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallPoles(a,b):null
   const westGable=kind==='west-square-row'?westSquareGable(a,b):null
+  const pivniceBay=id===pivniceId?drawPivniceBay(a,b):null
   const northRoof=kind==='north-square-row'?paintNorthSquareRoofObjects(a,b):null
   add(sort,()=>{
    // Restore the snowy walkway in the opening after the footprint shadow.
@@ -1378,6 +1392,7 @@ export function buildings(a,city){
    drawRoof(a,b)
    northRoof?.()
    westGable?.()
+   pivniceBay?.()
    crossDetails?.()
    wineDetails?.()
    if(kind==='square-150')drawSquare150Chimney(a,b)

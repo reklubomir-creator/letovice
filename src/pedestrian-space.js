@@ -1,4 +1,4 @@
-import {viaductBenchPoint,viaductOneWay,delikasSeating} from './west-square-layout.js'
+import {viaductBenchPoint,viaductOneWay,delikasSeating,westBalisets,pivniceBankRail} from './west-square-layout.js'
 import {squareBankRailFootprint} from './square-bridge-layout.js'
 import {squareRenewalBins} from './square-renewal.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
@@ -53,6 +53,11 @@ export function pedestrianClearance(data){
  polygon([[viaductBenchPoint(-1.24,-.35),viaductBenchPoint(1.24,-.35),viaductBenchPoint(1.24,.37),viaductBenchPoint(-1.24,.37)]])
  circle(viaductOneWay,.085,2.43,.30,'sign')
  for(const {p} of delikasSeating)circle(p,.43,.75,.45,"terrace-table")
+ for(const p of westBalisets)circle(p,.12,.72,.10,"baliset")
+ for(let i=1;i<pivniceBankRail.length;i++){
+  const [A,B]=pivniceBankRail.slice(i-1,i+1),n=Math.ceil(distance(A,B)/.25)
+  for(let j=0;j<=n;j++)circle([A[0]+(B[0]-A[0])*j/n,A[1]+(B[1]-A[1])*j/n],.08,.95,.1,"railing")
+ }
  const school=(data.buildings||[]).find(b=>b.id===55935891)
  const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)
