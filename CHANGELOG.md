@@ -1,3 +1,7 @@
+# 1.9.14.70
+
+- Nápovědy k číslům zapsaným v hrací kartě se skryjí. Po vymazání nebo změně zapsaného čísla se příslušná nápověda zase ukáže.
+
 # 1.9.14.69
 
 - V hrací kartě lze po klepnutí na Nápovědy zobrazit zveřejněnou nápovědu č. 1–19. Mapka a její místní ukládání zůstávají beze změny.

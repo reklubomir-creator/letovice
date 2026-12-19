@@ -45,3 +45,22 @@ test('verified clues use publication numbers and preserve separate verses',async
  assert.match(cardClues[19],/Na straně opačné/)
  assert.equal(clueSource,'https://www.facebook.com/letovicky.adventni.kalendar')
 })
+
+test('recorded numbers hide only their own clues, including after reload and deletion',async()=>{
+ const {unreadCardClues}=await import('../src/advent-play-card.js')
+ const memory=new Map()
+ const io=()=>({getItem:key=>memory.get(key),setItem:(key,value)=>memory.set(key,value),removeItem:key=>memory.delete(key)})
+ const card=cardStore(io)
+ const id=cardSpots.find(p=>!p.fixed).id
+ const pending=store=>unreadCardClues(store.state).map(([number])=>Number(number))
+ assert.equal(pending(card).length,19)
+ card.update(id,8)
+ assert.equal(pending(card).length,18)
+ assert.ok(!pending(card).includes(8))
+ assert.ok(!pending(cardStore(io)).includes(8))
+ card.update(id,19)
+ assert.ok(pending(card).includes(8))
+ assert.ok(!pending(card).includes(19))
+ card.update(id,null)
+ assert.equal(pending(card).length,19)
+})

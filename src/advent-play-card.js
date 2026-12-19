@@ -15,6 +15,11 @@ const rectangles=[
 export const cardSpots=rectangles.map(([x0,y0,x1,y1,fixed],i)=>({id:String(i+1),x0,y0,x1,y1,fixed}))
 const writable=cardSpots.filter(p=>!p.fixed).map(p=>p.id),editable=new Set(writable)
 export const cardNumbers=Array.from({length:23},(_,i)=>i+1)
+export function unreadCardClues(data){
+ const used=new Set(Object.values(cleanCard(data)))
+ return Object.entries(cardClues).filter(([number])=>!used.has(Number(number)))
+}
+
 export function cleanCard(data){
  const slots={},seen=new Set()
  if(data&&typeof data==='object'&&!Array.isArray(data))for(const id of writable){
@@ -128,14 +133,15 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  function showHints(){
   begin('Nápovědy k okénkům',hintButton)
-  el('p',modal,'Vyber číslo. Nápověda políčko v mapě nevyplní.')
+  const pending=unreadCardClues(state.state)
+  el('p',modal,pending.length?'Klepni na číslo. Nápovědy k zapsaným číslům jsou skryté.':'Ke všem číslům s dostupnou nápovědou už máš vyplněné políčko.')
   const grid=el('div',modal,'','play-card-choices')
   const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
   const selectedTitle=el('strong',result)
   const verse=el('p',result,'','play-card-verse')
   result.hidden=true
   let selected
-  for(const [number,clue] of Object.entries(cardClues)){
+  for(const [number,clue] of pending){
    const b=button(grid,number,()=>{
     selected?.setAttribute('aria-pressed','false')
     selected=b;b.setAttribute('aria-pressed','true')
