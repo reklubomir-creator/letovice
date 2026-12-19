@@ -1,3 +1,4 @@
+import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
 import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
@@ -70,13 +71,18 @@ export function person(M,world,x,y,seed,time,freeze=false,heading=[1,0],profile=
  }
  line(0,4.15,0,7.3,col,2.65)
  oval(0,7.05,1.55,1.04,col)
+ if(profile.winterCoat){
+  path(c,[[x-1.11*s,y-6.75*s],[x+1.11*s,y-6.75*s],[x+1.36*s,y-2.95*s],[x-1.36*s,y-2.95*s]],col)
+  line(0,6.20,0,3.33,ink,.19)
+  for(const z of [4.25,4.87,5.49])oval(.26,z,.11,.11,'#5e646d')
+ }
  line(-.83,6.6,-1.55-step*.32,4.65,col,.92)
  line(.83,6.6,1.55+step*.32,4.65,col,.92)
  if(profile.bag&&!stroller&&!cane){b(-1.6-side*.45,6.9,1.4,2.5,'#746452')}
  oval(0,8.85,1.03,1.11,skin)
  if(profile.hat!==0){oval(0,9.42,1.15,.66,col);line(-1,9.15,1,9.15,ink,.27);if(profile.hat===3)oval(0,10.05,.32,.32,'#dcd5c6')}
  else oval(-side*.18,9.32,1.05,.45,profile.hair||'#655046')
- line(-1.05,7.8,1.05,7.8,profile.hat%2?'#ded3bf':'#8c4c48',.42)
+ line(-1.05,7.8,1.05,7.8,profile.scarf||(profile.hat%2?'#ded3bf':'#8c4c48'),.42)
  if(profile.civic){
   if(profile.longHair){oval(-.96,8.75,.28,.97,profile.hair);oval(.96,8.75,.28,.97,profile.hair)}
   if(profile.shirt){path(c,[[x-.64*s,y-7.65*s],[x+.64*s,y-7.65*s],[x,y-4.9*s]],profile.shirt)}
@@ -552,6 +558,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
+ let familyRoutes=null,familyClock=.01,family=[]
  const policeFleet=policeFleetLayout(data,parked,clearance),beetle=beetleLayout(data,parked,policeFleet.reserved)
  const refuseFleet=refuseFleetLayout(data)
  let walkBounds=[0,0,0,0]
@@ -721,7 +728,7 @@ export function animate(M){
      else civicCooldown=2
     }
    }
-   const nearby=[...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished).map(a=>({p:a.p,r:a.r}))]
+   const nearby=[...family,...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished).map(a=>({p:a.p,r:a.r}))]
    const nextClock=civicClock+(config.motion?Math.min(.1,Math.max(0,dt)):0),next=civicFrame(civicHome,civicRoute,nextClock)
    const clear=next.every(o=>roomFor(o.p,o.r,nearby))
    if(clear&&!civicTalk){civicClock=nextClock;civic=next}
@@ -759,6 +766,27 @@ export function animate(M){
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
+  if(s>=1.38&&familyDaylight(activity.hour)&&intersects(walkBounds,[-56,-19,42,18])){
+   // Compute the checked paths once, only when this public area is in view.
+   familyRoutes??=squareFamilyRoutes(data.square,clearance)
+   const nextTime=familyClock+(config.motion?dt:0)
+   const next=familyFrame(familyRoutes,config.motion?nextTime:6)
+   const free=[...parkedDraws.map(o=>({p:o.p,r:o.r||1.15})),...previous]
+   if(next.every(o=>roomFor(o.p,o.r,free))){
+    familyClock=nextTime;family=next
+   }
+   for(const [i,o] of family.entries()){
+    if(!inside(o.p,walkBounds)||o.opacity<=0)continue
+    const [u,v]=M.screen(...o.p),[x,y]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
+    const L=Math.hypot(x-u,y-v)||1
+    parkedDraws.push({...o,draw:()=>{
+     c.save();c.globalAlpha*=o.opacity
+     person(M,o.p,u,v,1730+i,time,!o.walking||!config.motion,[(x-u)/L,(y-v)/L],o.profile)
+     c.restore()
+    }})
+   }
+  }else family=[]
+  M.animationStats={...M.animationStats,squareFamily:family.filter(o=>inside(o.p,walkBounds)).length}
   if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null,movingPolice)
   else {
    const draws=parkedDraws.slice()

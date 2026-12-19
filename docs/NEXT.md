@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.30
+# Checkpoint 19.12.2026 – 1.9.14.31
 
+- Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.
 - Po načtení se pěší grafy dopočítávají v krátkých dávkách; dopravní trasy se nemapují předčasně. [Měření](STARTUP-MOTION.md).
 - Dva protější domy u přechodu 1097/3 a 1098/3a: oblý štít, vikýře, průčelí a podélná zálivová stání bez zásahu do chodníku.

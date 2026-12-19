@@ -41,3 +41,5 @@ Index vychází z dříve čtených souborů a importů traffic.js, není úpln�
 
 
 Advent 1.9.13: `src/advent-online.js` slučuje výhradně zveřejněná okénka se statickými. `advent-admin/worker.mjs` hlídá přihlášení a `advent-admin/admin-store.mjs` odděluje návrhy a zveřejněné verze v D1.
+
+Ilustrační procházka rodiny na náměstí: `src/square-family.js` kontroluje veřejnou plochu a všechny úseky vůči překážkám a silnicím; `src/life.js` řeší rozestupy, denní rytmus a vizuální hloubku. Bez identifikace reálné rodiny nebo vazby na konkrétní adresu.

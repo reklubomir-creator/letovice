@@ -1,3 +1,7 @@
+# 1.9.14.31
+
+- Ilustrační zimní procházka anonymní rodiny po veřejném náměstí; dva dospělí v černém a šedém kabátu a dvě dětské postavy. Bez skutečných rodinných nebo lokalizačních údajů.
+
 # 1.9.14.30
 
 - Dům 216/7: ornamentální omítka, oblé balkony, obloukové vchody a výlohy, řetězy pouze na průčelí. Před domem volno; orientační příčná stání ve dvoře.
