@@ -123,6 +123,6 @@ test('new square cards use distinct riverside entries and leave the one-way lane
  assert.ok(!clear.safe(viaductBench.p,.3),'bench collision registered')
  for(const u of [-1.25,1.25])for(const v of [-.35,.35]){
   const p=viaductBenchPoint(u,v)
-  assert.ok(!clear.inRoad(p)&&p[0]>-211.8,"bench beyond the railway deck")
+  assert.ok(!clear.inRoad(p)&&p[0]>-210.0,"bench beyond the railway deck")
  }
 })

@@ -1,3 +1,4 @@
+import {sweeperRoutes,sweeperDaylight,sweeperFrame,sweeperProfile} from './street-sweeper.js'
 import {animatedTownHallFlags} from './town-hall-cloth.js'
 import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
 import {runSlices} from './work-slices.js'
@@ -118,6 +119,33 @@ export function person(M,world,x,y,seed,time,freeze=false,heading=[1,0],profile=
   oval(0,9.65,1.25,.48,'#18273c')
   b(-1.25,9.45,2.5,.23,'#18273c')
   b(-.23,9.65,.46,.3,'#e5e9ec')
+ }
+ if(profile.streetSweeper){
+  // Visible silver bands and a small backpack on the far shoulder.
+  b(-1.22,7.63,2.44,3.10,'#ee782b')
+  b(-1.22,6.51,2.44,.30,'#f4ebcd')
+  b(-1.22,5.47,2.44,.30,'#f4ebcd')
+  if(dy<-.18){
+   b(-.76,7.14,1.53,2.28,'#393c44')
+   b(-.63,6.45,1.28,.32,'#69615e')
+   line(-.50,6.72,.50,6.72,'#b1936b',.09)
+  }else if(Math.abs(dx)>.48){
+   oval(-side*1.17,6.27,.63,1.10,'#3b414b')
+   line(-side*.91,7.11,-side*.57,6.05,'#777777',.19)
+  }else{
+   line(-.75,7.62,-.52,5.77,'#73706d',.19)
+   line(.75,7.62,.52,5.77,'#73706d',.19)
+  }
+  const motion=profile.sweeping?Math.sin(time*5.1)*.84:0
+  const broomX=side*(2.62+motion),broomY=profile.sweeping?.19:1.04+Math.abs(step)*.24
+  line(side*1.76,5.30,broomX,broomY,'#9b7955',.25)
+  line(broomX-.49,broomY-.04,broomX+.57,broomY-.10,'#5d4d47',.39)
+  for(const k of [-.35,-.10,.17,.39])line(broomX+k,broomY+.04,broomX+k+.11,broomY-.23,'#bc9668',.15)
+  line(side*.95,6.66,side*1.83,5.18,col,.82);oval(side*1.83,5.14,.28,.26,skin)
+  const panX=-side*2.08,panY=profile.sweeping?.26:1.91
+  line(-side*1.42,4.78,panX,panY+.37,'#647177',.24)
+  path(c,[[x+(panX-.56)*s,y-panY*s],[x+(panX+.43)*s,y-panY*s],[x+(panX+.50)*s,y-(panY+.39)*s],[x+(panX-.36)*s,y-(panY+.49)*s]],'#56626b','#252f36',Math.max(.5,s*.078))
+  oval(-side*1.41,4.72,.24,.25,skin)
  }
  if(stroller){
   // The pram follows the path heading, including when the walker turns back.
@@ -570,6 +598,7 @@ export function animate(M){
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
  let familyRoutes=null,familyClock=.01,family=[]
+ let sweeperPaths=null,sweeperClock=9,sweeper=null
  const policeFleet=policeFleetLayout(data,parked,clearance),beetle=beetleLayout(data,parked,policeFleet.reserved)
  const refuseFleet=refuseFleetLayout(data)
  let walkBounds=[0,0,0,0]
@@ -777,6 +806,23 @@ export function animate(M){
   }
   parkedDraws.push(...winter(time,activity))
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
+  if(s>=1.38&&sweeperDaylight(activity.hour)){
+   sweeperPaths??=sweeperRoutes(clearance)
+   const nextTime=config.motion?sweeperClock+dt:9
+   const next=sweeperFrame(sweeperPaths,nextTime)
+   const room=[...previous,...parkedDraws].map(o=>({p:o.p,r:o.r||1.15}))
+   if(!next||roomFor(next.p,next.r,room)){sweeperClock=nextTime;sweeper=next}
+   if(sweeper?.opacity&&inside(sweeper.p,walkBounds)&&roomFor(sweeper.p,sweeper.r,room)){
+    const o=sweeper,[u,v]=M.screen(...o.p),[x,y]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
+    const L=Math.hypot(x-u,y-v)||1
+    parkedDraws.push({...o,draw:()=>{
+     c.save();c.globalAlpha*=o.opacity
+     person(M,o.p,u,v,1782,time,!config.motion||!o.walking,[(x-u)/L,(y-v)/L],{...sweeperProfile,sweeping:config.motion&&o.sweeping})
+     c.restore()
+    }})
+   }
+  }else sweeper=null
+  M.animationStats={...M.animationStats,streetSweeper:!!sweeper&&inside(sweeper.p,walkBounds)}
   if(s>=1.38&&familyDaylight(activity.hour)&&intersects(walkBounds,[-56,-19,42,18])){
    // Compute the checked paths once, only when this public area is in view.
    familyRoutes??=squareFamilyRoutes(data.square,clearance)

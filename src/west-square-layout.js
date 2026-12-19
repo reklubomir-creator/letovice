@@ -57,6 +57,6 @@ export const westSquareHouses=new Map([
 export const westDelikasRail=[[[-149.69,-50.77],[-145.32,-50.47]],[[-143.25,-50.31],[-138.43,-50.0]]]
 
 // At the sheltered abutment, parallel to the stone retaining wall.
-export const viaductBench={p:[-210.8,-46.55],dx:.13,dy:-.992}
+export const viaductBench={p:[-208.9,-45.4],dx:.13,dy:-.992}
 export const viaductBenchPoint=(u,v)=>[viaductBench.p[0]+u*viaductBench.dx-v*viaductBench.dy,viaductBench.p[1]+u*viaductBench.dy+v*viaductBench.dx]
 export const viaductOneWay=[-202.3,-42.25]

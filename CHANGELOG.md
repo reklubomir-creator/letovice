@@ -1,3 +1,7 @@
+# 1.9.14.53
+
+- Mapou ve dne prochází jedna vyšší pracovnice úklidu v oranžové reflexní vestě s batohem, smetákem a lopatkou. Má vlastní krátké záběry zametání a kontrolu bezpečného odstupu od dalších postav a aut.
+
 # 1.9.14.52
 
 - Západní náměstí: světelný nápis Potraviny, modrá optika, průjezd s mříží, zelenina a hračky. Veřejné WC a Pivnice U Řeky dostaly oddělené vstupy a karty. U Kavárny K+K doladěn nápis.
