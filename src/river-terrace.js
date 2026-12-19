@@ -49,9 +49,10 @@ export function terraceFaces(height){
    }
   }
   for(const [y,other] of [[lo,lo===north?0:lo===stairStart?steps:smallSteps],[hi,hi===south?0:hi===stairEnd?steps:smallSteps]]){
-   // A difference in slope leaves a small triangular cheek at each side
-   // of the fine stairs. At the two very ends the retaining face is solid.
-   if(other&&n<other)continue
+   // The bridge join already owns the north end wall. Two coplanar
+   // faces would speckle and mask the recessed lights at this angle.
+   if(y===north||other&&n<other)continue
+   // A difference in slope leaves a small cheek at the fine stairs.
    const breakStep=width/Math.max(n,other)
    for(let i=0;i<Math.max(n,other);i++){
     const u=i*breakStep,v=(i+1)*breakStep
@@ -84,15 +85,30 @@ export function terraceBridgeJoin(height){
  for(const u of [.035,.49,.965])bars.push({kind:'bankRail',vertices:[along(u-.014,0),along(u+.014,0),along(u+.014,.85),along(u-.014,.85)]})
  return {
   guard:[A,D],
+  // Four recessed warm fixtures, level across the stair-facing wall.
+  endLights:[.13,.37,.61,.85].map(u=>[D[0]+(C[0]-D[0])*u,upper,Math.min(C[2],D[2])-.72]),
   faces:[
    {kind:'bank',vertices:[A,B,C]},
    {kind:'bank',vertices:[A,C,D]},
    {kind:'bankWall',vertices:[A,D,d,a]},
-   {kind:'bankWall',vertices:[D,C,[C[0],C[1],d[2]],d]},
+   {kind:'bankEndWall',vertices:[D,C,[C[0],C[1],d[2]],d]},
    ...bars
   ]
  }
 }
+export const terraceLightLevel=t=>clamp((t-.21)/.57,0,1)
+
+function terraceReflection(a,power){
+ const {s,point,line}=a
+ if(power<=0||s<1.6)return
+ // Broken highlights on the channel near the stair wall, never on a tread.
+ for(let i=0;i<9;i++){
+  const y=terrace.north+1.25+i*.36,x=shore(y)[1]-.72-(i%3)*.17
+  const w=.30+(i*7%5)*.11,color='#ffda8b'+Math.round(70*power*(1-i*.060)).toString(16).padStart(2,'0')
+  line([point(x-w,y),point(x+w,y+.08)],color,Math.max(.5,s*.074))
+ }
+}
+
 export function drawRiverTerrace(a){
  const {s,c,point,cam,poly,line,ellipse,visible,P,glow}=a
  if(!visible(...point(...terracePlace),35*s))return
@@ -103,13 +119,23 @@ export function drawRiverTerrace(a){
   riser:mix('#859098',P.shade,.25+a.t*.36),
   bank:mix('#c8c8c1',P.snow,.47),
   bankWall:mix('#989d9a',P.shade,.40+a.t*.24),
+  bankEndWall:mix('#989d9a',P.shade,.40+a.t*.24),
   bankRail:mix('#66747b',P.shade,a.t*.45)
  }
  const at=(u,y,levelU=u,extra=0)=>point(...terracePoint(u,y),extra,terraceLevel(cam.height,levelU,y))
  const v=([x,y,z])=>[...point(x,y,0,z),(z-329)*RELIEF*s]
- const join=terraceBridgeJoin(cam.height)
+ const join=terraceBridgeJoin(cam.height),power=terraceLightLevel(a.t)
+ terraceReflection(a,power)
+ const endLights=cam.C>.12?join.endLights.map(v):[]
+ const wallLamps=(offsetX,offsetY)=>{
+  for(const [x,y] of endLights){
+   const X=x-offsetX,Y=y-offsetY
+   if(power>0)glow(X,Y+.15*s,1.20*s,'#ffb85d',.56*power)
+   ellipse(X,Y,Math.max(.46,.13*s),Math.max(.43,.11*s),mix('#5f6770','#fff0bf',power))
+  }
+ }
  const faces=[...terraceFaces(cam.height),...join.faces.filter(f=>s>=.7||f.kind!=='bankRail')].map(({kind,vertices})=>({
-  col:colors[kind],pick:!kind.startsWith('bank'),
+  kind,col:colors[kind],pick:!kind.startsWith('bank'),
   pts:vertices.map(v),depth:vertices.reduce((sum,[x,y])=>sum+a.depthY(x,y),0)/vertices.length
  }))
  // Confine exact depth sorting to the small waterfront bounding box.
@@ -127,7 +153,15 @@ export function drawRiverTerrace(a){
   for(const f of (a.roadBridgeOccluders??[]))depth.face(0,f.map(([x,y,z])=>[x-left,y-top,z]))
   depth.finish()
   c.save();c.translate(left,top)
-  for(const f of local)depth.paint(c,f.key,()=>poly(f.pts,f.col))
+  for(const f of local)depth.paint(c,f.key,()=>{
+   poly(f.pts,f.col)
+   if(f.kind==='bankEndWall')wallLamps(left,top)
+   else if(f.pick&&power>0)for(const [x,y] of endLights){
+    const X=x-left,Y=y-top+.78*s
+    if(f.pts.some(([px,py])=>Math.abs(X-px)<3*s&&Math.abs(Y-py)<3*s))
+     glow(X,Y,1.65*s,'#ffbc70',power*.20)
+   }
+  })
   c.restore()
   ;(a.surfacePicks??=[]).push({id:riverTerraceId,faces:faces.filter(f=>f.pick).map(f=>f.pts)})
   ;(a.staticDepthFaces??=[]).push(...faces.filter(f=>!f.pick).map(f=>f.pts))
@@ -135,6 +169,7 @@ export function drawRiverTerrace(a){
   faces.sort((u,v)=>u.depth-v.depth)
   for(const f of faces){
    poly(f.pts,f.col)
+   if(s>=.85&&f.kind==='bankEndWall')wallLamps(0,0)
    if(s>=.62&&f.pick)a.hits.push([riverTerraceId,f.pts,Math.max(...f.pts.map(p=>p[1]))])
   }
  }
@@ -153,8 +188,8 @@ export function drawRiverTerrace(a){
    line([rail(0,y),rail(0,b)],metal,.10*s)
    line([at(0,y,0,.39),at(0,b,0,.39)],metal,.058*s)
    const [x,v]=at(0,y,.27,-.15)
-   ellipse(x,v,Math.max(.63,s*.107),Math.max(.48,s*.083),a.t>.4?'#ffe9b7':'#636c70')
-   if(a.t>.4)glow(x,v,Math.max(1,s*.6),'#ffdfaa',.28)
+   ellipse(x,v,Math.max(.63,s*.107),Math.max(.48,s*.083),mix('#636c70','#ffe9b7',power))
+   if(power>0)glow(x,v+.12*s,Math.max(1,s*.75),'#ffce87',.39*power)
   }
   line([at(0,hi),rail(0,hi)],metal,.087*s)
  }

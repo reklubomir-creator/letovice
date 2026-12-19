@@ -42,3 +42,5 @@ Projekt [Dotknout se vody](https://janakastankova.cz/) (2011), [referenční fot
 ## Světelný závěs a mostní chodníky
 
 [Noční fotografie Blanenského deníku](https://g.denik.cz/67/f0/letovice_nabrezi_svitava_schody__2_.jpg) dokládá oba zavěšené prameny s rampouchy rovnoběžně se silnicí. Jde o starší snímek: tvar výzdoby je podle něj, nová jednoramenná svítidla podle panoramatu z roku 2026. Chodníky silničního mostu a oba nájezdy na lávku mají společnou hranu mezi mostovkou a navazující dlažbou; pěší síť beze změny.
+
+Osvětlení nábřeží podle stejné noční fotografie: čtyři teplé zapuštěné body v čelní stěně, tlumená svítidla v horní hraně a jemné odlesky těsně u vody. Polohy jsou odhad z fotografie. Světla se v mapě rozsvěcují za soumraku, jejich záře je oříznuta podle viditelné stěny a stupňů.

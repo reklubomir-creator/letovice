@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.49
+# Checkpoint 19.12.2026 – 1.9.14.50
 
+- Nábřeží: čtyři zapuštěná teplá svítidla u konce schodů, světlo pod zábradlím a slabé odlesky u břehu podle noční fotografie.
 - Jižní západní řada: 199/37–201/33 od viaduktu k ZUŠ, šikmá stání u ostrůvku. Na mostě dvě řady světelných rampouchů; lampy před kresbou budov, bez přemalování dlažbou. Konce chodníků na obou přemostěních plynule navazují na břeh.
 - Západní část náměstí: osm průčelí 158/30–165/44, dvě kolmé řady na trojúhelníkovém parkovišti, severní stání a západní osvětlení včetně čtyř lamp na silničním mostě.
 - Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.

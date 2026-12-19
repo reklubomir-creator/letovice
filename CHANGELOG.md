@@ -1,3 +1,7 @@
+# 1.9.14.50
+
+- Na nábřeží večer svítí čtyři zapuštěná bodová světla ve stěně, drobná svítidla pod zábradlím a teplé odlesky u hladiny. Schody i most zůstávají beze změny.
+
 # 1.9.14.49
 
 - U domů 199/37–201/33 směrem k viaduktu doplněna průčelí podle panoramatu; u ZUŠ jsou šikmá stání a nízké zimní nádoby. Vzhled ZUŠ, knihovny a pošty zůstává.

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {squareRoadBridge} from '../src/square-bridge-layout.js'
-import {riverVisit,terrace,terracePoint,visitLift,terraceFaces,terraceContains,terraceBridgeJoin} from '../src/river-terrace.js'
+import {riverVisit,terrace,terracePoint,visitLift,terraceFaces,terraceContains,terraceBridgeJoin,terraceLightLevel} from '../src/river-terrace.js'
 test('daylight visit stays on the east bank and returns to the square',()=>{
  for(let t=0;t<76;t+=.25){
   const v=riverVisit(t,12,true)
@@ -54,4 +54,15 @@ test('the north wall and upper pavement meet the bridge rather than hanging over
  const wall=faces.find(f=>f.kind==='bankWall')
  assert.deepEqual(wall.vertices.slice(0,2),guard)
  assert.ok(wall.vertices[2][2]<D[2]-1.9)
+})
+
+test('four aligned recessed lamps face the stairs and fade in only after daytime',()=>{
+ const {faces,endLights}=terraceBridgeJoin(()=>329)
+ const ends=faces.find(f=>f.kind==='bankEndWall').vertices
+ assert.equal(endLights.length,4)
+ assert.ok(endLights.every(([x,y,z])=>x>ends[0][0]&&x<ends[1][0]&&y===terrace.north&&z<ends[0][2]&&z>ends[3][2]))
+ assert.ok(new Set(endLights.map(p=>p[2])).size===1)
+ assert.equal(terraceLightLevel(0),0)
+ assert.ok(terraceLightLevel(.49)>.4&&terraceLightLevel(.49)<.6)
+ assert.equal(terraceLightLevel(1),1)
 })
