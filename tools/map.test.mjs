@@ -1,3 +1,4 @@
+import {rybnikyNativity} from '../src/rybniky-nativity.js'
 import {mrazekStack,mrazekWorks} from '../src/mrazek-works.js'
 import {masarykStatue} from '../src/masaryk-statue.js'
 import {wishingBell} from '../src/wishing-bell.js'
@@ -100,6 +101,9 @@ test('Vazby staveb a památek',()=>{
    assert.deepEqual([p.x,p.y],terracePlace)
   }else if(squareBridges.some(b=>b.id===id)){
    assert.equal(data.lines.find(l=>l.id===id)?.bridge,1)
+  }else if(id===rybnikyNativity.id){
+   assert.equal(p.id,'betlem-rybniky')
+   assert.deepEqual([p.x,p.y],rybnikyNativity.p)
   }else if(id===wishingBell.id){
    assert.equal(p.id,'zvonicka-prani')
    assert.deepEqual([p.x,p.y],wishingBell.p)

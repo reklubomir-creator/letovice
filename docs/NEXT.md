@@ -1,4 +1,4 @@
-# Checkpoint 19.12.2026 – 1.9.14.85
+# Checkpoint 19.12.2026 – 1.9.14.86
 
 - Za zmrzlinou 201/33 odstraněno chybné dvorní křídlo; podle ortofota doplněn tvar dlažby, zahrada, stromy a nízký zalomený přístavek. Průčelí a sousedé zůstávají.
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
@@ -9,7 +9,7 @@
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
-- Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
+- Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 - Zvonička přání u stromu má po upřesnění čtvercový půdorys; ostatní detaily podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
 - Západní parkoviště: souvislá ulička k Delikas s odděleným výjezdem proti Tyršově; balisety také v oblouku u parkoviště na straně pošty. Hospodu uživatel schválil.

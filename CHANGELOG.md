@@ -1,3 +1,7 @@
+# 1.9.14.86
+
+- Pohyblivý betlém v Rybníkách v místě označeném na mapě: stylizovaný model s animací a vyhledatelnou kartou, oddělený od betléma na náměstí.
+
 # 1.9.14.85
 
 - Dvůr za Zmrzlinou Letovice podle ortofota ČÚZK: zpevněná plocha přechází do zahrady se stromy, půdorys nízkého přístavku má skutečné zalomení.

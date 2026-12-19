@@ -1,3 +1,4 @@
+import {paintRybnikyFigures} from './rybniky-nativity.js'
 import {eventAt} from './square-december-events.js'
 import {sweeperRoutes,sweeperDaylight,sweeperFrame,sweeperProfile} from './street-sweeper.js'
 import {animatedTownHallFlags} from './town-hall-cloth.js'
@@ -1108,6 +1109,7 @@ export function animate(M){
   const S=V.spec.s*V.k
   drawWater(M,time)
   flags?.(time)
+  paintRybnikyFigures(M,time)
   move(time,dt)
   flock(time)
   if(z>1.34){

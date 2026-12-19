@@ -1,3 +1,4 @@
+import {drawRybnikyNativity} from './rybniky-nativity.js'
 import {applyStreetObjects} from './osm-street-objects.js'
 import {parkedVehicles} from './vehicle-life.js'
 import {depthTiles} from './depth.js'
@@ -32,6 +33,7 @@ export function render(ctx,spec){
  const canvas=surface(spec.w,spec.h),a=artist(canvas,camera(ctx.height,spec.q),spec)
  const data=spec.future?ctx.futureData:ctx.data
  relief(a);ground(a,data,ctx.trees);drawSquareBridgeLights(a,data.lines);buildings(a,data)
+ if(!spec.future)drawRybnikyNativity(a)
  a.objects.sort((a,b)=>a.y-b.y)
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)
