@@ -14,3 +14,10 @@ export const crossFrontParking={
  id:-109703,ring:[[112.85,-10.67],[126.2,-13.37],[126.97,-9.63],[113.62,-6.93]],
  row:[[116.2,-9.6],[122.5,-10.9]]
 }
+
+// On the courtyard at 216/7 the orthophoto shows cars across the alley,
+// not parking in the planted strip on the square.
+export const square216Courtyard={
+ id:-21607,ring:[[103.0,13.50],[110.48,12.95],[111.73,21.32],[104.2,22.07]],
+ bays:[[106.9,15.92,-.13],[107.35,18.75,-.13]]
+}

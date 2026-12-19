@@ -1,3 +1,7 @@
+# 1.9.14.30
+
+- Dům 216/7: ornamentální omítka, oblé balkony, obloukové vchody a výlohy, řetězy pouze na průčelí. Před domem volno; orientační příčná stání ve dvoře.
+
 # 1.9.14.29
 
 - Krátké dávky pro stavbu pěších tras a odstranění nadbytečné přípravy tras aut: méně dlouhých pauz krátce po zobrazení mapy.

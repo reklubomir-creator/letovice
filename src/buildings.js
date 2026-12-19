@@ -1,3 +1,4 @@
+import {square216,drawSquare216Facade,drawSquare216Balconies} from './square-216.js'
 import {squareCrossHouses,drawCrossFacade,crossRoof,crossRoofDetails} from './square-cross-houses.js'
 import {hasSquareFrontGarland,drawSquareFrontGarland} from './square-front-garland.js'
 import {square148,drawSquare148Facade} from './square-148.js'
@@ -460,7 +461,10 @@ function facade(a,b,f){
   }
   c.restore();return
  }
- if((kind==='mas7'&&(f.j===4||f.j===2))||(kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
+ if(kind==='mas7'){
+  drawSquare216Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
+ }
+ if((kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
   const pane=(x,y,w,d,col=oak)=>{
    box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
@@ -473,57 +477,7 @@ function facade(a,b,f){
    pane(x,-d,w*.77,d-.15*s)
   }
   box(0,-h,L,.21*s,trim)
-  if(kind==='mas7'){
-   const corner=f.j===2
-   box(0,-3.35*s,L,3.35*s,'#bf9074')
-   for(let j=1;j<=6;j++)box(0,-j*.54*s,L,.04*s,'#9b715a')
-   for(const z of [3.4,3.57,H*UP-.35])box(0,-z*s,L,.11*s,trim)
-   const axes=corner?[.5]:[.08,.22,.32,.5,.68,.78,.92]
-   box(0,-.52*s,L,.52*s,'#827567')
-   if(!corner){
-    box(L*.426,-h,L*.148,h-3.65*s,'#ce9e76')
-    for(const u of [.15,.37,.63,.85]){
-     box(u*L-.13*s,-h,.26*s,h-3.65*s,'#bfab93')
-     if(s>3)for(let k=0;k<8;k++){
-      const x=u*L,y=-(4.05+k*.84)*s
-      poly([[x,y-.16*s],[x+.09*s,y],[x,y+.16*s],[x-.09*s,y]],'#934c42')
-     }
-    }
-    for(const u of axes){
-     const x=u*L
-     box(x-.64*s,-7.72*s,1.28*s,.76*s,'#b79a80')
-     box(x-.55*s,-7.62*s,1.1*s,.58*s,trim)
-     if(s>3)for(let j=-1;j<=1;j++)box(x+(j*.3-.04)*s,-7.51*s,.08*s,.34*s,'#ae805e')
-    }
-   }
-   for(const u of axes){
-    const x=L*u
-    for(const z of [6.45,9.91]){
-     const w=(u===.5?1.82:1.28)*s
-     box(x-w*.74,-z*s-.42*s,w*1.48,.33*s,'#c7ab8e')
-     pane(x,-z*s,w,1.98*s)
-     box(x-w*.69,-z*s+2*s,w*1.38,.14*s,trim)
-    }
-   }
-   if(!corner){
-    for(const u of [.075,.62,.88]){
-     const x=u*L
-     arch(x,1.94*s,2.14*s)
-     for(let k=0;k<3;k++){
-      const w=(2.18-k*.15)*s
-      box(x-w/2,-(k+1)*.14*s,w,.14*s,['#938675','#b8ac99','#ddcbb8'][k])
-     }
-    }
-    for(const u of [.25,.41]){
-     const x=u*L,r=1.02*s,y=-1.98*s
-     c.beginPath();c.arc(x,y,r,Math.PI,2*Math.PI);c.fillStyle=glass;c.fill()
-     c.strokeStyle=white;c.lineWidth=.09*s;c.stroke()
-     pane(x,y,2*r,1.31*s,white)
-     box(x-.05*s,y-r,.1*s,r,white)
-    }
-    box(.766*L,-h,.13*s,h,'#503c35')
-   }
-  }else if(kind==='mas9'){
+  if(kind==='mas9'){
    box(0,-.4*s,L,.4*s,'#b76043')
    for(const u of [.08,.32,.53,.9])pane(L*u,-2.14*s,2.28*s,1.72*s,u===.9?'#25588a':oak)
    for(const u of [.2,.67,.8])arch(u*L,1.45*s,2.07*s)
@@ -1487,6 +1441,7 @@ export function buildings(a,city){
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
+  const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
   const canopy=kind==='primary'?schoolCanopy(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
@@ -1502,7 +1457,7 @@ export function buildings(a,city){
    if(kind==='square-150')drawSquare150Chimney(a,b)
    canopy?.()
    if(b.wing==='office')fireStationTower(a,b)
-   if(kind==='mas7')cornerBalconies(a,b)
+   balconies?.()
    gable?.()
    tower?.()
    if(!a.zbuf&&(s>=.66||spec)){
@@ -1547,37 +1502,16 @@ function fireStationTower(a,b){
 }
 
 function squareGable(a,b){
- const p=b.rings[0][4],q=b.rings[0][5]
- if(!b.faces.some(f=>f.j===4))return null
+ const p=b.rings[0][square216.main],q=b.rings[0][square216.main+1]
+ if(!b.faces.some(f=>f.j===square216.main))return null
  const v=(t,h)=>{
   const [x,y]=xy(q,p,t),z=b.H+h
   return [...a.point(x,y,z,b.base),(b.base-329)*.68*a.s+z*a.s*UP]
  }
- const pts=[[.375,0],[.43,1.47],[.5,2.28],[.57,1.47],[.625,0]].map(t=>v(...t))
+ const pts=[[.385,0],[.406,.63],[.447,1.65],[.486,2.40],[.519,2.40],[.556,1.64],[.593,.61],[.616,0]].map(t=>v(...t))
  const key=a.zbuf?.face(b.id,pts)
  return ()=>a.paint(key,()=>{
   a.poly(pts,'#ce9e76','#744a39',.11*a.s)
   a.poly([v(.476,0),v(.476,1.06),v(.524,1.06),v(.524,0)],'#28394c','#f4e3bf',.09*a.s)
  })
 }
-
-// Rounded iron balconies follow the bevel at the western end of no. 7.
-function cornerBalconies(a,b){
- const {point,line,poly,s,cam}=a,[A,B]=b.rings[0].slice(3,5)
- const dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)
- const nx=dy/len,ny=-dx/len
- if(-cam.S*nx+cam.C*ny<=0)return
- const p=(u,v,h)=>point((A[0]+B[0])/2+dx*u/len+nx*v,(A[1]+B[1])/2+dy*u/len+ny*v,h,b.base)
- const arc=(t,h)=>p(1.38*Math.cos(t),1.04*Math.sin(t),h)
- for(const z of [4.72,8.61]){
-  const curve=h=>Array.from({length:17},(_,j)=>arc(Math.PI*j/16,h))
-  poly([...curve(z-.18),...curve(z).reverse()],'#aa7658')
-  poly(curve(z),'#e7d5bb','#795944',.08*s)
-  for(const h of [.07,.52,.86])line(curve(z+h),'#67352b',.066*s)
-  for(let j=0;j<=12;j++){
-   const t=Math.PI*j/12
-   line([arc(t,z),arc(t,z+.86)],'#67352b',.058*s)
-  }
- }
-}
-

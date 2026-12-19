@@ -1,4 +1,4 @@
-import {bakeryParking,crossFrontParking,lotexForecourtId} from './square-east-parking.js'
+import {bakeryParking,crossFrontParking,lotexForecourtId,square216Courtyard} from './square-east-parking.js'
 import {stands,terminalStands} from './square-stops.js'
 // Místní rovinné souřadnice v metrech. Osa x na východ, y na jih.
 export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
@@ -273,6 +273,7 @@ export function cityData(city,sq){
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }
+ zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
  zones.push({id:crossFrontParking.id,k:'parking',rings:[crossFrontParking.ring],b:bounds(crossFrontParking.ring),parallelRow:crossFrontParking.row})
  zones.push(...estateParkingRows.map(estateParkingZone),...stationForecourtRows.map(stationForecourtZone))
  // Reuse the former footprints as clickable cleared ground; keep ELIM and the street-side businesses.

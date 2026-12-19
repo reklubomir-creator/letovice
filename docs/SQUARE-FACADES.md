@@ -27,3 +27,9 @@ Trasy, plocha chodníku, stání a značení zůstávají na stávajících mís
 [Panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=139.52), [ČÚZK 1097](https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/25944380), [ČÚZK 1098](https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/25958437) a [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer). OSM 113989388 a 113989506. Dvě viditelná podlaží pod římsou, výlohy v teplém obkladu, čtyři vikýře a oblý štít nad střední částí 1097/3. Zachované půdorysy, sdílená linie střechy. Dvůr není podrobně doložen; výšky a detaily jsou modelové. Nápisy vycházejí ze snímku, nepotvrzují aktuální provoz.
 
 Před domy je podélné stání v zálivu, nikoli na chodníku; dva modelové body podél ulice, bez tvrzení o přesném počtu vyznačených stání. Zachovat přechod a značky. Řetězy pouze na hlavních křídlech, nad výlohami a mimo jejich nápisy.
+
+## 216/7 · zdobený nárožní dům
+
+[Čelní panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=WV7_jzlrEbitlJax_2B9oQ&heading=197.88), [východní nároží](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=234), [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), OSM 113989493. Krémově písková omítka s geometrickým štukem a teplé pásované přízemí. Obloukové dveře po stranách hlavního průčelí, dva obloukové výkladce, kovové balkony na nárožích a mělký balkon pod zdviženým štítem. Přesná velikost vzorů a detailů je stylizovaná, půdorys a výška římsy zůstávají. Řetěz jen na dvou částech hlavního průčelí, bez zakrytí středu či výloh.
+
+Před domem živé snímky ukazují pěší pás s výsadbou, ne řadu stání. Ve dvoře jsou podložena auta kolmo k bočnímu průjezdu; mapa užívá dva orientační body mimo průjezd, nikoli rezervovaná či veřejná stání. Trasy, značky a chodník zůstávají beze změny.
