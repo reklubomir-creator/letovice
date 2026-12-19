@@ -5,7 +5,9 @@ const showcase=new Map([
  [113988461,{side:6,spans:[[.56,.96]],height:.44,sag:.11}],
  [113988674,{side:0,spans:[[.04,.96]],height:.49,sag:.18}],
  [113989449,{side:3,spans:[[.04,.96]],height:.46,sag:.16}],
- [113988974,{side:12,spans:[[.04,.96]],height:.55,sag:.18}]
+ [113988974,{side:12,spans:[[.04,.96]],height:.55,sag:.18}],
+ [113989388,{side:8,spans:[[.04,.96]],height:.49,sag:.17}],
+ [113989506,{side:2,spans:[[.04,.96]],height:.49,sag:.17}]
 ])
 export const hasSquareFrontGarland=id=>showcase.has(id)
 export function squareFrontSegments(id,j,L,h,s){

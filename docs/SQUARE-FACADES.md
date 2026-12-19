@@ -21,3 +21,9 @@ Trasy, plocha chodníku, stání a značení zůstávají na stávajících mís
 ### Navazující kontrola parkování a řetězů
 
 [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer) a čelní panorama potvrzují šikmé stání na západě u pekárny. V samotné ploše před Lotexem a u přechodu nejsou na použitých snímcích vyznačena podélná stání; mapa ji ponechává volnou, nevyvozuje dopravní režim či zákaz parkování. Počet a souřadnice modelových stání jsou orientační. U domů Kebab, Moravec, 679/8 a Lotex se řetězy kreslí jen na průčelí k náměstí, nad okny či mimo plochy nápisů. U jiných domů se plošně nic nemění.
+
+## 1097/3 a 1098/3a · protější blok u přechodu
+
+[Panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=139.52), [ČÚZK 1097](https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/25944380), [ČÚZK 1098](https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/25958437) a [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer). OSM 113989388 a 113989506. Dvě viditelná podlaží pod římsou, výlohy v teplém obkladu, čtyři vikýře a oblý štít nad střední částí 1097/3. Zachované půdorysy, sdílená linie střechy. Dvůr není podrobně doložen; výšky a detaily jsou modelové. Nápisy vycházejí ze snímku, nepotvrzují aktuální provoz.
+
+Před domy je podélné stání v zálivu, nikoli na chodníku; dva modelové body podél ulice, bez tvrzení o přesném počtu vyznačených stání. Zachovat přechod a značky. Řetězy pouze na hlavních křídlech, nad výlohami a mimo jejich nápisy.

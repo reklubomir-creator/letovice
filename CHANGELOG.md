@@ -1,3 +1,7 @@
+# 1.9.14.28
+
+- Dvě protější fasády 1097/3 a 1098/3a podle panoramatu: samostatně modelovaný oblý štít, dvojice vikýřů na každém křídle, výlohy a podélné parkování v zálivu. Vánoční řetězy jen na průčelích.
+
 # 1.9.14.27
 
 - Veřejné odemčení adventních okének na Štědrý den ve 12:00 českého času, nová cedulka proti prozrazení překvapení předem. Přístup heslem a správa beze změny.

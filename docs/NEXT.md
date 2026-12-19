@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.27
+# Checkpoint 19.12.2026 – 1.9.14.28
+
+- Dva protější domy u přechodu 1097/3 a 1098/3a: oblý štít, vikýře, průčelí a podélná zálivová stání bez zásahu do chodníku.
 
 - Okénka: veřejně 24. 12. 2026 od 12:00 českého času; do té doby informace a funkční vstup heslem. Správa beze změny.
 
@@ -10,7 +12,7 @@
 
 - Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
 
-- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Při dalším pokračování na této straně začít rohovým domem na protilehlé straně u přechodu, až po ověření adresy a snímku. [Podklady a kontrola](SQUARE-FACADES.md).
+- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a navazuje zdobený dům 216/7. Před další prací ověř jeho vchody a okolní parkování. [Podklady a kontrola](SQUARE-FACADES.md).
 
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 
