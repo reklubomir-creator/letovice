@@ -19,10 +19,35 @@ export function vehicleCabProfile(L,W,H,train){
 // Original metric silhouettes. The small bodies fit the existing collision
 // envelopes. Special trucks keep the same wheelbase and route reservation.
 const shapes={
- compact:[1.78,.86,1.44,-.92,-.61],sedan:[2.13,.94,1.43,-.66,-.32],
- wagon:[2.13,.96,1.54,-.95,-.80],suv:[2.10,.99,1.79,-.88,-.66],
- van:[2.13,.99,2.24,-.98,-.9],newbeetle:[2.05,.865,1.50,-.83,-.43]
+ compact:[1.78,.86,1.44],sedan:[2.13,.94,1.43],
+ wagon:[2.13,.96,1.54],suv:[2.10,.99,1.79],
+ van:[2.13,.99,2.24],newbeetle:[2.05,.865,1.50]
 }
+// Section rows are fractions of the existing length, width and height.
+// Positive longitudinal axis is the front. A taller rear pillar gives the
+// wagon its cargo volume; the sedan has a separate, low and longer boot.
+const profiles={
+ compact:{
+  shell:[[-1,.81,.35,.48],[-.83,.98,.30,.57],[.66,1,.30,.54],[.89,.94,.33,.52],[1,.81,.35,.45]],
+  cabin:[[-.91,.80,.54,.60],[-.69,.75,.56,1],[.14,.76,.53,1],[.59,.84,.53,.58]]
+ },
+ sedan:{
+  shell:[[-1,.82,.34,.47],[-.79,.98,.30,.53],[.68,1,.30,.53],[.91,.94,.33,.51],[1,.85,.35,.45]],
+  cabin:[[-.69,.83,.52,.56],[-.32,.74,.53,1],[.20,.75,.52,1],[.62,.84,.53,.57]]
+ },
+ wagon:{
+  shell:[[-1,.87,.34,.54],[-.83,1,.29,.57],[.68,1,.29,.53],[.91,.94,.32,.50],[1,.84,.35,.45]],
+  cabin:[[-.96,.82,.54,.63],[-.82,.76,.55,1],[.23,.76,.53,1],[.62,.84,.54,.57]]
+ },
+ suv:{
+  shell:[[-1,.84,.29,.53],[-.84,1,.26,.59],[.70,1,.26,.58],[.90,.96,.29,.55],[1,.89,.31,.50]],
+  cabin:[[-.92,.84,.56,.63],[-.72,.80,.57,1],[.24,.79,.57,1],[.58,.85,.57,.62]]
+ },
+ van:{
+  shell:[[-1,.86,.27,.93],[-.92,.98,.23,1],[.29,1,.23,1],[.59,.99,.23,.90],[.91,.91,.26,.57],[1,.85,.27,.50]]
+ }
+}
+export const carSections=type=>profiles[type]
 const series=['compact','sedan','wagon','suv','sedan','van','wagon','compact']
 export function bodyClass(seed,kind){
  return Object.hasOwn(shapes,kind)?kind:kind==='police'?'wagon':series[Math.abs(seed)%series.length]
@@ -78,6 +103,13 @@ export function cargoFaces(project,a,b,w,low,high){
   {kind:'end',points:[[end,-w,low],[end,w,low],[end,w,high],[end,-w,high]]},
   {kind:'top',points:[[a,-w,high],[b,-w,high],[b,w,high],[a,w,high]]}
  ]
+}
+// No flash when parked. In reduced motion mode an active beacon stays lit.
+export function beaconLit(active,motion,now,delay=0){
+ if(!active)return false
+ if(!motion)return true
+ const step=Math.floor((now+delay)/115)%8
+ return step===0||step===2
 }
 export function truckBeacon(kind,seed){return kind==='semi'?Math.abs(seed)%11===0:['hook','container'].includes(kind)&&Math.abs(seed)%3!==2}
 

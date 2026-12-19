@@ -140,7 +140,7 @@ export function policeFleetLayout(data,parking,clearance){
  return {fleet,duty,reserved}
 }
 const travel=p=>Math.max(25,p.len/7.5),walkTime=o=>Math.max(8,o.walk.len/1.35)
-const carAt=(v,path,age,period,id)=>({...v,path,at:clamp(age/period,0,1)*path.len,age,period,moving:true,tripId:v.id+':'+id})
+const carAt=(v,path,age,period,id,beacon=false)=>({...v,path,beacon,at:clamp(age/period,0,1)*path.len,age,period,moving:true,tripId:v.id+':'+id})
 const parkedAt=(v,bay=v.bay)=>({...v,bay,path:bay.path,at:bay.at??5,moving:false})
 function officerAt(o,t,reverse=false){
  const f=clamp(t/walkTime(o),0,1),[x,y,dx,dy]=along(o.walk,o.walk.len*(reverse?1-f:f))
@@ -175,7 +175,10 @@ export function policeFleetFrame(layout,ms=Date.now()){
    const out=travel(outing.out),back=travel(outing.back)
    if(out+back<1100&&phase>=offset&&phase<offset+out+back){
     reserved.add(outing.dest)
-    if(phase<offset+out)vehicles.push(carAt(v,outing.out,phase-offset,out,a.date+':'+cycle+':out'))
+    // A minority of existing state-police outbounds read as fictional calls.
+    // School duty, returns and parked vehicles remain unlit.
+    const beacon=v.kind==='state'&&stableRoll(a.date,cycle,v.id,'beacon')<.24
+    if(phase<offset+out)vehicles.push(carAt(v,outing.out,phase-offset,out,a.date+':'+cycle+':out',beacon))
     else vehicles.push(carAt(v,outing.back,phase-offset-out,back,a.date+':'+cycle+':back'))
     continue
    }

@@ -23,4 +23,15 @@ test('The illustrative fleet uses mapped parking and connected routes, with scho
  assert.equal(school.vehicles.find(v=>v.kind==='municipal').bay,layout.duty.bay)
  assert.ok(at('2026-12-16','08:00').officers.every(o=>o.walking))
  assert.equal(at('2026-12-23','07:45').officers.length,0)
+ const seen=new Set()
+ for(let day=17;day<=19;day++)for(let m=9*60;m<19*60;m++){
+  const dt=new Date(Date.UTC(2026,11,day,Math.floor(m/60)-1,m%60))
+  for(const v of policeFleetFrame(layout,+dt).vehicles){
+   if(v.beacon){
+    assert.ok(v.moving&&v.kind==='state'&&v.tripId.endsWith(':out'))
+    seen.add('active')
+   }else if(v.moving&&v.kind==='state'&&v.tripId.endsWith(':out'))seen.add('quiet')
+  }
+ }
+ assert.equal(seen.size,2)
 })

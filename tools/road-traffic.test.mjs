@@ -117,3 +117,10 @@ test('Pražská zebra retains two lanes through the fork on actual routes',()=>{
    assert.ok(!roadOverlap(a,directions.get(-1)(d+j,h)),[h,d,j].join(','))
  }
 })
+
+test('IDS JMK buses use regional red, white and silver without replacing railway liveries',()=>{
+ const bus=livery({line:'271',scheduleSource:'IDS JMK'},'bus')
+ assert.deepEqual([bus.roof,bus.base,bus.lower,bus.mark],['#c9233b','#f0f0ee','#aeb6bd','#27568e'])
+ assert.equal(livery({line:'271',operator:'ČSAD Tišnov'},'bus').mark,bus.mark)
+ assert.notEqual(livery({line:'S2',scheduleSource:'IDS JMK'},'train').roof,bus.roof)
+})

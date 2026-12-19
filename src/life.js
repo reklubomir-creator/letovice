@@ -6,7 +6,7 @@ import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
-import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon} from './vehicle-style.js'
+import {bodyClass,carDimensions,carSections,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon,beaconLit} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
@@ -211,7 +211,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  const [x,y]=screen(X,Y,lift)
  if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z)return
  const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
- const model=bodyClass(i,kind),[length,width,height,rearFactor,roofFactor]=carDimensions(model)
+ const model=bodyClass(i,kind),[length,width,height]=carDimensions(model)
  const loco=train&&trainBody(run,engine)==='locomotive'
  const L=train?8.7:still?5.2:ambulance?2.95:semi?8.1:truck?4.05:length,W=train?1.54:still||truck||ambulance?1.21:width,H=train?3.7:still?3.05:ambulance?2.65:semi?3.95:truck?3.3:height
  c.save()
@@ -244,7 +244,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run):null,hue=extra.own?'#278fe4':kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run,train?'train':'bus'):null,hue=extra.own?'#278fe4':kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
  const shades=hdVehiclePalette(hue)
  // Continuous projected vertices keep silhouettes stable during pan and rotation.
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
@@ -307,6 +307,10 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   }
  }
  const block=(a,b,w,low,high,col,top=col)=>shape([[a,w,low,high],[b,w,low,high]],col,top)
+ const sideInView=side=>(p(L,side*W,0)[0]-p(-L,side*W,0)[0])*side>0
+ const endInView=end=>vehicleEndVisible(end,p(end*L,W,0)[0]-p(end*L,-W,0)[0])
+ const sidePanel=(a,b,v,low,high,color)=>face([[a,v,low],[b,v,low],[b,v,high],[a,v,high]],color)
+ const endPanel=(u,w,low,high,color)=>face([[u,-w,low],[u,w,low],[u,w,high],[u,-w,high]],color)
  const wheel=(u,r)=>{
   if(u-r<lo||u+r>hi)return
   for(const sign of [-1,1]){
@@ -326,6 +330,12 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   body(.76,1.08,L,W,paint.stripe,paint.stripe)
   body(H*.72,H*.87,L*.98,W*.96,paint.upper,paint.roof,0)
   shape(vehicleCabProfile(L,W,H,train),paint.upper,paint.roof)
+  // Wide continuous dark window band makes a coach recognizable at map zoom.
+  if(!train)for(const side of [-1,1])if(sideInView(side)){
+   const v=side*W*.996
+   sidePanel(-L+.26,L-.26,v,H*.43,H*.845,'#263543')
+   if(z>1.5)line3([-L+.3,v,H*.84],[L-.3,v,H*.84],'#738798',.055)
+  }
   for(const side of [-1,1]){
    const v=side*W*1.003
    if((p(L,v,1)[0]-p(-L,v,1)[0])*side<0)continue
@@ -340,11 +350,12 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    const n=train?8:6
    for(let j=0;j<n;j++){
     const a=-L+.44+(2*L-.88)*j/n,b=-L+.44+(2*L-.88)*(j+.80)/n
-    const door=train?(j===1||j===6):(j===1||j===4)
+    const door=train?(j===1||j===6):(side===1&&(j===2||j===5))
     if(door){
      face([[a,v,.62],[b,v,.62],[b,v,H*.88],[a,v,H*.88]],paint.door||paint.stripe)
      face([[a+.12,v,H*.5],[b-.12,v,H*.5],[b-.12,v,H*.83],[a+.12,v,H*.83]],'#314454')
      line3([(a+b)/2,v,.65],[(a+b)/2,v,H*.87],dark)
+     if(!train&&z>1.8)line3([a+.08,v,.63],[b-.08,v,.63],'#d2bd84',.075)
     }else {
      face([[a,v,H*.45],[b,v,H*.45],[b,v,H*.82],[a,v,H*.82]],M.t>.3?(j%3?'#ffe3a1':'#d7ad70'):'#34485d')
      if(z>1.6){
@@ -371,7 +382,16 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
      line3([u,W*.05,H*.51],[u,W*.36,H*.63],'#1f2933',.055)
     }
    }
+   if(!train){
+    endPanel(u,W*.86,.50,.70,'#303a43')
+    if(z>1.5)endPanel(u,W*.25,.56,.66,'#edeeea')
+   }
    if(z>2){line3([u,-W*.76,H*.84],[u,W*.76,H*.84],'#91a7b5',.075);line3([u,-W*.75,.52],[u,W*.75,.52],'#b4bdc3',.085)}
+  }
+  if(!train&&paint.mark&&z>1.3)for(const side of [-1,1])if(sideInView(side)){
+   const v=side*W*1.004
+   sidePanel(-L*.61,-L*.43,v,H*.33,H*.40,paint.mark)
+   if(z>3)line3([-L*.57,v,H*.367],[-L*.47,v,H*.367],'#e9edf0',.045)
   }
   // Fine roof-side rim and chassis sill provide definition at extra zoom.
   if(z>1.1)for(const side of [-1,1]){
@@ -398,16 +418,48 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  }else if(truck&&!fire){
   const split=semi?3.45:1.45
   block(-L+.12,L-.14,W*.86,.43,.84,'#303a43')
-  if(!specialLoad(kind,{block,shape,line3,face,W,L,H,project:p},extra.unload||0)){
-   const col=i%3===0?'#b9bdbe':i%3===1?'#e7e5df':'#8c9295',tones=hdVehiclePalette(col)
-   for(const f of cargoFaces(p,-L,split-.27,W,.92,H))face(f.points,f.kind==='top'?'#dce1e2':f.kind==='end'?tones.faces[0]:tones.faces[1],dark)
+  const special=specialLoad(kind,{block,shape,line3,face,W,L,H,project:p},extra.unload||0)
+  if(!special){
+   const col=i%3===0?'#b9bdbe':i%3===1?'#e7e5df':'#8c9295',tones=hdVehiclePalette(col),back=-L,front=split-(semi?.58:.31)
+   const faces=cargoFaces(p,back,front,W,.92,H)
+   for(const f of faces)face(f.points,f.kind==='top'?tones.roof:f.kind==='end'?tones.faces[0]:tones.faces[1],dark)
+   for(const side of [-1,1])if(sideInView(side)){
+    const v=side*W
+    line3([back+.12,v,1.06],[front-.12,v,1.06],'#d7cba7',.10)
+    if(z>1.6){
+     line3([back+.12,v,H-.18],[front-.12,v,H-.18],tones.roof,.08)
+     if(semi)for(let u=back+.82;u<front-.30;u+=1.24)line3([u,v,1.17],[u,v,H-.21],tones.faces[2],.053)
+     sidePanel(back+.72,front-.65,side*W*.91,.42,.68,'#6e777c')
+    }
+   }
+   if(z>1.5&&endInView(-1)){
+    line3([back,0,1.03],[back,0,H-.14],'#65717c',.085)
+    for(const sign of [-1,1]){
+     line3([back,sign*W*.64,1.13],[back,sign*W*.64,H-.29],'#838b91',.075)
+     line3([back,sign*W*.77,1.16],[back,sign*W*.51,1.16],'#e9c878',.10)
+    }
+   }
   }
   const cabStart=split,cabEnd=L
-  shape([[cabStart,W*.96,.67,H*.87],[cabEnd-.23,W*.96,.67,H*.87],[cabEnd,W*.89,.64,H*.70]],hue,hue)
-  for(const side of [-1,1])if((p(L,side*W,1)[0]-p(-L,side*W,1)[0])*side>=0)face([[cabStart+.18,side*W*.97,H*.46],[cabEnd-.26,side*W*.97,H*.46],[cabEnd-.28,side*W*.97,H*.75],[cabStart+.18,side*W*.97,H*.75]],'#344a60')
-  if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.83,H*.43],[L,W*.83,H*.43],[L,W*.83,H*.68],[L,-W*.83,H*.68]],'#354b61',dark)
-  if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.64,.77],[L,W*.64,.77],[L,W*.64,1.26],[L,-W*.64,1.26]],'#30363b')
-  for(const side of [-1,1]){line3([-L+.25,side*W,.98],[split-.45,side*W,.98],'#8b9297');if(z>2)line3([L-.4,side*W,H*.58],[L-.4,side*W*1.19,H*.58],dark,.12)}
+  shape([[cabStart,W*.88,.72,H*.78],[cabStart+.26,W*.96,.67,H*.87],[cabEnd-.29,W*.96,.67,H*.87],[cabEnd,W*.89,.64,H*.70]],hue,hue)
+  for(const side of [-1,1])if(sideInView(side)){
+   const v=side*W*.96
+   face([[cabStart+.31,v,H*.49],[cabEnd-.31,v,H*.49],[cabEnd-.31,v,H*.76],[cabStart+.31,v,H*.76]],'#344a60')
+   if(z>1.45){
+    line3([cabStart+.34,v,H*.73],[cabEnd-.34,v,H*.73],'#869fac',.07)
+    line3([cabStart+.31,v,.76],[cabStart+.31,v,H*.49],shades.faces[1],.085)
+   }
+  }
+  if(endInView(1)){
+   endPanel(L,W*.83,H*.43,H*.68,'#3e5b72')
+   endPanel(L,W*.75,.67,.91,'#424e55')
+   endPanel(L,W*.66,.92,1.34,'#222c34')
+   if(z>1.45){
+    for(const h of [1.01,1.12,1.23])line3([L,-W*.60,h],[L,W*.60,h],'#78858a',.06)
+    line3([L,-W*.78,H*.65],[L,W*.78,H*.65],'#8baab6',.07)
+   }
+  }
+  if(z>2)for(const side of [-1,1])if(sideInView(side))line3([L-.4,side*W,H*.58],[L-.4,side*W*1.14,H*.58],dark,.10)
   if(kind==='refuse'&&2.18>=lo&&2.53<=hi){
    const on=refuseBeacon(extra.active,extra.now??Date.now(),i)
    const base=H*.87,top=base+.24
@@ -417,15 +469,16 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
     if(z>1)haze(c,...p(2.35,0,top),Math.max(2,z*.55),'#ffb32a88')
    }
   }
-  if(truckBeacon(kind,i)&&!extra.parked){
-   const u=(cabStart+cabEnd-.23)/2,base=H*.87,top=base+.24
-   if(u-.18>=lo&&u+.18<=hi){
-    const on=(Math.floor(((extra.now??Date.now())+i*137)/240)%4)<2
-    block(u-.18,u+.18,W*.54,base,top,on?'#ffbf35':'#985310')
-    if(on&&z>1)haze(c,...p(u,0,top),Math.max(2,z*.55),'#ffb32a88')
+  if(truckBeacon(kind,i)){
+   const u=(cabStart+cabEnd-.29)/2,base=H*.87,top=base+.23
+   if(u-.17>=lo&&u+.17<=hi){
+    block(u-.17,u+.17,W*.58,base,base+.075,'#424a50')
+    const on=beaconLit(!extra.parked,M.config.motion,extra.now??Date.now(),i*137)
+    block(u-.13,u+.13,W*.48,base+.075,top,on?'#ffc140':'#9a591d')
+    if(on&&M.t>.22&&z>1)haze(c,...p(u,0,top),Math.max(1.7,z*.54),'#ffb32a88')
    }
   }
-  if(semi){block(split-.25,split+.05,W*.52,.55,1.08,'#353a40');for(let u=-L+.7;u<split-.65;u+=1.2)if(z>2)for(const side of [-1,1])line3([u,side*W,1.03],[u,side*W,H-.12],'#a2a7aa',.045)}
+  if(semi)block(split-.54,split-.10,W*.52,.55,.88,'#353a40')
  }else if(ambulance||fire){
   body(.43,H*.6,L,W,hue,hue)
   block(-L+.08,L*.25,W,.62,H,fire?'#b52e35':hue,fire?'#d33a39':'#fff6b8')
@@ -456,40 +509,60 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    if(lit&&M.t>.3&&z>1)haze(c,...pt,R*2.7,col+'88')
    rect(c,pt[0]-R/2,pt[1]-R/2,R,R,lit?col:'#756d45')
   }
- }else if(model==='van'){
-  block(-L,L*.29,W,.36,H,hue)
-  shape([[L*.28,W,.34,H],[L*.57,W,.34,H*.91],[L*.93,W*.91,.42,H*.56],[L,W*.88,.42,1]],hue)
-  for(const sign of [-1,1]){
-   const v=sign*W
-   if((p(L,v,1)[0]-p(-L,v,1)[0])*sign<0)continue
-   face([[.68,v,1.06],[1.84,v,1.06],[1.11,v,1.91],[.68,v,1.91]],'#39526a')
-   line3([-.42,v,.55],[-.42,v,2.08],shades.faces[1])
-  }
  }else{
-  const rear=L*rearFactor,roofBack=L*roofFactor
-  shape([[-L,W*.83,.34,H*.55],[-L*.75,W,.30,H*.58],[L*.72,W,.30,H*.54],[L,W*.83,.34,H*.49]],hue,hue)
-  shape([[rear,W*.82,H*.55,H*.60],[roofBack,W*.80,H*.56,H],[L*.18,W*.79,H*.54,H],[L*.59,W*.84,H*.53,H*.58]],'#34495d',hue,true)
-  if(z>1.8)for(const side of [-1,1])line3([-L*.64,side*W*.99,H*.54],[L*.64,side*W*.99,H*.50],shades.roof,.055)
-  for(const side of [-1,1]){line3([0,side*W*.81,H*.58],[0,side*W*.81,H*.99],dark,.11);line3([-L*.7,side*W,.65],[L*.55,side*W,.65],hue,.1)}
-  if(z>1.3&&p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.57,.36],[L,W*.57,.36],[L,W*.57,.50],[L,-W*.57,.50]],'#303840')
+  const {shell,cabin}=carSections(model)
+  const scale=rows=>rows.map(([u,v,a,b])=>[u*L,v*W,a*H,b*H])
+  shape(scale(shell),hue,hue)
+  if(cabin)shape(scale(cabin),'#34495e',hue,true)
+  const van=model==='van',suv=model==='suv'
+  for(const side of [-1,1])if(sideInView(side)){
+   const v=side*W
+   if(van){
+    face([[L*.34,v*.998,H*.52],[L*.76,v*.954,H*.52],[L*.60,v*.987,H*.83],[L*.34,v*.998,H*.88]],'#3c566c')
+    if(z>1.5){
+     line3([-L*.83,v*.995,H*.61],[L*.15,v,H*.61],shades.faces[1],.09)
+     line3([-L*.14,v,H*.31],[-L*.14,v,H*.89],shades.faces[1],.075)
+     line3([L*.05,v,H*.55],[L*.24,v,H*.55],dark,.07)
+    }
+   }else if(z>1.15){
+    // Visible side only: pillars, lower trim and individual wheel arches.
+    const pillar=model==='wagon'?[[-.52,.766],[-.01,.760]]:[[0,.758]]
+    for(const [u,w] of pillar)line3([u*L,v*(w+.027),H*.58],[u*L,v*(w+.006),H*.988],dark,.078)
+    if(suv){
+     sidePanel(-L*.63,L*.64,v*.999,H*.287,H*.37,'#39434a')
+     if(z>1.9)for(const u of [-1.35,1.35]){
+      let a=[u*L/2.13-.36,v*.996,.34]
+      for(let j=1;j<=6;j++){
+       const q=Math.PI*(1-j/6),b=[u*L/2.13+Math.cos(q)*.36,v*.996,.34+Math.sin(q)*.37]
+       line3(a,b,'#39434a',.13);a=b
+      }
+     }
+    }else line3([-L*.63,v*.998,H*.48],[L*.63,v*.998,H*.47],shades.roof,.07)
+   }
+  }
+  if(endInView(1)){
+   endPanel(L,W*.62,H*.365,H*.45,'#2d3842')
+   if(z>1.75)endPanel(L,W*.23,H*.38,H*.435,'#c7cdd0')
+  }
+  // Match the actual sloping surface, also visible from the side.
+  if(van)face([[L*.91,-W*.82,H*.571],[L*.91,W*.82,H*.571],[L*.64,W*.89,H*.85],[L*.64,-W*.89,H*.85]],'#476479')
+  if(endInView(-1)&&z>1.15){
+   endPanel(-L,W*.63,H*(van?.33:.36),H*(van?.40:.432),'#313d48')
+   if(van){
+    endPanel(-L,W*.22,H*.41,H*.476,'#d7dde0')
+    line3([-L,0,H*.48],[-L,0,H*.90],shades.faces[1],.09)
+   }
+  }
  }
 
- // Fine body highlights keep individual road vehicles legible
- // without adding a separate sprite layer or interfering with depth masking.
- if(!paint&&!truck&&!fire&&!ambulance&&z>1.15){
-  const side=p(0,W,0)[1]>p(0,-W,0)[1]?1:-1
-  const v=side*W*.99
-  line3([-L*.67,v,H*.43],[L*.67,v,H*.43],shades.faces[1],.12)
-  line3([-L*.61,v,H*.54],[L*.57,v,H*.54],shades.roof,.08)
- }
  if(z>2.2&&!train){
   const side=p(0,W,0)[1]>p(0,-W,0)[1]?1:-1
   const u=L*(still||truck?.90:model==='van'?.78:.48)
   line3([u,side*W,H*.63],[u+.04,side*(W+.21),H*.71],dark,.1)
   line3([u-.12,side*(W+.21),H*.71],[u+.11,side*(W+.21),H*.71],dark,truck||still?.24:.15)
-  if(!truck&&!still&&!ambulance){
+  if(!truck&&!still&&!ambulance&&model!=='van'){
    for(const a of [-.8,.26])line3([a,side*W,.71],[a+.19,side*W,.71],'#c4cbd0',.045)
-   if(['suv','wagon'].includes(model))for(const d of [-1,1])line3([L*roofFactor,d*.55,H+.075],[.35,d*.55,H+.075],dark,.075)
+   if(['suv','wagon'].includes(model))for(const d of [-1,1])line3([L*(model==='wagon'?-.70:-.61),d*.55,H+.075],[.35,d*.55,H+.075],dark,.075)
   }
  }
  if(police||ambulance||fire){
@@ -502,7 +575,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   const u=police?-L*.19:L*.49,du=police?.14:.18,w=W*.63
   const base=police?H:H*.92,top=base+.14
   if(u-du>=lo&&u+du<=hi){
-   const phase=extra.active?Math.floor((extra.now??0)/130)%6:-1
+   const flashTime=extra.now??Date.now()
    const prism=(v0,v1,h0,h1,col)=>{
     const ring=[[u+du,v0],[u+du,v1],[u-du,v1],[u-du,v0]]
     const tones=hdVehiclePalette(col)
@@ -516,8 +589,8 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    prism(-w,w,base,base+.035,'#26313e')
    for(const k of [-1,1]){
     const v0=k<0?-w:.045,v1=k<0?-.045:w
-    const red=k===1&&!ambulance
-    const on=k<0?phase===0||phase===1:phase===3||phase===4
+    const red=k===1&&!ambulance&&!extra.municipal
+    const on=beaconLit(extra.active&&!extra.parked,M.config.motion,flashTime,k===1?460:0)
     const color=red?(on?'#ff5362':'#853c4d'):(on?'#68b8ff':'#315c99')
     prism(v0,v1,base+.035,top,color)
     if(on&&M.t>.3&&z>1.3){
@@ -557,7 +630,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    const [X,Y]=p(u*L,W*v*.70,h)
    const R=clamp(z*.27,.75,3.75)
    // No screen-space halo over the body. The forward ground beam remains.
-   rect(c,X-R/2,Y-R/2,R*1.45,R*1.18,u===1?'#fff9dc':'#ff403c')
+   rect(c,X-R/2,Y-R/2,R*(train||u===1?1.45:1.04),R*(train?1.18:u===1?1.04:1.32),u===1?'#fff9dc':'#ff403c')
    if(indicator===v){const [I,J]=p(u*L,W*v*.94,h);rect(c,I-R*.48,J-R*.48,R*1.08,R*.98,'#ffb52e')}
   }
   if(train&&ends.front&&hi>=L&&vehicleEndVisible(1,p(L,W,0)[0]-p(L,-W,0)[0])){const [x,y]=p(L,0,H*.83),R=clamp(z*.23,.8,3);rect(c,x-R/2,y-R/2,R,R,'#fff9dc')}
@@ -717,7 +790,7 @@ export function animate(M){
    if(!dailyWalkRolls.has(key))dailyWalkRolls.set(key,stableRoll(key,'daily-pedestrian'))
    return dailyWalkRolls.get(key)<(extra?p.rush:p.rate)
   }
-  const police=policeFleetFrame(policeFleet),movingPolice=[]
+  const policeNow=Date.now(),police=policeFleetFrame(policeFleet,policeNow),movingPolice=[]
   if(s>.65){
    for(const v of refuseFleetFrame(refuseFleet)){
     const extra={kind:'refuse',active:v.active,parked:!v.moving,now:Date.now()}
@@ -739,7 +812,7 @@ export function animate(M){
     parkedDraws.push({p:[p.x,p.y],r:p.heavy?8.2:p.depot?5.3:2.4,draw:()=>vehicle(M,p.path,p.at??5,1,p.color,false,false,!!p.depot,null,!!p.heavy,{parked:true,kind:p.heavy?'semi':undefined,active:false})})
    }
    for(const v of police.vehicles){
-    const extra={kind:'police',municipal:v.kind==='municipal',active:false,parked:!v.moving}
+    const extra={kind:'police',municipal:v.kind==='municipal',active:v.beacon,parked:!v.moving,now:policeNow}
     if(v.moving){movingPolice.push({...v,extra});if(traffic)continue}
     const p=v.moving?along(v.path,v.at).slice(0,2):[v.bay.x,v.bay.y]
     if(inside(p,walkBounds))parkedDraws.push({p,r:2.4,draw:()=>vehicle(M,v.path,v.at,1,1,false,false,false,null,false,extra)})

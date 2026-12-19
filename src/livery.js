@@ -2,8 +2,13 @@
 const operators={
  '254':'ČSAD Tišnov / ZDAR','255':'ČSAD Tišnov / ZDAR','271':'ČSAD Tišnov / DOPAZ','272':'ČSAD Tišnov / DOPAZ','273':'ČSAD Tišnov','274':'ČSAD Tišnov','275':'ČSAD Tišnov / ZDAR','276':'ČSAD Tišnov','277':'ČSAD Tišnov'
 }
-export function livery(run){
+export function livery(run,mode){
  const line=String(run?.line||''),operator=run?.operator||operators[line]||(['S2','S22','R19'].includes(line)?'České dráhy':'')
+ // Regional IDS JMK bus paint, not a claim about a specific dispatched bus.
+ // https://www.idsjmk.cz/a/novavozidla.html
+ if(mode==='bus'&&(run?.scheduleSource==='IDS JMK'||operators[line]||!run)){
+  return {base:'#f0f0ee',stripe:'#c9233b',lower:'#aeb6bd',roof:'#c9233b',upper:'#343e48',door:'#394653',nose:'#e8e9e9',mark:'#27568e',operator}
+ }
  if(/regiojet/i.test(operator))return {base:'#f5cf25',stripe:'#24252b',lower:'#e3ae19',roof:'#dddddb',upper:'#30343d',operator}
  if(/leo express/i.test(operator))return {base:'#252930',stripe:'#c99235',lower:'#181c21',roof:'#33363a',upper:'#d9b469',operator}
  if(run?.category==='rj'&&/öbb|austrian/i.test(operator))return {base:'#c5303b',stripe:'#ecebe4',lower:'#631e29',roof:'#6f7376',upper:'#34383d',operator}

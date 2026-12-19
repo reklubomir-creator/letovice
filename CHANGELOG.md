@@ -1,3 +1,7 @@
+# 1.9.14.77
+
+- Odlišené hatchbacky, sedany, kombíky, SUV a dodávky; čitelnější kabiny nákladních aut, návěsy a prosklená autobusová karoserie. Autobusy IDS JMK v bílé, červené a stříbrné s modrým detailem; vybrané kamiony s oranžovými majáky a občasné majáky IZS při simulovaných výjezdech. Trasy, rozměry a jízdní řády beze změny.
+
 # 1.9.14.76
 
 - Klepnutý čtvereček se krátce zvýrazní před otevřením výběru čísla. Zapsat lze pouze čísla s dostupnou nápovědou; dosavadní zápisy se nemažou.
