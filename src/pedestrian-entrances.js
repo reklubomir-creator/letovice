@@ -1,3 +1,4 @@
+import {busTerminal} from './bus-terminal-building.js'
 import {shopFronts} from './retail.js'
 import {buildingProfile} from './building-types.js'
 import {apartmentFacadeLayout,schoolEntrance} from './buildings.js'
@@ -14,6 +15,9 @@ export function buildingEntrances(buildings,area,r){
    if(L<3||L>60)continue
    let fs=[]
    if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
+   else if(b.id===busTerminal.id){if(j===busTerminal.entry)fs=[busTerminal.entryT]}
+   else if(b.id===273611448){if(j===3)fs=[.22,.55]}
+   else if(b.id===273611449||b.id===273611450||b.id===273611452)continue
    else if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
    else if(b.id===113989789||b.id===282549737){if(j===3)fs=[.5]}
    else if(b.id===283440785){if(Math.min(p[0],q[0])<239)fs=[.5]}

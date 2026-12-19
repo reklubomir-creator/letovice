@@ -99,6 +99,15 @@ export const widths={motorway:12,trunk:9,primary:8,secondary:7.6,tertiary:6.4,re
 // Local corrections to the historical OSM snapshot (December 2026).
 export const removedBytexIds=[113988768,113990187,113989522,113989552]
 export const nadrazniParkingId=-20408
+export const stationRiversideShed=113990104
+// Model metres from the June 2026 panorama and ČÚZK ortho; the covered
+// passage is the real gap between two buildings, not through either one.
+export const stationFootways=[
+ {id:-273611448,w:1.75,pts:[[-218.0,-1027.9],[-220.3,-1040],[-222.6,-1055.45],[-224.2,-1066.8]]},
+ {id:-273611449,w:1.6,pts:[[-222.6,-1055.45],[-227,-1054.9],[-232,-1054.0],[-236,-1053.45]]},
+ {id:-432451779,w:1.65,pts:[[-213.7,-1166.9],[-212.7,-1169.2],[-213.5,-1175.5]]}
+]
+
 // User-confirmed parking beside the planted island; approximate local metres.
 export const squareParkingId=-170304
 export const squareParkingRow=[[-159.5,-33.35],[-143.25,-30.5]]
@@ -266,6 +275,12 @@ export function cityData(city,sq){
  zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),parallelRow:squareParkingRow,crossRow:true})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
+  if(id===stationRiversideShed){
+   // The small roof is behind the railing and below street grade, not
+   // a house sitting on the sidewalk. Keep its narrow bank-side footprint.
+   rings=rings.map(ring=>ring.map(([x,y])=>[x+1.12,y]))
+   k='shed';l=1;roof=[]
+  }
   // ZŠ Komenského: the mapped outer ring ends with a 0.5 m-wide,
   // nearly retraced spur. Trim only this verified source geometry artifact.
   if(id===55935891){
@@ -398,6 +413,7 @@ export function cityData(city,sq){
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
+ for(const {id,w,pts} of stationFootways)lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.17
+# Checkpoint 19.12.2026 – 1.9.14.18
+
+- Pěší napojení u nádraží a zákryt přístřešků ověřen vůči půdorysům a jízdním pruhům. [Podklady](STATION-WALKS.md).
 
 - Čtyři označníky u ZUŠ jsou těsně za obrubníkem. Stanoviště 05 a jízdní řády beze změny.
 

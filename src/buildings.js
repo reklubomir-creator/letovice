@@ -55,6 +55,7 @@ export const special=new Map([
  [113989454,['#f4cd96','#934933',2,8.7,'library']],
  [113989492,['#fff6df','#726375',4,13.8,'school']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
+ [113990104,['#777e78','#55594f',1,1.58,'station-shed']],
  [273611448,['#fff1d2','#504958',2,8.4,'station']],
  [busTerminal.id,busTerminal.spec],
  [113989971,['#ead79d','#535c61',1,4.1,'capkova']],
@@ -330,6 +331,7 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
+ if(kind==='station-shed'){c.restore();return}
  if(kind==='bus-terminal'){
   drawBusTerminalFacade(a,L,h,f.j,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return
  }
@@ -1348,6 +1350,10 @@ function fortna(a,b){
   if(!zbuf)a.hits.push([b.id,[w(0,-half,wall),w(L,-half,wall),w(L,half,wall),w(0,half,wall)],Math.max(w(0,0,0)[1],w(L,0,0)[1])])
  })
 }
+export function terminalShelterTop(point,roof,base,s){
+ const height=3.6,depth=((base-329)*RELIEF+height*UP)*s
+ return roof.map(p=>[...point(...p,height,base),depth])
+}
 export function buildings(a,city){
  const {P,point,visible,s,cam,add,poly,box,line}=a
  if(s>=1.15&&typeof Path2D==='function')a.zbuf=makeDepth(a.w,a.h)
@@ -1417,7 +1423,7 @@ export function buildings(a,city){
   if(b.wing==='office'){H=7.6;levels=2;color='#c7422d'}
   let roof=mix(spec?.[1]||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)],P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):['albert','coop','firestation','capkova','mas11','primary','arts-annex','station-shed'].includes(kind)?[]:roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
@@ -1478,19 +1484,20 @@ export function buildings(a,city){
   })
  }
  restoreRail?.()
- a.zbuf?.finish()
- if(s<.5)return
- for(const {posts,roof} of city.terminalShelters||[]){
+ if(s>=.5)for(const {posts,roof} of city.terminalShelters||[]){
   const [x,y]=point(...posts[1])
   if(!visible(x,y,s*14))continue
   const base=cam.height(...posts[1])
+  const vertices=terminalShelterTop(point,roof,base,s),top=vertices.map(([x,y])=>[x,y])
+  // The roof is opaque above the actual footway. Register it before
+  // finish() just like a building face, so it only covers walkers behind it.
+  const key=a.zbuf?.face(0,vertices)
   add(y,()=>{
    for(const p of posts)line([point(...p),point(...p,3.4,base)],P.ink,.19*s)
-   const top=roof.map(p=>point(...p,3.6,base))
-   poly(top.map(([u,v])=>[u,v+.25*s]),P.ink)
-   poly(top,P.snow,P.stone,.1*s)
+   a.paint(key,()=>poly(top,P.snow,P.stone,.1*s))
   })
  }
+ a.zbuf?.finish()
 }
 
 // Approximate hose-drying tower from the dated SDH photo, at the junction of the two wings.

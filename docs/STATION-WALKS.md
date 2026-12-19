@@ -1,0 +1,4 @@
+# Pěší cesty u nádraží
+- [Uliční panorama z června 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=KeewFsHPiTsXPePG7Eegpg&heading=254) a [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer) potvrzují uliční chodník u vlakové stanice, skutečnou mezeru mezi budovami a nízkou kůlnu za zábradlím na straně řeky. Její výška a modelový odstup chodníku jsou odhady.
+- Autobusová budova má pěší napojení na doložený vstup od nástupišť ([snímek DOPAZ](https://dopaz.cz/wp-content/uploads/2025/03/terminal.jpg)). Chodci nemají cíle na slepých fasádách. Průchod u vlakového nádraží nekříží koleje.
+- Střechy otevřených přístřešků se účastní hloubkového maskování. Chodec před střechou zůstává vidět; za ní se zákryt zachová. Polohy silnic, stanovišť a hlavních půdorysů se nemění.

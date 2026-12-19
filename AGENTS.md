@@ -11,6 +11,7 @@
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
 ## Trvalá omezení
+- Při každé změně budovy ověř půdorys i vizuální přesahy vůči chodníkům a jízdním pruhům. Zkontroluj skutečné pěší trasy a zákryt: chodec před stavbou je vidět, za ní se správně schová. Otestuj z různých natočení; nevytvářej průchody ani dveře bez podkladu (zadání 19.12.2026).
 - Letovice Live zůstává deaktivováno včetně všech vstupů. Návrat jen po výslovném souhlasu a prokázání plynulosti. Zachovej GPS, sledování a animace dopravy.
 - Advent: uživatel 18.12.2026 výslovně schválil administraci přímo v mapě, výhradně bezplatně bez aktivované fakturace či platební karty. Původní zákaz administrace je zrušen. Zachovat stávající okénka, ZIP import a pravidla odemykání. Klientské heslo nezajišťuje soukromí.
 - U přejezdů ověř skutečný typ, délky, čepy, směry, výstražníky, světla a synchronizaci. Odhady označ. Testuj pokrytí pruhů, odstup od kolejí a okolí, zastavení i rozjezd z obou stran a oba stavy ve čtyřech natočeních. Na mimoúrovňová křížení závory nepatří.
@@ -40,7 +41,8 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.17 | označníky 01–04 k obrubníku u ZUŠ | v práci | čeká na ověření | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.18 | nádražní pěší koridory, přístupy a zákryt pod přístřešky | v práci | čeká na ověření | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.17 | označníky 01–04 k obrubníku u ZUŠ | 1945f04 | 325/325, build, mobilní i desktopový náhled a HTTPS Pages #491 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.16 | průběžný obrubník od viaduktu po konec ZUŠ podle fotek | 2eb9449 | 324/324, build, 3 vizuální pohledy a HTTPS Pages #490 ověřeny | schváleno uživatelem 19.12.2026; navazuje posun označníků
 - 19.12.2026 | 1.9.14.15 | odbavovací budova Nádražní 1146/38 podle snímků DOPAZ, požadavek dle mobilního snímku | 4e53b10 | 323/323, build, 3 vizuální pohledy a HTTPS Pages #489 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.14 | lokální chodník pod ELP u ZUŠ po mobilní připomínce | 5b20b0a | 322/322, build, 3 vizuální pohledy a HTTPS Pages #488 ověřeny | ruční přejímka čeká

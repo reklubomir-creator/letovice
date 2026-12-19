@@ -1,3 +1,7 @@
+# 1.9.14.18
+
+- Průchozí chodník a mezera u vlakové stanice, napojení vstupu bus terminálu a správný hloubkový zákryt přístřešků. Nízká kůlna zůstává za chodníkem u řeky.
+
 # 1.9.14.17
 
 - Čtyři označníky autobusových stanovišť u ZUŠ těsně za schválenou hranou chodníku, bez změny jízdních tras.
