@@ -1,4 +1,4 @@
-# Checkpoint 19.12.2026 – adventní správa 1.9.13.1
+# Checkpoint 19.12.2026 – adventní správa 1.9.13.2
 
 - Nová okénka: nejprve fotografie a pod ní víceřádkový text nápovědy, podle č. 16. Stávající č. 16 je beze změny.
 

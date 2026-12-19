@@ -1,3 +1,7 @@
+# 1.9.13.2
+
+- Bílý text nápovědy na modré kartě zůstává čitelný i ve světlém režimu.
+
 # 1.9.13.1
 
 - U nových adventních okének je nejprve fotka a pod ní skutečný text nápovědy se zachovanými řádky. Formulář má samostatná pole pro obojí. Okénko č. 16 je beze změny.

@@ -350,7 +350,7 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 :root[data-theme=light] #credits{color:#263f5a;background:#f2f7fbed;text-shadow:none}
 :root[data-theme=light] #gpsBadge::after{background:#c82f3a}
 :root[data-theme=light] #gpsBadge[data-live=yes]::after{background:#118446}
-:root[data-theme=light] #panel :is(p,small,.row small,.meta){color:#344d69}
+:root[data-theme=light] #panel :is(p:not(.window-hint),small,.row small,.meta){color:#344d69}
 :root[data-theme=light] #panel :is(h3,.gps-status strong,.trip-status b){color:#80500c}
 :root[data-theme=light] #panel a,:root[data-theme=light] .air-links{color:#125b95}
 :root[data-theme=light] .row+.row,:root[data-theme=light] .flight,:root[data-theme=light] .timetable :is(th,td){border-color:#cdd8e4}
