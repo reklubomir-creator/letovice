@@ -18,10 +18,11 @@ const cometPaths=[
  [[.13,.37],[.36,.18],[.65,.16],[.93,.26],[1.18,.42]],
 ]
 const close=p=>[...p,p[0]]
-export function paintPhotoMotif(a,Pole,type){
+export function paintPhotoMotif(a,Pole,type,towardRoad){
  const {point,s,t,P,line,glow,visible}=a
  if(s<.9||!visible(...point(...Pole),9*s))return
- const comet=type==='comet',B=comet?[1,0]:[0,1],off=comet?.32:1.04,H=comet?4.47:4.65
+ const comet=type==='comet',B=comet?[1,0]:towardRoad,off=comet?.32:1.04,H=comet?4.47:4.65
+ if(!B)return
  const p=(u,v)=>point(Pole[0]+B[0]*(off+u),Pole[1]+B[1]*(off+u),H-v)
  const L=(path,col,w)=>line(path.map(([u,v])=>p(u,v)),col,w*s)
  const blue=t>.20?'#1648ff':'#63718b',rim=t>.20?(comet?'#e1f4ff':'#73b5ff'):'#9aa9c5'

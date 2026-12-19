@@ -460,9 +460,19 @@ function streetFurniture(lines,crossings,buildings,zones,props){
   const k=x+','+y;if(!used.has(k))used.set(k,[]);used.get(k).push(p);return true
  }
  // The square's existing decorative lanterns and garland attachments stay fixed.
+ const squareRoad=motor.find(l=>l.id===69728072)
  for(const [id,x,y,h] of squareLightAnchors){
-  const p=[x,y]
-  if(clearance.lamp(p)&&reserve(p))lamps.push({p,h,id,name:'Masarykovo náměstí',source:'decoration'})
+  const p=[x,y],lamp={p,h,id,name:'Masarykovo náměstí',source:'decoration'}
+  if(!clearance.lamp(p)||!reserve(p))continue
+  if(squareRoad&&photoSquareStar(lamp)){
+   let closest=null
+   for(let i=1;i<squareRoad.pts.length;i++){
+    const n=nearest(p,{a:squareRoad.pts[i-1],b:squareRoad.pts[i]})
+    if(!closest||n.d<closest.d)closest=n
+   }
+   if(closest?.d>0)lamp.towardRoad=[(closest.q[0]-x)/closest.d,(closest.q[1]-y)/closest.d]
+  }
+  lamps.push(lamp)
  }
  // Visual reference shows independent bells on both sides, not a joined garland.
  for(const {side,y,offsets} of tyrsovaBells){

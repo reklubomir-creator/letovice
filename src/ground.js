@@ -709,7 +709,7 @@ export function ground(a,data,trees){
  if(s>1){
   for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
   drawStreetGarlands(a,details.garlands||[])
-  for(const {p,h,attachment,source,id,side} of details.lamps||[]){
+  for(const {p,h,attachment,source,id,side,towardRoad} of details.lamps||[]){
    if(!inside(p,a.bounds))continue
    const [x,y]=proj(p),H=attachment?y-point(...p,attachment+.3)[1]:h*s
    if(!visible(x,y,s*10))continue
@@ -723,7 +723,7 @@ export function ground(a,data,trees){
    if(inPark||road||west){if(a.t>.18)glow(x,y,2.1*s,'#ead6a9',.19*a.t)}
    else if(source==='estimated'){if(a.t>.1)glow(x,y,4.2*s,'#ffb040',.19*a.t)}
    else glow(x,y,6*s,'#ffb040',.2+.22*a.t)
-   add(y,()=>{draw(a,x,y,H);if(star||comet)paintPhotoMotif(a,p,comet?'comet':'star')})
+   add(y,()=>{draw(a,x,y,H);if(star||comet)paintPhotoMotif(a,p,comet?'comet':'star',towardRoad)})
    spriteMask(a,x,y,H,(b,X,Y)=>draw(b,X,Y,H),a.depthY(...p))
 
   }

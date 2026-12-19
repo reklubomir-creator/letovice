@@ -1,3 +1,7 @@
+# 1.9.14.98
+
+- Modré hvězdy na silničních lampách náměstí jsou zavěšené směrem do vozovky i v obloucích. Polohy lamp a jiná výzdoba se nemění.
+
 # 1.9.14.97
 
 - Průchodní 1001/2 má východní terakotové balkony, zvýšený vstup, fotovoltaiku a dlážděné parkování podle fotografií. Družstevní 904/2 má přilehlou garáž, světelnou tabuli a zachované pěší napojení kolem garáže.

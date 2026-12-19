@@ -1,5 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.97
+# Checkpoint 19.12.2026 – 1.9.14.98
 
+- [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
+- Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 - [Průchodní a Družstevní 2](PRUCHODNI.md): fotografie, balkony, překreslená stání, přilehlá garáž a světelná reklama.
 - [Výzdoba z večerních snímků](PROSINCOVA-SVETLA.md): AK Elektro, tři komety u Alberta, náměstí a Kavárna K+K; detail brány navazuje na sousední stavby.
 - [Hasičská zbrojnice](HASICKA.md): doložená čtvery vrata, krytý vstup, sv. Florián a stromy mimo výjezdy; současná sezónní fasádní výzdoba není doložená.
@@ -44,11 +46,3 @@
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.
 - Po načtení se pěší grafy dopočítávají v krátkých dávkách; dopravní trasy se nemapují předčasně. [Měření](STARTUP-MOTION.md).
 - Dva protější domy u přechodu 1097/3 a 1098/3a: oblý štít, vikýře, průčelí a podélná zálivová stání bez zásahu do chodníku.
-- Okénka: veřejně 24. 12. 2026 od 12:00 českého času; do té doby informace a funkční vstup heslem. Správa beze změny.
-- U pekárny jsou šikmá stání, před Lotexem už mapa nepředstírá podélná stání. Řetězy jen na hlavních průčelích této řady domů.
-- Sdílení: vánoční stromek jako ikona kompaktního náhledu; po Vánocích se k podobě mapy a znaku města teprve vrátit. Bez automatického přepnutí.
-- Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
-- Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Navázal dům 215/9 s markýzou. [Podklady a kontrola](SQUARE-FACADES.md).
-- Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
-- Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
-- Další krok: ruční kontrola škol v mapě. Bez dalšího zadání neměnit schválené průčelí, parkování ani dopravní režim. STOP.
