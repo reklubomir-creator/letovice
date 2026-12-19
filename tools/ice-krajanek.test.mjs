@@ -2,8 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
+import {activityTime} from '../src/day-rhythm.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
-import {krajStep,drawKrajanek,krajDaylight} from '../src/ice-krajanek.js'
+import {krajStep,drawKrajanek,krajIsOpen,krajLift} from '../src/ice-krajanek.js'
 test('Krajánek stays between the facade and bus apron for a full cycle',()=>{
  const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
  const city=cityData(read('city'),read('square')),space=pedestrianClearance(city)
@@ -18,12 +19,17 @@ test('Krajánek stays between the facade and bus apron for a full cycle',()=>{
  }
 })
 
-test('Krajánek follows the previous daylight schedule',()=>{
- assert.equal(krajDaylight(7,0),false)
- assert.equal(krajDaylight(8,0),true)
- assert.equal(krajDaylight(12,0),true)
- assert.equal(krajDaylight(18,.55),false)
- assert.equal(krajDaylight(20,0),false)
+test('Krajánek stays after sunset, but closes at 18:00 Prague time',()=>{
+ const hour=stamp=>activityTime(Math.floor(Date.parse(stamp)/60000)).hour
+ assert.equal(krajIsOpen(hour('2026-12-19T07:59:00+01:00')),false)
+ assert.equal(krajIsOpen(hour('2026-12-19T08:00:00+01:00')),true)
+ assert.equal(krajIsOpen(hour('2026-12-19T17:59:00+01:00')),true)
+ assert.equal(krajIsOpen(hour('2026-12-19T18:00:00+01:00')),false)
+})
+test('Krajánek jumps visibly and lands again on the same safe path',()=>{
+ assert.equal(krajLift(krajStep(0).jump),0)
+ assert.ok(krajLift(krajStep(.72*.78*.5).jump)>.75)
+ assert.equal(krajLift(krajStep(.72*.99).jump),0)
 })
 
 test('Krajánek has lace, green scarf and gold spool without leaking canvas styles',()=>{

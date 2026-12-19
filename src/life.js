@@ -10,7 +10,7 @@ import {bodyClass,carDimensions,specialLoad,trainBody,vehiclePalette,vehicleCabP
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
-import {krajStep,drawKrajanek,krajDaylight} from './ice-krajanek.js'
+import {krajStep,drawKrajanek,krajIsOpen} from './ice-krajanek.js'
 import {beetleLayout,beetleFrame} from './christmas-beetle.js'
 import {roadPose} from './road-collision.js'
 import {byId} from './places.js'
@@ -871,7 +871,7 @@ export function animate(M){
   }
   function walk(queue,free,clearTrack){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
-  if(krajDaylight(activity.hour,M.t)&&inside([-171,-24],walkBounds)){
+  if(krajIsOpen(actual.hour)&&inside([-171,-24],walkBounds)){
    const mascot=krajStep(config.motion?time:0),[u,v]=M.screen(...mascot.p)
    if(free(mascot.p,mascot.r)&&roomFor(mascot.p,mascot.r,occupied)&&clearance.safe(mascot.p,mascot.r)){
     occupied.push(mascot)

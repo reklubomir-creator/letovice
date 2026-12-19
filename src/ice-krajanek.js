@@ -1,4 +1,6 @@
-export const krajDaylight=(hour,darkness)=>hour>=8&&hour<20&&darkness<.5
+// Real local opening window, independent of twilight or the map's lighting preview.
+export const krajIsOpen=hour=>hour>=8&&hour<18
+export const krajLift=jump=>.78*jump
 // North-facing storefront, 1.08 metres from the wall.
 export function krajStep(time){
  const t=time/.72,n=Math.floor(t),u=Math.min(1,(t-n)/.78)
@@ -25,7 +27,7 @@ export function drawKrajanek(M,{p,jump,wave}){
  const deeps='#163d32',green='#276044',lightGreen='#44805a',cream='#ffe2ad',sand='#d2a16a',ink='#143c32',red='#cb4e28',redLight='#ef713b'
  c.save();c.translate(x,y);c.scale(z,z)
  ellipse(0,0,.60-.08*jump,.19,'#23334856')
- c.translate(0,-.31*jump);c.rotate(.039*wave)
+ c.translate(0,-krajLift(jump));c.rotate(.065*wave)
  // Rounded green boots.
  for(const i of [-1,1]){
   ellipse(i*.26,-.32,.175,.28,deeps)

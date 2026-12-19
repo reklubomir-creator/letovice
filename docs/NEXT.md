@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.66
+# Checkpoint 19.12.2026 – 1.9.14.67
+
+- Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
 

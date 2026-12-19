@@ -1,3 +1,7 @@
+# 1.9.14.67
+
+- Krajánek u zmrzliny viditelně skáče a zůstává u okénka i po setmění, do 18:00 skutečného času v Letovicích.
+
 # 1.9.14.66
 
 - V Okénkách je bez hesla původní adventní hrací mapa. Vybraná čísla se zaznamenávají přímo do polí, ukládají se výhradně v prohlížeči a lze je upravit nebo vynulovat. Režim zpřístupnění fotek a nápovědy se nemění.
