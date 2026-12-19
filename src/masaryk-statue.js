@@ -59,7 +59,7 @@ export function drawMasarykStatue(a){
  }
  faces.sort((a,b)=>a.depth-b.depth)
  a.add(y,()=>{
-  for(const f of faces)a.paint(f.key,()=>a.poly(f.pts,mix(f.fill,P.shadow,t*.13),s>=1.45?mix('#574e48',P.ink,.28)+'c8':undefined,.105*s))
+  for(const f of faces)a.paint(f.key,()=>a.poly(f.pts,mix(f.fill,P.shadow,t*.13),s>=1.45?mix('#574e48',P.ink??P.shadow,.28)+'c8':undefined,.105*s))
   if(!zbuf)for(const f of faces)a.hits.push([id,f.pts,y])
  })
 }

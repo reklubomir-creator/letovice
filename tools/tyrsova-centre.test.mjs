@@ -50,9 +50,10 @@ test('Masaryk statue stands in the school garden, clears the street and exposes 
  assert.ok(!insideBuilding(p)&&tyrsovaAxis(p[1])[0]-p[0]>8)
  assert.ok(places.some(a=>a.id==='masaryk-socha'&&a.ids.includes(id)))
  const faces=[]
- const draws=[]
- drawMasarykStatue({s:9,cam:{height:()=>329},point:(x,y,z)=>[x*9,y*9-z*8],visible:()=>true,zbuf:{face:(id,pts)=>{faces.push({id,pts});return 1}},P:{shadow:'#413f56'},t:.5,add:(_,f)=>draws.push(f),paint:(_,f)=>f(),poly:()=>{}})
+ const draws=[],ink=[]
+ drawMasarykStatue({s:9,cam:{height:()=>329},point:(x,y,z)=>[x*9,y*9-z*8],visible:()=>true,zbuf:{face:(id,pts)=>{faces.push({id,pts});return 1}},P:{shadow:'#413f56',ink:'#282333'},t:.5,add:(_,f)=>draws.push(f),paint:(_,f)=>f(),poly:(_,fill,outline)=>ink.push([fill,outline])})
  assert.ok(faces.length>70&&faces.every(x=>x.id===id));draws.forEach(f=>f())
+ assert.ok(ink.every(([fill,outline])=>/^#[0-9a-f]{6}$/.test(fill)&&/^#[0-9a-f]{8}$/.test(outline)))
 })
 test('the ice-cream frontage has two brand lines and three individually lit menu borders',()=>{
  const labels=[],chains=[],glows=[],noop=()=>{}

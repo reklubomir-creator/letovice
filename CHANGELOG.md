@@ -1,3 +1,7 @@
+# 1.9.14.82
+
+- Revize západní části města od Halasovy, Podlesí a Lesné přes U Královce a Rybníky po Českou a sever Nádražní: 58 upřesněných barev střech a 27 doložených samostatných stromů. Mrázkova keramička má čitelnější historické průčelí, samostatný cihlový komín a kartu. Půdorysy, mosty, parkování a trasy se nemění.
+
 # 1.9.14.81
 
 - Tyršova podle Street View z července 2026: navazující chodníky i přes snížené vjezdy, skutečná dvoupodlažní klubovna AFK s plochou střechou, nápisem, znakem a dlážděným předpolím. Modré zvonky a Masarykova socha mají lepší kontrast proti sněhu. Doplněno pět doložených stromů. Přejezd a řízení dopravy beze změny.

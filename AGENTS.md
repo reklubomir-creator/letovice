@@ -10,6 +10,9 @@
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
+## Letovice západně od kolejí 19.12.2026
+- Navázat na Tyršovu za přejezdem v celé západní zástavbě: Halasova, Podlesí, Lesná, Na Lavičkách, U Královce, Rybníky, Česká a vzdálenější severní úsek Nádražní. Kromě budov zahrnout doložené stromy; nepřidávat neurčité průchody ani parkovací místa. [Evidence rozsahu](docs/WEST-OF-RAIL.md).
+
 ## Tyršova – návaznost, AFK, kontrast a zeleň 19.12.2026
 - Uživatel žádá opravit nenavazující chodníky a klubovnu AFK podle Street View. Zvonky a socha T. G. Masaryka na světlém podkladu splývají, zvýšit kontrast bez změny polohy. Do navazující revize celé části za kolejemi zahrnout i doložené stromy. [Prameny](docs/TYRSOVA-SOUTH.md).
 
@@ -80,6 +83,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.81 | korekce Tyršovy podle Street View | [2010f7e](https://github.com/reklubomir-creator/letovice/commit/2010f7e3f624bffbba5769ac0cf160911edde1e4) | [CI #555](https://github.com/reklubomir-creator/letovice/actions/runs/50522509852) zachytila chybějící barvu ve zkoušce kontrastu sochy; nenasazeno, oprava převzata do 1.9.14.82 | nenabylo účinnosti
 - 19.12.2026 | 1.9.14.80 | Tyršova SŠ–P6815: osm úseků dlažby a čtyři barvy střech; poznámka v kartě radnice; míjení nákladních aut u přechodu na I/43 | [99919a6](https://github.com/reklubomir-creator/letovice/commit/99919a68045073e051966f94853f0258de52502e) | 437/437, 361 konfigurací míjení, Chromium včetně karty na mobilu, pět shodných živých modulů, [nasazení #554](https://github.com/reklubomir-creator/letovice/actions/runs/50520825837) ověřeno | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.79 | detail fasády radnice, zachovaná nesouosost štítu a vstupu; zrušený plot u SŠ na Tyršově | [708a4c6](https://github.com/reklubomir-creator/letovice/commit/708a4c67a77bdc501e959047bd5975dff65c68bf) | 433/433, denní a noční náhledy Chromium desktop/mobil, pět shodných živých modulů, [nasazení #553](https://github.com/reklubomir-creator/letovice/actions/runs/50520289183) ověřeno | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.78 | stříbrná Policie ČR s modrožlutými polepy, odlišená městská policie, ZZS JmK a letovická cisterna | [bf84344](https://github.com/reklubomir-creator/letovice/commit/bf8434410c255ba77ac15d78b6d6c79d7ff5e5df) | 432/432, čtyři denní/noční směry, desktop a mobilní Chromium, dva shodné živé moduly, [nasazení #552](https://github.com/reklubomir-creator/letovice/actions/runs/50519243544) ověřeno | ruční přejímka čeká

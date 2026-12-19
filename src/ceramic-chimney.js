@@ -3,11 +3,11 @@ import {mix} from './palette.js'
 // KODA record 4354, survey 26 March 2009. Height and radii are illustrative.
 export const ceramicChimney={id:-170305,position:geo([16.5722431,49.5482989]),height:18,baseRadius:1.55,topRadius:.95}
 export const storkSeason=date=>{const m=Number(date?.slice(5,7));return m>=4&&m<=8}
-export function chimneyGeometry(){
- const {position:[x,y],height:H,baseRadius:R,topRadius:r}=ceramicChimney
+export function chimneyGeometry(profile=ceramicChimney){
+ const {position:[x,y],height:H,baseRadius:R,topRadius:r,glazed}=profile
  const ring=(z,rad)=>Array.from({length:12},(_,i)=>[x+rad*Math.cos(i*Math.PI/6),y+rad*Math.sin(i*Math.PI/6),z])
  const levels=[[0,R],[1.3,R],[H-.85,r],[H-.65,r*1.16],[H,r*1.16],[H+.12,r*1.16],[H+.18,r*1.38],[H+.55,r*1.45]].map(([z,rad])=>ring(z,rad))
- const colors=['#875743','#aa624a','#75463c','#b36b4e','#705044','#604b35','#795e3e']
+ const colors=glazed?['#8c614e','#965e46','#754f42','#ab7554','#596660','#a79160','#865344']:['#875743','#aa624a','#75463c','#b36b4e','#705044','#604b35','#795e3e']
  const faces=[]
  for(let k=0;k<levels.length-1;k++)for(let i=0;i<12;i++){
   const j=(i+1)%12
@@ -16,18 +16,18 @@ export function chimneyGeometry(){
  faces.push({points:levels.at(-1),color:'#6e5235',shade:.08})
  return faces
 }
-export function drawCeramicChimney(a){
- const {id,position:[x,y],height:H}=ceramicChimney
+export function drawCeramicChimney(a,profile=ceramicChimney){
+ const {id,position:[x,y],height:H}=profile
  const {point,visible,s,cam,add,P,poly,line,zbuf}=a
  const base=cam.height(x,y),[X,Y]=point(x,y,0,base)
  if(!visible(X,Y,(H+4)*s))return
  const vertex=([u,v,z])=>[...point(u,v,z,base),(base-329)*RELIEF*s+z*UP*s]
- const faces=chimneyGeometry().map(f=>{const vs=f.points.map(vertex);return {...f,vs,key:zbuf?.face(id,vs),depth:vs.reduce((n,p)=>n+p[1]+p[2],0)/vs.length}})
+ const faces=chimneyGeometry(profile).map(f=>{const vs=f.points.map(vertex);return {...f,vs,key:zbuf?.face(id,vs),depth:vs.reduce((n,p)=>n+p[1]+p[2],0)/vs.length}})
  faces.sort((u,v)=>u.depth-v.depth)
  add(Y,()=>{
   for(const f of faces)a.paint(f.key,()=>poly(f.vs,mix(f.color,P.shadow,f.shade),P.ink,.07*s))
   const [tx,ty]=point(x,y,H+.55,base)
-  if(s>1.3){
+  if(s>1.3&&profile===ceramicChimney){
    for(let i=0;i<8;i++){
     const t=i*Math.PI/4
     line([[tx+Math.cos(t)*s*1.28,ty+Math.sin(t)*s*.51],[tx+Math.cos(t+.9)*s*1.36,ty+Math.sin(t+.9)*s*.56]],'#3e3228',.12*s)

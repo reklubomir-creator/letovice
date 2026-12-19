@@ -1,6 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.81
+# Checkpoint 19.12.2026 – 1.9.14.82
 
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
+- [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově. Jižní úsek až k přejezdu: [spojité chodníky, klubovna AFK a kontrast výzdoby](TYRSOVA-SOUTH.md).
 - U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
@@ -46,5 +47,4 @@
 - Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Navázal dům 215/9 s markýzou. [Podklady a kontrola](SQUARE-FACADES.md).
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).
 - Opraven chybný zákryt chodců před terminálem a dalšími fasádami v reliéfu. [Příčina a kontrola](STATION-WALKS.md).
-- Čtyři označníky u ZUŠ jsou těsně za obrubníkem. Stanoviště 05 a jízdní řády beze změny.
 - Další krok: ruční kontrola škol v mapě. Bez dalšího zadání neměnit schválené průčelí, parkování ani dopravní režim. STOP.

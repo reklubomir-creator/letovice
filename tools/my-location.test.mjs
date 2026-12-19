@@ -46,6 +46,9 @@ test('GPS movement estimate preserves vehicle at stops and ignores poor fixes',(
 })
 
 test('choosing a destination pauses GPS centering until the user resumes',t=>{
+ // This checks destination/follow state, not GPS tweening; wall time made
+ // the marker move during the assertion under heavier CI load.
+ t.mock.method(globalThis.performance,'now',()=>1000)
  let report
  const noop=()=>{}
  const button={dataset:{},setAttribute:noop},marker={dataset:{},hidden:true,style:{},setAttribute:noop}

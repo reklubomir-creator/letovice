@@ -1,3 +1,4 @@
+import {westOfRailTrees} from './west-of-rail.js'
 import {tyrsovaTrees} from './tyrsova-trees.js'
 import {paintAfkApron} from './afk-front.js'
 import {tyrsovaBayMarkings} from './tyrsova-centre.js'
@@ -782,19 +783,19 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTyrs=tyrsovaTrees.filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
- const hasTyrs=(x,y)=>reviewedTyrs.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
- for(const [x,y,h,pine] of reviewedTyrs)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)
+ const hasReviewedTree=(x,y)=>reviewedTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
+ for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)
  // Forest samples sorted by y with a 9 m jitter band.
  for(let i=forestStart(trees,B[1]-10);i<trees.length;i+=2){
   let Y=trees[i+1],X=trees[i]
   if(Y>B[3]+10)break
-  if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2]||isReplacedHavelParkTree(X,Y)||hasTyrs(X,Y))continue
+  if(Y<B[1]||Y>B[3]||X<B[0]||X>B[2]||isReplacedHavelParkTree(X,Y)||hasReviewedTree(X,Y))continue
   let n=(Math.imul(X,593)+Math.imul(Y,1171))>>>0
   plant(X,Y,5+n%8,n,n%5<3)
  }
- for(let [X,Y] of data.trees)if(inside([X,Y],B)&&!hasTyrs(X,Y))plant(X,Y,8,X*117|0,false)
+ for(let [X,Y] of data.trees)if(inside([X,Y],B)&&!hasReviewedTree(X,Y))plant(X,Y,8,X*117|0,false)
  if(inside(bartovaChestnut.p,B))plant(...bartovaChestnut.p,bartovaChestnut.height,473128,false,true)
  if(inside(havelParkTree.position,B))plant(...havelParkTree.position,havelParkTree.height,(Math.imul(-153,593)+Math.imul(36,1171))>>>0,false,true)
  drawHavelPaving(a)

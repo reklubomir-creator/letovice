@@ -1,3 +1,4 @@
+import {mrazekStack,mrazekWorks} from '../src/mrazek-works.js'
 import {masarykStatue} from '../src/masaryk-statue.js'
 import {wishingBell} from '../src/wishing-bell.js'
 import {decemberEvents} from '../src/square-december-events.js'
@@ -77,6 +78,10 @@ test('Vazby staveb a památek',()=>{
    assert.equal(p.id,'komin-keramika')
    assert.deepEqual([p.x,p.y],ceramicChimney.position)
    assert.equal(search.lookup(id,p.x,p.y,8)?.id,p.id)
+  }else if(id===mrazekStack.id){
+   assert.equal(p.id,"mrazkova-keramicka")
+   assert.deepEqual([p.x,p.y],mrazekWorks.position)
+   assert.equal(search.lookup(id,...mrazekStack.position,8)?.id,p.id)
   }else if(id===masarykStatue.id){
    assert.equal(p.id,'masaryk-socha')
    assert.deepEqual([p.x,p.y],masarykStatue.position)

@@ -1,3 +1,4 @@
+import {mrazekWorks,mrazekStack} from './mrazek-works.js'
 import {masarykStatue} from './masaryk-statue.js'
 import {wishingBell} from './wishing-bell.js'
 import {decemberEvents} from './square-december-events.js'
@@ -17,6 +18,7 @@ import {correctedAddresses} from './address-corrections.js'
 import {prepareOsmPlaces} from './osm-places.js'
 import {tree,along,norm,pointIn,bytexGroundId,nadrazniParkingId} from './geo.js'
 export const places=[
+ ['mrazkova-keramicka','Mrázkova keramička',...mrazekWorks.position,5.4,9,[mrazekWorks.id,mrazekStack.id],'Nádražní 452/11 · kulturní památka','Bývalá keramická továrna s ornamentálním průčelím a samostatným třicetimetrovým komínem. Zdobená fasáda je obrácena do dvora. Karta neoznačuje areál za volně přístupný.','mrazkova keramika keramicka nadrazni tovarna komín',[mrazekWorks.source,mrazekStack.source]],
  ['komin-keramika','Tovární komín s čapím hnízdem',...ceramicChimney.position,15,ceramicChimney.height,[ceramicChimney.id],'Nádražní 167/6','Cihlový komín Keramiky Letovice, poloha dle KODA č. 4354. Výška je odhad; čápi jsou sezónní simulace podle místní informace.','komin keramika capi hnizdo nadrazni 6'],
  ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi stromem a cestou u řeky stojí otevřený betlém s dřevěnými postavami otočenými k radnici.','strom trhy betlém centrum'],
  ['zvonicka-prani','Zvonička přání',...wishingBell.p,12,1.6,[wishingBell.id],'U vánočního stromu · Masarykovo náměstí','Dřevěná zvonička s nápisem Letovice a zvonkem schovaným pod obloukem. Model vychází z fotky ze zahájení adventu 2026; poloha vedle stromu je přibližná.','zvon zvonicka prani vanoce advent',[wishingBell.source]],
