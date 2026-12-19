@@ -31,6 +31,7 @@
 - Upravit bustu a okolí podle [fotografií z roku 2026](https://www.stredni-skola.cz/cs/90-vyroci-narozeni-vaclava-havla), [katalogu ÚSD AV ČR](https://www.pametnimista.usd.cas.cz/letovice-busta-vaclava-havla/) a ortofota ČÚZK. Zachovat bod, směr k Tyršově, strom za bustou a zimní motiv. Přidat světlé pásy v trávě a červenohnědé kládové lavičky. Rozměry a polohy detailů jsou odhady.
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.10 | busta Václava Havla, kamenné pásy a zimní parčík; zátěžová kontrola kamery dle rozpisu | e097b0a | 314/314, build, 6 vizuálních scén a HTTPS Pages #484 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.9 | 16 dětských hřišť a herních koutků, 13 zasněžených ploch, karty se zdroji | afa4835 | 314/314, build, 8 vizuálních scén a mobilní karta, HTTPS Pages #483 a čtyři moduly ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.8 | fasáda, východní vstup a nízká střecha Družstevní 904/2 | fd734ef | 312/312, build, 4 vizuální orientace a HTTPS Pages #482 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká
