@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.26
+# Checkpoint 19.12.2026 – 1.9.14.27
+
+- Okénka: veřejně 24. 12. 2026 od 12:00 českého času; do té doby informace a funkční vstup heslem. Správa beze změny.
 
 - U pekárny jsou šikmá stání, před Lotexem už mapa nepředstírá podélná stání. Řetězy jen na hlavních průčelích této řady domů.
 

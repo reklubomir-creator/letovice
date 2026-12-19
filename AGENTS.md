@@ -45,6 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.27 | veřejné odemčení 24. 12. v poledne, popis a zachované heslo; zvětšená ikona sdílení | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.26 | šikmé stání u pekárny, volno u přechodu a řetězy pouze na průčelích | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.25 | vánoční stromek v kompaktním náhledu sdíleného odkazu | 0760965 | 336/336, HTTPS metadata a PNG, Pages #499 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.24 | fasáda Lotex, Masarykovo náměstí 148/6, a ověření průchodu | f9d4fe1 | 335/335, mobilní a stolní zákryt chodců, 4 vizuální pohledy a HTTPS Pages #498 ověřeny | ruční přejímka čeká

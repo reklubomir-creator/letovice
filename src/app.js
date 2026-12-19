@@ -214,7 +214,9 @@ function bind(M){
  let adventUnlocked=false
  function openAdvent(){
   if(adventPublic()||adventUnlocked){openAvailableCalendar();return}
-  open('advent','Adventní okna','Testovací přístup do 24. prosince')
+  open('advent','Adventní okna','Veřejně od 24. prosince ve 12:00')
+  para('Fotky a nápovědy se na mapě zobrazí na Štědrý den ve 12:00, aby nepokazily překvapení při odhalování okének naživo.')
+  para('Máš heslo? Přihlášení funguje už teď.')
   const form=element('form',panel,null,'advent-login'),input=element('input',form),status=element('p',form)
   input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true;status.setAttribute('role','status')
   const submit=element('button',form,'Otevřít kalendář','row');submit.type='submit'

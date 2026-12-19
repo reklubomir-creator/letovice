@@ -5,8 +5,9 @@ import {adventPublic,adventAccess,calendar,windows} from '../src/advent.js'
 import {cityData,pointIn} from '../src/geo.js'
 import {makeSearch} from '../src/places.js'
 
-test('Okénka se veřejně odemykají přesně o pražské půlnoci na Štědrý den',()=>{
- const before=new Date('2026-12-23T22:59:59.999Z'),after=new Date('2026-12-23T23:00:00Z')
+test('Okénka se veřejně odemykají přesně v poledne českého času na Štědrý den',()=>{
+ const before=new Date('2026-12-24T10:59:59.999Z'),after=new Date('2026-12-24T11:00:00Z')
+ assert.equal(adventPublic(new Date('2026-12-24T00:00:00+01:00')),false)
  assert.equal(adventPublic(before),false)
  assert.equal(adventAccess('2025',before),false)
  assert.equal(adventAccess('2026',before),true)

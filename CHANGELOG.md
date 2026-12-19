@@ -1,3 +1,8 @@
+# 1.9.14.27
+
+- Veřejné odemčení adventních okének na Štědrý den ve 12:00 českého času, nová cedulka proti prozrazení překvapení předem. Přístup heslem a správa beze změny.
+- Zvětšený stromek, plné tmavé pozadí ikony až k okraji; systémové rámečky iOS nejsou součástí souboru.
+
 # 1.9.14.26
 
 - Podle ortofota upravený směr stání u pekárny a volný prostor před Lotexem. Vánoční řetězy zůstaly jen na pohledových fasádách této části náměstí.

@@ -1,6 +1,8 @@
 export {windows} from './advent-windows.js'
 const fileName=/^[-_a-z0-9]+\.(jpg|webp|png)$/i
-export const adventPublic=(now=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)>='2026-12-24'
+// Christmas Eve noon in Europe/Prague (CET, UTC+01:00).
+const publicAt=Date.parse('2026-12-24T12:00:00+01:00')
+export const adventPublic=(now=new Date())=>now.getTime()>=publicAt
 export const adventAccess=(password,now=new Date())=>adventPublic(now)||password==='2026'
 export function calendar(entries,addresses){
  const days=new Map()

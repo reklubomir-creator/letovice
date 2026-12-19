@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.9.14.26
+Verze 1.9.14.27
 
 Mapa pracuje v prohlížeči. Základ mapy načítá soubory z vlastního webu a nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Adventní správa běží odděleně: v nastavení mapy je odkaz k přihlášení správce. Mapa načítá jen zveřejněná okénka a při výpadku služby ponechá statický kalendář. [Návod ke správě](docs/ADVENT-ADMIN.md). Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
@@ -60,7 +60,7 @@ npm run import:okna -- okna.zip
 
 První spuštění ukáže kontrolu adres, fotografií a změny jednotlivých dní. Pro místní zápis přidejte `--apply`. Dny mimo ZIP zůstanou v kalendáři, stejně jako dřívější nápověda u stejné adresy, pokud novou ZIP neobsahuje. Na Windows použijte pro instalaci balíčků příkaz `python`. Pro CSV stačí Pillow. Openpyxl je potřeba pro XLSX a pillow-heif pro fotky HEIC/HEIF.
 
-Fotografie a adresy zveřejněte až po souhlasu. Heslo kalendáře před 24. prosincem omezuje přístup v rozhraní mapy. Adresy a fotografie už nahrané na GitHub Pages jsou technicky dostupné veřejně.
+Fotografie a adresy zveřejněte až po souhlasu. Heslo kalendáře před 24. prosincem 2026, 12:00 českého času, omezuje přístup v rozhraní mapy. Adresy a fotografie už nahrané na GitHub Pages jsou technicky dostupné veřejně.
 
 ## Doprava a počasí
 
