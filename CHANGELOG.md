@@ -1,3 +1,7 @@
+# 1.9.14.95
+
+- Zámecká podle srpnového panoramatu: skutečné východní křídlo Valea Caffé, odlišené dvojí průčelí, dvorní zahrádka, nevyznačené štěrkové stání a historická průjezdná brána.
+
 # 1.9.14.94
 
 - Hasičská zbrojnice: čtyři prosklená vrata, krytý vstup a věž podle fotografií. Na trávníku doplněna socha sv. Floriána s vlastní kartou, zeleň ověřena podle ortofota.

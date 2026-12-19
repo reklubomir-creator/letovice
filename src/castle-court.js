@@ -1,16 +1,18 @@
+import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
 
 // Orthophoto & dated exterior photos, see docs/ZAMECKA.md.
 export const valea={
- id:69728060,position:[190.8,386.5],terraceEdge:0,entranceEdge:2,entranceT:.52,
+ id:69728067,position:[307.8,404.4],terraceEdge:2,entranceEdge:4,entranceT:.545,
+ hallT:.805,pano:'https://www.google.com/maps/@?api=1&map_action=pano&pano=5FERp4YgUMJrECxmnUsEfA&heading=248',
  source:'https://valeacaffe.cz/',
  entrancePhoto:'https://foto.turistika.cz/foto/38986/148744/20231021-134032.jpg',
  terracePhoto:'https://d48-a.sdn.cz/d_48/c_img_QM_h/vREFQO.jpeg'
 }
 export const farmSource='https://www.archmap.cz/cs/objekt/6522'
 export const castleCourtSpecs=new Map([
- [valea.id,['#e8ddc8','#864634',1,5.25,'valea']],
- [69728067,['#dfccb2','#984c39',1,4.35,'farm-court']],
+ [valea.id,['#e8ddc8','#984c39',1,4.70,'valea']],
+ [69728060,['#dfccb2','#864634',1,4.75,'farm-court']],
  [69728054,['#e4d1ba','#9a5944',1,4.05,'farm-court']],
  [69728058,['#ddc6a9','#a55b45',1,4.25,'farm-court']],
  [69728061,['#d0b38c','#8d5742',1,3.55,'farm-court']],
@@ -57,10 +59,17 @@ export function paintValeaWall(a,f,L,h,shade){
  }else if(f.j===valea.entranceEdge){
   const x=valea.entranceT*L
   doorway(x,-h*.82,Math.min(3.2*s,L*.25),-.96*s,1.05*s,a.t>.22)
-  const X=x-2.55*s,Y=-h*.63
+  const X=x-2.55*s,Y=-h*.67
   poly([[X-.51*s,Y-.30*s],[X+.51*s,Y-.30*s],[X+.45*s,Y+.18*s],[X,Y+.50*s],[X-.45*s,Y+.18*s]],color('#dcb873'),teal,.11*s)
   if(s>3.1){c.font='bold '+(.33*s)+'px Georgia';c.fillStyle=teal;c.textAlign='center';c.fillText('Valea',X,Y+.10*s,.85*s)}
-  for(const d of [3.1,4.25])box(x+d*s-.31*s,-h*.49,.62*s,.32*s,teal)
+  for(const d of [4.1,7.3]){
+   const u=x+d*s
+   poly(arch(u,-h*.51,1.04*s,-h*.23,.43*s),color('#9a9280'),trim,.095*s)
+  }
+  const X2=valea.hallT*L
+  // The north hall opening is lower, wider, and has no separate stairway.
+  doorway(X2,-h*.81,Math.min(4.6*s,L*.1),-.93*s,.49*s,a.t>.22)
+  for(const u of [-2.95,2.95])box(X2+u*s,-h*.62,.15*s,.22*s,a.t>.22?P.gold:teal)
  }else if(f.len>=6)for(const u of [.25,.72])box(u*L-.38*s,-h*.54,.76*s,.40*s,teal)
 }
 export function valeaLanding(a,b){
@@ -94,17 +103,83 @@ export function valeaLanding(a,b){
 // pavement strip does not mark the rest of the farmyard as public.
 export function paintValeaTerrace(a,building){
  const {s,poly,line,point,visible,P}=a
- if(s<.6||!building||!visible(...point(196,413),40*s))return
- const ring=building.rings[0],[p,q]=[ring[0],ring[1]]
+ if(s<.6||!building||!visible(...point(302,408),58*s))return
+ const ring=building.rings[0],[p,q]=[ring[valea.terraceEdge],ring[valea.terraceEdge+1]]
  const dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
  const at=(u,v)=>point(q[0]+u*dx-dy/L*v,q[1]+u*dy+dx/L*v,.016)
  const shade=mix(P.pave,P.snow,.30),seam=mix(shade,P.stone,.32)
- poly([at(.22,0),at(.77,0),at(.77,+5.1),at(.22,+5.1)],shade,seam,.20*s)
+ poly([at(.22,0),at(.77,0),at(.77,5.1),at(.22,5.1)],shade,seam,.20*s)
  if(s>1.3){
-  for(let i=1;i<=5;i++)line([at(.22,+i*.85),at(.77,+i*.85)],seam,.050*s)
+  for(let i=1;i<=5;i++)line([at(.22,i*.85),at(.77,i*.85)],seam,.050*s)
   for(let i=0;i<5;i++)for(let j=1;j<25;j++){
    const u=.22+.55*(j-(i%2?.5:0))/25
-   line([at(u,+i*.85),at(u,+(i+1)*.85)],seam,.050*s)
+   line([at(u,i*.85),at(u,(i+1)*.85)],seam,.050*s)
   }
  }
+}
+
+
+// Front gravel lay-by, separate from the OSM lot across Zámecká and the
+// venue's private event parking. The raised entrance and gate stay clear.
+export const valeaParking={
+ id:-170397,k:'parking',unmarked:true,
+ rings:[[[306.1,375.3],[312.9,372.9],[315.5,381.8],[317.2,399],[323.7,426.0],[313.5,428.1],[311.5,418.4],[308.7,405.8],[307,389.4]]],
+ b:[306.1,372.9,323.7,428.1],reviewedBays:[
+  [310,377,2.98],[310.51,380.1,2.98],[311.02,383.2,2.98],[311.53,386.3,2.98],
+  [312.05,389.4,2.98],[318.60,417.3,2.98],[319.11,420.4,2.98]
+ ]
+}
+export const castleCourtGate={
+ id:-170398,position:[302.0,363.7],through:282549770,
+ pano:'https://www.google.com/maps/@?api=1&map_action=pano&pano=5FERp4YgUMJrECxmnUsEfA&heading=295'
+}
+export function paintValeaRail(a,b){
+ if(a.s<1.1||!b.faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>.4*a.s))return
+ const {s,P,point,line}=a,ring=b.rings[0],V=ring[5],U=ring[4]
+ const L=Math.hypot(U[0]-V[0],U[1]-V[1]),dx=(U[0]-V[0])/L,dy=(U[1]-V[1])/L
+ const at=(d,h)=>point(V[0]+d*dx-dy*1.10,V[1]+d*dy+dx*1.10,h,b.base)
+ const iron=mix('#2d3335',P.ink,.38)
+ return ()=>{
+  for(const [a,b] of [[.06,.46],[.63,.756],[.851,.995]]){
+   const x=L*a,y=L*b
+   for(const z of [.16,1.67])line([at(x,z),at(y,z)],iron,.064*s)
+   for(let d=x;d<=y+.01;d+=.24)line([at(d,.10),at(d,1.67)],iron,d===x?.086*s:.043*s)
+  }
+ }
+}
+export function paintCourtGate(a){
+ const {s,point,visible,cam,zbuf,poly,line,P}=a
+ const {position:[x,y],id}=castleCourtGate
+ if(s<.7||!visible(...point(x,y),10*s))return
+ const base=cam.height(x,y),z0=(base-329)*RELIEF*s,depth=point(x,y)[1],posts=[]
+ const at=(u,v,h)=>[...point(x+u*.16+v*.99,y+u*.99-v*.16,h,base),z0+h*UP*s]
+ const face=(pts,tone)=>{const pp=pts.map(p=>at(...p));posts.push({pp,tone,key:zbuf?.face(id,pp),depth:pp.reduce((s,p)=>s+p[1]+p[2],0)/pp.length})}
+ const stone='#ba9260',front='#dbb584',edge='#8b6b49',top='#ba9571',cornice='#e4c098'
+ const block=(u,U,v,V,h,H)=>{
+  face([[u,v,h],[U,v,h],[U,v,H],[u,v,H]],front)
+  face([[u,V,h],[U,V,h],[U,V,H],[u,V,H]],stone)
+  face([[u,v,h],[u,V,h],[u,V,H],[u,v,H]],edge)
+  face([[U,v,h],[U,V,h],[U,V,H],[U,v,H]],edge)
+  face([[u,v,H],[U,v,H],[U,V,H],[u,V,H]],top)
+ }
+ const W=2.66,F=.72
+ for(const sign of [-1,1]){
+  const span=(lo,hi,z,h)=>block(Math.min(sign*lo,sign*hi),Math.max(sign*lo,sign*hi),-F,F,z,h)
+  span(W,3.54,0,3.66);span(3.54,4.35,0,2.65)
+  span(3.57,4.24,2.65,2.96)
+ }
+ const arch=h=>Math.sqrt(Math.max(0,1-h*h))*1.67+2.56
+ for(let i=0;i<16;i++){
+  const l=-1+i/8,r=-1+(i+1)/8,u=W*l,U=W*r,h=arch(l),H=arch(r)
+  for(const v of [-F,F])face([[u,v,h],[U,v,H],[U,v,4.67],[u,v,4.67]],i%2?cornice:front)
+  face([[u,-F,h],[U,-F,H],[U,F,H],[u,F,h]],edge)
+ }
+ block(-3.56,3.56,-.88,.88,4.65,4.86)
+ block(-1.22,1.22,-.76,.76,4.84,5.09)
+ block(-.81,.81,-.68,.68,5.09,5.33)
+ posts.sort((p,q)=>p.depth-q.depth)
+ a.add(depth,()=>{
+  for(const o of posts)a.paint(o.key,()=>poly(o.pp,mix(o.tone,P.shadow,.34*a.t),mix(edge,P.shadow,.31),.075*s))
+  if(!zbuf)for(const o of posts)a.hits.push([id,o.pp,depth])
+ })
 }

@@ -83,6 +83,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.95 | Valea na východním křídle, vstupy, zahrádka, štěrkové stání a brána podle panoramatu; předchozí nepřesné umístění odstraněno | ruční přejímka čeká.
 - 19.12.2026 | 1.9.14.94 | Zbrojnice, socha sv. Floriána a zeleň podle fotografií a ČÚZK; vánoční výzdoba fasády pro 2026 nedoložena | ruční přejímka čeká. Nasazeno: GitHub Pages #568; 461/461 testů a živé vykreslení ověřeny.
 - 19.12.2026 | 1.9.14.93 | Zámecká: Valea Caffé a hospodářský dvůr v podzámčí podle ČÚZK a fotografií | ruční přejímka čeká. Nasazeno: GitHub Pages #567; 459/459 testů, denní i noční vykreslení a shoda živých modulů ověřeny.
 - 19.12.2026 | 1.9.14.92 | Halasova: mostovka a auta na shodném profilu podle obou nájezdů, bez zásahu do přejezdu a lávky | ruční přejímka čeká. Nasazeno: GitHub Pages #566; 457/457 testů, místní denní/noční pohledy a shoda živých modulů ověřeny.

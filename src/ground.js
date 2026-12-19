@@ -180,7 +180,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?P.pave:k==='paved'?mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -480,7 +480,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
- if(visible(...point(196,413),40*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))
+ if(visible(...point(302,408),58*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))
  drawHalasovaBridges(a,lines)
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)

@@ -1,3 +1,4 @@
+import {valeaParking} from './castle-court.js'
 import {tyrsovaAxis,tyrsovaBells} from './tyrsova-centre.js'
 import {streetGarlands} from './street-garlands.js'
 import {extraSurveyedSigns} from './bus-stop-design.js'
@@ -131,6 +132,7 @@ function clearFurniture(data,find){
 // Apply the same geometry to rendering and to the pedestrian obstacle map.
 export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
+ data.zones.push(valeaParking)
  for(const row of extraSurveyedSigns)if(!data.props.some(([k,x,y])=>k===row[0]&&Math.hypot(x-row[1],y-row[2])<5))data.props.push(row)
  for(const l of lines){
   const t=levels?.[l.id]

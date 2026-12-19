@@ -1,5 +1,5 @@
 import {drawFlorian} from './fire-station.js'
-import {valea,castleCourtSpecs,farmHip,paintValeaWall,valeaLanding} from './castle-court.js'
+import {valea,castleCourtSpecs,farmHip,paintValeaWall,valeaLanding,paintValeaRail,paintCourtGate} from './castle-court.js'
 import {ceskaFronts,drawCeskaFront,paintCeskaFences} from './ceska-front.js'
 import {artsSchoolVolumes,artsCourtyardInfill,viaductLowVolumes,viaductSolarId,viaductSolarRoof,paintViaductSolar} from './viaduct-block.js'
 import {westOfRailRoofs} from './west-of-rail.js'
@@ -1083,7 +1083,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.39:kind==='school-workshops'?.16:.735)
+ const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.65:kind==='school-workshops'?.16:.735)
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(kind!=='square-cross'&&kind!=='valea'&&kind!=='farm-court'&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1192,8 +1192,8 @@ function drawRoof(a,b){
     return
    }
    let material=roof
-   if(kind==='valea'){
-    // The light lower roof part is on the west-facing slope.
+   if(b.id===69728060){
+    // The light lower roof part is on the west-facing slope of the separate outbuilding.
     let top=indices.find(i=>xyz[i*3+2]>0)
     if(top!=null&&indices.slice(0,2).every(i=>xyz[i*3]<xyz[top*3]-12))material=mix('#969894',P.ink,.21*a.t)
     if(ps.length===3&&indices.slice(0,2).every(i=>xyz[i*3+2]===0)){poly(ps,b.color,edge,.10*s);return}
@@ -1373,6 +1373,7 @@ export function buildings(a,city){
  drawHavelBust(a)
  drawMasarykStatue(a)
  drawFlorian(a)
+ paintCourtGate(a)
  drawHavelBenches(a)
  paintCeskaFences(a,city.buildings)
  drawSurveyedShelters(a)
@@ -1465,6 +1466,7 @@ export function buildings(a,city){
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
   const landing=id===valea.id&&faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>s*.85)?valeaLanding(a,b):null
+  const valeaRail=id===valea.id?paintValeaRail(a,b):null
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
@@ -1481,6 +1483,7 @@ export function buildings(a,city){
     facade(a,b,f)
    })
    drawRoof(a,b)
+   valeaRail?.()
    landing?.()
    northRoof?.()
    westGable?.()
