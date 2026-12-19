@@ -17,7 +17,7 @@
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.2 | dva doložené zakryté úseky potoků, bez změny kolejí | ověření probíhá
+- 19.12.2026 | 1.9.14.2 | dva doložené zakryté úseky potoků, bez změny kolejí | a2e3ded | 304/304, build, 2 místa × 4 natočení a HTTPS Pages #476 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.1 | předkreslení mapy při tažení myší, dotyková gesta beze změny | c5ec139 | 302/302, build, desktop Chromium a Pages #475 na vlastní HTTPS adrese ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14 | fotografie okénka a obrázek nápovědy podle č. 16; původní č. 16 i ZIP zachovány | 00579d3 | 301/301, build, mobilní Chromium, Worker 9c3a7921 a Pages #474 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.13.2 | kontrast textu nápovědy ve světlém režimu | af009a2 | 300/300, build, mobilní Chromium a CSS shodné na živých Pages #473 | ruční přejímka čeká
@@ -34,6 +34,7 @@
 - 18.12.2026 | 1.9.12.9 | Křetínka, společná výška mostovky, kolejí a vlaků | 8ec4b99 | Actions #463 úspěšné, Chromium 4×3, Pages ověřeny na 1.9.12.12 | čeká
 
 ## Veřejné osvětlení – požadavek 18.12.2026
+- 19.12.2026 ověřeny veřejné zdroje, rozsah a generátor. Přesné polohy nezveřejňovat odhadem; další krok a podklady v [auditu](docs/PUBLIC-LIGHTING.md).
 - Samostatná etapa před 2.0.0, po aktuální železniční etapě; číslo vydání určit podle NEXT. Prověřit městský pasport VO a veřejné vrstvy DTM JMK včetně licence, spočítat OSM highway=street_lamp ve správním území (relace 441762), ověřit pokrytí. Ecoled dokládá modernizaci 350 svítidel v roce 2022 včetně parkových a kruhového objezdu, nikoli celkový počet ani polohy: https://www.verejneosvetleni.eu/cs/reference/?region=11&service=2 . Pasport zatím nenalezen.
 - Audit generátoru lamp a nočního rendereru; nahradit plošné generování ověřenými body, deduplikovat, zachovat ruční korekce. lit=yes není poloha lampy, lit=no respektovat; při neúplných datech pouze střídmý výslovně označený odhad na doložených osvětlených komunikacích, nikoli automaticky všude. Rozlišit typ, stranu vozovky, výšku, směr a barvu světla podle dostupných podkladů; neznámé parametry označit jako stylizaci. Osvětlení podle denní doby, omezit přesvit, zachovat vánoční dekorace. Statické lokální geodata, atribuce, prostorové filtrování a cache. Testy deduplikace, neosvětlených úseků, den/noc ve čtyřech orientacích, mobilní výkon, build a Pages; checkpoint a STOP pro přejímku. Promítnout do ROADMAP/NEXT při plánování etapy. Zatím pouze zadání, nikoli implementace.
 

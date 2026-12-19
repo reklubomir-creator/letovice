@@ -11,5 +11,5 @@
 - Worker `letovice-advent`: GitHub OAuth správce, D1 pro soukromé návrhy a výslovně zveřejněné kopie. Administrace je na samostatném původu Workeru; z nastavení mapy vede odkaz.
 - Mapa načítá jen seznam zveřejněných okének při otevření kalendáře. Při výpadku zůstává fungovat dosavadní statický kalendář i import ZIPu. Po stažení online verze se případné statické okénko opět použije.
 - Správa je bez placeného tarifu; limity a obsluha viz [návod](ADVENT-ADMIN.md). V tomto vydání neměnit Radar ani DNS.
-- ČÚZK potvrdil most 340440972/340441004, nikoli účel otvoru; geometrie beze změny. Potoky 1282706904 a 81926043 jsou dle [soupisu](RAIL-INVENTORY.md) zakryté v doložené délce. Další etapa: dostupnost pasportu veřejného osvětlení a pokrytí DTM/OSM před změnou modelu.
+- ČÚZK potvrdil most 340440972/340441004, nikoli účel otvoru; geometrie beze změny. Potoky 1282706904 a 81926043 jsou dle [soupisu](RAIL-INVENTORY.md) zakryté v doložené délce. Lampy: [audit zdrojů](PUBLIC-LIGHTING.md) hotov; OSM jen jeden bod v ověřeném výřezu, veřejná soutěž obsahuje mapu úseků, ne přesné polohy. Další krok je získat pasport města a podmínky převzetí, teprve poté měnit model.
 - Pokud dorazí adventní ZIP, přednostně zkontrolovat pomocí `npm run import:okna -- okna.zip`. Bez souhlasu nezapisovat ani nepublikovat. Živý spoj na iPhonu čeká na přejímku. STOP.
