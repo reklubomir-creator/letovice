@@ -1,5 +1,5 @@
 import {westLampHead} from './west-square-layout.js'
-import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture} from './west-square-furniture.js'
+import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating} from './west-square-furniture.js'
 import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
@@ -477,6 +477,8 @@ export function ground(a,data,trees){
  westDelikasTerrace(a)
  paintKarlovPlanters(a)
  paintViaductFurniture(a)
+ paintBednarSteps(a)
+ paintDelikasSeating(a)
  if(intersects(a.bounds,[-213,-54,-120,-8])&&data.zones.some(z=>z.id===69728111)){
   // Fill the narrow gap between the OSM road stroke and the curb at the west approach.
   const west=zusBoardCurb.slice(0,3)

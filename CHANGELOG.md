@@ -1,3 +1,8 @@
+# 1.9.14.54
+
+- Doplněné železářství U Bednářů 164/42: široké výlohy, střední zelený vstup a schodky. Zahrádka Delikas má plot, posezení a světlé slunečníky.
+- Pivnice má stavební zalomení a dveře čelem k pěším přicházejícím podél řeky. Auta u zmrzlinového okénka parkují šikmo čelem k severovýchodu, beze změny jednosměrky.
+
 # 1.9.14.53
 
 - Mapou ve dne prochází jedna vyšší pracovnice úklidu v oranžové reflexní vestě s batohem, smetákem a lopatkou. Má vlastní krátké záběry zametání a kontrolu bezpečného odstupu od dalších postav a aut.

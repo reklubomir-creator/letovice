@@ -26,10 +26,10 @@ export function buildingEntrances(buildings,area,r){
   }
   for(let j=0;j<ring.length;j++){
    const p=ring[j],q=ring[(j+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
-   if(L<3||L>60)continue
+   if(L>60||L<3&&!(westSquareHouses.get(b.id)?.sideDoors&&j===westSquareHouses.get(b.id).side))continue
    let fs=[]
    if(b.id===55935891){const f=schoolEntrance(b.id,p,q);if(f!==null)fs=[f]}
-   else if(westSquareHouses.has(b.id)){const f=westSquareHouses.get(b.id);if(j===f.front)fs=f.doors}
+   else if(westSquareHouses.has(b.id)){const f=westSquareHouses.get(b.id);if(j===f.front)fs=f.doors;else if(j===f.side)fs=f.sideDoors||[];else if(j===f.second)fs=f.secondDoors||[]}
    else if(northSquareRow.has(b.id)){const f=northSquareRow.get(b.id);if(j===f.front)fs=f.doors}
    else if(townRow.has(b.id)){const f=townRow.get(b.id);if(j===f.front)fs=f.doors}
    else if(b.id===square216.id){if(j===square216.main)fs=square216.doors}

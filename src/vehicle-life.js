@@ -1,4 +1,4 @@
-import {pointIn,random,distancePath,clamp,intersects} from './geo.js'
+import {squareParkingId,pointIn,random,distancePath,clamp,intersects} from './geo.js'
 import {roadOverlap} from './road-collision.js'
 import {parkingRate} from './day-rhythm.js'
 const inZone=(p,z)=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(r=>pointIn(p,r))
@@ -86,7 +86,7 @@ export function parkedVehicles(data){
    if(nearby.some(l=>footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<l.w/2+.25))))return
    if(all.some(v=>mapped?Math.hypot(v.x-x,v.y-y)<20&&roadOverlap({x,y,dx:Math.cos(a),dy:Math.sin(a),half:2.4,width:1.15},{x:v.x,y:v.y,dx:Math.cos(v.angle),dy:Math.sin(v.angle),half:v.heavy?8.1:v.depot?5.2:2.4,width:v.heavy||v.depot?1.3:1.15},.12):Math.hypot(v.x-x,v.y-y)<2.65))return
    if(furniture.some(([k,u,v])=>Math.abs((u-x)*Math.cos(a)+(v-y)*Math.sin(a))<3.4&&Math.abs(-(u-x)*Math.sin(a)+(v-y)*Math.cos(a))<2.15))return
-   const color=Math.floor(r()*600),occupancy=r(),angle=a+(r()<.5?Math.PI:0),dx=Math.cos(angle),dy=Math.sin(angle)
+   const color=Math.floor(r()*600),occupancy=r(),flip=r()<.5,angle=a+(z.id===squareParkingId||!flip?0:Math.PI),dx=Math.cos(angle),dy=Math.sin(angle)
    const car={x,y,angle,color,occupancy,lot:z.id,category,residentialParking:z.residentialParking,stationParking:z.id===985142071||z.stationParking,path:distancePath([[x-dx*5,y-dy*5],[x+dx*5,y+dy*5]])}
    if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
    slots.push(car);all.push(car)

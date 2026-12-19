@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as r} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
-import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail,karlovParking,karlovPlanters,viaductBenchPoint,viaductBench,viaductOneWay} from '../src/west-square-layout.js'
+import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail,karlovParking,karlovPlanters,viaductBenchPoint,viaductBench,viaductOneWay,bednarPoint,delikasSeating} from '../src/west-square-layout.js'
 import {westSquareLamp} from '../src/west-square-furniture.js'
 import {drawWestSquareFront} from '../src/west-square-front.js'
 import {squareRoadBridge,squareRoadBridgeLamps,squareBridgePoint,squareSouthBridgeWalk} from '../src/square-bridge-layout.js'
@@ -28,7 +28,7 @@ test('the eight western houses match RÚIAN without replacing the approved pharm
   for(let j=0;j<r.length;j++)assert.equal(!!squareFrontSegments(b.id,j,50,24,4).length,j===house.front)
   assert.ok(drawWestSquareFront(scene,b,{j:house.front},{L:65,h:house.H*3.56,shade:.1}))
  }
- assert.deepEqual(titles.sort(),['DELIKAS','HRAČKY','KARLOV GYM','OVOCE ZELENINA','OČNÍ OPTIKA','POTRAVINY','Potraviny','STOMATOLOGIE'].sort())
+ assert.deepEqual(titles.sort(),['BEDNÁŘŮ','DELIKAS','HRAČKY','KARLOV GYM','OVOCE ZELENINA','OČNÍ OPTIKA','POTRAVINY','Potraviny','STOMATOLOGIE','ŽELEZÁŘSTVÍ'].sort())
  for(const id of [113989799,113988508,113988631,113988539])assert.ok(!westSquareHouses.has(id))
 })
 
@@ -115,7 +115,7 @@ test('new square cards use distinct riverside entries and leave the one-way lane
  const view=makeSearch(m,data('search'))
  for(const [term,id] of [['veřejné wc','namesti-wc'],['pivnice u řeky','pivnice-u-reky'],['květiny u mostu','kvetiny-u-mostu'],['hračky a papírnictví','namesti-hracky'],['Oční optika Doctor Optic','namesti-optika']])
   assert.equal(view.search(term)[0]?.id,id)
- for(const [id,p] of [[113989092,'door:113989092:2:0.15'],[113989092,'door:113989092:2:0.91'],[217203657,'door:217203657:6:0.18']]){
+ for(const [id,p] of [[113989092,'door:113989092:5:0.176'],[113989092,'door:113989092:2:0.55'],[217203657,'door:217203657:6:0.18']]){
   const e=buildingEntrances(m.buildings.filter(b=>b.id===id),[-218,-113,-70,-35],.42).find(v=>v.id===p)
   assert.ok(e&&!clear.inRoad(e.p)&&clear.safe(e.p,.30),p)
  }
@@ -125,4 +125,15 @@ test('new square cards use distinct riverside entries and leave the one-way lane
   const p=viaductBenchPoint(u,v)
   assert.ok(!clear.inRoad(p)&&p[0]>-210.0,"bench beyond the railway deck")
  }
+})
+
+test('Bednar treads and both terrace groups leave a public approach; pub door faces down the bank',()=>{
+ for(const u of [-.94,.94])for(const v of [.05,.72])assert.ok(!clear.inRoad(bednarPoint(u,v)))
+ for(const {p:[x,y]} of delikasSeating)for(const d of [-.95,.95])assert.ok(!clear.inRoad([x+d,y])&&!pointIn([x+d,y],westShopsParking.ring))
+ const cfg=westSquareHouses.get(113989092),b=m.buildings.find(o=>o.id===113989092)
+ assert.equal(b.rings[0].length,7)
+ assert.deepEqual(cfg.sideDoors,[.55])
+ const e=buildingEntrances([b],[-86,-103,-67,-74],.42).find(v=>v.id.includes(':2:'))
+ assert.ok(e&&e.normal[1]>.95,'door turns south and faces the riverside approach')
+ assert.ok(!pointIn(e.p,b.rings[0])&&clear.safe(e.p,.30))
 })

@@ -126,17 +126,19 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
   sign(.79,Math.min(3.12,.36*W),3.68,'STOMATOLOGIE','#e2e2d5','#4a5955')
  }else if(cfg.river){
   band(.59,.59,'#b78d7b');band(3.61,.12,'#8e736a')
-  for(const u of [.21,.39,.61,.8])window(u,H-1.37,1.51,.91,2,cream)
-  for(const u of [.34,.52,.70]){
-   window(u,2.84,1.96,.82,2,'#c3957d')
-   if(u>.65)for(const d of [-.27,0,.27])R(u*W+d,2.80,.043,1.90,'#3e4148')
+  if(front){
+   for(const u of [.21,.39,.61,.8])window(u,H-1.37,1.51,.91,2,cream)
+   for(const u of [.39,.58,.82]){
+    window(u,2.84,1.96,.82,2,'#c3957d')
+    if(u>.65)for(const d of [-.27,0,.27])R(u*W+d,2.80,.043,1.90,'#3e4148')
+   }
+   door(.176,1.04,2.47,'#bd8e75','#636064')
+   sign(.176,1.06,3.23,'WC','#325c4e','#f2f2e7')
+  }else{
+   door(.55,1.19,2.61,'#5b5147','#454e50')
+   sign(.55,Math.min(1.95,.90*W),4.48,'PIVNICE','#28272a','#ded9d0')
+   sign(.55,Math.min(1.95,.90*W),3.93,'U ŘEKY','#28272a','#ded9d0')
   }
-  door(.15,1.04,2.47,'#bd8e75','#636064')
-  sign(.15,1.06,3.23,'WC','#325c4e','#f2f2e7')
-  portal(.91,2.20,3.01,false)
-  door(.91,1.27,2.54,'#5b5147','#454e50')
-  sign(.91,2.58,4.63,'PIVNICE','#28272a','#ded9d0')
-  sign(.91,2.58,4.07,'U ŘEKY','#28272a','#ded9d0')
  }else if(cfg.style==='viaduct-flowers'){
   band(.58,.58,'#b4a694');band(H-.01,.20,'#9b6152')
   if(front){
@@ -221,15 +223,23 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
   door(.48,1.47,2.86,white)
   sign(.46,Math.min(6.7,.73*W),3.51,'DELIKAS','#8f4439','#f4e3cc')
   awning(.48,W*.81,3.03,'#a65748','#aa654f')
- }else if(cfg.style==='pilasters'){
-  for(const u of [.04,.34,.65,.95]){
-   const x=u*W
-   R(x-.085,H-.20,.17,H-.57,white);R(x-.20,H-.32,.40,.16,white);R(x-.18,3.49,.36,.19,white)
+ }else if(cfg.style==='bednar'){
+  const west=f.j===cfg.second,trim='#a5b596',cream='#e6e5d2'
+  band(H-.11,.28,trim);band(3.8,.22,trim);band(.50,.50,'#ab9a83')
+  if(west){
+   for(const u of [.14,.33,.52,.71])window(u,H-.87,1.53,1.17,2,cream)
+   window(.195,2.88,2.07,1.75,3,trim);door(.39,1.03,2.73,'#557452','#70533f')
+   window(.65,2.89,2.07,3.06,4,trim)
+   sign(.46,Math.min(5.92,.88*W),3.37,'ŽELEZÁŘSTVÍ','#b7c5c7','#526063')
+  }else{
+   for(const u of [.12,.31,.50,.68,.86])window(u,H-.87,1.53,1.18,2,cream)
+   R(0,3.52,.244*W,3.04,'#cbbda3')
+   door(.115,1.53,2.71,'#59775b','#576866')
+   window(.452,2.98,2.22,3.04,4,trim);window(.745,2.98,2.22,3.19,4,trim)
+   sign(.67,Math.min(7.23,.57*W),3.46,'ŽELEZÁŘSTVÍ','#becacd','#50666a')
+   sign(.12,Math.min(2.15,.23*W),H-.20,'BEDNÁŘŮ','#d2dcc3','#687857')
   }
-  for(const u of [.19,.49,.79])window(u,H-.77,1.82,1.06,2)
-  band(3.57,.17,white)
-  for(const u of [.197,.80])window(u,2.98,2.28,1.56,3)
-  if(f.j===cfg.front)door(.59,1.28,2.91,green)
+
  }else if(cfg.style==='karlov'){
   const plaster='#eee4d8',rose='#c49483',wood='#573e38'
   band(3.84,3.33,plaster);band(3.98,.25,rose);band(4.22,.10,plaster);band(7.98,.31,rose)

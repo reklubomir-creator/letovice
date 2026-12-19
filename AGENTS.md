@@ -45,6 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.54 | U Bednářů se schodky, zahrádka Delikas, zalomený vstup pivnice a parkování čelem na severovýchod u okénka | připraveno | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.53 | anonymní postava úklidu, denní pěší úseky a zametání, lavička mimo mostovku | 02f0802 | 397 testů, den/noc a lavička v Chromium, 3 živé soubory a nasazení #527 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.52 | výlohy severní řady, WC, pivnice, K+K, květinářství 704/39, lavička a značka jednosměrky na východ | 031450a | 396 testů, průčelí, WC a viadukt v Chromium, 9 živých souborů a nasazení #526 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.51 | obnovené okénko Zmrzliny Letovice 201/33 podle snímků, Karlov Gym 165/44 s vchodem a podélným parkováním | 6b97f5d | 395 testů, oba domy v Chromium, 6 živých souborů a nasazení #525 ověřeny | ruční přejímka čeká

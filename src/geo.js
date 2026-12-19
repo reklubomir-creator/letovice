@@ -1,4 +1,4 @@
-import {westParking,karlovParking} from './west-square-layout.js'
+import {westParking,karlovParking,pivniceId,pivniceNotch} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -306,6 +306,7 @@ export function cityData(city,sq){
  zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),reviewedBays:squareParkingBays})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
+  if(id===pivniceId)rings[0]=pivniceNotch(rings[0])
   if(id===stationRiversideShed){
    // The small roof is behind the railing and below street grade, not
    // a house sitting on the sidewalk. Keep its narrow bank-side footprint.

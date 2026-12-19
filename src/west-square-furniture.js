@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters,viaductBenchPoint,viaductOneWay,bednarStep,bednarPoint,delikasSeating} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -103,4 +103,39 @@ export function paintViaductFurniture(a){
   poly([p(-.29,1.42),p(.29,1.42),p(.29,2.01),p(-.29,2.01)],front?'#315f9e':'#78808a',P.snow,.045*s)
   if(front)poly([p(-.034,1.53),p(.034,1.53),p(.034,1.78),p(.127,1.78),p(0,1.94),p(-.127,1.78),p(-.034,1.78)],'#f5f6ef')
  })
+}
+
+export function paintBednarSteps(a){
+ const {s,P,point,visible,poly,line}=a
+ if(s<.75||!visible(...point(...bednarStep.door),8*s))return
+ const at=(u,v,z)=>point(...bednarPoint(u,v),z)
+ for(let i=0;i<3;i++){
+  const front=(3-i)*.24,back=front-.24,h=(i+1)*.12,w=.94-i*.057
+  const side=[at(-w,front,h),at(w,front,h)]
+  poly([at(-w,front,h-.12),at(w,front,h-.12),...side.slice().reverse()],mix('#a28f82',P.shade,.25))
+  poly([...side,at(w,back,h),at(-w,back,h)],mix('#c3b0a4',P.snow,.53))
+  line(side,mix('#c5b8ad',P.snow,.58),.045*s)
+ }
+}
+export function paintDelikasSeating(a){
+ const {s,P,point,visible,poly,line,ellipse,add}=a
+ if(s<.9||!visible(...point(-144,-52),16*s))return
+ for(const {p:[x,y],umbrella} of delikasSeating){
+  const at=(u,v,z)=>point(x+u,y+.08*u+v,z)
+  const iron=mix('#5f524c',P.shadow,.2),seat=mix('#976b51',P.shade,.23),snow=mix('#e6e2d4',P.snow,.68)
+  add(at(0,.27,0)[1],()=>{
+   for(const u of [-.70,.70]){
+    for(const v of [-.19,.19])line([at(u,v,0),at(u,v,.44)],iron,.064*s)
+    poly([at(u-.22,-.20,.46),at(u+.22,-.20,.46),at(u+.22,.20,.46),at(u-.22,.20,.46)],seat)
+    line([at(u,-.19,.46),at(u,-.19,.87),at(u,.19,.87),at(u,.19,.46)],iron,.068*s)
+   }
+   line([at(0,0,.04),at(0,0,.75)],iron,.092*s)
+   ellipse(...at(0,0,.76),.44*s,.25*s,snow)
+   if(umbrella){
+    line([at(0,0,.74),at(0,0,2.25)],iron,.078*s)
+    const ring=[[-.99,-.92],[.99,-.92],[.99,.92],[-.99,.92]],tip=at(0,0,2.56)
+    for(let i=0;i<4;i++)poly([at(...ring[i],2.08),at(...ring[(i+1)%4],2.08),tip],mix('#e8e2d2',P.snow,.19+i*.18))
+   }
+  })
+ }
 }

@@ -12,6 +12,7 @@ test('square parking produces a cleared bay for the New Beetle',()=>{
  const slots=parkedVehicles(data).filter(p=>p.lot===squareParkingId)
  assert.equal(slots.length,6)
  for(const slot of slots)assert.ok(Math.abs(Math.cos(slot.angle-squareParkingAngle-squareBaySkew))<1e-8,'observed diagonally angled parking')
+ for(const slot of slots)assert.ok(Math.cos(slot.angle)>0&&Math.sin(slot.angle)<0,'parked front faces north-east')
  const road=data.lines.find(l=>l.id===squareParkingRoadId)
  assert.equal(road.detail[4],1)
  assert.equal(road.detail[0],'1')
