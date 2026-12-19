@@ -1,3 +1,4 @@
+import {wishingBell} from '../src/wishing-bell.js'
 import {decemberEvents} from '../src/square-december-events.js'
 import {riverTerraceId,terracePlace} from '../src/river-terrace.js'
 import {squareBridges} from '../src/square-bridge-layout.js'
@@ -90,6 +91,9 @@ test('Vazby staveb a památek',()=>{
    assert.deepEqual([p.x,p.y],terracePlace)
   }else if(squareBridges.some(b=>b.id===id)){
    assert.equal(data.lines.find(l=>l.id===id)?.bridge,1)
+  }else if(id===wishingBell.id){
+   assert.equal(p.id,'zvonicka-prani')
+   assert.deepEqual([p.x,p.y],wishingBell.p)
   }else if(decemberEvents.some(e=>e.id===id)){
    assert.equal(p.id,decemberEvents.find(e=>e.id===id).key)
   }else if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43])

@@ -1,3 +1,4 @@
+import {drawWishingBell} from './wishing-bell.js'
 import {drawDecemberScene} from './square-december-events.js'
 import {westLampHead,delikasInteriorRoads} from './west-square-layout.js'
 import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace,paintKarlovPlanters,paintViaductFurniture,paintBednarSteps,paintDelikasSeating,paintWestBalisets,paintPivniceBankRail} from './west-square-furniture.js'
@@ -800,6 +801,7 @@ export function ground(a,data,trees){
  c.restore()
  drawRiverTerrace(a)
  drawDecemberScene(a)
+ drawWishingBell(a)
  drawSquareBankRail(a)
  paintSquareDryJets(a,sq.water)
  paintSquarePlanters(a,sq.beds)

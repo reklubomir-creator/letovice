@@ -1,3 +1,7 @@
+# 1.9.14.60
+
+- U vánočního stromu stojí vyhledatelná a klikací zvonička přání podle letošní fotografie MKS: nápis Letovice, tmavá stříška, oblouk a zavěšený zvonek. Poloha vedle stromu je přibližná.
+
 # 1.9.14.59
 
 - Ulička parkoviště plynule pokračuje k Delikas, výjezd proti Tyršově je samostatná odbočka. Souvislý povrch se nekreslí jako zalomená čára přes parkoviště.

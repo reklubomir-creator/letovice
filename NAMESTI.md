@@ -62,3 +62,7 @@ Osvětlení nábřeží podle stejné noční fotografie: čtyři teplé zapušt
 ### Souvislá ulička a balisety u pošty (1.9.14.59)
 - [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=1844784.5370618636%2C6368120.382060137%2C1844932.2246118379%2C6368225.271148372&bboxSR=3857&imageSR=3857&size=1440%2C1020&format=jpg&f=image): parkovací plocha pokračuje až k zahrádce Delikas bez pravoúhlého zalomení; samostatný výjezd zůstává proti Tyršově.
 - [Street View ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.54704%2C16.57233&heading=140&pitch=-6): zelenobílé balisety stojí i u parkoviště na straně pošty, hlavně podél silnice a v oblouku u Tyršovy. Nezaměňovat s květináči u ZUŠ. Rozteč je stylizovaná.
+
+### Zvonička přání (advent 2026)
+
+[Fotografie č. 51, MKS Letovice, jarmark 29. 11. 2026](https://mksletovice.cz/ImageViewer/4750687#image4750687) zachycuje dřevěnou zvoničku se světlým štítem, obloukem, nápisem Letovice, tmavou nízkou valbovou stříškou a zavěšeným zvonkem. Umístění u stromu potvrdil uživatel; rozměry a přesný bod jsou v mapě odhad.

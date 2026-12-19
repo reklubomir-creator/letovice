@@ -1,3 +1,4 @@
+import {bellPoint,wishingBell} from './wishing-bell.js'
 import {viaductBenchPoint,viaductOneWay,delikasSeating,westBalisets,pivniceBankRail} from './west-square-layout.js'
 import {squareBankRailFootprint} from './square-bridge-layout.js'
 import {squareRenewalBins} from './square-renewal.js'
@@ -94,6 +95,7 @@ export function pedestrianClearance(data){
   for(const p of marketSnowmen)circle(p,.85,2.65,.9,'snowman')
   for(const p of marketCones)circle(p,.60,2.1,.65,'decoration')
   for(const p of marketPines){const h=6.8+Math.abs(p[0])%3;circle(p,.8,h,h*.255,'pine')}
+  for(const p of wishingBell.posts)circle(bellPoint(...p),.095,2.2,.09,'post')
   circle(sq.xmasTree,3.4,21.5,7.5,'pine')
   if(sq.nativityApprox){
    const [x,y]=sq.nativityApprox
