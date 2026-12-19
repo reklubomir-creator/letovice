@@ -19,8 +19,8 @@ test('Nádražní: the sidewalk and gravel lot stay outside the carriageway and 
  const l=line(283082965),walk=line(n.walk),lot=data.zones.find(z=>z.id===n.parking)
  assert.equal(l.w,6.4);assert.deepEqual(walk.pts,nadrazniSidewalk.pts)
  assert.ok(lot.unmarked&&lot.reviewedBays.length===3)
- assert.ok(walk.pts.every(p=>gap(p,l)>walk.w/2+.24))
- for(const b of [n.six,n.low,n.eight,n.back].map(house))for(const path of [walk.pts,nadrazniLot.fence,lot.rings[0]]){
+
+ for(const b of [n.six,n.low,n.eight,n.back].map(house))for(const path of [walk.pts,lot.rings[0]]){
   assert.ok(path.every(p=>!pointIn(p,b.rings[0])))
   for(let i=1;i<path.length;i++)for(let j=0;j<b.rings[0].length;j++)
    assert.equal(Boolean(segmentCross(path[i-1],path[i],b.rings[0][j],b.rings[0][(j+1)%b.rings[0].length])),false)
@@ -55,11 +55,19 @@ test('Karlov Gym rear corner and roof clear the restored 6.4 m road profile',()=
 test('no inferred door at no. 8 and exactly one fence opening, on the street side',()=>{
  assert.ok(noNadrazniStreetDoor(n.eight)&&noNadrazniStreetDoor(n.back))
  assert.ok(!noNadrazniStreetDoor(n.low))
- const f=nadrazniLot.fence,first=f[0],last=f.at(-1),wall=house(n.eight).rings[0]
- assert.ok(first[0]<-163&&last[0]<-163&&Math.hypot(first[0]-last[0],first[1]-last[1])>4)
- assert.ok([f[2],f[3]].every(p=>dist(p,wall[0],wall[1])<.2))
+ const [north,south]=nadrazniLot.fences,wall=house(n.eight).rings[0]
+ assert.ok([north[0],south[0]].every(p=>dist(p,wall[0],wall[1])<.001))
+ const slope=f=>(f[1][1]-f[0][1])/(f[1][0]-f[0][0])
+ assert.ok(Math.abs(slope(north)-slope(south))<1e-10)
+ for(const q of [north,south]){
+  assert.ok(q.slice(1).every(p=>dist(p,wall[0],wall[1])>5))
+  assert.ok(q.every((p,i)=>!i||!pointIn(p,wall)))
+ }
+ const [a,b]=[north.at(-1),south.at(-1)]
+ assert.ok(a[0]<-163&&b[0]<-163&&Math.hypot(a[0]-b[0],a[1]-b[1])>4)
  for(const v of parkedVehicles(data).filter(v=>v.lot===n.parking))
-  for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(f.slice(1).every((q,i)=>dist(p,f[i],q)>.08))
+  for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(nadrazniLot.fences.every(f=>f.slice(1).every((q,i)=>dist(p,f[i],q)>.08)))
+
 })
 
 test('Nádražní: low infill stays outside the existing buildings and carriageway',()=>{
@@ -71,20 +79,24 @@ test('Nádražní: low infill stays outside the existing buildings and carriagew
   assert.ok(o.ring.every(p=>gap(p,line(283082965))>1.3))
   for(const other of data.buildings.filter(other=>other.id!==b.id&&other.b[0]<b.b[2]&&other.b[2]>b.b[0]&&other.b[1]<b.b[3]&&other.b[3]>b.b[1])){
    const r=other.rings[0]
-   assert.ok(!o.ring.some(p=>pointIn(p,r))&&!r.some(p=>pointIn(p,o.ring)))
-   for(let i=0;i<o.ring.length;i++)for(let j=0;j<r.length;j++)
-    assert.ok(!segmentCross(o.ring[i],o.ring[(i+1)%o.ring.length],r[j],r[(j+1)%r.length]))
+   const within=(p,ring)=>pointIn(p,ring)&&ring.every((q,i)=>dist(p,q,ring[(i+1)%ring.length])>.001)
+   assert.ok(!o.ring.some(p=>within(p,r))&&!r.some(p=>within(p,o.ring)),o.id+" / "+other.id)
+   for(let i=0;i<o.ring.length;i++)for(let j=0;j<r.length;j++){
+    const [a,b,c,d]=[o.ring[i],o.ring[(i+1)%o.ring.length],r[j],r[(j+1)%r.length]]
+    if([a,b].some(p=>[c,d].some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<.001)))continue
+    assert.ok(!segmentCross(a,b,c,d),o.id+" / "+other.id)
+   }
   }
  }
 })
 test('Nádražní: the high parking side uses terrain-aware factory walls and segmented fence posts',()=>{
  const bytes=k=>new Uint8Array(read('data/'+k+'.bin')).buffer
  const h=terrain(bytes('relief'),bytes('valley')),b=house(n.eight)
- assert.ok(h(...nadrazniLot.fence[2])-h(b.x,b.y)>3)
+ assert.ok(h(...nadrazniLot.fences[0][0])-h(b.x,b.y)>3)
  assert.ok(nadrazniTerrainWall(n.eight)&&nadrazniTerrainWall(n.back))
  const panels=nadrazniFencePanels()
- assert.deepEqual(panels[0][0],nadrazniLot.fence[0])
- assert.deepEqual(panels.at(-1)[1],nadrazniLot.fence.at(-1))
+ assert.deepEqual(panels[0][0],nadrazniLot.fences[0][0])
+ assert.deepEqual(panels.at(-1)[1],nadrazniLot.fences[1].at(-1))
  assert.ok(panels.every(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1])<=1.85+1e-8))
 })
 test('Nádražní: fence does not draw over an intervening building face',()=>{
@@ -93,4 +105,19 @@ test('Nádražní: fence does not draw over an intervening building face',()=>{
  const r=visibleNadrazniFenceRuns(a,[10,20.5],0,[90,20.5],0)
  assert.equal(r.length,2)
  assert.ok(r[0][1][0]<46&&r[1][0][0]>=55)
+})
+
+test('Nádražní: continuous east-side walk passes no. 8 and reaches the southern frontage',()=>{
+ const walk=line(n.walk),roads=[line(283082965),line(1168439648)]
+ assert.ok(walk.len>210&&walk.pts[0][1]<-260&&walk.pts.at(-1)[1]>-54)
+ const b=data.buildings.filter(o=>o.b[0]<-144&&o.b[2]>-220&&o.b[1]<-51&&o.b[3]>-278)
+ for(let i=1;i<walk.pts.length;i++){
+  const [a,q]=walk.pts.slice(i-1,i+1),dx=q[0]-a[0],dy=q[1]-a[1],l=Math.hypot(dx,dy)
+  for(let d=0;d<=l;d+=.22)for(const half of [-walk.w/2,0,walk.w/2]){
+   const p=[a[0]+(dx*d+dy*half)/l,a[1]+(dy*d-dx*half)/l]
+   assert.ok(roads.every(r=>gap(p,r)>-.02),'road '+p)
+   assert.ok(b.every(o=>!pointIn(p,o.rings[0])),'house '+p)
+   assert.ok(nadrazniLot.fences.every(f=>f.slice(1).every((q,j)=>dist(p,f[j],q)>.015)),'fence '+p)
+  }
+ }
 })

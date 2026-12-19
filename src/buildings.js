@@ -327,6 +327,12 @@ function facade(a,b,f){
  if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='nadrazni-annex'){
+  if(b.id===-170434&&f.j===2){
+   const x=L*.46,w=Math.min(L*.41,1.9*s)
+   box(x-w/2,-h*.72,w,h*.48,mix('#f4eddd',P.shadow,.16))
+   box(x-w*.45,-h*.68,w*.90,h*.40,mix('#576872',P.shadow,.25))
+   for(const f of [-1,1])box(x+f*w/6,-h*.70,.06*s,h*.44,mix('#f8ebd0',P.shadow,.17))
+  }
   if(b.id===-170432&&f.j===3){
    box(L*.37,-h*.68,L*.22,h*.43,mix('#7e7259',P.shadow,.26))
    box(L*.41,-h*.65,L*.14,h*.35,mix('#626f78',P.shadow,.25))

@@ -1,3 +1,7 @@
+# 1.9.14.106
+
+- Nádražní: plot u č. 8 má rovnoběžné severní a jižní rameno a otevřený vjezd; východ uzavírá budova. Chodník navazuje od Karlova až za č. 8 a u Karlova přibyla dvě doložená dvorní křídla.
+
 # 1.9.14.105
 
 - U Nádražní 8 kopírují patky plotu a paty stěn terén, zadní díl se schová za budovou. Mezi Karlovem a č. 6 doplněna dvě nízká křídla a okrové průčelí domu č. 4.

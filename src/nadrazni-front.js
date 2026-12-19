@@ -6,7 +6,9 @@ export const noNadrazniStreetDoor=id=>id===nadrazniFront.eight||id===nadrazniFro
 // The photographed low ancillary buildings are not additional address points.
 export const nadrazniInfill=[
  {id:-170431,ring:[[-184.74,-135.52],[-175.05,-133.83],[-176.25,-126.66],[-186.20,-128.25]],wall:'#c0a475',tiles:'#93604c',height:2.9,ridge:.9},
- {id:-170432,ring:[[-189.51,-113.38],[-183.02,-111.95],[-183.78,-107.82],[-190.34,-109.04]],wall:'#ddd0a3',tiles:'#aa6852',height:2.7,ridge:.48}
+ {id:-170432,ring:[[-189.51,-113.38],[-183.02,-111.95],[-183.78,-107.82],[-190.34,-109.04]],wall:'#ddd0a3',tiles:'#aa6852',height:2.7,ridge:.48},
+ {id:-170433,ring:[[-173.38,-133.97],[-167.72,-133.40],[-168.37,-106.23],[-174.05,-106.52]],wall:'#beb3a1',tiles:'#81736c',height:2.55,ridge:.56},
+ {id:-170434,ring:[[-186.20,-128.25],[-176.25,-126.66],[-176.65,-122.30],[-187.05,-123.80]],wall:'#d3ba83',tiles:'#716e69',height:2.27,ridge:.18}
 ]
 export function nadrazniInfillRoof(r,rise){
  const midpoint=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]
@@ -40,22 +42,35 @@ export function nadrazniVolumes(id,ring){
  if(front.length<3||back.length<3)return null
  return six?[[id,back],[nadrazniFront.low,front]]:[[id,front],[nadrazniFront.back,back]]
 }
+// Wall alignment is from the unchanged no. 8 footprint. Draw two parallel
+// returns into that wall, not a fourth (east) fence line across its façade.
+const lotWallX=y=>-151.4-5.8*(y+234.4)/19.2
+const wallNorth=[lotWallX(-233.5),-233.5],wallSouth=[lotWallX(-217.55),-217.55]
+const westCorner=(p,x)=>[x,p[1]+(x-p[0])*.25]
+const northWest=westCorner(wallNorth,-162.65),southWest=westCorner(wallSouth,-166.26)
+const entranceAt=y=>[northWest[0]+(southWest[0]-northWest[0])*(y-northWest[1])/(southWest[1]-northWest[1]),y]
 export const nadrazniLot={
  ring:[[-164,-235],[-152.65,-231.8],[-157.05,-217.1],[-167,-220.2]],
  // Actual parked orientations, not painted or counted bays. Leave the west approach clear.
  bays:[[-159.1,-230.3,1.8],[-155.9,-229.45,1.8],[-158.7,-221.2,1.8]],
- // A single perimeter trace; its two ends are the ends of the open entrance.
- fence:[[-164.6,-230.3],[-163.9,-235.1],[-151.81,-233.5],[-156.58,-217.55],[-166.6,-220.25],[-165.5,-225.8]]
+ // The frontage has a single gap. Its two sides are not joined across the wall.
+ fences:[[wallNorth,northWest,entranceAt(-230.3)],[wallSouth,southWest,entranceAt(-225.8)]]
 }
-export const nadrazniSidewalk={id:nadrazniFront.walk,w:1.55,pts:[[-162.90,-236],[-168.15,-213.2],[-174.25,-185]]}
+// The pale curb-side strip is visible on the orthophoto toward the
+// north frontage and around the Karlov corner. Keep its narrowest profile
+// beside no. 4, not the wide floating stub along the factory.
+export const nadrazniSidewalk={id:nadrazniFront.walk,w:.78,pts:[
+ [-154.07,-275],[-157.69,-260],[-162.46,-240],[-168.86,-213.2],[-174.88,-185],
+ [-177.69,-173],[-178.06,-171.5],[-180.13,-161.25],[-180.39,-159.5],[-182.33,-150],[-190.18,-113],
+ [-198.16,-75.5],[-200.95,-59.2],[-201.30,-54.7],[-200.57,-52.54],[-198.85,-52.4]
+]}
 // Subdivide by posts and project every foot on the same local terrain as the lot.
 export function nadrazniFencePanels(){
- const f=nadrazniLot.fence
- return f.slice(1).flatMap((q,i)=>{
+ return nadrazniLot.fences.flatMap(f=>f.slice(1).flatMap((q,i)=>{
   const p=f[i],n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/1.85)
   const at=t=>p.map((x,j)=>x+(q[j]-x)*t)
   return Array.from({length:n},(_,j)=>[at(j/n),at((j+1)/n),i===f.length-2&&j===n-1])
- })
+ }))
 }
 // Match the same depth convention as building faces. A span behind a wall
 // must not overprint it even if the average depth of the long wall is smaller.
@@ -79,7 +94,7 @@ export function visibleNadrazniFenceRuns(a,p,z,q,Z){
  return runs
 }
 export function paintNadrazniFence(a){
- const {s,point,line,visible,add,t}=a,n=nadrazniLot.fence
+ const {s,point,line,visible,add,t}=a,n=nadrazniLot.fences.flat()
  if(s<.95||!n.some(p=>visible(...point(...p),5*s)))return
  const col=t>.55?'#455b62':'#4d6b66',wire=t>.55?'#6f858b':'#849994'
  const stroke=(p,z,q,Z,c,w)=>{
