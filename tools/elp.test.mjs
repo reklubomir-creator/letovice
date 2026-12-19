@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {departures} from '../src/square-stops.js'
 import {elpBoards,elpByKey,officialDepartures} from '../src/elp.js'
 import {prepareCity} from '../src/topology.js'
+import {pointIn,squareParkingRoadId,zusBoardSidewalk} from '../src/geo.js'
 import {makeSearch} from '../src/places.js'
 const read=n=>JSON.parse(readFileSync(new URL('../data/'+n+'.json',import.meta.url)))
 const city=prepareCity(read('city'),read('square'))
@@ -25,4 +26,20 @@ test('bus board combines stands, excludes train records, removes duplicates and 
  const data={start:'2026-12-19',end:'2026-12-20',days:['1'],services:[train,bus,late]}
  const rows=departures(data,'terminal',day,540,t=>t===late?120:null)
  assert.deepEqual(rows.map(r=>[r.line,r.platform,r.delay]),[['254',102,null],['273',101,120]])
+})
+
+test('square ELP and support stand inside the snowy curb extension while the bus lane stays clear',()=>{
+ const board=elpByKey.get('elp-namesti'), bay=city.lines.find(l=>l.id===squareParkingRoadId)
+ const asphalt=bay.pavement[0][0]
+ const [nx,ny]=board.front
+ for(const p of [board.pole,[board.pole[0]-.68,board.pole[1]-.34],
+  ...[-1,1].flatMap(side=>[-.057,.057].map(d=>[board.x+side*ny*board.width/2+nx*d,board.y-side*nx*board.width/2+ny*d]))]){
+  assert.ok(pointIn(p,zusBoardSidewalk),'under sidewalk: '+p)
+  assert.ok(!pointIn(p,asphalt),'outside lane: '+p)
+ }
+ const [[ax,ay],[bx,by]]=bay.pts.slice(2,4),L=Math.hypot(bx-ax,by-ay)
+ for(const x of [-162,-158,-155,-151,-147,-143,-139]){
+  const y=ay+(by-ay)*(x-ax)/(bx-ax)
+  for(const d of [-1.45,0,1.45])assert.ok(pointIn([x-(by-ay)/L*d,y+(bx-ax)/L*d],asphalt),'clear bus envelope: '+x)
+ }
 })

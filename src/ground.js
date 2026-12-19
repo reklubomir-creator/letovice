@@ -11,7 +11,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -466,6 +466,8 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
  }
  if(intersects(a.bounds,[-196,-54,-120,-10])&&data.zones.some(z=>z.id===69728111)){
+  poly(terrainRing(zusBoardSidewalk).map(proj),P.snow)
+  line(terrainRing(zusBoardCurb,false).map(proj),mix(P.edge,P.snow,.28),.19*s)
   const area=(pts,col)=>poly(pts.map(proj),col,P.stone,.12*s)
   poly([[-184,-44],[-178,-50.6],[-168,-51.2],[-149,-49.4],[-141,-46.8],[-132,-39.1]].map(proj),P.road)
   area([[-174,-39.7],[-159,-39.1],[-135,-35.1],[-128.4,-32.8],[-131,-30.7],[-158.5,-35.4]],P.pave)

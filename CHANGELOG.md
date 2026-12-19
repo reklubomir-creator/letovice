@@ -1,3 +1,7 @@
+# 1.9.14.14
+
+- Místní rozšíření zasněženého chodníku pod ELP u ZUŠ. Sloup i tabule jsou za obrubníkem, dopravní trasa beze změny.
+
 # 1.9.14.13
 
 - Dva elektronické odjezdové panely: náměstí proti ZUŠ s červeným odleskem, autobusový panel na fasádě hlavního nádraží. Kliknutí otevře plánované odjezdy a dostupné odhady IDS JMK. Východní čekárna na Družstevní je ze severu otevřená.

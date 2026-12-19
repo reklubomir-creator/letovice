@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.13
+# Checkpoint 19.12.2026 – 1.9.14.14
+
+- U ZUŠ se chodník lokálně rozšiřuje pod ELP. Osa autobusu, označníky a parkování beze změny.
 
 - U ZUŠ a na vlakovém nádraží jsou klikací ELPy s autobusovými odjezdy a odděleným plánem/odhadem. Náměstí v noci vrhá červené světlo na fasádu. Východní čekárna na Družstevní je ze severu průchozí. [Podklady a omezení](ELP.md).
 

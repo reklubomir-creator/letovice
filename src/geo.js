@@ -59,10 +59,12 @@ export function camera(height,q=0){
 }
 // Long straight edges still need intermediate terrain samples. The local
 // elevation grid has 5 m spacing. Return an open ring without a duplicate end.
-export function terrainRing(ring){
+export function terrainRing(ring,closed=true){
  const out=[]
  for(let i=0;i<ring.length;i++){
-  const p=ring[i],q=ring[(i+1)%ring.length],dx=q[0]-p[0],dy=q[1]-p[1]
+  const p=ring[i]
+  if(!closed&&i===ring.length-1){out.push(p);break}
+  const q=ring[(i+1)%ring.length],dx=q[0]-p[0],dy=q[1]-p[1]
   const n=Math.ceil(Math.hypot(dx,dy)/4)
   out.push(p)
   for(let j=1;j<n;j++)out.push([p[0]+dx*j/n,p[1]+dy*j/n])
@@ -101,6 +103,10 @@ export const nadrazniParkingId=-20408
 export const squareParkingId=-170304
 export const squareParkingRow=[[-159.5,-33.35],[-143.25,-30.5]]
 export const squareParkingRoadId=1168439642
+// Local curb at the ZUŠ departure board, model geometry (not a survey).
+// The shared edge keeps the snow-covered sidewalk and bus bay contiguous.
+export const zusBoardCurb=[[-170,-26.4],[-160,-25.5],[-147,-20.4],[-140,-16.2],[-133.6,-12.4]]
+export const zusBoardSidewalk=[...zusBoardCurb,[-140,-13.6],[-153.5,-18.5],[-168,-24.4],[-170,-25.7]]
 export const squareParkingStep=2.85
 export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
 export const squareParkingRing=(()=>{
@@ -406,7 +412,7 @@ export function cityData(city,sq){
    // Locally confirmed: one traffic lane, from railway bridge towards Svitava.
    const detail=[...(bay.detail||[])]
    detail[0]='1';detail[4]=1
-   Object.assign(bay,distancePath(pts),{detail,w:4.5,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],[-133.6,-12.4],[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
+   Object.assign(bay,distancePath(pts),{detail,w:4.5,b:bounds(pts),pavement:[[[[-191.1,-47],[-180,-40],[-167,-34],[-136,-23],[-129,-24],[-123,-29],[-123.7,-16],...zusBoardCurb.slice().reverse(),[-183.7,-31.7],[-190,-36],[-195,-43]]]]})
   }
  }
  return {buildings,zones,lines,square,props,tracks:city.tracks.map(a=>distancePath(coords(a))),trees:coords(city.trees)}
