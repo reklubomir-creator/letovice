@@ -1,3 +1,4 @@
+import {riverTerraceId,terracePlace,terraceContains} from './river-terrace.js'
 import {square216} from './square-216.js'
 import {crossPhoto,square1097,square1098} from './square-cross-houses.js'
 import {square148} from './square-148.js'
@@ -29,6 +30,9 @@ export const places=[
  ['nemocnice','Nemocnice Letovice',394,215,7,5,[113988467],'Areál kláštera','Nemocnice Milosrdných bratří sousedí s kostelem sv. Václava a stojí na svahu nad městem.','lecebna'],
  ['autobus','Autobusové nádraží',-202,-1152,6,2,[432451779],'Nádražní 1146/38 · u železniční stanice','Samostatná odbavovací budova autobusového terminálu stojí severně od vlakového nádraží. Vstup je od autobusových nástupišť.','autobusy terminal bus dopaz čekárna',['https://dopaz.cz/autobusova-linkova-doprava/']],
  ['park','Zámecký park',122,503,3.8,1,[],'Pod zámkem','Cesty se mezi stromy klikatí po svahu pod zámeckým areálem. Přiblížením uvidíš pěšiny i menší zákoutí.','zahrada'],
+ ['most-namesti','Silniční most přes Svitavu',-68.9,-27.3,12,0,[69728057],'Masarykovo náměstí · silnice II/365','Silniční most spojuje obě části náměstí. Po rekonstrukci z roku 1996 má chodník po obou stranách vozovky. Tmavé zábradlí doplňují světlé pilířky.','most namesti svitava silnice 365 chodnik',['https://www.letovice.net/file/723849#page=5','https://g.denik.cz/67/f0/letovice_nabrezi_svitava_schody__2_.jpg']],
+ ['lavka-svitava','Lávka přes Svitavu',-72.8,3.8,12,0,[636800032],'Mezi nábřežím a lékárnou','Úzká lávka pro pěší a cyklisty spojuje jižní okraj náměstí s protějším břehem u lékárny. Má plochou mostovku a průhledné zábradlí s jemnými svislými příčkami.','lavka svitava pesi cyklisti most lekarna',['https://d48-a.sdn.cz/d_48/c_img_qA_A/nCTUX1iX5DwDWzBUzNGalRz3/1936.jpeg']],
+ ['dotknout-se-vody','Dotknout se vody · nábřeží Svitavy',...terracePlace,15,0,[riverTerraceId],'Masarykovo náměstí · realizace 2011','Projekt architektky Jany Kaštánkové a týmu otevřel náměstí k řece. Široké žulové stupně fungují jako místa k posezení; užší schodiště vede až k hladině. Záměr byl umožnit lidem pobýt přímo u vody a zároveň zachovat protipovodňovou ochranu centra.','dotknout se vody reky svitava nabrezi schody zula architektura kastankova',['https://ceskacenazaarchitekturu.cz/app/uploads/2016/06/16-02-B-webVM8XkTHt1466679448.pdf#page=88','https://janakastankova.cz/','https://www.edpp.cz/let_odtokove-pomery/']],
  ['soutok','Soutok Svitavy a Křetínky',305.7,1261,6,0,[],'Jižně od centra','Křetínka přitéká od přehrady. Za železniční zastávkou se její voda spojuje se Svitavou.','reka řeky svitava kretinka'],
  ['skola','Základní škola Letovice',526,296,4.6,6,[55935891],'Komenského 902/5','Dlouhá budova se školními křídly stojí nad klášterem. Západně jsou školní sportoviště. U hlavního vstupu z Komenského stojí ocelové sousoší Medvědi.','zs komenskeho'],
  ['stredni','Masarykova střední škola',-183,128,7,6,[113989492],'Tyršova 500/6','Školní areál leží západně od Svitavy mezi Tyršovou ulicí a železnicí. Vedle domova mládeže je školní zahrada využívaná i ke sportu.','stredni skola mss stredni skola stavebni'],
@@ -121,6 +125,7 @@ export function makeSearch(data,index,osmSource=[],register=[]){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
+  if(id===riverTerraceId||(!id&&z>2.2&&terraceContains([x,y])))return catalog.byId.get('dotknout-se-vody')
   const play=!id&&z>2.2&&playgroundAt(x,y)
   if(play)return catalog.byId.get(play.id)
   if(id===-170101||(!id&&Math.hypot(x-246,y+2476)<5))return catalog.byId.get('reuse')

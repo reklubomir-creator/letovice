@@ -583,7 +583,7 @@ export function animate(M){
  let civicClock=0,civic=civicFrame(civicHome,civicRoute,0),civicTalk=null,civicCooldown=12
  const civicOnDuty=()=>!activity.weekend&&!activity.holiday&&activity.hour>=10&&activity.hour<15
  const walkSafe=(p,r)=>clearance.safe(p,r)&&(!civicOnDuty()||civicWalkClear(p,r,civic))
- const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex'].includes(p.id))
+ const destinations=Object.values(byId).filter(p=>!['prehrada','soutok','letiste','komin','bytex','dotknout-se-vody','most-namesti','lavka-svitava'].includes(p.id))
  const schools=destinations.filter(schoolPlace)
  const schoolNear=p=>{
   let best=null,dist=125

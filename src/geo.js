@@ -1,3 +1,4 @@
+import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
 import {square1065Parking,square1065Walk} from './square-1065-layout.js'
@@ -432,6 +433,10 @@ export function cityData(city,sq){
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
  for(const {id,w,pts} of [...stationFootways,square1065Walk,townRowWalk,northSquareWalk])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
+ // The road bridge has joined sidewalks on both sides. The OSM north
+ // edge and the separate southern cycle bridge remain independent routes.
+ const {id:bridgeWalkId,w:bridgeWalkW,pts:bridgeWalkPts}=squareSouthBridgeWalk
+ lines.push({id:bridgeWalkId,k:'footway',name:'',bridge:1,w:bridgeWalkW,b:bounds(bridgeWalkPts),...distancePath(bridgeWalkPts)})
  // Ground-level pedestrian passage under the connecting wing of ZŠ Komenského.
  const passagePts=[[587.5,289.1],[588.7,294.9]]
  lines.push({id:-55935891,k:'footway',name:'',bridge:0,w:1.75,b:bounds(passagePts),...distancePath(passagePts)})

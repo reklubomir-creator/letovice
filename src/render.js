@@ -35,6 +35,7 @@ export function render(ctx,spec){
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)
  const {hits,lights,smoke,water}=a
+ if(a.zbuf)for(const {id,faces} of a.surfacePicks||[])for(const face of faces)a.zbuf.face(id,face)
  const picks=a.zbuf?.picks()
  if(a.zbuf)for(const {y,ps} of a.occluders||[])a.zbuf.face(0,ps.map(([x,v])=>[x,v,y-v]))
  if(a.zbuf)for(const face of a.staticDepthFaces||[])a.zbuf.face(0,face)

@@ -1,3 +1,7 @@
+# 1.9.14.46
+
+- Nábřeží Svitavy má široké pobytové stupně s viditelnými podstupnicemi, jemnější přístupové schody a kartu „Dotknout se vody“. Silniční most i samostatná jižní lávka mají vlastní mostovku a doložený typ zábradlí; ochrana pokračuje podél doložené hrany nábřeží.
+
 # 1.9.14.45
 
 - Velký státní znak v nadsvětlíku radnice je převzatý z oficiálního vyobrazení Pražského hradu, se zachováním všech čtyř polí a jejich figur.

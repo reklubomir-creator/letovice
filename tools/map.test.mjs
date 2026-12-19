@@ -1,3 +1,5 @@
+import {riverTerraceId,terracePlace} from '../src/river-terrace.js'
+import {squareBridges} from '../src/square-bridge-layout.js'
 import test from 'node:test'
 import {elpBoards} from '../src/elp.js'
 import assert from 'node:assert/strict'
@@ -82,6 +84,11 @@ test('Vazby staveb a památek',()=>{
    const b=elpBoards.find(b=>b.id===id)
    assert.equal(p.id,b.key)
    assert.deepEqual([p.x,p.y],[b.x,b.y])
+  }else if(id===riverTerraceId){
+   assert.equal(p.id,'dotknout-se-vody')
+   assert.deepEqual([p.x,p.y],terracePlace)
+  }else if(squareBridges.some(b=>b.id===id)){
+   assert.equal(data.lines.find(l=>l.id===id)?.bridge,1)
   }else if(id===11540140264)assert.deepEqual([p.x,p.y],[326.51,949.43])
   else assert.ok(data.buildings.some(b=>b.id===id),p.name)
   const picked=search.lookup(id,p.x,p.y,8)

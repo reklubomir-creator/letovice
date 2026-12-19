@@ -1,3 +1,4 @@
+import {squareBankRailFootprint} from './square-bridge-layout.js'
 import {squareRenewalBins} from './square-renewal.js'
 import {square1065,square1065Arcade} from './square-1065-layout.js'
 import {albert,albertPlatform} from './albert-layout.js'
@@ -7,7 +8,7 @@ import {havelBust,havelParkTree,havelParkBenches,isReplacedHavelParkTree} from '
 // Shared with the static renderer; all dimensions and positions are local metres.
 export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
-export const marketPines=[[-60,-14],[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+export const marketPines=[[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 export const marketStatue=[-21.43,3.34]
 export const marketCones=[[-9,-3],[-5,-2],[-1,-1],[3,0],[-7,1],[-3,2],[1,3],[5,4],[9,4]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -47,6 +48,7 @@ export function pedestrianClearance(data){
   else polygon(b.rings)
   if(b.id===albert.id)for(const ring of albertPlatform(b.rings[0]))polygon([ring])
  }
+ for(const ring of squareBankRailFootprint())polygon([ring])
  const school=(data.buildings||[]).find(b=>b.id===55935891)
  const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)

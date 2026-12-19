@@ -2,61 +2,123 @@
 // The east bank between the road bridge and the small pedestrian/cycle bridge.
 import {clamp,RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
-export const terrace={north:-18,south:1.5,width:5.2,steps:4,stairEnd:-14.8}
-export const bankX=y=>-58.6-.13*(y-terrace.north)
-export function terracePoint(u,y){return [bankX(y)-u,y]}
+import {makeDepth} from './depth.js'
+
+export const riverTerraceId=-170365
+export const terrace={north:-17.3,south:1.55,width:5.2,steps:4,stairStart:-16.9,stairEnd:-14.4,smallSteps:12}
+// The platform tapers towards the footbridge. Coordinates are traced from
+// the ČÚZK orthophoto; the vertical dimensions are illustrative.
+const bank=[[-17.3,-56.6,-62.7],[-10,-58.1,-63.05],[-5,-59.95,-63.71],[0,-62.26,-64.35],[1.55,-63.0,-64.50]]
+function shore(y){
+ const j=bank.findIndex(([t])=>t>=y),i=j<=0?(j===0?0:bank.length-2):j-1
+ const [a,x,w]=bank[i],[b,X,W]=bank[i+1],f=clamp((y-a)/(b-a),0,1)
+ return [x+(X-x)*f,w+(W-w)*f]
+}
+export const bankX=y=>shore(y)[0]
+export function terracePoint(u,y){
+ const [east,west]=shore(y)
+ return [u<0?east-u:east+(west-east)*u/terrace.width,y]
+}
+export const terraceContains=([x,y])=>y>=terrace.north&&y<=terrace.south&&x>=shore(y)[1]&&x<=bankX(y)
+export const terracePlace=terracePoint(2.5,-8.1)
 export function terraceLevel(height,u,y){
- const top=height(bankX(y)+.7,y),water=height(bankX(y)-terrace.width-3.1,y)
- return top-(Math.max(1.35,Math.min(3.0,top-water-.12)))*clamp(u/terrace.width,0,1)
+ const [e,w]=shore(y),top=height(e+.72,y),water=height(w-2.8,y)
+ return top-Math.max(1.95,Math.min(3.0,top-water-.12))*clamp(u/terrace.width,0,1)
 }
 export function terraceLift(height,u,y){
  const p=terracePoint(u,y)
  return (terraceLevel(height,u,y)-height(...p))*RELIEF/UP
 }
-const tread=terrace.width/terrace.steps
-export function drawRiverTerrace(a){
- const {s,point,cam,poly,line,ellipse,visible,P,glow}=a
- if(!visible(...point(-62,-8),35*s))return
- const {north,south,stairEnd,width,steps}=terrace
- const at=(u,y,levelU=u,extra=0)=>point(...terracePoint(u,y),extra,terraceLevel(cam.height,levelU,y))
- const top=mix('#d9d7d0',P.pave,.28+a.t*.42),face=mix('#a7a9a8',P.shade,.25+a.t*.45)
- const faces=[]
- const add=(pts,color)=>{faces.push({pts,color,depth:pts.reduce((sum,p)=>sum+p[1],0)/pts.length})}
- function section(y0,y1,n){
-  const w=width/n
-  for(let i=0;i<n;i++){
-   const u=i*w,v=(i+1)*w
-   add([at(u,y0,v),at(u,y1,v),at(v,y1,v),at(v,y0,v)],top)
-   add([at(u,y0,u),at(u,y1,u),at(u,y1,v),at(u,y0,v)],face)
+const sectionSteps=y=>y>=terrace.stairStart&&y<terrace.stairEnd?terrace.smallSteps:terrace.steps
+export function terraceFaces(height){
+ const f=[],{north,south,stairStart,stairEnd,width,steps,smallSteps}=terrace
+ const at=(u,y,levelU=u)=>[...terracePoint(u,y),terraceLevel(height,levelU,y)]
+ const section=(lo,hi,n)=>{
+  const bands=[lo,...bank.map(k=>k[0]).filter(y=>y>lo&&y<hi),hi],w=width/n
+  for(let k=1;k<bands.length;k++){
+   const a=bands[k-1],b=bands[k]
+   for(let i=0;i<n;i++){
+    const u=i*w,v=(i+1)*w,trim=Math.min(.09,.16*w)
+    f.push({kind:'tread',vertices:[at(u,a,v),at(u,b,v),at(v-trim,b,v),at(v-trim,a,v)]})
+    f.push({kind:'nos',vertices:[at(v-trim,a,v),at(v-trim,b,v),at(v,b,v),at(v,a,v)]})
+    f.push({kind:'riser',vertices:[at(u,a,u),at(u,b,u),at(u,b,v),at(u,a,v)]})
+   }
   }
-  for(const y of [y0,y1])for(let i=0;i<n;i++){
-   const u=i*w,v=(i+1)*w
-   // End caps at the outer edges, not between adjacent sections.
-   if(y!==north&&y!==south)continue
-   add([at(u,y,u),at(v,y,v),at(u,y,v)],face)
+  for(const [y,other] of [[lo,lo===north?0:lo===stairStart?steps:smallSteps],[hi,hi===south?0:hi===stairEnd?steps:smallSteps]]){
+   // A difference in slope leaves a small triangular cheek at each side
+   // of the fine stairs. At the two very ends the retaining face is solid.
+   if(other&&n<other)continue
+   const breakStep=width/Math.max(n,other)
+   for(let i=0;i<Math.max(n,other);i++){
+    const u=i*breakStep,v=(i+1)*breakStep
+    const level=w*(Math.floor((u+.000001)/w)+1)
+    const high=other?(width/other)*(Math.floor((u+.000001)/(width/other))+1):0
+    if(Math.abs(level-high)<1e-6)continue
+    f.push({kind:'riser',vertices:[at(u,y,high),at(v,y,high),at(v,y,level),at(u,y,level)]})
+   }
   }
  }
- section(north,stairEnd,12);section(stairEnd,south,steps)
- // Paint from the far edge toward the viewer in world-space camera depth.
- faces.sort((a,b)=>a.depth-b.depth)
- for(const f of faces)poly(f.pts,f.color,mix(f.color,P.shade,.18),Math.max(.35,s*.045))
- if(s<.55)return
+ section(north,stairStart,steps);section(stairStart,stairEnd,smallSteps);section(stairEnd,south,steps)
+ return f
+}
+export function drawRiverTerrace(a){
+ const {s,c,point,cam,poly,line,ellipse,visible,P,glow}=a
+ if(!visible(...point(...terracePlace),35*s))return
+ const {north,south,stairStart,stairEnd,width,steps}=terrace
+ const colors={
+  tread:mix('#d8d8d1',P.snow,.33+a.t*.22),
+  nos:mix('#eae8df',P.snow,.49+a.t*.17),
+  riser:mix('#859098',P.shade,.25+a.t*.36)
+ }
+ const at=(u,y,levelU=u,extra=0)=>point(...terracePoint(u,y),extra,terraceLevel(cam.height,levelU,y))
+ const v=([x,y,z])=>[...point(x,y,0,z),(z-329)*RELIEF*s]
+ const faces=terraceFaces(cam.height).map(({kind,vertices})=>({
+  col:colors[kind],
+  pts:vertices.map(v),depth:vertices.reduce((sum,[x,y])=>sum+a.depthY(x,y),0)/vertices.length
+ }))
+ // Confine exact depth sorting to the small waterfront bounding box.
+ // Projected screen-Y sorting alone hid the risers as the camera turned.
+ const flat=faces.flatMap(f=>f.pts),left=Math.max(0,Math.floor(Math.min(...flat.map(p=>p[0])))),
+ top=Math.max(0,Math.floor(Math.min(...flat.map(p=>p[1])))),
+ right=Math.min(a.w,Math.ceil(Math.max(...flat.map(p=>p[0])))),bottom=Math.min(a.h,Math.ceil(Math.max(...flat.map(p=>p[1]))))
+ if(right<=left||bottom<=top)return
+ if(s>=1.15&&typeof Path2D==='function'){
+  const depth=makeDepth(right-left,bottom-top)
+  const local=faces.map(f=>({...f,pts:f.pts.map(([x,y,z])=>[x-left,y-top,z])}))
+  for(const f of local)f.key=depth.face(riverTerraceId,f.pts)
+  depth.finish()
+  c.save();c.translate(left,top)
+  for(const f of local)depth.paint(c,f.key,()=>poly(f.pts,f.col))
+  c.restore()
+  ;(a.surfacePicks??=[]).push({id:riverTerraceId,faces:faces.map(f=>f.pts)})
+ }else{
+  faces.sort((u,v)=>u.depth-v.depth)
+  for(const f of faces){
+   poly(f.pts,f.col)
+   if(s>=.62)a.hits.push([riverTerraceId,f.pts,Math.max(...f.pts.map(p=>p[1]))])
+  }
+ }
+ if(s<.7)return
+ const tread=width/steps
  for(let i=0;i<steps;i++){
   const u=i*tread,v=(i+1)*tread
-  for(let y=stairEnd+1.6;y<south;y+=1.65)line([at(u,y,v),at(v,y,v)],mix(top,face,.40),Math.max(.4,s*.045))
+  for(let y=stairEnd+1.6;y<south;y+=1.65)line([at(u+.035,y,v),at(v-.10,y,v)],mix(colors.tread,colors.riser,.27),.052*s)
  }
- const metal=mix('#82969b',P.shade,a.t*.45)
- const rail=(u,y)=>at(u,y,u,1.05)
- for(let y=stairEnd;y<south;y+=1.6){
-  const b=Math.min(south,y+1.6)
-  line([at(0,y),rail(0,y)],metal,.085*s)
-  line([rail(0,y),rail(0,b)],metal,.10*s)
-  line([at(0,y,0,.47),at(0,b,0,.47)],metal,.055*s)
-  const [x,v]=at(0,y,.2,-.20)
-  ellipse(x,v,Math.max(.7,s*.12),Math.max(.55,s*.10),a.t>.4?'#ffe9b7':'#636c70')
-  if(a.t>.4)glow(x,v,Math.max(1,s*.6),'#ffdfaa',.32)
+ const metal=mix('#66747b',P.shade,a.t*.45)
+ const rail=(u,y)=>at(u,y,u,.84)
+ function guard(lo,hi){
+  for(let y=lo;y<hi;y+=1.42){
+   const b=Math.min(hi,y+1.42)
+   line([at(0,y),rail(0,y)],metal,.087*s)
+   line([rail(0,y),rail(0,b)],metal,.10*s)
+   line([at(0,y,0,.39),at(0,b,0,.39)],metal,.058*s)
+   const [x,v]=at(0,y,.27,-.15)
+   ellipse(x,v,Math.max(.63,s*.107),Math.max(.48,s*.083),a.t>.4?'#ffe9b7':'#636c70')
+   if(a.t>.4)glow(x,v,Math.max(1,s*.6),'#ffdfaa',.28)
+  }
+  line([at(0,hi),rail(0,hi)],metal,.087*s)
  }
- line([at(0,south),rail(0,south)],metal,.085*s)
+ guard(north,stairStart);guard(stairEnd,south)
 }
 const lerp=(a,b,f)=>a+(b-a)*f
 // Same clock drives walking, throwing and the existing flock's response.
@@ -73,13 +135,13 @@ export function riverVisit(time,hour,motion=true,id=0){
  const staying=t>=12&&t<=54,throwing=staying&&motion&&t>=18&&t<48
  const phase=throwing?((t-18)%5)/5:0
  const attract=motion?clamp((t-15)/5,0,1)*clamp((55-t)/6,0,1):0
- return {u:d,y,p:terracePoint(d,y),staying,seated:staying&&!throwing,throwing,phase,attract,water:[bankX(seat)-width-2.3,seat],t}
+ return {u:d,y,p:terracePoint(d,y),staying,seated:staying&&!throwing,throwing,phase,attract,water:[shore(seat)[1]-2.3,seat],t}
 }
 const width=terrace.width
 export function visitLift(height,v){
  if(v.u<0)return 0
  // Match the narrow stair treads during entry, and the wide tread while seated.
- const n=v.y<terrace.stairEnd?12:terrace.steps
+ const n=sectionSteps(v.y)
  const level=Math.min(width,(Math.floor(v.u/(width/n))+1)*width/n)
  const p=v.p
  return (terraceLevel(height,level,v.y)-height(...p))*RELIEF/UP

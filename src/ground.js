@@ -1,3 +1,4 @@
+import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
 import {square679} from './square-679.js'
 import {drawStreetGarlands} from './street-garlands.js'
@@ -454,6 +455,7 @@ export function ground(a,data,trees){
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds))
  const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  for(let bridge of [0,1]){
+  if(bridge)drawSquareBridges(a,dry,false)
   const list=dry.filter(l=>l.bridge===bridge)
   const links=roadLinks.filter(j=>j.l.bridge===bridge&&(!foot.includes(j.l.k)||s>.34)&&(!foot.includes(j.other.k)||s>.34)&&Math.hypot(j.a[0]-j.b[0],j.a[1]-j.b[1])>.18)
   for(const l of list)road(l,0)
@@ -466,6 +468,7 @@ export function ground(a,data,trees){
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
+  if(bridge)drawSquareBridges(a,dry,true)
  }
  if(intersects(a.bounds,[-213,-54,-120,-8])&&data.zones.some(z=>z.id===69728111)){
   // Fill the narrow gap between the OSM road stroke and the curb at the west approach.
@@ -777,6 +780,7 @@ export function ground(a,data,trees){
  }
  c.restore()
  drawRiverTerrace(a)
+ drawSquareBankRail(a)
  paintSquareDryJets(a,sq.water)
  paintSquarePlanters(a,sq.beds)
  for(let [x,y] of sq.trees)plant(x,y,x<-40&&y>2?8:3.3+Math.abs(x)%1.3,x*300|0,false)
