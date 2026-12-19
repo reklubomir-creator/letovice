@@ -34,6 +34,9 @@
 ## Autobusové zastávky – požadavek 19.12.2026
 - Ověřit podobu označníků a přístřešků, neměnit trasy a jízdní řády. První doložená sada u ZUŠ, Albína Krejčího, u školy a u hřiště. Další místa jen s použitelným podkladem. [Zdroje a pokrytí](docs/BUS-STOP-DESIGN.md).
 
+## Povánoční vzhled – odloženo 19.12.2026
+- Teď zachovat zimní mapu a vánoční stromek jako ikonu sdílení. Ke znaku města a nové podobě mapy se vrátit po Vánocích až při dalším zadání; nenasazovat automaticky.
+
 ## Fasády náměstí – průběžný požadavek 19.12.2026
 - Po zastávkách pokračovat na Masarykově náměstí postupně po jednotlivých domech. Začíná se zatím obecně modelovaným rohovým domem 150/12; zachovat půdorys i schválené sousedy. [Zdroje a stav](docs/SQUARE-FACADES.md).
 
@@ -41,6 +44,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.25 | vánoční stromek v kompaktním náhledu sdíleného odkazu | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.24 | fasáda Lotex, Masarykovo náměstí 148/6, a ověření průchodu | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.23 | holá adresa otevírá náměstí i po sdíleném odkazu | 85e0340 | 333/333, mobilní i stolní scénáře a HTTPS Pages #497 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.22 | mizející polovina střechy betlému dle mobilního snímku | 9ef3852 | 333/333, 360 úhlů, 5 pohledů v Chromium a HTTPS Pages #496 ověřeny | ruční přejímka čeká

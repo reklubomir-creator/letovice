@@ -1,3 +1,7 @@
+# 1.9.14.25
+
+- Ikona vánočního stromku pro kompaktní náhled sdílení a verzovaný sdílený odkaz, aby nový náhled nepřebíral starou ikonu.
+
 # 1.9.14.24
 
 - Dům Masarykovo náměstí 148/6: fasáda Lotex podle panoramatu, zachovaný půdorys, jediný doložený vstup a kontrola průchodu u výloh.

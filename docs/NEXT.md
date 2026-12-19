@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.24
+# Checkpoint 19.12.2026 – 1.9.14.25
+
+- Sdílení: vánoční stromek jako ikona kompaktního náhledu; po Vánocích se k podobě mapy a znaku města teprve vrátit. Bez automatického přepnutí.
 
 - Holá adresa mapy vrací pohled na náměstí; sdílené odkazy nadále vedou na své místo.
 

@@ -656,7 +656,7 @@ function bind(M){
  function link(){
   const [lon,lat]=wgs(clicked?[clicked.x,clicked.y]:M.world())
   const target=clicked?.kind==='future'?'&projekt='+clicked.id:clicked?.id?'&misto='+encodeURIComponent(clicked.id):clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
-  return location.origin+location.pathname+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
+  return location.origin+location.pathname+'?v='+encodeURIComponent(version)+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
  }
  async function share(){
   let url=link()
