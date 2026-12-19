@@ -20,6 +20,7 @@
 - Před sdílením mapy mimo rozpis zkontrolovat MŠ, ZŠ a SŠ, doplnit školní zahrady a hřiště a předprostor ZŠ s dílem Medvědi; ortofoto a dostupné snímky, modelové polohy označit. Viz [zdroje](docs/SCHOOL-GROUNDS.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.5 | první pokus o školní areály | 493c2c1 | CI #479 spadlo kvůli neúplně zapsanému souboru při přenosu, verze nebyla nasazená | nahrazeno verzí 1.9.14.6
 - 19.12.2026 | 1.9.14.4 | rychlý náhled po dokončení otočení | 16848f1 | 307/307, build, desktop Chromium se zachovaným úhlem a HTTPS Pages #478 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.3 | dle schválení modelové pozice lamp jen na doložených úsecích, vánoční náměstí zachováno | 43acc00 | 306/306, build, 3 místa × 4 natočení a HTTPS Pages #477 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.2 | dva doložené zakryté úseky potoků, bez změny kolejí | a2e3ded | 304/304, build, 2 místa × 4 natočení a HTTPS Pages #476 ověřeny | ruční přejímka čeká

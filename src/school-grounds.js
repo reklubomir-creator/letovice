@@ -47,10 +47,11 @@ export function drawSchoolGround(a,data){
   ground(schoolPlaza.bed,mix('#768458',P.snow,.40),mix('#515a3f',P.ink,.26))
   line([D,C].map(project),mix('#b4b1a7',P.snow,.50),Math.max(.5,s*1.25))
   line(schoolPlaza.diagonal.map(project),mix('#b4b1a7',P.snow,.55),Math.max(.5,s*1.45))
-  if(s>1.3)for(const [u,v] of [[.13,.34],[.24,.43],[.38,.73],[.51,.24],[.69,.55],[.84,.77],[.9,.45]]){
+  if(s>1.3)for(const [u,v] of [[.13,.34],[.18,.74],[.24,.43],[.31,.82],[.38,.73],[.46,.2],[.51,.24],[.56,.74],[.69,.55],[.74,.34],[.84,.77],[.9,.45],[.94,.76]]){
    const f=(i)=>(A[i]*(1-u)+B[i]*u)*(1-v)+(D[i]*(1-u)+C[i]*u)*v
    const [x,y]=point(f(0),f(1))
-   a.ellipse(x,y,Math.max(.6,s*.42),Math.max(.45,s*.27),mix('#879768',P.shadow,a.t*.45))
+   a.ellipse(x,y,Math.max(.6,s*.68),Math.max(.45,s*.36),mix('#879768',P.shadow,a.t*.45))
+   for(let j=-1;j<=1;j++)line([[x+j*s*.12,y],[x+j*s*.23,y-(.46+.14*(1-Math.abs(j)))*s]],mix('#a3a47b',P.stone,a.t*.48),Math.max(.5,s*.06))
   }
  }
  if(!inView(a,track.center,48))return
@@ -159,13 +160,12 @@ export function drawSchoolObjects(a){
  }
  const {id,position:[x,y],angle}=schoolBears
  if(!inView(a,[x,y],5))return
- const b=mesh(a,{x,y,angle,id}),steel='#514136',edge='#3f3431'
+ const b=mesh(a,{x,y,angle,id}),steel='#30342d',edge='#4a4b41'
  b.cube(0,0,3.42,.97,.20,'#b4b2aa')
- // Open, angled steel silhouettes, not solid animals; different view from the reverse.
- const outline=(points,v,width)=>points.forEach((p,i)=>b.bar([p[0],v,p[1]],[points[(i+1)%points.length][0],v,points[(i+1)%points.length][1]],i%4?steel:edge,width))
- outline([[-1.47,.22],[-1.46,1.30],[-1.27,1.49],[-1.25,1.70],[-1.16,1.77],[-1.08,1.75],[-1,1.92],[-.84,2.04],[-.67,2.10],[-.56,2.03],[-.25,1.49],[.15,1.22],[-.12,.22]],-.23,.16)
- outline([[-.30,.26],[.01,.71],[.14,1.05],[.55,1.46],[.86,1.83],[1.02,1.87],[1.13,1.77],[1.18,1.58],[1.49,1.47],[1.58,1.33],[1.48,1.22],[1.11,1.15],[.94,.97],[1.13,.23]],.23,.15)
- b.bar([-.94,-.23,1.72],[-.51,.18,.28],steel,.17)
- b.bar([-.15,-.2,1.34],[.75,.23,.27],steel,.15)
+ // The August 2026 street view shows two rounded dark lobes with an
+ // opening toward the centre. Geometry below the planting is approximate.
+ const lobe=(outline,v)=>b.prism(outline.map(([u,z])=>[u,v,z]),.18,steel,edge)
+ lobe([[-.30,.24],[-.89,.25],[-1.28,.45],[-1.51,.85],[-1.60,1.14],[-1.53,1.47],[-1.33,1.77],[-1.02,1.97],[-.69,2.1],[-.41,2.03],[-.20,1.86],[-.08,1.60],[-.10,1.42],[-.36,1.54],[-.53,1.49],[-.64,1.33],[-.68,1.11],[-.62,.76],[-.46,.50]],-.25)
+ lobe([[.37,.22],[.1,.38],[-.10,.59],[-.26,.84],[-.28,1.07],[-.12,.91],[.07,.91],[.25,1.03],[.36,1.25],[.38,1.55],[.35,2.01],[.62,2.02],[.91,1.91],[1.18,1.70],[1.38,1.44],[1.53,1.08],[1.58,.80],[1.52,.57],[1.34,.38],[.96,.28]],.23)
  b.finish()
 }
