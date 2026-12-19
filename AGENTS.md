@@ -139,4 +139,4 @@
 
 - 19.12.2026 | 1.9.14.57 | Česká a evropská vlajka bez vykreslovacích švů, s původním vláním, pořadím a proporcemi | [646ad64](https://github.com/reklubomir-creator/letovice/commit/646ad64b8540fd7661c6853f6809701b9f8c55f8) | 403/403; [#531](https://github.com/reklubomir-creator/letovice/actions/runs/50497650693) úspěšné; mapa ověřena | ruční přejímka čeká
 
-- 19.12.2026 | 1.9.14.58 | Vystupující křídlo pivnice do L podle ortofota ČÚZK a červencových snímků; vstup i vývěska na čelní stěně; oddělené WC a průchozí lávka | připraveno | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.58 | Vystupující křídlo pivnice do L podle ortofota ČÚZK a červencových snímků; vstup i vývěska na čelní stěně; oddělené WC a průchozí lávka | [b903eb8](https://github.com/reklubomir-creator/letovice/commit/b903eb8e2a1ccbecab7d55342c783912717f27b6) | 403/403; [#532](https://github.com/reklubomir-creator/letovice/actions/runs/50497979452) úspěšné; mapa ověřena | ruční přejímka čeká
