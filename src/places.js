@@ -1,3 +1,4 @@
+import {square148} from './square-148.js'
 import {square679} from './square-679.js'
 import {ceramicChimney} from './ceramic-chimney.js'
 import {elpPlaces} from './elp.js'
@@ -56,6 +57,7 @@ export const places=[
  ['zmrzlina','Zmrzlina Letovice',-171,-24,15,3,[113990252],'Masarykovo náměstí 201/33','Na průčelí hledej pruhovanou markýzu a zmrzlinový kornout. Okénko je sezónní.','zmrzlinove okenko'],
  ['pivoteka','SALENAtéka Letovice',111,-837,16,3,[113990097],'Pražská 419/58','Pivotéka a vinotéka na Pražské. V mapě ji poznáš podle výlohy s lahvemi.','pivoteka vinoteka pivo'],
  ['kebab-150','Dům Masarykovo náměstí 150/12',69,-28.9,17,1.3,[square150.id],'Masarykovo náměstí 150/12 · nároží Českobratrské','Přízemní nárožní dům s lososovou výlohou Kebab House a krémovou částí průčelí pod společnou střechou. Model podle snímků ze srpna 2026.','kebab house namesti ceskobratrska rohovy dum',[square150.source,square150.corner]],
+ ['namesti-148','Dům Masarykovo náměstí 148/6',120.7,-34.6,16,2.1,[square148.id],'Masarykovo náměstí 148/6 · nároží u přechodu','Průčelí s cihlovým obkladem, výlohami a nápisem Lotex podle uličního snímku ze srpna 2026.','lotex dum namesti',[square148.source,square148.cadastre]],
  ['namesti-679','Dům Masarykovo náměstí 679/8',99.2,-34.8,16,2.1,[square679.id],'Masarykovo náměstí 679/8 · vedle pekárny','Dvoupodlažní dům se světlým průčelím a šesti bílými okny do náměstí. Úprava podle uličního snímku ze srpna 2026.','dum namesti',[square679.source,square679.cadastre]],
  ['pekarna','Moravec – pekárny',88,-27,15,3,[113988674],'Masarykovo náměstí 149/10','Prodejna pečiva na náměstí. Za výlohou se zlatým nápisem najdeš stylizované bochníky.','pekarna pecivo'],
  ['delikas','Delikas',-144,-56,15,3,[113990326],'Masarykovo náměstí 163/40','Cukrárna a snack bar na náměstí. Podívej se na výlohu se zákusky.','cukrarna snack bar'],

@@ -11,3 +11,9 @@ Přízemní dům (OSM 113988461; RÚIAN 2007771) se zachovaným půdorysem. [Cel
 [Panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=V-RojZtf3sawuhWb1qFZlA&heading=67), [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), [RÚIAN](https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2029723). OSM 113989449: dvoupodlažní světlé průčelí, dvě řady po třech bílých členěných oknech, tmavý sokl a nízká střecha z červenohnědých tašek. Z náměstí nejsou doložené dveře, proto k této budově nevznikají cíle na slepých stěnách. Málo viditelné strany a měřítko detailu jsou schematické.
 
 Kebab 150/12, pekárna 149/10, sousední 148/6, půdorysy domů a jízdní trasy se nemění. Foto ukazuje pěší pruh oddělený od červené dlažby parkování; model nezužuje stávající jízdní pruh. U každé další budovy zkontrolovat chodce, auta a značky v půdorysu i z různých úhlů.
+
+## 148/6 · Lotex u přechodu
+
+[Čelní panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=6.25), [RÚIAN](https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2024314). OSM 113988974. Šedohnědá omítka, čtyři dvojitá bílá okna nahoře, cihlový obklad, tři dvojité výlohy, zapuštěný vstup se schůdky a pět polí nápisu LOTEX. Zachován členitý půdorys a valbová geometrie střechy; zimní krytina s tlumenou červenohnědou taškou. Skutečné rozměry nejsou zaměřené, méně doložené stěny jsou schematické. Text označení neříká, zda provozovna dnes funguje.
+
+Trasy, plocha chodníku, stání a značení zůstávají na stávajících místech. Cíl chodců pouze u doloženého vstupu; fasáda, schůdky ani nápis není vysunutý do průchozí plochy.

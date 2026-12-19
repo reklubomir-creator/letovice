@@ -1,3 +1,7 @@
+# 1.9.14.24
+
+- Dům Masarykovo náměstí 148/6: fasáda Lotex podle panoramatu, zachovaný půdorys, jediný doložený vstup a kontrola průchodu u výloh.
+
 # 1.9.14.23
 
 - Po otevření holé adresy, odstranění pozice z odkazu nebo návratu k holé adrese v obnovené kartě se mapa vrací na Masarykovo náměstí. Sdílené odkazy zachovávají cíl.
