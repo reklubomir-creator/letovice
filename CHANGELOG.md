@@ -1,3 +1,7 @@
+# 1.9.14.57
+
+- České a evropské vlajky na radnici se kreslí v souvislých plochách bez svislých proužků. Zůstává animace, zákryt fasádou, pořadí, barvy a proporce.
+
 # 1.9.14.56
 
 - Jednosměrný výjezd od Delikas ústí proti Tyršově. Zelenobílé balisety oddělují parkovací komunikaci od silnice bez blokování výjezdu a přechodu.

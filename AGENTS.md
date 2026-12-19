@@ -136,3 +136,5 @@
 - 19.12.2026 | 1.9.13 | správa v autentizovaném Workeru, D1, oddělené ukládání a publikování, veřejné fotografie jen ze zveřejněné verze; statický import zachován | ruční přejímka čeká.
 
 - 19.12.2026 | 1.9.14.56 | U Delikas výjezd proti Tyršově a zelenobílé balisety mimo výjezd a zebru; reliéf ZUŠ; vykonzolované čelo pivnice a zábradlí podle uživatelovy fotky | [a98e7fd](https://github.com/reklubomir-creator/letovice/commit/a98e7fdf6abcc68be8b705a23589730f15704d51) | 402/402; [#530](https://github.com/reklubomir-creator/letovice/actions/runs/50497032418) úspěšné; mapa ověřena | ruční přejímka čeká
+
+- 19.12.2026 | 1.9.14.57 | Česká a evropská vlajka bez vykreslovacích švů, s původním vláním, pořadím a proporcemi | připraveno | ověření po nasazení | ruční přejímka čeká

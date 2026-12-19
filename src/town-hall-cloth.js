@@ -12,26 +12,33 @@ export const euStars=Array.from({length:12},(_,i)=>{
   return [center[0]+Math.sin(t)*r,center[1]-Math.cos(t)*r]
  })
 })
-function clipU(polygon,edge,keep){
- const out=[]
- for(let i=0;i<polygon.length;i++){
-  const a=polygon[i],b=polygon[(i+1)%polygon.length],A=keep*(a[0]-edge)>=0,B=keep*(b[0]-edge)>=0
-  if(A)out.push(a)
-  if(A!==B)out.push([edge,a[1]+(b[1]-a[1])*(edge-a[0])/(b[0]-a[0])])
- }
- return out
-}
-const euStarStrips=Array.from({length:8},(_,i)=>euStars.map(p=>clipU(clipU(p,i*step,1),(i+1)*step,-1)).filter(p=>p.length>2))
-export function flagCloth(sample,time,strength,kind='cz'){
- // Eight strips keep each small surface approximately planar for depth.
- return Array.from({length:8},(_,i)=>{
-  const l=i*step,r=(i+1)*step,at=(u,z)=>sample(u,z,time,strength)
-  const A=at(l,0),B=at(r,0),C=at(r,hoist),D=at(l,hoist),outline=[A,B,C,D]
-  if(kind==='eu')return {outline,bands:[outline,...euStarStrips[i].map(p=>p.map(([u,z])=>at(u,z)))]}
-  const E=at(l,hoist/2),F=at(r,hoist/2),bands=[[A,B,F,E],[E,F,C,D]]
-  if(i<4)bands.push([at(l,l*2/3),at(r,i===3?.8:r*2/3),at(r,i===3?.8:hoist-r*2/3),at(l,hoist-l*2/3)])
-  return {outline,bands}
+// Subdivide an outline at the depth mesh columns, but fill it once. Canvas
+// anti-aliasing otherwise exposes the background between opaque strips.
+function clothOutline(vertices,sample){
+ return vertices.flatMap(([u,z],i)=>{
+  const [v,w]=vertices[(i+1)%vertices.length],cuts=[]
+  for(let j=1;j<8;j++){
+   const k=j*step
+   if(k>Math.min(u,v)+1e-8&&k<Math.max(u,v)-1e-8)cuts.push(k)
+  }
+  if(v<u)cuts.reverse()
+  return [sample(u,z),...cuts.map(k=>sample(k,z+(w-z)*(k-u)/(v-u)))]
  })
+}
+export function flagCloth(sample,time,strength,kind='cz'){
+ const at=(u,z)=>sample(u,z,time,strength)
+ const fill=points=>clothOutline(points,at)
+ const outline=fill([[0,0],[fly,0],[fly,hoist],[0,hoist]])
+ const bands=kind==='eu'?[outline,...euStars.map(fill)]:[
+  outline,
+  fill([[0,hoist/2],[fly,hoist/2],[fly,hoist],[0,hoist]]),
+  fill([[0,0],[fly/2,hoist/2],[0,hoist]]),
+ ]
+ const strips=Array.from({length:8},(_,i)=>{
+  const l=i*step,r=(i+1)*step
+  return [at(l,0),at(r,0),at(r,hoist),at(l,hoist)]
+ })
+ return {outline,bands,strips}
 }
 function affineDepth(A,B,D,u,v,w){
  const dx=B[0]-A[0],dy=B[1]-A[1],ex=D[0]-A[0],ey=D[1]-A[1],det=dx*ey-dy*ex
@@ -39,6 +46,27 @@ function affineDepth(A,B,D,u,v,w){
  const k=((v-u)*ey-(w-u)*dy)/det,m=((w-u)*dx-(v-u)*ex)/det
  return (x,y)=>u+(x-A[0])*k+(y-A[1])*m
 }
+// Pick the frontmost depth if a wind fold projects across another strip.
+export function flagScreenDepth(strips){
+ return (x,y)=>{
+  let depth=-Infinity,nearest=-Infinity,gap=Infinity
+  for(const {q,rect,ground} of strips){
+   const d=Math.max(rect[0]-x,0,x-rect[2])**2+Math.max(rect[1]-y,0,y-rect[3])**2
+   if(d<=gap){if(d<gap){gap=d;nearest=-Infinity}nearest=Math.max(nearest,ground(x,y))}
+   if(d>0)continue
+   let pos=false,neg=false
+   for(let i=0;i<4;i++){
+    const [u,v]=q[i],[U,V]=q[(i+1)%4]
+    const cross=(U-u)*(y-v)-(V-v)*(x-u)
+    if(cross>1e-6)pos=true
+    if(cross< -1e-6)neg=true
+   }
+   if(!pos||!neg)depth=Math.max(depth,ground(x,y))
+  }
+  return depth===-Infinity?nearest:depth
+ }
+}
+
 export function animatedTownHallFlags(M,b){
  if(!b)return null
  const cfg=townRow.get(b.id),r=b.rings[0],flags=townHallFlags(r,cfg.H),{c}=M
@@ -55,13 +83,18 @@ export function animatedTownHallFlags(M,b){
   if(u < -30*z||u > w+30*z||v < -30*z||v > h+30*z)return
   const strength=M.config.motion ? .25 : 0
   const tint=k=>mix(k,'#182536',.10+.16*M.t),pal=colors.map(tint),eu=['#003399','#ffcc00'].map(tint)
-  for(const flag of flags)for(const {outline,bands} of flagCloth(flag.sample,time,strength,flag.kind)){
-   const q=outline.map(project),rect=span(q)
+  for(const flag of flags){
+   const {outline,bands,strips}=flagCloth(flag.sample,time,strength,flag.kind)
+   const rect=span(outline.map(project))
    if(rect[2]<0||rect[0]>=w||rect[3]<0||rect[1]>=h)continue
-   const depths=outline.map(([x,y])=>M.depthY(x,y))
-   const ground=affineDepth(q[0],q[1],q[3],depths[0],depths[1],depths[3])
+   let front=-Infinity
+   const planes=strips.map(strip=>{
+    const q=strip.map(project),depths=strip.map(([x,y])=>M.depthY(x,y)),d=Math.max(...depths)
+    front=Math.max(front,d)
+    return {q,rect:span(q),ground:affineDepth(q[0],q[1],q[3],depths[0],depths[1],depths[3])??(()=>d)}
+   })
    c.save()
-   M.clipStatic?.(Math.max(...depths),rect[0]-1,rect[1]-1,rect[2]+1,rect[3]+1,ground)
+   M.clipStatic?.(front,rect[0]-1,rect[1]-1,rect[2]+1,rect[3]+1,flagScreenDepth(planes))
    for(const [i,band] of bands.entries()){
     if(!band.length)continue
     c.fillStyle=flag.kind==='eu'?eu[i===0?0:1]:pal[i];c.beginPath()

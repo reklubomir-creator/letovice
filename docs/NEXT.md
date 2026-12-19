@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.56
+# Checkpoint 19.12.2026 – 1.9.14.57
 
+- Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Delikas: průjezd proti Tyršově, zelenobílé balisety s mezerami u výjezdu a zebry. Doladěný reliéf ZUŠ a čelo pivnice se zábradlím.
 - Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.
 - Železářství U Bednářů se schodky, vybavená zahrádka Delikas, zalomený vstup Pivnice U Řeky proti směru příchodu a auta u okénka čelem na severovýchod.
