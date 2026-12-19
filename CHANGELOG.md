@@ -1,3 +1,7 @@
+# 1.9.14.78
+
+- Státní policie se stříbrnou karoserií a modrožlutými reflexními polepy, městská v samostatném světlém provedení, sanitky ve stylu ZZS JmK a cisterna s barvami letovické Scanie. Majáky, trasy i chování dopravy beze změny.
+
 # 1.9.14.77
 
 - Odlišené hatchbacky, sedany, kombíky, SUV a dodávky; čitelnější kabiny nákladních aut, návěsy a prosklená autobusová karoserie. Autobusy IDS JMK v bílé, červené a stříbrné s modrým detailem; vybrané kamiony s oranžovými majáky a občasné majáky IZS při simulovaných výjezdech. Trasy, rozměry a jízdní řády beze změny.

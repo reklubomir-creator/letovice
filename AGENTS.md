@@ -10,6 +10,9 @@
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
+## České polepy IZS 19.12.2026
+- Nahradit jednobarevný pás na policejních autech českým modrožlutým polepem na stříbrné karoserii; odlišit městskou policii. Sanitky a hasiči podle doložených předloh; tras a majáků se tato změna netýká. [Podklady a omezení](docs/IZS-VEHICLES.md).
+
 ## Vzhled silničních vozidel 19.12.2026
 - Odlišit běžná auta, dodávky, kamiony a autobusy siluetou a čitelnými detaily. Zachovat délky, trasy, zákryt a provoz. Navazující zadání: respektovat [barvy IDS JMK](https://www.idsjmk.cz/a/novavozidla.html), oranžové majáky jen pro vybrané nákladní vozy a občasné blikání IZS při simulovaném výjezdu, nikoli při stání.
 

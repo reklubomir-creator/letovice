@@ -104,6 +104,17 @@ export function cargoFaces(project,a,b,w,low,high){
   {kind:'top',points:[[a,-w,high],[b,-w,high],[b,w,high],[a,w,high]]}
  ]
 }
+// Czech paint references and the limits of the local approximations:
+// docs/IZS-VEHICLES.md. Independent of whether the beacons are flashing.
+const emergencyPaint={
+ state:{base:'#bfc7cf',main:'#124789',reflective:'#e5ed38',name:'POLICIE'},
+ municipal:{base:'#f0f0e9',main:'#214979',reflective:'#e0d941',name:'MĚSTSKÁ POLICIE'},
+ ambulance:{base:'#f2dc38',main:'#17744b',reflective:'#c63834',mark:'#235692',name:'ZÁCHRANNÁ SLUŽBA'},
+ fire:{base:'#e24433',main:'#f3ede6',shutter:'#a8afb4',reflective:'#dfc530',name:'HASIČI LETOVICE'}
+}
+export function emergencyLivery(kind,municipal=false){
+ return kind==='police'?emergencyPaint[municipal?'municipal':'state']:kind==='fire'||kind==='ambulance'?emergencyPaint[kind]:null
+}
 // No flash when parked. In reduced motion mode an active beacon stays lit.
 export function beaconLit(active,motion,now,delay=0){
  if(!active)return false

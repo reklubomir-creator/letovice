@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bodyClass,carDimensions,carSections,trainBody,specialLoad} from '../src/vehicle-style.js'
+import {bodyClass,carDimensions,carSections,emergencyLivery,trainBody,specialLoad} from '../src/vehicle-style.js'
 test('car profiles fit simulation bounds and train body does not imply a serial number',()=>{
  const types=new Set(Array.from({length:24},(_,i)=>bodyClass(i)))
  assert.equal(types.size,5)
@@ -31,4 +31,16 @@ test('road silhouettes keep distinct overhangs inside their original envelopes',
  assert.ok(rearOverhang('compact')>rearOverhang('wagon'))
  assert.ok(carDimensions('suv')[2]>carDimensions('wagon')[2])
  assert.ok(carSections('van').shell.some(([u,, ,h])=>u<-.8&&h===1))
+})
+
+test('Czech emergency paint separates state police, municipal police, ambulance and fire',()=>{
+ const state=emergencyLivery('police'),municipal=emergencyLivery('police',true)
+ const ambulance=emergencyLivery('ambulance'),fire=emergencyLivery('fire')
+ assert.equal(emergencyLivery('semi'),null)
+ assert.equal(state.name,'POLICIE')
+ assert.equal(municipal.name,'MĚSTSKÁ POLICIE')
+ assert.notEqual(state.base,municipal.base)
+ assert.notEqual(state.main,municipal.main)
+ assert.ok([state,municipal,ambulance,fire].every(x=>x.base&&x.main&&x.reflective))
+ assert.equal(new Set([state,municipal,ambulance,fire].map(x=>x.base)).size,4)
 })

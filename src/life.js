@@ -6,7 +6,7 @@ import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
-import {bodyClass,carDimensions,carSections,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon,beaconLit} from './vehicle-style.js'
+import {bodyClass,carDimensions,carSections,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon,beaconLit,emergencyLivery} from './vehicle-style.js'
 import {turnIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
@@ -211,6 +211,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  const [x,y]=screen(X,Y,lift)
  if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z)return
  const kind=extra.kind,ambulance=kind==='ambulance',fire=kind==='fire',police=kind==='police'
+ const izs=emergencyLivery(kind,extra.municipal)
  const model=bodyClass(i,kind),[length,width,height]=carDimensions(model)
  const loco=train&&trainBody(run,engine)==='locomotive'
  const L=train?8.7:still?5.2:ambulance?2.95:semi?8.1:truck?4.05:length,W=train?1.54:still||truck||ambulance?1.21:width,H=train?3.7:still?3.05:ambulance?2.65:semi?3.95:truck?3.3:height
@@ -244,7 +245,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   let [a,b]=train?M.cam.proj(...carriage.point(u,v,h),329):M.cam.proj(X+tx*u-ty*v,Y+ty*u+tx*v,h,lv)
   return [M.w/2+(a-M.u)*z,M.h/2+(b-M.v)*z]
  }
- const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run,train?'train':'bus'):null,hue=extra.own?'#278fe4':kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:fire?'#ce3034':ambulance?'#f4e74d':police?(extra.municipal?'#f2f1e9':'#cbd2d9'):cars[i%cars.length]
+ const dark='#20232b',white='#eaf2fe',paint=train||still?livery(run,train?'train':'bus'):null,hue=extra.own?'#278fe4':kind==='newbeetle'?'#f6ce25':kind==='refuse'?'#f2c51f':kind==='hook'||kind==='container'?'#edece5':paint?paint.base:izs?izs.base:cars[i%cars.length]
  const shades=hdVehiclePalette(hue)
  // Continuous projected vertices keep silhouettes stable during pan and rotation.
  const body=(z0,z1,len,width,col,roof,windows=0)=>{
@@ -481,14 +482,19 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   if(semi)block(split-.54,split-.10,W*.52,.55,.88,'#353a40')
  }else if(ambulance||fire){
   body(.43,H*.6,L,W,hue,hue)
-  block(-L+.08,L*.25,W,.62,H,fire?'#b52e35':hue,fire?'#d33a39':'#fff6b8')
+  block(-L+.08,L*.25,W,.62,H,hue,fire?'#db473a':'#eedc50')
   shape([[L*.26,W*.94,.65,H*.92],[L*.76,W*.94,.65,H*.92],[L,W*.9,.52,H*.65]],hue,hue)
   if(p(L,W,1)[0]<=p(L,-W,1)[0])face([[L,-W*.8,H*.35],[L,W*.8,H*.35],[L,W*.8,H*.60],[L,-W*.8,H*.60]],'#344a60',dark)
   if(fire){
-   for(const side of [-1,1]){
-    for(let h=.98;h<2.85;h+=.21)line3([-L+.25,side*W,h],[L*.2,side*W,h],'#bfc4c8',.16)
-    line3([-L+.23,side*.4,H+.12],[L*.3,side*.4,H+.12],'#c7cbce',.11)
+   // Roll-up doors sit below the red lettering strip, not across the whole side.
+   for(const side of [-1,1])if(sideInView(side)){
+    const v=side*W
+    for(const [a,b] of [[-.94,-.65],[-.61,-.23],[-.19,.18]]){
+     sidePanel(L*a,L*b,v,H*.31,H*.80,izs.shutter)
+     if(z>1.3)for(let h=H*.36;h<H*.79;h+=.19)line3([L*a+.05,v,h],[L*b-.05,v,h],'#78838c',.060)
+    }
    }
+   for(const side of [-1,1])line3([-L+.23,side*.4,H+.12],[L*.3,side*.4,H+.12],'#c7cbce',.11)
    for(let u=-L+.35;u<L*.28;u+=.42)line3([u,-.4,H+.12],[u,.4,H+.12],'#c7cbce',.09)
   }
  }else if(model==='newbeetle'){
@@ -565,10 +571,63 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
    if(['suv','wagon'].includes(model))for(const d of [-1,1])line3([L*(model==='wagon'?-.70:-.61),d*.55,H+.075],[.35,d*.55,H+.075],dark,.075)
   }
  }
- if(police||ambulance||fire){
-  const stripe=police?(extra.municipal?'#263f82':'#3870bd'):ambulance?'#4a9b52':'#f1ede4'
-  const side=p(0,W,H*.8)[1]>p(0,-W,H*.8)[1]?1:-1
-  path(c,[p(-L*.92,side*W,.72),p(L*.92,side*W,.72),p(L*.92,side*W,.98),p(-L*.92,side*W,.98)],stripe)
+ if(izs){
+  const lettering=(a,b,v,h,height,label,color)=>{
+   if(z<4||a<lo||b>hi)return
+   let A=p(a,v,h),B=p(b,v,h)
+   if(A[0]>B[0])[A,B]=[B,A]
+   const dx=B[0]-A[0],dy=B[1]-A[1],width=Math.hypot(dx,dy)
+   if(dx<8||height*z<2.1)return
+   c.save();c.transform(dx/width,dy/width,0,1,A[0],A[1])
+   c.fillStyle=color;c.font='bold '+(height*z)+'px sans-serif';c.textAlign='center';c.textBaseline='middle'
+   c.fillText(label,width/2,0,width);c.restore()
+  }
+  for(const side of [-1,1])if(sideInView(side)){
+   const v=side*W
+   if(police){
+    if(extra.municipal){
+     sidePanel(-L*.81,L*.67,v,H*.365,H*.51,izs.main)
+     for(let j=0;j<9;j++){
+      const a=L*(-.81+j*.159),b=a+L*.148
+      sidePanel(a,b,v,H*.302,H*.363,j%2?izs.reflective:izs.main)
+     }
+     lettering(-L*.69,L*.58,v,H*.44,H*.12,izs.name,'#f5f4e8')
+    }else{
+     // Czech state fleet: large slanted fluorescent blocks on the silver shell,
+     // with navy sections fore and aft and lettering on the silver door.
+     for(const [a,b,col] of [[-.83,-.55,izs.main],[-.56,-.28,izs.reflective],[.23,.46,izs.reflective],[.46,.68,izs.main]]){
+      face([[L*a,v,H*.32],[L*(b-.085),v,H*.32],[L*b,v,H*.525],[L*(a+.085),v,H*.525]],col)
+     }
+     sidePanel(-L*.31,L*.27,v,H*.327,H*.382,izs.main)
+     lettering(-L*.34,L*.29,v,H*.457,H*.136,izs.name,izs.main)
+    }
+   }else if(ambulance){
+    sidePanel(-L*.95,L*.22,v,H*.27,H*.42,izs.main)
+    sidePanel(-L*.95,L*.22,v,H*.43,H*.467,izs.reflective)
+    lettering(-L*.91,L*.19,v,H*.53,H*.11,izs.name,izs.reflective)
+    const u=-L*.50,h=H*.75,r=.23
+    for(const [dx,dy] of [[0,r],[.20,r*.5],[.20,-r*.5]])line3([u-dx,v,h-dy],[u+dx,v,h+dy],izs.mark,.105)
+    if(z>3)lettering(-L*.30,L*.16,v,H*.69,H*.11,'155',izs.reflective)
+   }else{
+    sidePanel(-L*.94,L*.18,v,H*.22,H*.276,izs.main)
+    sidePanel(L*.28,L*.89,v,H*.357,H*.492,izs.main)
+    if(z>1.5)sidePanel(L*.28,L*.89,v,H*.335,H*.356,izs.reflective)
+    lettering(-L*.92,L*.17,v,H*.887,H*.122,izs.name,izs.main)
+   }
+  }
+  if(police&&!extra.municipal){
+   for(const sign of [-1,1]){
+    const v=sign*W
+    face([[L*.692,v*.36,H*.534],[L*.692,v*.86,H*.534],[L*.908,v*.76,H*.506],[L*.908,v*.26,H*.506]],izs.reflective)
+   }
+   if(endInView(-1))endPanel(-L,W*.62,H*.475,H*.522,izs.reflective)
+  }else if(ambulance&&endInView(-1)){
+   endPanel(-L,W*.62,H*.305,H*.421,izs.main)
+   endPanel(-L,W*.62,H*.421,H*.455,izs.reflective)
+  }else if(fire&&endInView(1)){
+   endPanel(L,W*.86,.53,.76,izs.main)
+   endPanel(L,W*.62,.98,1.22,'#303a43')
+  }
   // Police wagon: flat cabin roof ends at +.18L, not +.45L.
   // Ambulance and fire cab: flat roof between +.26L and +.76L at .92H.
   // Keep the entire lightbar inside the actual roof polygon, including at turns.
