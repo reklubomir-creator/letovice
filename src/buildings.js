@@ -1,5 +1,6 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
 import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
+import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {drawSchoolObjects} from './school-grounds.js'
 import {drawPublicPlayEquipment} from './playgrounds.js'
 import {drawDruzstevni2,druzstevni2} from './druzstevni-2.js'
@@ -1361,6 +1362,7 @@ export function buildings(a,city){
  drawCeramicChimney(a)
  drawHavelBust(a)
  drawHavelBenches(a)
+ drawSurveyedShelters(a)
  drawSchoolObjects(a)
  drawPublicPlayEquipment(a)
  function* parts(){
@@ -1379,6 +1381,7 @@ export function buildings(a,city){
  for(let b of parts()){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
+  if(isSurveyedShelterBuilding(id))continue
   let base=id===113988580?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
   if(!visible(X,Y,(size+Math.max(42,b.osm?.wall||0))*s))continue
 

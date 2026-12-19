@@ -30,6 +30,9 @@
 ## Busta Václava Havla – vizuální korekce 19.12.2026
 - Upravit bustu a okolí podle [fotografií z roku 2026](https://www.stredni-skola.cz/cs/90-vyroci-narozeni-vaclava-havla), [katalogu ÚSD AV ČR](https://www.pametnimista.usd.cas.cz/letovice-busta-vaclava-havla/) a ortofota ČÚZK. Zachovat bod, směr k Tyršově, strom za bustou a zimní motiv. Přidat světlé pásy v trávě a červenohnědé kládové lavičky. Rozměry a polohy detailů jsou odhady.
 
+## Autobusové zastávky – požadavek 19.12.2026
+- Ověřit podobu označníků a přístřešků, neměnit trasy a jízdní řády. První doložená sada u ZUŠ, Albína Krejčího, u školy a u hřiště. Další místa jen s použitelným podkladem. [Zdroje a pokrytí](docs/BUS-STOP-DESIGN.md).
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.10 | busta Václava Havla, kamenné pásy a zimní parčík; zátěžová kontrola kamery dle rozpisu | e097b0a | 314/314, build, 6 vizuálních scén a HTTPS Pages #484 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.9 | 16 dětských hřišť a herních koutků, 13 zasněžených ploch, karty se zdroji | afa4835 | 314/314, build, 8 vizuálních scén a mobilní karta, HTTPS Pages #483 a čtyři moduly ověřeny | ruční přejímka čeká

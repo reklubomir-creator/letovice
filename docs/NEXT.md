@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.10
+# Checkpoint 19.12.2026 – 1.9.14.11
+
+- Autobusové zastávky: první ověřená skupina označníků a přístřešků podle panoramat. Jízdní řády a trasy beze změny. [Zdroje a pokrytí](BUS-STOP-DESIGN.md).
 
 - Busta Václava Havla a zimní parčík podle fotografií z roku 2026 a ortofota: zachovaný GPS bod, směr k Tyršově, pět kamenných pásů a kládové lavičky.
 

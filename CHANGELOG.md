@@ -1,3 +1,7 @@
+# 1.9.14.11
+
+- Světlejší úzké označníky u ZUŠ, fyzické přístřešky na Albína Krejčího a u školy a samotný označník u hřiště podle panoramat z roku 2026.
+
 # 1.9.14.10
 
 - Věrnější busta Václava Havla a zimní okolí mezi knihovnou a ZUŠ: bronz, červené srdce, hladký hranatý podstavec, kamenné pásy a kládové lavičky.

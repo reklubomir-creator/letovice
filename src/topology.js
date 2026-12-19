@@ -1,4 +1,5 @@
 import {streetGarlands} from './street-garlands.js'
+import {extraSurveyedSigns} from './bus-stop-design.js'
 import {documentedLighting,squareLightAnchors} from './public-lighting.js'
 import {splitSurveyedWater} from './water-cover.js'
 import {clamp,bounds,along,pointIn,geo,cityData,distancePath} from './geo.js'
@@ -129,6 +130,7 @@ function clearFurniture(data,find){
 // Apply the same geometry to rendering and to the pedestrian obstacle map.
 export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
+ for(const row of extraSurveyedSigns)if(!data.props.some(([k,x,y])=>k===row[0]&&Math.hypot(x-row[1],y-row[2])<5))data.props.push(row)
  for(const l of lines){
   const t=levels?.[l.id]
   if(!t)continue

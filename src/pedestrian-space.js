@@ -1,4 +1,5 @@
 import {along,clamp,distancePath,pointIn,bounds,bartovaChestnut,bartovaStairsId,squareAccessGap,squareAccessWidth} from './geo.js'
+import {surveyedShelters,albinaShelterFrame,isSurveyedShelterBuilding} from './bus-stop-design.js'
 import {havelBust,havelParkTree,havelParkBenches,isReplacedHavelParkTree} from './havel-bust.js'
 // Shared with the static renderer; all dimensions and positions are local metres.
 export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
@@ -38,7 +39,7 @@ export function pedestrianClearance(data){
   const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h){const k=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell));if(!visual.has(k))visual.set(k,[]);visual.get(k).push(o)}
  }
  const polygon=rings=>{if(rings?.[0]?.length>2)insert({rings},bounds(rings[0]))}
- for(const b of data.buildings||[])if(b.id!==55935891)polygon(b.rings)
+ for(const b of data.buildings||[])if(b.id!==55935891&&!isSurveyedShelterBuilding(b.id))polygon(b.rings)
  const school=(data.buildings||[]).find(b=>b.id===55935891)
  const passage=[[587.5,289.1],[588.7,294.9]]
  for(const z of data.zones||[])if(['water','swimming_pool','parking'].includes(z.k))polygon(z.rings)
@@ -47,6 +48,10 @@ export function pedestrianClearance(data){
  circle(bartovaChestnut.p,1.1,bartovaChestnut.height,5.4,'tree')
  circle(havelBust.position,havelBust.radius,havelBust.height,havelBust.radius,'statue')
  for(const b of havelParkBenches)polygon([b.ring])
+ for(const a of surveyedShelters)for(const [A,B] of albinaShelterFrame(a).walls){
+  const n=Math.ceil(distance(A,B)/.43)
+  for(let j=0;j<=n;j++)circle([A[0]+(B[0]-A[0])*j/n,A[1]+(B[1]-A[1])*j/n],.17,2.2,.19,'shelter-wall')
+ }
  circle(havelParkTree.position,havelParkTree.trunkRadius,havelParkTree.height,havelParkTree.height*.38,'tree')
  for(const l of data.lines||[])if(l.id===bartovaStairsId)for(const side of [-.94,.94])for(let i=0;i<=Math.ceil(l.len/.45);i++){
   const [x,y,dx,dy]=along(l,l.len*i/Math.ceil(l.len/.45))

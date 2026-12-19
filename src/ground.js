@@ -20,6 +20,7 @@ import {recreation} from './recreation.js'
 import {drawSchoolGround} from './school-grounds.js'
 import {drawPlaygroundSurfaces} from './playgrounds.js'
 import {panel} from './oriented-props.js'
+import {drawSurveyedSigns} from './bus-stop-design.js'
 // Rasterize the very same opaque sprite geometry used for painting; light halos
 // and ground shadows must not hide walkers. Store depth at the object's feet.
 function spriteMask(a,x,y,H,draw){
@@ -624,6 +625,7 @@ export function ground(a,data,trees){
    const plate=(h,W,H,D,front,back)=>panel(c,point,cam,x,y,h,nx,ny,W,H,D,front,back)
    const solid=col=>(ctx,w,h)=>{ctx.fillStyle=col;ctx.fillRect(-w,-h,2*w,2*h)}
    if(k==='bus_stop'){
+    if(drawSurveyedSigns(a,{x,y,stand,nx,ny,plate}))return
     if(stand){
      pole(3.2)
      const label=(ctx,w,h)=>{
