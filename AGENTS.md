@@ -3,7 +3,7 @@
 1. Začni [aktuálním stavem](docs/NEXT.md). Ověř HEAD, pracovní změny, package.json a jednou stav nasazení. Čti jen příslušnou etapu ROADMAP a potřebné položky CODE_MAP v docs/. Používej rg, symboly a krátké rozsahy. Velká data i logy filtruj lokálně, neopakuj čtení.
 2. Aktuální výslovné zadání má přednost. Jinak postupuj podle NEXT a ROADMAP k 2.0.0, s prioritou plynulosti. Zachovej ruční korekce a pravidla revize 2.1. Proveď dostupnou implementaci. Pokud chybí místní prostředí, využij GitHub a Actions.
 3. **STOP** po jednom úkolu. Proveď cílené i regresní testy, build, vizuální kontrolu, commit, nasazení a ověření [Pages](https://reklubomir-creator.github.io/letovice/). Ulož checkpoint a skonči bez dalšího auditu. Při blokátoru nebo docházejícím limitu ulož bezpečný stav s omezením. Nezaměňuj technické ověření, souhlas s nasazením a ruční přejímku.
-4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající.
+4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
 - Nové požadavky a výslovná schválení ihned zapisuj sem, samotné issue nestačí. Jediný řádek na mikroopravu aktualizuj ve tvaru datum | verze | rozsah | kódový commit | CI/nasazení | přejímka s datem. Schválené změny otevírej jen při doložené regresi nebo novém zadání.
@@ -17,7 +17,7 @@
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.3 | dle schválení modelové pozice lamp jen na doložených úsecích, vánoční náměstí zachováno | ověření probíhá
+- 19.12.2026 | 1.9.14.3 | dle schválení modelové pozice lamp jen na doložených úsecích, vánoční náměstí zachováno | 43acc00 | 306/306, build, 3 místa × 4 natočení a HTTPS Pages #477 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.2 | dva doložené zakryté úseky potoků, bez změny kolejí | a2e3ded | 304/304, build, 2 místa × 4 natočení a HTTPS Pages #476 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.1 | předkreslení mapy při tažení myší, dotyková gesta beze změny | c5ec139 | 302/302, build, desktop Chromium a Pages #475 na vlastní HTTPS adrese ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14 | fotografie okénka a obrázek nápovědy podle č. 16; původní č. 16 i ZIP zachovány | 00579d3 | 301/301, build, mobilní Chromium, Worker 9c3a7921 a Pages #474 ověřeny | ruční přejímka čeká
