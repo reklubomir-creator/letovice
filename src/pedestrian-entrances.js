@@ -1,3 +1,4 @@
+import {stationFront} from './station-building.js'
 import {ceskaFronts} from './ceska-front.js'
 import {westSquareHouses} from './west-square-layout.js'
 import {northSquareRow} from './north-square-row-layout.js'
@@ -38,7 +39,7 @@ export function buildingEntrances(buildings,area,r){
    else if(squareCrossHouses.has(b.id))fs=squareCrossHouses.get(b.id).doors[j]||[]
    else if(b.id===square148.id){if(j===square148.south)fs=[square148.door]}
    else if(b.id===busTerminal.id){if(j===busTerminal.entry)fs=[busTerminal.entryT]}
-   else if(b.id===273611448){if(j===3)fs=[.22,.55]}
+   else if(b.id===stationFront.id){if(j===stationFront.edge)fs=stationFront.doors}
    else if(b.id===273611449||b.id===273611450||b.id===273611452)continue
    else if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
    else if(b.id===113989789||b.id===282549737){if(j===3)fs=[.5]}

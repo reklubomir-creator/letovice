@@ -82,6 +82,8 @@ export const westOfRailTrees = [
  [-418.2,181.2,9,false],
  [-414.8,221.2,8,false],
  [-396.5,266.6,10,false],
+ // Conifer by the playground lane (August 2026 panorama).
+ [-375.06,327.57,13,true],
  [-342.8,377.1,8,false],
  [-425.7,373.7,8,false],
  [-454.9,343.2,7,false],

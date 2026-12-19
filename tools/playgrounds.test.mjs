@@ -26,9 +26,22 @@ test('only documented footprints get terrain or equipment; separate seasonal poo
  const by=k=>playgrounds.find(p=>p.key===k)
  assert.ok(Math.hypot(by('koupaliste').x-by('u-koupaliste').x,by('koupaliste').y-by('u-koupaliste').y)>30)
  for(const p of playgrounds)for(const [type,x,y] of p.pieces){
-  assert.ok(pointIn([x,y],p.ring),p.key+' '+type)
+  if(p.key==='u-kralovce'&&type==='pingpong'){
+   assert.ok(Math.hypot(p.x-x,p.y-y)<7.5) // Separate table on grass between pads.
+  }else assert.ok([p.ring,...p.extraPads].some(r=>pointIn([x,y],r)),p.key+' '+type)
   assert.ok(!hasBuilding(x,y),p.key+' '+type)
  }
  for(const k of ['zamecke-nadvori','koupaliste','lhota'])assert.deepEqual(by(k).pieces,[])
  assert.ok(!by('j-haska')&&!by('u-reky'))
+})
+
+test('U Královce has a separate northern rope-climber pad and one public card',()=>{
+ const p=playgrounds.find(q=>q.key==='u-kralovce')
+ assert.equal(p.extraPads.length,1)
+ const [,x,y]=p.pieces.find(([t])=>t==='rope-red')
+ assert.equal(playgroundAt(x,y)?.id,p.id)
+ assert.ok(pointIn([x,y],p.extraPads[0]))
+ assert.ok(!pointIn([x,y],p.ring))
+ const [,sx,sy,rot]=p.pieces.find(([t])=>t==='green-slide')
+ for(const [u,v] of [[-.57,-.32],[-.57,.32],[2.46,-.34],[2.46,.34]])assert.ok(pointIn([sx+u*Math.cos(rot)-v*Math.sin(rot),sy+u*Math.sin(rot)+v*Math.cos(rot)],p.ring))
 })

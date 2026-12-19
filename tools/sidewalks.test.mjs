@@ -16,7 +16,8 @@ test('Changed sidewalks retain connections and stay outside buildings',()=>{
  const data=cityData(city,{})
  let checked=0
  city.lines.forEach((row,i)=>{
-  if(row[1]!=='footway'||row[0]===1287059506)return
+  // Existing east station approach is deliberately joined to the reviewed curb in nadrazni-middle.test.
+  if(row[1]!=='footway'||[1287059506,1132297003].includes(row[0]))return
   const l=data.lines[i],old=coords(row[4])
   if(JSON.stringify(old)===JSON.stringify(l.pts))return
   checked++

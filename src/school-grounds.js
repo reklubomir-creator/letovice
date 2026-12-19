@@ -161,6 +161,15 @@ export function drawPlayEquipment(a,pieces){
     gableSnow(.79,.70,2.40,2.91)
     for(const dz of [-.29,.29])bar([.63,dz,1.28],[2.25,dz,.15],type==='play'?'#dca748':'#a79165',.18)
     face([[.63,-.31,1.25],[.63,.31,1.25],[2.25,.31,.16],[2.25,-.31,.16]],mix(type==='play'?'#dbae48':light,P.snow,.50));break
+   case 'green-slide':
+    for(const d of [-.32,.32]){
+     bar([-.57,d,0],[.31,d,1.53],wood,.14)
+     bar([.54,d,0],[.31,d,1.53],wood,.13)
+     bar([.36,d,1.52],[2.46,d,.17],'#3e7950',.13)
+    }
+    for(let i=1;i<=5;i++)bar([-.57+i*.147,-.32,i*.255],[-.57+i*.147,.32,i*.255],wood,.09)
+    face([[.31,-.34,1.48],[.31,.34,1.48],[2.46,.34,.15],[2.46,-.34,.15]],mix('#518351',P.snow,.27))
+    break
    case 'balance':
     for(const u of [-1.4,0,1.4])bar([u,0,0],[u,0,.53],wood,.22)
     bar([-1.8,0,.48],[1.8,0,.68],wood,.27);break
@@ -177,15 +186,19 @@ export function drawPlayEquipment(a,pieces){
     bar([-.69,0,.22],[-.69,0,2.36],'#b89266',.08)
     break
    case 'rope':
+   case 'rope-red': {
+    const cord=type==='rope-red'?'#ad5949':'#b98146'
+    if(type==='rope-red')bar([0,0,0],[0,0,3.16],'#ae4438',.16)
     for(const u of [-1,1])for(const v of [-1,1]){
      const top=[0,0,2.95],foot=[u*1.72,v*1.35,0]
-     bar(foot,top,'#b98146',.12)
+     bar(foot,top,cord,.12)
      for(const f of [.24,.46,.68])for(const n of [0,1]){
       const a=[foot[0]*(1-f),foot[1]*(1-f),top[2]*f],b=[a[0]*(n?1:-1),a[1]*(n?-1:1),a[2]]
-      bar(a,b,'#b98146',.065)
+      bar(a,b,cord,.065)
      }
     }
     break
+   }
    case 'rocker':
     bar([0,0,0],[0,0,.49],'#575f69',.19)
     cube(0,0,.93,.32,.30,'#c85b49',.54)

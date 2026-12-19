@@ -1,3 +1,4 @@
+import {paintStationFront,stationCanopy,stationFront} from './station-building.js'
 import {nadrazniFront,nadrazniStyles,paintNadrazniFront,noNadrazniStreetDoor,nadrazniTerrainWall} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniFront,pruchodniParts,paintPruchodniSolar} from './pruchodni-front.js'
 import {elektroStyles,paintElektro,paintElektroBox} from './photo-holiday-lights.js'
@@ -98,7 +99,7 @@ export const special=new Map([
  [artsSchoolId,['#eee4c9','#a13d39',2,9.3,'arts']],
  [55935891,['#e9a08c','#93483b',2,7.4,'primary']],
  [113990104,['#777e78','#55594f',1,1.58,'station-shed']],
- [273611448,['#fff1d2','#504958',2,8.4,'station']],
+ [273611448,['#e2d29a','#505454',2,8.4,'station']],
  [busTerminal.id,busTerminal.spec],
  [113989789,['#b7b9b4','#424a4e',1,4.4,'firestation']],
  [113988467,['#f4ebcb','#6c5261',2,8,'hospital']],
@@ -313,6 +314,7 @@ function facade(a,b,f){
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(kind==='ceska-front'&&drawCeskaFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(paintStationFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(westSquareHouses.has(b.id)&&drawWestSquareFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(northSquareRow.has(b.id)&&drawNorthSquareFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(townRow.has(b.id)){
@@ -700,7 +702,7 @@ function facade(a,b,f){
    if(b.spec&&s>2.2)for(let y=-h+s;y<-s*.69;y+=s*.87)box(X,y,s*.45,s*.15,P.wall)
   }
   if(heavy)box(0,-h/levels,L,h/levels,kind==='primary'?'#9b9097':'#828190')
-  if(kind==='station')box(0,-1.22*s,L,1.22*s,'#b7593b')
+  if(kind==='station')box(0,-.37*s,L,.37*s,mix('#333537',P.shadow,.2))
   if(kind==='bartova')box(0,-.55*s,L,.55*s,'#754c38')
  }
  if(kind==='tower'){c.restore();return}
@@ -899,11 +901,10 @@ function facade(a,b,f){
    c.restore()
   }
   if(kind==='station'||kind==='bus'||kind==='school'||kind==='primary'){
-   if(len>9){
+   if(len>9&&(kind!=='station'||f.j===1)){
     let label=kind==='station'?'LETOVICE':kind==='bus'?'BUS':kind==='primary'?'ZŠ':'MASARYKOVA  SŠ'
     box(x-3.8*s,-hw-.76*s,s*7.6,1.24*s,kind==='primary'?'#c83b2a':'#164389')
     c.fillStyle='#fff';c.font='bold '+Math.max(3,.87*s)+'px sans-serif';c.textAlign='center';c.fillText(label,x,-hw+.13*s,7.2*s)
-    if(kind==='station')clock(a,L*.2,-hw,1.1*s)
    }
   }
   if(((kind==='town'&&f.j===civicFrontEdge(b.id))||kind==='monastery'||kind==='castle')&&len>16&&f.gate==null)wreath(a,x,-hw*1.07,1.05*s)
@@ -1496,7 +1497,7 @@ export function buildings(a,city){
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
-  const canopy=b.schoolWing?null:kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):schoolPorch(a,b)
+  const canopy=b.schoolWing?null:id===stationFront.id?stationCanopy(a,b):kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):id===albert.id?drawAlbertFront(a,b):schoolPorch(a,b)
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   const flags=kind==='town'?drawTownHallPoles(a,b):null

@@ -1,8 +1,10 @@
-# Checkpoint 19.12.2026 – 1.9.14.106
+# Checkpoint 19.12.2026 – 1.9.14.107
 
+- Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
+- Noční revize, U Královce: [dvě plochy hřiště, prolézačka, stůl a jehličnan](PLAYGROUNDS.md). Přejímka čeká. Další krok: jižní chodník křižovatky Halasova / U Královce, pak Halasova od křižovatky k Podlesí; do mostu znovu nezasahovat bez nové evidence.
 - U č. 8 východ bez plotu, dvě rovnoběžná ramena navázaná do zdi; chodník od Karlova až za č. 8 a doplněná dvorní křídla. [Podklady a omezení](NADRAZNI.md).
 - Karlov Gym nezasahuje do Nádražní. U č. 8 má parkoviště obvodový plot a otevřený vjezd, přední vstup odstraněn. [Podklady](NADRAZNI.md).
-- Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Navázat na střední úsek až k předprostoru železniční stanice, před úpravou ověřit vchody, chodníky a režim stání.
+- Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
 - Železniční most u Stvolové: ověřen betonový otvor a světlé zábradlí, bez doložené cesty či vodoteče pod ním. [Inventář](RAIL-INVENTORY.md).
 - Animace složení a rozložení dotykového displeje zachovává polohu, zoom i natočení; [ověření](FOLD-VIEWPORT.md).
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
@@ -46,6 +48,3 @@
 - Řada u radnice 514/13–209/21: pět odlišených průčelí, vstupy a souvislý chodník; před radnicí nevzniká veřejné stání. Již hotovou lékárnu 208/23 neotevírat bez doložené změny. Trojúhelníkové parkoviště na protějším břehu ověřeno v 1.9.14.48.
 - Dům 1065/11: růžové průčelí, kruhové okno a otevřené podloubí vinotéky; zakreslena dvě podélná stání u obruby s volným nárožím.
 - Na širokém, skoro čtvercovém displeji se úvodní náměstí rámuje mezi ovládacími prvky, s oběma řadami domů a řekou. Při rozložení se upraví jen úvodní pohled, ne ručně zvolený záběr ani sdílený odkaz.
-- Albert na Českobratrské 1028/2a: upravené průčelí, schody, terasa a ověřené kolmé parkování.
-- U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza.
-- U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.

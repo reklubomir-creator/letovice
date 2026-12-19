@@ -1,3 +1,4 @@
+import {nadrazniMiddleWalks} from './nadrazni-middle.js'
 import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset,nadrazniInfill,nadrazniInfillRoof} from './nadrazni-front.js'
 import {viaductYardSurfaces} from './viaduct-block.js'
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
@@ -492,7 +493,9 @@ export function cityData(city,sq){
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
- for(const {id,w,pts} of [...stationFootways,nadrazniSidewalk,square1065Walk,townRowWalk,northSquareWalk,...tyrsovaWalks])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
+ const middleNadrazni=nadrazniMiddleWalks(lines,nadrazniSidewalk.pts[0])
+ if(middleNadrazni){const {east,rest}=middleNadrazni;Object.assign(east,distancePath(rest),{b:bounds(rest)})}
+ for(const {id,w,pts} of [...stationFootways,nadrazniSidewalk,...(middleNadrazni?.walks||[]),square1065Walk,townRowWalk,northSquareWalk,...tyrsovaWalks])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})
  // The road bridge has joined sidewalks on both sides. The OSM north
  // edge and the separate southern cycle bridge remain independent routes.
  const {id:bridgeWalkId,w:bridgeWalkW,pts:bridgeWalkPts}=squareSouthBridgeWalk

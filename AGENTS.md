@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 19.12.2026 uživatel požádal o noční pokračování revize ulic jednu po druhé a ranní ruční kontrolu. U každé etapy uvádět ověřené úseky a odkazy, neoznačovat celou ulici za hotovou bez kontroly její zbývající části.
 - Nové požadavky a výslovná schválení ihned zapisuj sem, samotné issue nestačí. Jediný řádek na mikroopravu aktualizuj ve tvaru datum | verze | rozsah | kódový commit | CI/nasazení | přejímka s datem. Schválené změny otevírej jen při doložené regresi nebo novém zadání.
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.

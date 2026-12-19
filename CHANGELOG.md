@@ -1,3 +1,8 @@
+# 1.9.14.107
+
+- Nádražní: východní chodník pokračuje od keramičky ke stanici; uliční průčelí výpravní budovy má dva vstupy pod světlou stříškou a modrý nápis Letovice.
+- U Královce: dvě plochy hřiště, zelená skluzavka, lanová prolézačka, pingpongový stůl a strom u silnice.
+
 # 1.9.14.106
 
 - Nádražní: plot u č. 8 má rovnoběžné severní a jižní rameno a otevřený vjezd; východ uzavírá budova. Chodník navazuje od Karlova až za č. 8 a u Karlova přibyla dvě doložená dvorní křídla.
