@@ -1,3 +1,8 @@
+# 1.9.14.51
+
+- Dům 201/33 má znovu okénko Zmrzlina Letovice s pruhovaným štítem, kornouty a tabulemi podle dostupných fotek. Vstupy osazené podle srpnového panoramatu.
+- Karlov Gym 165/44: pět obloukových oken v patře, prostřední obloukový vstup, nápis ve východní výloze a podélné parkování s nádobami u obruby.
+
 # 1.9.14.50
 
 - Na nábřeží večer svítí čtyři zapuštěná bodová světla ve stěně, drobná svítidla pod zábradlím a teplé odlesky u hladiny. Schody i most zůstávají beze změny.

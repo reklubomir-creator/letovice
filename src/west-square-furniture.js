@@ -1,5 +1,5 @@
 import {mix} from './palette.js'
-import {westTriangle,westShopsParking,westDelikasRail} from './west-square-layout.js'
+import {westTriangle,westShopsParking,westDelikasRail,karlovPlanters} from './west-square-layout.js'
 
 export function westSquareLamp(a,x,y,H,type){
  const {line,glow,t,P}=a
@@ -55,6 +55,25 @@ export function westDelikasTerrace(a){
    }
    poly([at(-.52,-.36,.52),at(.52,-.36,.52),at(.52,.36,.52),at(-.52,.36,.52)],mix('#b3b0a7',P.snow,.48))
    poly([at(-.41,-.25,.54),at(.41,-.25,.54),at(.41,.25,.54),at(-.41,.25,.54)],mix('#514942',P.snow,.46))
+  })
+ }
+}
+
+export function paintKarlovPlanters(a){
+ const {s,point,visible,add,poly,P}=a
+ if(s<.75||!visible(...point(-187,-51),17*s))return
+ for(const [x,y] of karlovPlanters){
+  const at=(u,v,z)=>point(x+u,y+.14*u+v,z)
+  add(at(0,.70,0)[1],()=>{
+   const q=[[-.84,-.57],[.84,-.57],[.84,.57],[-.84,.57]]
+   for(let i=0;i<4;i++){
+    const [u,v]=q[i],[U,V]=q[(i+1)%4]
+    poly([at(u*.93,v*.93,0),at(U*.93,V*.93,0),at(U,V,.57),at(u,v,.57)],mix('#ad9b7f',P.shadow,.15+.05*i))
+   }
+   poly(q.map(([u,v])=>at(u,v,.58)),mix('#c2b9a2',P.snow,.53))
+   poly(q.map(([u,v])=>at(.85*u,.70*v,.59)),mix('#6a6659',P.snow,.44))
+   poly([[-.72,.05],[-.28,-.43],[.38,-.50],[.72,-.06],[.55,.47],[-.25,.44]]
+    .map(([u,v],i)=>at(u,v,.76+(i%3)*.10)),mix(P.spruce,P.snow,.20))
   })
  }
 }

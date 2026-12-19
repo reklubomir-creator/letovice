@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as r} from 'node:fs'
 import {prepareCity,transportDetails} from '../src/topology.js'
-import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail} from '../src/west-square-layout.js'
+import {westTriangle,westShopsParking,westSquareHouses,westLampHead,westDelikasRail,karlovParking,karlovPlanters} from '../src/west-square-layout.js'
 import {westSquareLamp} from '../src/west-square-furniture.js'
 import {drawWestSquareFront} from '../src/west-square-front.js'
 import {squareRoadBridge,squareRoadBridgeLamps,squareBridgePoint,squareSouthBridgeWalk} from '../src/square-bridge-layout.js'
@@ -28,7 +28,7 @@ test('the eight western houses match RÚIAN without replacing the approved pharm
   for(let j=0;j<r.length;j++)assert.equal(!!squareFrontSegments(b.id,j,50,24,4).length,j===house.front)
   assert.ok(drawWestSquareFront(scene,b,{j:house.front},{L:65,h:house.H*3.56,shade:.1}))
  }
- assert.deepEqual(titles.sort(),['DELIKAS','STOMATOLOGIE'])
+ assert.deepEqual(titles.sort(),['DELIKAS','KARLOV GYM','STOMATOLOGIE'])
  for(const id of [113989799,113988508,113988631,113988539])assert.ok(!westSquareHouses.has(id))
 })
 
@@ -83,4 +83,28 @@ test('south row keeps ZUŠ unchanged, frees doorways and separates diagonal park
  for(const v of parkedVehicles(m).filter(v=>v.lot===squareParkingId))
   for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(!clear.inRoad(p)&&pointIn(p,squareParkingRing)&&!houses.some(b=>pointIn(p,b.rings[0])))
  assert.ok(!westSquareHouses.has(113988539))
+})
+
+test('the ice window and Karlov Gym sign sit on the documented frontages without moving their walls',()=>{
+ const seen=[]
+ const scene={s:4,box(){},poly(){},line(){},glow(){},spark(){},P:{shadow:'#22313f'},c:{strokeText(){},fillText:t=>seen.push(t)}}
+ const buildings=[113990252,69728064].map(id=>m.buildings.find(o=>o.id===id))
+ for(const b of buildings){
+  const cfg=westSquareHouses.get(b.id)
+  assert.ok(drawWestSquareFront(scene,b,{j:cfg.front},{L:84,h:cfg.H*4,shade:.1}))
+  for(const entry of buildingEntrances([b],[-208,-112,-150,10],.42)){
+   assert.ok(clear.safe(entry.p,.42)&&!clear.inRoad(entry.p))
+   assert.ok(!pointIn(entry.p,karlovParking.ring))
+  }
+ }
+ assert.deepEqual(seen,['ZMRZLINA','LETOVICE','KARLOV GYM'])
+ const cars=parkedVehicles(m).filter(v=>v.lot===karlovParking.id)
+ assert.equal(cars.length,3)
+ for(const v of cars)for(const p of parkingFootprint(v.x,v.y,v.angle)){
+  assert.ok(!clear.inRoad(p)&&pointIn(p,karlovParking.ring))
+ }
+ for(const [x,y] of karlovPlanters)for(const u of [-.84,.84])for(const v of [-.68,.68]){
+  const p=[x+u,y+v]
+  assert.ok(!clear.inRoad(p)&&!pointIn(p,karlovParking.ring))
+ }
 })

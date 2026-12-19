@@ -20,6 +20,14 @@ export const westShopsParking={
  ]
 }
 westShopsParking.bays=westShopsParking.rows.flat()
+// Along the old Karlov frontage. These are schematic parallel places, not
+// a signed or surveyed parking count. Leave the doorway and sidewalk free.
+export const karlovParking={
+ id:-69728064,
+ ring:[[-198.0,-57.7],[-176.1,-54.4],[-175.1,-51.1],[-198.7,-53.8]],
+ bays:[[-194.4,-55.5,.137],[-188.3,-54.7,.137],[-182.3,-53.85,.137]],
+}
+export const karlovPlanters=[[-196.8,-51.7],[-192.8,-51.3],[-186.2,-50.6],[-182.5,-50.2],[-178.4,-49.7]]
 export const westParking=new Map([westTriangle,westShopsParking].map(o=>[o.id,o]))
 
 // Preserve the established anchor coordinates and garland mounting. Pole
@@ -35,12 +43,12 @@ export const westSquareHouses=new Map([
  [113989542,{address:'162/38',front:3,H:6.91,levels:2,wall:'#bacabf',roof:'#a86551',scale:.70,doors:[.46],style:'clinic-west'}],
  [113990326,{address:'163/40',front:5,H:6.35,levels:2,wall:'#d9c18c',roof:'#895746',scale:.66,doors:[.48],style:'delikas'}],
  [113988456,{address:'164/42',front:5,second:6,H:7.49,levels:2,wall:'#c0cec2',roof:'#73584f',scale:.70,doors:[.59],style:'pilasters'}],
- [69728064,{address:'165/44',front:0,side:1,H:10.85,levels:3,wall:'#d4b8b2',roof:'#746c66',scale:.62,doors:[.31],style:'corner'}],
+ [69728064,{address:'165/44',front:0,side:1,H:10.85,levels:3,wall:'#dfbcae',roof:'#746c66',scale:.62,doors:[.48],style:'karlov'}],
  // South frontage, from the railway towards the school. Existing ZUŠ, PO/MP
  // and library profiles further east are intentionally not overridden.
  [113989593,{address:'199/37',front:0,H:6.25,levels:2,wall:'#ddd9cb',roof:'#674d45',scale:.73,doors:[.76],style:'viaduct-white'}],
  [113990114,{address:'200/35',front:4,H:6.55,levels:2,wall:'#ceb68a',roof:'#785a49',scale:.71,doors:[.68,.18],style:'viaduct-arch'}],
- [113990252,{address:'201/33',front:9,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.14,.36,.83],style:'viaduct-peach'}],
+ [113990252,{address:'201/33',front:9,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.10,.245,.55,.85],style:'viaduct-ice'}],
 ])
 
 // Delikas terrace outline by the building; keep its central entrance open.
