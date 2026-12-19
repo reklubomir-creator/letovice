@@ -1,6 +1,8 @@
-# Radar Letovice – vlastní prostředník
-Veřejný CORS prostředník sdílí limit upstreamu a může vracet 429. Tento Worker není nasazen.
-1. V účtu Cloudflare s povolenými Workers a SQLite Durable Objects nasadit z kořene repozitáře: npx wrangler deploy --config wrangler.radar.toml
-2. Nastavit const ownRadar v src/air.js na skutečnou HTTPS adresu Workeru s cestou /api/obloha a publikovat mapu.
-3. Ověřit CORS, stav HTTP, timestamp a prázdné pole z prohlížeče.
-Jeden sdílený objekt omezuje dotazy na nejvýše jeden za 180 sekund, tj. 480 denně. Je to limit aplikace, ne garance poskytovatele. Hlášení starší než 90 sekund nejsou zobrazována jako živá, takže bez vyššího limitu je radar část času nedostupný. Pro nepřetržité čerstvé zobrazení je potřeba vyšší oficiální kvóta. Neposíláme návštěvnickou polohu ani klíč do prohlížeče.
+# Radar Letovice: samostatný prostředník (zatím nenasazen)
+Stávající statická mapa používá sdílený CORS prostředník; při 429 zobrazuje Stav nedostupný. Tento samostatný Worker je připravený k ověření, ale do mapy není zapojený.
+- [adsb.fi: otevřená data a podmínky](https://github.com/adsbfi/opendata/blob/main/README.md#limits): osobní nekomerční využití s odkazem na zdroj, veřejný limit 1 dotaz za sekundu.
+- Jeden sdílený SQLite Durable Object se u čerstvého hlášení dotazuje nejvýše jednou za 45 sekund, i po restartu. Do zdroje jde jen pevný střed a 15 NM; zobrazení ořeže na 25 km. Neposíláme návštěvnickou polohu, nepřijímáme uživatelské parametry a nepoužíváme klíč zdroje. Nepřístupnost stará přes 90 s se nezaměňuje za čerstvé prázdné pole. Pokud zdroj žádá odklad, relé i nový klient jej dodrží.
+- Samostatný Worker nepoužívá ani nemění Worker adventní administrace. Nepřecházet na placený tarif; [bezplatný SQLite Durable Object](https://developers.cloudflare.com/durable-objects/) je podporován. Nepublikovat přihlašovací údaje ani nenasadit do neověřeného účtu.
+- Po ověření bezplatného účtu nasadit pouze pomocí `npx wrangler deploy --config wrangler.radar.toml`. Na skutečném endpointu zkontrolovat CORS z letovice.lubarek.cz, stav 200/503, `Retry-After`, přítomnost `flights` i jeho případnou prázdnost a stáří `time`.
+- Teprve potom v `src/air.js` doplnit skutečnou HTTPS adresu `/api/obloha` do `ownRadar`, nasadit klienta a ověřit přímo na živé mapě. Nepoužít odhadnutou adresu ani nezapnout sdílenou proxy jako fallback vedle vlastního endpointu.
+- Místně: `node --test tools/radar-worker.test.mjs` ověřuje sloučení požadavků, cache, limity, rozlišení prázdné odpovědi a výpadku, CORS i zákaz parametrů. `wrangler deploy --dry-run --config wrangler.radar.toml` ověřuje sestavení bez publikace.

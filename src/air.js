@@ -2,9 +2,15 @@ import {clock} from './weather.js'
 import {aircraftName,airlineName,textField,routeLookup} from './air-info.js'
 const flightMap='https://www.flightradar24.com/49.55,16.57/11'
 const radius=25
-// Set the URL after deploying a dedicated relay.
+// Set only after validating the live HTTPS Worker /api/obloha and CORS.
 const ownRadar=''
 const format=n=>n.toLocaleString('cs-CZ')
+export function retryDelay(raw,now){
+ const t=raw?.trim()
+ if(!t)return 0
+ const ms=/^\d+$/.test(t)?Number(t)*1000:Date.parse(t)-now
+ return Number.isFinite(ms)?Math.max(0,ms):0
+}
 function radar(canvas,flights){
  const c=canvas.getContext('2d')
  c.translate(240,240)
@@ -54,7 +60,8 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   const box=element('div',panel)
   const footer=element('div',panel,null,'air-links')
   link(footer,'Flightradar24 ↗',flightMap)
-  link(footer,'ADS-B · adsb.lol ↗','https://www.adsb.lol/')
+  if(ownRadar)link(footer,'ADS-B · adsb.fi ↗','https://adsb.fi/')
+  else link(footer,'ADS-B · adsb.lol ↗','https://www.adsb.lol/')
   link(footer,'Trasy · VRS ↗','https://github.com/vradarserver/standing-data')
   function draw(){
    if(!box.isConnected)return
@@ -90,12 +97,16 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   async function refresh(){
    if(!box.isConnected||document.hidden)return
    if(!pending&&Date.now()>=retry){
-    pending=true;retry=Date.now()+60000;draw()
+    const interval=ownRadar?45000:60000
+    pending=true;retry=Date.now()+interval;draw()
     try{
      let data
      try{
       const r=await fetch(ownRadar||'./api/obloha',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
-      if(!r.ok)throw Error()
+      if(!r.ok){
+       if(ownRadar){const now=Date.now();retry=Math.max(retry,now+retryDelay(r.headers.get('Retry-After'),now))}
+       throw Error()
+      }
       data=await r.json()
       if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
      }catch{
@@ -104,15 +115,15 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
       // a CORS proxy, with no visitor coordinates, cookies or API keys.
       const r=await fetch('https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
       if(!r.ok){
-       const after=r.headers.get('Retry-After'),delay=after?(Number(after)*1000||Date.parse(after)-Date.now()):0
-       retry=Date.now()+Math.max(r.status===429?600000:60000,Number.isFinite(delay)?delay:0)
+       const now=Date.now(),delay=retryDelay(r.headers.get('Retry-After'),now)
+       retry=now+Math.max(r.status===429?600000:60000,delay)
        throw Error('Feed unavailable')
       }
       data=publicFeed(await r.json(),Date.now())
      }
      if(Math.abs(data.time-Date.now())>90000)throw Error('Stale feed')
      last=data;failed=false
-    }catch{failed=true;retry=Math.max(retry,Date.now()+60000)}
+    }catch{failed=true;retry=Math.max(retry,Date.now()+interval)}
     finally{pending=false}
    }
    draw()
