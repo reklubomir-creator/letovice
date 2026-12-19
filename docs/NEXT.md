@@ -1,7 +1,7 @@
-# Checkpoint 19.12.2026 – 1.9.14.88
+# Checkpoint 19.12.2026 – 1.9.14.89
 
 - ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné členění střech a fotovoltaika hospodářské stavby, zahrady a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
-- Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
+- [Česká ulice](CESKA.md): čtyři doložená průčelí včetně ZEKO a Ikebany, sedm ověřených karet od viaduktu po západní část. Neověřené provozovny ani stání nepřibývají.
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově. Jižní úsek až k přejezdu: [spojité chodníky, klubovna AFK a kontrast výzdoby](TYRSOVA-SOUTH.md).

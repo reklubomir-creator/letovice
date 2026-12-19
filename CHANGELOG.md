@@ -1,3 +1,7 @@
+# 1.9.14.89
+
+- Česká ulice: věrnější průčelí rybářských potřeb ZEKO, květinářství Ikebana, Rybářského domečku a holičství Straka ze srpnového Street View 2026. Dále vyhledatelné Technické služby, autoservis Foler a FERROKONT; půdorysy, trasy a parkování zůstávají.
+
 # 1.9.14.88
 
 - U Delikasu odstraněn chybný asfaltový klín vytvářející dojem druhého výjezdu, navázán obrubník. Jižní chodník u lavičky pokračuje pod viaduktem. Trasám vozidel ani západnímu parkování se poloha nemění.

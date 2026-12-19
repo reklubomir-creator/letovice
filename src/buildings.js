@@ -1,3 +1,4 @@
+import {ceskaFronts,drawCeskaFront,paintCeskaFences} from './ceska-front.js'
 import {artsSchoolVolumes,artsCourtyardInfill,viaductLowVolumes,viaductSolarId,viaductSolarRoof,paintViaductSolar} from './viaduct-block.js'
 import {westOfRailRoofs} from './west-of-rail.js'
 import {mrazekWorks,mrazekStack,paintMrazekFront} from './mrazek-works.js'
@@ -53,6 +54,7 @@ const shops={
 export const special=new Map([
  ...schoolBuildingSpecs,
  ...viaductLowVolumes,
+ ...Array.from(ceskaFronts,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,'ceska-front']]),
  ...tyrsovaFacades,
  [mrazekWorks.id,['#e2d5b9','#757776',3,10.22,'mrazek-works']],
  [afkClub.id,[afkClub.wall,afkClub.roof,2,afkClub.height,'afk-club']],
@@ -301,6 +303,7 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(kind==='ceska-front'&&drawCeskaFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(westSquareHouses.has(b.id)&&drawWestSquareFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(northSquareRow.has(b.id)&&drawNorthSquareFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(townRow.has(b.id)){
@@ -1194,7 +1197,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ceska-front'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1335,6 +1338,7 @@ export function buildings(a,city){
  drawHavelBust(a)
  drawMasarykStatue(a)
  drawHavelBenches(a)
+ paintCeskaFences(a,city.buildings)
  drawSurveyedShelters(a)
  drawElps(a)
  drawSchoolObjects(a)

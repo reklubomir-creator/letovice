@@ -758,8 +758,8 @@ function bind(M){
   done();close()
   if(p.id==='namesti'){stopFollow();M.showHome(p);if(show)info(p,true);return}
   const z=p.z*(M.w<650&&p.kind==='place'?.72:1)
-  if(['pekarna','delikas'].includes(p.id))M.turn(2)
-  if(['zmrzlina','pivoteka'].includes(p.id))M.turn(0)
+  if(['pekarna','delikas','ikebana-ceska','rybarsky-domecek-ceska','straka-barber-ceska'].includes(p.id))M.turn(2)
+  if(['zmrzlina','pivoteka','rybarske-potreby-ceska'].includes(p.id))M.turn(0)
   M.fly(p.x,p.y,z,p.up||0)
   if(show)info(p,true)
  }
