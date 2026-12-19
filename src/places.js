@@ -1,3 +1,4 @@
+import {valea,farmSource} from './castle-court.js'
 import {rybnikyNativity} from './rybniky-nativity.js'
 import {mrazekWorks,mrazekStack} from './mrazek-works.js'
 import {masarykStatue} from './masaryk-statue.js'
@@ -32,6 +33,8 @@ export const places=[
  ['namesti','Masarykovo náměstí',...tree,8,7,[],'U radnice','Vánoční strom stojí na západní straně obnovené pěší plochy. Mezi stromem a cestou u řeky stojí otevřený betlém s dřevěnými postavami otočenými k radnici.','strom trhy betlém centrum'],
  ['betlem-rybniky','Pohyblivý betlém v Rybníkách',...rybnikyNativity.p,12,1.2,[rybnikyNativity.id],'Rybníky · u odbočky poblíž lávky přes Křetínku','Místní vánoční betlém s pohyblivými postavami. Bod odpovídá místnímu označení, podoba a mechanismus jsou v mapě stylizované. Otevírací doba není ověřená.','betlem jeslicky rybniky vanoce mechanicky betlem'],
  ['zvonicka-prani','Zvonička přání',...wishingBell.p,12,1.6,[wishingBell.id],'U vánočního stromu · Masarykovo náměstí','Dřevěná zvonička s nápisem Letovice a zvonkem schovaným pod obloukem. Model vychází z fotky ze zahájení adventu 2026; poloha vedle stromu je přibližná.','zvon zvonicka prani vanoce advent',[wishingBell.source]],
+ ['valea-caffe','Valea Caffé',...valea.position,12.5,2.1,[valea.id],'Zámek 1178/1a · u zámeckého areálu','Kavárna a prostor pro společenské akce v samostatné budově v podzámčí. Odlišuje se od restaurace uvnitř zámku. Obloukové dveře, schody a nasvícená dvorní fasáda vycházejí z fotografií.','valea caffe kavarna kava zamecka zamek podzamci',[valea.source,valea.entrancePhoto,valea.terracePhoto]],
+ ['hospodarsky-dvur-zamek','Hospodářský dvůr zámku',280,426,9.5,1.3,[69728067,69728054,69728058],'Zámek · východně od hlavní budovy','Nízká zámecká hospodářská křídla obklopují otevřený dvůr. Areál v minulosti zahrnoval mimo jiné stáje a pivovar. Karta neoznačuje soukromé plochy jako veřejně přístupné.','zamek dvur staje pivovar zamecka podzamci',[farmSource]],
  ['zamek','Zámek Letovice',73,386,7,8,[282549739,282983784,1193193124,1193193125],'Nad údolím Svitavy','Obytná křídla zámku obklopují nádvoří. U nižšího dvora hledej válcovou věž s cimbuřím. Otoč mapu kompasem a uvidíš ji z druhé strany.','hrad zamecky areal'],
  ['kostel','Farní kostel sv. Prokopa',261,-138,9,13,[283440785],'Nad Podkostelním náměstím','Gotický kostel s pozdějšími barokními úpravami, hranolovou věží, opěrnými pilíři a krytým schodištěm z města.','svaty prokop fara'],
  ['vlak','Vlakové nádraží',-231,-1043,6,6,[273611448],'Nádražní 256/9','Stanici Letovice najdeš severně od centra. Koleje vedou údolím Svitavy směrem k Brnu a České Třebové. Jízdy na mapě jsou animované.','zeleznicni stanice vlaky nadrazi'],

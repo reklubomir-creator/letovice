@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.92
+# Checkpoint 19.12.2026 – 1.9.14.93
 
+- [Zámecká a podzámčí](ZAMECKA.md): samostatná Valea Caffé, doložené portály, schody a nižší střechy zámeckého hospodářského dvora.
 - ZUŠ–viadukt: nižší světlé křídlo podle snímků, skutečné červený přístavek za zmrzlinou, fotovoltaika hospodářské stavby, stromy v zahradách a odstín cest u Havla; průčelí náměstí a koleje zůstávají.
 - [Česká ulice](CESKA.md): čtyři doložená průčelí včetně ZEKO a Ikebany, sedm ověřených karet od viaduktu po západní část. Neověřené provozovny ani stání nepřibývají.
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.

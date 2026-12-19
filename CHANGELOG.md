@@ -1,3 +1,7 @@
+# 1.9.14.93
+
+- Zámecká: podzámčí s vlastní kartou Valea Caffé, protilehlými doloženými fasádami, střechami podle ortofota a otevřeným zámeckým hospodářským dvorem.
+
 # 1.9.14.92
 
 - Halasova: silniční mostovka navazuje na oba nájezdy mimo říční koryto. Silnice i projíždějící vozidla používají stejný výškový profil; přejezd a lávka se nemění.

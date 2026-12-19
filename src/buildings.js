@@ -1,3 +1,4 @@
+import {valea,castleCourtSpecs,farmHip,paintValeaWall,valeaLanding} from './castle-court.js'
 import {ceskaFronts,drawCeskaFront,paintCeskaFences} from './ceska-front.js'
 import {artsSchoolVolumes,artsCourtyardInfill,viaductLowVolumes,viaductSolarId,viaductSolarRoof,paintViaductSolar} from './viaduct-block.js'
 import {westOfRailRoofs} from './west-of-rail.js'
@@ -53,6 +54,7 @@ const shops={
 }
 export const special=new Map([
  ...schoolBuildingSpecs,
+ ...castleCourtSpecs,
  ...viaductLowVolumes,
  ...Array.from(ceskaFronts,([id,m])=>[id,[m.wall,m.roof,m.levels,m.H,'ceska-front']]),
  ...tyrsovaFacades,
@@ -316,6 +318,7 @@ function facade(a,b,f){
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar'].includes(kind)){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(kind==='valea'){paintValeaWall(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
  if(kind==='mrazek-works'&&paintMrazekFront(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))){c.restore();return}
  if(kind==='afk-club'){paintAfkFacade(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
  if(kind==='bus-terminal'){
@@ -1067,14 +1070,14 @@ function surfaces(a,b){
  const {s,point,zbuf}=a,{rings,base,H,kind}=b
  const zh=(base-329)*RELIEF*s,wall=H*s*UP
  if(zbuf)for(const f of b.faces)f.key3d=zbuf.face(b.id,wallVertices(f,zh))
- if((kind!=='square-cross'&&(b.osm?.flat??b.profile?.flat))||!b.roofData.length||s<.64){
+ if((kind!=='square-cross'&&kind!=='valea'&&b.id!==69728067&&(b.osm?.flat??b.profile?.flat))||!b.roofData.length||s<.64){
   b.flat=rings.map(r=>r.map(([x,y])=>point(x,y,H,base)))
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='school-workshops'?.16:.735)
+ const [xyz,faces]=b.roofData,pts=[],r=westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.39:kind==='school-workshops'?.16:.735)
  for(let i=0;i<xyz.length;i+=3){
-  let z=H+(kind!=='square-cross'&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
+  let z=H+(kind!=='square-cross'&&kind!=='valea'&&kind!=='farm-court'&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
  }
  b.pts=pts
@@ -1180,12 +1183,19 @@ function drawRoof(a,b){
     }
     return
    }
-   poly(ps,roof,edge,Math.min(1.28,s*.3))
+   let material=roof
+   if(kind==='valea'){
+    // The light lower roof part is on the west-facing slope.
+    let top=indices.find(i=>xyz[i*3+2]>0)
+    if(top!=null&&indices.slice(0,2).every(i=>xyz[i*3]<xyz[top*3]-12))material=mix('#969894',P.ink,.21*a.t)
+    if(ps.length===3&&indices.slice(0,2).every(i=>xyz[i*3+2]===0)){poly(ps,b.color,edge,.10*s);return}
+   }
+   poly(ps,material,edge,Math.min(1.28,s*.3))
    if(!a.zbuf&&(s>2||b.spec))a.hits.push([b.id,ps,Math.max(...ps.map(p=>p[1]))])
    if(l<1||ps.length<3)return
    c.save();c.clip()
    const tail=ps.slice(2).reverse(),K=tail[0],L=tail.at(-1),q=[]
-   const cap=(kind==='church'||kind==='chapel')?.55:kind==='town'?.22:kind==='castle'?.41:.175+rng()*.26
+   const cap=(kind==='church'||kind==='chapel')?.55:kind==='town'?.22:kind==='castle'?.41:kind==='valea'?.36:.175+rng()*.26
    const n=clamp(Math.round(l/(.69*s)),3,55)
    for(let j=0;j<=n;j++){
     const f=j/n,u=xy(A,B,f),v=xy(K,L,f)
@@ -1214,7 +1224,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ceska-front'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ceska-front','valea','farm-court'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1233,7 +1243,7 @@ function drawRoof(a,b){
     box(x-W*.6,y-H,W*1.2,.14*s,mix('#58534a',P.snow,.6))
    }
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ice-yard-annex'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ice-yard-annex','valea','farm-court'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])
@@ -1409,7 +1419,7 @@ export function buildings(a,city){
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??(!spec?westOfRailRoofs.get(id):undefined)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===69728067?(farmHip(rings[0])||b.roof):id===valea.id?b.roof:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','afk-club'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){
@@ -1445,6 +1455,7 @@ export function buildings(a,city){
   }
   faces.sort((u,v)=>u.key-v.key)
   surfaces(a,b)
+  const landing=id===valea.id&&faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>s*.85)?valeaLanding(a,b):null
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
@@ -1461,6 +1472,7 @@ export function buildings(a,city){
     facade(a,b,f)
    })
    drawRoof(a,b)
+   landing?.()
    northRoof?.()
    westGable?.()
    crossDetails?.()

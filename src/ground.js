@@ -1,3 +1,4 @@
+import {valea,paintValeaTerrace} from './castle-court.js'
 import {halasovaRoad,halasovaRoadLevel,halasovaFoot,halasovaBankTrees,drawHalasovaBridges} from './halasova-bridges.js'
 import {viaductBlockTrees,havelBrickLinks} from './viaduct-block.js'
 import {westOfRailTrees} from './west-of-rail.js'
@@ -487,6 +488,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
+ if(visible(...point(196,413),40*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))
  drawHalasovaBridges(a,lines)
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
