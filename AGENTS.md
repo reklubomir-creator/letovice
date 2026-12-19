@@ -11,6 +11,7 @@
 - Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
 
 ## Trvalá omezení
+- Při každé další úpravě domu ověř podle snímků i sousední parkoviště a typ stání (podélné/kolmé/šikmé), zkontroluj průjezd i průchod a doloženou chybu oprav. V zimní podobě nech vánoční řetězy jen na potvrzené pohledové fasádě, mimo nápisy a výlohy; na bočních a zadních stěnách je vynechej (19.12.2026).
 - Při každé změně budovy ověř půdorys i vizuální přesahy vůči chodníkům a jízdním pruhům. Zkontroluj také odstup aut a značek, jejich viditelnost a skutečné pěší trasy. Ověř zákryt: chodec před stavbou je vidět, za ní se správně schová. Otestuj z různých natočení; nevytvářej průchody ani dveře bez podkladu (zadání 19.12.2026).
 - Letovice Live zůstává deaktivováno včetně všech vstupů. Návrat jen po výslovném souhlasu a prokázání plynulosti. Zachovej GPS, sledování a animace dopravy.
 - Advent: uživatel 18.12.2026 výslovně schválil administraci přímo v mapě, výhradně bezplatně bez aktivované fakturace či platební karty. Původní zákaz administrace je zrušen. Zachovat stávající okénka, ZIP import a pravidla odemykání. Klientské heslo nezajišťuje soukromí.
@@ -44,8 +45,9 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.25 | vánoční stromek v kompaktním náhledu sdíleného odkazu | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
-- 19.12.2026 | 1.9.14.24 | fasáda Lotex, Masarykovo náměstí 148/6, a ověření průchodu | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.26 | šikmé stání u pekárny, volno u přechodu a řetězy pouze na průčelích | viz vydávací commit | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.25 | vánoční stromek v kompaktním náhledu sdíleného odkazu | 0760965 | 336/336, HTTPS metadata a PNG, Pages #499 ověřeny | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.24 | fasáda Lotex, Masarykovo náměstí 148/6, a ověření průchodu | f9d4fe1 | 335/335, mobilní a stolní zákryt chodců, 4 vizuální pohledy a HTTPS Pages #498 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.23 | holá adresa otevírá náměstí i po sdíleném odkazu | 85e0340 | 333/333, mobilní i stolní scénáře a HTTPS Pages #497 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.22 | mizející polovina střechy betlému dle mobilního snímku | 9ef3852 | 333/333, 360 úhlů, 5 pohledů v Chromium a HTTPS Pages #496 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.21 | první další fasáda od kebabu: Masarykovo náměstí 679/8 | 2f072f6 | 332/332, 4 vizuální pohledy, kontrola průchodu, vozidel, značek a HTTPS Pages #495 ověřeny | ruční přejímka čeká

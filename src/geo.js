@@ -1,3 +1,4 @@
+import {bakeryParking,lotexForecourtId} from './square-east-parking.js'
 import {stands,terminalStands} from './square-stops.js'
 // Místní rovinné souřadnice v metrech. Osa x na východ, y na jih.
 export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
@@ -267,7 +268,11 @@ export function squareAccessGap(p){
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
- for(const z of zones)if([282549820,708044390].includes(z.id))z.noAutoParking=true
+ for(const z of zones){
+  if([282549820,708044390].includes(z.id))z.noAutoParking=true
+  if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
+  if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
+ }
  zones.push(...estateParkingRows.map(estateParkingZone),...stationForecourtRows.map(stationForecourtZone))
  // Reuse the former footprints as clickable cleared ground; keep ELIM and the street-side businesses.
  for(const [id,, ,r] of city.buildings)if(removedBytexIds.includes(id)){

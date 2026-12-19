@@ -91,6 +91,10 @@ export function parkedVehicles(data){
    if(mapped){car.mappedSpace=mapped.id;car.mappedRing=mapped.ring||null}
    slots.push(car);all.push(car)
   }
+  if(z.reviewedBays){
+   for(const [x,y,a] of z.reviewedBays)addWorld(x,y,a)
+   continue
+  }
   if(z.parallelRow){
    const [a,b]=z.parallelRow,len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
    for(let d=0;d<=len;d+=z.crossRow?2.85:5.5)addWorld(a[0]+dx*d,a[1]+dy*d,Math.atan2(dy,dx)+(z.crossRow?Math.PI/2:0))

@@ -1,3 +1,7 @@
+# 1.9.14.26
+
+- Podle ortofota upravený směr stání u pekárny a volný prostor před Lotexem. Vánoční řetězy zůstaly jen na pohledových fasádách této části náměstí.
+
 # 1.9.14.25
 
 - Ikona vánočního stromku pro kompaktní náhled sdílení a verzovaný sdílený odkaz, aby nový náhled nepřebíral starou ikonu.

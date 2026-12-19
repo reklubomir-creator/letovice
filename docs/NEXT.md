@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.25
+# Checkpoint 19.12.2026 – 1.9.14.26
+
+- U pekárny jsou šikmá stání, před Lotexem už mapa nepředstírá podélná stání. Řetězy jen na hlavních průčelích této řady domů.
 
 - Sdílení: vánoční stromek jako ikona kompaktního náhledu; po Vánocích se k podobě mapy a znaku města teprve vrátit. Bez automatického přepnutí.
 

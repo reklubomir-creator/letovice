@@ -6,7 +6,7 @@ import {prepareCity,transportDetails} from '../src/topology.js'
 import {special} from '../src/buildings.js'
 import {along,pointIn,intersects} from '../src/geo.js'
 import {palette} from '../src/palette.js'
-import {parkingFootprint,parkedVehicles} from '../src/vehicle-life.js'
+import {parkedVehicles} from '../src/vehicle-life.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {makeSearch} from '../src/places.js'
@@ -40,8 +40,7 @@ test('building does not cross the walk past the windows, car lanes, parking or c
   }
  }
  const cars=parkedVehicles(city).filter(({x,y})=>x>110&&x<133&&y>-29&&y<-15)
- assert.ok(cars.length>=2)
- for(const {x,y,angle} of cars)for(const p of parkingFootprint(x,y,angle))assert.ok(!pointIn(p,ring),'parked vehicle')
+ assert.equal(cars.length,0,'photo-confirmed free forecourt')
  const details=transportDetails(city.lines,city.props,city.buildings,city.zones)
  const frontObjects=[...city.props.map(([,x,y])=>[x,y]),...details.lamps.map(o=>o.p)].filter(Boolean).filter(([x,y])=>x>105&&x<151&&y>-47&&y<-11)
  assert.ok(frontObjects.length>=2)

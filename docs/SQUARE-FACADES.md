@@ -17,3 +17,7 @@ Kebab 150/12, pekárna 149/10, sousední 148/6, půdorysy domů a jízdní trasy
 [Čelní panorama ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=09G1Dp4dpQkWWQgqP5NqJg&heading=6.25), [RÚIAN](https://vdp.cuzk.gov.cz/vdp/ruian/adresnimista/2024314). OSM 113988974. Šedohnědá omítka, čtyři dvojitá bílá okna nahoře, cihlový obklad, tři dvojité výlohy, zapuštěný vstup se schůdky a pět polí nápisu LOTEX. Zachován členitý půdorys a valbová geometrie střechy; zimní krytina s tlumenou červenohnědou taškou. Skutečné rozměry nejsou zaměřené, méně doložené stěny jsou schematické. Text označení neříká, zda provozovna dnes funguje.
 
 Trasy, plocha chodníku, stání a značení zůstávají na stávajících místech. Cíl chodců pouze u doloženého vstupu; fasáda, schůdky ani nápis není vysunutý do průchozí plochy.
+
+### Navazující kontrola parkování a řetězů
+
+[Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer) a čelní panorama potvrzují šikmé stání na západě u pekárny. V samotné ploše před Lotexem a u přechodu nejsou na použitých snímcích vyznačena podélná stání; mapa ji ponechává volnou, nevyvozuje dopravní režim či zákaz parkování. Počet a souřadnice modelových stání jsou orientační. U domů Kebab, Moravec, 679/8 a Lotex se řetězy kreslí jen na průčelí k náměstí, nad okny či mimo plochy nápisů. U jiných domů se plošně nic nemění.

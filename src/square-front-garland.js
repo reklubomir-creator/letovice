@@ -1,0 +1,22 @@
+import {garland} from './winter.js'
+
+// Confirmed street-facing edges only, away from shop names and glazing.
+const showcase=new Map([
+ [113988461,{side:6,spans:[[.56,.96]],height:.44,sag:.11}],
+ [113988674,{side:0,spans:[[.04,.96]],height:.49,sag:.18}],
+ [113989449,{side:3,spans:[[.04,.96]],height:.46,sag:.16}],
+ [113988974,{side:12,spans:[[.04,.96]],height:.55,sag:.18}]
+])
+export const hasSquareFrontGarland=id=>showcase.has(id)
+export function squareFrontSegments(id,j,L,h,s){
+ const spec=showcase.get(id)
+ if(!spec||spec.side!==j||s<1.55)return []
+ const y=-h+spec.height*s
+ return spec.spans.flatMap(([l,r])=>{
+  const n=Math.max(1,Math.round((r-l)*L/(5.8*s)))
+  return Array.from({length:n},(_,i)=>[(l+(r-l)*i/n)*L,y,(l+(r-l)*(i+1)/n)*L,y,spec.sag*s,Math.max(4,Math.round((r-l)*L/(n*s)*1.5))])
+ })
+}
+export function drawSquareFrontGarland(a,id,j,L,h){
+ for(const args of squareFrontSegments(id,j,L,h,a.s))garland(a,...args)
+}

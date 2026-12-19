@@ -1,3 +1,4 @@
+import {hasSquareFrontGarland,drawSquareFrontGarland} from './square-front-garland.js'
 import {square148,drawSquare148Facade} from './square-148.js'
 import {square679,drawSquare679Facade} from './square-679.js'
 import {busTerminal,busTerminalRoof,drawBusTerminalFacade,drawBusTerminalGable,drawBusTerminalSkylights} from './bus-terminal-building.js'
@@ -340,13 +341,13 @@ function facade(a,b,f){
   drawBusTerminalFacade(a,L,h,f.j,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return
  }
  if(kind==='square-148'){
-  drawSquare148Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
+  drawSquare148Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
  }
  if(kind==='square-679'){
-  drawSquare679Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
+  drawSquare679Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
  }
  if(kind==='square-150'){
-  drawSquare150Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return
+  drawSquare150Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
  }
  if(kind==='arts'||kind==='arts-annex'){
   const tone=col=>mix(col,P.shadow,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))
@@ -915,7 +916,8 @@ function facade(a,b,f){
  }
  if(len>6&&s>=1.55){
   let x=L*.5
-  if(!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
+  if(hasSquareFrontGarland(b.id))drawSquareFrontGarland(a,b.id,f.j,L,h)
+  else if(!church&&kind!=='bartova'&&f.gate==null&&(b.centre||b.spec||b.id%6===0)){
    let n=Math.max(1,Math.round(len/6.7))
    const {y,bend}=facadeGarlandPlacement(b.id,h,hw,s)
     for(let j=0;j<n;j++)garland(a,j*L/n,y,(j+1)*L/n,y,bend,Math.max(4,Math.floor(len/n*1.38)))
