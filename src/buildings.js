@@ -1,4 +1,4 @@
-import {square215,drawSquare215Facade,drawSquare215Awning} from './square-215.js'
+import {square215,drawSquare215Awning} from './square-215.js'
 import {square216,drawSquare216Facade,drawSquare216Balconies} from './square-216.js'
 import {squareCrossHouses,drawCrossFacade,crossRoof,crossRoofDetails} from './square-cross-houses.js'
 import {hasSquareFrontGarland,drawSquareFrontGarland} from './square-front-garland.js'
@@ -38,7 +38,7 @@ export const special=new Map([
  [square150.id,['#e1d3bb','#514f52',square150.levels,square150.eave,'square-150']],
  [113989799,['#e7c2bd','#87544d',3,10.8,'post-office']],
  [113989493,['#ead8be','#865443',3,12.4,'mas7']],
- [square215.id,['#e3c476','#795a50',2,6.1,'mas9']],
+ [113988516,['#edcfb2','#8c4537',1,4.35,'mas9']],
  [113989184,['#dca79e','#7c7472',3,10.7,'mas11']],
  [113989461,['#e2bf92','#aa5037',2,7.2,'letokruh']],
  [113988941,['#e7dfc7','#777e85',2,7.1,'tyrsova']],
@@ -465,18 +465,27 @@ function facade(a,b,f){
  if(kind==='mas7'){
   drawSquare216Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
  }
- if(kind==='mas9'){
-  drawSquare215Facade(a,{j:f.j,L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});drawSquareFrontGarland(a,b.id,f.j,L,h);c.restore();return
- }
- if(kind==='mas11'&&[0,1,10].includes(f.j)){
+ if((kind==='mas9'&&f.j===0)||(kind==='mas11'&&[0,1,10].includes(f.j))){
   const trim='#f6e5ca',glass='#33485d',oak='#714035',white='#e1e3df'
   const pane=(x,y,w,d,col=oak)=>{
    box(x-w/2-.09*s,y-.09*s,w+.18*s,d+.18*s,col)
    box(x-w/2,y,w,d,glass)
    box(x-.045*s,y,.09*s,d,col);box(x-w/2,y+d*.29,w,.085*s,col)
   }
+  const arch=(x,w,d)=>{
+   box(x-w/2,-d,w,d,oak)
+   c.beginPath();c.arc(x,-d,w*.5,Math.PI,2*Math.PI);c.fillStyle=oak;c.fill()
+   pane(x,-d,w*.77,d-.15*s)
+  }
   box(0,-h,L,.21*s,trim)
-  if(f.j===10){
+  if(kind==='mas9'){
+   box(0,-.4*s,L,.4*s,'#b76043')
+   for(const u of [.08,.32,.53,.9])pane(L*u,-2.14*s,2.28*s,1.72*s,u===.9?'#25588a':oak)
+   for(const u of [.2,.67,.8])arch(u*L,1.45*s,2.07*s)
+   box(.693*L,-3.37*s,L*.24,.59*s,'#245385')
+   c.fillStyle='#ffda65';c.font='bold '+s*.46+'px sans-serif';c.textAlign='center'
+   c.fillText('TRAFIKA',L*.813,-2.92*s,L*.21)
+  }else if(f.j===10){
    // Western frontage, from the glazed north corner towards the south.
    box(0,-h,L,h,'#ce9f94')
    if(s>3){
@@ -1434,7 +1443,7 @@ export function buildings(a,city){
   surfaces(a,b)
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
   const balconies=kind==='mas7'?drawSquare216Balconies(a,b):null
-  const canopy=kind==='primary'?schoolCanopy(a,b):kind==='mas9'?drawSquare215Awning(a,b):null
+  const canopy=kind==='primary'?schoolCanopy(a,b):id===square215.id?drawSquare215Awning(a,b):null
   const tower=kind==='church'||kind==='chapel'?towerMesh(a,b):null
   const gable=kind==='chapel'?chapelGable(a,b):kind==='mas7'?squareGable(a,b):kind==='town'||kind==='arts'?civicGable(a,b):null
   add(sort,()=>{

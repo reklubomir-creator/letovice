@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.33
+# Checkpoint 19.12.2026 – 1.9.14.34
 
-- U 215/9 upraveno průčelí trafiky, doplněna předsazená markýza a prověřen prostor před domem. Další je sousední 1065/11; před úpravou ověřit čelní i boční průčelí, stávající podloubí, průchod a parkování.
+- U 215/9 je obnovený původní vzhled trafiky, včetně výlohy, štítu a střechy. Navíc zůstává pouze předsazená markýza. Další je sousední 1065/11; před úpravou ověřit čelní i boční průčelí, stávající podloubí, průchod a parkování.
 - U betléma neprůhledné střešní plochy správně zakrývají chodce, rodina jde ve dvojicích. U 216/7 doplněn prostřední prosklený vstup a ověřeno parkování.
 - Smyšlená zimní rodina na náměstí chodí po bezpečných veřejných trasách jen v denních hodinách. Bez vazby na reálné osoby, adresy a školku.
 - Dům 216/7 upravený podle panoramat: ornamenty, oblé balkony, dva obloukové vchody a stání ve dvoře mimo průjezd.

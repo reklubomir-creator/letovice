@@ -1,3 +1,7 @@
+# 1.9.14.34
+
+- Trafika 215/9 vypadá opět jako před úpravou. Původní výloha, vstupy, modrá cedule, výška a střecha jsou zpět; jediný přidaný prvek je markýza.
+
 # 1.9.14.33
 
 - Průčelí trafiky 215/9 má předsazenou zasněženou markýzu bez sloupků, ověřený průchod pod ní a řetěz jen pod průčelní římsou.
