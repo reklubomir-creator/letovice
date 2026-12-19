@@ -1,4 +1,4 @@
-# Checkpoint 19.12.2026 – 1.9.14.83
+# Checkpoint 19.12.2026 – 1.9.14.84
 
 - Za zmrzlinou 201/33 odstraněno chybné dvorní křídlo; zachován přední dům, nízký pás přístavku a sousedé.
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
@@ -7,7 +7,7 @@
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově. Jižní úsek až k přejezdu: [spojité chodníky, klubovna AFK a kontrast výzdoby](TYRSOVA-SOUTH.md).
 - U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
-- Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; nápovědy k zapsaným číslům se skryjí.
+- Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.

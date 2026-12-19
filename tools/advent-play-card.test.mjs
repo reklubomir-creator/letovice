@@ -46,23 +46,26 @@ test('verified clues use publication numbers and preserve separate verses',async
  assert.equal(clueSource,'https://www.facebook.com/letovicky.adventni.kalendar')
 })
 
-test('recorded numbers hide only their own clues, including after reload and deletion',async()=>{
+test('recorded numbers remain marked and their published clues stay readable after reload',async()=>{
  const {cardClueSlots}=await import('../src/advent-play-card.js')
  const memory=new Map()
  const io=()=>({getItem:key=>memory.get(key),setItem:(key,value)=>memory.set(key,value),removeItem:key=>memory.delete(key)})
  const card=cardStore(io)
  const id=cardSpots.find(p=>!p.fixed).id
- const pending=store=>cardClueSlots(store.state,Date.UTC(2026,11,19)).filter(entry=>entry.status==='ready').map(entry=>entry.number)
- assert.equal(pending(card).length,19)
+ const view=store=>cardClueSlots(store.state,Date.UTC(2026,11,19))
+ const original=view(card)[7]
+ assert.equal(original.recorded,false)
+ assert.equal(original.status,'ready')
+ assert.ok(original.text)
  card.update(id,8)
- assert.equal(pending(card).length,18)
- assert.ok(!pending(card).includes(8))
- assert.ok(!pending(cardStore(io)).includes(8))
+ assert.equal(view(card).filter(entry=>entry.status==='ready').length,19)
+ assert.deepEqual(view(cardStore(io))[7],{...original,recorded:true})
  card.update(id,19)
- assert.ok(pending(card).includes(8))
- assert.ok(!pending(card).includes(19))
+ assert.deepEqual(view(card)[7],original)
+ assert.equal(view(card)[18].recorded,true)
+ assert.equal(view(card)[18].status,'ready')
  card.update(id,null)
- assert.equal(pending(card).length,19)
+ assert.ok(view(card).every(entry=>!entry.recorded))
 })
 
 test('24 clue tiles respect the Czech midnight boundary and missing source content',async()=>{
@@ -76,7 +79,9 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  const example={20:'Testovací text, nikoli zveřejněná nápověda.'}
  assert.equal(cardClueSlots({},before,example)[19].text,null)
  assert.equal(cardClueSlots({},midnight,example)[19].text,example[20])
- assert.equal(cardClueSlots({1:20},midnight,example)[19].status,'solved')
+ assert.deepEqual(cardClueSlots({1:20},before,example)[19],{number:20,status:'locked',recorded:true,text:null})
+ assert.deepEqual(cardClueSlots({1:20},midnight,example)[19],{number:20,status:'ready',recorded:true,text:example[20]})
+ assert.deepEqual(cardClueSlots({1:20},midnight)[19],{number:20,status:'missing',recorded:true,text:null})
  assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'missing')
  assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })

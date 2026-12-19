@@ -1,3 +1,7 @@
+# 1.9.14.84
+
+- V hrací kartě lze rozkliknout zveřejněné nápovědy i u zapsaných čísel označených fajfkou. Půlnoční odemykání i uložený postup beze změny.
+
 # 1.9.14.83
 
 - Otevřený dvůr u domu 201/33 za Zmrzlinou Letovice místo neexistujícího dvoupodlažního křídla. Uliční fasáda i okolní domy beze změny.

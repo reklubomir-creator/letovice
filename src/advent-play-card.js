@@ -40,8 +40,8 @@ export function cardClueSlots(data,now=Date.now(),clues=cardClues){
  const used=new Set(Object.values(cleanCard(data)))
  return Array.from({length:24},(_,i)=>{
   const number=i+1
-  const status=used.has(number)?'solved':cardClueStatus(number,now,clues)
-  return {number,status,text:status==='ready'?clues[number]:null}
+  const status=cardClueStatus(number,now,clues)
+  return {number,status,recorded:used.has(number),text:status==='ready'?clues[number]:null}
  })
 }
 
@@ -193,14 +193,14 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  function showHints(){
   begin('Nápovědy k okénkům',hintButton)
-  el('p',modal,'Nápovědy se odemykají v den okénka o půlnoci českého času. U zapsaných čísel zůstávají skryté.')
+  el('p',modal,'Nápovědy se odemykají v den okénka o půlnoci českého času. Fajfka označuje zapsané číslo. Jeho nápovědu můžeš otevřít znovu.')
   const grid=el('div',modal,'','play-card-choices play-clue-grid')
   const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
   const selectedTitle=el('strong',result)
   const verse=el('p',result,'','play-card-verse')
   result.hidden=true
   let selected,signature,timer
-  const statusText={solved:'zapsáno',locked:'zamčeno',missing:'nápověda zatím není v kartě'}
+  const statusText={missing:'nápověda zatím není v kartě'}
   function refreshHints(){
    const slots=cardClueSlots(state.state)
    const next=slots.map(({status})=>status).join(',')
@@ -209,7 +209,7 @@ export function mountAdventPlayCard(parent,mapURL){
    if(selected?.isConnected)selected=null
    result.hidden=true
    grid.replaceChildren()
-   for(const {number,status,text} of slots){
+   for(const {number,status,recorded,text} of slots){
     const b=button(grid,'',()=>{
      selected?.setAttribute('aria-pressed','false')
      selected=b;b.setAttribute('aria-pressed','true')
@@ -218,14 +218,15 @@ export function mountAdventPlayCard(parent,mapURL){
      verse.textContent=text
     },'play-clue-number')
     b.dataset.state=status
+    if(recorded)b.dataset.recorded='true'
     el('span',b,String(number))
     b.disabled=status!=='ready'
     const suffix=status==='locked'?', od '+number+'. prosince 00:00':b.disabled?', '+statusText[status]:''
-    b.setAttribute('aria-label','Nápověda '+number+suffix)
+    b.setAttribute('aria-label','Nápověda '+number+(recorded?', zapsáno':'')+suffix)
     b.title=b.getAttribute('aria-label')
     if(!b.disabled)b.setAttribute('aria-pressed','false')
     if(status==='locked')el('small',b,number+'. 12.')
-    if(status==='solved')el('small',b,'✓')
+    if(recorded&&status==='ready')el('small',b,'✓').setAttribute('aria-hidden','true')
     if(status==='missing')el('small',b,'—')
    }
    if(!slots.some(({status})=>status==='locked'))clearInterval(timer)
