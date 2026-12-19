@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.8
+# Checkpoint 19.12.2026 – 1.9.14.9
+
+- Dohledaná dětská hřiště v Letovicích a místních částech jsou vyhledatelná a mají zdroj v kartě. Nejasný přístup a zaměněné staré body jsou popsány v [inventáři](PLAYGROUNDS.md).
 
 - Družstevní 904/2 má podle snímků z ulice ručně modelovanou fasádu, východní vstup a nízkou zasněženou střechu s atikami; sousední blok 865 je beze změny.
 

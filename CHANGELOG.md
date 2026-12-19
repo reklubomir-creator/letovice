@@ -1,3 +1,7 @@
+# 1.9.14.9
+
+- Karty 16 dohledaných dětských hřišť a herních koutků, 13 rozpoznaných půdorysů se sněhem. Sezónní či návštěvnické areály a neověřené polohy jsou odlišené od běžných hřišť.
+
 # 1.9.14.8
 
 - Družstevní 904/2: nízký dvoupodlažní dům s šedo-krémovou fasádou, lososovými pruhy a zapuštěným vstupem od východu podle uličních snímků.

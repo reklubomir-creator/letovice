@@ -135,11 +135,11 @@ function mesh(a,{x,y,angle=0,id=0}){
  return {face,cube,bar,prism,cap,gableSnow,finish}
 }
 
-export function drawSchoolObjects(a){
+export function drawPlayEquipment(a,pieces){
  const {s,P}=a
  if(s<.75)return
  const wood='#a78556',roof='#795040',light='#dcc19b'
- for(const site of schoolGardens)for(const [type,x,y,angle] of site.pieces){
+ for(const [type,x,y,angle] of pieces){
   if(!inView(a,[x,y],9))continue
   const m=mesh(a,{x,y,angle}),{face,cube,bar,prism,cap,gableSnow}=m
   switch(type){
@@ -169,6 +169,48 @@ export function drawSchoolObjects(a){
     bar([-1.3,0,2.14],[1.3,0,2.14],wood,.14)
     for(const u of [-.62,.62]){for(const d of [-.18,.18])bar([u+d,0,2.1],[u+d,0,.59],'#6b6b5b',.055);cube(u,0,.48,.28,.09,wood,.52)}
     break
+   case 'climb':
+    for(const u of [-1.4,1.4])bar([u,0,0],[u,0,2.44],wood,.14)
+    bar([-1.53,0,2.39],[1.53,0,2.39],wood,.15)
+    for(const dx of [-.32,.32])bar([.64+dx,0,.2],[.64+dx,0,2.36],'#ba905b',.07)
+    for(let i=1;i<=5;i++)bar([.32,0,i*.38],[.96,0,i*.38],'#ba905b',.07)
+    bar([-.69,0,.22],[-.69,0,2.36],'#b89266',.08)
+    break
+   case 'rope':
+    for(const u of [-1,1])for(const v of [-1,1]){
+     const top=[0,0,2.95],foot=[u*1.72,v*1.35,0]
+     bar(foot,top,'#b98146',.12)
+     for(const f of [.24,.46,.68])for(const n of [0,1]){
+      const a=[foot[0]*(1-f),foot[1]*(1-f),top[2]*f],b=[a[0]*(n?1:-1),a[1]*(n?-1:1),a[2]]
+      bar(a,b,'#b98146',.065)
+     }
+    }
+    break
+   case 'rocker':
+    bar([0,0,0],[0,0,.49],'#575f69',.19)
+    cube(0,0,.93,.32,.30,'#c85b49',.54)
+    bar([.13,0,.72],[.34,0,1.05],'#c99149',.15)
+    break
+   case 'seesaw':
+    bar([0,0,0],[0,0,.83],'#536777',.21)
+    bar([-1.72,0,.69],[1.72,0,1.02],'#cb9a51',.16)
+    for(const u of [-1.25,1.25])cube(u,0,.43,.33,.10,'#bd6553',u<0?.69:.96)
+    break
+   case 'pingpong':
+    for(const u of [-.84,.84])cube(u,0,.17,1.11,.75,'#87939d')
+    cube(0,0,2.72,1.52,.11,'#5b8391',.75)
+    cap(0,0,2.64,1.44,.86)
+    bar([0,-.8,.91],[0,.8,.91],'#596977',.11)
+    break
+   case 'merry':{
+    const R=1.22,n=10,vertices=Array.from({length:n},(_,i)=>[R*Math.cos(i*2*Math.PI/n),R*Math.sin(i*2*Math.PI/n),.28])
+    face(vertices,mix('#bd6352',P.snow,.5))
+    for(const i of [0,3,6,9]){
+     const [u,v]=vertices[i]
+     bar([u*.8,v*.8,.25],[0,0,1.17],'#bf6254',.105)
+    }
+    break
+   }
    case 'hill':
     prism([[-1.52,0,0],[-.65,0,1.05],[.45,0,1.18],[1.69,0,0]],2.07,mix(P.edge,P.snow,.56),P.snow)
     for(const d of [-.5,.5])face([[.36,d-.30,1.16],[.36,d+.30,1.16],[2.02,d+.3,.15],[2.02,d-.30,.15]],'#bed3d9')
@@ -176,6 +218,11 @@ export function drawSchoolObjects(a){
   }
   m.finish()
  }
+}
+
+export function drawSchoolObjects(a){
+ if(a.s<.75)return
+ for(const site of schoolGardens)drawPlayEquipment(a,site.pieces)
  const {id,position:[x,y],angle}=schoolBears
  if(!inView(a,[x,y],5))return
  const b=mesh(a,{x,y,angle,id}),steel='#30342d',edge='#4a4b41'

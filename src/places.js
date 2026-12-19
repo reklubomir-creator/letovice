@@ -1,6 +1,7 @@
 import {ceramicChimney} from './ceramic-chimney.js'
 import {havelBust} from './havel-bust.js'
 import {schoolBears} from './school-grounds.js'
+import {playgroundPlaces,playgroundAt} from './playgrounds.js'
 import {yardLocal,yardFence} from './yard.js'
 import {correctedAddresses} from './address-corrections.js'
 import {prepareOsmPlaces} from './osm-places.js'
@@ -66,7 +67,7 @@ export const places=[
  ['sberny-dvur','Sběrný dvůr Letovice',210,-2450,4.6,0,[394959629],'Třebětín 276 · Červený vrch','Technické služby Malá Haná. Příjezdy, vykládka a lidé jsou simulace. Poloha vybavení je přibližná podle ortofota ČÚZK.','tsmh odpad sberny dvur cerveny vrch kontejnery sako'],
  ['reuse','RE-USE centrum Letovice',246,-2476,9,2,[],'Sběrný dvůr · Třebětín 276','Prostor pro předávání funkčních věcí k dalšímu využití. Poloha uvnitř areálu je orientační. Leták centra neuvádí polední přestávku, aktuální provoz dvora ji má.','reuse re-use centrum darovani knihy trebetin'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']
-].map(([id,name,x,y,z,up,ids,sub,text,alias,sources])=>({id,name,x,y,z,up,ids,sub,text,alias,sources,kind:'place'}))
+].map(([id,name,x,y,z,up,ids,sub,text,alias,sources])=>({id,name,x,y,z,up,ids,sub,text,alias,sources,kind:'place'})).concat(playgroundPlaces)
 export const byId=Object.fromEntries(places.map(p=>[p.id,p]))
 export function makeSearch(data,index,osmSource=[],register=[]){
  const catalog=prepareOsmPlaces(data,osmSource,places,register),allPlaces=catalog.all
@@ -103,6 +104,8 @@ export function makeSearch(data,index,osmSource=[],register=[]){
   return found.sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'cs',{numeric:true})).slice(0,10).map(i=>i.p)
  }
  function lookup(id,x,y,z){
+  const play=!id&&z>2.2&&playgroundAt(x,y)
+  if(play)return catalog.byId.get(play.id)
   if(id===-170101||(!id&&Math.hypot(x-246,y+2476)<5))return catalog.byId.get('reuse')
   const matches=catalog.byBuilding.get(id)||[]
   if(matches.length>1)return {...matches[0],name:matches.some(p=>p.osm)?'Místa v budově':matches.map(p=>p.name).join(' / '),sub:matches.length+' míst a provozoven',text:'Vyber konkrétní místo nebo provozovnu.',osm:null,registry:null,related:matches}

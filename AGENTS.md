@@ -24,6 +24,9 @@
 ## Družstevní 2 – vizuální korekce 19.12.2026
 - Opravit stávající model Družstevní 904/2 (budova 55936026) podle [východního uličního snímku](https://www.google.com/maps/@?api=1&map_action=pano&pano=wMxs0eHtTc-1NfLjQOtSRQ&heading=296&pitch=0) a [fotografie provozovny](https://www.studiomaiaa.cz/kontakt/). Dvě podlaží, tmavý sokl, úzké lososové pruhy, východní vstup blíže severnímu konci, nízká střecha s atikami. Ponechat skutečný půdorys, polohu adresy i sousední panelák a garáž. Sklon střechy je odhad.
 
+## Dětská hřiště – požadavek 19.12.2026
+- Dohledat dětská hřiště v Letovicích včetně místních částí a aktualizovat mapu. Přednost mají doložená hřiště, charakter a zimní vzhled. Míčová sportoviště bez herních prvků nepřeznačovat, neověřené body a přístup označit. Viz [inventář](docs/PLAYGROUNDS.md).
+
 ## Aktuální změny
 - 19.12.2026 | 1.9.14.8 | fasáda, východní vstup a nízká střecha Družstevní 904/2 | fd734ef | 312/312, build, 4 vizuální orientace a HTTPS Pages #482 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.7 | zasněžení školních zahrad, sportovišť a předprostoru | 30369df | 310/310, build, denní vizuální a mobilní kontrola, HTTPS Pages #481 ověřeny | ruční přejímka čeká

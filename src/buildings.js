@@ -1,6 +1,7 @@
 import {drawCeramicChimney} from './ceramic-chimney.js'
 import {drawHavelBust} from './havel-bust.js'
 import {drawSchoolObjects} from './school-grounds.js'
+import {drawPublicPlayEquipment} from './playgrounds.js'
 import {drawDruzstevni2,druzstevni2} from './druzstevni-2.js'
 import {retailWall,retailRoof} from './retail.js'
 import {makeDepth} from './depth.js'
@@ -1360,6 +1361,7 @@ export function buildings(a,city){
  drawCeramicChimney(a)
  drawHavelBust(a)
  drawSchoolObjects(a)
+ drawPublicPlayEquipment(a)
  function* parts(){
   for(const b of city.buildings){
    if(b.id===artsSchoolId){
