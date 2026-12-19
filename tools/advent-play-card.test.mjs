@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {cardSpots,cardNumbers,cardWidth,cardHeight,cardStore,cardKey,cleanCard,changeCard} from '../src/advent-play-card.js'
+
+test('all 24 positions are distinct and in the original map bounds; 24 is fixed',()=>{
+ assert.equal(cardSpots.length,24)
+ assert.deepEqual(cardSpots.filter(p=>p.fixed).map(p=>p.fixed),[24])
+ assert.equal(new Set(cardSpots.map(p=>p.id)).size,24)
+ assert.equal(cardNumbers.length,23)
+ for(const a of cardSpots){
+  assert.ok(a.x0>=0&&a.x1<=cardWidth&&a.y0>=0&&a.y1<=cardHeight)
+  assert.ok(a.x1>a.x0&&a.y1>a.y0)
+  assert.ok(!cardSpots.some(b=>a!==b&&a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0))
+ }
+})
+test('only handwritten numbers can be moved, deleted, or replaced, never duplicated',()=>{
+ assert.deepEqual(cleanCard({1:23,2:23,3:-1,4:'8',9:12,73:5}),{1:23})
+ const a=changeCard({},'1',4)
+ assert.deepEqual(changeCard(a,'5',4),a)
+ assert.deepEqual(changeCard(a,'9',5),a)
+ assert.deepEqual(changeCard(a,'1',24),a)
+ assert.deepEqual(changeCard(a,'1',6),{1:6})
+ assert.deepEqual(changeCard(a,'1',null),{})
+})
+test('the card round-trips, resets only its own key, and handles denied local storage',()=>{
+ const mem=new Map([['another-feature','keep']])
+ const provide=()=>({setItem:(k,v)=>mem.set(k,v),getItem:k=>mem.get(k)??null,removeItem:k=>mem.delete(k)})
+ const first=cardStore(provide);first.update('1',3)
+ assert.deepEqual(cardStore(provide).state,{1:3})
+ assert.equal(mem.get(cardKey),'{"1":3}')
+ first.clear()
+ assert.deepEqual(cardStore(provide).state,{})
+ assert.equal(mem.get('another-feature'),'keep')
+ const blocked=cardStore(()=>{throw Error('disabled')});blocked.update('2',10)
+ assert.equal(blocked.available,false)
+ assert.deepEqual(blocked.state,{2:10})
+})

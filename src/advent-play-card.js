@@ -1,0 +1,149 @@
+export const cardKey='vl.hraci-karta.2026.v1'
+export const cardWidth=1061,cardHeight=1500
+// Bounding boxes of the ink borders on page 2 of the organizer's card.
+// IDs identify printed positions, not solutions or December dates.
+const rectangles=[
+ [935,117,982,167],[144,151,192,201],[878,151,926,201],[284,181,332,231],
+ [232,223,279,273],[645,240,692,291],[284,247,332,297],[849,247,896,297],
+ [375,265,422,315,24],[1006,284,1054,334],[940,308,987,358],[394,328,441,378],
+ [49,395,97,445],[809,441,856,491],[225,445,273,496],[927,445,975,496],
+ [183,500,231,550],[39,505,86,555],[669,625,717,675],[5,679,53,729],
+ [784,753,832,803],[684,802,732,852],[551,1115,598,1165],[756,1209,803,1259]
+]
+export const cardSpots=rectangles.map(([x0,y0,x1,y1,fixed],i)=>({id:String(i+1),x0,y0,x1,y1,fixed}))
+const writable=cardSpots.filter(p=>!p.fixed).map(p=>p.id),editable=new Set(writable)
+export const cardNumbers=Array.from({length:23},(_,i)=>i+1)
+export function cleanCard(data){
+ const slots={},seen=new Set()
+ if(data&&typeof data==='object'&&!Array.isArray(data))for(const id of writable){
+  if(!Object.hasOwn(data,id))continue
+  const n=data[id]
+  if(Number.isInteger(n)&&n>=1&&n<=23&&!seen.has(n)){slots[id]=n;seen.add(n)}
+ }
+ return slots
+}
+export function changeCard(data,id,number){
+ const state=cleanCard(data)
+ if(!editable.has(id))return state
+ if(number===null){delete state[id];return state}
+ if(!Number.isInteger(number)||number<1||number>23)return state
+ if(Object.entries(state).some(([p,n])=>p!==id&&n===number))return state
+ return {...state,[id]:number}
+}
+export function cardStore(getStorage=()=>globalThis.localStorage){
+ let slots={},storage=null,available=true
+ try{
+  storage=getStorage()
+  let raw=storage.getItem(cardKey)
+  if(raw)try{slots=cleanCard(JSON.parse(raw))}catch{} // Invalid values do not hide the card.
+ }catch{available=false}
+ return {
+  get state(){return {...slots}},get available(){return available},
+  update(id,number){slots=changeCard(slots,id,number);write()},
+  clear(){slots={};try{storage.removeItem(cardKey);available=true}catch{available=false}}
+ }
+ function write(){
+  try{storage.setItem(cardKey,JSON.stringify(slots));available=true}catch{available=false}
+ }
+}
+
+export function mountAdventPlayCard(parent,mapURL){
+ const d=parent.ownerDocument,state=cardStore()
+ const el=(tag,host,text,css)=>{
+  const e=d.createElement(tag)
+  if(text)e.textContent=text
+  if(css)e.className=css
+  host.append(e);return e
+ }
+ const button=(host,text,fn,css)=>{
+  const e=el('button',host,text,css);e.type='button';e.addEventListener('click',fn);return e
+ }
+ const shell=el('div',parent,'','play-card-shell')
+ el('p',shell,'Klepni na čtvereček v mapě a vyber číslo, které jsi tam našel. Číslo 24 na náměstí je předtištěné.','play-card-guide')
+ const count=el('strong',shell,'','play-card-count');count.setAttribute('role','status')
+ const controls=el('div',shell,'','play-card-controls')
+ const zoomOut=button(controls,'−',()=>scale(-1),'btn');zoomOut.setAttribute('aria-label','Zmenšit mapu')
+ const zoomIn=button(controls,'+',()=>scale(1),'btn');zoomIn.setAttribute('aria-label','Zvětšit mapu')
+ const fit=button(controls,'Na šířku',()=>scale(-zoom),'btn')
+ const reset=button(controls,'Vynulovat',confirmReset,'btn play-card-reset')
+ const view=el('div',shell,'','play-map-view');view.setAttribute('role','region');view.setAttribute('aria-label','Posuvná hrací mapa');view.tabIndex=0
+ const board=el('div',view,'','play-map-board')
+ board.style.aspectRatio=cardWidth+' / '+cardHeight
+ const img=el('img',board);img.width=cardWidth;img.height=cardHeight;img.alt='Původní hrací mapa Letovic s políčky pro adventní okénka.';img.draggable=false
+ const problem=el('small',shell,'Mapku se nepodařilo načíst. Načti stránku znovu.','play-card-error');problem.hidden=true
+ img.addEventListener('error',()=>{problem.hidden=false;view.hidden=true})
+ img.src=mapURL
+ const info=el('small',shell,'','play-card-save')
+ const rules=el('details',shell,'','play-card-rules')
+ el('summary',rules,'Pravidla hry')
+ el('small',rules,'Okénka svítí od 16:00 do 20:00. Od 20. prosince mají svítit všechna. Na Štědrý den je na náměstí mezi 12:00 a 13:00 připravená drobná odměna pro děti s vyplněnou kartou.')
+ el('small',shell,'Podklad: původní hrací karta Letovického adventního kalendáře.','play-card-credit')
+
+ const modal=el('dialog',shell,'','play-card-dialog')
+ const title=el('h3',modal);title.id='play-card-dialog-title';modal.setAttribute('aria-labelledby',title.id)
+ let field=null,from=null,zoom=0
+ const zoomWidths=[100,155,220,290]
+ function scale(delta){
+  const before=board.offsetWidth,was=zoom
+  const focusX=(view.scrollLeft+view.clientWidth/2)/before,focusY=(view.scrollTop+view.clientHeight/2)/before
+  zoom=Math.max(0,Math.min(zoomWidths.length-1,zoom+delta))
+  board.style.width=zoomWidths[zoom]+'%'
+  zoomOut.disabled=fit.disabled=!zoom
+  zoomIn.disabled=zoom===zoomWidths.length-1
+  if(zoom!==was){
+   view.scrollLeft=zoom?focusX*board.offsetWidth-view.clientWidth/2:0
+   view.scrollTop=focusY*board.offsetWidth-view.clientHeight/2
+  }
+ }
+ scale(0)
+ const pins=new Map()
+ for(const spot of cardSpots){
+  if(spot.fixed)continue // 24 stays in the source image, never an editable marker.
+  const pin=button(board,'',()=>choose(spot,pin),'play-map-spot');pin.dataset.spot=spot.id
+  pin.style.left=(spot.x0/cardWidth*100)+'%';pin.style.top=(spot.y0/cardHeight*100)+'%'
+  pin.style.width=((spot.x1-spot.x0)/cardWidth*100)+'%';pin.style.height=((spot.y1-spot.y0)/cardHeight*100)+'%'
+  pins.set(spot.id,pin)
+ }
+ function reflect(){
+  const marks=state.state;numbersUsed=Object.keys(marks).length
+  count.textContent='Vyplněno '+numbersUsed+' z 23'
+  info.textContent=state.available?'Ukládá se jen v tomto prohlížeči.':'Prohlížeč ukládání nepovolil. Po zavření stránky se změny ztratí.'
+  reset.disabled=!numbersUsed
+  for(const [id,pin] of pins){
+   const n=marks[id];pin.textContent=n??''
+   pin.classList.toggle('filled',!!n)
+   pin.setAttribute('aria-label','Políčko v mapě '+id+': '+(n?'okénko '+n:'nevyplněné'))
+  }
+ }
+ let numbersUsed=0
+ reflect()
+ modal.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()})
+ modal.addEventListener('close',()=>{if(from?.isConnected)from.focus({preventScroll:true});from=null;field=null})
+ function begin(label,trigger){
+  from=trigger;modal.replaceChildren(title);title.textContent=label
+ }
+ function choose(spot,trigger){
+  const marks=state.state,n=marks[spot.id];field=spot.id
+  begin(n?'Upravit číslo okénka':'Vyber číslo okénka',trigger)
+  const choices=el('div',modal,'','play-card-choices')
+  for(const option of cardNumbers){
+   const selected=n===option
+   const other=Object.entries(marks).some(([id,value])=>id!==spot.id&&value===option)
+   const b=button(choices,String(option),()=>{
+    state.update(spot.id,option);reflect();modal.close()
+   },selected?'is-selected':'');b.disabled=other;b.setAttribute('aria-label',option+(selected?', právě vybráno':other?', už je jinde na mapě':''))
+  }
+  const row=el('div',modal,'','play-card-controls')
+  button(row,'Zrušit',()=>modal.close(),'btn')
+  if(n)button(row,'Smazat číslo',()=>{state.update(field,null);reflect();modal.close()},'btn')
+  modal.showModal()
+ }
+ function confirmReset(){
+  begin('Vynulovat kartu?',reset)
+  el('p',modal,'Smažou se jen čísla uložená v tomto prohlížeči.')
+  const row=el('div',modal,'','play-card-controls')
+  button(row,'Ponechat kartu',()=>modal.close(),'btn')
+  button(row,'Vynulovat kartu',()=>{state.clear();reflect();modal.close();zoomIn.focus()},'btn main')
+  modal.showModal()
+ }
+}

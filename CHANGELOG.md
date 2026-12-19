@@ -1,3 +1,7 @@
+# 1.9.14.66
+
+- V Okénkách je bez hesla původní adventní hrací mapa. Vybraná čísla se zaznamenávají přímo do polí, ukládají se výhradně v prohlížeči a lze je upravit nebo vynulovat. Režim zpřístupnění fotek a nápovědy se nemění.
+
 # 1.9.14.65
 
 - Ledního medvěda u zmrzlinového okénka nahrazuje Krajánek s krajkovými květy, zelenou šálou a zlatou cívkou podle obrázku od uživatele. Zachován denní výskyt a bezpečná trasa. Maskot je dohledatelný přes kartu Zmrzlina Letovice.

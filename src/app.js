@@ -6,6 +6,7 @@ import {number as standNumber} from './square-stops.js'
 import {elpBoards,elpByKey,officialDepartures} from './elp.js'
 import {aircraftPanel} from './air.js'
 import {calendar,windows,adventPublic,adventAccess} from './advent.js'
+import {mountAdventPlayCard} from './advent-play-card.js'
 import {adventOrigin,mergePublishedWindows} from './advent-online.js'
 import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
@@ -212,10 +213,16 @@ function bind(M){
  const fixedDays=calendar(windows,index.addrs)
  let days=fixedDays,adventLoad=0
  let adventUnlocked=false
+ function playCard(){
+  open('advent-card','Hrací karta','Letovický adventní kalendář 2026')
+  panel.classList.add('advent-card')
+  mountAdventPlayCard(panel,'./hraci-karta-2026.webp?v='+encodeURIComponent(version))
+ }
  function openAdvent(){
   if(adventPublic()||adventUnlocked){openAvailableCalendar();return}
   open('advent','Adventní okna','Veřejně od 24. prosince ve 12:00')
   para('Fotky a nápovědy se na mapě zobrazí na Štědrý den ve 12:00, aby nepokazily překvapení při odhalování okének naživo.')
+  action('Hrací karta',()=>navigate(playCard),null,true)
   para('Máš heslo? Přihlášení funguje už teď.')
   const form=element('form',panel,null,'advent-login'),input=element('input',form),status=element('p',form)
   input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true;status.setAttribute('role','status')
@@ -234,6 +241,7 @@ function bind(M){
  }
  function showCalendar(){
   open('advent','Adventní okna','Letovice · Prosinec 2026')
+  action('Hrací karta',()=>navigate(playCard),null,true)
   const grid=element('div',panel,null,'days')
   for(let day=1;day<=24;day++){
    const item=days.get(day),b=element('button',grid,String(day))
@@ -760,6 +768,7 @@ function bind(M){
   if(p.length!==4||!p.every(Number.isFinite)||p[0]<49.51||p[0]>49.617||p[1]<16.493||p[1]>16.651){
    // A bare address is Home, even within the same tab after a shared link.
    stopFollow();done();close();M.showHome(byId.namesti,false)
+   if(h.has('hraci-karta'))playCard()
    return
   }
   const [x,y]=geo([p[1],p[0]])

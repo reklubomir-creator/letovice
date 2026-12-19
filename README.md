@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.9.14.65
+Verze 1.9.14.66
 
 Mapa pracuje v prohlížeči. Základ mapy načítá soubory z vlastního webu a nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Adventní správa běží odděleně: v nastavení mapy je odkaz k přihlášení správce. Mapa načítá jen zveřejněná okénka a při výpadku služby ponechá statický kalendář. [Návod ke správě](docs/ADVENT-ADMIN.md). Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
@@ -11,6 +11,8 @@ Polohy spojů s GPS se vykreslují s 20sekundovým odstupem. Mapa dopočítává
 V nabídce **Vlaky a autobusy → Vlaky mimo IDS JMK** jsou nejbližší příjezdy, odjezdy a orientační průjezdy železniční stanicí Letovice podle CZPTT/JrUtil. Výběr otevře jízdní řád a přesune mapu ke spoji, pokud už je vykreslený. Poloha těchto vlaků vychází z jízdního řádu. Pokrytí národního výřezu popisuje [poznámka k datům](docs/RAIL-1.9.4.md).
 
 Přejezd P6812 v Sasině je v mapě jedna instalace se třemi závorami a výstražníky. Vykreslený rozsah jižní závory vychází z šířky komunikace v mapě.
+
+V **Okénka → Hrací karta** je původní adventní mapka. Ručně zapsaná čísla se ukládají jen v prohlížeči a nejdou na server. Karta funguje bez hesla; fotografie a nápovědy mají nezměněný režim.
 
 ## Spuštění a kontrola
 

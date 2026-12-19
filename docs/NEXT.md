@@ -1,4 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.65
+# Checkpoint 19.12.2026 – 1.9.14.66
+
+- Okénka → Hrací karta: původní mapka, 23 ručně vyplnitelných polí a pevná 24. Ukládání jen v prohlížeči; bez vlivu na přístup k fotkám a nápovědám.
 
 - U Zmrzliny Letovice 201/33 je místo ledního medvěda Krajánek dle fotografie uživatele. Pohyb pouze za světla po původní bezpečné ploše, bez změny průčelí, stání a školního sousoší.
 
