@@ -17,7 +17,7 @@
 - Zachovej schválené lékárny, Asia Bistro, poštu, MP, ZUŠ a patičku. Původní požadavky, souřadnice, schválení a historické verze k 17.12.2026 vyhledej pouze podle potřeby v [AGENTS](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/AGENTS.md) a [NEXT](https://github.com/reklubomir-creator/letovice/blob/de819e8da1a56dd1b2f115667eeb287b2b2788b7/docs/NEXT.md). Staré pořadí prací neplatí.
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.1 | předkreslení mapy při tažení myší, dotyková gesta beze změny | ověření probíhá
+- 19.12.2026 | 1.9.14.1 | předkreslení mapy při tažení myší, dotyková gesta beze změny | c5ec139 | 302/302, build, desktop Chromium a Pages #475 na vlastní HTTPS adrese ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14 | fotografie okénka a obrázek nápovědy podle č. 16; původní č. 16 i ZIP zachovány | 00579d3 | 301/301, build, mobilní Chromium, Worker 9c3a7921 a Pages #474 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.13.2 | kontrast textu nápovědy ve světlém režimu | af009a2 | 300/300, build, mobilní Chromium a CSS shodné na živých Pages #473 | ruční přejímka čeká
 - 19.12.2026 | 1.9.13.1 | nová okénka podle č. 16: fotografie okénka a čitelný text nápovědy; původní č. 16 beze změny | 45d3bab | 300/300, build, mobilní Chromium, Worker 72a433bb a Pages #472 ověřeny | ruční přejímka čeká
