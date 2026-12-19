@@ -103,3 +103,16 @@ test('desktop rotation previews target the exact wrapped angle once inside measu
  assert.equal(rotationPreviewAngle(null,250,170),null)
  assert.equal(rotationPreviewAngle({...turn,to:4.5},250,60),.5)
 })
+
+test('active two-finger rotation reduces only the preview overscan and still covers the full pose',()=>{
+ const view={u:12,v:-8,w:390,h:844,z:15,q:3.60,ratio:1,future:false}
+ const ordinary=sceneRequest(view,true,100,[0,0])
+ const compact=sceneRequest(view,true,100,[150,-80],false,true)
+ assert.equal(compact.s,ordinary.s)
+ assert.equal(compact.q,view.q)
+ assert.equal(compact.u,view.u);assert.equal(compact.v,view.v)
+ assert.ok(compact.w*compact.h<ordinary.w*ordinary.h*.72)
+ assert.equal(sceneWaiting(compact,view),false)
+ assert.equal(sceneWaiting(compact,{...view,q:view.q+.001}),true)
+ assert.deepEqual(sceneRequest(view,false,100,[0,0],false,true),sceneRequest(view,false,100,[0,0]))
+})

@@ -1,8 +1,9 @@
-# Checkpoint 19.12.2026 – 1.9.14.99
+# Checkpoint 19.12.2026 – 1.9.14.100
 
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
 - Při opakování rotační šipky má přednost průběžný náhled; po uvolnění přesný úhel. [Měření](CAMERA-STRESS.md).
-- Další přesný krok plynulosti: změřit kombinaci plynulého dotykového posunu, zoomu a rotace na skutečném iPhonu nebo samostatně vykázat emulaci. Neměnit animace a vrstvu hloubky naslepo.
+- Dotykové posunutí, zoom a rotace změřeny v emulaci; dvouprstý průběžný náhled s menším přesahem. [Měření](CAMERA-STRESS.md).
+- Další přesný krok: při příležitosti ruční zkouška ve skutečném Safari na iPhonu; mezitím lze pokračovat inventářem železnice dle ROADMAP. Neměnit animace a vrstvu hloubky naslepo.
 - [Průchodní a Družstevní 2](PRUCHODNI.md): fotografie, balkony, překreslená stání, přilehlá garáž a světelná reklama.
 - [Výzdoba z večerních snímků](PROSINCOVA-SVETLA.md): AK Elektro, tři komety u Alberta, náměstí a Kavárna K+K; detail brány navazuje na sousední stavby.
 - [Hasičská zbrojnice](HASICKA.md): doložená čtvery vrata, krytý vstup, sv. Florián a stromy mimo výjezdy; současná sezónní fasádní výzdoba není doložená.

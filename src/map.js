@@ -352,7 +352,7 @@ export function createMap(raw,config,ready,fail){
    if(landing!=null){
     const [u,v]=camera(height,landing).proj(...turnTween.point)
     spec=sceneRequest({...view,u,v,q:landing,turnSerial:turnTween.serial},true,previewCost)
-   }else spec=sceneRequest(view,preview,previewCost,velocity,ahead)
+   }else spec=sceneRequest(view,preview,previewCost,velocity,ahead,shifting&&pointers.size===2)
    const equivalent=lastRequest&&['q','u','v','s','w','h','t','preview','future','clockMinute','activityMode','turnSerial'].every(k=>lastRequest[k]===spec[k])
    if(!equivalent||!S||waiting){
     lastRequest=spec;building=true

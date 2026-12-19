@@ -50,15 +50,17 @@ export function previewScene(spec,view,active){
 }
 // Keep preview frames small. Overscan covers the predicted pan without
 // allocating another full-resolution image, depth buffer and pick grid.
-export function sceneRequest(view,preview,previewCost=0,pan=[0,0],mousePan=false){
+export function sceneRequest(view,preview,previewCost=0,pan=[0,0],mousePan=false,touchRotation=false){
  const {w,h,z,ratio}=view
  const scale=preview?ratio*Math.min(.66,780/Math.max(w,h))*Math.max(.55,Math.min(1,Math.sqrt(100/Math.max(100,previewCost)))):ratio
- const xMargin=preview?1.38:1.41,yMargin=preview?1.42:1.49
+ // The next two-finger rotation cannot reuse the old bearing's outer area.
+ const compact=preview&&touchRotation
+ const xMargin=compact?1.13:preview?1.38:1.41,yMargin=compact?1.13:preview?1.42:1.49
  const width=Math.ceil(w*scale*xMargin),height=Math.ceil(h*scale*yMargin)
  const bound=(n,m)=>Math.max(-m,Math.min(m,n))
  const marginDivisor=mousePan?3:4
  return {...view,preview,width:w,height:h,zoom:z,w:width,h:height,s:z*scale,
-  u:view.u+bound(pan[0],(xMargin-1)*w/(marginDivisor*z)),v:view.v+bound(pan[1],(yMargin-1)*h/(marginDivisor*z))}
+  u:compact?view.u:view.u+bound(pan[0],(xMargin-1)*w/(marginDivisor*z)),v:compact?view.v:view.v+bound(pan[1],(yMargin-1)*h/(marginDivisor*z))}
 }
 // Estimate where a mouse drag will be when the worker finishes, not just next frame.
 export function mousePanLead(u,v,prior,now,cost){

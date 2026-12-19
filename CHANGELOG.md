@@ -1,3 +1,7 @@
+# 1.9.14.100
+
+- Při otáčení dvěma prsty se kreslí menší okolí mimo viditelný výřez. Náhled stále pokrývá celý displej, výsledný ostrý obraz i ovládání zůstávají stejné.
+
 # 1.9.14.99
 
 - Při souvislém držení šipky se vykresluje průběžný úhel místo předčasných koncových náhledů. Po uvolnění se připraví přesný výsledný záběr. Krok 5° a mobilní gesto se nemění.

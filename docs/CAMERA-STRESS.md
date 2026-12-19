@@ -52,3 +52,14 @@ Lokální desktop Chromium 1440 × 900, softwarové vykreslení, náměstí při
 Při delším držení byl na vině hlavně předstih koncových náhledů: worker je dokončil, ale mezitím šipka naplánovala jiný úhel. Jen při opakovaném držení šipky se proto zpracovává průběžný úhel. Po uvolnění zůstává předstih cíle, pokud do něj kamera ještě dobíhá. Krok 5°, střed, zoom, držení posledního úplného podkladu, přesné zakončení a vstup kolečkem/dotykem se nemění. Při střídání směru se konečný úhel podle počtu registrovaných opakování lišil, nejde o srovnání identických úhlů.
 
 V držení všechny běhy skončily na 250°; ostrost po uvolnění není rychlejší v každém běhu, hlavní zlepšení je během držení. Na fyzickém iPhonu neměřeno.
+
+## 1.9.14.100 – kombinované gesto v emulaci telefonu
+
+Lokální Chromium v režimu mobilu (390 × 844 CSS px, emulovaný DPR 3, plátno s interním poměrem 1, softwarové vykreslení). Tři čerstvé relace na verzi: nad náměstím při zoomu 10 nejprve 12 kroků posunu jedním prstem, poté 27 kroků souběžného posunu dvěma prsty, roztažení na 1,5násobek a natočení o 36°. Měřeno při denním světle a lokálních animacích dopravy, bez živých dat. Před nasazením bylo měření .99 zopakováno bez souběžného běhu testovací sady; tabulka používá tento kontrolní běh. V časech jde o první kresbu do podkladového plátna, ne fyzickou prezentaci na displeji.
+
+| Verze | Medián nejdelší prodlevy během gesta / nejhorší běh | Čas vykreslení použitého náhledu (medián běhů) | Pixely v náhledu (medián běhů) | První náhled / ostrý záběr po uvolnění (medián) | Snímky s nepokrytým okrajem |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| .99 | 190 / 234 ms | 108 ms | 222464 | 124 / 273 ms | 0 |
+| .100 | 170 / 186 ms | 73 ms | 183330 | 120 / 264 ms | 0 |
+
+Při aktivní rotaci dvěma prsty zmenšen pouze přesah průběžného náhledu (1,13× místo 1,38×/1,42×). Geometrie, škála náhledu, hloubkové řazení, hustota ostrého snímku, drag, samostatný zoom a desktop se nemění. Odpadá část mimo výřez, kterou náhled jiného úhlu nemůže znovu použít. Běhy skončily se shodným středem, zoomem 15 a zobrazeným úhlem 36°. Vizuální porovnání konečného záběru bez změn mimo přirozeně plynoucí dopravu. Nejde o měření výkonu fyzického iPhonu ani Safari.
