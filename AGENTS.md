@@ -45,7 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
-- 19.12.2026 | 1.9.14.35 | průčelí Alberta na Českobratrské, kruhové logo, schody, vyvýšený chodník a kolmá stání podle fotografií uživatele | v tomto vydání | ověření po nasazení | ruční přejímka čeká
+- 19.12.2026 | 1.9.14.35 | průčelí Alberta na Českobratrské, kruhové logo, schody, vyvýšený chodník a kolmá stání podle fotografií uživatele | 66c0917 | 357/357, build, mobilní a desktopový Chromium, HTTPS a 7 modulů Pages #509 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.34 | obnoven původní vzhled trafiky 215/9; jediným novým prvkem je dvojdílná olivová markýza podle fotek nad stánky vedle trafiky, mimo nápis a výlohu | 1c18a00 | 354/354, build, mobilní A/B a desktop, HTTPS a 4 moduly Pages #508 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.33 | průčelí trafiky 215/9 s předsazenou markýzou, průchod a parkování dle ortofota | dde2e1a | 353/353, build, 3 pohledy v Chromium, HTTPS a 4 moduly Pages #507 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.32 | zákryt betlému, rodinné dvojice, vstup a parkování u 216/7 | f3be19d | 350/350, mobilní zákryt a rodina, fasáda v Chromium, HTTPS Pages #506 ověřeny | ruční přejímka čeká
