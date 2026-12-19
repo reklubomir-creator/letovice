@@ -35,6 +35,19 @@ export const westParking=new Map([westTriangle,westShopsParking].map(o=>[o.id,o]
 export const westLampHead=([x,y],source)=>source==='decoration'&&y< -20&&x>=-180&&x<=-85
  ? (x>=-112&&x< -106?'double':'single') : null
 
+// The 201/33 street block shares a roofline with its neighbours. ČÚZK
+// shows an open yard, with only a narrow low roof along its eastern side.
+export const iceHouseId=113990252
+export const iceYardAnnexId=-20133
+export function iceHousePlan(r){
+ const rear=[-164.88,-12.89],join=[-170.65,-14.72]
+ const ring=[r[9],r[10],r[12],rear,join,r[8]]
+ const ridge=[[-167.7,-18.4,4.4],[-177.4,-21.8,4.7]]
+ const xyz=[...ring.map(p=>[...p,0]),...ridge].flatMap(p=>p.map(v=>Math.round(v*10)))
+ return {ring,roof:[xyz,[[0,1,6,7],[1,2,6],[2,3,6],[3,4,6],[4,5,7,6],[5,0,7]]],
+  annex:[rear,r[0],r[1],[-177.3,3.41],join]}
+}
+
 export const westSquareHouses=new Map([
  [113988735,{address:'158/30',front:4,side:3,sideDoors:[.81],H:8.45,levels:2,wall:'#e5d9d4',roof:'#a25c4c',scale:.78,doors:[.24,.865],style:'food'}],
  [113989470,{address:'159/32',front:1,H:6.42,levels:2,wall:'#d9c7c5',roof:'#9c604e',scale:.70,doors:[.15,.52],style:'small-market'}],
@@ -48,7 +61,7 @@ export const westSquareHouses=new Map([
  // and library profiles further east are intentionally not overridden.
  [113989593,{address:'199/37',front:0,H:6.25,levels:2,wall:'#ddd9cb',roof:'#674d45',scale:.73,doors:[.76],style:'viaduct-white'}],
  [113990114,{address:'200/35',front:4,H:6.55,levels:2,wall:'#ceb68a',roof:'#785a49',scale:.71,doors:[.68,.18],style:'viaduct-arch'}],
- [113990252,{address:'201/33',front:9,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.10,.245,.55,.85],style:'viaduct-ice'}],
+ [iceHouseId,{address:'201/33',front:0,H:7.22,levels:2,wall:'#d7b4a1',roof:'#706d60',scale:.73,doors:[.10,.245,.55,.85],style:'viaduct-ice'}],
  [113989092,{river:true,front:3,side:4,sideDoors:[.53],H:7.20,levels:2,wall:'#e9e3da',roof:'#875b4e',scale:.84,doors:[],style:'river-pub'}],
  [217203657,{address:'704/39',front:6,side:5,H:3.88,levels:1,flat:true,wall:'#b88575',roof:'#776358',doors:[.18,.80],style:'viaduct-flowers'}],
 ])

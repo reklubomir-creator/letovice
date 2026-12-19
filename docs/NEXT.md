@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.82
+# Checkpoint 19.12.2026 – 1.9.14.83
 
+- Za zmrzlinou 201/33 odstraněno chybné dvorní křídlo; zachován přední dům, nízký pás přístavku a sousedé.
 - Silniční vozidla mají výrazněji odlišené siluety, nátěr podle IDS JMK, oranžové majáky vybraných kamionů a občasné majáky IZS; nezměněné trasy. Polepy IZS odpovídají českým předlohám; viz [zdroje](IZS-VEHICLES.md).
 - [Západ za kolejemi](WEST-OF-RAIL.md): 58 ověřených barev střech, 27 stromů a Mrázkova keramička s komínem; stávající komunikace a mosty zachovány.
 - Průčelí radnice podle srpnového panoramatu: římsy, bosáž a štuk. Štít zůstává mimo osu vstupu. Asymetrie je vysvětlena také v kartě radnice.
@@ -42,7 +43,6 @@
 - Okénka: veřejně 24. 12. 2026 od 12:00 českého času; do té doby informace a funkční vstup heslem. Správa beze změny.
 - U pekárny jsou šikmá stání, před Lotexem už mapa nepředstírá podélná stání. Řetězy jen na hlavních průčelích této řady domů.
 - Sdílení: vánoční stromek jako ikona kompaktního náhledu; po Vánocích se k podobě mapy a znaku města teprve vrátit. Bez automatického přepnutí.
-- Holá adresa mapy vrací pohled na náměstí; sdílené odkazy nadále vedou na své místo.
 - Betlém: obě poloviny střechy se kreslí podle hloubky; poloha, prostorový tvar a zimní vzhled beze změny.
 - Náměstí od kebabu na východ: ověřený dům 679/8 vedle zachované pekárny. Následoval Lotex 148/6 u přechodu. Po protějším bloku 1097/3 a 1098/3a následoval zdobený dům 216/7. Navázal dům 215/9 s markýzou. [Podklady a kontrola](SQUARE-FACADES.md).
 - Další přesný krok: při dlouhém otáčení změřit zvlášť čas workeru a čekání od hotového náhledu po zobrazení; při testu podklad stál až 1,52 s. [Měření](CAMERA-STRESS.md).

@@ -1,3 +1,7 @@
+# 1.9.14.83
+
+- Otevřený dvůr u domu 201/33 za Zmrzlinou Letovice místo neexistujícího dvoupodlažního křídla. Uliční fasáda i okolní domy beze změny.
+
 # 1.9.14.82
 
 - Revize západní části města od Halasovy, Podlesí a Lesné přes U Královce a Rybníky po Českou a sever Nádražní: 58 upřesněných barev střech a 27 doložených samostatných stromů. Mrázkova keramička má čitelnější historické průčelí, samostatný cihlový komín a kartu. Půdorysy, mosty, parkování a trasy se nemění.

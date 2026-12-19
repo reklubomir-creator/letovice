@@ -101,3 +101,7 @@ Před domem živé snímky ukazují pěší pás s výsadbou, ne řadu stání. 
 
 - [Detail srpnového panoramatu](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.54704%2C16.57210&heading=2&pitch=0) a [výdejní místo železářství](https://www.pilulka.cz/letovice-masarykovo-nam): světle zelené průčelí 164/42 s devíti horními okny, širokými výlohami, středním vchodem a nízkými schodky. Vedlejší Delikas 163/40: bílé oplocení a slunečníky, nyní viditelné stolky a židle. Nábytek je stylizovaný, prostřední pěší přístup zůstává volný.
 - Podle místního upřesnění a [fotografie od řeky](https://d48-a.sdn.cz/d_48/c_img_m3_A/nPt0vAiT3tBh4bTZsBvQ5QC/a14f.jpeg) je čelo vstupu pivnice ve stavebním zalomení na konci nábřežní zdi, nikoli souběžně s řekou. Oddělené WC zůstává na dosavadním místě. Auta u okénka mají jednotnou severovýchodní orientaci bez přesměrování autobusů nebo jednosměrky.
+
+### Dvůr za Zmrzlinou Letovice (1.9.14.83)
+
+Místní oprava z 19. 12. 2026: na uživatelem označeném místě není příčné křídlo. [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.57141,49.54610,16.57256,49.54704&bboxSR=4326&imageSR=4326&size=700,880&format=jpg&f=image) ukazuje otevřenou zpevněnou plochu a úzký zastřešený pás u východní strany, modelovaný jako nízký přístavek bez domýšlených otvorů. Rozměr a výška přístavku jsou orientační. Uliční hrana, hřeben hlavního domu, výdejní okénko, vánoční výzdoba, maskot, sousední budovy, pěší přístupy a parkovací místa se nemění.

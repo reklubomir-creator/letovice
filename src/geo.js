@@ -1,6 +1,6 @@
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
 import {schoolParking} from './school-parking.js'
-import {westParking,karlovParking,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
+import {westParking,karlovParking,iceHouseId,iceYardAnnexId,iceHousePlan,pivniceId,pivnicePlan,delikasExitTurn,delikasExitJunction,delikasExitId,delikasWestAisleId,delikasWestAisle,delikasApron} from './west-square-layout.js'
 import {squareSouthBridgeWalk} from './square-bridge-layout.js'
 import {northSquareWalk,northSquareParking} from './north-square-row-layout.js'
 import {townRowWalk} from './town-row-layout.js'
@@ -309,6 +309,7 @@ export function cityData(city,sq){
  for(const lot of [...schoolParking,tyrsovaParking])zones.push({id:lot.id,k:'parking',rings:[lot.ring],b:bounds(lot.ring),reviewedBays:lot.bays})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
+  if(id===iceHouseId){const plan=iceHousePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}
   if(id===pivniceId){const plan=pivnicePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}
   if(id===stationRiversideShed){
    // The small roof is behind the railing and below street grade, not
@@ -341,6 +342,12 @@ export function cityData(city,sq){
   const b=bounds(rings[0]),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   return {id,k,l,rings,roof,b,x,y}
  })
+ const ice=city.buildings.find(([id])=>id===iceHouseId)
+ if(ice){
+  const ring=iceHousePlan(coords(ice[3][0])).annex
+  const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
+  buildings.push({id:iceYardAnnexId,k:'shed',l:1,rings:[ring],roof:[],b,x,y})
+ }
  const sharedWalk=city.lines.find(l=>l[0]===1287059506&&l[1]==='footway')
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{

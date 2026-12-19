@@ -209,3 +209,19 @@ test('Delikas has one directed exit opposite Tyršova and a continuous kerb alon
  assert.equal(delikasSeating.filter(o=>o.umbrella).length,3)
  assert.ok(!clear.inRoad(delikasPlanter)&&!blocked(delikasPlanter))
 })
+
+test('ice shop keeps its surveyed frontage and the yard loses only the false transverse wing',async()=>{
+ const {iceHouseId,iceYardAnnexId}=await import('../src/west-square-layout.js')
+ const old=data('city').buildings.find(b=>b[0]===iceHouseId)[3][0]
+ const house=m.buildings.find(b=>b.id===iceHouseId),annex=m.buildings.find(b=>b.id===iceYardAnnexId)
+ assert.deepEqual(house.rings[0].slice(0,2),[old.slice(18,20),old.slice(20,22)].map(p=>p.map(x=>x/10)))
+ assert.equal(annex.l,1)
+ assert.equal(annex.roof.length,0)
+ const open=[-182,-2]
+ assert.ok(!m.buildings.some(b=>pointIn(open,b.rings[0])))
+ assert.ok(pointIn([-172,-4],annex.rings[0]))
+ assert.ok(!pointIn([-172,-4],house.rings[0]))
+ const doorArea=[-207,-49,-152,14]
+ assert.equal(buildingEntrances([house],doorArea,.42).length,4)
+ assert.equal(buildingEntrances([annex],doorArea,.42).length,0)
+})
