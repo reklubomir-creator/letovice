@@ -12,11 +12,12 @@
 <fieldset id="fields" disabled>
 <label for="query">Vyhledat adresu</label><input id="query" type="search" placeholder="Např. Družstevní 865/8" autocomplete="off">
 <label for="address">Adresa okénka</label><select id="address" required></select>
-<label for="photos">Fotografie okénka (max. 4)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-<small>Nový výběr nahradí stávající fotografie. Snímky se zmenší a uloží bez metadat.</small>
-<div id="saved-photos"></div>
-<label for="hint">Text nápovědy</label><textarea id="hint" required maxlength="200" rows="4" placeholder="Napiš třeba krátkou hádanku."></textarea>
-<small>Na mapě se objeví pod fotkou. Zachovají se i řádky básničky.</small>
+<label for="windowPhoto">Fotografie okénka</label><input id="windowPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+<div id="windowPreview" class="photo-preview"></div>
+<label for="hintPhoto">Obrázek nápovědy</label><input id="hintPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+<small>Nahraj původní obrázek s nápovědou, nic nemusíš přepisovat. Na mapě bude pod fotkou okénka.</small>
+<div id="hintPreview" class="photo-preview"></div>
+<small>Ke zveřejnění potřebuješ oba snímky. Každý se zmenší a uloží bez metadat.</small>
 <div class="actions">
 <button type="submit" id="save">Uložit návrh</button>
 <button type="button" id="publish" disabled>Zveřejnit uložený návrh</button>

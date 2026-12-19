@@ -1,3 +1,7 @@
+# 1.9.14
+
+- Správa podle okénka č. 16: dvě samostatné fotografie, jedna okénka a druhá nápovědy. Text se nepřepisuje. Původní kalendář i import ZIPu zůstávají.
+
 # 1.9.13.2
 
 - Bílý text nápovědy na modré kartě zůstává čitelný i ve světlém režimu.

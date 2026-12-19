@@ -250,7 +250,10 @@ function bind(M){
      img.onerror=()=>{if(img.isConnected){const error=document.createElement('p');error.textContent='Snímek se nepodařilo načíst.';img.replaceWith(error)}}
      img.src=url
     }
-    if(item.urls){
+    if(item.hintUrl){
+     photoBlock('Fotografie okénka',item.urls[0],'Adventní okénko '+day)
+     photoBlock('Nápověda',item.hintUrl,'Obrázek nápovědy k okénku '+day)
+    }else if(item.urls){
      item.urls.forEach((url,i)=>photoBlock(i===0?'Fotografie okénka':'Další fotografie '+(i+1),url,'Adventní okénko '+day+', snímek '+(i+1)))
      element('h3',panel,'Nápověda','window-label')
      element('p',panel,alt,'window-hint')

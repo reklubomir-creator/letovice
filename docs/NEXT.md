@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – adventní správa 1.9.13.2
+# Checkpoint 19.12.2026 – adventní správa 1.9.14
 
-- Nová okénka: nejprve fotografie a pod ní víceřádkový text nápovědy, podle č. 16. Stávající č. 16 je beze změny.
+- Nová okénka: fotografie okénka a pod ní samostatný snímek nápovědy podle č. 16. Stávající č. 16 je beze změny.
 
 - Načítání mapy 5916d6c, Actions #464–466 úspěšné. Místní build a pět souborů Pages včetně bridge.js shodných. Ruční přejímka čeká.
 - Křetínka 1.9.12.9 (8ec4b99) zachována. 288/288, build a Actions #463 prošly. Místní Chromium – vůz u obou opěr a uprostřed ve čtyřech natočeních. Oba testy říčních mostů prošly i na 1.9.12.12. Výška odhadnuta podle břehů.

@@ -42,6 +42,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .actions button{border:1px solid var(--line);color:var(--text);background:#101c18}
 .actions #publish:not(:disabled){color:#201807;background:var(--gold)}
 .status{margin-top:.7rem;color:var(--gold)}
-#saved-photos{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
-#saved-photos img{width:5.25rem;height:4rem;object-fit:cover;border-radius:.45rem}
+.photo-preview{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.photo-preview img{width:5.25rem;height:4rem;object-fit:cover;border-radius:.45rem}
 header a{color:var(--gold)}

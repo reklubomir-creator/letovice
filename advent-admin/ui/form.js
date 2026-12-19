@@ -1,12 +1,13 @@
 const $=id=>document.getElementById(id)
-const day=$('day'),field=$('fields'),query=$('query'),addr=$('address'),input=$('photos'),status=$('status')
-let addresses=[],photos=[],revision=null,live=null,changed=false,inFlight=false,ready=false
+const day=$('day'),field=$('fields'),query=$('query'),addr=$('address'),status=$('status')
+const photoFields=[['windowPhoto','windowPreview','Náhled fotografie okénka'],['hintPhoto','hintPreview','Náhled obrázku nápovědy']]
+let addresses=[],photos={},revision=null,live=null,changed=false,inFlight=false,ready=false
 const url=()=>'/admin/entries/'+day.value
 const say=text=>{status.textContent=text}
 function controls(){
  day.disabled=inFlight||!ready
  field.disabled=inFlight||!ready
- $('publish').disabled=!revision||!photos.length||changed||inFlight||revision===live
+ $('publish').disabled=!revision||!photos.windowPhoto||!photos.hintPhoto||changed||inFlight||revision===live
  $('unpublish').disabled=!live||inFlight
 }
 async function request(path,data){
@@ -30,12 +31,16 @@ query.addEventListener('input',()=>{
  setOptions(matches)
 })
 function pictures(){
- $('saved-photos').replaceChildren(...photos.map((s,i)=>{const img=document.createElement('img');img.src='data:image/jpeg;base64,'+s;img.alt='Náhled fotografie '+(i+1);return img}))
+ for(const [key,preview,label] of photoFields){
+  const box=$(preview);box.replaceChildren();if(!photos[key])continue
+  const img=document.createElement('img');img.src='data:image/jpeg;base64,'+photos[key];img.alt=label;box.append(img)
+ }
 }
 async function loadDay(){
  const {draft,published}=await request(url())
- revision=draft?.rev??null;live=published;changed=false;photos=draft?.photos??[];input.value=''
- $('hint').value=draft?.alt??''
+ revision=draft?.rev??null;live=published;changed=false
+ photos={windowPhoto:draft?.windowPhoto??null,hintPhoto:draft?.hintPhoto??null}
+ for(const [key] of photoFields)$(key).value=''
  const selected=draft?addresses.findIndex(a=>a[0]===draft.address&&a[1]===draft.part):-1
  query.value=selected>=0?addresses[selected][0]:''
  setOptions(selected<0?[]:[selected],selected<0?'':String(selected))
@@ -83,26 +88,27 @@ async function compress(file){
 }
 for(let n=1;n<=24;n++)day.add(new Option(n+'. prosince',n))
 day.addEventListener('change',()=>run(async()=>{ready=false;controls();await loadDay();ready=true}))
-for(const el of [query,addr,$('hint')])el.addEventListener('input',()=>{changed=true;controls()})
-input.addEventListener('change',()=>run(async()=>{
- if(!input.files.length)return
- const files=Array.from(input.files)
- if(files.length>4){input.value='';throw new Error('Vyber nejvýše čtyři fotografie.')}
- const next=[]
- try{for(const file of files)next.push(await compress(file))}catch(e){input.value='';throw e}
- photos=next;changed=true;pictures();say('Fotografie jsou připravené k uložení.')
-}))
+for(const el of [query,addr])el.addEventListener('input',()=>{changed=true;controls()})
+for(const [key] of photoFields){
+ const field=$(key)
+ field.addEventListener('change',()=>run(async()=>{
+  const [file]=field.files
+  if(!file)return
+  try{photos[key]=await compress(file)}catch(e){field.value='';throw e}
+  changed=true;pictures();say('Snímek je připravený k uložení.')
+ }))
+}
 $('draft').addEventListener('submit',event=>{
  event.preventDefault()
  run(async()=>{
   const selected=addr.value!==''?addresses[Number(addr.value)]:null
   if(!selected)throw new Error('Vyber adresu ze seznamu.')
-  const result=await request(url(),{address:selected[0],part:selected[1],alt:$('hint').value,photos,rev:revision})
+  const result=await request(url(),{address:selected[0],part:selected[1],...photos,rev:revision})
   revision=result.rev;changed=false;say('Návrh uložen. Na mapě se zatím nic nezměnilo.')
  })
 })
 $('publish').addEventListener('click',()=>run(async()=>{
- if(!confirm('Zveřejnit adresu, fotografie a nápovědu tohoto okénka?'))return
+ if(!confirm('Zveřejnit adresu, fotografii okénka a obrázek nápovědy?'))return
  await request(url()+'/publish',{rev:revision});live=revision;say('Okénko zveřejněno.')
 }))
 $('unpublish').addEventListener('click',()=>run(async()=>{

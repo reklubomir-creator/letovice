@@ -54,7 +54,7 @@ function checkPhoto(s){
  return false
 }
 const draftSql='SELECT day,address,part,alt,photos,rev FROM advent_entries WHERE day=? AND published=0'
-const publicSql='SELECT day,address,part,alt,photo_count AS count,rev FROM advent_entries WHERE published=1 ORDER BY day'
+const publicSql='SELECT day,address,part,alt,photo_count AS count,rev,(json_type(photos)=\'object\') AS paired FROM advent_entries WHERE published=1 ORDER BY day'
 async function routeStorage(request,db,path,addresses){
  const get=request.method==='GET'
  if(get&&path==='/api/published'){
@@ -65,7 +65,9 @@ async function routeStorage(request,db,path,addresses){
  if(get&&photo){
   const [,day,rev,slot]=photo
   if(!validDay(Number(day)))return json({error:'Nenalezeno.'},404)
-  const entry=await db.prepare('SELECT json_extract(photos, ?) AS data FROM advent_entries WHERE day=? AND published=1 AND rev=?').bind('$['+slot+']',Number(day),rev).first()
+  const pairPath=slot==='0'?'$.window':slot==='1'?'$.hint':'$.unused'
+  const entry=await db.prepare(`SELECT json_extract(photos,CASE WHEN json_type(photos)='object' THEN ? ELSE ? END) AS data
+    FROM advent_entries WHERE day=? AND published=1 AND rev=?`).bind(pairPath,'$['+slot+']',Number(day),rev).first()
   if(!entry?.data)return json({error:'Nenalezeno.'},404)
   const raw=atob(entry.data),bytes=new Uint8Array(raw.length)
   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
@@ -78,7 +80,10 @@ async function routeStorage(request,db,path,addresses){
  if(get&&!action){
   const row=await db.prepare(draftSql).bind(day).first()
   const live=await db.prepare('SELECT rev FROM advent_entries WHERE day=? AND published=1').bind(day).first()
-  return json({draft:row?{...row,photos:JSON.parse(row.photos)}:null,published:live?.rev??null})
+  const {photos,...entry}=row??{}
+  const saved=row?JSON.parse(photos):null
+  const draft=row?{...entry,windowPhoto:Array.isArray(saved)?saved[0]??null:saved.window??null,hintPhoto:saved.hint??null}:null
+  return json({draft,published:live?.rev??null})
  }
  if(request.method!=='POST')return json({error:'Nepovolená metoda.'},405)
  const input=await readJson(request)
@@ -91,23 +96,24 @@ async function routeStorage(request,db,path,addresses){
  if(action==='publish'){
   if(!safeRevision.test(input.rev??''))throw new BadInput('Nejdřív ulož návrh.')
   const r=await db.prepare(`INSERT INTO advent_entries(day,published,address,part,alt,photos,photo_count,rev)
-    SELECT day,1,address,part,alt,photos,photo_count,rev FROM advent_entries WHERE day=? AND published=0 AND rev=? AND photo_count>0
+    SELECT day,1,address,part,alt,photos,photo_count,rev FROM advent_entries WHERE day=? AND published=0 AND rev=? AND photo_count=2 AND json_type(photos)='object'
     ON CONFLICT(day,published) DO UPDATE SET address=excluded.address,part=excluded.part,alt=excluded.alt,photos=excluded.photos,photo_count=excluded.photo_count,rev=excluded.rev`).bind(day,input.rev).run()
-  return r.meta.changes?json({ok:true}):json({error:'Návrh byl změněn nebo nemá fotografii. Načti ho znovu.'},409)
+  return r.meta.changes?json({ok:true}):json({error:'K zveřejnění ulož oba snímky. Pokud se návrh mezitím změnil, načti ho znovu.'},409)
  }
- const {address,part,photos,rev}=input
- // The existing alt field stores the public clue; retain the API and D1 schema.
- const alt=typeof input.alt==='string'?input.alt.trim():''
+ const {address,part,windowPhoto,hintPhoto,rev}=input
  if(typeof address!=='string'||typeof part!=='string'||!addresses.some(a=>a[0]===address&&a[1]===part))
   throw new BadInput('Vyber platnou adresu z katalogu Letovic.')
- if(!alt||alt.length>200)throw new BadInput('Zadej text nápovědy do 200 znaků.')
- if(!Array.isArray(photos)||photos.length>4||!photos.every(checkPhoto))throw new BadInput('Lze uložit nejvýše čtyři připravené fotografie JPG.')
+ if(![windowPhoto,hintPhoto].every(value=>value===null||checkPhoto(value)))
+  throw new BadInput('Každý snímek musí být připravená fotografie JPG. Pokud máš starý formulář, obnov stránku.')
+ const photos={window:windowPhoto,hint:hintPhoto}
+ const count=Number(windowPhoto!==null)+Number(hintPhoto!==null)
+ const alt='Adventní okénko '+day
  if(rev!==null&&(typeof rev!=='string'||!safeRevision.test(rev)))throw new BadInput('Neplatná verze návrhu.')
  const id=crypto.randomUUID()
  const r=await db.prepare(`INSERT INTO advent_entries(day,published,address,part,alt,photos,photo_count,rev)
   SELECT ?,0,?,?,?,?,?,? WHERE ? IS NULL OR EXISTS (SELECT 1 FROM advent_entries WHERE day=? AND published=0 AND rev=?)
   ON CONFLICT(day,published) DO UPDATE SET address=excluded.address,part=excluded.part,alt=excluded.alt,photos=excluded.photos,photo_count=excluded.photo_count,rev=excluded.rev
-  WHERE advent_entries.rev=?`).bind(day,address,part,alt,JSON.stringify(photos),photos.length,id,rev,day,rev,rev).run()
+  WHERE advent_entries.rev=?`).bind(day,address,part,alt,JSON.stringify(photos),count,id,rev,day,rev,rev).run()
  return r.meta.changes?json({rev:id}):json({error:'Návrh byl mezitím změněn. Načti ho znovu.'},409)
 }
 export async function storageRoute(request,db,path,addresses=[]){
