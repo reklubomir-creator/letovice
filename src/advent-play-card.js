@@ -22,6 +22,13 @@ export const cardSpots=rectangles.map(([a,b,c,d,fixed],i)=>{
 })
 const writable=cardSpots.filter(p=>!p.fixed).map(p=>p.id),editable=new Set(writable)
 export const cardNumbers=Array.from({length:23},(_,i)=>i+1)
+const firstFieldY=Math.min(...cardSpots.map(p=>p.y0)),lastFieldY=Math.max(...cardSpots.map(p=>p.y1))
+export function fitCardMap(width,height){
+ const boardWidth=Math.max(1,Math.floor(Math.min(width,(height-2)*cardWidth/(lastFieldY-firstFieldY+32))))
+ const factor=boardWidth/cardWidth
+ return {boardWidth,scrollTop:Math.max(0,Math.round((firstFieldY+lastFieldY)*.5*factor-height*.5))}
+}
+
 // Calendar 2026: Czech local midnight in December is 23:00 UTC the preceding day.
 export function cardClueSlots(data,now=Date.now(),clues=cardClues){
  const used=new Set(Object.values(cleanCard(data)))
@@ -86,7 +93,7 @@ export function mountAdventPlayCard(parent,mapURL){
  const controls=el('div',shell,'','play-card-controls')
  const zoomOut=button(controls,'−',()=>scale(-1),'btn');zoomOut.setAttribute('aria-label','Zmenšit mapu')
  const zoomIn=button(controls,'+',()=>scale(1),'btn');zoomIn.setAttribute('aria-label','Zvětšit mapu')
- const fit=button(controls,'Na šířku',()=>scale(-zoom),'btn')
+ const fit=button(controls,'Všechna',()=>setZoom(0),'btn');fit.setAttribute('aria-label','Všechna pole')
  const reset=button(controls,'Vynulovat',confirmReset,'btn play-card-reset')
  const view=el('div',shell,'','play-map-view');view.setAttribute('role','region');view.setAttribute('aria-label','Posuvná hrací mapa');view.tabIndex=0
  const board=el('div',view,'','play-map-board')
@@ -111,20 +118,44 @@ export function mountAdventPlayCard(parent,mapURL){
  const modal=el('dialog',shell,'','play-card-dialog')
  const title=el('h3',modal);title.id='play-card-dialog-title';modal.setAttribute('aria-labelledby',title.id)
  let field=null,from=null,zoom=0
- const zoomWidths=[100,155,220,290]
- function scale(delta){
-  const before=board.offsetWidth,was=zoom
-  const focusX=(view.scrollLeft+view.clientWidth/2)/before,focusY=(view.scrollTop+view.clientHeight/2)/before
-  zoom=Math.max(0,Math.min(zoomWidths.length-1,zoom+delta))
-  board.style.width=zoomWidths[zoom]+'%'
+ const zoomWidths=[0,100,155,220,290]
+ function sizeView(){
+  const top=view.getBoundingClientRect().top+parent.scrollTop
+  const bottom=Math.min(parent.getBoundingClientRect().bottom,d.documentElement.clientHeight)
+  const height=Math.max(60,Math.floor(bottom-top-12))
+  if(view.style.height!==height+'px')view.style.height=height+'px'
+ }
+ function overview(){
+  const {boardWidth,scrollTop}=fitCardMap(view.clientWidth,view.clientHeight)
+  board.style.width=boardWidth+'px'
+  view.scrollLeft=0;view.scrollTop=scrollTop
+ }
+ function scale(delta){setZoom(zoom+delta)}
+ function setZoom(level){
+  const before=board.getBoundingClientRect(),frame=view.getBoundingClientRect()
+  const focusX=(frame.left+view.clientWidth/2-before.left)/before.width
+  const focusY=(frame.top+view.clientHeight/2-before.top)/before.width
+  zoom=Math.max(0,Math.min(zoomWidths.length-1,level))
+  view.dataset.zoom=String(zoom)
   zoomOut.disabled=fit.disabled=!zoom
   zoomIn.disabled=zoom===zoomWidths.length-1
-  if(zoom!==was){
-   view.scrollLeft=zoom?focusX*board.offsetWidth-view.clientWidth/2:0
-   view.scrollTop=focusY*board.offsetWidth-view.clientHeight/2
-  }
+  if(!zoom){overview();return}
+  board.style.width=zoomWidths[zoom]+'%'
+  view.scrollLeft=board.offsetLeft+focusX*board.offsetWidth-view.clientWidth/2
+  view.scrollTop=focusY*board.offsetWidth-view.clientHeight/2
  }
- scale(0)
+ function resize(){
+  sizeView()
+  if(!zoom)overview()
+ }
+ sizeView();setZoom(0)
+ const cardResize=new ResizeObserver(resize)
+ cardResize.observe(parent);cardResize.observe(controls)
+ const unmount=new MutationObserver(()=>{
+  if(!shell.isConnected){cardResize.disconnect();unmount.disconnect()}
+ })
+ unmount.observe(parent,{childList:true})
+ img.addEventListener('load',()=>{if(!zoom)overview()},{once:true})
  const pins=new Map()
  for(const spot of cardSpots){
   if(spot.fixed)continue // 24 stays in the source image, never an editable marker.

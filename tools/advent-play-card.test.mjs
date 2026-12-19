@@ -90,3 +90,15 @@ test('the public Jiráskova correction keeps the same writable position ID and d
  assert.deepEqual(cleanCard({22:15,21:6}),{22:15,21:6})
  assert.ok(!cardSpots.some(p=>p.x0===cardMove.previous[0]&&p.y0===cardMove.previous[1]))
 })
+
+test('the first map view fits all 24 corners in short and tall viewports',async()=>{
+ const {fitCardMap}=await import('../src/advent-play-card.js')
+ for(const [w,h] of [[288,130],[360,280],[630,510],[120,400],[1300,85]]){
+  const {boardWidth,scrollTop}=fitCardMap(w,h),scale=boardWidth/cardWidth
+  assert.ok(boardWidth<=w)
+  for(const p of cardSpots){
+   assert.ok(p.y0*scale>=scrollTop)
+   assert.ok(p.y1*scale<=scrollTop+h)
+  }
+ }
+})

@@ -1,3 +1,7 @@
+# 1.9.14.73
+
+- Hrací karta se otevře v přehledu všech 24 polí bez posouvání. Přiblížení zůstává; tlačítko Všechna pole obnoví přehled.
+
 # 1.9.14.72
 
 - Označené pole hrací karty přesunuto na Jiráskovu 871/28 pro všechny návštěvníky. Ostatní pole, nápovědy a dřívější zápisy stejné.

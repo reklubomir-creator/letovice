@@ -1,6 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.72
+# Checkpoint 19.12.2026 – 1.9.14.73
 
-- Poloha jednoho nevyplněného pole na Jiráskově opravena na veřejné kartě. Identifikátor a uložený postup zachovány.
+- Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; nápovědy k zapsaným číslům se skryjí.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 
