@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {prepareCity,segmentCross} from '../src/topology.js'
-import {pointIn} from '../src/geo.js'
+import {pointIn,terrain} from '../src/geo.js'
 import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
-import {nadrazniFront as n,nadrazniLot,nadrazniSidewalk,paintNadrazniFront,noNadrazniStreetDoor} from '../src/nadrazni-front.js'
+import {nadrazniFront as n,nadrazniLot,nadrazniSidewalk,paintNadrazniFront,noNadrazniStreetDoor,nadrazniInfill,nadrazniTerrainWall,nadrazniFencePanels,visibleNadrazniFenceRuns} from '../src/nadrazni-front.js'
 
 const d=name=>JSON.parse(read('data/'+name+'.json'))
 const data=prepareCity(d('city'),d('square'))
@@ -60,4 +60,37 @@ test('no inferred door at no. 8 and exactly one fence opening, on the street sid
  assert.ok([f[2],f[3]].every(p=>dist(p,wall[0],wall[1])<.2))
  for(const v of parkedVehicles(data).filter(v=>v.lot===n.parking))
   for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(f.slice(1).every((q,i)=>dist(p,f[i],q)>.08))
+})
+
+test('Nádražní: low infill stays outside the existing buildings and carriageway',()=>{
+ assert.ok(house(n.four))
+ for(const o of nadrazniInfill){
+  const b=house(o.id)
+  assert.deepEqual(b.rings[0],o.ring)
+  assert.ok(b.roof[0].some((z,i)=>i%3===2&&z>0))
+  assert.ok(o.ring.every(p=>gap(p,line(283082965))>1.3))
+  for(const other of data.buildings.filter(other=>other.id!==b.id&&other.b[0]<b.b[2]&&other.b[2]>b.b[0]&&other.b[1]<b.b[3]&&other.b[3]>b.b[1])){
+   const r=other.rings[0]
+   assert.ok(!o.ring.some(p=>pointIn(p,r))&&!r.some(p=>pointIn(p,o.ring)))
+   for(let i=0;i<o.ring.length;i++)for(let j=0;j<r.length;j++)
+    assert.ok(!segmentCross(o.ring[i],o.ring[(i+1)%o.ring.length],r[j],r[(j+1)%r.length]))
+  }
+ }
+})
+test('Nádražní: the high parking side uses terrain-aware factory walls and segmented fence posts',()=>{
+ const bytes=k=>new Uint8Array(read('data/'+k+'.bin')).buffer
+ const h=terrain(bytes('relief'),bytes('valley')),b=house(n.eight)
+ assert.ok(h(...nadrazniLot.fence[2])-h(b.x,b.y)>3)
+ assert.ok(nadrazniTerrainWall(n.eight)&&nadrazniTerrainWall(n.back))
+ const panels=nadrazniFencePanels()
+ assert.deepEqual(panels[0][0],nadrazniLot.fence[0])
+ assert.deepEqual(panels.at(-1)[1],nadrazniLot.fence.at(-1))
+ assert.ok(panels.every(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1])<=1.85+1e-8))
+})
+test('Nádražní: fence does not draw over an intervening building face',()=>{
+ const a={s:4,w:100,h:50,depthY:()=>10,point:(u,v,z)=>[u,v-z],zbuf:{levels:new Float32Array(5000).fill(-Infinity)}}
+ for(let x=45;x<55;x++)a.zbuf.levels[20*100+x]=12
+ const r=visibleNadrazniFenceRuns(a,[10,20.5],0,[90,20.5],0)
+ assert.equal(r.length,2)
+ assert.ok(r[0][1][0]<46&&r[1][0][0]>=55)
 })

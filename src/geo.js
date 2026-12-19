@@ -1,4 +1,4 @@
-import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset} from './nadrazni-front.js'
+import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset,nadrazniInfill,nadrazniInfillRoof} from './nadrazni-front.js'
 import {viaductYardSurfaces} from './viaduct-block.js'
 import {tyrsovaParking,tyrsovaWalks} from './tyrsova-centre.js'
 import {schoolParking} from './school-parking.js'
@@ -361,6 +361,10 @@ export function cityData(city,sq){
    return {...b,id,x,y,b:bb,rings:[ring],roof:[],streetFace}
   })
  })
+ for(const {id,ring,ridge} of nadrazniInfill){
+  const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
+  buildings.push({id,k:'shed',l:1,rings:[ring],roof:nadrazniInfillRoof(ring,ridge),b,x,y})
+ }
  const ice=city.buildings.find(([id])=>id===iceHouseId)
  if(ice){
   const ring=iceHousePlan(coords(ice[3][0])).annex

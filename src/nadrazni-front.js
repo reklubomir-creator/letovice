@@ -1,9 +1,23 @@
 import {mix} from './palette.js'
 export const nadrazniFront={
- six:113988580,low: -170416,eight:113989544,back: -170417,parking: -20408,walk: -170418
+ four:113990290,six:113988580,low: -170416,eight:113989544,back: -170417,parking: -20408,walk: -170418
 }
 export const noNadrazniStreetDoor=id=>id===nadrazniFront.eight||id===nadrazniFront.back
+// The photographed low ancillary buildings are not additional address points.
+export const nadrazniInfill=[
+ {id:-170431,ring:[[-184.74,-135.52],[-175.05,-133.83],[-176.25,-126.66],[-186.20,-128.25]],wall:'#c0a475',tiles:'#93604c',height:2.9,ridge:.9},
+ {id:-170432,ring:[[-189.51,-113.38],[-183.02,-111.95],[-183.78,-107.82],[-190.34,-109.04]],wall:'#ddd0a3',tiles:'#aa6852',height:2.7,ridge:.48}
+]
+export function nadrazniInfillRoof(r,rise){
+ const midpoint=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]
+ const left=midpoint(r[0],r[3],.5),right=midpoint(r[1],r[2],.5)
+ const ridge=[midpoint(left,right,.18),midpoint(right,left,.18)]
+ const points=[...r.map(p=>[...p,0]),...ridge.map(p=>[...p,rise])].flatMap(p=>p.map(v=>Math.round(v*10)))
+ return [points,[[0,1,5,4],[1,2,5],[2,3,4,5],[3,0,4]]]
+}
 export const nadrazniStyles=[
+ ...nadrazniInfill.map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'nadrazni-annex']]),
+ [nadrazniFront.four,['#c6a14e','#755646',2,5.75,'nadrazni-four']],
  [nadrazniFront.low,['#df8d73','#57534d',1,3.54,'nadrazni-six']],
  [nadrazniFront.eight,['#e7d4a9','#555657',3,10.05,'nadrazni-eight']],
  [nadrazniFront.back,['#c7c1ad','#9a9b97',1,5.25,'industrial']]
@@ -34,23 +48,56 @@ export const nadrazniLot={
  fence:[[-164.6,-230.3],[-163.9,-235.1],[-151.81,-233.5],[-156.58,-217.55],[-166.6,-220.25],[-165.5,-225.8]]
 }
 export const nadrazniSidewalk={id:nadrazniFront.walk,w:1.55,pts:[[-162.90,-236],[-168.15,-213.2],[-174.25,-185]]}
+// Subdivide by posts and project every foot on the same local terrain as the lot.
+export function nadrazniFencePanels(){
+ const f=nadrazniLot.fence
+ return f.slice(1).flatMap((q,i)=>{
+  const p=f[i],n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/1.85)
+  const at=t=>p.map((x,j)=>x+(q[j]-x)*t)
+  return Array.from({length:n},(_,j)=>[at(j/n),at((j+1)/n),i===f.length-2&&j===n-1])
+ })
+}
+// Match the same depth convention as building faces. A span behind a wall
+// must not overprint it even if the average depth of the long wall is smaller.
+export function visibleNadrazniFenceRuns(a,p,z,q,Z){
+ const A=a.point(...p,z),B=a.point(...q,Z),d=a.depthY(...p),e=a.depthY(...q)
+ if(!a.zbuf)return [[A,B]]
+ const n=Math.max(1,Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])*1.5))
+ const lerp=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]
+ const runs=[]
+ let start=-1
+ for(let j=0;j<=n;j++){
+  const t=j/n,[u,v]=lerp(t),x=Math.floor(u),y=Math.floor(v)
+  const seen=x>=0&&y>=0&&x<a.w&&y<a.h&&d+(e-d)*t+.12*a.s>=a.zbuf.levels[y*a.w+x]+y+.5
+  if(seen&&start<0)start=t
+  if((!seen||j===n)&&start>=0){
+   const end=seen?t:Math.max(start,t-.5/n)
+   if(end>start)runs.push([lerp(start),lerp(end)])
+   start=-1
+  }
+ }
+ return runs
+}
 export function paintNadrazniFence(a){
  const {s,point,line,visible,add,t}=a,n=nadrazniLot.fence
- if(s<.95||!visible(...point(...n[1]),s*20))return
- const col=t>.55?'#606b74':'#738a88',mesh=t>.55?'#515f6a':'#a0adb0'
- for(let i=1;i<n.length;i++){
-  const p=n[i-1],q=n[i],len=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.ceil(len/2.1)
-  const at=(d,h)=>point(p[0]+(q[0]-p[0])*d,p[1]+(q[1]-p[1])*d,h)
-  add((at(0,0)[1]+at(1,0)[1])/2,()=>{
-   for(const h of [.16,.64,1.14])line([at(0,h),at(1,h)],h===.64?mesh:col,.055*s)
-   for(let j=0;j<=k;j++)line([at(j/k,0),at(j/k,1.18)],col,.085*s)
+ if(s<.95||!n.some(p=>visible(...point(...p),5*s)))return
+ const col=t>.55?'#455b62':'#4d6b66',wire=t>.55?'#6f858b':'#849994'
+ const stroke=(p,z,q,Z,c,w)=>{
+  for(const run of visibleNadrazniFenceRuns(a,p,z,q,Z))line(run,c,w*s)
+ }
+ for(const [p,q,last] of nadrazniFencePanels()){
+  add((a.depthY(...p)+a.depthY(...q))/2,()=>{
+   for(const h of [.20,.60,1.05])stroke(p,h,q,h,h===.60?wire:col,.052)
+   stroke(p,0,p,1.12,col,.092)
+   if(last)stroke(q,0,q,1.12,col,.092)
   })
  }
 }
+export const nadrazniTerrainWall=id=>id===nadrazniFront.four||id===nadrazniFront.eight||id===nadrazniFront.back||nadrazniInfill.some(p=>p.id===id)
 export function paintNadrazniFront(a,b,f,{L,h,shade}){
- const six=b.id===nadrazniFront.low
- if(!six&&b.id!==nadrazniFront.eight)return false
- if(f.j!==b.streetFace)return false
+ const six=b.id===nadrazniFront.low,four=b.id===nadrazniFront.four
+ if(!six&&!four&&b.id!==nadrazniFront.eight)return false
+ if(four?![3,4,0].includes(f.j):f.j!==b.streetFace)return false
  const {s,box,line,P}=a,Y=z=>-z*h/b.H,C=c=>mix(c,P.shadow,shade)
  const window=(relative,z,W,H)=>{
   const x=relative*L-W*.5*s,w=W*s,y=Y(z+H),y2=Y(z)
@@ -59,7 +106,22 @@ export function paintNadrazniFront(a,b,f,{L,h,shade}){
   box(x+w*.48,y,.075*s,y2-y,C('#e3dfd1'))
   line([[x-.11*s,y2],[x+w+.11*s,y2]],C('#a29d8f'),.075*s)
  }
- if(six){
+ if(four){
+  box(0,Y(b.H),L,h,C('#c7a255'))
+  box(0,0,L,.54*s,C('#a89b8b'))
+  box(0,Y(b.H),L,.30*s,C('#694c3b'))
+  const trimmed=(x,z)=>{
+   box(x*L-.53*s,Y(z+1.23),1.06*s,1.34*s,C('#b26956'))
+   window(x,z,.77,1.08)
+  }
+  if(f.j===3){for(const x of [.30,.70])for(const z of [1.32,3.98])trimmed(x,z)}
+  if(f.j===0||f.j===4){
+   if(f.j===0){
+    box(L*.26,Y(2.42),.94*s,2.24*s,C('#664c3d'))
+    box(L*.20,Y(2.86),1.52*s,.11*s,C('#7b6c60'))
+   }else{trimmed(.44,3.98)}
+  }
+ }else if(six){
   box(0,Y(b.H),L,h,C('#e89a81'))
   box(0,Y(1.02),L,-Y(1.02),C('#ac5b48'))
   for(const z of [.21,.42,.63,.84])line([[0,Y(z)],[L,Y(z)]],C('#d4927c'),.045*s)

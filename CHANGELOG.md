@@ -1,3 +1,7 @@
+# 1.9.14.105
+
+- U Nádražní 8 kopírují patky plotu a paty stěn terén, zadní díl se schová za budovou. Mezi Karlovem a č. 6 doplněna dvě nízká křídla a okrové průčelí domu č. 4.
+
 # 1.9.14.104
 
 - U Karlov Gymu je plná šířka Nádražní a ustoupený zadní roh i střecha. U č. 8 zmizel domyšlený vstup a plot uzavírá štěrkové parkoviště kromě otevřeného vjezdu.

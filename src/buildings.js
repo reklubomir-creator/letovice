@@ -1,4 +1,4 @@
-import {nadrazniFront,nadrazniStyles,paintNadrazniFront,noNadrazniStreetDoor} from './nadrazni-front.js'
+import {nadrazniFront,nadrazniStyles,paintNadrazniFront,noNadrazniStreetDoor,nadrazniTerrainWall} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniFront,pruchodniParts,paintPruchodniSolar} from './pruchodni-front.js'
 import {elektroStyles,paintElektro,paintElektroBox} from './photo-holiday-lights.js'
 import {drawFlorian} from './fire-station.js'
@@ -326,7 +326,14 @@ function facade(a,b,f){
  if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar'].includes(kind)){c.restore();return}
  if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
- if((kind==='nadrazni-six'||kind==='nadrazni-eight')&&paintNadrazniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(kind==='nadrazni-annex'){
+  if(b.id===-170432&&f.j===3){
+   box(L*.37,-h*.68,L*.22,h*.43,mix('#7e7259',P.shadow,.26))
+   box(L*.41,-h*.65,L*.14,h*.35,mix('#626f78',P.shadow,.25))
+  }
+  c.restore();return
+ }
+ if((kind==='nadrazni-six'||kind==='nadrazni-eight'||kind==='nadrazni-four')&&paintNadrazniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='elektro'){paintElektro(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)});c.restore();return}
  if(kind==='valea'){paintValeaWall(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65));c.restore();return}
  if(kind==='mrazek-works'&&paintMrazekFront(a,f,L,h,clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65))){c.restore();return}
@@ -1456,7 +1463,7 @@ export function buildings(a,city){
   const depth=ground.map(p=>p[1]),front=Math.max(...depth),back=Math.min(...depth)
   const sort=kind==='church'?front:kind==='castle'?front-1.6*s:kind==='town'?front-1.6*s:front*.6+back*.4
   if(s<.53&&size*s<3)continue
-  const sloped=!spec&&id!==55935891&&s>.52
+  const sloped=(!spec&&id!==55935891||nadrazniTerrainWall(id))&&s>.52
   if(s>.52){
    const contact=sloped?terrainRing(rings[0]).map(([u,v])=>point(u,v)):ground
    poly(contact.map(([u,v])=>[u+s*H*.46,v+s*H*.25]),P.shadow+'4a',P.shadow+'16',s*.7)

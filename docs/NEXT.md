@@ -1,5 +1,6 @@
-# Checkpoint 19.12.2026 – 1.9.14.104
+# Checkpoint 19.12.2026 – 1.9.14.105
 
+- Oprava plotu, dům č. 4 a dvě nízká křídla mezi Karlovem a č. 6; [podklady](NADRAZNI.md).
 - Karlov Gym nezasahuje do Nádražní. U č. 8 má parkoviště obvodový plot a otevřený vjezd, přední vstup odstraněn. [Podklady](NADRAZNI.md).
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Navázat na střední úsek až k předprostoru železniční stanice, před úpravou ověřit vchody, chodníky a režim stání.
 - Železniční most u Stvolové: ověřen betonový otvor a světlé zábradlí, bez doložené cesty či vodoteče pod ním. [Inventář](RAIL-INVENTORY.md).
