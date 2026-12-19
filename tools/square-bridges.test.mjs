@@ -30,7 +30,7 @@ test('road span and southern footbridge stay on their original OSM axes; the add
 })
 test('engineering distinction: wide road bridge with pale posts, narrow footbridge with open rails',()=>{
  const cam=camera(()=>329,.33)
- const a={s:4,cam,point:(x,y,z=0)=>cam.proj(x,y,z),visible:()=>true,P:{shade:'#7b8795',snow:'#eef6ff',shadow:'#40556a'},hits:[],poly(){},line(){}}
+ const a={s:4,cam,point:(x,y,z=0)=>cam.proj(x,y,z),visible:()=>true,P:{pave:'#d9d4c8',shade:'#7b8795',snow:'#eef6ff',shadow:'#40556a'},hits:[],poly(){},line(){}}
  drawSquareBridges(a,m.lines,false)
  drawSquareBridges(a,m.lines,true)
  assert.ok(a.staticDepthFaces.length>=12&&a.staticDepthFaces.length<35)
@@ -61,4 +61,34 @@ test('the west bank guard follows the shore but leaves both bridge approaches op
  }
  assert.ok(first[1]>squareBridgePoint(squareRoadBridge,0,6.25)[1])
  assert.ok(last[1]<squareBridgePoint(squareFootBridge,0,-1.37)[1])
+})
+
+
+test('road bridge lights are lifted above plaza paint and icicles are fastened along both sides',async()=>{
+ const {squareBridgeCurtain,squareRoadBridgeLamps}=await import('../src/square-bridge-layout.js')
+ const {drawSquareBridgeLights}=await import('../src/square-bridges.js')
+ assert.match(read('src/render.js','utf8'),/ground\(a,data,ctx.trees\);drawSquareBridgeLights\(a,data.lines\);buildings/)
+ let strokes=0,bulbs=0
+ const a={s:4,t:.9,visible:()=>true,P:{shadow:'#283237'},cam:{height:()=>329},point:(x,y,h)=>[x,y-h],line:()=>strokes++,ellipse:()=>bulbs++,glow(){}}
+ drawSquareBridgeLights(a,[{id:squareRoadBridge.id}])
+ assert.equal(strokes,4*3+2*(1+33))
+ assert.ok(bulbs>120)
+ for(const side of [-1,1]){
+  const points=squareBridgeCurtain(side),poles=squareRoadBridgeLamps.filter(l=>l.side===side)
+  assert.deepEqual([points[0].u,points.at(-1).u],poles.map(p=>p.u))
+  assert.ok(points.every(p=>p.v===side*6.16&&Math.abs(p.v)>squareRoadBridge.road&&p.h-p.drop>3.5))
+ }
+})
+
+test('continuous walking surfaces share exact deck edges at all six joints',async()=>{
+ const {squareApproaches,bridgeWalkSeam,squareUnifiedWalkSurfaces}=await import('../src/square-bridge-layout.js')
+ assert.equal(squareApproaches.length,6)
+ for(const {bridge,side,end,line} of squareApproaches){
+  const g=bridge===squareRoadBridge.id?squareRoadBridge:squareFootBridge
+  const w=m.lines.find(l=>l.id===line)
+  assert.ok(w&&squareUnifiedWalkSurfaces.has(line))
+  const seam=bridgeWalkSeam(g,side,end)
+  const target=side===0?[-g.half,g.half]:side>0?[g.road,g.half]:[-g.half,-g.road]
+  for(const [i,p] of seam.entries())assert.ok(Math.hypot(...p.map((x,j)=>x-squareBridgePoint(g,end,target[i])[j]))<1e-8)
+ }
 })

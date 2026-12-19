@@ -12,6 +12,25 @@ export const squareSouthBridgeWalk={id:-69728057,w:1.75,pts:[
  squareBridgePoint(squareRoadBridge,1,5.1),[-58.35,-20.71]
 ]}
 
+// Only the visual surfaces change. The walk network retains its original
+// OSM nodes; open ends are squared and tapered flush to the bank pavement.
+export const squareApproaches=[
+ {bridge:squareRoadBridge.id,side:-1,end:0,line:1561877781},
+ {bridge:squareRoadBridge.id,side:-1,end:1,line:719252744},
+ {bridge:squareRoadBridge.id,side:1,end:0,line:squareSouthBridgeWalk.id},
+ {bridge:squareRoadBridge.id,side:1,end:1,line:squareSouthBridgeWalk.id},
+ {bridge:squareFootBridge.id,side:0,end:0,line:784325668},
+ {bridge:squareFootBridge.id,side:0,end:1,line:708040691},
+]
+export const squareUnifiedWalkSurfaces=new Set([
+ squareRoadBridge.northWalk,squareFootBridge.id,...squareApproaches.map(f=>f.line)
+])
+export function bridgeWalkSeam(g,side,end){
+ const v=side?(g.road+g.half)/2*side:0
+ const w=side?(g.half-g.road)/2:g.half
+ return [-1,1].map(s=>squareBridgePoint(g,end,v+s*w))
+}
+
 // Light mesh guard on the west bank between the spans. Open the two
 // returns into the pedestrian approaches; never cross the entries.
 export const squareWestBankRail=[[-78.30,-21.38],[-79.29,-12.1],[-80.25,-3.18],[-80.70,.86]]
@@ -25,3 +44,14 @@ export function squareBankRailFootprint(){
 // July 2026 panorama: paired flat-head fixtures by both end blocks.
 // At the outer edge, beyond the modelled pedestrian clear width.
 export const squareRoadBridgeLamps=[.032,.968].flatMap(u=>[-1,1].map(side=>({u,side,v:side*6.16})))
+
+// Two draped strings of short icicles, one parallel to each pavement.
+export function squareBridgeCurtain(side){
+ const lamps=squareRoadBridgeLamps.filter(l=>l.side===side)
+ const [start,end]=lamps,n=34
+ return Array.from({length:n+1},(_,i)=>{
+  const t=i/n
+  return {u:start.u+(end.u-start.u)*t,v:start.v,h:4.88-2.44*t*(1-t),
+   drop:i>0&&i<n?[.25,.48,.34,.68,.44,.30,.55][i%7]:0}
+ })
+}

@@ -1,3 +1,8 @@
+# 1.9.14.49
+
+- U domů 199/37–201/33 směrem k viaduktu doplněna průčelí podle panoramatu; u ZUŠ jsou šikmá stání a nízké zimní nádoby. Vzhled ZUŠ, knihovny a pošty zůstává.
+- Lampy silničního mostu už nemůže překreslit dlažba. Dva podélné světelné závěsy s rampouchy, hladké napojení mostních chodníků a lávky bez kulatých výběžků.
+
 # 1.9.14.48
 
 - Na západním břehu má osm domů od č. 158/30 do 165/44 vlastní průčelí. Trojúhelníkové parkoviště má dvě kolmé řady s průjezdem uprostřed, u severních domů zůstává jedna řada. Doplněné jsou západní ploché lampy, svítidlo u ELP a čtyři lampy na silničním mostě.

@@ -1,6 +1,6 @@
 import {mix} from './palette.js'
 import {RELIEF,UP} from './geo.js'
-import {squareBridges,squareBridgePoint,squareWestBankRail,squareRoadBridgeLamps} from './square-bridge-layout.js'
+import {squareBridges,squareBridgePoint,squareWestBankRail,squareRoadBridge,squareRoadBridgeLamps,squareBridgeCurtain,squareApproaches,bridgeWalkSeam} from './square-bridge-layout.js'
 
 // Both spans keep their surveyed-map route axes. New faces add visible
 // deck thickness, abutments and the individually documented guardrails.
@@ -29,6 +29,25 @@ export function drawSquareBridges(a,lines,rails){
    }
    noteBridgeDepth(surface(0,1,-w,w,.02))
    for(const [lo,hi] of (road?[[-w,-g.road],[g.road,w]]:[[-w,w]]))poly(surface(0,1,lo,hi,-.018),top)
+   for(const {side,end,line:id} of squareApproaches.filter(f=>f.bridge===g.id)){
+    const link=lines.find(l=>l.id===id)
+    if(!link)continue
+    const seam=bridgeWalkSeam(g,side,end)
+    const [u,v]=seam,mid=[(u[0]+v[0])/2,(u[1]+v[1])/2]
+    const len=Math.hypot(v[0]-u[0],v[1]-u[1]),nx=(v[0]-u[0])/len,ny=(v[1]-u[1])/len
+    const [,...rest]=link.pts.slice().sort((a,b)=>Math.hypot(a[0]-mid[0],a[1]-mid[1])-Math.hypot(b[0]-mid[0],b[1]-mid[1]))
+    const pts=id===-69728057?[link.pts[end?link.pts.length-1:0]]:rest
+    if(!pts.length)continue
+    const base=end?h1:h0
+    const halves=seam.map(q=>[point(...q,-.018,base)])
+    for(const [x,y] of pts)for(const [i,sign] of [-1,1].entries()){
+     halves[i].push(point(x+sign*nx*link.w/2,y+sign*ny*link.w/2))
+    }
+    const bank=mix(P.pave,P.snow,.66)
+    poly([...halves[0],...halves[1].slice().reverse()],bank)
+    // Keep no dark stroke on the cross-section where paving meets the deck.
+   }
+
    if(s>=1.15&&typeof Path2D==='function'){
     ;(a.surfacePicks??=[]).push({id:g.id,faces:[surface(0,1,-w,w,.02),...sides.map(v=>face(0,1,v,road?-.70:-.33,-.03))]})
    }else if(s>=.62){
@@ -64,15 +83,41 @@ export function drawSquareBridges(a,lines,rails){
     if(s>=1.15)(a.staticDepthFaces??=[]).push(front)
    }
   }
-  if(road)for(const {u,v,side} of squareRoadBridgeLamps){
-   const H=5.28,head=v-side*.80
-   const color=mix('#46545c',P.shadow,.16+.15*a.t),blade=mix('#252f36',P.shadow,.18)
-   line([p(u,v,0),p(u,v,H-.22)],color,.114*s)
-   line([p(u,v,H-.22),p(u,v-side*.28,H+.04),p(u,head,H+.12)],color,.096*s)
-   line([p(u,head+side*.11,H+.12),p(u,head-side*.25,H+.08)],blade,.134*s)
-   if(a.t>.18){
-    const [X,Y]=p(u,head-side*.09,H+.04)
-    a.glow(X,Y,1.3*s,'#f1e7c9',.18*a.t)
+ }
+}
+
+// High objects: paint after the plaza and terrace surfaces, or a head
+// projected into those polygons is overpainted from some bearings.
+export function drawSquareBridgeLights(a,lines){
+ const {s,P,cam,point,line,visible,ellipse,glow}=a,g=squareRoadBridge
+ if(s<.75||!lines.some(l=>l.id===g.id))return
+ const h0=cam.height(...g.p),h1=cam.height(...g.q)
+ const p=(u,v,h=0)=>point(...squareBridgePoint(g,u,v),h,h0+(h1-h0)*u)
+ for(const {u,v,side} of squareRoadBridgeLamps){
+  const H=5.28,head=v-side*.80
+  if(!visible(...p(u,v,H*.5),H*s))continue
+  const color=mix('#46545c',P.shadow,.16+.15*a.t),blade=mix('#252f36',P.shadow,.18)
+  line([p(u,v,0),p(u,v,H-.22)],color,.114*s)
+  line([p(u,v,H-.22),p(u,v-side*.28,H+.04),p(u,head,H+.12)],color,.096*s)
+  line([p(u,head+side*.11,H+.12),p(u,head-side*.25,H+.08)],blade,.134*s)
+  if(a.t>.18){
+   const [X,Y]=p(u,head-side*.09,H+.04)
+   glow(X,Y,1.3*s,'#f1e7c9',.18*a.t)
+  }
+ }
+ if(s<1.10)return
+ for(const side of [-1,1]){
+  const span=squareBridgeCurtain(side)
+  if(!visible(...p(.5,side*6.16,4.35),12*s))continue
+  const wire=mix('#495454',P.shadow,.33+.17*a.t),warm=a.t>.18?'#fff1c8':'#e5e2cf'
+  line(span.map(({u,v,h})=>p(u,v,h)),wire,.060*s)
+  for(const [i,{u,v,h,drop}] of span.entries()){
+   if(!drop)continue
+   line([p(u,v,h),p(u,v,h-drop)],wire,.035*s)
+   for(let z=.10;z<drop+.03;z+=.18){
+    const [x,y]=p(u,v,h-z)
+    ellipse(x,y,Math.max(.45,.082*s),Math.max(.40,.073*s),warm)
+    if(a.t>.18&&(i+Math.round(z*10))%4===0)glow(x,y,.44*s,'#ffdea4',.16*a.t)
    }
   }
  }

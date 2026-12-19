@@ -1,5 +1,6 @@
 import {westLampHead} from './west-square-layout.js'
 import {westSquareLamp,paintWestBayMarkings,westDelikasTerrace} from './west-square-furniture.js'
+import {squareUnifiedWalkSurfaces} from './square-bridge-layout.js'
 import {drawSquareBridges,drawSquareBankRail} from './square-bridges.js'
 import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquareBin,paintSquarePlanters,squareSlatBench,squarePavingBands,paintSquareDryJets} from './square-renewal.js'
 import {square679} from './square-679.js'
@@ -16,7 +17,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingStep,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
+import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -377,7 +378,7 @@ export function ground(a,data,trees){
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
   const stroke=rail||k==='platform'?line:streetLine
-  if(spans.includes(l.id))return
+  if(spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
@@ -454,7 +455,7 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds))
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id))
  const roadColor=l=>foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
@@ -489,11 +490,18 @@ export function ground(a,data,trees){
     const p=(u,v)=>proj([A[0]+u*co-v*si,A[1]+u*si+v*co])
     const length=Math.hypot(B[0]-A[0],B[1]-A[1]),paint=mix(P.snow,'#ffffff',.4)
     const half=squareParkingStep/2,count=Math.floor(length/squareParkingStep)+1
-    line([p(-half,-2.55),p((count-.5)*squareParkingStep,-2.55)],paint,Math.max(.5,.10*s))
-    for(let i=0;i<=count;i++){const d=(i-.5)*squareParkingStep;line([p(d,-2.55),p(d,2.55)],paint,Math.max(.5,.10*s))}
+    const lean=2.44*Math.tan(squareBaySkew),width=Math.max(.5,.10*s)
+    line([p(-half+lean,-2.44),p((count-.5)*squareParkingStep+lean,-2.44)],paint,width)
+    for(let i=0;i<=squareParkingBays.length;i++){
+     const d=(i-.5)*squareParkingStep
+     line([p(d+lean,-2.44),p(d-lean,2.44)],paint,width)
+    }
    for(let i=0;i<8;i++){
     const [x,y]=point(-153+i*2.85,-36.25+i*.49)
-    ellipse(x,y,.76*s,.49*s,'#685645');ellipse(x,y-.22*s,.64*s,.41*s,P.spruce)
+    ellipse(x,y,.85*s,.53*s,mix('#bdb9ac',P.snow,.5))
+    ellipse(x,y-.28*s,.87*s,.44*s,mix('#c8c2b5',P.snow,.63))
+    ellipse(x,y-.42*s,.77*s,.38*s,mix(P.spruce,P.snow,.17))
+    ellipse(x-.23*s,y-.57*s,.36*s,.15*s,mix(P.spruce,P.snow,.47))
    }
   }
  }

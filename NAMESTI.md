@@ -38,3 +38,7 @@ Projekt [Dotknout se vody](https://janakastankova.cz/) (2011), [referenční fot
 - [Jižní lávka na snímku od lékárny](https://d48-a.sdn.cz/d_48/c_img_qA_A/nCTUX1iX5DwDWzBUzNGalRz3/1936.jpeg) má plochou úzkou mostovku, průhledné zábradlí s hustými svislými příčkami a přímé napojení na chodník. Hlavní silniční i pěší/cyklistická osa a šířka jízdního pruhu zůstávají. Železniční mosty touto úpravou nejsou dotčené.
 
 - Světlé síťové zábradlí na západním břehu je zakreslené mezi mosty podle snímku od lékárny a hrany z ortofota; nevede přes vstup na lávku ani přes chodník. Na východě zůstává otevřený vstup mezi jemnými schody a horním zábradlím terasy.
+
+## Světelný závěs a mostní chodníky
+
+[Noční fotografie Blanenského deníku](https://g.denik.cz/67/f0/letovice_nabrezi_svitava_schody__2_.jpg) dokládá oba zavěšené prameny s rampouchy rovnoběžně se silnicí. Jde o starší snímek: tvar výzdoby je podle něj, nová jednoramenná svítidla podle panoramatu z roku 2026. Chodníky silničního mostu a oba nájezdy na lávku mají společnou hranu mezi mostovkou a navazující dlažbou; pěší síť beze změny.

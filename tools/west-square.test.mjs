@@ -10,11 +10,11 @@ import {parkedVehicles,parkingFootprint} from '../src/vehicle-life.js'
 import {buildingEntrances} from '../src/pedestrian-entrances.js'
 import {pedestrianClearance} from '../src/pedestrian-space.js'
 import {squareFrontSegments} from '../src/square-front-garland.js'
-import {pointIn,intersects,along} from '../src/geo.js'
+import {pointIn,intersects,along,squareParkingId,squareParkingRing} from '../src/geo.js'
 
 const data=n=>JSON.parse(r('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square'))
 m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
-const area=[-207,-115,-75,-34],row=m.buildings.filter(b=>westSquareHouses.has(b.id))
+const area=[-207,-115,-75,-34],row=m.buildings.filter(b=>westSquareHouses.has(b.id)&&Number(westSquareHouses.get(b.id).address.split('/')[0])<170)
 const clear=pedestrianClearance(m),blocked=p=>row.some(b=>pointIn(p,b.rings[0]))
 
 test('the eight western houses match RÚIAN without replacing the approved pharmacy, post office and ZUŠ',()=>{
@@ -65,4 +65,22 @@ test('west-bank road poles remain separate from ring lamps; four bridge LED head
   assert.ok(u<.06||u>.94)
   assert.ok(!clear.inRoad(squareBridgePoint(squareRoadBridge,u,v)))
  }
+})
+
+test('south row keeps ZUŠ unchanged, frees doorways and separates diagonal parking from traffic',()=>{
+ const ids=[113989593,113990114,113990252],houses=ids.map(id=>m.buildings.find(b=>b.id===id))
+ const addresses=data('search').addresses
+ for(const b of houses){
+  const cfg=westSquareHouses.get(b.id),r=b.rings[0]
+  const addr=addresses.find(a=>a[0]==='Masarykovo náměstí'&&a[1]===cfg.address)
+  assert.ok(pointIn(addr.slice(3).map(n=>n/10),r))
+  assert.ok((r[cfg.front][1]+r[cfg.front+1][1])/2<addr[4]/10)
+  for(let j=0;j<r.length;j++)assert.equal(!!squareFrontSegments(b.id,j,50,24,4).length,j===cfg.front)
+ }
+ const entries=buildingEntrances(houses,[-217,-55,-154,12],.42)
+ for(const b of houses)assert.ok(entries.some(({id})=>id.startsWith('door:'+b.id+':')),b.id)
+ for(const {p} of entries)assert.ok(clear.safe(p,.42)&&!clear.inRoad(p))
+ for(const v of parkedVehicles(m).filter(v=>v.lot===squareParkingId))
+  for(const p of parkingFootprint(v.x,v.y,v.angle))assert.ok(!clear.inRoad(p)&&pointIn(p,squareParkingRing)&&!houses.some(b=>pointIn(p,b.rings[0])))
+ assert.ok(!westSquareHouses.has(113988539))
 })

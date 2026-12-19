@@ -138,12 +138,21 @@ export function zusStandPosition(n,x,y){
 }
 export const squareParkingStep=2.85
 export const squareParkingAngle=Math.atan2(squareParkingRow[1][1]-squareParkingRow[0][1],squareParkingRow[1][0]-squareParkingRow[0][0])
+// Stall axes lean towards the main road, as in the orthophoto. Keep the
+// existing island and space for the one-way bus access south of the row.
+export const squareBaySkew=.42
+export const squareParkingBays=Array.from({length:6},(_,i)=>[
+ squareParkingRow[0][0]+i*squareParkingStep*Math.cos(squareParkingAngle),
+ squareParkingRow[0][1]+i*squareParkingStep*Math.sin(squareParkingAngle),
+ squareParkingAngle-Math.PI/2+squareBaySkew,
+])
 export const squareParkingRing=(()=>{
  const [a,b]=squareParkingRow,c=Math.cos(squareParkingAngle),s=Math.sin(squareParkingAngle)
  const p=(q,u,v)=>[q[0]+u*c-v*s,q[1]+u*s+v*c]
  const count=Math.floor(Math.hypot(b[0]-a[0],b[1]-a[1])/squareParkingStep)
  const end=p(a,count*squareParkingStep,0),half=squareParkingStep/2
- return [p(a,-half,-2.65),p(end,half,-2.65),p(end,half,2.65),p(a,-half,2.65)]
+ const width=2.83,lean=width*Math.tan(squareBaySkew)
+ return [p(a,-half+lean,-width),p(end,half+lean,-width),p(end,half-lean,width),p(a,-half-lean,width)]
 })()
 export const bytexGroundId=-13705
 // Parking rows interpreted from the supplied aerial photos (30 July 2024).
@@ -293,7 +302,7 @@ export function cityData(city,sq){
  // Small parking lot between no. 8 and the next building to the south; set back from the road.
  const parking=[[-164,-235],[-151.7,-231.8],[-156.1,-217.1],[-167,-220.2]]
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking)})
- zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),parallelRow:squareParkingRow,crossRow:true})
+ zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),reviewedBays:squareParkingBays})
  const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   if(id===stationRiversideShed){

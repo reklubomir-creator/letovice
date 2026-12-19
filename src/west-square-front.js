@@ -83,6 +83,26 @@ export function drawWestSquareFront(a,b,f,{L,h,shade}){
    awning(.27,4.0,3.44,'#e7e2ca','#a6876a')
    sign(.74,Math.min(4.0,.41*W),3.65,'STOMATOLOGIE','#e2e2d5','#4a5955')
   }
+ }else if(cfg.style==='viaduct-white'){
+  for(const u of [.22,.50,.78])window(u,H-.85,1.52,1.34,2,'#817c68','#55616a')
+  for(const u of [.22,.50])window(u,2.38,1.21,1.22,2,'#777764')
+  door(.76,1.27,2.41,'#6a5a4e','#403b37')
+ }else if(cfg.style==='viaduct-arch'){
+  band(3.55,.18,'#e1cfad')
+  for(const u of [.18,.47,.77])window(u,H-.75,1.56,1.34,2,'#e7d5b8','#5a6062')
+  arch(.68,2.80,2.99,.11,'#aa8c68','#483f38')
+  window(.43,2.40,1.53,1.64,2,'#d7c3a2')
+  door(.18,1.32,2.34,'#746352')
+ }else if(cfg.style==='viaduct-peach'){
+  band(H-.32,.15,'#eddbcc');band(3.52,.23,'#eddbcc')
+  for(const u of [.095,.245,.405,.56,.71,.87]){
+   window(u,H-.98,1.68,1.31,2,'#ede3d9','#627079')
+   R(u*W-.83,H-.73,1.66,.14,'#efe0d3')
+  }
+  window(.595,2.61,1.94,1.77,3,'#e4d7cc')
+  door(.14,1.31,2.56,'#9b826f')
+  door(.36,3.10,2.75,'#92705f','#66554b')
+  door(.83,1.08,2.46,'#9d826d')
  }else if(cfg.style==='delikas'){
   for(const u of [.204,.505,.80])window(u,H-.67,1.16,1.84,2)
   for(const u of [.23,.75])window(u,2.91,2.39,2.55,3)

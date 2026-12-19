@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {cityData,squareParkingId,squareParkingAngle,squareParkingRoadId,distancePath} from '../src/geo.js'
+import {cityData,squareParkingId,squareParkingAngle,squareBaySkew,squareParkingRoadId,distancePath} from '../src/geo.js'
 import {parkedVehicles} from '../src/vehicle-life.js'
 import {beetleFrame,bearDaylight} from '../src/christmas-beetle.js'
 import {roadPlanner} from '../src/police-fleet.js'
@@ -10,8 +10,8 @@ test('square parking produces a cleared bay for the New Beetle',()=>{
  const j=f=>JSON.parse(read('data/'+f+'.json'))
  const data=cityData(j('city'),j('square'))
  const slots=parkedVehicles(data).filter(p=>p.lot===squareParkingId)
- assert.ok(slots.length>0)
- for(const slot of slots)assert.ok(Math.abs(Math.cos(slot.angle-squareParkingAngle))<1e-8,'perpendicular parking')
+ assert.equal(slots.length,6)
+ for(const slot of slots)assert.ok(Math.abs(Math.cos(slot.angle-squareParkingAngle-squareBaySkew))<1e-8,'observed diagonally angled parking')
  const road=data.lines.find(l=>l.id===squareParkingRoadId)
  assert.equal(road.detail[4],1)
  assert.equal(road.detail[0],'1')

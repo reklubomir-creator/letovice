@@ -5,6 +5,7 @@ import {alignment,fitRails} from './rail.js'
 import {prepareCity,transportDetails,furnitureClearance} from './topology.js'
 import {surface,artist,relief,finish} from './paint.js'
 import {ground} from './ground.js'
+import {drawSquareBridgeLights} from './square-bridges.js'
 import {buildings,special} from './buildings.js'
 import {buildingAttributes as mappedAttributes} from './osm-buildings.js'
 import {camera,terrain} from './geo.js'
@@ -30,7 +31,7 @@ export function init({city,sq,reg,local,forest,buildingAttributes}){
 export function render(ctx,spec){
  const canvas=surface(spec.w,spec.h),a=artist(canvas,camera(ctx.height,spec.q),spec)
  const data=spec.future?ctx.futureData:ctx.data
- relief(a);ground(a,data,ctx.trees);buildings(a,data)
+ relief(a);ground(a,data,ctx.trees);drawSquareBridgeLights(a,data.lines);buildings(a,data)
  a.objects.sort((a,b)=>a.y-b.y)
  for(let o of a.objects)o.draw()
  if(!spec.preview)finish(a)

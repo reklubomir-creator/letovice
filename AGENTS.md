@@ -45,6 +45,7 @@
 - Na náměstí směřuje displej podle uživatele do ZUŠ a po tmě ozařuje fasádu červeně. U nádraží je venkovní panel autobusů vedle průchodu, ne vlaková tabule uvnitř. Na Družstevní je pouze východní přístřešek bez severní bočnice kvůli přístupu od přechodu. Úprava je podložená snímky. Viz [zdroje](docs/ELP.md).
 
 ## Aktuální změny
+- 19.12.2026 | 1.9.14.49 | 199/37–201/33, šikmé stání, nezakrývané mostní lampy, dvojí závěs, návaznost chodníků a lávky | připraveno | ověření po nasazení | napojení schodů z 1.9.14.48 uživatel potvrdil
 - 19.12.2026 | 1.9.14.48 | západní náměstí 158/30–165/44, parkování ve dvou plochách a západní světla, čtyři lampy na silničním mostě a opravený průnik schodů s mostem | 09cfec0 | 390 testů, čtyři mobilní úhly schodů, den/noc mostu, živá shoda devíti souborů; nasazení #522 | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.47 | schody u silničního mostu: souvislá opěrná stěna, dlážděné napojení a navazující zábradlí podle snímku | 62d2f73 | 387/387, build, mobilní a desktopový Chromium ve třech úhlech, HTTPS a modul Pages #521 ověřeny | ruční přejímka čeká
 - 19.12.2026 | 1.9.14.46 | prostorové schody nábřeží, klikací „Dotknout se vody“, dva odlišené přechody přes Svitavu a zábradlí na doložené hraně břehu | 2831da5 | 386/386, build, mobilní a desktopový Chromium ve třech úhlech, HTTPS a 8 modulů Pages #520 ověřeny | ruční přejímka čeká
