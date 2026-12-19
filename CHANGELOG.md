@@ -1,3 +1,7 @@
+# 1.9.14.76
+
+- Klepnutý čtvereček se krátce zvýrazní před otevřením výběru čísla. Zapsat lze pouze čísla s dostupnou nápovědou; dosavadní zápisy se nemažou.
+
 # 1.9.14.75
 
 - Dvouciferné zápisy v hrací kartě mají menší mezery a drží se uprostřed čtverečku. Polohy a uložená čísla se nemění.

@@ -30,12 +30,17 @@ export function fitCardMap(width,height){
 }
 
 // Calendar 2026: Czech local midnight in December is 23:00 UTC the preceding day.
+export const cardPickDelay=420
+export function cardClueStatus(number,now=Date.now(),clues=cardClues){
+ if(!Number.isInteger(number)||number<1||number>24)return 'missing'
+ if(now<Date.UTC(2026,11,number-1,23))return 'locked'
+ return Object.hasOwn(clues,number)&&typeof clues[number]==='string'&&clues[number].trim()?'ready':'missing'
+}
 export function cardClueSlots(data,now=Date.now(),clues=cardClues){
  const used=new Set(Object.values(cleanCard(data)))
  return Array.from({length:24},(_,i)=>{
   const number=i+1
-  const status=used.has(number)?'solved':now<Date.UTC(2026,11,i,23)?'locked':
-   Object.hasOwn(clues,number)?'ready':'missing'
+  const status=used.has(number)?'solved':cardClueStatus(number,now,clues)
   return {number,status,text:status==='ready'?clues[number]:null}
  })
 }
@@ -117,7 +122,7 @@ export function mountAdventPlayCard(parent,mapURL){
 
  const modal=el('dialog',shell,'','play-card-dialog')
  const title=el('h3',modal);title.id='play-card-dialog-title';modal.setAttribute('aria-labelledby',title.id)
- let field=null,from=null,zoom=0
+ let field=null,from=null,zoom=0,pending=null,pickTimer=0
  const zoomWidths=[0,100,155,220,290]
  function sizeView(){
   const top=view.getBoundingClientRect().top+parent.scrollTop
@@ -132,6 +137,7 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  function scale(delta){setZoom(zoom+delta)}
  function setZoom(level){
+  cancelPick()
   const before=board.getBoundingClientRect(),frame=view.getBoundingClientRect()
   const focusX=(frame.left+view.clientWidth/2-before.left)/before.width
   const focusY=(frame.top+view.clientHeight/2-before.top)/before.width
@@ -152,14 +158,14 @@ export function mountAdventPlayCard(parent,mapURL){
  const cardResize=new ResizeObserver(resize)
  cardResize.observe(parent);cardResize.observe(controls)
  const unmount=new MutationObserver(()=>{
-  if(!shell.isConnected){cardResize.disconnect();unmount.disconnect()}
+  if(!shell.isConnected){cancelPick();cardResize.disconnect();unmount.disconnect()}
  })
  unmount.observe(parent,{childList:true})
  img.addEventListener('load',()=>{if(!zoom)overview()},{once:true})
  const pins=new Map()
  for(const spot of cardSpots){
   if(spot.fixed)continue // 24 stays in the source image, never an editable marker.
-  const pin=button(board,'',()=>choose(spot,pin),'play-map-spot');pin.dataset.spot=spot.id
+  const pin=button(board,'',()=>previewPick(spot,pin),'play-map-spot');pin.dataset.spot=spot.id
   if(spot.id===cardMove.id)pin.dataset.moved='true'
   pin.style.left=(spot.x0/cardWidth*100)+'%';pin.style.top=(spot.y0/cardHeight*100)+'%'
   pin.style.width=((spot.x1-spot.x0)/cardWidth*100)+'%';pin.style.height=((spot.y1-spot.y0)/cardHeight*100)+'%'
@@ -183,7 +189,7 @@ export function mountAdventPlayCard(parent,mapURL){
  modal.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()})
  modal.addEventListener('close',()=>{if(from?.isConnected)from.focus({preventScroll:true});from=null;field=null})
  function begin(label,trigger){
-  from=trigger;modal.replaceChildren(title);title.textContent=label
+  cancelPick();from=trigger;modal.replaceChildren(title);title.textContent=label
  }
  function showHints(){
   begin('Nápovědy k okénkům',hintButton)
@@ -234,20 +240,55 @@ export function mountAdventPlayCard(parent,mapURL){
   button(modal,'Zavřít nápovědy',()=>modal.close(),'btn')
   modal.showModal()
  }
+ function cancelPick(){
+  clearTimeout(pickTimer);pickTimer=0
+  pending?.classList.remove('is-pending');pending=null
+ }
+ function previewPick(spot,trigger){
+  if(modal.open)return
+  cancelPick()
+  pending=trigger
+  trigger.classList.add('is-pending')
+  pickTimer=setTimeout(()=>{
+   if(trigger!==pending)return
+   if(!trigger.isConnected||parent.hidden||modal.open){cancelPick();return}
+   choose(spot,trigger)
+  },cardPickDelay)
+ }
+ view.addEventListener('keydown',e=>{if(e.key==='Escape'&&pending){cancelPick();e.stopPropagation()}})
  function choose(spot,trigger){
   const marks=state.state,n=marks[spot.id];field=spot.id
   begin(n?'Upravit číslo okénka':'Vyber číslo okénka',trigger)
-  const choices=el('div',modal,'','play-card-choices')
+  el('p',modal,'Vybrat jde jen číslo s dostupnou nápovědou.')
+  const choices=el('div',modal,'','play-card-choices'),entries=[]
   for(const option of cardNumbers){
    const selected=n===option
    const other=Object.entries(marks).some(([id,value])=>id!==spot.id&&value===option)
    const b=button(choices,String(option),()=>{
+    if(cardClueStatus(option)!=='ready')return
     state.update(spot.id,option);reflect();modal.close()
-   },selected?'is-selected':'');b.disabled=other;b.setAttribute('aria-label',option+(selected?', právě vybráno':other?', už je jinde na mapě':''))
+   },selected?'is-selected':'')
+   entries.push({b,option,selected,other})
+  }
+  function refreshChoices(){
+   const now=Date.now()
+   let upcoming=false
+   for(const {b,option,selected,other} of entries){
+    const status=cardClueStatus(option,now),disabled=other||status!=='ready'
+    b.disabled=disabled
+    const reason=status==='locked'?', zatím zamčeno':status==='missing'?', chybí nápověda':''
+    b.setAttribute('aria-label',option+(selected?', právě vybráno':other?', už je jinde na mapě':'')+reason)
+    if(status==='locked'&&Object.hasOwn(cardClues,option))upcoming=true
+   }
+   return upcoming
   }
   const row=el('div',modal,'','play-card-controls')
   button(row,'Zrušit',()=>modal.close(),'btn')
   if(n)button(row,'Smazat číslo',()=>{state.update(field,null);reflect();modal.close()},'btn')
+  if(refreshChoices()){
+   const timer=setInterval(()=>{if(!modal.open||!modal.isConnected||!refreshChoices())clearInterval(timer)},1000)
+   modal.addEventListener('close',()=>clearInterval(timer),{once:true})
+  }
   modal.showModal()
  }
  function confirmReset(){

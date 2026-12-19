@@ -102,3 +102,15 @@ test('the first map view fits all 24 corners in short and tall viewports',async(
   }
  }
 })
+
+test('number entry follows the same clue availability as the hint calendar',async()=>{
+ const {cardClueStatus,cardPickDelay}=await import('../src/advent-play-card.js')
+ const e=Date.UTC(2026,11,19,23),clues={20:'Published on the morning of day 20.'}
+ assert.equal(cardClueStatus(20,e-1,clues),'locked')
+ assert.equal(cardClueStatus(20,e,clues),'ready')
+ assert.equal(cardClueStatus(20,e),'missing')
+ assert.equal(cardClueStatus(19,e),'ready')
+ assert.equal(cardClueStatus(20,e,{20:'  '}),'missing')
+ assert.ok(cardPickDelay>=350&&cardPickDelay<=600)
+ assert.deepEqual(cleanCard({1:23}),{1:23}) // Never erase a previous user's marks.
+})
