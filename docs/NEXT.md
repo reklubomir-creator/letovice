@@ -1,5 +1,6 @@
 # Checkpoint 20.12.2026 – 1.9.14.116
 
+- Vydání [fd814cb](https://github.com/reklubomir-creator/letovice/commit/fd814cb490d2e662e00fe1eda45bec6fa642b961): [Pages #590](https://github.com/reklubomir-creator/letovice/actions/runs/50593012304) úspěšně, 495/495 testů, na mobilu zkontrolovány přihlášené detaily 16 a 20 i hrací karta bez obrázku; živé soubory shodné. 21–24 mají obrázky až při veřejném otevření galerie.
 - Vydání [5122bcb](https://github.com/reklubomir-creator/letovice/commit/5122bcbbec3ce6b0fe32c5ba508baf04b8ea399d): [Pages #589](https://github.com/reklubomir-creator/letovice/actions/runs/50592516653) úspěšně, 495/495 testů, obrázek 20 otevřen na mobilu, živý WebP i související soubory shodné. Obrázky 21–24 zůstávají před datem neveřejné.
 - Hrací karta pouze text; původní obrázek 20 je v samostatných Adventních oknech, bez vymyšlené adresy. Obrázky 21–24 jen po veřejném otevření galerie 24.12. ve 12:00.
 - Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
