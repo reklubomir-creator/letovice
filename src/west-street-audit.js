@@ -53,7 +53,13 @@ export const southRybniky={
  trees:[[-552.1,-206.3,6,false],[-542.7,-194.9,6,false],[-560.2,-171,8,false],
  [-603.1,-181.6,7,false],[-615.2,-175.2,5,false],[-621.2,-274.5,5,false],[-629,-266.4,8,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky]
+export const northRybniky={
+ key:'Rybníky sever',
+ roofTones:[[113989156,'#866558'],[113989664,'#a86b50']],
+ trees:[[-696.4,-377.9,8,false],[-679.1,-337,7,false],[-666.6,-350.7,6,false],[-653.9,-348.1,6,false],
+  [-641.1,-389.6,8,false],[-616.7,-368.2,7,false],[-641.8,-297,6,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -88,5 +94,11 @@ export const rybnikyJunction={id:-170347,ring:[
  [-550.6,-192.1],[-548.1,-188.3],[-545.6,-181],[-547.4,-178.5],[-550.8,-181.3],
  [-553.9,-183],[-558.6,-181.9],[-562.7,-181.3],[-565.3,-182.4],
 ]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction]
+// Existing taper where the narrow minor street meets Česká. No vehicle bay.
+export const rybnikyNorthMouth={id:-170348,ring:[
+ [-664.8,-448.3],[-661.2,-447.1],[-656.6,-444.9],[-652.8,-443.3],[-653.9,-441.3],
+ [-657.5,-438.5],[-660.2,-433.8],[-661.7,-428.2],[-663.3,-425.2],[-666.9,-426.8],
+ [-666,-432.1],[-664.2,-436.9],[-662.4,-441.9],[-662.6,-444.1],
+]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))

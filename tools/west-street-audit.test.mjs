@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -69,5 +69,16 @@ test('Rybníky fork keeps the nativity separate and does not add a new traffic l
  assert.ok(!city.lines.some(l=>l.id===id))
  assert.ok(!pointIn(rybnikyNativity.p,ring))
  assert.notEqual(dopazForecourt.id,rybnikyNativity.id)
+ assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
+})
+
+test('Northern Rybníky taper meets Česká without a new route, parking or bridge edit',()=>{
+ const {id,ring}=rybnikyNorthMouth
+ const routes=city.lines.filter(l=>[361226863,503949242].includes(l.id))
+ assert.equal(routes.length,2)
+ assert.ok(routes.every(l=>ring.some(p=>l.pts.slice(1).some((b,i)=>gap(p,l.pts[i],b)<l.w/2))))
+ assert.ok(city.zones.some(z=>z.id===id&&z.k==='paved'))
+ assert.ok(!city.lines.some(l=>l.id===id))
+ assert.ok(city.lines.filter(l=>l.bridge&&l.name==='Česká').every(l=>ring.every(p=>l.pts.slice(1).every((b,i)=>gap(p,l.pts[i],b)>l.w/2))))
  assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
 })
