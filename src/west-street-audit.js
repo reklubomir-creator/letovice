@@ -102,7 +102,14 @@ export const kralovceStreet={
 export const kralovceGreenGarage={id:1330868152,frontEdge:2,roofTone:'#727b52',coping:'#c6c6bf',
  wall:'#666d72',door:'#e7e8e4',glass:'#646e74',doorStart:.16,doorEnd:.68,
  source:'https://www.google.com/maps/@?api=1&map_action=pano&pano=3rStQZFLB_X_o1nWiAi_BQ&heading=248'}
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet]
+// From the south edge of the playground to Halasova, not the bridge or the tracks.
+export const kralovceSouth={
+ key:'U Královce jih k Halasově',
+ roofTones:[[113989163,'#755c56'],[113988636,'#a88068'],[113988497,'#976852'],
+  [113989127,'#b17f65'],[113989274,'#9b6153'],[113989898,'#ad795f']],
+ trees:[[-373.9, 407.9, 8, false], [-365.3, 397.2, 7, false], [-349.7, 383.6, 9, false], [-342.2, 393.3, 8, false], [-333.2, 408.6, 7, false], [-333.6, 423.6, 7, false], [-324.8, 443.4, 7, false], [-345.2, 367.3, 9, false], [-352.6, 358.6, 8, false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

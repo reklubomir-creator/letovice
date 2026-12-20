@@ -27,3 +27,8 @@
 
 - [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56580,49.54260,16.56920,49.54525&bboxSR=4326&imageSR=4326&size=1360,1060&format=jpg&f=image). Šest doložených odstínů střech v okolí, mezi nimi tmavá střecha u lesa, cihlová krytina u rozcestí a světlé křídlo. Zelená plocha se světlým lemem patří ke střeše už zakreslené nízké garáže 1330868152, není to nový dopravní ostrůvek. Garáž si ponechává půdorys i výšku. [Google Street View, srpen 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=3rStQZFLB_X_o1nWiAi_BQ&heading=248) potvrzuje východní fasádu se šedým kamenným obkladem a jedněmi bílými sekčními vraty se třemi tmavými průzory na pravé straně. Před vjezdem je dlažba; nedoplňuje se veřejné stání ani změna přístupu. Zelený odstín střechy je interpretace ortofota, z ulice není vidět.
 - Devět jednotlivých korun u zahrad a v trávě, mimo vozovku, domy a plochu hřiště. Hřiště, přístupy, vozovka, chodníky, stání ani pěší a jízdní síť se nemění. Kontrola se týká okolí rozcestí a části směrem ke svahu, ne celé ulice.
+
+## Jižní U Královce od hřiště k Halasově – pracovní revize 20. 12. 2026
+
+- [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56740,49.54115,16.57210,49.54400&bboxSR=4326&imageSR=4326&size=1504,912&format=jpg&f=image). Šest ověřených odstínů střech domů a přístaveb u spodní zatáčky a devět jednotlivých korun u zahrad a na břehu.
+- Kontrolovaný úsek vede od hřiště k Halasově, odkud pokračuje Podlesí. Koruny zůstávají mimo komunikace, cesty a koryto. Nemění se hřiště, silnice, chodníky, parkování, vjezdy, obě přemostění ani přejezd. Z viditelných světlých ploch u domů neodvozujeme veřejný přístup.
