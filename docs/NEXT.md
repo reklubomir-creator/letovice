@@ -1,7 +1,7 @@
-# Checkpoint 20.12.2026 – 1.9.14.115
+# Checkpoint 20.12.2026 – 1.9.14.116
 
 - Vydání [5122bcb](https://github.com/reklubomir-creator/letovice/commit/5122bcbbec3ce6b0fe32c5ba508baf04b8ea399d): [Pages #589](https://github.com/reklubomir-creator/letovice/actions/runs/50592516653) úspěšně, 495/495 testů, obrázek 20 otevřen na mobilu, živý WebP i související soubory shodné. Obrázky 21–24 zůstávají před datem neveřejné.
-- Hrací karta: původní obrázek nápovědy 20 pod přepsaným textem. Další obrázky přidávat do veřejné mapy až při povoleném vydání jednotlivých dnů; nejde o fotografie vyzdobených okének.
+- Hrací karta pouze text; původní obrázek 20 je v samostatných Adventních oknech, bez vymyšlené adresy. Obrázky 21–24 jen po veřejném otevření galerie 24.12. ve 12:00.
 - Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
 - Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
@@ -31,7 +31,6 @@
 - Halasova: mostovka podle výšky vozovky na nájezdech, silniční animace používá stejnou výšku; samostatné konstrukce přes Křetínku, modré silniční zábradlí a nízká lávka; přejezd a trasy beze změny. U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
 - Hrací karta: samostatné tlačítko Nápovědy, č. 1–20 podle předaných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
-- Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.

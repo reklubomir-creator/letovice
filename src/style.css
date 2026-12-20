@@ -477,8 +477,6 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 .play-card-progress .btn{min-height:44px}
 .play-card-clue{margin-top:12px;padding:12px 14px;background:#1d3858;color:#fff4d6;border-radius:10px}
 :root[data-theme=light] #panel .play-card-clue .play-card-verse,#panel .play-card-clue .play-card-verse{color:inherit;white-space:pre-line;margin:6px 0 0;line-height:1.55}
-.play-card-artwork:not([hidden]){display:block;width:min(100%,264px);margin:10px auto 0}
-.play-card-artwork img{display:block;width:100%;height:auto;border-radius:8px}
 
 .play-card-hint-source{display:flex;width:fit-content;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
 .play-card-count{font-size:.96rem;font-variant-numeric:tabular-nums}

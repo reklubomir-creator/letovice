@@ -1,4 +1,4 @@
-import {cardClues,cardClueImages,clueSource} from './advent-play-clues.js'
+import {cardClues,clueSource} from './advent-play-clues.js'
 
 export const cardKey='vl.hraci-karta.2026.v1'
 export const cardWidth=1061,cardHeight=1500
@@ -198,11 +198,6 @@ export function mountAdventPlayCard(parent,mapURL){
   const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
   const selectedTitle=el('strong',result)
   const verse=el('p',result,'','play-card-verse')
-  const artwork=el('a',result,'','play-card-artwork')
-  artwork.hidden=true;artwork.target='_blank';artwork.rel='noopener'
-  const artworkImage=el('img',artwork)
-  artworkImage.width=864;artworkImage.height=1080;artworkImage.decoding='async'
-  artworkImage.onerror=()=>{artwork.hidden=true}
   result.hidden=true
   let selected,signature,timer
   const statusText={missing:'nápověda zatím není v kartě'}
@@ -221,16 +216,6 @@ export function mountAdventPlayCard(parent,mapURL){
      result.hidden=false
      selectedTitle.textContent='Nápověda č. '+number
      verse.textContent=text
-     const image=cardClueImages[number]
-     artwork.hidden=!image
-     if(image){
-      artwork.href=image
-      artworkImage.alt='Původní obrázek nápovědy č. '+number
-      artworkImage.src=image
-     }else{
-      artwork.removeAttribute('href')
-      artworkImage.removeAttribute('src')
-     }
     },'play-clue-number')
     b.dataset.state=status
     if(recorded)b.dataset.recorded='true'

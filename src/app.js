@@ -1,3 +1,4 @@
+import {windowHintImage} from './advent-window-hints.js'
 import {opening} from './opening.js'
 import {register} from './place-register.js'
 import {formatHours,safeWebsite} from './osm-places.js'
@@ -239,31 +240,38 @@ function bind(M){
     if(grid.isConnected)showCalendar()
    }).catch(()=>{})
  }
+ function photoBlock(label,url,description){
+  element('small',panel,label,'window-label')
+  const link=element('a',panel);link.href=url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
+  const img=element('img',link,null,'window-photo')
+  img.alt=description
+  img.onerror=()=>{if(img.isConnected){const error=document.createElement('p');error.textContent='Snímek se nepodařilo načíst.';img.replaceWith(error)}}
+  img.src=url
+ }
  function showCalendar(){
   open('advent','Adventní okna','Letovice · Prosinec 2026')
   action('Hrací karta',()=>navigate(playCard),null,true)
   const grid=element('div',panel,null,'days')
   for(let day=1;day<=24;day++){
-   const item=days.get(day),b=element('button',grid,String(day))
-   b.disabled=!item;b.setAttribute('aria-label',day+'. prosince');b.type='button'
+   const item=days.get(day),hint=windowHintImage(day,item),b=element('button',grid,String(day))
+   b.disabled=!item&&!hint;b.setAttribute('aria-label',day+'. prosince');b.type='button'
    b.onclick=()=>navigate(()=>{
+    if(!item){
+     open('place',day+'. prosince','Adventní okna · původní nápověda')
+     panel.classList.add('advent-detail')
+     photoBlock('Původní nápověda',hint,'Původní nápověda k okénku '+day)
+     section=null;action('Zpět na kalendář',backPanel)
+     return
+    }
     const {house:p,photo,alt}=item
     open('place',day+'. prosince',p.name+', '+p.sub)
     panel.classList.add('advent-detail')
     M.fly(p.x,p.y,14,p.up||4,'advent')
     M.pin=clicked=p
     action('Zobrazit dům na mapě',()=>{close();M.pin=p;M.fly(p.x,p.y,14,p.up||4,'advent');M.update()},'pin')
-    function photoBlock(label,url,description){
-     element('small',panel,label,'window-label')
-     const link=element('a',panel);link.href=url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
-     const img=element('img',link,null,'window-photo')
-     img.alt=description
-     img.onerror=()=>{if(img.isConnected){const error=document.createElement('p');error.textContent='Snímek se nepodařilo načíst.';img.replaceWith(error)}}
-     img.src=url
-    }
     if(item.hintUrl){
      photoBlock('Fotografie okénka',item.urls[0],'Adventní okénko '+day)
-     photoBlock('Nápověda',item.hintUrl,'Obrázek nápovědy k okénku '+day)
+
     }else if(item.urls){
      item.urls.forEach((url,i)=>photoBlock(i===0?'Fotografie okénka':'Další fotografie '+(i+1),url,'Adventní okénko '+day+', snímek '+(i+1)))
      element('h3',panel,'Nápověda','window-label')
@@ -271,8 +279,9 @@ function bind(M){
     }
     else{
      photoBlock('Fotografie okénka','./okna/'+photo,alt)
-     if(item.hint)photoBlock('Původní nápověda','./okna/'+item.hint,'Původní nápověda k okénku '+day)
+
     }
+    if(hint)photoBlock('Původní nápověda',hint,'Původní nápověda k okénku '+day)
     section=null;action('Zpět na kalendář',backPanel)
     M.update()
    })

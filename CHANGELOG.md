@@ -1,3 +1,7 @@
+# 1.9.14.116
+
+- Původní obrázek nápovědy 20 přesunut z hrací karty do sekce Adventní okna, spolu s odděleným číslovaným detailem bez adresy. Hrací karta zůstává u textu.
+
 # 1.9.14.115
 
 - Hrací karta: u 20. prosince je vedle textu také původní obrázek nápovědy, otevřitelný v plné velikosti. Budoucí obrázky se doplní až v den vydání.

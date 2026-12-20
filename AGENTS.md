@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 20.12.2026 uživatel upřesnil: v hrací kartě pouze přepis; obrázky nápověd pod správné číslo v samostatné sekci Adventní okna, bez záměny za fotku výzdoby či smyšlené adresy.
 - 20.12.2026 uživatel požádal přiřadit originální obrázky nápověd k příslušným dnům, neplést s fotografiemi okének; budoucí obsah nevkládat na veřejný GitHub před termínem, č. 24 až 24.12. ve 12:00 českého času.
 - 20.12.2026 uživatel na snímku upřesnil západní dveře Nádražní 204/8: nízký zelený dům OSM 113989080, nikoli světlé křídlo u parkoviště. Západní fasáda nízkého domu bez dveří i pěšího vstupu.
 - 20.12.2026 uživatel požádal o revizi Pražské a Třebětína; upřesnil, že Nádražní 8 nemá dveře směrem na západ. Při opravách nezavádět na této fasádě vstup ani v pěší simulaci.
