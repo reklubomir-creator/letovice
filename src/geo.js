@@ -316,7 +316,8 @@ export function cityData(city,sq){
  zones.push({id:nadrazniParkingId,k:'parking',rings:[parking],b:bounds(parking),unmarked:true,reviewedBays:nadrazniLot.bays})
  zones.push({id:squareParkingId,k:'parking',rings:[squareParkingRing],b:bounds(squareParkingRing),reviewedBays:squareParkingBays})
  for(const lot of [...schoolParking,tyrsovaParking])zones.push({id:lot.id,k:'parking',rings:[lot.ring],b:bounds(lot.ring),reviewedBays:lot.bays})
- const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770).map(([id,k,l,r,roof])=>{
+ // Omit the single riverside outbuilding by request, without modifying OSM.
+ const buildings=city.buildings.filter(([id])=>!removedBytexIds.includes(id)&&id!==113989770&&id!==640382241).map(([id,k,l,r,roof])=>{
   let rings=r.map(coords)
   if(id===iceHouseId){const plan=iceHousePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}
   if(id===pivniceId){const plan=pivnicePlan(rings[0]);rings[0]=plan.ring;roof=plan.roof}

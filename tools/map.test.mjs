@@ -74,6 +74,11 @@ test('Koleje pro oba směry a návaznost silnice přes náměstí',()=>{
  assert.ok(data.lines.filter(l=>l.bridge).length>100)
  assert.ok(!data.lines.some(l=>[360974610,636800033].includes(l.id)))
 })
+test('U Křetínky se vynechává jen zvolená osamocená stavba',()=>{
+ assert.ok(json('city').buildings.some(([id])=>id===640382241))
+ assert.ok(!data.buildings.some(b=>b.id===640382241))
+ assert.ok(data.buildings.some(b=>b.id===640382240))
+})
 test('Vazby staveb a památek',()=>{
  assert.ok(data.buildings.length>=7000)
  for(const p of places)for(const id of p.ids){

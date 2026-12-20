@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 20.12.2026 uživatel požádal vynechat osamocenou stavbu u Křetínky (OSM 640382241) pouze ze zobrazení vlastní mapy; změna je součástí společné přejímky revize ulic.
 - 20.12.2026 uživatel upřesnil: v hrací kartě pouze přepis; obrázky nápověd pod správné číslo v samostatné sekci Adventní okna, bez záměny za fotku výzdoby či smyšlené adresy.
 - 20.12.2026 uživatel požádal pokračovat ulici po ulici, ruční schválení změn až společně; pracovní balík držet odděleně od produkce. Ověřené úseky a podklady zapisovat do dokumentace. Po každém ověřeném úseku napsat, jestli a kterou další ulicí se pokračuje, bez žádosti o dílčí schválení. Obrazové náhledy vždy párovat se snímkem ČÚZK stejného úseku vedle sebe; obě poloviny označit.
 - 20.12.2026 uživatel požádal přiřadit originální obrázky nápověd k příslušným dnům, neplést s fotografiemi okének; budoucí obsah nevkládat na veřejný GitHub před termínem, č. 24 až 24.12. ve 12:00 českého času.
