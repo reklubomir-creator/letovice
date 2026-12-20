@@ -1,3 +1,4 @@
+import {naPozaruInfill,naPozaruSurfaces} from '../src/na-pozaru-infill.js'
 import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from '../src/ceska-services.js'
 import {special} from '../src/buildings.js'
 import {ceskaKretinkaBridge,ceskaKretinkaParapet} from '../src/ceska-west-bridge.js'
@@ -181,4 +182,31 @@ test('Northern U Královce only recolors the existing signed-off cycleway reach'
  assert.deepEqual(path.pts.flat(),raw.lines.find(l=>l[0]===path.id)[4].map(v=>v/10))
  assert.ok(kralovceCycleSurface.length>=90&&kralovceCycleSurface.length<path.len/3)
  assert.ok(!city.zones.some(z=>z.id===path.id))
+})
+
+
+test('Na Požáru adds distinct outbuildings and a private yard surface without changing traffic',()=>{
+ const old=city.buildings.filter(b=>!naPozaruInfill.some(m=>m.id===b.id))
+ const edges=r=>r.map((p,i)=>[p,r[(i+1)%r.length]])
+ const side=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+ const crossing=([a,b],[c,d])=>side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0
+ const overlap=(a,b)=>a.some(p=>pointIn(p,b))||b.some(p=>pointIn(p,a))||edges(a).some(edge=>edges(b).some(other=>crossing(edge,other)))
+ const road=city.lines.find(l=>l.id===356585022)
+ const toRoad=p=>Math.min(...road.pts.slice(1).map((b,i)=>gap(p,road.pts[i],b)))
+ const [drive,patio,pool]=naPozaruSurfaces
+ for(const {id,ring} of naPozaruInfill){
+  const b=buildings.get(id)
+  assert.deepEqual(b.rings[0],ring)
+  assert.ok(b.roof.length&&b.l===1)
+  assert.ok(!old.some(b=>overlap(ring,b.rings[0])),String(id))
+  assert.ok(ring.every(p=>city.lines.filter(l=>near(p,l.b,14)).every(l=>l.pts.slice(1).every((b,i)=>gap(p,l.pts[i],b)>l.w/2))),String(id))
+ }
+ for(const {id,k,ring} of naPozaruSurfaces){
+  assert.equal(city.zones.find(z=>z.id===id).k,k)
+  assert.ok(!city.lines.some(l=>l.id===id))
+  assert.ok(!city.buildings.some(b=>overlap(ring,b.rings[0])),String(id))
+ }
+ assert.ok(Math.min(...drive.ring.map(toRoad))<road.w/2+1.6)
+ assert.ok(drive.ring.every(p=>toRoad(p)>1.8))
+ assert.ok(pool.ring.every(p=>pointIn(p,patio.ring)))
 })

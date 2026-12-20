@@ -1,3 +1,4 @@
+import {naPozaruInfill} from './na-pozaru-infill.js'
 import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from './ceska-services.js'
 import {westStreetAuditRoofs,kralovceGreenGarage} from './west-street-audit.js'
 import {trebetinskaStreetRoofs} from './trebetinska-front.js'
@@ -62,6 +63,7 @@ const shops={
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
 }
 export const special=new Map([
+ ...naPozaruInfill.map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'utility']]),
  ...schoolBuildingSpecs,
  ...ceskaFolerWorkshops,
  ...ceskaFerrokontHalls,
