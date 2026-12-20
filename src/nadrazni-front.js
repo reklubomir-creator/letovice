@@ -112,7 +112,10 @@ export const nadrazniTerrainWall=id=>id===nadrazniFront.four||id===nadrazniFront
 export function paintNadrazniFront(a,b,f,{L,h,shade}){
  const six=b.id===nadrazniFront.low,four=b.id===nadrazniFront.four
  if(!six&&!four&&b.id!==nadrazniFront.eight)return false
- if(four?![3,4,0].includes(f.j):f.j!==b.streetFace)return false
+ if(four?![3,4,0].includes(f.j):f.j!==b.streetFace){
+  if(b.id===nadrazniFront.eight&&f.westFacing)return true
+  return false
+ }
  const {s,box,line,P}=a,Y=z=>-z*h/b.H,C=c=>mix(c,P.shadow,shade)
  const window=(relative,z,W,H)=>{
   const x=relative*L-W*.5*s,w=W*s,y=Y(z+H),y2=Y(z)

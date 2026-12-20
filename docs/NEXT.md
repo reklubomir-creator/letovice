@@ -1,5 +1,6 @@
-# Checkpoint 20.12.2026 – 1.9.14.112
+# Checkpoint 20.12.2026 – 1.9.14.113
 
+- Pražská u Shellu a Třebětínské náměstí: [podklady a rozsah](PRAZSKA-TREBETIN.md). Další průchod: Pražská u DOPAZ a parkoviště kamionů, Třebětínská od náměstí ke školce. Západní dveře Nádražní 8 odstraněny i z pěší simulace; ruční přejímka čeká.
 - Vydání [73cd85f](https://github.com/reklubomir-creator/letovice/commit/73cd85f1b160dbf1a534eb007c9b9fad7ad19725): [Pages #586](https://github.com/reklubomir-creator/letovice/actions/runs/50590742394) úspěšně, 489/489 testů, nápověda č. 20 a čitelnost ověřené na mobilu; shodný text a styl na živém webu. Předchozí obsahový commit [895fe0a](https://github.com/reklubomir-creator/letovice/commit/895fe0a32bf45e7b64a4a6bcd608eac1ae0d643a), [Pages #585](https://github.com/reklubomir-creator/letovice/actions/runs/50590613133) úspěšně. Č. 21 a 22 zveřejnit teprve o jejich české půlnoci.
 - Vydání [95b37b6](https://github.com/reklubomir-creator/letovice/commit/95b37b6fbab9145a8bb7fce1dee88032601f8e83): [Pages #584](https://github.com/reklubomir-creator/letovice/actions/runs/50581613143) build i nasazení úspěšné. 489/489 testů, tři pohledy včetně mobilního dne a noci, oba moduly shodné na živém webu. [Halasova a Lesná](https://letovice.lubarek.cz/#map=49.54162,16.56690,18,0&era=now).
 - Vydání [7b43e39](https://github.com/reklubomir-creator/letovice/commit/7b43e3992f22a775888cdde5662a48ebbb8d109a): [Pages #583](https://github.com/reklubomir-creator/letovice/actions/runs/50570723404) build i nasazení úspěšné. 488/488 testů, tři pohledy včetně mobilního dne a noci, tři změněné moduly na živém webu shodné. [Podlesí](https://letovice.lubarek.cz/#map=49.54195,16.57002,16,2&era=now).
@@ -30,8 +31,6 @@
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
-- Zvonička přání u stromu má po upřesnění čtvercový půdorys; ostatní detaily podle fotografie MKS z listopadu 2026. Parkoviště má jediný výjezd proti Tyršově; zahrádka Delikas vychází ze srpnového panoramatu. Ruční kontrola obou změn čeká.
-- Delikas: oddělovací bílá čára a květináče, autobusový záliv stanoviště č. 5, jediný výjezd proti Tyršově. Jižní chodník nadále navazuje pod viaduktem.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.

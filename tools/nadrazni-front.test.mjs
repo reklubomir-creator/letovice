@@ -121,3 +121,11 @@ test('Nádražní: continuous east-side walk passes no. 8 and reaches the southe
   }
  }
 })
+
+test('no. 8 has no generated pedestrian entrances, nor inferred openings on its west return',async()=>{
+ const {buildingEntrances}=await import('../src/pedestrian-entrances.js')
+ const b=house(n.eight)
+ assert.deepEqual(buildingEntrances([b],b.b,.5),[])
+ assert.equal(paintNadrazniFront({}, {...b,streetFace:1},{j:3,westFacing:true},{}),true)
+ assert.equal(paintNadrazniFront({}, {...b,streetFace:1},{j:3,westFacing:false},{}),false)
+})

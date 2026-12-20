@@ -1,3 +1,4 @@
+import {noNadrazniStreetDoor} from './nadrazni-front.js'
 import {stationFront} from './station-building.js'
 import {ceskaFronts} from './ceska-front.js'
 import {westSquareHouses} from './west-square-layout.js'
@@ -17,7 +18,7 @@ import {pointIn,intersects} from './geo.js'
 export function buildingEntrances(buildings,area,r){
  const result=[]
  for(const b of buildings){
-  if(b.id===square679.id||!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
+  if(noNadrazniStreetDoor(b.id)||b.id===square679.id||!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
   const profile=buildingProfile(b)
   if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
   const ring=b.rings[0]

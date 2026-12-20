@@ -1,3 +1,4 @@
+import {shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -85,13 +86,12 @@ function prazskaFuel(a){
   for(const u of [-4,0,4])line([p(u,-4.9,5.17),p(u,4.9,5.17)],'#859bad',.09*s)
  })
 }
-// Shell Pražská 1050/84b; canopy position approximated from supplied aerial view.
+// Shell Pražská 1050/84b; canopy footprint and translucent strip from ČÚZK.
 function shellFuel(a){
- const {point,poly,line,s,add,visible}=a,x=-129.3,y=-1774.27
+ const {point,poly,s,add,visible}=a,{center:[x,y],halfWidth:W,halfDepth:D,sign:[su,sv]}=shellCanopy
  const [u,v]=point(x,y);if(!visible(u,v,40*s))return
- const C=.49,S=.872
  const base=a.cam.height(x,y)
- const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
+ const p=(u,v,h=0)=>point(...shellPoint(u,v),h,base)
  const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
  const block=(u,v,w,d,h,col,top)=>{
   const lo=rect(u,v,w,d,0),hi=rect(u,v,w,d,h)
@@ -103,21 +103,21 @@ function shellFuel(a){
    block(u,v,.24,.24,4.8,'#dedede','#f3f3f3')
    block(u+1,v,.65,.38,1.65,'#e5e5e5','#f5c52c')
   }
-  const lo=rect(0,0,12,8,4.8),mid=rect(0,0,12,8,5.05),hi=rect(0,0,12,8,5.65)
+  const lo=rect(0,0,W,D,4.8),mid=rect(0,0,W,D,5.05),hi=rect(0,0,W,D,5.65)
   for(let i=0;i<4;i++){const j=(i+1)%4;if(lo[j][0]<lo[i][0]){
    poly([lo[i],lo[j],mid[j],mid[i]],'#dc3027')
    poly([mid[i],mid[j],hi[j],hi[i]],'#f6c52d')
   }}
   poly(hi,'#d7e0e5','#f5f4ed',.12*s)
-  const ridge=[p(-12,0,6.65),p(12,0,6.65)]
-  poly([p(-12,-1.7,5.65),p(12,-1.7,5.65),ridge[1],ridge[0]],'#9baec1')
-  poly([ridge[0],ridge[1],p(12,1.7,5.65),p(-12,1.7,5.65)],'#b8c9d6')
+  const ridge=[p(0,-D,6.42),p(0,D,6.42)]
+  poly([p(-1.7,-D,5.65),p(-1.7,D,5.65),ridge[1],ridge[0]],'#9baec1')
+  poly([ridge[0],ridge[1],p(1.7,D,5.65),p(1.7,-D,5.65)],'#b8c9d6')
  })
- const [tx,ty]=p(19,-13)
+ const [tx,ty]=p(su,sv)
  add(ty,()=>{
-  block(19,-13,.48,.48,6.5,'#e7e8e4','#f8f8f3')
-  block(19,-13,.85,.35,6.8,'#e9e9e6','#f5c52d')
-  const [X,Y]=p(19,-13,6.1)
+  block(su,sv,.48,.48,6.5,'#e7e8e4','#f8f8f3')
+  block(su,sv,.85,.35,6.8,'#e9e9e6','#f5c52d')
+  const [X,Y]=p(su,sv,6.1)
   poly([[X-.65*s,Y],[X,Y-.7*s],[X+.65*s,Y],[X+.45*s,Y+.48*s],[X-.45*s,Y+.48*s]],'#f7c82b','#d63428',.16*s)
  })
 }
@@ -790,7 +790,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const exclusionTrees=intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees
  const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)

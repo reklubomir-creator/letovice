@@ -1,3 +1,4 @@
+import {trebetinChapel} from './trebetin-chapel.js'
 import {elektro} from './photo-holiday-lights.js'
 import {fireStation,florian} from './fire-station.js'
 import {valea,castleCourtGate,farmSource} from './castle-court.js'
@@ -117,6 +118,7 @@ export const places=[
  ['ms-tyrsova','Mateřská škola – Tyršova',-165.2,70.2,10,7,[113989454],'Tyršova 336/2','Pracoviště Mateřské školy Letovice ve společné budově s městskou knihovnou a infocentrem.','ms skolka materska skola tyrsova'],
  ['ms-komenskeho','Mateřská škola – Komenského',664.5,227.3,9,7,[55935890],'Komenského 671/11','Pracoviště Mateřské školy Letovice.','ms skolka materska skola komenskeho'],
  ['ms-capkova','Mateřská škola – Čapkova',-23.2,115.8,9,4,[113989971],'Čapkova 802/10','Pracoviště Mateřské školy Letovice.','ms skolka materska skola capkova'],
+ ['kaple-trebetin','Kaple sv. Jana Nepomuckého',...trebetinChapel.p,15,4,[trebetinChapel.id],'Třebětínské náměstí','Drobná kaple se světlým průčelím a otevřenou zvonicí. Vedle stojí samostatný kříž na kamenném podstavci.','kaple zvonice jan nepomucky trebetin',[trebetinChapel.source]],
  ['ms-trebetinska','Mateřská škola – Třebětínská',916.4,-1377.8,9,7,[394959882],'Třebětínská 28/19','Pracoviště Mateřské školy Letovice v Třebětíně.','ms skolka materska skola trebetin'],
  ['albert','Albert supermarket',86.7,-85.4,8,5,[113988594],'Českobratrská 1028/2a','Prodejna na této adrese byla podle investora otevřena 1. listopadu 2025. Průčelí, schody a zábradlí jsou stylizované podle uličních fotografií.','potraviny supermarket obchod'],
  ['penny','PENNY Market',34.6,-475.4,7,5,[570907968],'Pražská 1120/25','Supermarket s červeným značením a krytým prostorem pro nákupní vozíky.','potraviny supermarket obchod kik'],

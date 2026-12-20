@@ -1,3 +1,7 @@
+# 1.9.14.113
+
+- Pražská: přístřešek Shell zarovnán podle ortofota, doplněna zeleň za stanicí. Třebětín: vlastní vzhled a karta kaple sv. Jana Nepomuckého. Nádražní 8: odstraněny nedoložené západní otvory a falešné pěší vstupy.
+
 # 1.9.14.112
 
 - Hrací karta: text nápovědy a datum uzamčených polí jsou čitelné i ve světlém režimu.
