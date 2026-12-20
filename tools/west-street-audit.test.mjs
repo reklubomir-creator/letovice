@@ -1,3 +1,4 @@
+import {ceskaKretinkaBridge,ceskaKretinkaParapet} from '../src/ceska-west-bridge.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
 import {dopazForecourt} from '../src/prazska-front.js'
 import test from 'node:test'
@@ -81,4 +82,17 @@ test('Northern Rybníky taper meets Česká without a new route, parking or brid
  assert.ok(!city.lines.some(l=>l.id===id))
  assert.ok(city.lines.filter(l=>l.bridge&&l.name==='Česká').every(l=>ring.every(p=>l.pts.slice(1).every((b,i)=>gap(p,l.pts[i],b)>l.w/2))))
  assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
+})
+
+test('Česká parapet stays on the northern shoulder of the original bridge',()=>{
+ const l=city.lines.find(l=>l.id===ceskaKretinkaBridge.id)
+ assert.equal(l.bridge,1)
+ const ring=ceskaKretinkaParapet(l)
+ const [x,y]=l.pts[0],[X,Y]=l.pts.at(-1)
+ for(const p of ring){
+  assert.ok((X-x)*(p[1]-y)-(Y-y)*(p[0]-x)<0)
+  assert.ok(gap(p,[x,y],[X,Y])>l.w/2)
+  assert.ok(gap(p,[x,y],[X,Y])<l.w/2+1)
+ }
+ assert.equal(ceskaKretinkaParapet({id:338711226,bridge:1}),null)
 })

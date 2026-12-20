@@ -1,3 +1,4 @@
+import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
 import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
@@ -488,6 +489,7 @@ export function ground(a,data,trees){
  if(visible(...point(302,408),58*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))
  paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
+ drawCeskaKretinkaParapet(a,lines.find(l=>l.id===ceskaKretinkaBridge.id))
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
  paintWestBayMarkings(a)

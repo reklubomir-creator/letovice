@@ -1,4 +1,4 @@
-# Letovice: pracovní balík osmi úseků, 20. 12. 2026
+# Letovice: pracovní balík devíti úseků, 20. 12. 2026
 
 Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůstaly při revizi netknuté. Žádné automatické vydání.
 
@@ -15,5 +15,7 @@ Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůst
 | Rybníky u betlému | Zpevněný prostor rozvětvení, dvanáct odstínů střech, sedm stromů. | [Podklady](RYBNIKY.md) |
 
 | Severní Rybníky k České | Ústí do České, dvě střechy a sedm korun; most beze změny. | [Podklady](RYBNIKY.md#severní-rybníky-k-české--pracovní-revize-20-12-2026) |
+
+| Česká u Křetínky | Světlá severní hrana mostu, stromy a střechy u příjezdů. | [Podklady](CESKA.md#u-mostu-přes-křetínku--pracovní-revize-20-12-2026) |
 
 Střechy nejsou nově modelované budovy. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Zbývající části Pražské a Třebětínské nejsou v balíku.
