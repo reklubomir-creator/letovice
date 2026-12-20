@@ -84,7 +84,14 @@ export const ceskaFerrokontFront={
  roofTones:[],
  trees:[[-696.1, -575.9, 8, false], [-711.3, -548.6, 7, false], [-725.7, -540.3, 8, false], [-777.8, -540.6, 8, false], [-810.6, -543.1, 7, false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront]
+// Last built-up frontage west of Ferrokont, before the wooded continuation.
+export const ceskaDamEnd={
+ key:'Česká pod hrází',
+ roofTones:[[113988437,'#a27161'],[113989328,'#b7bfc1'],[113989432,'#805651'],
+  [113989724,'#82635b'],[113990193,'#a8a39b']],
+ trees:[[-881.3, -592.3, 6, false], [-872.3, -602.3, 6, false], [-869.6, -580.1, 8, false], [-886.0, -576.4, 7, false], [-845.9, -596.7, 7, false], [-837.0, -574.5, 8, false], [-906.3, -603.1, 6, false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -129,5 +136,7 @@ export const rybnikyNorthMouth={id:-170348,ring:[
 export const ceskaFolerApron={id:-170349,ring:[[-619.5, -549.5], [-615.9, -548.1], [-607.8, -544.2], [-609.1, -539.5], [-611.9, -531.1], [-616.7, -526.7], [-622.4, -524.2], [-627.3, -520.8], [-631.7, -524.2], [-628.6, -529.2], [-625.7, -536.4], [-621.4, -544.5]]}
 // Existing forecourt inside the eastern factory approach, clear of the street.
 export const ceskaFerrokontApron={id:-170350,ring:[[-717.8, -584.2], [-712.5, -580.9], [-708.5, -575.3], [-705.1, -569.8], [-706.7, -567.0], [-711.4, -563.7], [-713.1, -564.8], [-712.2, -572.6], [-717.6, -573.4]]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron]
+// Visible pale surface approaching the yard; not an access or routing change.
+export const ceskaDamYardApproach={id:-170351,ring:[[-880.8, -614.0], [-875.3, -615.1], [-873.3, -613.2], [-874.8, -609.5], [-875.3, -604.8], [-874.6, -598.1], [-873.0, -588.4], [-875.7, -588.3], [-876.8, -593.7], [-877.7, -600.9], [-878.4, -605.9], [-879.3, -609.5]]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron,ceskaDamYardApproach]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))

@@ -26,3 +26,8 @@ Kontrola 19. 12. 2026. Souřadnice z místních adresních bodů RÚIAN, fasády
 
 - [ČÚZK, Česká 632/62 a okolí](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56245,49.55068,16.56525,49.55268&bboxSR=4326&imageSR=4326&size=1120,800&format=jpg&f=image) a [kontakt provozovny](https://www.ferrokont.cz/kontakt/). Čtyři navazující části výroby mají nízké šedé průmyslové střechy místo obytných střech (113988559, 113989251, 113989208, 113989718). Na západní hale jsou dva podélné světlíky; menší nízké křídlo 113989085 odlišuje cihlová krytina bez domyšleného komína. Půdorysy jsou původní; výška je stylizovaný odhad. Nevymýšlíme dveře, okna ani formu oplocení.
 - Pět korun a část stávající zpevněné plochy uvnitř východního příjezdu, mimo vozovku a půdorysy. Povrch nemění vjezd ani dovolování průjezdu; bez nových veřejných stání, cest či změny omezení podjezdu. Západní provozní dvůr není předmětem tohoto průchodu.
+
+## Západní konec zástavby pod hrází – pracovní revize 20. 12. 2026
+
+- [ČÚZK, zástavba západně od Ferrokontu](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.55955,49.55065,16.56297,49.55305&bboxSR=4326&imageSR=4326&size=1368,960&format=jpg&f=image). Pět jednotlivých odstínů střech (113988437, 113989328, 113989432, 113989724, 113990193), sedm korun kolem okraje zahrad a stávající světlá zpevněná plocha mezi stavbami za hranou komunikace. Beze změny půdorysů a výšek.
+- Rozsah končí u přechodu zástavby do lesa; od zastíněných cest neodvozujeme povrch ani průchodnost. Plocha u dvora je jen vizuální, nikoli nová pěší či jízdní trasa. Bez úprav hráze, koryta, silnice II/365, parkování či přístupového režimu.
