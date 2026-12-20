@@ -476,7 +476,7 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 .play-card-progress{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .play-card-progress .btn{min-height:44px}
 .play-card-clue{margin-top:12px;padding:12px 14px;background:#1d3858;color:#fff4d6;border-radius:10px}
-#panel .play-card-verse{white-space:pre-line;margin:6px 0 0;line-height:1.55}
+:root[data-theme=light] #panel .play-card-clue .play-card-verse,#panel .play-card-clue .play-card-verse{color:inherit;white-space:pre-line;margin:6px 0 0;line-height:1.55}
 .play-card-hint-source{display:flex;width:fit-content;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
 .play-card-count{font-size:.96rem;font-variant-numeric:tabular-nums}
 .play-card-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
@@ -515,7 +515,7 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 
 .play-clue-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 .play-clue-grid .play-clue-number{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.play-clue-grid .play-clue-number small{font-size:.64rem;line-height:1.1;margin:2px 0 0}
+:root[data-theme=light] #panel .play-clue-grid .play-clue-number small,#panel .play-clue-grid .play-clue-number small{color:inherit;font-size:.64rem;line-height:1.1;margin:2px 0 0}
 .play-clue-grid .play-clue-number:disabled{text-decoration:none;opacity:1;color:#c1cfe2;background:#20354e}
 .play-clue-grid .play-clue-number[data-recorded=true][data-state=ready][aria-pressed=false]{color:#c6efd5;background:#244737}
 

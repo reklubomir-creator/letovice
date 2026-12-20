@@ -1,3 +1,7 @@
+# 1.9.14.112
+
+- Hrací karta: text nápovědy a datum uzamčených polí jsou čitelné i ve světlém režimu.
+
 # 1.9.14.111
 
 - Hrací karta: text nápovědy k okénku 20 je dostupný od české půlnoci 20. prosince. Bez řešení a změny mapových bodů.
