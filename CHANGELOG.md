@@ -1,3 +1,8 @@
+# 1.9.14.118 · 20. 12. 2026
+
+- Společně schválená [revize 21 úseků](docs/STREET-REVIEW-BATCH.md): doplněné fasády, chodníky, vjezdy, vedlejší stavby a zeleň; zahrnuje mimo jiné Purkyňovu, Na Požáru, Na Kopečku a Třebětínskou k Rekreační.
+- Bez změn termínů, textů nebo fotografií v adventním kalendáři.
+
 # 1.9.14.117
 
 - Adventní okna: původní obrázky nápověd 1–15 a 17–19 z dříve dodaných snímků, oříznuté na kartu bez rozhraní Facebooku. Bez doplnění neověřených adres a beze změny hrací karty či okénka 16.

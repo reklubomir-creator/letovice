@@ -1,6 +1,6 @@
 # Letovice: pracovní balík jednadvaceti úseků, 20. 12. 2026
 
-Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůstaly při revizi netknuté. Žádné automatické vydání.
+Celý balík jednadvaceti úseků schválil uživatel společně 20. 12. 2026 ve 22:00 pro vydání 1.9.14.118. Další noční úpravy se připravují samostatně, bez automatického nasazení.
 
 | Úsek | Ověřené změny | Evidence |
 | --- | --- | --- |
