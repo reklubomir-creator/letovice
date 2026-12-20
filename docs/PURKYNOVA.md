@@ -6,3 +6,10 @@ Pracovní revize západní části; dál po Purkyňově směrem na Třebětín s
 
 - Severní zámková dlažba je viditelně odlišená od vozovky a vedená při severním obrubníku. Vjezd u č. 4 má snížený obrubník, ale dlažba přes něj pokračuje. Povrch končí před ústím P. Františka Krchňáka; nová přechodová plocha, jižní chodník ani veřejná stání se nedoplňují.
 - Odstraněna pouze generická středová čára ověřeného úseku a zpřesněno osm odstínů střech. Trasy, šířka vozovky, půdorysy, vjezdy a dopravní logika zůstávají. Pracovní změna čeká na společnou přejímku.
+
+## Východní úsek k Příční
+
+[Ortofoto ČR, Zeměměřický úřad / ČÚZK, CC BY 4.0, výřez](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.57996,49.55738,16.5840,49.55885&bboxSR=4326&imageSR=4326&size=1800,656&format=jpg&f=image). [Street View u č. 19](https://www.google.com/maps/@?api=1&map_action=pano&pano=UYuEsbfvbcO4Ek2I98Zefw&heading=70) a [na začátku Třebětínské](https://www.google.com/maps/@?api=1&map_action=pano&pano=odp1KvTo3_BeCeFqsRnlcw&heading=75), srpen 2026.
+
+- Doplněna severní dlažba za ústím P. Františka Krchňáka po oblouk u Příční; ve vjezdech povrch pokračuje. Přes boční vozovky se nekreslí zebra ani zkratka. Na jihu zůstává krajnice bez souvislého chodníku, ani zaparkované auto na trávě není podklad pro nové stání.
+- Generická středová čára se nevykresluje na zbývající části Purkyňovy; Třebětínská se v této dávce nemění. Deset barev střech podle ortofota, beze změn půdorysů. Dlažba je jen vizuální vrstva, dopravní trasy a šířka vozovky se nemění.

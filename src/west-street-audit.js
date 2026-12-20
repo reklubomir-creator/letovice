@@ -138,7 +138,14 @@ export const purkynovaWestFront={
   [113990109,'#6e6862'],[394959456,'#4f4d57']],
  trees:[],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront]
+export const purkynovaEastFront={
+ key:'Purkyňova východ',
+ roofTones:[[394959449,'#6e5a56'],[394959822,'#875d50'],[394959824,'#a57050'],[394959909,'#955f48'],
+  [394959474,'#9b6049'],[394959469,'#a36b4d'],[394959635,'#965e43'],[394959878,'#ac7655'],
+  [394959837,'#95664d'],[394959551,'#9d573c']],
+ trees:[],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

@@ -1,4 +1,4 @@
-import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint} from './purkynova-west.js'
+import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint,purkynovaEastWalk} from './purkynova-west.js'
 import {naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
@@ -42,7 +42,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,pointIn,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
+import {random,along,bounds,intersects,inside,pointIn,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -67,6 +67,7 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
+const purkynovaEastBounds=bounds(purkynovaEastWalk.pts)
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
 function prazskaFuel(a){
@@ -508,6 +509,11 @@ export function ground(a,data,trees){
  paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
  drawCeskaKretinkaParapet(a,lines.find(l=>l.id===ceskaKretinkaBridge.id))
+ if(s>.58&&intersects(a.bounds,purkynovaEastBounds)){
+  const path=terrainRing(purkynovaEastWalk.pts,false).map(proj),width=purkynovaEastWalk.width*s
+  streetLine(path,mix(P.edge,P.snow,.40),width+.23*s)
+  streetLine(path,mix(P.pave,P.snow,.30),width)
+ }
  drawTyrsovaSouth(a)
  drawTyrsovaCentre(a)
  paintWestBayMarkings(a)

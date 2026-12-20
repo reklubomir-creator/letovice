@@ -34,5 +34,14 @@ export function purkynovaWalkPaint(line,road){
 }
 export function purkynovaCenterPaint(line){
  if(line.id===purkynovaWest.stub)return []
- return line.id===purkynovaWest.road?purkynovaPaintSpan(line.pts,purkynovaWest.end+1.25):null
+ return line.id===purkynovaWest.road?[]:null
 }
+
+// ČÚZK centre of the north paving after the side street, ending at the Příční corner.
+export const purkynovaEastWalk={width:1.55,pts:[
+ [423.92, -1221.82], [429.44, -1223.81], [445.68, -1229.79], [463.55, -1236.52], [474.91, -1240.76],
+ [486.28, -1245.0], [497.65, -1248.98], [513.08, -1254.47], [526.89, -1259.7], [539.07, -1263.94],
+ [552.06, -1268.43], [566.19, -1273.91], [579.02, -1278.64], [590.22, -1282.63], [603.22, -1287.37],
+ [614.59, -1291.36], [627.58, -1296.59], [640.57, -1302.07], [651.94, -1305.81], [657.62, -1308.06],
+ [660.22, -1310.05], [662.33, -1312.79], [662.33, -1315.28], [660.38, -1317.28], [657.3, -1318.03],
+]}

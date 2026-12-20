@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {cityData} from '../src/geo.js'
-import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint} from '../src/purkynova-west.js'
+import {cityData,pointIn} from '../src/geo.js'
+import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint,purkynovaEastWalk} from '../src/purkynova-west.js'
 const json=n=>JSON.parse(read('data/'+n+'.json','utf8'))
 const {lines}=cityData(json('city'),json('square'))
 test('Purkyňova paving follows only the existing north-side walk within the checked section',()=>{
@@ -22,12 +22,27 @@ test('Purkyňova paving follows only the existing north-side walk within the che
  assert.equal(JSON.stringify(walk),before)
  assert.deepEqual(purkynovaWalkPaint(road),[])
 })
-test('Purkyňova suppresses the invented centre line only in the verified west section',()=>{
+test('Purkyňova suppresses the invented centre line without changing the route',()=>{
  const road=lines.find(l=>l.id===purkynovaWest.road),stub=lines.find(l=>l.id===purkynovaWest.stub)
- const paint=purkynovaCenterPaint(road)
- assert.ok(paint.length>2)
- assert.ok(paint.every(([x])=>x>purkynovaWest.end))
- assert.deepEqual(paint.at(-1),road.pts.at(-1))
+ assert.deepEqual(purkynovaCenterPaint(road),[])
  assert.deepEqual(purkynovaCenterPaint(stub),[])
  assert.equal(purkynovaCenterPaint({id:42}),null)
+})
+
+
+test('East paving clears both junction approaches and never creates a new route',()=>{
+ const road=lines.find(l=>l.id===purkynovaWest.road),branch=lines.find(l=>l.id===47198369)
+ const walk1=lines.find(l=>l.id===purkynovaWest.walk)
+ const distance=(p,a,b)=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)))
+  return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+ }
+ const pts=purkynovaEastWalk.pts
+ assert.ok(pts[0][0]>walk1.pts.at(-1)[0])
+ assert.ok(pts.every(p=>p[0]<road.pts.at(-1)[0]))
+ for(const line of [road,branch])for(const p of pts)
+  assert.ok(Math.min(...line.pts.slice(1).map((b,i)=>distance(p,line.pts[i],b)))>line.w/2+.21,p.join(','))
+ const raw=cityData(json('city'),json('square'))
+ assert.ok(!raw.lines.some(l=>l.pts.length===pts.length&&l.pts.every(([x,y],i)=>x===pts[i][0]&&y===pts[i][1])))
+ assert.ok(pts.every(p=>!raw.buildings.some(b=>pointIn(p,b.rings[0]))))
 })
