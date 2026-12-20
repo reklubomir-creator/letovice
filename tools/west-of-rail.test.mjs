@@ -32,7 +32,13 @@ test('west of rail greenery spans three areas with safe separation from streets,
  assert.ok(westOfRailTrees.length>=25)
 })
 test('roof colour corrections preserve building geometry and earlier hand-painted facades',()=>{
- assert.ok(westOfRailRoofs.size>=55)
+ // These previously generic colors are now supplied by individually reviewed hall models.
+ const movedToModels=[113988559,113989208,113989718,113989085]
+ assert.ok(westOfRailRoofs.size+movedToModels.length>=55)
+ for(const id of movedToModels){
+  assert.ok(!westOfRailRoofs.has(id))
+  assert.match(special.get(id)?.[1]??'',/^#[a-f0-9]{6}$/)
+ }
  for(const [id,col] of westOfRailRoofs){
   const b=city.buildings.find(o=>o.id===id)
   assert.ok(b&&/^#[a-f0-9]{6}$/.test(col),id)

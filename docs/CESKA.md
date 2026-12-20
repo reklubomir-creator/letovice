@@ -21,3 +21,8 @@ Kontrola 19. 12. 2026. Souřadnice z místních adresních bodů RÚIAN, fasády
 
 - [ČÚZK, Česká 880/19 a protější domy](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56465,49.55067,16.56692,49.55237&bboxSR=4326&imageSR=4326&size=908,680&format=jpg&f=image). Autoservis (113988503) má tmavší střechu; vedlejší, samostatně mapovaná budova 113989374 má světlou střechu. Obě nízká křídla místo původních obytných modelů bez domyšlených štítů a komínů. Zachovány půdorysy; svislé rozměry jsou výtvarný odhad. Doplněna rovněž barva tří protějších střech a šest jednotlivých korun mimo silnici.
 - Doložená zpevněná manipulační plocha mezi dílnou a zelení je jen kreslený povrch mimo vozovku. Nepřidává parkovací místa, pěší průchod, trasu ani oprávnění k vjezdu. Vjezdy, čáry, most, vnitřek areálu a nedoložené fasády se nemění.
+
+## Česká u Ferrokontu – pracovní revize 20. 12. 2026
+
+- [ČÚZK, Česká 632/62 a okolí](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56245,49.55068,16.56525,49.55268&bboxSR=4326&imageSR=4326&size=1120,800&format=jpg&f=image) a [kontakt provozovny](https://www.ferrokont.cz/kontakt/). Čtyři navazující části výroby mají nízké šedé průmyslové střechy místo obytných střech (113988559, 113989251, 113989208, 113989718). Na západní hale jsou dva podélné světlíky; menší nízké křídlo 113989085 odlišuje cihlová krytina bez domyšleného komína. Půdorysy jsou původní; výška je stylizovaný odhad. Nevymýšlíme dveře, okna ani formu oplocení.
+- Pět korun a část stávající zpevněné plochy uvnitř východního příjezdu, mimo vozovku a půdorysy. Povrch nemění vjezd ani dovolování průjezdu; bez nových veřejných stání, cest či změny omezení podjezdu. Západní provozní dvůr není předmětem tohoto průchodu.

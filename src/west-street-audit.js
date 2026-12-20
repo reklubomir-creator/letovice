@@ -79,7 +79,12 @@ export const ceskaFolerFront={
  roofTones:[[113989017,'#93634d'],[113989586,'#84564b'],[113989116,'#a16d52']],
  trees:[[-678.3, -556.2, 6, false], [-663.7, -560.3, 7, false], [-654.3, -558.9, 6, false], [-643.4, -552.3, 8, false], [-596.6, -536.7, 8, false], [-588.4, -520.0, 8, false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront]
+export const ceskaFerrokontFront={
+ key:'Česká u Ferrokontu',
+ roofTones:[],
+ trees:[[-696.1, -575.9, 8, false], [-711.3, -548.6, 7, false], [-725.7, -540.3, 8, false], [-777.8, -540.6, 8, false], [-810.6, -543.1, 7, false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -122,5 +127,7 @@ export const rybnikyNorthMouth={id:-170348,ring:[
 ]}
 // Existing forecourt beside the two workshop roofs, not public parking.
 export const ceskaFolerApron={id:-170349,ring:[[-619.5, -549.5], [-615.9, -548.1], [-607.8, -544.2], [-609.1, -539.5], [-611.9, -531.1], [-616.7, -526.7], [-622.4, -524.2], [-627.3, -520.8], [-631.7, -524.2], [-628.6, -529.2], [-625.7, -536.4], [-621.4, -544.5]]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron]
+// Existing forecourt inside the eastern factory approach, clear of the street.
+export const ceskaFerrokontApron={id:-170350,ring:[[-717.8, -584.2], [-712.5, -580.9], [-708.5, -575.3], [-705.1, -569.8], [-706.7, -567.0], [-711.4, -563.7], [-713.1, -564.8], [-712.2, -572.6], [-717.6, -573.4]]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))

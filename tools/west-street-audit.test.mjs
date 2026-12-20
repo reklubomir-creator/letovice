@@ -1,4 +1,4 @@
-import {ceskaServiceHall,ceskaFolerWorkshops} from '../src/ceska-services.js'
+import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from '../src/ceska-services.js'
 import {special} from '../src/buildings.js'
 import {ceskaKretinkaBridge,ceskaKretinkaParapet} from '../src/ceska-west-bridge.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
@@ -7,7 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -124,5 +124,24 @@ test('Foler workshop apron renders without a new route or parking and stays clea
    assert.ok(!city.buildings.some(b=>near(a,b.b,1)&&pointIn(a,b.rings[0])),a.join(','))
    assert.ok(city.lines.filter(l=>near(a,l.b,14)).every(l=>Math.min(...l.pts.slice(1).map((b,j)=>gap(a,l.pts[j],b)))>l.w/2),a.join(','))
   }
+ }
+})
+
+test('Ferrokont low halls, rooflights and forecourt respect original footprints and street',()=>{
+ for(const [id,spec] of ceskaFerrokontHalls){
+  assert.deepEqual(special.get(id),spec)
+  assert.deepEqual(buildings.get(id).rings[0].flat(),footprintIds.get(id).map(v=>v/10))
+  assert.equal(spec[2],1)
+ }
+ const r=buildings.get(ceskaFerrokontRooflights.id).rings[0]
+ assert.equal(ceskaFerrokontRooflights.rings.length,2)
+ assert.ok(ceskaFerrokontRooflights.rings.every(s=>s.every(p=>pointIn(p,r))))
+ const {id,ring}=ceskaFerrokontApron
+ assert.equal(city.zones.find(z=>z.id===id)?.k,'paved')
+ assert.ok(!city.lines.some(l=>l.id===id))
+ for(const [i,p] of ring.entries())for(let t=0;t<1;t+=.1){
+  const q=ring[(i+1)%ring.length], a=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]
+  assert.ok(!city.buildings.some(b=>near(a,b.b,1)&&pointIn(a,b.rings[0])),a.join(','))
+  assert.ok(city.lines.filter(l=>near(a,l.b,14)).every(l=>Math.min(...l.pts.slice(1).map((b,j)=>gap(a,l.pts[j],b)))>l.w/2),a.join(','))
  }
 })
