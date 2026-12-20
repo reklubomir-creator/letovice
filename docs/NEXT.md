@@ -1,5 +1,6 @@
 # Checkpoint 20.12.2026 – 1.9.14.114
 
+- Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
 - Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
 - Pražská u Shellu a Třebětínské náměstí: [podklady a rozsah](PRAZSKA-TREBETIN.md). Další průchod: Pražská u DOPAZ a parkoviště kamionů, Třebětínská od náměstí ke školce. Západní dveře Nádražní 8 odstraněny i z pěší simulace; ruční přejímka čeká.
