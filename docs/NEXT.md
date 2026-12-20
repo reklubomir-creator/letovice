@@ -1,5 +1,6 @@
 # Checkpoint 20.12.2026 – 1.9.14.115
 
+- Vydání [5122bcb](https://github.com/reklubomir-creator/letovice/commit/5122bcbbec3ce6b0fe32c5ba508baf04b8ea399d): [Pages #589](https://github.com/reklubomir-creator/letovice/actions/runs/50592516653) úspěšně, 495/495 testů, obrázek 20 otevřen na mobilu, živý WebP i související soubory shodné. Obrázky 21–24 zůstávají před datem neveřejné.
 - Hrací karta: původní obrázek nápovědy 20 pod přepsaným textem. Další obrázky přidávat do veřejné mapy až při povoleném vydání jednotlivých dnů; nejde o fotografie vyzdobených okének.
 - Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
 - Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
@@ -17,7 +18,6 @@
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
-- Dotykové posunutí, zoom a rotace změřeny v emulaci; dvouprstý průběžný náhled s menším přesahem. [Měření](CAMERA-STRESS.md).
 - Další přesný krok: vizuálně zkontrolovat železniční mosty přes Svitavu a Křetínku ve více natočeních podle [inventáře](RAIL-INVENTORY.md). Ruční zkouška animace na fyzickém skládacím telefonu zůstává otevřená.
 - [Průchodní a Družstevní 2](PRUCHODNI.md): fotografie, balkony, překreslená stání, přilehlá garáž a světelná reklama.
 - [Výzdoba z večerních snímků](PROSINCOVA-SVETLA.md): AK Elektro, tři komety u Alberta, náměstí a Kavárna K+K; detail brány navazuje na sousední stavby.
