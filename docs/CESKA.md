@@ -16,3 +16,8 @@ Kontrola 19. 12. 2026. Souřadnice z místních adresních bodů RÚIAN, fasády
 
 - [ČÚZK, úsek od mostu po odbočení u areálu](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56582,49.54962,16.56769,49.55096&bboxSR=4326&imageSR=4326&size=748,536&format=jpg&f=image). Podlouhlá hala 113989330 má oproti dřívějšímu vysokému modelu nízkou světlou plechovou střechu. Zachován půdorys a tvar střešní sítě; dřívější obecná barva nahrazena tímto doloženým modelem, upravena její výška a barva; svislé rozměry jsou výtvarný odhad. Samostatný sousední objekt 113989551 si ponechal potvrzenou tmavou střechu. Nepřidány odhadnuté dveře, obytná střešní okna ani komín na hale.
 - Podél oblouku a odbočky doplněno osm doložených korun. Šířka a vedení České, napojení a most zůstávají. Průchod a stání v soukromém areálu nejsou potvrzené, proto se nepřidávají; nejde o revizi jeho zadní části.
+
+## Západní příjezd u autoservisu Foler – pracovní revize 20. 12. 2026
+
+- [ČÚZK, Česká 880/19 a protější domy](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56465,49.55067,16.56692,49.55237&bboxSR=4326&imageSR=4326&size=908,680&format=jpg&f=image). Autoservis (113988503) má tmavší střechu; vedlejší, samostatně mapovaná budova 113989374 má světlou střechu. Obě nízká křídla místo původních obytných modelů bez domyšlených štítů a komínů. Zachovány půdorysy; svislé rozměry jsou výtvarný odhad. Doplněna rovněž barva tří protějších střech a šest jednotlivých korun mimo silnici.
+- Doložená zpevněná manipulační plocha mezi dílnou a zelení je jen kreslený povrch mimo vozovku. Nepřidává parkovací místa, pěší průchod, trasu ani oprávnění k vjezdu. Vjezdy, čáry, most, vnitřek areálu a nedoložené fasády se nemění.

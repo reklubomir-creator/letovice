@@ -1,4 +1,4 @@
-# Letovice: pracovní balík deseti úseků, 20. 12. 2026
+# Letovice: pracovní balík jedenácti úseků, 20. 12. 2026
 
 Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůstaly při revizi netknuté. Žádné automatické vydání.
 
@@ -9,15 +9,11 @@ Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůst
 | Halasova západně od Na Lavičkách | Příjezd na protějším břehu Zábludovského potoka, patnáct odstínů střech, čtyři koruny. | [Podklady](HALASOVA.md#západně-od-na-lavičkách--pracovní-revize-20-12-2026) |
 | Na Lavičkách | Sedm odstínů střech a čtyři koruny; napojení a pěší síť beze změny. | [Podklady](HALASOVA.md#na-lavičkách--pracovní-revize-20-12-2026) |
 | Lesná | Asfaltové rozšíření zatáčky, sedmnáct odstínů střech a sedm korun. | [Podklady](HALASOVA.md#lesná--pracovní-revize-20-12-2026) |
-
 | Jižní Podlesí | Krajnice, jedenáct odstínů střech, šest korun u vody. | [Podklady](PODLESI.md#jižní-podlesí--pracovní-revize-20-12-2026) |
-
 | Rybníky u betlému | Zpevněný prostor rozvětvení, dvanáct odstínů střech, sedm stromů. | [Podklady](RYBNIKY.md) |
-
 | Severní Rybníky k České | Ústí do České, dvě střechy a sedm korun; most beze změny. | [Podklady](RYBNIKY.md#severní-rybníky-k-české--pracovní-revize-20-12-2026) |
-
 | Česká u Křetínky | Světlá severní hrana mostu, stromy a střechy u příjezdů. | [Podklady](CESKA.md#u-mostu-přes-křetínku--pracovní-revize-20-12-2026) |
-
 | Česká směrem k Technickým službám | Nízká světlá střecha uliční haly a osm korun u oblouku. | [Podklady](CESKA.md#navazující-úsek-k-technickým-službám--pracovní-revize-20-12-2026) |
+| Česká u autoservisu Foler | Dvě nízká křídla dílny, tři protější střechy, šest korun a plocha u dílny. | [Podklady](CESKA.md#západní-příjezd-u-autoservisu-foler--pracovní-revize-20-12-2026) |
 
 Střechy nejsou nově modelované budovy. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Zbývající části Pražské a Třebětínské nejsou v balíku.

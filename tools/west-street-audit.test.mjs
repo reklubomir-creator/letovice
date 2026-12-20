@@ -1,4 +1,4 @@
-import {ceskaServiceHall} from '../src/ceska-services.js'
+import {ceskaServiceHall,ceskaFolerWorkshops} from '../src/ceska-services.js'
 import {special} from '../src/buildings.js'
 import {ceskaKretinkaBridge,ceskaKretinkaParapet} from '../src/ceska-west-bridge.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
@@ -7,7 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -105,4 +105,24 @@ test('Technical Services correction is a low roof on its original street-side ha
  assert.deepEqual(b.rings[0].flat(),footprintIds.get(h.id).map(x=>x/10))
  assert.ok(b.roof.length&&b.roof[0].filter((_,i)=>i%3===2).every(z=>z*h.roofScale/10<1.6))
  assert.ok(!special.has(113989551),'adjacent dark-roofed building remains independent')
+})
+
+test('Foler workshop apron renders without a new route or parking and stays clear of building footprints',()=>{
+ for(const [id,spec] of ceskaFolerWorkshops){
+  assert.deepEqual(special.get(id),spec)
+  assert.deepEqual(buildings.get(id).rings[0].flat(),footprintIds.get(id).map(v=>v/10))
+  assert.equal(spec[2],1)
+ }
+ assert.notEqual(ceskaFolerWorkshops.get(113988503)[1],ceskaFolerWorkshops.get(113989374)[1])
+ const {id,ring}=ceskaFolerApron
+ assert.equal(city.zones.find(z=>z.id===id)?.k,'paved')
+ assert.ok(!city.lines.some(l=>l.id===id))
+ for(const [i,p] of ring.entries()){
+  const q=ring[(i+1)%ring.length]
+  for(let t=0;t<1;t+=.1){
+   const a=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]
+   assert.ok(!city.buildings.some(b=>near(a,b.b,1)&&pointIn(a,b.rings[0])),a.join(','))
+   assert.ok(city.lines.filter(l=>near(a,l.b,14)).every(l=>Math.min(...l.pts.slice(1).map((b,j)=>gap(a,l.pts[j],b)))>l.w/2),a.join(','))
+  }
+ }
 })

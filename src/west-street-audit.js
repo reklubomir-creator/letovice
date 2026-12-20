@@ -73,7 +73,13 @@ export const ceskaServicesFront={
  trees:[[-559.7,-352.6,5,false],[-542.5,-367.6,8,false],[-518.2,-360.4,7,false],[-502,-391.8,5,false],
   [-601.3,-441.3,7,false],[-586.8,-445.5,6,false],[-486,-380.4,7,false],[-509,-397.9,6,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront]
+// Workshop frontage and the facing row on the west approach to the bridge.
+export const ceskaFolerFront={
+ key:'Česká u autoservisu Foler',
+ roofTones:[[113989017,'#93634d'],[113989586,'#84564b'],[113989116,'#a16d52']],
+ trees:[[-678.3, -556.2, 6, false], [-663.7, -560.3, 7, false], [-654.3, -558.9, 6, false], [-643.4, -552.3, 8, false], [-596.6, -536.7, 8, false], [-588.4, -520.0, 8, false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -114,5 +120,7 @@ export const rybnikyNorthMouth={id:-170348,ring:[
  [-657.5,-438.5],[-660.2,-433.8],[-661.7,-428.2],[-663.3,-425.2],[-666.9,-426.8],
  [-666,-432.1],[-664.2,-436.9],[-662.4,-441.9],[-662.6,-444.1],
 ]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth]
+// Existing forecourt beside the two workshop roofs, not public parking.
+export const ceskaFolerApron={id:-170349,ring:[[-619.5, -549.5], [-615.9, -548.1], [-607.8, -544.2], [-609.1, -539.5], [-611.9, -531.1], [-616.7, -526.7], [-622.4, -524.2], [-627.3, -520.8], [-631.7, -524.2], [-628.6, -529.2], [-625.7, -536.4], [-621.4, -544.5]]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))
