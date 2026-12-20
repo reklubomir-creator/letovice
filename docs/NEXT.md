@@ -1,5 +1,6 @@
 # Checkpoint 20.12.2026 – 1.9.14.109
 
+- Vydání [7b43e39](https://github.com/reklubomir-creator/letovice/commit/7b43e3992f22a775888cdde5662a48ebbb8d109a): [Pages #583](https://github.com/reklubomir-creator/letovice/actions/runs/50570723404) build i nasazení úspěšné. 488/488 testů, tři pohledy včetně mobilního dne a noci, tři změněné moduly na živém webu shodné. [Podlesí](https://letovice.lubarek.cz/#map=49.54195,16.57002,16,2&era=now).
 - Podlesí od Halasovy k prvnímu ohybu: [zelený pás se čtyřmi stromy, šedá střecha a doložené omezení chodníku](PODLESI.md). Ruční přejímka čeká.
 - Další noční úsek: Halasova od Lesné na západ k odbočení Na Lavičkách. Ověřit návaznost chodníku u Lesné a kde zástavba končí; neměnit již ověřený úsek na východ od Lesné. Jižní pokračování Podlesí není součástí 1.9.14.109.
 - Vydání [f4fe7d6](https://github.com/reklubomir-creator/letovice/commit/f4fe7d6373537615ac7c11a83a97d874c4a74ed1): [Pages #582](https://github.com/reklubomir-creator/letovice/actions/runs/50560252322) build i nasazení úspěšné. 486/486 testů, čtyři pohledy včetně mobilního dne a noci, tři upravené moduly shodné na živém webu. [Halasova u Podlesí](https://letovice.lubarek.cz/#map=49.54251,16.56961,18,2&era=now).
