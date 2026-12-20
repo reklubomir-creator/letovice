@@ -1,3 +1,4 @@
+import {purkynovaHedges,purkynovaPlanting} from './purkynova-gardens.js'
 import {purkynovaYardSurfaces} from './purkynova-yards.js'
 import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint,purkynovaEastWalk} from './purkynova-west.js'
 import {naKopeckuSurfaces} from './na-kopecku-infill.js'
@@ -69,6 +70,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
 const purkynovaEastBounds=bounds(purkynovaEastWalk.pts)
+const purkynovaPlantedGround=purkynovaPlanting.map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=purkynovaHedges.map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
 function prazskaFuel(a){
@@ -192,7 +196,20 @@ export function ground(a,data,trees){
  const brick=mix('#b3856e',P.snow,.57+.12*a.t)
  const zones=data.zones.filter(near).sort((a,b)=>zoneOrder.indexOf(a.k)-zoneOrder.indexOf(b.k))
  const proj=([x,y])=>point(x,y)
+ let planted=false
+ const plantedGround=()=>{
+  if(planted)return
+  planted=true
+  // Paint planted ground before street strokes; all paths and yards keep their existing paint.
+  for(const {kind,ring,b} of purkynovaPlantedGround){
+   if(!intersects(a.bounds,b))continue
+   const projected=terrainRing(ring).map(proj)
+   const colour=kind==='soil'?mix(P.stone,P.snow,.57):mix(P.leaf,P.snow,.76)
+   poly(projected,colour,kind==='soil'?mix(P.stone,P.snow,.45):undefined,.08*s)
+  }
+ }
  for(const z of zones){
+  if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
   const col=yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
@@ -394,6 +411,7 @@ export function ground(a,data,trees){
   paintRoad(l,pass)
   c.restore()
  }
+ plantedGround()
  const walkPavers=mix(P.pave,P.snow,.66)
  const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
@@ -757,6 +775,14 @@ export function ground(a,data,trees){
    spriteMask(a,x,y,H,(b,X,Y)=>draw(b,X,Y,H),a.depthY(...p))
 
   }
+ }
+ if(s>.66)for(const {b,trace,width,height:H} of purkynovaHedgePaint){
+  if(!intersects(a.bounds,b))continue
+  const base=trace.map(([x,y])=>point(x,y))
+  const top=trace.map(([x,y])=>point(x,y,H))
+  line(base,mix(P.spruce,P.shade,.25),(width+.42)*s)
+  line(top,mix(P.needle,P.leaf,.30),width*s)
+  line(top,mix(P.snow,P.leaf,.38),Math.max(.26,width*.49)*s)
  }
  const westPavedHere=zones.filter(z=>westStreetPavedIds.has(z.id)||yardSurfaceIds.has(z.id))
  const sprites=new Map()

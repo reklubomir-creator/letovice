@@ -19,3 +19,7 @@ Pracovní revize západní části; dál po Purkyňově směrem na Třebětín s
 Při druhém průchodu stejným ortofotem doplněno šest zřetelných hmot za domy (bez domyšlených otvorů), deset povrchů vjezdů, dvorů a účelových cest, tři výrazné zahradní bazény a třináct korun. Zahrnut je dlouhý příjezd do zadní zahrady na severu i jižní příjezd podél zeleného pásu. Povrchy nedostaly navigační průjezd ani parkovací místa. Výšky přístaveb a terénní materiály jsou stylizované, jejich poloha vychází z ortofota.
 
 Podle srpnového panoramatu č. 123/19 je zřetelná nízká dvoupodlažní hmota, žlutozelená stěna s tlumenými lososovými pruhy a červenohnědá střecha. Půdorys i orientace domu zůstaly. Data vozovky a chodníku, i jejich používání simulací, se nemění.
+
+### Členění zahrad a zelené pásy
+
+Podle stejného ortofota doplněno deset zřetelných pásů živých plotů či křovin, šest pěstebních ploch a dvě odlišené otevřené travnaté plochy. Dlouhý pás křovin je na jižní straně před Příční, další dělí zahrady od otevřené louky. Zimní výška a barvy jsou stylizované. Nejde o nové hranice parcel ani o tvrzení, že jde o oplocení. Vozovka, chodník, vjezdy a půdorysy zůstávají.
