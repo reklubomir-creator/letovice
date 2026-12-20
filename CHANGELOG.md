@@ -1,3 +1,7 @@
+# 1.9.14.108
+
+- Halasova mezi Lesnou a Podlesím: doplněna dlažba chodníků, krátké jižní zalomení u křižovatky a odstraněna fiktivní středová čára. Most a jízdní trasy beze změny.
+
 # 1.9.14.107
 
 - Nádražní: východní chodník pokračuje od keramičky ke stanici; uliční průčelí výpravní budovy má dva vstupy pod světlou stříškou a modrý nápis Letovice.

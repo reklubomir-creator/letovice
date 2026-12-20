@@ -1,3 +1,4 @@
+import {halasovaWalks} from './halasova-front.js'
 import {nadrazniMiddleWalks} from './nadrazni-middle.js'
 import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset,nadrazniInfill,nadrazniInfillRoof} from './nadrazni-front.js'
 import {viaductYardSurfaces} from './viaduct-block.js'
@@ -493,6 +494,7 @@ export function cityData(city,sq){
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))
  }
+ if(lines.some(l=>l.id===338711226))for(const {id,w,pts} of halasovaWalks)lines.push({id,w,walkPavers:true,k:'footway',name:'',bridge:0,b:bounds(pts),...distancePath(pts)})
  const middleNadrazni=nadrazniMiddleWalks(lines,nadrazniSidewalk.pts[0])
  if(middleNadrazni){const {east,rest}=middleNadrazni;Object.assign(east,distancePath(rest),{b:bounds(rest)})}
  for(const {id,w,pts} of [...stationFootways,nadrazniSidewalk,...(middleNadrazni?.walks||[]),square1065Walk,townRowWalk,northSquareWalk,...tyrsovaWalks])lines.push({id,k:'footway',name:'',bridge:0,w,b:bounds(pts),...distancePath(pts)})

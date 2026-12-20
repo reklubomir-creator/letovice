@@ -1,3 +1,4 @@
+import {halasovaReviewedRoad} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniParking} from './pruchodni-front.js'
 import {paintPhotoMotif,photoSquareStar} from './photo-holiday-lights.js'
@@ -381,8 +382,9 @@ export function ground(a,data,trees){
   paintRoad(l,pass)
   c.restore()
  }
+ const walkPavers=mix(P.pave,P.snow,.66)
  const paintRoad=(l,pass)=>{
-  const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3
+  const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&l.id!==halasovaReviewedRoad
   const stroke=rail||k==='platform'?line:streetLine
   if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
   if(l.surface){
@@ -428,7 +430,7 @@ export function ground(a,data,trees){
    stroke(path,P.stone,W)
    if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
-   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:P.snow,W)
+   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.walkPavers?walkPavers:P.snow,W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
   }else{
    stroke(path,havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
@@ -462,7 +464,7 @@ export function ground(a,data,trees){
   }
  }
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id))
- const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
