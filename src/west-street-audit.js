@@ -109,7 +109,14 @@ export const kralovceSouth={
   [113989127,'#b17f65'],[113989274,'#9b6153'],[113989898,'#ad795f']],
  trees:[[-373.9, 407.9, 8, false], [-365.3, 397.2, 7, false], [-349.7, 383.6, 9, false], [-342.2, 393.3, 8, false], [-333.2, 408.6, 7, false], [-333.6, 423.6, 7, false], [-324.8, 443.4, 7, false], [-345.2, 367.3, 9, false], [-352.6, 358.6, 8, false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth]
+// Northern frontage and the wooded riverbank at the cycleway connection.
+export const kralovceNorth={
+ key:'U Královce sever u cyklostezky',
+ roofTones:[[113990163,'#a0644f'],[254858691,'#a96552'],[254858952,'#a76a55']],
+ trees:[[-414.8, 122.9, 8, false], [-414.1, 151.8, 8, false], [-418.0, 168.8, 8, false], [-427.5, 182.7, 8, false], [-430.2, 207.0, 8, false], [-424.1, 102.7, 8, false], [-423.2, 86.8, 8, false], [-433.6, 66.9, 7, false], [-443.8, 133.3, 6, false], [-462.3, 202.5, 6, false], [-439.7, 216.8, 7, false]],
+}
+export const kralovceCycleSurface={id:299638897,length:100}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

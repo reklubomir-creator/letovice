@@ -37,3 +37,8 @@
 
 - [Čelní panorama](https://www.google.com/maps/@?api=1&map_action=pano&pano=kGwbp5RIEUin62RxxkEouw&heading=70) ukazuje zelenou skluzavku a dvě závěsné houpačky na světlém kačírku, zelený stolní tenis na menší ploše a vedle dřevěné vahadlo se zelenými sedáky, modrožluté pružinové houpadlo a malou kovovou branku v trávě. [Pohled od severu](https://www.google.com/maps/@?api=1&map_action=pano&pano=peCgFmtRKreYkZjUNRDfrQ&heading=160) potvrzuje samostatnou plochu s lanovou pyramidou.
 - Podle [ortofota ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56740,49.54115,16.57210,49.54400&bboxSR=4326&imageSR=4326&size=1504,912&format=jpg&f=image) je plocha stolu oddělená od kačírku pod skluzavkou a od severní plochy. Drobné prvky jsou rozložené orientačně podle panoramatu. Bez nového oplocení, parkování či zásahu do cesty.
+
+## Severní U Královce u cyklostezky – pracovní revize 20. 12. 2026
+
+- [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56590,49.54425,16.57015,49.54685&bboxSR=4326&imageSR=4326&size=1360,832&format=jpg&f=image). Od konce obytné ulice je rozpoznatelný světlý zpevněný pás po západním břehu Křetínky. Prvních přibližně 100 metrů stávající cyklostezky 299638897 je odlišených od sněhu. Poloha, šířka, napojení a průjezdnost se nemění.
+- U severních domů a podél břehu doplněno jedenáct korun a doladěny tři odstíny střech. Bez nových chodníků, parkování či zásahů do říčního koryta. Nejde o revizi celé cyklostezky.

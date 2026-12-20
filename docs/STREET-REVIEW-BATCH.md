@@ -1,4 +1,4 @@
-# Letovice: pracovní balík patnácti úseků, 20. 12. 2026
+# Letovice: pracovní balík šestnácti úseků, 20. 12. 2026
 
 Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůstaly při revizi netknuté. Žádné automatické vydání.
 
@@ -19,5 +19,6 @@ Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůst
 | Západní konec České pod hrází | Pět střech, sedm korun a doložená plocha u dvora. | [Podklady](CESKA.md#západní-konec-zástavby-pod-hrází--pracovní-revize-20-12-2026) |
 | U Královce u rozcestí | Šest odstínů střech, garáž s bílými vraty podle Street View a devět korun. | [Podklady](HALASOVA.md#u-královce-u-rozcestí-a-podél-svahu--pracovní-revize-20-12-2026) |
 | Jižní U Královce k Halasově | Šest odstínů střech, devět korun a vybavení hřiště dle Street View. | [Podklady](HALASOVA.md#jižní-u-královce-od-hřiště-k-halasově--pracovní-revize-20-12-2026) |
+| Severní U Královce u Křetínky | Odlišený začátek cyklostezky, tři střechy a jedenáct korun. | [Podklady](HALASOVA.md#severní-u-královce-u-cyklostezky--pracovní-revize-20-12-2026) |
 
 Půdorysy budov zůstaly zachované. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Zbývající části Pražské a Třebětínské nejsou v balíku.

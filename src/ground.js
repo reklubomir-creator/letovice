@@ -1,5 +1,5 @@
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
-import {westStreetAuditTrees,westStreetPavedIds} from './west-street-audit.js'
+import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
 import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
@@ -436,6 +436,11 @@ export function ground(a,data,trees){
   }else if(walk){
    stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.walkPavers?walkPavers:P.snow,W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
+   if(l.id===kralovceCycleSurface.id&&k==='cycleway'){
+    const end=Math.min(l.len,kralovceCycleSurface.length),n=Math.max(2,Math.ceil(end/2))
+    // Only the surveyed paved reach changes colour; use the existing route and width.
+    stroke(Array.from({length:n+1},(_,i)=>at(l,end*i/n)),mix(P.road,P.snow,.66),W)
+   }
   }else{
    stroke(path,havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
    if(major&&s>1)stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])

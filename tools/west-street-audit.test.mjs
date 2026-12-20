@@ -7,7 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn,geo} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron,ceskaDamYardApproach,kralovceStreet,kralovceGreenGarage} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron,ceskaDamYardApproach,kralovceStreet,kralovceGreenGarage,kralovceCycleSurface} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -170,4 +170,15 @@ test('U Královce keeps the existing flat garage and clears the playground',()=>
  assert.match(kralovceGreenGarage.source,/3rStQZFLB_X_o1nWiAi_BQ/)
  const [px,py]=geo([16.56914,49.54361])
  assert.ok(kralovceStreet.trees.every(([x,y])=>Math.hypot(x-px,y-py)>25))
+})
+
+test('Northern U Královce only recolors the existing signed-off cycleway reach',()=>{
+ const path=city.lines.find(l=>l.id===kralovceCycleSurface.id)
+ const street=city.lines.find(l=>l.id===113989568)
+ assert.equal(path.k,'cycleway')
+ assert.equal(path.w,2.5)
+ assert.deepEqual(path.pts[0],street.pts[0])
+ assert.deepEqual(path.pts.flat(),raw.lines.find(l=>l[0]===path.id)[4].map(v=>v/10))
+ assert.ok(kralovceCycleSurface.length>=90&&kralovceCycleSurface.length<path.len/3)
+ assert.ok(!city.zones.some(z=>z.id===path.id))
 })
