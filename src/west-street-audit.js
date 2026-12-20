@@ -98,7 +98,10 @@ export const kralovceStreet={
   [1084272364,'#aea293'],[980199502,'#c9cbca'],[113990310,'#85726a']],
  trees:[[-470.3, 204.7, 6, false], [-444.8, 199.4, 7, false], [-433.9, 216.1, 8, false], [-447.1, 257.8, 5, false], [-461.8, 262.2, 5, false], [-461.4, 293.1, 6, false], [-417.3, 312.0, 6, false], [-403.0, 318.1, 8, false], [-422.0, 315.9, 5, false]],
 }
-export const kralovceGreenGarage={id:1330868152,roofTone:'#788349',coping:'#d4d0c3'}
+// The eastern face is documented in the August 2026 street panorama.
+export const kralovceGreenGarage={id:1330868152,frontEdge:2,roofTone:'#727b52',coping:'#c6c6bf',
+ wall:'#666d72',door:'#e7e8e4',glass:'#646e74',doorStart:.16,doorEnd:.68,
+ source:'https://www.google.com/maps/@?api=1&map_action=pano&pano=3rStQZFLB_X_o1nWiAi_BQ&heading=248'}
 export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)

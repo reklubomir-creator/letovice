@@ -163,6 +163,11 @@ test('U Královce keeps the existing flat garage and clears the playground',()=>
  assert.deepEqual(g[4],[])
  assert.deepEqual(buildings.get(g[0]).rings[0].flat(),g[3][0].map(v=>v/10))
  assert.notEqual(kralovceGreenGarage.roofTone,kralovceGreenGarage.coping)
+ const ring=buildings.get(g[0]).rings[0], e=kralovceGreenGarage.frontEdge
+ assert.deepEqual([ring[e],ring[(e+1)%ring.length]],g[3][0].slice(e*2,e*2+4).reduce((p,x,i)=>{if(i%2)p.at(-1).push(x/10);else p.push([x/10]);return p},[]))
+ assert.ok(Math.min(ring[e][0],ring[(e+1)%ring.length][0])>Math.max(ring[0][0],ring[1][0]))
+ assert.ok(kralovceGreenGarage.doorStart>0&&kralovceGreenGarage.doorEnd<1)
+ assert.match(kralovceGreenGarage.source,/3rStQZFLB_X_o1nWiAi_BQ/)
  const [px,py]=geo([16.56914,49.54361])
  assert.ok(kralovceStreet.trees.every(([x,y])=>Math.hypot(x-px,y-py)>25))
 })

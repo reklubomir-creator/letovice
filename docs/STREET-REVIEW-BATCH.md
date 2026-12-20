@@ -17,6 +17,6 @@ Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůst
 | Česká u autoservisu Foler | Dvě nízká křídla dílny, tři protější střechy, šest korun a plocha u dílny. | [Podklady](CESKA.md#západní-příjezd-u-autoservisu-foler--pracovní-revize-20-12-2026) |
 | Česká u Ferrokontu | Čtyři nízké haly, dvojice světlíků, plocha u příjezdu a pět korun. | [Podklady](CESKA.md#česká-u-ferrokontu--pracovní-revize-20-12-2026) |
 | Západní konec České pod hrází | Pět střech, sedm korun a doložená plocha u dvora. | [Podklady](CESKA.md#západní-konec-zástavby-pod-hrází--pracovní-revize-20-12-2026) |
-| U Královce u rozcestí | Šest odstínů střech, zelená střecha stávající garáže a devět korun. | [Podklady](HALASOVA.md#u-královce-u-rozcestí-a-podél-svahu--pracovní-revize-20-12-2026) |
+| U Královce u rozcestí | Šest odstínů střech, garáž s bílými vraty podle Street View a devět korun. | [Podklady](HALASOVA.md#u-královce-u-rozcestí-a-podél-svahu--pracovní-revize-20-12-2026) |
 
 Půdorysy budov zůstaly zachované. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Zbývající části Pražské a Třebětínské nejsou v balíku.

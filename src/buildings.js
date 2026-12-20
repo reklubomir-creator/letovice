@@ -331,6 +331,32 @@ function facade(a,b,f){
  // Keep decoration inside the actual facade even at overview zoom,
  // where the per-pixel building depth mask is not available.
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
+ if(b.id===kralovceGreenGarage.id){
+  // The actual stone front has a single sectional door, not a row of generic bays.
+  a.path(fac);c.clip()
+  const g=kralovceGreenGarage, stone=mix(g.wall,shaded,.24)
+  box(0,-h,L,h*1.35,stone)
+  if(s>2){
+   const rowH=.13*s
+   for(let j=1;j*rowH<h*1.1;j++){
+    const y=-h+j*rowH, tint=mix(stone,j%3===0?P.bright:P.ink,j%3===0?.12:.17)
+    box(0,y,L,Math.max(.35,.035*s),tint)
+    for(let i=1;i*.46*s<L;i++)box((i*.46+(j%2)*.22)*s,y,.028*s,rowH,tint)
+   }
+  }
+  box(0,-h,L,.095*s,mix(g.coping,P.shade,.24))
+  if(f.j===g.frontEdge){
+   const x=L*g.doorStart,W=L*(g.doorEnd-g.doorStart),D=Math.min(.76*h,2.1*s*UP)
+   const z=f.outline.slice(0,-2).reduce((p,q)=>Math.abs(q[0]-x-W/2)<Math.abs(p[0]-x-W/2)?q:p)[1]
+   box(x-.06*s,z-D-.055*s,W+.12*s,D+.06*s,mix(g.wall,P.ink,.38))
+   box(x,z-D,W,D,mix(g.door,P.shade,.11+.27*a.t))
+   if(s>1.3){
+    for(let j=1;j<5;j++)box(x,z-D+j*D/5,W,.033*s,mix(g.door,g.wall,.53))
+    for(const dy of [.14,.44,.74])box(x+.72*W,z-D+dy*D,.13*W,.075*D,g.glass)
+   }
+  }
+  c.restore();return
+ }
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
  if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar','ceska-workshop','ceska-ferrokont',ceskaServiceHall.kind].includes(kind)){c.restore();return}
