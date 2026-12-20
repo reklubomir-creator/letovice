@@ -1,3 +1,5 @@
+import {ceskaServiceHall} from '../src/ceska-services.js'
+import {special} from '../src/buildings.js'
 import {ceskaKretinkaBridge,ceskaKretinkaParapet} from '../src/ceska-west-bridge.js'
 import {rybnikyNativity} from '../src/rybniky-nativity.js'
 import {dopazForecourt} from '../src/prazska-front.js'
@@ -95,4 +97,12 @@ test('Česká parapet stays on the northern shoulder of the original bridge',()=
   assert.ok(gap(p,[x,y],[X,Y])<l.w/2+1)
  }
  assert.equal(ceskaKretinkaParapet({id:338711226,bridge:1}),null)
+})
+
+test('Technical Services correction is a low roof on its original street-side hall',()=>{
+ const h=ceskaServiceHall,b=buildings.get(h.id)
+ assert.deepEqual(special.get(h.id),[h.wallTone,h.roofTone,1,h.wall,h.kind])
+ assert.deepEqual(b.rings[0].flat(),footprintIds.get(h.id).map(x=>x/10))
+ assert.ok(b.roof.length&&b.roof[0].filter((_,i)=>i%3===2).every(z=>z*h.roofScale/10<1.6))
+ assert.ok(!special.has(113989551),'adjacent dark-roofed building remains independent')
 })

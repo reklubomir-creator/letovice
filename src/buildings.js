@@ -1,3 +1,4 @@
+import {ceskaServiceHall} from './ceska-services.js'
 import {westStreetAuditRoofs} from './west-street-audit.js'
 import {trebetinskaStreetRoofs} from './trebetinska-front.js'
 import {trebetinChapel,trebetinChapelRoof} from './trebetin-chapel.js'
@@ -62,6 +63,7 @@ const shops={
 }
 export const special=new Map([
  ...schoolBuildingSpecs,
+ [ceskaServiceHall.id,[ceskaServiceHall.wallTone,ceskaServiceHall.roofTone,ceskaServiceHall.levels,ceskaServiceHall.wall,ceskaServiceHall.kind]],
  ...castleCourtSpecs,
  [pruchodni.id,['#e4e0d8','#797b7c',pruchodni.levels,pruchodni.eave,'apartments']],
  ...elektroStyles,
@@ -329,7 +331,7 @@ function facade(a,b,f){
  if(f.passage||f.sloped||!a.zbuf){a.path(fac);c.clip()}
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
- if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar'].includes(kind)){c.restore();return}
+ if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar',ceskaServiceHall.kind].includes(kind)){c.restore();return}
  if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='nadrazni-annex'){
@@ -1126,7 +1128,7 @@ function surfaces(a,b){
   b.roofKey=zbuf?.face(b.id,b.flat[0].map(p=>[...p,zh+wall]))
   return
  }
- const [xyz,faces]=b.roofData,pts=[],r=b.id===trebetinChapel.id?1:westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.65:kind==='school-workshops'?.16:.735)
+ const [xyz,faces]=b.roofData,pts=[],r=b.id===ceskaServiceHall.id?ceskaServiceHall.roofScale:b.id===trebetinChapel.id?1:westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.65:kind==='school-workshops'?.16:.735)
  for(let i=0;i<xyz.length;i+=3){
   let z=H+(kind!=='square-cross'&&kind!=='valea'&&kind!=='farm-court'&&b.id!==trebetinChapel.id&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
@@ -1285,7 +1287,7 @@ function drawRoof(a,b){
    c.restore()
    line([A,B],edge,Math.min(1.6,s*.23))
    if(s>1.25)line(ps.slice(2),P.bright+'bf',s*.175)
-   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ceska-front','valea','farm-court'].includes(kind)){
+   if(s>2.7&&dx<0&&l>10*s&&tail.length>1&&Math.abs(dy/dx)<.81&&!['arts','church','chapel','town','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar',ceskaServiceHall.kind,'ceska-front','valea','farm-court'].includes(kind)){
     for(let d=.25;d<.9;d+=.51){
      const [wx,wy]=xy(xy(A,B,d),xy(K,L,d),.42),W=.84*s
      box(wx-W,wy-W,W*2,W*1.25,P.ink);box(wx-W*.62,wy-W*.83,1.22*W,W*.83,b.id%4?P.gold:P.shade)
@@ -1304,7 +1306,7 @@ function drawRoof(a,b){
     box(x-W*.6,y-H,W*1.2,.14*s,mix('#58534a',P.snow,.6))
    }
   }
-  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar','ice-yard-annex','valea','farm-court'].includes(kind)){
+  if(s>1.05&&!['church','chapel','garage','utility','apartments','small-sacred','penny','retail-east','square-150','bus-terminal','square-679','square-148','square-cross','letokruh','nursery-trebetinska','school','school-workshops','mrazek-works','viaduct-solar',ceskaServiceHall.kind,'ice-yard-annex','valea','farm-court'].includes(kind)){
    const peaks=[]
    for(let i=0;i<pts.length;i++)if(xyz[i*3+2]>17)peaks.push([pts[i],xyz[i*3+2]])
    peaks.sort((a,b)=>b[1]-a[1])

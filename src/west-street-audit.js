@@ -67,7 +67,13 @@ export const ceskaKretinka={
   [-609.1,-449.9,7,false],[-639.3,-406.8,7,false],[-612.7,-406.5,8,false],
   [-602.2,-399,8,false],[-592.8,-383.5,7,false],[-707.1,-446,7,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka]
+export const ceskaServicesFront={
+ key:'Česká u Technických služeb',
+ roofTones:[],
+ trees:[[-559.7,-352.6,5,false],[-542.5,-367.6,8,false],[-518.2,-360.4,7,false],[-502,-391.8,5,false],
+  [-601.3,-441.3,7,false],[-586.8,-445.5,6,false],[-486,-380.4,7,false],[-509,-397.9,6,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

@@ -11,3 +11,8 @@ Kontrola 19. 12. 2026. Souřadnice z místních adresních bodů RÚIAN, fasády
 
 - [ČÚZK – Česká od západního příjezdu přes Křetínku k východnímu objektu](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56405,49.54995,16.56675,49.55125&bboxSR=4326&imageSR=4326&size=1080,520&format=jpg&f=image). Na severní straně zřetelně vystupuje světlá mostní hrana. Je zakreslená stylizovanou nízkou parapetní hranou pouze na této straně a mimo jízdní profil OSM 503949241. Výška a přesná konstrukce nejsou z ortofota měřené; protější strana, niveleta, šířka a osy mostu se nemění.
 - Dvanáct rozpoznatelných korun na příjezdech mimo vozovku a koryto, tři odlišené odstíny střech. Bez smyšleného souvislého chodníku, stání, nového vjezdu nebo přesunu schválených obchodů na České.
+
+## Navazující úsek k Technickým službám – pracovní revize 20. 12. 2026
+
+- [ČÚZK, úsek od mostu po odbočení u areálu](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56582,49.54962,16.56769,49.55096&bboxSR=4326&imageSR=4326&size=748,536&format=jpg&f=image). Podlouhlá hala 113989330 má oproti dřívějšímu vysokému modelu nízkou světlou plechovou střechu. Zachován půdorys a tvar střešní sítě; dřívější obecná barva nahrazena tímto doloženým modelem, upravena její výška a barva; svislé rozměry jsou výtvarný odhad. Samostatný sousední objekt 113989551 si ponechal potvrzenou tmavou střechu. Nepřidány odhadnuté dveře, obytná střešní okna ani komín na hale.
+- Podél oblouku a odbočky doplněno osm doložených korun. Šířka a vedení České, napojení a most zůstávají. Průchod a stání v soukromém areálu nejsou potvrzené, proto se nepřidávají; nejde o revizi jeho zadní části.
