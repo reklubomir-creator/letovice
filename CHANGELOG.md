@@ -1,3 +1,7 @@
+# 1.9.14.109
+
+- Podlesí od Halasovy k prvnímu ohybu: čtyři stromy na břehu Křetínky a opravená tmavě šedá střecha podle ortofota. Chodníky a jízdní trasy beze změny.
+
 # 1.9.14.108
 
 - Halasova mezi Lesnou a Podlesím: doplněna dlažba chodníků, krátké jižní zalomení u křižovatky a odstraněna fiktivní středová čára. Most a jízdní trasy beze změny.

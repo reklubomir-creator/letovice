@@ -61,6 +61,7 @@ export const westOfRailRoofs = new Map([
  [113989163,'#705658'],
  [113988450,'#8c5c4d'],
  [113990058,'#65625d'],
+ [113989935,'#59616a'], // Podlesí: the northern roof of the pair is slate-grey on the orthophoto.
  [113988489,'#8f5d4f'],
  [113988520,'#92624f'],
 ])

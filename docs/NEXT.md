@@ -1,13 +1,12 @@
-# Checkpoint 20.12.2026 – 1.9.14.108
+# Checkpoint 20.12.2026 – 1.9.14.109
 
+- Podlesí od Halasovy k prvnímu ohybu: [zelený pás se čtyřmi stromy, šedá střecha a doložené omezení chodníku](PODLESI.md). Ruční přejímka čeká.
+- Další noční úsek: Halasova od Lesné na západ k odbočení Na Lavičkách. Ověřit návaznost chodníku u Lesné a kde zástavba končí; neměnit již ověřený úsek na východ od Lesné. Jižní pokračování Podlesí není součástí 1.9.14.109.
 - Vydání [f4fe7d6](https://github.com/reklubomir-creator/letovice/commit/f4fe7d6373537615ac7c11a83a97d874c4a74ed1): [Pages #582](https://github.com/reklubomir-creator/letovice/actions/runs/50560252322) build i nasazení úspěšné. 486/486 testů, čtyři pohledy včetně mobilního dne a noci, tři upravené moduly shodné na živém webu. [Halasova u Podlesí](https://letovice.lubarek.cz/#map=49.54251,16.56961,18,2&era=now).
 - Halasova mezi Lesnou a Podlesím: [oboustranné chodníky, krátké jižní zahnutí, severní konec před travnatým rohem](HALASOVA.md). Beze změn mostu a tras. Ruční přejímka čeká.
-- Další noční úsek: Podlesí od jižní hrany křižovatky s Halasovou po první esíčko kolem č. 7–9. Ověřit, kde skutečně začíná dlažba nebo zelený pás a kam sahají opěrné zídky; neprotahovat chodník z Halasovy bez podkladu. Na Halasově zbývá západně od Lesné.
 - Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
-- Noční revize, U Královce: [dvě plochy hřiště, prolézačka, stůl a jehličnan](PLAYGROUNDS.md). Přejímka čeká.
 - U č. 8 východ bez plotu, dvě rovnoběžná ramena navázaná do zdi; chodník od Karlova až za č. 8 a doplněná dvorní křídla. [Podklady a omezení](NADRAZNI.md).
-- Karlov Gym nezasahuje do Nádražní. U č. 8 má parkoviště obvodový plot a otevřený vjezd, přední vstup odstraněn. [Podklady](NADRAZNI.md).
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
 - Železniční most u Stvolové: ověřen betonový otvor a světlé zábradlí, bez doložené cesty či vodoteče pod ním. [Inventář](RAIL-INVENTORY.md).
 - Animace složení a rozložení dotykového displeje zachovává polohu, zoom i natočení; [ověření](FOLD-VIEWPORT.md).

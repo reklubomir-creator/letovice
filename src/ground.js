@@ -1,3 +1,4 @@
+import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaReviewedRoad} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniParking} from './pruchodni-front.js'
@@ -789,7 +790,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const exclusionTrees=intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees
  const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
