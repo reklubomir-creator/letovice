@@ -13,3 +13,9 @@ Pracovní revize západní části; dál po Purkyňově směrem na Třebětín s
 
 - Doplněna severní dlažba za ústím P. Františka Krchňáka po oblouk u Příční; ve vjezdech povrch pokračuje. Přes boční vozovky se nekreslí zebra ani zkratka. Na jihu zůstává krajnice bez souvislého chodníku, ani zaparkované auto na trávě není podklad pro nové stání.
 - Generická středová čára se nevykresluje na zbývající části Purkyňovy; Třebětínská se v této dávce nemění. Deset barev střech podle ortofota, beze změn půdorysů. Dlažba je jen vizuální vrstva, dopravní trasy a šířka vozovky se nemění.
+
+### Podrobná oprava po kontrole
+
+Při druhém průchodu stejným ortofotem doplněno šest zřetelných hmot za domy (bez domyšlených otvorů), deset povrchů vjezdů, dvorů a účelových cest, tři výrazné zahradní bazény a třináct korun. Zahrnut je dlouhý příjezd do zadní zahrady na severu i jižní příjezd podél zeleného pásu. Povrchy nedostaly navigační průjezd ani parkovací místa. Výšky přístaveb a terénní materiály jsou stylizované, jejich poloha vychází z ortofota.
+
+Podle srpnového panoramatu č. 123/19 je zřetelná nízká dvoupodlažní hmota, žlutozelená stěna s tlumenými lososovými pruhy a červenohnědá střecha. Půdorys i orientace domu zůstaly. Data vozovky a chodníku, i jejich používání simulací, se nemění.

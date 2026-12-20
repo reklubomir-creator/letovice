@@ -1,3 +1,4 @@
+import {purkynovaYardTrees} from './purkynova-yards.js'
 // Reviewed from ČÚZK orthophotos. Heights are stylised; don't infer entrances.
 export const halasovaWest={
  key:'Halasova',
@@ -143,7 +144,7 @@ export const purkynovaEastFront={
  roofTones:[[394959449,'#6e5a56'],[394959822,'#875d50'],[394959824,'#a57050'],[394959909,'#955f48'],
   [394959474,'#9b6049'],[394959469,'#a36b4d'],[394959635,'#965e43'],[394959878,'#ac7655'],
   [394959837,'#95664d'],[394959551,'#9d573c']],
- trees:[],
+ trees:purkynovaYardTrees,
 }
 export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))

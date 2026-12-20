@@ -1,3 +1,4 @@
+import {purkynovaYardSurfaces} from './purkynova-yards.js'
 import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint,purkynovaEastWalk} from './purkynova-west.js'
 import {naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
@@ -181,7 +182,7 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...naKopeckuSurfaces.map(({id})=>id)])
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)

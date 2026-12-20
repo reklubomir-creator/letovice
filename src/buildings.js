@@ -1,3 +1,4 @@
+import {purkynovaYardInfill} from './purkynova-yards.js'
 import {naKopeckuInfill} from './na-kopecku-infill.js'
 import {naPozaruInfill} from './na-pozaru-infill.js'
 import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from './ceska-services.js'
@@ -64,7 +65,9 @@ const shops={
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
 }
 export const special=new Map([
+ [394959474,['#c5c28d','#8b4e41',2,5.75,'house']], // Purkyňova 123/19, striped two-storey frontage.
  ...[...naPozaruInfill,...naKopeckuInfill].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'utility']]),
+ ...purkynovaYardInfill.map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'purkynova-outbuilding']]),
  ...schoolBuildingSpecs,
  ...ceskaFolerWorkshops,
  ...ceskaFerrokontHalls,
@@ -362,7 +365,7 @@ function facade(a,b,f){
  }
  if(f.sloped&&fac.some(p=>p[1]>0))box(0,0,L,Math.max(...fac.map(p=>p[1])),mix(shaded,P.stone,.55))
  if(dx<(block?.45:2)||s<(block?.35:.48)||len<1.6){c.restore();return}
- if(['station-shed','ice-yard-annex','viaduct-low','viaduct-solar','ceska-workshop','ceska-ferrokont',ceskaServiceHall.kind].includes(kind)){c.restore();return}
+ if(['purkynova-outbuilding','station-shed','ice-yard-annex','viaduct-low','viaduct-solar','ceska-workshop','ceska-ferrokont',ceskaServiceHall.kind].includes(kind)){c.restore();return}
  if(paintPruchodniFront(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(drawReviewedSchool(a,b,f,{L,h,tint:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(kind==='nadrazni-annex'){
@@ -596,6 +599,11 @@ function facade(a,b,f){
    box(X+W*.48,-2.92*s,.10*s,2.91*s,'#bec2bf');box(X,-.96*s,W,.09*s,'#a9b5b4')
   }
   c.restore();return
+ }
+ if(b.id===394959474){
+  const tone=mix('#ba927d',P.shadow,.16+a.t*.22)
+  box(0,-h*.83,L,h*.16,tone)
+  box(0,-h*.45,L,h*.15,tone)
  }
  if(kind==='garage'||kind==='utility'){
   box(0,-.26*s,L,.26*s,mix(shaded,P.stone,.52))
