@@ -1,3 +1,4 @@
+import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint} from './purkynova-west.js'
 import {naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
@@ -392,9 +393,14 @@ export function ground(a,data,trees){
   c.restore()
  }
  const walkPavers=mix(P.pave,P.snow,.66)
+ const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
   const stroke=rail||k==='platform'?line:streetLine
+  const markCenter=()=>{
+   const reach=purkynovaCenterPaint(l)
+   if(reach===null||reach.length>1)stroke(reach===null?path:terrainRing(reach,false).map(proj),P.snow+'b0',.18*s,[2.8*s,3.8*s])
+  }
   if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
@@ -408,7 +414,7 @@ export function ground(a,data,trees){
     else{
      c.fillStyle=havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
      c.fill('evenodd')
-     if(major&&s>1){c.save();c.clip('evenodd');stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s]);c.restore()}
+     if(major&&s>1){c.save();c.clip('evenodd');markCenter();c.restore()}
     }
    }
    return
@@ -440,6 +446,8 @@ export function ground(a,data,trees){
    if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
    stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.walkPavers?walkPavers:P.snow,W)
+   const purkynova=purkynovaWalkPaint(l,purkynovaRoad)
+   if(purkynova.length>1)stroke(terrainRing(purkynova,false).map(proj),mix(P.pave,P.snow,.30),W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
    if(l.id===kralovceCycleSurface.id&&k==='cycleway'){
     const end=Math.min(l.len,kralovceCycleSurface.length),n=Math.max(2,Math.ceil(end/2))
@@ -448,7 +456,7 @@ export function ground(a,data,trees){
    }
   }else{
    stroke(path,havelBrickLinks.has(l.id)?brick:k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road,W)
-   if(major&&s>1)stroke(path,P.snow+'b0',.18*s,[2.8*s,3.8*s])
+   if(major&&s>1)markCenter()
    if(major&&s>2){for(let side of [-.32,.32]){
     const p=l.pts.map((_,i)=>at(l,l.d[i],side*l.w))
     stroke(p,P.edge+'4d',.25*s)
