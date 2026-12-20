@@ -38,7 +38,7 @@ import {railDepthFaces} from './rail-depth.js'
 import {cemeteryLayout,drawCemetery} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from './bridge.js'
 import {railPoint} from './rail.js'
-import {random,along,intersects,inside,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
+import {random,along,intersects,inside,pointIn,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
 import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
@@ -731,8 +731,10 @@ export function ground(a,data,trees){
 
   }
  }
+ const westPavedHere=zones.filter(z=>westStreetPavedIds.has(z.id))
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine,landmark=false)=>{
+  if(westPavedHere.some(z=>inside([X,Y],z.b)&&pointIn([X,Y],z.rings[0])))return
   if(!landmark&&Math.hypot(X-bartovaChestnut.p[0],Y-bartovaChestnut.p[1])<bartovaChestnut.clear)return
   // No trunks or crowns within the wash apron and its road approach.
   const wx=X-58,wy=Y+1393,wu=.40*wx+.916515*wy,wv=.916515*wx-.40*wy

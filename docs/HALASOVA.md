@@ -17,3 +17,8 @@
 
 - [ČÚZK – od Halasovy nahoru k zahradám](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56594,49.54148,16.56734,49.54388&bboxSR=4326&imageSR=4326&size=560,960&format=jpg&f=image). Po celé evidované ose Na Lavičkách ověřena zástavba; sedm střech má doložené odstíny a přibyly čtyři koruny mimo vozovku. Rozlišeny světle šedá horní střecha, spodní tmavá stavba a červená střecha v severní skupině.
 - U ústí zůstává šikmý nájezd od Halasovy, bez prodloužení chodníku přes odbočku. Navazující zastíněné lesní cesty, soukromé vjezdy a rozsah zpevnění nepřeznačeny. Nepřidáno veřejné parkování.
+
+## Lesná – pracovní revize 20. 12. 2026
+
+- [ČÚZK – Lesná od Halasovy po jižní konec zástavby](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56686,49.53935,16.56911,49.54188&bboxSR=4326&imageSR=4326&size=900,1012&format=jpg&f=image). Stávající asfaltové rozšíření na vnitřní straně zatáčky je vidět jako souvislá plocha, kterou dříve nahrazovala jen úzká osa vozovky. Doplněna plocha, nikoli nová odbočka nebo parkovací místa; soukromé vjezdy a napojení na Halasovu se nemění.
+- Opraveny odstíny sedmnácti doložených střech a doplněno sedm korun mimo vozovku. Souvislý veřejný chodník není z podkladu patrný; nenahrazovat ho řadou vjezdů.

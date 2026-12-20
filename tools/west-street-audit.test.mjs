@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -37,4 +37,13 @@ test('The opposite-bank surface joins Lesná without adding a route or crossing 
  }
  const lesna=city.lines.find(l=>l.id===113989206)
  assert.ok(Math.min(...lesna.pts.slice(1).map((b,i)=>gap(ring[0],lesna.pts[i],b)))<lesna.w/2)
+})
+
+test('Lesná elbow widens existing asphalt without parks, alterations to road axes or blocked houses',()=>{
+ const {id,ring}=lesnaBend,road=city.lines.find(l=>l.id===113989206)
+ const z=city.zones.find(z=>z.id===id)
+ assert.equal(z.k,'paved')
+ assert.ok(!city.lines.some(l=>l.id===id))
+ assert.ok(ring.some(p=>Math.min(...road.pts.slice(1).map((b,i)=>gap(p,road.pts[i],b)))<road.w/2))
+ assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
 })

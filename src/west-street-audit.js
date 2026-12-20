@@ -18,7 +18,20 @@ export const naLavickach={
  ],
  trees:[[-568.4,532,6,false],[-537.2,475.2,7,false],[-526,376.8,6,false],[-543,526.7,6,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach]
+export const lesna={
+ key:'Lesná',
+ roofTones:[
+  [113988427,'#68504c'],[113988480,'#896651'],[113988509,'#755347'],
+  [113988546,'#97664b'],[113988558,'#87674e'],[113988743,'#505158'],
+  [113988956,'#5c5960'],[113988959,'#795449'],[113989197,'#5d5056'],
+  [113989240,'#655555'],[113989327,'#a2523e'],[113989348,'#775447'],
+  [113989414,'#4e4b54'],[113989484,'#5c4d48'],[113989832,'#b3b0a7'],
+  [113990070,'#67737b'],[481032009,'#9b544d'],
+ ],
+ trees:[[-499.2,566.7,8,false],[-466.1,588.7,7,false],[-446.1,594,8,false],
+ [-409.3,644,6,false],[-400.8,665.2,8,false],[-409.9,677.4,5,false],[-395.6,686,7,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -37,5 +50,11 @@ function strip(pts,w){
  })
  return [...side(1),...side(-1).reverse()]
 }
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)}]
+// Existing asphalt flare at the elbow; private driveway continuations excluded.
+export const lesnaBend={id:-170344,ring:[
+ [-460,606.2],[-453.1,609],[-446.6,610.4],[-439.6,612.9],[-434.7,619.6],
+ [-431.4,627.1],[-428.5,637.3],[-433.4,639.6],[-439.4,640.4],[-447.3,645.4],
+ [-451.3,645.7],[-452.2,641.5],[-451.5,632.3],[-452.2,624.3],[-455.5,615.7],
+]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))
