@@ -1,3 +1,4 @@
+import {naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
@@ -178,6 +179,7 @@ function prazskaWash(a,data){
   }
  })
 }
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...naKopeckuSurfaces.map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
@@ -189,7 +191,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const yardPaving=k==='paved'&&naPozaruSurfaceIds.has(z.id)
+  const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
   const col=yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
@@ -741,7 +743,7 @@ export function ground(a,data,trees){
 
   }
  }
- const westPavedHere=zones.filter(z=>westStreetPavedIds.has(z.id)||naPozaruSurfaceIds.has(z.id))
+ const westPavedHere=zones.filter(z=>westStreetPavedIds.has(z.id)||yardSurfaceIds.has(z.id))
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine,landmark=false)=>{
   if(westPavedHere.some(z=>inside([X,Y],z.b)&&pointIn([X,Y],z.rings[0])))return

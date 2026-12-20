@@ -1,3 +1,4 @@
+import {naKopeckuInfill,naKopeckuSurfaces} from '../src/na-kopecku-infill.js'
 import {naPozaruInfill,naPozaruSurfaces} from '../src/na-pozaru-infill.js'
 import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from '../src/ceska-services.js'
 import {special} from '../src/buildings.js'
@@ -209,4 +210,24 @@ test('Na Požáru adds distinct outbuildings and a private yard surface without 
  assert.ok(Math.min(...drive.ring.map(toRoad))<road.w/2+1.6)
  assert.ok(drive.ring.every(p=>toRoad(p)>1.8))
  assert.ok(pool.ring.every(p=>pointIn(p,patio.ring)))
+})
+
+
+test('Na Kopečku renders a private apron and pool without adding a route or parking',()=>{
+ const road=city.lines.find(l=>l.id===36932456)
+ const offset=p=>Math.min(...road.pts.slice(1).map((b,i)=>gap(p,road.pts[i],b)))
+ const [apron,pool]=naKopeckuSurfaces
+ assert.ok(apron.ring.every(p=>offset(p)>1.4))
+ assert.ok(Math.min(...apron.ring.map(offset))<road.w/2+1.6)
+ for(const {id,k,ring} of naKopeckuSurfaces){
+  assert.equal(city.zones.find(z=>z.id===id).k,k)
+  assert.ok(!city.lines.some(l=>l.id===id))
+  assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
+ }
+ for(const {id,ring} of naKopeckuInfill){
+  assert.deepEqual(buildings.get(id).rings[0],ring)
+  assert.ok(ring.every(p=>offset(p)>road.w/2))
+  assert.ok(city.buildings.filter(b=>b.id!==id).every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
+ }
+ assert.ok(pool.ring.every(p=>offset(p)>10))
 })

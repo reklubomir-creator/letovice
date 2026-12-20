@@ -124,7 +124,14 @@ export const naPozaru={
  trees:[[-241.9,-278.8,8,false],[-243.6,-250.0,7,false],[-270.1,-260.5,7,false],[-268.3,-240.4,6,false],[-243.6,-228.4,7,false],
   [-195.0,-243.4,8,false],[-240.5,-169.9,7,false],[-249.4,-152.8,7,false],[-240.4,-142.2,7,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru]
+export const naKopecku={
+ key:'Na Kopečku',
+ roofTones:[[412609059,'#754a39'],[412609136,'#875145'],[412609118,'#896156'],[412609140,'#565658'],
+  [412609119,'#565657'],[412609143,'#aaa7a3'],[113988849,'#8b8880'],[481032015,'#765047'],
+  [412609141,'#5d616a'],[412609137,'#97664b'],[412609050,'#8a6c58'],[412609142,'#aaa9a1']],
+ trees:[[-391.89, -282.39, 7, false], [-394.74, -274.02, 6, false], [-419.36, -266.22, 7, false], [-418.0, -251.01, 6, false], [-377.42, -232.18, 6, false], [-375.69, -225.33, 7, false], [-391.65, -203.65, 8, false], [-394.62, -175.88, 6, false], [-390.78, -159.72, 8, false], [-350.32, -203.27, 7, false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

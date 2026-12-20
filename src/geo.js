@@ -1,3 +1,4 @@
+import {naKopeckuInfill,naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruInfill,naPozaruSurfaces} from './na-pozaru-infill.js'
 import {westStreetPaved} from './west-street-audit.js'
 import {dopazForecourt} from './prazska-front.js'
@@ -302,7 +303,7 @@ export function cityData(city,sq){
   if(z.id===northSquareParking.id){z.rings=[northSquareParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=northSquareParking.bays}
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }
- for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring)})
+ for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces,...naKopeckuSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring)})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
@@ -369,7 +370,7 @@ export function cityData(city,sq){
    return {...b,id,x,y,b:bb,rings:[ring],roof:[],streetFace}
   })
  })
- for(const {id,ring,ridge} of [...nadrazniInfill,...naPozaruInfill]){
+ for(const {id,ring,ridge} of [...nadrazniInfill,...naPozaruInfill,...naKopeckuInfill]){
   const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id,k:'shed',l:1,rings:[ring],roof:nadrazniInfillRoof(ring,ridge),b,x,y})
  }
