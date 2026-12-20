@@ -1,4 +1,4 @@
-# Letovice: pracovní balík pěti úseků, 20. 12. 2026
+# Letovice: pracovní balík šesti úseků, 20. 12. 2026
 
 Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůstaly při revizi netknuté. Žádné automatické vydání.
 
@@ -10,4 +10,6 @@ Ruční přejímka je společná. Veřejná verze 1.9.14.117 a větev main zůst
 | Na Lavičkách | Sedm odstínů střech a čtyři koruny; napojení a pěší síť beze změny. | [Podklady](HALASOVA.md#na-lavičkách--pracovní-revize-20-12-2026) |
 | Lesná | Asfaltové rozšíření zatáčky, sedmnáct odstínů střech a sedm korun. | [Podklady](HALASOVA.md#lesná--pracovní-revize-20-12-2026) |
 
-Střechy nejsou nově modelované budovy. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Jižní Podlesí ani zbývající části těchto dvou ulic nejsou v balíku.
+| Jižní Podlesí | Krajnice, jedenáct odstínů střech, šest korun u vody. | [Podklady](PODLESI.md#jižní-podlesí--pracovní-revize-20-12-2026) |
+
+Střechy nejsou nově modelované budovy. Nové asfaltové plochy jsou zakreslené jako povrch, nikoli nová navigační trasa. Tituly ulic neznamenají celou Pražskou nebo Třebětínskou. Zbývající části Pražské a Třebětínské nejsou v balíku.

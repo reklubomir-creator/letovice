@@ -31,7 +31,18 @@ export const lesna={
  trees:[[-499.2,566.7,8,false],[-466.1,588.7,7,false],[-446.1,594,8,false],
  [-409.3,644,6,false],[-400.8,665.2,8,false],[-409.9,677.4,5,false],[-395.6,686,7,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna]
+export const southPodlesi={
+ key:'Podlesí jih',
+ roofTones:[
+  [113988544,'#8b624b'],[113988753,'#8d503d'],[113988779,'#a05a43'],
+  [113988844,'#80514b'],[113989076,'#8d4b44'],[113989169,'#6d6960'],
+  [113989234,'#8f6254'],[113989332,'#645053'],[113989575,'#794c48'],
+  [113990027,'#86614c'],[113990202,'#726b63'],
+ ],
+ trees:[[-288.5,639.3,5,false],[-282.7,652.9,8,false],[-282.2,660.7,7,false],
+  [-279.5,672.4,8,false],[-277.8,691,7,false],[-273.7,702.7,8,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -56,5 +67,10 @@ export const lesnaBend={id:-170344,ring:[
  [-431.4,627.1],[-428.5,637.3],[-433.4,639.6],[-439.4,640.4],[-447.3,645.4],
  [-451.3,645.7],[-452.2,641.5],[-451.5,632.3],[-452.2,624.3],[-455.5,615.7],
 ]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend]
+// Existing small road-edge flare. It is not marked parking or a new turn.
+export const podlesiShoulder={id:-170345,ring:[
+ [-296.1,697.7],[-292.3,698.5],[-291,703.3],[-288.9,708.8],[-286.7,711],
+ [-287.4,715.2],[-293.6,718],[-295.2,716],
+]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))

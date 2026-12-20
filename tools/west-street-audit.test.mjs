@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend} from '../src/west-street-audit.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -17,7 +17,7 @@ test('Ortofoto street roof overrides are individual and do not move footprints',
  assert.equal(westStreetAuditRoofs.size,westStreetSections.flatMap(s=>s.roofTones).length)
  for(const [id,tone] of westStreetAuditRoofs){
   assert.match(tone,/^#[a-f0-9]{6}$/)
-  assert.deepEqual(buildings.get(id).rings[0].flat().map(x=>Math.round(x*10)),footprintIds.get(id))
+  assert.deepEqual(buildings.get(id).rings[0].flat(),footprintIds.get(id).map(x=>x/10))
  }
 })
 for(const {key,trees} of westStreetSections)test(key+': reviewed trees stay away from roads and buildings',()=>{
@@ -46,4 +46,15 @@ test('Lesná elbow widens existing asphalt without parks, alterations to road ax
  assert.ok(!city.lines.some(l=>l.id===id))
  assert.ok(ring.some(p=>Math.min(...road.pts.slice(1).map((b,i)=>gap(p,road.pts[i],b)))<road.w/2))
  assert.ok(city.buildings.every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
+})
+
+test('Podlesí shoulder joins the existing road and stays clear of buildings, river and rail',()=>{
+ const {id,ring}=podlesiShoulder,road=city.lines.find(l=>l.id===147025592)
+ assert.ok(city.zones.some(z=>z.id===id&&z.k==='paved'))
+ assert.ok(!city.lines.some(l=>l.id===id))
+ assert.ok(ring.some(p=>road.pts.slice(1).some((b,i)=>gap(p,road.pts[i],b)<road.w/2)))
+ for(const p of ring){
+  assert.ok(city.lines.filter(l=>near(p,l.b,14)&&['stream','river','rail'].includes(l.k)).every(l=>l.pts.slice(1).every((b,i)=>gap(p,l.pts[i],b)>l.w/2)))
+  assert.ok(!city.buildings.some(b=>near(p,b.b,1)&&pointIn(p,b.rings[0])))
+ }
 })
