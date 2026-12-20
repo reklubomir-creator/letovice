@@ -1,3 +1,4 @@
+import {dopazForecourt} from './prazska-front.js'
 import {halasovaWalks} from './halasova-front.js'
 import {nadrazniMiddleWalks} from './nadrazni-middle.js'
 import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset,nadrazniInfill,nadrazniInfillRoof} from './nadrazni-front.js'
@@ -288,6 +289,7 @@ export function squareAccessGap(p){
 }
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
+ zones.push({...dopazForecourt,k:'paved',b:bounds(dopazForecourt.rings[0])})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true

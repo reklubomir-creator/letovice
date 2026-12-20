@@ -9,7 +9,7 @@ test('Parked cars stay on mapped parking polygons',()=>{
  const buses=vehicles.filter(c=>c.depot)
  assert.ok(buses.length>0)
  for(const bus of buses){
-  assert.ok(stationDepotBays.some(([x,y])=>x===bus.x&&y===bus.y))
+  if(!bus.truckYard)assert.ok(stationDepotBays.some(([x,y])=>x===bus.x&&y===bus.y))
   const dx=Math.cos(bus.angle),dy=Math.sin(bus.angle)
   for(const u of [-5,0,5])for(const v of [-1.2,0,1.2]){
    const p=[bus.x+dx*u-dy*v,bus.y+dy*u+dx*v]

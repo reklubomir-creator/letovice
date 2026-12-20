@@ -1,3 +1,4 @@
+import {dopazCanopy} from './prazska-front.js'
 import {trebetinChapel} from './trebetin-chapel.js'
 import {elektro} from './photo-holiday-lights.js'
 import {fireStation,florian} from './fire-station.js'
@@ -84,7 +85,7 @@ export const places=[
  ['prazska-truck','Odstavné parkoviště kamionů a autobusů',-111,-1552,9,0,[],'Pražská','Kamiony a autobusy stojí převážně po obvodu zpevněné plochy, s volným středem pro manévrování.','kamiony autobusy parking'],
  ['shell-prazska','Shell – Pražská 84b',-115.6,-1798.2,15,4,[260571535],'Pražská 1050/84b','Čerpací stanice Shell s otevřeným žlutočerveným přístřeškem, prodejnou a mycím boxem.','shell benzinka cerpaci stanice palivo'],
  ['prazska-wash','Bezkontaktní myčka',58,-1393,15,3,[],'Pražská · naproti 558/85','Dvouboxová bezkontaktní myčka s červenými sloupy a světlým přístřeškem. Poloha a rozměry jsou orientační podle dodané fotografie.','mycka automycka bezkontaktni wash'],
- ['prazska-fuel','Samoobslužná čerpací stanice',-60.5,-1520.5,12,4,[],'Pražská','Otevřený přístřešek s modrým lemem, červenými sloupy a samoobslužnými stojany.','cerpacka benzinka palivo'],
+ ['prazska-fuel','DOPAZ – samoobslužná čerpací stanice',...dopazCanopy.center,12,4,[],'Pražská 1119/82a','Samoobslužná stanice s otevřeným přístřeškem. Odstavná plocha kamionů je od tankování oddělená.','dopaz cerpacka benzinka palivo',['https://dopaz.cz/cerpaci-stanice/']],
  ['parking-nadrazni','Parkoviště u Nádražní 8',-158.5,-226,12,0,[],'Nádražní · vedle č. 204/8','Malé štěrkové parkoviště bez vyznačených stání u Nádražní. Oplocené, s volným vjezdem. Do budovy č. 8 se nevstupuje přímo z ulice. Nejde o údaj o volných místech.','parkoviste nadrazni'],
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],

@@ -1,4 +1,5 @@
-import {shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
+import {trebetinskaStreetTrees} from './trebetinska-front.js'
+import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -64,9 +65,9 @@ const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
 function prazskaFuel(a){
- const {point,poly,line,s,add,visible}=a,x=-60.5,y=-1520.5
- const [u,v]=point(x,y);if(!visible(u,v,25*s))return
- const angle=-.39,C=Math.cos(angle),S=Math.sin(angle)
+ const {point,poly,line,s,add,visible}=a,{center:[x,y],angle,halfWidth:W,halfDepth:D}=dopazCanopy
+ const [u,v]=point(x,y);if(!visible(u,v,37*s))return
+ const C=Math.cos(angle),S=Math.sin(angle)
  const base=a.cam.height(x,y)
  const p=(u,v,h=0)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
  const rect=(u,v,w,d,h)=>[[u-w,v-d],[u+w,v-d],[u+w,v+d],[u-w,v+d]].map(([u,v])=>p(u,v,h))
@@ -80,10 +81,10 @@ function prazskaFuel(a){
    block(u,0,.20,.20,4.7,'#c63728','#ef5439')
    if(u!==0){block(u+.95,0,.55,.42,1.65,'#d53e2b','#1675bc');block(u+.95,0,.38,.44,1.05,'#344b61','#344b61')}
   }
-  const low=rect(0,0,8.1,4.9,4.7),high=rect(0,0,8.1,4.9,5.15)
+  const low=rect(0,0,W,D,4.7),high=rect(0,0,W,D,5.15)
   for(let i=0;i<4;i++){const j=(i+1)%4;if(low[j][0]<low[i][0])poly([low[i],low[j],high[j],high[i]],'#0875bd','#084c86',.1*s)}
   poly(high,'#b7c8d6','#126baa',.12*s)
-  for(const u of [-4,0,4])line([p(u,-4.9,5.17),p(u,4.9,5.17)],'#859bad',.09*s)
+  for(const u of [-4,0,4])line([p(u,-D,5.17),p(u,D,5.17)],'#859bad',.09*s)
  })
 }
 // Shell Pražská 1050/84b; canopy footprint and translucent strip from ČÚZK.
@@ -185,7 +186,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?z.id===dopazForecourt.id?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -387,7 +388,7 @@ export function ground(a,data,trees){
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
   const stroke=rail||k==='platform'?line:streetLine
-  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
+  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
@@ -464,7 +465,7 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id))
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id))
  const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
  for(let bridge of [0,1]){
@@ -790,7 +791,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const exclusionTrees=intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees
  const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)

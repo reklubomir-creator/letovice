@@ -1,3 +1,4 @@
+import {dopazTruckYard} from './prazska-front.js'
 import {squareParkingId,pointIn,random,distancePath,clamp,intersects} from './geo.js'
 import {roadOverlap} from './road-collision.js'
 import {parkingRate} from './day-rhythm.js'
@@ -53,9 +54,8 @@ export function parkingCategory(zone,buildings){
 export function parkedVehicles(data){
  const all=[],furniture=(data.props||[]).filter(([k])=>['waste_basket','fire_hydrant','bicycle_parking'].includes(k))
  for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
-  if(z.id===985142057){
-   // Aerial reference: heavy vehicles around the perimeter, open manoeuvring yard.
-   const slots=[[-124,-1593,.74,'semi'],[-118,-1599,.74,'semi'],[-143,-1570,.86,'semi'],[-139,-1575,.86,'semi'],[-91,-1580,2.77,'semi'],[-88,-1575,2.77,'semi'],[-131,-1526,-.46,'semi'],[-128,-1519,-.46,'semi'],[-124,-1512,-.46,'semi'],[-120,-1505,-.46,'semi'],[-88,-1499,-1.98,'bus'],[-100,-1557,1.18,'car'],[-95,-1559,1.18,'car'],[-85,-1531,1.18,'car'],[-80,-1518,1.18,'car']]
+  if(z.id===dopazTruckYard.id){
+   const slots=dopazTruckYard.slots
    const r=random(z.id)
    for(const [x,y,angle,kind] of slots){
     const dx=Math.cos(angle),dy=Math.sin(angle),L=kind==='semi'?8.1:kind==='bus'?5.2:2.4,W=kind==='car'?1.1:1.3
