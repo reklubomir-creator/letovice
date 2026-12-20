@@ -85,7 +85,14 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  assert.deepEqual(cardClueSlots({1:20},before,example)[19],{number:20,status:'locked',recorded:true,text:null})
  assert.deepEqual(cardClueSlots({1:20},midnight,example)[19],{number:20,status:'ready',recorded:true,text:example[20]})
  assert.deepEqual(cardClueSlots({1:20},midnight,{})[19],{number:20,status:'missing',recorded:true,text:null})
- assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'missing')
+ const twentyFirst=Date.UTC(2026,11,20,23)
+ assert.equal(cardClueSlots({},twentyFirst-1)[20].status,'locked')
+ assert.equal(cardClueSlots({},twentyFirst)[20].text,'Na stejné ulici zůstaň co včera,\ni dnes tam hledej světlo za večera.')
+ const noon=Date.UTC(2026,11,24,11),fixture={24:'Testovací text, bez skutečné nápovědy.'}
+ assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'locked')
+ assert.equal(cardClueSlots({},noon-1,fixture)[23].status,'locked')
+ assert.equal(cardClueSlots({},noon,fixture)[23].text,fixture[24])
+ assert.equal(cardClueSlots({},noon,{})[23].status,'missing')
  assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })
 

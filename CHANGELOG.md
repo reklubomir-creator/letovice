@@ -1,3 +1,7 @@
+# 1.9.14.119
+
+- Textová nápověda č. 21 v Hrací kartě. Číslo 24 se odemyká ve 12:00 českého času. Bez změny Adventních oken.
+
 # 1.9.14.118 · 20. 12. 2026
 
 - Společně schválená [revize 21 úseků](docs/STREET-REVIEW-BATCH.md): doplněné fasády, chodníky, vjezdy, vedlejší stavby a zeleň; zahrnuje mimo jiné Purkyňovu, Na Požáru, Na Kopečku a Třebětínskou k Rekreační.
