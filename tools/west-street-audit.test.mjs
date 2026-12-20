@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {cityData,pointIn} from '../src/geo.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved} from '../src/west-street-audit.js'
+const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
+const raw=read('city'), city=cityData(raw,read('square'))
+const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
+const buildings=new Map(city.buildings.map(b=>[b.id,b]))
+const gap=(p,a,b)=>{
+ const dx=b[0]-a[0],dy=b[1]-a[1]
+ const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)))
+ return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+}
+const near=([x,y],b,r)=>x>b[0]-r&&x<b[2]+r&&y>b[1]-r&&y<b[3]+r
+test('Ortofoto street roof overrides are individual and do not move footprints',()=>{
+ assert.equal(westStreetAuditRoofs.size,westStreetSections.flatMap(s=>s.roofTones).length)
+ for(const [id,tone] of westStreetAuditRoofs){
+  assert.match(tone,/^#[a-f0-9]{6}$/)
+  assert.deepEqual(buildings.get(id).rings[0].flat().map(x=>Math.round(x*10)),footprintIds.get(id))
+ }
+})
+for(const {key,trees} of westStreetSections)test(key+': reviewed trees stay away from roads and buildings',()=>{
+ for(const [x,y,h] of trees){
+  const p=[x,y]
+  assert.ok(city.lines.filter(l=>near(p,l.b,14)).every(l=>Math.min(...l.pts.slice(1).map((b,i)=>gap(p,l.pts[i],b)))>l.w/2+h*.38),p.join(','))
+  assert.ok(!city.buildings.some(b=>near(p,b.b,1)&&pointIn(p,b.rings[0])),p.join(','))
+ }
+})
+test('The opposite-bank surface joins Lesná without adding a route or crossing the stream',()=>{
+ const {id,ring}=westStreetPaved[0],water=city.lines.find(l=>l.id===1489433934)
+ assert.ok(city.zones.some(z=>z.id===id&&z.k==='paved'))
+ assert.ok(!city.lines.some(l=>l.id===id))
+ for(const p of ring){
+  assert.ok(Math.min(...water.pts.slice(1).map((b,i)=>gap(p,water.pts[i],b)))>water.w/2,p.join(','))
+  assert.ok(!city.buildings.some(b=>near(p,b.b,1)&&pointIn(p,b.rings[0])),p.join(','))
+ }
+ const lesna=city.lines.find(l=>l.id===113989206)
+ assert.ok(Math.min(...lesna.pts.slice(1).map((b,i)=>gap(ring[0],lesna.pts[i],b)))<lesna.w/2)
+})

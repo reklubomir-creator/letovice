@@ -1,3 +1,4 @@
+import {westStreetAuditTrees,westStreetPavedIds} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
 import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
@@ -186,7 +187,7 @@ export function ground(a,data,trees){
  const proj=([x,y])=>point(x,y)
  for(const z of zones){
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
-  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?z.id===dopazForecourt.id?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -791,7 +792,7 @@ export function ground(a,data,trees){
  }
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees,...westStreetAuditTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const exclusionTrees=intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees
  const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)

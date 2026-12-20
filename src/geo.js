@@ -1,3 +1,4 @@
+import {westStreetPaved} from './west-street-audit.js'
 import {dopazForecourt} from './prazska-front.js'
 import {halasovaWalks} from './halasova-front.js'
 import {nadrazniMiddleWalks} from './nadrazni-middle.js'
@@ -290,6 +291,7 @@ export function squareAccessGap(p){
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  zones.push({...dopazForecourt,k:'paved',b:bounds(dopazForecourt.rings[0])})
+ for(const {id,ring} of westStreetPaved)zones.push({id,k:'paved',rings:[ring],b:bounds(ring)})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
