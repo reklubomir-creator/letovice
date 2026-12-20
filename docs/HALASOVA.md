@@ -22,3 +22,8 @@
 
 - [ČÚZK – Lesná od Halasovy po jižní konec zástavby](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56686,49.53935,16.56911,49.54188&bboxSR=4326&imageSR=4326&size=900,1012&format=jpg&f=image). Stávající asfaltové rozšíření na vnitřní straně zatáčky je vidět jako souvislá plocha, kterou dříve nahrazovala jen úzká osa vozovky. Doplněna plocha, nikoli nová odbočka nebo parkovací místa; soukromé vjezdy a napojení na Halasovu se nemění.
 - Opraveny odstíny sedmnácti doložených střech a doplněno sedm korun mimo vozovku. Souvislý veřejný chodník není z podkladu patrný; nenahrazovat ho řadou vjezdů.
+
+## U Královce u rozcestí a podél svahu – pracovní revize 20. 12. 2026
+
+- [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56580,49.54260,16.56920,49.54525&bboxSR=4326&imageSR=4326&size=1360,1060&format=jpg&f=image). Šest doložených odstínů střech v okolí, mezi nimi tmavá střecha u lesa, cihlová krytina u rozcestí a světlé křídlo. Zelená plocha se světlým lemem patří ke střeše už zakreslené nízké garáže 1330868152, není to nový dopravní ostrůvek. Garáž si ponechává půdorys i výšku.
+- Devět jednotlivých korun u zahrad a v trávě, mimo vozovku, domy a plochu hřiště. Hřiště, přístupy, vozovka, chodníky, stání ani pěší a jízdní síť se nemění. Kontrola se týká okolí rozcestí a části směrem ke svahu, ne celé ulice.

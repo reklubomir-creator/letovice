@@ -1,5 +1,5 @@
 import {ceskaServiceHall,ceskaFolerWorkshops,ceskaFerrokontHalls,ceskaFerrokontRooflights} from './ceska-services.js'
-import {westStreetAuditRoofs} from './west-street-audit.js'
+import {westStreetAuditRoofs,kralovceGreenGarage} from './west-street-audit.js'
 import {trebetinskaStreetRoofs} from './trebetinska-front.js'
 import {trebetinChapel,trebetinChapelRoof} from './trebetin-chapel.js'
 import {paintStationFront,stationCanopy,stationFront} from './station-building.js'
@@ -1213,7 +1213,10 @@ function drawRoof(a,b){
     poly(ps,mix('#a65c4b',P.snow,.72),roof,.22*s)
     line([...ps,ps[0]],mix('#974f40',P.ink,.17),Math.max(.5,.32*s))
    }
-   if(j===0&&(kind==='apartments'||kind==='garage')){
+   if(j===0&&b.id===kralovceGreenGarage.id){
+    const deck=mix(kralovceGreenGarage.roofTone,mix(P.snow,P.shade,a.t),.4)
+    poly(ps,deck,kralovceGreenGarage.coping,Math.max(.7,s*.36))
+   }else if(j===0&&(kind==='apartments'||kind==='garage')){
     // Flat roofs have a perimeter coping; no pitched roof or decorative chimneys.
     line([...ps,ps[0]],mix(roof,P.ink,.28),Math.max(.7,s*.36))
     if(s>1.1)line([...ps,ps[0]],mix(P.snow,roof,.36),Math.max(.45,s*.15))

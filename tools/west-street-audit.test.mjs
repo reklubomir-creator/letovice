@@ -6,8 +6,8 @@ import {dopazForecourt} from '../src/prazska-front.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {cityData,pointIn} from '../src/geo.js'
-import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron,ceskaDamYardApproach} from '../src/west-street-audit.js'
+import {cityData,pointIn,geo} from '../src/geo.js'
+import {westStreetSections,westStreetAuditRoofs,westStreetPaved,lesnaBend,podlesiShoulder,rybnikyJunction,rybnikyNorthMouth,ceskaFolerApron,ceskaFerrokontApron,ceskaDamYardApproach,kralovceStreet,kralovceGreenGarage} from '../src/west-street-audit.js'
 const read=k=>JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))
 const raw=read('city'), city=cityData(raw,read('square'))
 const footprintIds=new Map(raw.buildings.map(b=>[b[0],b[3][0]]))
@@ -155,4 +155,14 @@ test('Below-dam yard surface stays outside mapped roads and does not create acce
   assert.ok(!city.buildings.some(b=>near(a,b.b,1)&&pointIn(a,b.rings[0])),a.join(','))
   assert.ok(city.lines.filter(l=>near(a,l.b,14)).every(l=>Math.min(...l.pts.slice(1).map((b,j)=>gap(a,l.pts[j],b)))>l.w/2),a.join(','))
  }
+})
+
+test('U Královce keeps the existing flat garage and clears the playground',()=>{
+ const g=raw.buildings.find(o=>o[0]===kralovceGreenGarage.id)
+ assert.equal(g[1],'garage')
+ assert.deepEqual(g[4],[])
+ assert.deepEqual(buildings.get(g[0]).rings[0].flat(),g[3][0].map(v=>v/10))
+ assert.notEqual(kralovceGreenGarage.roofTone,kralovceGreenGarage.coping)
+ const [px,py]=geo([16.56914,49.54361])
+ assert.ok(kralovceStreet.trees.every(([x,y])=>Math.hypot(x-px,y-py)>25))
 })

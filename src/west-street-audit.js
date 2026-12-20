@@ -91,7 +91,15 @@ export const ceskaDamEnd={
   [113989724,'#82635b'],[113990193,'#a8a39b']],
  trees:[[-881.3, -592.3, 6, false], [-872.3, -602.3, 6, false], [-869.6, -580.1, 8, false], [-886.0, -576.4, 7, false], [-845.9, -596.7, 7, false], [-837.0, -574.5, 8, false], [-906.3, -603.1, 6, false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd]
+// Central and northern frontage facing the service-lane junction; playground unchanged.
+export const kralovceStreet={
+ key:'U Královce',
+ roofTones:[[850074402,'#4e5864'],[481032013,'#c7c9c7'],[113990132,'#a46753'],
+  [1084272364,'#aea293'],[980199502,'#c9cbca'],[113990310,'#85726a']],
+ trees:[[-470.3, 204.7, 6, false], [-444.8, 199.4, 7, false], [-433.9, 216.1, 8, false], [-447.1, 257.8, 5, false], [-461.8, 262.2, 5, false], [-461.4, 293.1, 6, false], [-417.3, 312.0, 6, false], [-403.0, 318.1, 8, false], [-422.0, 315.9, 5, false]],
+}
+export const kralovceGreenGarage={id:1330868152,roofTone:'#788349',coping:'#d4d0c3'}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
