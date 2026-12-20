@@ -12,3 +12,8 @@
 
 - [ČÚZK – ortofoto úseku po západní okraj souvislé zástavby](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56388,49.54018,16.56690,49.54182&bboxSR=4326&imageSR=4326&size=1208,656&format=jpg&f=image). Detailně zkontrolovány střechy u hlavní vozovky i na protějším břehu Zábludovského potoka. U patnácti půdorysů přepsán odstín podle snímku, včetně tmavé střechy 686827990 a světlé 113989267; sklony, vstupy a geometrie staveb beze změny. Čtyři samostatně rozpoznatelné koruny mají přibližné pozice mimo vozovku.
 - Vjezdy jsou místní, ne průběžný chodník. Na protějším břehu dokreslen ověřený asfaltový obslužný povrch až k napojení na Lesnou, bez domyšleného povolení vjezdu nebo nové trasy v simulaci. [Ortofoto napojení](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56665,49.54103,16.56900,49.54205&bboxSR=4326&imageSR=4326&size=940,408&format=jpg&f=image). Břehy a veřejná stání beze změny. Uliční pohled použitý u spojky směrem k Lesné nedokládá celý tento západní úsek; ze zastíněných míst nejsou odvozeny nové povrchy.
+
+## Na Lavičkách – pracovní revize 20. 12. 2026
+
+- [ČÚZK – od Halasovy nahoru k zahradám](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56594,49.54148,16.56734,49.54388&bboxSR=4326&imageSR=4326&size=560,960&format=jpg&f=image). Po celé evidované ose Na Lavičkách ověřena zástavba; sedm střech má doložené odstíny a přibyly čtyři koruny mimo vozovku. Rozlišeny světle šedá horní střecha, spodní tmavá stavba a červená střecha v severní skupině.
+- U ústí zůstává šikmý nájezd od Halasovy, bez prodloužení chodníku přes odbočku. Navazující zastíněné lesní cesty, soukromé vjezdy a rozsah zpevnění nepřeznačeny. Nepřidáno veřejné parkování.

@@ -10,7 +10,15 @@ export const halasovaWest={
  ],
  trees:[[-705.7,670.7,7,false],[-691.7,663.8,5,false],[-729.4,691.3,7,false],[-576.1,565,8,false]],
 }
-export const westStreetSections=[halasovaWest]
+export const naLavickach={
+ key:'Na Lavičkách',
+ roofTones:[
+  [113988446,'#aa5545'],[113988568,'#674c46'],[113988666,'#8b624c'],
+  [113988760,'#b4b4af'],[113989170,'#777e85'],[113989195,'#8b6250'],[113990240,'#485360'],
+ ],
+ trees:[[-568.4,532,6,false],[-537.2,475.2,7,false],[-526,376.8,6,false],[-543,526.7,6,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
