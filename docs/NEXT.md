@@ -1,5 +1,6 @@
 # Checkpoint 20.12.2026 – 1.9.14.108
 
+- Vydání [f4fe7d6](https://github.com/reklubomir-creator/letovice/commit/f4fe7d6373537615ac7c11a83a97d874c4a74ed1): [Pages #582](https://github.com/reklubomir-creator/letovice/actions/runs/50560252322) build i nasazení úspěšné. 486/486 testů, čtyři pohledy včetně mobilního dne a noci, tři upravené moduly shodné na živém webu. [Halasova u Podlesí](https://letovice.lubarek.cz/#map=49.54251,16.56961,18,2&era=now).
 - Halasova mezi Lesnou a Podlesím: [oboustranné chodníky, krátké jižní zahnutí, severní konec před travnatým rohem](HALASOVA.md). Beze změn mostu a tras. Ruční přejímka čeká.
 - Další noční úsek: Podlesí od jižní hrany křižovatky s Halasovou po první esíčko kolem č. 7–9. Ověřit, kde skutečně začíná dlažba nebo zelený pás a kam sahají opěrné zídky; neprotahovat chodník z Halasovy bez podkladu. Na Halasově zbývá západně od Lesné.
 - Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
@@ -47,4 +48,3 @@
 - Dlážděná část náměstí podle snímků po rekonstrukci: kruhová parková svítidla, žulové ostrůvky, dřevěné sedáky a zimní vypnuté trysky v úrovni dlažby. [Zdroje](../NAMESTI.md).
 - Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).
 - Radnice 210/19: ČR vlevo z pohledu z náměstí, EU vpravo, obě vlají pouze při zapnutých animacích. Městský znak ve štítu a velký státní znak v nadsvětlíku nad dveřmi.
-- Dům 212/17: opravená výloha a nápis České spořitelny u samostatného vstupu. Služebna Policie ČR zůstává vedle ní.
