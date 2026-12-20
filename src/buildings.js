@@ -1,3 +1,4 @@
+import {trebetinskaWestInfill} from './trebetinska-west.js'
 import {purkynovaYardInfill} from './purkynova-yards.js'
 import {naKopeckuInfill} from './na-kopecku-infill.js'
 import {naPozaruInfill} from './na-pozaru-infill.js'
@@ -67,7 +68,7 @@ const shops={
 export const special=new Map([
  [394959474,['#c5c28d','#8b4e41',2,5.75,'house']], // Purkyňova 123/19, striped two-storey frontage.
  ...[...naPozaruInfill,...naKopeckuInfill].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'utility']]),
- ...purkynovaYardInfill.map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'purkynova-outbuilding']]),
+ ...[...purkynovaYardInfill,...trebetinskaWestInfill].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'purkynova-outbuilding']]),
  ...schoolBuildingSpecs,
  ...ceskaFolerWorkshops,
  ...ceskaFerrokontHalls,

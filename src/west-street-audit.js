@@ -1,3 +1,4 @@
+import {trebetinskaWestTrees} from './trebetinska-west.js'
 import {purkynovaYardTrees} from './purkynova-yards.js'
 // Reviewed from ČÚZK orthophotos. Heights are stylised; don't infer entrances.
 export const halasovaWest={
@@ -146,7 +147,14 @@ export const purkynovaEastFront={
   [394959837,'#95664d'],[394959551,'#9d573c']],
  trees:purkynovaYardTrees,
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront]
+export const trebetinskaWestFront={
+ key:'Třebětínská od Příční k Rekreační',
+ roofTones:[[394959683,'#4e4e53'],[394959466,'#986d54'],[394959839,'#9b5549'],[394959835,'#855946'],
+  [394959821,'#a46b4b'],[394959511,'#6d5850'],[394959707,'#90654b'],[394959642,'#9b644a'],
+  [394959613,'#a9614b'],[394959866,'#71514e'],[394959768,'#865453']],
+ trees:trebetinskaWestTrees,
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

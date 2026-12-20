@@ -1,3 +1,4 @@
+import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
 import {purkynovaHedges,purkynovaPlanting} from './purkynova-gardens.js'
 import {purkynovaYardSurfaces} from './purkynova-yards.js'
 import {purkynovaWest,purkynovaWalkPaint,purkynovaCenterPaint,purkynovaEastWalk} from './purkynova-west.js'
@@ -69,9 +70,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const purkynovaEastBounds=bounds(purkynovaEastWalk.pts)
-const purkynovaPlantedGround=purkynovaPlanting.map(o=>({...o,b:bounds(o.ring)}))
-const purkynovaHedgePaint=purkynovaHedges.map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk].map(o=>({...o,b:bounds(o.pts)}))
+const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting].map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
 
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
@@ -186,7 +187,7 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces].map(({id})=>id)])
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
@@ -528,8 +529,9 @@ export function ground(a,data,trees){
  paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
  drawCeskaKretinkaParapet(a,lines.find(l=>l.id===ceskaKretinkaBridge.id))
- if(s>.58&&intersects(a.bounds,purkynovaEastBounds)){
-  const path=terrainRing(purkynovaEastWalk.pts,false).map(proj),width=purkynovaEastWalk.width*s
+ if(s>.58)for(const {b,pts,width:W} of reviewedNorthWalks){
+  if(!intersects(a.bounds,b))continue
+  const path=terrainRing(pts,false).map(proj),width=W*s
   streetLine(path,mix(P.edge,P.snow,.40),width+.23*s)
   streetLine(path,mix(P.pave,P.snow,.30),width)
  }
