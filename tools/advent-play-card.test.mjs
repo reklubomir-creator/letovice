@@ -122,3 +122,14 @@ test('number entry follows the same clue availability as the hint calendar',asyn
  assert.ok(cardPickDelay>=350&&cardPickDelay<=600)
  assert.deepEqual(cleanCard({1:23}),{1:23}) // Never erase a previous user's marks.
 })
+
+test('released clue artwork is attached to its own number and does not replace the text',async()=>{
+ const {cardClueImages,cardClues}=await import('../src/advent-play-clues.js')
+ const {accessSync}=await import('node:fs')
+ assert.equal(cardClueImages[20],'./card-clues/20.webp')
+ for(const [day,url] of Object.entries(cardClueImages)){
+  assert.equal(url,'./card-clues/'+day+'.webp')
+  assert.ok(cardClues[day])
+  accessSync(new URL('../src/'+url,import.meta.url))
+ }
+})

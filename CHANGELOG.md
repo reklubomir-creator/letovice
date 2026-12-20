@@ -1,3 +1,7 @@
+# 1.9.14.115
+
+- Hrací karta: u 20. prosince je vedle textu také původní obrázek nápovědy, otevřitelný v plné velikosti. Budoucí obrázky se doplní až v den vydání.
+
 # 1.9.14.114
 
 - Nádražní 204/8: falešné dveře na západní fasádě nízkého zeleného domu nahrazeny oknem; tamtéž odstraněn simulovaný pěší vstup.

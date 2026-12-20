@@ -23,3 +23,6 @@ export const cardClues=Object.freeze({
  19:'Ulice stejná,\njako den předchozí.\n\nNa straně opačné\nokno se nachází.',
  20:'Skladatel, co v Litomyšli spatřil svět,\npo něm je ulice pojmenovaná hned.\n\nS písní na rtu se v podvečer projdi,\nčíslo dvacáté za oknem najdi.'
 })
+
+// Only artwork released by its Czech publication date belongs in this public map.
+export const cardClueImages=Object.freeze({20:'./card-clues/20.webp'})

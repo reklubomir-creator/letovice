@@ -1,5 +1,6 @@
-# Checkpoint 20.12.2026 – 1.9.14.114
+# Checkpoint 20.12.2026 – 1.9.14.115
 
+- Hrací karta: původní obrázek nápovědy 20 pod přepsaným textem. Další obrázky přidávat do veřejné mapy až při povoleném vydání jednotlivých dnů; nejde o fotografie vyzdobených okének.
 - Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
 - Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
@@ -34,7 +35,6 @@
 - Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
-- Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
 - Železářství U Bednářů se schodky, vybavená zahrádka Delikas, zalomený vstup Pivnice U Řeky proti směru příchodu a auta u okénka čelem na severovýchod.
 - Jedna anonymní pracovnice úklidu: oranžová reflexní vesta, batoh, smeták a lopatka; za dne střídá veřejné pěší úseky a zastavuje se na zametení.
 - Výlohy 158/30–162/38, průjezd s mříží, kavárna K+K, samostatné vstupy WC a pivnice u Svitavy. Květinářství 704/39 a lavička u viaduktu; jednosměrka od viaduktu k východu zachována a označena.
