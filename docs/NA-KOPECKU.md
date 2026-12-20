@@ -6,3 +6,7 @@ Rozsah je od České po severní konec pojmenovaného úseku ([OSM 36932456](htt
 - Dvanáct odstínů střech v původních půdorysech, deset zřetelných korun a dvě chybějící nízké stavby podle čitelných střech uprostřed po obou stranách ulice. Výška a barva stěn odhadem, bez domýšlených fasádních detailů.
 - Doplněna plocha stávajícího soukromého vjezdu na východě a zřetelný kruhový bazén na západě. Nevzniká veřejné parkování ani nová trasa. Vozovka, její napojení, stávající půdorysy a pěší trasy zůstaly beze změny.
 - Pracovní změna čeká na společnou přejímku.
+
+## Doplnění po kontrole uživatele
+
+Uprostřed ulice jsou zakresleny dva východní příjezdy navazující na okraj vozovky a na západě viditelný oblouk cesty mezi domy. Pod větvemi se neodvozuje další průběh. Plochy jsou pouze ve vykreslení, bez nových veřejných tras či stání.

@@ -230,4 +230,12 @@ test('Na Kopečku renders a private apron and pool without adding a route or par
   assert.ok(city.buildings.filter(b=>b.id!==id).every(b=>ring.every(p=>!pointIn(p,b.rings[0]))&&b.rings[0].every(p=>!pointIn(p,ring))))
  }
  assert.ok(pool.ring.every(p=>offset(p)>10))
+ const middle=naKopeckuSurfaces.slice(2)
+ assert.equal(middle.length,3)
+ for(const access of middle.slice(0,2)){
+  assert.ok(access.ring.every(p=>offset(p)>1.3),String(access.id))
+  assert.ok(Math.min(...access.ring.map(offset))<road.w/2+1.6,String(access.id))
+ }
+ assert.ok(middle[2].ring.every(p=>offset(p)>15))
+
 })

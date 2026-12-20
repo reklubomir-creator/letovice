@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 20.12.2026 uživatel upřesnil chybějící příjezd a cestu mezi domy uprostřed Na Kopečku. Vyznačit doložené povrchy, nezakládat veřejné trasy.
 - 20.12.2026 uživatel požádal na Na Požáru doplnit chybějící stavby v prostřední části a u České soukromý vjezd, dlažbu a bazén podle ortofota. [Podklady](docs/NA-POZARU.md).
 - 20.12.2026 uživatel požádal vynechat osamocenou stavbu u Křetínky (OSM 640382241) pouze ze zobrazení vlastní mapy; změna je součástí společné přejímky revize ulic.
 - 20.12.2026 uživatel upřesnil: v hrací kartě pouze přepis; obrázky nápověd pod správné číslo v samostatné sekci Adventní okna, bez záměny za fotku výzdoby či smyšlené adresy.
