@@ -1,3 +1,7 @@
+# 1.9.14.111
+
+- Hrací karta: text nápovědy k okénku 20 je dostupný od české půlnoci 20. prosince. Bez řešení a změny mapových bodů.
+
 # 1.9.14.110
 
 - Halasova mezi Lesnou a Na Lavičkách: přibližně 20 m navazujícího severního chodníku, správné zakončení před odbočením a odstraněná fiktivní středová čára.

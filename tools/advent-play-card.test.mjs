@@ -38,11 +38,14 @@ test('the card round-trips, resets only its own key, and handles denied local st
 
 test('verified clues use publication numbers and preserve separate verses',async()=>{
  const {cardClues,clueSource}=await import('../src/advent-play-clues.js')
- assert.deepEqual(Object.keys(cardClues).map(Number),Array.from({length:19},(_,i)=>i+1))
+ const days=Object.keys(cardClues).map(Number)
+ assert.ok(days.length>=20&&days.length<=23)
+ assert.deepEqual(days,Array.from({length:days.length},(_,i)=>i+1))
  assert.ok(Object.values(cardClues).every(text=>typeof text==='string'&&text.includes('\n')))
  assert.match(cardClues[1],/budova má strany čtyři/)
  assert.match(cardClues[16],/ze strany severní/)
  assert.match(cardClues[19],/Na straně opačné/)
+ assert.match(cardClues[20],/Litomyšli[\s\S]*\n\nS písní na rtu/)
  assert.equal(clueSource,'https://www.facebook.com/letovicky.adventni.kalendar')
 })
 
@@ -74,14 +77,14 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  assert.equal(cardClueSlots({},before).length,24)
  assert.equal(cardClueSlots({},before)[18].status,'ready')
  assert.equal(cardClueSlots({},before)[19].status,'locked')
- assert.equal(cardClueSlots({},midnight)[19].status,'missing')
+ assert.equal(cardClueSlots({},midnight)[19].status,'ready')
  assert.equal(cardClueSlots({},midnight)[23].status,'locked')
  const example={20:'Testovací text, nikoli zveřejněná nápověda.'}
  assert.equal(cardClueSlots({},before,example)[19].text,null)
  assert.equal(cardClueSlots({},midnight,example)[19].text,example[20])
  assert.deepEqual(cardClueSlots({1:20},before,example)[19],{number:20,status:'locked',recorded:true,text:null})
  assert.deepEqual(cardClueSlots({1:20},midnight,example)[19],{number:20,status:'ready',recorded:true,text:example[20]})
- assert.deepEqual(cardClueSlots({1:20},midnight)[19],{number:20,status:'missing',recorded:true,text:null})
+ assert.deepEqual(cardClueSlots({1:20},midnight,{})[19],{number:20,status:'missing',recorded:true,text:null})
  assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'missing')
  assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })
@@ -113,7 +116,7 @@ test('number entry follows the same clue availability as the hint calendar',asyn
  const e=Date.UTC(2026,11,19,23),clues={20:'Published on the morning of day 20.'}
  assert.equal(cardClueStatus(20,e-1,clues),'locked')
  assert.equal(cardClueStatus(20,e,clues),'ready')
- assert.equal(cardClueStatus(20,e),'missing')
+ assert.equal(cardClueStatus(20,e),'ready')
  assert.equal(cardClueStatus(19,e),'ready')
  assert.equal(cardClueStatus(20,e,{20:'  '}),'missing')
  assert.ok(cardPickDelay>=350&&cardPickDelay<=600)

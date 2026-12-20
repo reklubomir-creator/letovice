@@ -1,4 +1,4 @@
-# Checkpoint 20.12.2026 – 1.9.14.110
+# Checkpoint 20.12.2026 – 1.9.14.111
 
 - Vydání [95b37b6](https://github.com/reklubomir-creator/letovice/commit/95b37b6fbab9145a8bb7fce1dee88032601f8e83): [Pages #584](https://github.com/reklubomir-creator/letovice/actions/runs/50581613143) build i nasazení úspěšné. 489/489 testů, tři pohledy včetně mobilního dne a noci, oba moduly shodné na živém webu. [Halasova a Lesná](https://letovice.lubarek.cz/#map=49.54162,16.56690,18,0&era=now).
 - Vydání [7b43e39](https://github.com/reklubomir-creator/letovice/commit/7b43e3992f22a775888cdde5662a48ebbb8d109a): [Pages #583](https://github.com/reklubomir-creator/letovice/actions/runs/50570723404) build i nasazení úspěšné. 488/488 testů, tři pohledy včetně mobilního dne a noci, tři změněné moduly na živém webu shodné. [Podlesí](https://letovice.lubarek.cz/#map=49.54195,16.57002,16,2&era=now).
@@ -11,7 +11,6 @@
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
 - U č. 8 východ bez plotu, dvě rovnoběžná ramena navázaná do zdi; chodník od Karlova až za č. 8 a doplněná dvorní křídla. [Podklady a omezení](NADRAZNI.md).
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
-- Animace složení a rozložení dotykového displeje zachovává polohu, zoom i natočení; [ověření](FOLD-VIEWPORT.md).
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
 - Dotykové posunutí, zoom a rotace změřeny v emulaci; dvouprstý průběžný náhled s menším přesahem. [Měření](CAMERA-STRESS.md).
 - Další přesný krok: vizuálně zkontrolovat železniční mosty přes Svitavu a Křetínku ve více natočeních podle [inventáře](RAIL-INVENTORY.md). Ruční zkouška animace na fyzickém skládacím telefonu zůstává otevřená.
@@ -26,7 +25,7 @@
 - [Tyršova](TYRSOVA.md): osvětlené zvonky po obou stranách, chodníky, stání, protější živý plot, vybraná průčelí a Masarykova socha; aktuální výdejní okénko zmrzliny podle fotografie. Podle uživatele odstraněn plot u SŠ na Tyršově. Jižní úsek až k přejezdu: [spojité chodníky, klubovna AFK a kontrast výzdoby](TYRSOVA-SOUTH.md).
 - Halasova: mostovka podle výšky vozovky na nájezdech, silniční animace používá stejnou výšku; samostatné konstrukce přes Křetínku, modré silniční zábradlí a nízká lávka; přejezd a trasy beze změny. U přechodu I/43 se jízdní pruhy dělí až v mapovaném rozvětvení; ověřené míjení nákladních aut bez překryvu.
 - Hrací karta se otevře s přehledem všech 24 polí; návrat tlačítkem Všechna pole. Čtvereček se před výběrem zvýrazní; čísla bez dostupné nápovědy nejdou zapsat. Poloha na Jiráskově a místní zápisy zachovány.
-- Hrací karta: samostatné tlačítko Nápovědy, č. 1–19 podle zveřejněných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
+- Hrací karta: samostatné tlačítko Nápovědy, č. 1–20 podle předaných karet, bez řešení a zápisu do mapy; viditelných všech 24 čísel, odemčení v českou půlnoc podle data a dostupného textu; zveřejněné nápovědy lze rozkliknout i u zapsaných čísel označených fajfkou.
 - Krajánek u zmrzliny skáče výrazněji a zůstává i po setmění do 18:00 místního času, při vypnutých animacích stojí.
 - Pohyblivý betlém v Rybníkách je v místě označeném uživatelem; samostatná karta a stylizované pohyblivé figurky.
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
