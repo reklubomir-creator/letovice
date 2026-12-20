@@ -1,5 +1,5 @@
 import {podlesiBankTrees} from './podlesi-front.js'
-import {halasovaReviewedRoad} from './halasova-front.js'
+import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
 import {pruchodni,paintPruchodniParking} from './pruchodni-front.js'
 import {paintPhotoMotif,photoSquareStar} from './photo-holiday-lights.js'
@@ -385,7 +385,7 @@ export function ground(a,data,trees){
  }
  const walkPavers=mix(P.pave,P.snow,.66)
  const paintRoad=(l,pass)=>{
-  const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&l.id!==halasovaReviewedRoad
+  const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
   const stroke=rail||k==='platform'?line:streetLine
   if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id))return
   if(l.surface){

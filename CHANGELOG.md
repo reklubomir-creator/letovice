@@ -1,3 +1,7 @@
+# 1.9.14.110
+
+- Halasova mezi Lesnou a Na Lavičkách: přibližně 20 m navazujícího severního chodníku, správné zakončení před odbočením a odstraněná fiktivní středová čára.
+
 # 1.9.14.109
 
 - Podlesí od Halasovy k prvnímu ohybu: čtyři stromy na břehu Křetínky a opravená tmavě šedá střecha podle ortofota. Chodníky a jízdní trasy beze změny.
