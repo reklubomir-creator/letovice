@@ -129,3 +129,16 @@ test('no. 8 has no generated pedestrian entrances, nor inferred openings on its 
  assert.equal(paintNadrazniFront({}, {...b,streetFace:1},{j:3,westFacing:true},{}),true)
  assert.equal(paintNadrazniFront({}, {...b,streetFace:1},{j:3,westFacing:false},{}),false)
 })
+
+test('the green Nádražní 204/8 house has no door on its west street facade only',async()=>{
+ const {buildingEntrances}=await import('../src/pedestrian-entrances.js')
+ const b=house(n.greenEight)
+ assert.ok(pointIn([-154.6,-246],b.rings[0]))
+ assert.deepEqual(b.rings[0].slice(0,2),[[-161.9,-238.8],[-157.9,-254.1]])
+ assert.equal(noNadrazniStreetDoor(b.id,0),true)
+ assert.equal(noNadrazniStreetDoor(b.id,1),false)
+ assert.equal(noNadrazniStreetDoor(113989434,0),false)
+ const entrances=buildingEntrances([b],b.b,.5)
+ assert.ok(entrances.length>0)
+ assert.ok(!entrances.some(e=>e.id.startsWith('door:'+b.id+':0:')))
+})

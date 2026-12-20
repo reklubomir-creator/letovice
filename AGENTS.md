@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 20.12.2026 uživatel na snímku upřesnil západní dveře Nádražní 204/8: nízký zelený dům OSM 113989080, nikoli světlé křídlo u parkoviště. Západní fasáda nízkého domu bez dveří i pěšího vstupu.
 - 20.12.2026 uživatel požádal o revizi Pražské a Třebětína; upřesnil, že Nádražní 8 nemá dveře směrem na západ. Při opravách nezavádět na této fasádě vstup ani v pěší simulaci.
 - 20.12.2026 uživatel schválil textové nápovědy 20–22 po dnech: nevkládat budoucí text do veřejného repozitáře před půlnocí českého času v jeho den. Bez řešení, fotek a změny pozic.
 - 19.12.2026 uživatel požádal o noční pokračování revize ulic jednu po druhé a ranní ruční kontrolu. U každé etapy uvádět ověřené úseky a odkazy, neoznačovat celou ulici za hotovou bez kontroly její zbývající části.

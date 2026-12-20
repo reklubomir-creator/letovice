@@ -28,6 +28,7 @@ export function buildingEntrances(buildings,area,r){
    result.push({id:'door:'+b.id+':'+albert.front+':stairs',door,p,normal:[(p[0]-door[0])/d,(p[1]-door[1])/d]});continue
   }
   for(let j=0;j<ring.length;j++){
+   if(noNadrazniStreetDoor(b.id,j))continue
    const p=ring[j],q=ring[(j+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)
    if(L>60||L<3&&!(westSquareHouses.get(b.id)?.sideDoors&&j===westSquareHouses.get(b.id).side))continue
    let fs=[]

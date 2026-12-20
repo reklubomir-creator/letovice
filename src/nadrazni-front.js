@@ -1,8 +1,9 @@
 import {mix} from './palette.js'
 export const nadrazniFront={
- four:113990290,six:113988580,low: -170416,eight:113989544,back: -170417,parking: -20408,walk: -170418
+ four:113990290,six:113988580,low: -170416,eight:113989544,greenEight:113989080,back: -170417,parking: -20408,walk: -170418
 }
-export const noNadrazniStreetDoor=id=>id===nadrazniFront.eight||id===nadrazniFront.back
+// The low green 204/8 frontage is a separate footprint from the tall wall.
+export const noNadrazniStreetDoor=(id,edge)=>id===nadrazniFront.eight||id===nadrazniFront.back||(id===nadrazniFront.greenEight&&edge===0)
 // The photographed low ancillary buildings are not additional address points.
 export const nadrazniInfill=[
  {id:-170431,ring:[[-184.74,-135.52],[-175.05,-133.83],[-176.25,-126.66],[-186.20,-128.25]],wall:'#c0a475',tiles:'#93604c',height:2.9,ridge:.9},

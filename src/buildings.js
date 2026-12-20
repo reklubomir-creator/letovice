@@ -725,7 +725,7 @@ function facade(a,b,f){
  }
  if(kind==='tower'){c.restore();return}
  const columns=Math.max(1,Math.floor((len-.6)/(church?4.1:heavy?3.2:kind==='castle'?3.45:kind==='monastery'?4.15:2.86)))
- const pitch=(L-s*.68)/columns,hw=h/levels,door=noNadrazniStreetDoor(b.id)||f.gate!=null||f.passage||b.osm?.entrances?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
+ const pitch=(L-s*.68)/columns,hw=h/levels,door=noNadrazniStreetDoor(b.id,f.j)||f.gate!=null||f.passage||b.osm?.entrances?-1:church?(f.entry?Math.floor(columns/2):-1):len>5&&len<60?Math.floor(columns/2):-1
  const gateX=f.gate==null?null:L*f.gate,gateW=Math.min(4.5*s,L*.55)
  for(let j=0;j<columns;j++){
   const X=s*.34+pitch*(j+.5)
@@ -769,7 +769,7 @@ function facade(a,b,f){
    }
   }
  }
- for(const d of (noNadrazniStreetDoor(b.id)||b.id===113988631&&f.j===pharmacyFrontEdge(b.id)?[]:f.mappedDoors||[])){
+ for(const d of (noNadrazniStreetDoor(b.id,f.j)||b.id===113988631&&f.j===pharmacyFrontEdge(b.id)?[]:f.mappedDoors||[])){
   const X=L*d.t,W=Math.min(1.35*s,X*1.6,(L-X)*1.6),D=Math.min(2.15*s*UP,h*.8)
   box(X-W*.58,d.y-D-.1*s,W*1.16,D+.1*s,trim)
   box(X-W/2,d.y-D,W,D,P.bark)

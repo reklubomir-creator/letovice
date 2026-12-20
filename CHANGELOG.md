@@ -1,3 +1,7 @@
+# 1.9.14.114
+
+- Nádražní 204/8: falešné dveře na západní fasádě nízkého zeleného domu nahrazeny oknem; tamtéž odstraněn simulovaný pěší vstup.
+
 # 1.9.14.113
 
 - Pražská: přístřešek Shell zarovnán podle ortofota, doplněna zeleň za stanicí. Třebětín: vlastní vzhled a karta kaple sv. Jana Nepomuckého. Nádražní 8: odstraněny nedoložené západní otvory a falešné pěší vstupy.

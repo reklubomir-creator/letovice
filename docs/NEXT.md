@@ -1,5 +1,6 @@
-# Checkpoint 20.12.2026 – 1.9.14.113
+# Checkpoint 20.12.2026 – 1.9.14.114
 
+- Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
 - Pražská u Shellu a Třebětínské náměstí: [podklady a rozsah](PRAZSKA-TREBETIN.md). Další průchod: Pražská u DOPAZ a parkoviště kamionů, Třebětínská od náměstí ke školce. Západní dveře Nádražní 8 odstraněny i z pěší simulace; ruční přejímka čeká.
 - Vydání [73cd85f](https://github.com/reklubomir-creator/letovice/commit/73cd85f1b160dbf1a534eb007c9b9fad7ad19725): [Pages #586](https://github.com/reklubomir-creator/letovice/actions/runs/50590742394) úspěšně, 489/489 testů, nápověda č. 20 a čitelnost ověřené na mobilu; shodný text a styl na živém webu. Předchozí obsahový commit [895fe0a](https://github.com/reklubomir-creator/letovice/commit/895fe0a32bf45e7b64a4a6bcd608eac1ae0d643a), [Pages #585](https://github.com/reklubomir-creator/letovice/actions/runs/50590613133) úspěšně. Č. 21 a 22 zveřejnit teprve o jejich české půlnoci.
@@ -12,7 +13,6 @@
 - Halasova mezi Lesnou a Podlesím: [oboustranné chodníky, krátké jižní zahnutí, severní konec před travnatým rohem](HALASOVA.md). Beze změn mostu a tras. Ruční přejímka čeká.
 - Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
-- U č. 8 východ bez plotu, dvě rovnoběžná ramena navázaná do zdi; chodník od Karlova až za č. 8 a doplněná dvorní křídla. [Podklady a omezení](NADRAZNI.md).
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
 - Dotykové posunutí, zoom a rotace změřeny v emulaci; dvouprstý průběžný náhled s menším přesahem. [Měření](CAMERA-STRESS.md).
@@ -34,7 +34,6 @@
 - Z prioritního zadání: ověřené fasády všech čtyř MŠ, ZŠ Komenského, Spektra a SŠ včetně dílen. Zdroje, půdorysy a rozsah ve [školním přehledu](SCHOOL-GROUNDS.md). Zachovány zahrady i průchod pod ZŠ.
 - Pivnice U Řeky: skutečné zalomení půdorysu do L, vchod a černá vývěska čelem k lávce před křídlem. Okna směrem k řece, WC samostatně před vstupem.
 - Vlajky na radnici se vykreslují bez proužků; vlání i zákryt podle hloubky zůstávají.
-- Na Masarykově náměstí se dle skutečného pražského času 20. 12. od 12 do 15 ukáže Zlatá letovická neděle a 24. 12. od 12 do 13 výdej polévky, koledy a Betlémské světlo.
 - Železářství U Bednářů se schodky, vybavená zahrádka Delikas, zalomený vstup Pivnice U Řeky proti směru příchodu a auta u okénka čelem na severovýchod.
 - Jedna anonymní pracovnice úklidu: oranžová reflexní vesta, batoh, smeták a lopatka; za dne střídá veřejné pěší úseky a zastavuje se na zametení.
 - Výlohy 158/30–162/38, průjezd s mříží, kavárna K+K, samostatné vstupy WC a pivnice u Svitavy. Květinářství 704/39 a lavička u viaduktu; jednosměrka od viaduktu k východu zachována a označena.

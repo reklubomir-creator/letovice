@@ -31,3 +31,7 @@
 ## Západní strana č. 8 (1.9.14.113)
 
 - Podle uživatele západní stěna nemá dveře. Kromě již modelovaných oken se západní vratky nepřekreslují obecným vzorem otvorů; simulovaní chodci už nedostanou nedoložený vstup u žádného objemu č. 8. Plot, vjezd, chodník a ostatní domy beze změny.
+
+## Nízký zelený dům 204/8 (1.9.14.114)
+
+- Následující snímek uživatele ukázal, že oprava 1.9.14.113 zasáhla světlé vyšší křídlo při parkovišti, a ne nízký zelený dům na druhé straně. Poloha adresního bodu 204/8 v datech potvrzuje OSM 113989080. Skutečná oprava se týká pouze západní uliční stěny tohoto nízkého domu (hrana 0): náhradou je běžné okno v rytmu fasády. Odstraněn i neviditelný cíl pěší simulace na této hraně. Ostatní fasády, chodník, plot a vozovka zůstávají.
