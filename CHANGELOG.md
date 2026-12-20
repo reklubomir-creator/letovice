@@ -1,3 +1,7 @@
+# 1.9.14.117
+
+- Adventní okna: původní obrázky nápověd 1–15 a 17–19 z dříve dodaných snímků, oříznuté na kartu bez rozhraní Facebooku. Bez doplnění neověřených adres a beze změny hrací karty či okénka 16.
+
 # 1.9.14.116
 
 - Původní obrázek nápovědy 20 přesunut z hrací karty do sekce Adventní okna, spolu s odděleným číslovaným detailem bez adresy. Hrací karta zůstává u textu.
