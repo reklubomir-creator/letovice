@@ -135,7 +135,7 @@ function mesh(a,{x,y,angle=0,id=0}){
  return {face,cube,bar,prism,cap,gableSnow,finish}
 }
 
-export function drawPlayEquipment(a,pieces){
+export function drawPlayEquipment(a,pieces,{kralovce=false}={}){
  const {s,P}=a
  if(s<.75)return
  const wood='#a78556',roof='#795040',light='#dcc19b'
@@ -200,21 +200,59 @@ export function drawPlayEquipment(a,pieces){
     break
    }
    case 'rocker':
+    if(kralovce){
+     const coil='#d3ad3e'
+     for(let i=0;i<8;i++){
+      const a=i*Math.PI/2,b=(i+1)*Math.PI/2
+      bar([.13*Math.cos(a),.13*Math.sin(a),.06+.044*i],[.13*Math.cos(b),.13*Math.sin(b),.104+.044*i],coil,.08)
+     }
+     cube(0,0,.56,.27,.12,'#325e82',.48)
+     for(const v of [-.23,.23]){
+      bar([-.30,v,.47],[-.26,v,.91],'#376a91',.075)
+      bar([-.26,v,.91],[.32,v,.78],'#376a91',.075)
+      bar([.32,v,.78],[.31,v,.47],'#d2ad48',.073)
+     }
+     bar([.32,-.23,.78],[.32,.23,.78],'#dbbb63',.073)
+     break
+    }
     bar([0,0,0],[0,0,.49],'#575f69',.19)
     cube(0,0,.93,.32,.30,'#c85b49',.54)
     bar([.13,0,.72],[.34,0,1.05],'#c99149',.15)
     break
    case 'seesaw':
+    if(kralovce){
+     bar([0,0,0],[0,0,.86],'#815238',.28)
+     bar([-1.9,0,.71],[1.9,0,.86],'#895b43',.18)
+     for(const u of [-1.65,1.65]){
+      const z=u<0?.72:.85,v=u<0?u+.34:u-.34
+      cube(u,0,.46,.39,.09,'#4e8d71',z)
+      for(const w of [-.13,.13])bar([v,w,z],[v,w,z+.34],'#ad4e3a',.074)
+      bar([v,-.13,z+.34],[v,.13,z+.34],'#ad4e3a',.075)
+     }
+     break
+    }
     bar([0,0,0],[0,0,.83],'#536777',.21)
     bar([-1.72,0,.69],[1.72,0,1.02],'#cb9a51',.16)
     for(const u of [-1.25,1.25])cube(u,0,.43,.33,.10,'#bd6553',u<0?.69:.96)
     break
    case 'pingpong':
-    for(const u of [-.84,.84])cube(u,0,.17,1.11,.75,'#87939d')
-    cube(0,0,2.72,1.52,.11,'#5b8391',.75)
-    cap(0,0,2.64,1.44,.86)
+    for(const u of [-.84,.84])cube(u,0,.17,1.11,.75,kralovce?'#d9d7c8':'#87939d')
+    cube(0,0,2.72,1.52,.11,kralovce?'#609480':'#5b8391',.75)
+    if(kralovce)face([[-1.32,-.72,.87],[1.32,-.72,.87],[1.32,.72,.87],[-1.32,.72,.87]],mix('#609480',P.snow,.29))
+    else cap(0,0,2.64,1.44,.86)
     bar([0,-.8,.91],[0,.8,.91],'#596977',.11)
     break
+   case 'mini-goal':{
+    const metal='#b7c3c4'
+    for(const u of [-1.1,1.1]){
+     bar([u,0,0],[u,0,1.27],metal,.083)
+     bar([u,0,1.27],[u,.68,.07],metal,.068)
+     bar([u,0,.07],[u,.68,.07],metal,.068)
+    }
+    bar([-1.1,0,1.27],[1.1,0,1.27],metal,.083)
+    bar([-1.1,.68,.07],[1.1,.68,.07],metal,.068)
+    break
+   }
    case 'merry':{
     const R=1.22,n=10,vertices=Array.from({length:n},(_,i)=>[R*Math.cos(i*2*Math.PI/n),R*Math.sin(i*2*Math.PI/n),.28])
     face(vertices,mix('#bd6352',P.snow,.5))

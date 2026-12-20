@@ -32,3 +32,8 @@
 
 - [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56740,49.54115,16.57210,49.54400&bboxSR=4326&imageSR=4326&size=1504,912&format=jpg&f=image). Šest ověřených odstínů střech domů a přístaveb u spodní zatáčky a devět jednotlivých korun u zahrad a na břehu.
 - Kontrolovaný úsek vede od hřiště k Halasově, odkud pokračuje Podlesí. Koruny zůstávají mimo komunikace, cesty a koryto. Nemění se hřiště, silnice, chodníky, parkování, vjezdy, obě přemostění ani přejezd. Z viditelných světlých ploch u domů neodvozujeme veřejný přístup.
+
+## Dětské hřiště U Královce – Street View, srpen 2026
+
+- [Čelní panorama](https://www.google.com/maps/@?api=1&map_action=pano&pano=kGwbp5RIEUin62RxxkEouw&heading=70) ukazuje zelenou skluzavku a dvě závěsné houpačky na světlém kačírku, zelený stolní tenis na menší ploše a vedle dřevěné vahadlo se zelenými sedáky, modrožluté pružinové houpadlo a malou kovovou branku v trávě. [Pohled od severu](https://www.google.com/maps/@?api=1&map_action=pano&pano=peCgFmtRKreYkZjUNRDfrQ&heading=160) potvrzuje samostatnou plochu s lanovou pyramidou.
+- Podle [ortofota ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.56740,49.54115,16.57210,49.54400&bboxSR=4326&imageSR=4326&size=1504,912&format=jpg&f=image) je plocha stolu oddělená od kačírku pod skluzavkou a od severní plochy. Drobné prvky jsou rozložené orientačně podle panoramatu. Bez nového oplocení, parkování či zásahu do cesty.

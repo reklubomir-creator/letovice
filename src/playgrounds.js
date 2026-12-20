@@ -13,7 +13,10 @@ const rows=[
  ['druzstevni','Družstevní',49.54514,16.58428,'Západně od domu Družstevní 904/2','Lanová pyramida, houpačky a lezecké prvky.',[catalog('druzstevni',14176)], [[-7.9,-6.4],[7.2,-8.4],[9.3,6.8],[-6.2,8.6]], [['rope',2.55,1.2,-.12],['swing',1.8,-4.5,-.05]]],
  ['jiraskova','Jiráskova',49.54087,16.58285,'Sídliště u Jiráskovy','Skluzavka, houpačky a stůl na ping-pong.',[catalog('jiraskova',14175),'https://www.brouzdak.cz/aktivity/detske-hriste-ul-jiraskova-v-letovicich'], [[-12.5,-4.0],[8.6,-6.9],[9.9,3.8],[5.0,5.5],[1.5,6.9],[-1.8,6.5],[-3,3.3],[-11.8,6.3]], [['play',.7,-.9,1.65],['swing',5.9,-2.1,-.12],['pingpong',-5.7,1.4,-.14]]],
  ['bezrucova','Bezručova',49.54314,16.58047,'U domů na Bezručově','Drobná dřevěná sestava se skluzavkou a prolézáním.',[catalog('bezrucova',14174),'https://www.brouzdak.cz/aktivity/detske-hriste-ul-bezrucova-v-letovicich'], [[-4.7,-4.7],[5.9,-5.7],[8.4,8.2],[-4.8,8.4]], [['wood',3.1,.7,3.12]]],
- ['u-kralovce','U Královce',49.54361,16.56914,'Letovice · U Královce','Skluzavka s houpačkami, lanová pyramida a pingpongový stůl.',[catalog('-kralovce',14172),'https://www.google.com/maps/@?api=1&map_action=pano&pano=kGwbp5RIEUin62RxxkEouw&heading=70','https://www.google.com/maps/@?api=1&map_action=pano&pano=peCgFmtRKreYkZjUNRDfrQ&heading=160'], [[-6.1,-2.8],[4.3,-2.9],[4.8,3.2],[-6.2,3.6]], [['green-slide',-2.1,0,1.10],['swing',1.0,1.1,.15],['rope-red',9.19,-16.35,0],['pingpong',-.43,-6.45,.17]], [[[6.69,-19.85],[11.69,-19.85],[11.69,-12.85],[6.69,-12.85]]]],
+ ['u-kralovce','U Královce',49.54361,16.56914,'Letovice · U Královce','Zelená skluzavka, dvě závěsné houpačky, lanová pyramida, vahadlová houpačka, pružinové houpadlo, pingpongový stůl a malá branka.',[catalog('-kralovce',14172),'https://www.google.com/maps/@?api=1&map_action=pano&pano=kGwbp5RIEUin62RxxkEouw&heading=70','https://www.google.com/maps/@?api=1&map_action=pano&pano=peCgFmtRKreYkZjUNRDfrQ&heading=160'], [[-6.1,-2.8],[4.3,-2.9],[4.8,3.2],[-6.2,3.6]], [['green-slide',-2.1,0,1.10],['swing',1.0,1.1,.15],['rope-red',9.19,-16.35,0],['pingpong',-.43,-6.45,.17],
+  ['seesaw',-1.6,6.1,1.50],['rocker',2.2,7.0,.38],['mini-goal',5.9,-7.95,1.50]],
+  [[[6.69,-19.85],[11.69,-19.85],[11.69,-12.85],[6.69,-12.85]],
+   [[-2.8,-8.1],[1.54,-8.0],[1.68,-3.6],[-2.31,-3.5]]]],
  ['stredni','Střední',49.54833,16.58314,'U domu na Střední','Dětská plocha s herní sestavou vedle samostatného míčového hřiště.',[directory,municipal+'#page=12'], [[-7.2,-3.4],[3.6,-10.8],[7.1,-5.1],[9.3,-1.5],[.0,5.4],[-3.2,6.1]], [['play',4.5,-7.0,-1.07]]],
  ['na-vyhlidce','Na Vyhlídce',49.54836,16.57898,'Letovice · Na Vyhlídce','Dětská herní plocha u zeleně, s herní sestavou.',['https://www.venkazdyden.cz/katalog-hrist/jihomoravsky/blansko/letovice','https://www.letovice.net/file/722149#page=1'], [[-3.9,-4.9],[3.8,-4.3],[5.5,-.8],[4.0,4.9],[-1.4,6.7],[-4.4,4.0],[-4.8,.4]], [['play',-1.6,-1.65,1.2],['swing',2.35,.8,1.1]]],
  ['zamecky-park','Zámecký park',49.54173,16.57768,'Zámecký park pod Letovickým zámkem','Dřevěná sestava, houpací mostík a houpačky. Poloha vybavení pod stromy je orientační.',[catalog('-zameckem-parku-letovice',10490),'https://www.brouzdak.cz/aktivity/detske-hriste-zamecky-park-v-letovicich'], [[-4.3,-2.9],[2.5,-3.0],[4.7,-.2],[3.0,3.6],[-2.8,3.8],[-4.3,1.5]], [['wood',.0,.0,.62]]],
@@ -43,8 +46,8 @@ export function drawPlaygroundSurfaces(a){
  if(s<.42)return
  const fill=mix(P.pave,P.snow,.79),edge=mix(P.edge,P.snow,.72)
  for(const p of playgrounds)if(p.ring.length&&visible(...point(p.x,p.y),27*s))
-  for(const r of [p.ring,...p.extraPads])poly(r.map(q=>point(...q)),fill,edge,Math.max(.4,s*.13))
+  for(const r of [p.ring,...p.extraPads])poly(r.map(q=>point(...q)),p.key==='u-kralovce'?mix('#e1d8c6',P.snow,.53):fill,edge,Math.max(.4,s*.13))
 }
 export function drawPublicPlayEquipment(a){
- for(const p of playgrounds)if(p.pieces.length&&a.visible(...a.point(p.x,p.y),27*a.s))drawPlayEquipment(a,p.pieces)
+ for(const p of playgrounds)if(p.pieces.length&&a.visible(...a.point(p.x,p.y),27*a.s))drawPlayEquipment(a,p.pieces,{kralovce:p.key==='u-kralovce'})
 }
