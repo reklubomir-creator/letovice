@@ -42,7 +42,18 @@ export const southPodlesi={
  trees:[[-288.5,639.3,5,false],[-282.7,652.9,8,false],[-282.2,660.7,7,false],
   [-279.5,672.4,8,false],[-277.8,691,7,false],[-273.7,702.7,8,false]],
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi]
+export const southRybniky={
+ key:'Rybníky u betlému',
+ roofTones:[
+  [113988442,'#673f38'],[113988469,'#a35140'],[113988564,'#854b3d'],
+  [113988615,'#54555d'],[113988677,'#68666a'],[113988694,'#9b6246'],
+  [113988858,'#454e5a'],[113988927,'#6d5556'],[113989452,'#77777a'],
+  [113989468,'#ad543e'],[113989581,'#ab6852'],[850074408,'#aca8a0'],
+ ],
+ trees:[[-552.1,-206.3,6,false],[-542.7,-194.9,6,false],[-560.2,-171,8,false],
+ [-603.1,-181.6,7,false],[-615.2,-175.2,5,false],[-621.2,-274.5,5,false],[-629,-266.4,8,false]],
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
@@ -72,5 +83,10 @@ export const podlesiShoulder={id:-170345,ring:[
  [-296.1,697.7],[-292.3,698.5],[-291,703.3],[-288.9,708.8],[-286.7,711],
  [-287.4,715.2],[-293.6,718],[-295.2,716],
 ]}
-export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder]
+export const rybnikyJunction={id:-170347,ring:[
+ [-561.3,-189.6],[-558.8,-190.5],[-556.8,-193.3],[-556.1,-196.6],[-553.5,-196.3],
+ [-550.6,-192.1],[-548.1,-188.3],[-545.6,-181],[-547.4,-178.5],[-550.8,-181.3],
+ [-553.9,-183],[-558.6,-181.9],[-562.7,-181.3],[-565.3,-182.4],
+]}
+export const westStreetPaved=[{id:-170343,ring:strip(halasovaBankTrace,3.8)},lesnaBend,podlesiShoulder,rybnikyJunction]
 export const westStreetPavedIds=new Set(westStreetPaved.map(p=>p.id))
