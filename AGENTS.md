@@ -6,7 +6,18 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 21.12.2026 v 17:54 uživatel odsouhlasil nasazení všech 80 předložených úseků (pětice 1–16 včetně navazujících doložených oprav). [Rozsah 1.9.14.121](docs/STREET-REVIEW-80.md). Samostatný západ Na čtvrtkách do těchto 80 nepatří; adventní obsah a termíny beze změny.
 - 21.12.2026 v 05:12 uživatel schválil dva předložené úseky: Třebětínská Rekreační–školka a Na čtvrtkách východ. Západní část zůstává samostatně k přejímce. [Podklady a rozsah](docs/OVERNIGHT-STREET-REVIEW.md).
+- 21.12.2026 uživatel požádal dál nepracovat na lesních úsecích a vrátit revizi do zastavěné části Letovic.
+- 21.12.2026 uživatel požádal ověřit restauraci u koupaliště ze Street View. Hlavní přízemí, okna západního štítu a vikýře namísto celého patra; navazující křídlo nízké. [Podklady](docs/RESTAURACE-U-KOUPALISTE.md).
+- 21.12.2026 uživatel upozornil na chybějící cesty v pětici kolem 9. května. Při další revizi zkontrolovat proti ortofotu i návaznost příjezdů, pěšin a viditelných nezpevněných cest; soukromé cesty nezavádět do tras.
+- 21.12.2026 uživatel upozornil na chybějící cesty u domů na Jevíčské nad Havírnou. Doplnit pouze v ortofotu doložené příjezdy a úseky.
+- 21.12.2026 uživatel doplnil chybějící stánky s draky a proutěným zbožím v severní části Shellu. Zachovat výjezd a chodník.
+- 21.12.2026 uživatel požádal o samostatnou kontrolu severního výjezdu Shellu. Podle zářijového panoramatu jde o jednosměrný výjezd se zákazy vjezdu a neoznačeným přechodem pěší trasy.
+- 21.12.2026 uživatel upozornil na zubatý asfalt u Shellu a špatný přechod výjezdu do Pražské. Vykreslit zaoblené hrany a navazující asfalt bez změny jízdních a pěších tras.
+- 21.12.2026 uživatel požádal o lepší silnici u Shellu a ověření polohy totemu ve Street View. Upraveny ústí a okraj Pražské, totem na jižním konci ostrůvku; trasy nezměněny.
+- 21.12.2026 uživatel upřesnil, že plocha na třetím náhledu u severní odbočky Havírny je celistvá. Vykreslit jeden souvislý povrch, bez nových stání či změn tras.
+- 21.12.2026 uživatel požádal o pokračování revize a posílání vždy pěti dokončených úseků najednou, každý s mapou a ortofotem vedle sebe. Pětice je jeden pracovní balík; nasazení až po společném schválení.
 - 20.12.2026 uživatel v 22:00 výslovně schválil společné nasazení [balíku 21 úseků](docs/STREET-REVIEW-BATCH.md) (1.9.14.118). Další noční revizi požádal provést zvlášť, bez nasazení do další společné přejímky. Adventní vydání zůstávají nezávislá.
 - 20.12.2026 uživatel upřesnil chybějící příjezd a cestu mezi domy uprostřed Na Kopečku. Vyznačit doložené povrchy, nezakládat veřejné trasy.
 - 20.12.2026 uživatel požádal na Na Požáru doplnit chybějící stavby v prostřední části a u České soukromý vjezd, dlažbu a bazén podle ortofota. [Podklady](docs/NA-POZARU.md).

@@ -1,3 +1,6 @@
+import {koupalisteUnmarkedLots} from './u-koupaliste-review.js'
+import {devatehoKvetnaBankWalk} from './devateho-kvetna-review.js'
+import {reviewSurfaces,reviewSheds} from './trebetin-review.js'
 import {ctvrtkySurfaces,ctvrtkySheds} from './na-ctvrtkach.js'
 import {trebetinskaSchoolInfill,trebetinskaSchoolYards} from './trebetinska-school-link.js'
 import {trebetinskaWestInfill,trebetinskaWestYards} from './trebetinska-west.js'
@@ -5,7 +8,7 @@ import {purkynovaYardInfill,purkynovaYardSurfaces} from './purkynova-yards.js'
 import {naKopeckuInfill,naKopeckuSurfaces} from './na-kopecku-infill.js'
 import {naPozaruInfill,naPozaruSurfaces} from './na-pozaru-infill.js'
 import {westStreetPaved} from './west-street-audit.js'
-import {dopazForecourt} from './prazska-front.js'
+import {dopazForecourt,shellForecourt} from './prazska-front.js'
 import {halasovaWalks} from './halasova-front.js'
 import {nadrazniMiddleWalks} from './nadrazni-middle.js'
 import {nadrazniFront,nadrazniVolumes,nadrazniLot,nadrazniSidewalk,sixStreetOffset,nadrazniInfill,nadrazniInfillRoof} from './nadrazni-front.js'
@@ -297,10 +300,12 @@ export function squareAccessGap(p){
 export function cityData(city,sq){
  const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  zones.push({...dopazForecourt,k:'paved',b:bounds(dopazForecourt.rings[0])})
+ zones.push({...shellForecourt,k:'paved',noAutoParking:true,b:bounds(shellForecourt.rings[0])})
  for(const {id,ring} of westStreetPaved)zones.push({id,k:'paved',rings:[ring],b:bounds(ring)})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
+  if(koupalisteUnmarkedLots.has(z.id))z.unmarked=true
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
   if(westParking.has(z.id)){const o=westParking.get(z.id);z.rings=[o.ring];z.b=bounds(o.ring);z.reviewedBays=o.bays}
@@ -308,7 +313,7 @@ export function cityData(city,sq){
   if(z.id===bakeryParking.id){z.rings=[bakeryParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=bakeryParking.bays}
  }
  for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces,...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards])zones.push({id,k,rings:[ring],b:bounds(ring)})
- for(const {id,k,ring} of ctvrtkySurfaces)zones.push({id,k,rings:[ring],b:bounds(ring),unmarked:k==='parking',noAutoParking:true})
+ for(const {id,k,ring} of [...ctvrtkySurfaces,...reviewSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring),unmarked:k==='parking',noAutoParking:true})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
@@ -375,7 +380,7 @@ export function cityData(city,sq){
    return {...b,id,x,y,b:bb,rings:[ring],roof:[],streetFace}
   })
  })
- for(const {id,ring,ridge} of [...nadrazniInfill,...naPozaruInfill,...naKopeckuInfill,...purkynovaYardInfill,...trebetinskaWestInfill,...trebetinskaSchoolInfill,...ctvrtkySheds]){
+ for(const {id,ring,ridge} of [...nadrazniInfill,...naPozaruInfill,...naKopeckuInfill,...purkynovaYardInfill,...trebetinskaWestInfill,...trebetinskaSchoolInfill,...ctvrtkySheds,...reviewSheds]){
   const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id,k:'shed',l:1,rings:[ring],roof:nadrazniInfillRoof(ring,ridge),b,x,y})
  }
@@ -389,6 +394,7 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
+  if(id===devatehoKvetnaBankWalk.id&&k==='footway')pts=devatehoKvetnaBankWalk.pts.map(p=>[...p])
   if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn]
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)

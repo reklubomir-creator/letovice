@@ -1,3 +1,8 @@
+# 1.9.14.121 · 21. 12. 2026
+
+- Společně schválených [80 úseků](docs/STREET-REVIEW-80.md): návaznosti ulic, chodníky, příjezdy, zeleň, střechy a doložená průčelí v Třebětíně a okolí.
+- Bez změn adventních nápověd, jejich časování a galerie.
+
 # 1.9.14.120 · 21. 12. 2026
 
 - Schválené dva úseky: Třebětínská od Rekreační ke školce a východní část Na čtvrtkách. Doplněné chodníky, vjezdy, vedlejší stavby, zeleň a doložená průčelí. [Rozsah a podklady](docs/OVERNIGHT-STREET-REVIEW.md).

@@ -1,3 +1,4 @@
+import {streetPatchSections} from './trebetin-review.js'
 import {ctvrtkyTrees} from './na-ctvrtkach.js'
 import {trebetinskaSchoolRoofs,trebetinskaSchoolTrees} from './trebetinska-school-link.js'
 import {trebetinskaWestTrees} from './trebetinska-west.js'
@@ -162,7 +163,7 @@ export const trebetinskaSchoolFront={
  trees:trebetinskaSchoolTrees,
 }
 export const ctvrtkyEast={key:'Na čtvrtkách u školky',roofTones:[],trees:ctvrtkyTrees}
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront,trebetinskaSchoolFront,ctvrtkyEast]
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront,trebetinskaSchoolFront,ctvrtkyEast,...streetPatchSections.map(s=>({key:s.name,roofTones:s.roofTones,trees:s.trees}))]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

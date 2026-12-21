@@ -1,3 +1,7 @@
+import {koupalisteClayCourts,koupalisteReviewedPaths,koupalisteLotMouth} from './u-koupaliste-review.js'
+import {devatehoKvetnaRoadsideWalks} from './devateho-kvetna-review.js'
+import {jevicskaRoadsideWalk} from './jevicska-town-review.js'
+import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
 import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
 import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
 import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
@@ -9,7 +13,7 @@ import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
-import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
+import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaPavement,shellForecourt,shellMouthFlares,shellInteriorAxes,shellNorthUnmarked,shellNorthExitSigns} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -72,9 +76,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk,ctvrtkyWalk].map(o=>({...o,b:bounds(o.pts)}))
-const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting,...ctvrtkyPlanting].map(o=>({...o,b:bounds(o.ring)}))
-const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges,...ctvrtkyHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk,ctvrtkyWalk,...reviewWalks].map(o=>({...o,b:bounds(o.pts)}))
+const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting,...ctvrtkyPlanting,...reviewPlanting].map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges,...ctvrtkyHedges,...reviewHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
 
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
@@ -103,7 +107,7 @@ function prazskaFuel(a){
 }
 // Shell Pražská 1050/84b; canopy footprint and translucent strip from ČÚZK.
 function shellFuel(a){
- const {point,poly,s,add,visible}=a,{center:[x,y],halfWidth:W,halfDepth:D,sign:[su,sv]}=shellCanopy
+ const {point,poly,s,add,visible}=a,{center:[x,y],halfWidth:W,halfDepth:D}=shellCanopy
  const [u,v]=point(x,y);if(!visible(u,v,40*s))return
  const base=a.cam.height(x,y)
  const p=(u,v,h=0)=>point(...shellPoint(u,v),h,base)
@@ -128,14 +132,52 @@ function shellFuel(a){
   poly([p(-1.7,-D,5.65),p(-1.7,D,5.65),ridge[1],ridge[0]],'#9baec1')
   poly([ridge[0],ridge[1],p(1.7,D,5.65),p(1.7,-D,5.65)],'#b8c9d6')
  })
- const [tx,ty]=p(su,sv)
+}
+function paintShellExitSigns(a){
+ const {point,s,add,visible,line,poly}=a
+ for(const [x,y] of shellNorthExitSigns){
+  const [X,Y]=point(x,y);if(!visible(X,Y,7*s))continue
+  const p=(u,z)=>point(x+.52*u,y+.854*u,z)
+  add(Y,()=>{
+   line([[X,Y],p(0,2.38)],'#949c9d',.09*s)
+   const face=.854*a.cam.S+.52*a.cam.C>0
+   poly(Array.from({length:16},(_,i)=>{const f=i*Math.PI/8;return p(.33*Math.cos(f),2.38+.33*Math.sin(f))}),face?'#c83228':'#888f90', '#d2d3cd',.045*s)
+   if(face)poly([p(-.235,2.43),p(.235,2.43),p(.235,2.33),p(-.235,2.33)],'#fff8e9')
+  })
+ }
+}
+function paintShellTotem(a){
+ const {point,poly,s,add,visible,c}=a,{position:[x,y],angle,width,depth,height}=shellTotem
+ const [tx,ty]=point(x,y);if(!visible(tx,ty,16*s))return
+ const C=Math.cos(angle),S=Math.sin(angle),base=a.cam.height(x,y)
+ const p=(u,v,h)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
+ const w=width/2,d=depth/2
+ const ends=[[-w,-d],[w,-d],[w,d],[-w,d]]
  add(ty,()=>{
-  block(su,sv,.48,.48,6.5,'#e7e8e4','#f8f8f3')
-  block(su,sv,.85,.35,6.8,'#e9e9e6','#f5c52d')
-  const [X,Y]=p(su,sv,6.1)
-  poly([[X-.65*s,Y],[X,Y-.7*s],[X+.65*s,Y],[X+.45*s,Y+.48*s],[X-.45*s,Y+.48*s]],'#f7c82b','#d63428',.16*s)
+  const lo=ends.map(([u,v])=>p(u,v,0)),hi=ends.map(([u,v])=>p(u,v,height))
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=ends[i]
+   if(lo[j][0]>=lo[i][0])continue
+   poly([lo[i],lo[j],hi[j],hi[i]],i%2?'#b9bdbe':'#f1f0e9')
+   if(i%2)continue
+   const face=(u1,u2,z1,z2)=>[p(u1,v,z1),p(u2,v,z1),p(u2,v,z2),p(u1,v,z2)]
+   poly(face(-.64,.64,.65,4.35),'#292d2e')
+   for(const z of [1.1,1.77,2.44,3.11]){
+    poly(face(-.49,-.16,z,z+.28),'#e7e7e1')
+    for(let k=0;k<4;k++)poly(face(-.03+k*.13,.05+k*.13,z,z+.20),'#f24935')
+   }
+   poly(face(-.6,.6,3.76,4.20),'#247158')
+   const shape=[[-.54,5.50],[-.44,5.79],[-.22,5.96],[0,6.01],[.22,5.96],[.44,5.79],[.54,5.50],[.35,5.09],[.10,5.08],[0,4.99],[-.10,5.08],[-.35,5.09]]
+   poly(shape.map(([u,z])=>p(u,v,z)),'#faca31','#cd362b',.10*s)
+   c.strokeStyle='#cd362b';c.lineWidth=.07*s
+   for(const [u,z] of [[-.36,5.64],[-.22,5.80],[0,5.87],[.22,5.80],[.36,5.64]]){
+    c.beginPath();c.moveTo(...p(0,v,5.10));c.lineTo(...p(u,v,z));c.stroke()
+   }
+  }
+  poly(hi,'#f8f6ec')
  })
 }
+
 // Two-bay touchless wash opposite Prazska 558/85; approximate footprint from street photo.
 function prazskaWash(a,data){
  const {point,poly,line,s,add,visible,c}=a,x=58,y=-1393
@@ -189,10 +231,13 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces].map(({id})=>id)])
+const joinedApronIds=new Set(reviewSurfaces.filter(z=>z.joinRoads).map(z=>z.id))
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces,...reviewSurfaces].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
+ paintShellTotem(a)
+ paintShellExitSigns(a)
  prazskaWash(a,data)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
@@ -212,10 +257,11 @@ export function ground(a,data,trees){
   }
  }
  for(const z of zones){
+  if(joinedApronIds.has(z.id))continue
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
-  const col=yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':koupalisteClayCourts.has(z.id)&&k==='tennis'?mix('#ab6b49',P.snow,.30+.32*a.t):court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -326,7 +372,8 @@ export function ground(a,data,trees){
   }
   pts.push(project(...l.pts.at(-1)))
   const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
-  return {...l,path:pts,surface:l.pavement?.map(rings=>rings.map(ringPath)),
+  const shellPavement=shellPrazskaPavement(l)
+  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk||devatehoKvetnaRoadsideWalks.has(l.id)||koupalisteReviewedPaths.has(l.id),shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
@@ -415,7 +462,7 @@ export function ground(a,data,trees){
   c.restore()
  }
  plantedGround()
- const walkPavers=mix(P.pave,P.snow,.66)
+ const walkPavers=mix(P.pave,P.snow,.66),roadsideWalk=mix('#a59e8f',P.snow,.49)
  const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
@@ -424,8 +471,9 @@ export function ground(a,data,trees){
    const reach=trebetinskaSchoolCenterPaint(l)??purkynovaCenterPaint(l)
    if(reach===null||reach.length>1)stroke(reach===null?path:terrainRing(reach,false).map(proj),P.snow+'b0',.18*s,[2.8*s,3.8*s])
   }
-  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id))return
+  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id)||shellInteriorAxes.has(l.id))return
   if(l.surface){
+   if(l.shellPavement&&pass===0)return
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
     if(l.id===-113989789||l.id===1168439642){
@@ -468,7 +516,7 @@ export function ground(a,data,trees){
    stroke(path,P.stone,W)
    if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
-   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.walkPavers?walkPavers:P.snow,W)
+   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.gravelWalk?roadsideWalk:l.walkPavers?walkPavers:P.snow,W)
    const purkynova=purkynovaWalkPaint(l,purkynovaRoad)
    if(purkynova.length>1)stroke(terrainRing(purkynova,false).map(proj),mix(P.pave,P.snow,.30),W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
@@ -508,8 +556,8 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id))
- const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
+ const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.gravelWalk?roadsideWalk:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
@@ -524,6 +572,28 @@ export function ground(a,data,trees){
    c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
+  if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
+  // One fill across the joined apron erases interior road strokes, not the route graph.
+  if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
+   const tone=z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):P.road
+   for(const ring of z.rings)poly(terrainRing(ring).map(proj),tone)
+  }
+  // The light, compacted service surfaces here are full-width, not two ruts.
+  for(const l of list){
+   const q=reviewLightRoadSpans.get(l.id)
+   if(!q)continue
+   const steps=Math.max(2,Math.ceil((q.to-q.from)/2.3))
+   streetLine(Array.from({length:steps+1},(_,i)=>at(l,q.from+(q.to-q.from)*i/steps)),mix(P.pave,'#b4a58c',.48),l.w*s)
+  }
+  // The mapped axes and junctions are unchanged; show only the observed unpaved reaches.
+  for(const l of list){
+   const r=reviewRuts.get(l.id)
+   if(!r)continue
+   const n=Math.max(2,Math.ceil((r.to-r.from)/2)),offset=Math.min(l.w*.25,.74)
+   const part=side=>Array.from({length:n+1},(_,i)=>at(l,r.from+(r.to-r.from)*i/n,side))
+   streetLine(part(0),mix(P.leaf,P.snow,.72),(l.w+.25)*s)
+   for(const side of [-offset,offset])streetLine(part(side),mix('#a69b83',P.snow,.36),.59*s)
+  }
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
@@ -531,9 +601,10 @@ export function ground(a,data,trees){
  paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
  drawCeskaKretinkaParapet(a,lines.find(l=>l.id===ceskaKretinkaBridge.id))
- if(s>.58)for(const {b,pts,width:W} of reviewedNorthWalks){
+ if(s>.58)for(const {b,pts,width:W,style} of reviewedNorthWalks){
   if(!intersects(a.bounds,b))continue
   const path=terrainRing(pts,false).map(proj),width=W*s
+  if(style==='tire'){streetLine(path,mix('#8f7a5d',P.snow,.30),width);continue}
   streetLine(path,mix(P.edge,P.snow,.40),width+.23*s)
   streetLine(path,mix(P.pave,P.snow,.30),width)
  }
@@ -658,7 +729,7 @@ export function ground(a,data,trees){
  }
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
-  if(!visible(...point(z.x,z.y),s*10))continue
+  if(shellNorthUnmarked(z)||!visible(...point(z.x,z.y),s*10))continue
   const p=(u,v)=>point(z.x+u*Math.cos(z.angle)-v*Math.sin(z.angle),z.y+u*Math.sin(z.angle)+v*Math.cos(z.angle))
   const half=Math.max(.7,z.w/2-.28),count=Math.max(2,Math.floor(half*2/.68))
   for(let i=0;i<count;i++){

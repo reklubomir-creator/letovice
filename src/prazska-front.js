@@ -1,13 +1,62 @@
 // North Praha approach, measured from the ČÚZK orthophoto. Not a traffic surface.
 export const shellCanopy={
  center:[-122.1,-1777.46],cos:.889,sin:-.458,halfWidth:12.65,halfDepth:8.75,
- // Preserve the established roadside sign position.
- sign:[5.84,18.05],
 }
 export function shellPoint(u,v){
  const {center:[x,y],cos,sin}=shellCanopy
  return [x+cos*u-sin*v,y+sin*u+cos*v]
 }
+// Within the grass strip, immediately before its rounded southern tip.
+export const shellTotem={position:[-113.9,-1741.5],angle:-.55,width:1.55,depth:.32,height:6.25}
+// Visible pavement only: interpolate the 8 m → 9.6 m transition of Pražská
+// over both sides of the shared node, rather than a stepped shoulder.
+export function shellPrazskaPavement(l){
+ if(l.id!==1282828219&&l.id!==1282828220)return
+ const ends=[l.pts[0],l.pts.at(-1)], [a,b]=ends[0][1]<ends[1][1]?ends:ends.reverse()
+ const n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2))
+ const bank=side=>Array.from({length:n+1},(_,i)=>{
+  const t=i/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t
+  const p=Math.max(0,Math.min(1,(y+1798)/42))
+  const hw=(4+.8*p*p*(3-2*p))*side
+  return [x+.862*hw,y-.507*hw]
+ })
+ return [...bank(-1),...bank(1).reverse()]
+}
+function softCorners(ring,radius){
+ const along=(a,b)=>{const d=Math.min(.43,radius/(Math.hypot(b[0]-a[0],b[1]-a[1])||1));return a.map((v,i)=>v+(b[i]-v)*d)}
+ return ring.flatMap((v,i)=>{
+  const a=along(v,ring[(i+ring.length-1)%ring.length]),b=along(v,ring[(i+1)%ring.length])
+  return Array.from({length:7},(_,i)=>{const t=i/6,r=1-t;return v.map((x,j)=>r*r*a[j]+2*r*t*x+t*t*b[j])})
+ })
+}
+// Follow the curved tarmac returns in the orthophoto. These fill seams only
+// on the station side; they do not create or move a traffic or walking axis.
+export const shellMouthFlares=[
+ softCorners([[-171.3,-1821],[-169.2,-1817.5],[-166.3,-1814.3],[-162.1,-1811.9],[-159.5,-1810.7],
+ [-157.2,-1809.6],[-154.9,-1808.9],[-152.3,-1809.3],[-150.9,-1810.4],[-144.2,-1810],
+ [-141.7,-1800.7],[-147,-1800.7],[-149.2,-1801.5],[-150.9,-1801.5],[-152.5,-1800.8],
+ [-153.7,-1799.3],[-154.4,-1796.8],[-154.2,-1794.6],[-155.3,-1792.3],
+ [-158.9,-1798.9],[-162.6,-1804.4],[-165.6,-1809.7],[-169.2,-1814.6]],2.2),
+ softCorners([[-125.4,-1741.8],[-120.2,-1739.1],[-115.7,-1736.4],[-109.8,-1738.1],[-106.9,-1744.2],[-101.2,-1747.4],[-95.7,-1748.3],[-93.6,-1745.9],[-98.9,-1740.2],[-104.2,-1736.8],[-109.4,-1733.1],[-113.1,-1728.9],[-115.7,-1727.7],[-121.8,-1733.5]],3.7),
+]
+export const shellForecourt={id:-173005,rings:[
+ [[-154.9,-1808.9],[-152.3,-1809.3],[-150.9,-1810.4],
+ [-153,-1817.3],[-145.4,-1820.3],[-136.1,-1822.5],[-133.3,-1818.3],[-129.6,-1809],
+ [-126.7,-1803.4],[-123.2,-1805],[-116.1,-1791.5],[-110.8,-1784],[-106.5,-1776],
+ [-100.1,-1777.2],[-94.6,-1782.2],[-93.7,-1776.4],[-96.5,-1769.9],[-94.9,-1764.1],
+ [-98.3,-1758.8],[-101.2,-1753.8],[-100.2,-1749.6],[-96.8,-1748],[-89.2,-1752.8],
+ [-80,-1759.6],[-75.6,-1756.8],[-85.5,-1748],[-91.4,-1742.7],[-98.4,-1738.5],
+ [-103.4,-1733.2],[-109.9,-1729.5],[-114.4,-1728.6],[-117.3,-1730],[-115.7,-1736],
+ [-110.5,-1739.7],[-109.8,-1742.5],[-111,-1744.9],[-113.1,-1745.9],[-116,-1745.3],
+ [-118.4,-1747],[-121.8,-1753.2],[-126.9,-1755.4],[-126.7,-1758],[-131.3,-1763.9],
+ [-135.8,-1770.5],[-137.7,-1778.4],[-140.8,-1784.4],[-143,-1785.8],[-146.4,-1795.3],
+ [-146,-1798.1],[-147.5,-1800.5],[-150.6,-1801.9],[-152.7,-1802],[-153.4,-1804.4]],
+].map(ring=>softCorners(ring,2.7))}
+// September 2026 panorama: a plain driveway, with no zebra, and signs
+// facing Pražská on either side of the exit.
+export const shellNorthUnmarked=z=>Math.hypot(z.x+154.26,z.y+1803.61)<2.1
+export const shellNorthExitSigns=[[-154.7,-1810.4],[-150.5,-1799.9]]
+export const shellInteriorAxes=new Set([26376534])
 export const shellTrees=[
  [-120.39,-1829.51,7,false],
  [-109.73,-1811.46,8,false],
