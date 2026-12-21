@@ -1,6 +1,6 @@
 # Noční revize 21. 12. 2026
 
-Pracovní větev `nocni-revize-2026-12-21` začíná z [f5c3841](https://github.com/reklubomir-creator/letovice/commit/f5c3841bf980f581399626d9f8c9c8b2675da0a7), který obsahuje schválený balík 21 úseků i samostatné adventní vydání. Tohle je nový balík, zatím bez vydání a ruční přejímky.
+Pracovní větev `nocni-revize-2026-12-21` začíná z [f5c3841](https://github.com/reklubomir-creator/letovice/commit/f5c3841bf980f581399626d9f8c9c8b2675da0a7), který obsahuje schválený balík 21 úseků i samostatné adventní vydání. První dva úseky uživatel převzal 21.12. v 05:12; [vydání 1.9.14.120](https://github.com/reklubomir-creator/letovice/commit/b4b35dbf0d06a65d2119366dc0c1a5f6f06d215f) obsahuje jen tyto dva. Úsek č. 3 je zvlášť, bez nasazení.
 
 ## 1. Třebětínská od Rekreační ke školce
 - Rozsah: od Rekreační (49.55841245 N, 16.58588969 E) po západní hranu křižovatky před MŠ Třebětínská (uzel 49.558891 N, 16.586869 E, styk OSM 503949235 / 260971309 / 260971315). Nezasahuje do už revidovaného směru od školky k náměstí ani do areálu MŠ.
@@ -17,3 +17,10 @@ Pracovní větev `nocni-revize-2026-12-21` začíná z [f5c3841](https://github.
 - Na bytovém domě OSM 394959651 zůstává půdorys a přibývá nižší valba, dvě patra oken a dva severní vstupy pod pásy luxferů. Čtyři východní řadovky mají dvě podlaží a nízké šedé střechy. Doplněny dvě zahradní přístavby, dvanáct korun, živé ploty a zelené pásy. Výšky a barvy jsou stylizované.
 - [Dílčí změny v pracovní větvi](https://github.com/reklubomir-creator/letovice/commits/nocni-revize-2026-12-21/). 547/547 testů, statický build a denní i mobilní vizuální kontrola.
 - Další přesný krok: **západní část Na čtvrtkách**, od konce revidovaného chodníku při 16.586367 E na západ k zakončení OSM 260971315 (přibližně 49.559057 N, 16.585738 E); podle podkladů ověřit, kde dlažba skutečně končí a zda je od konce doložené další veřejné napojení.
+
+## 3. Na čtvrtkách západ k soukromé bráně
+- Rozsah: od 16.586367 E po západní skutečný konec asfaltu u soukromé brány (zhruba 49.55909 N, 16.58577 E). Konec bereme z panoramatu a ortofota, ne z posunutého konce osy OSM 260971315.
+- [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.58539,49.55869,16.58648,49.55965&bboxSR=4326&imageSR=4326&size=1308,1152&format=jpg&f=image) a [Street View srpen 2026 k bráně](https://www.google.com/maps/@?api=1&map_action=pano&pano=vC9n49sODOmHpj8IvQb8eg&heading=265), [opačný směr k řadovkám](https://www.google.com/maps/@?api=1&map_action=pano&pano=vC9n49sODOmHpj8IvQb8eg&heading=58).
+- Chodník zásadně neprodlužovat: na jihu západně od odstavné plochy jsou obruba, tráva a drátěný plot, na severu jednotlivé domovní vjezdy. Žádné nové veřejné propojení, vjezdy do simulace, stání ani změna osy silnice. Schválený model východního bytového domu zůstává.
+- Doplněny čtyři nízké střechy a barevnost jejich průčelí včetně červeného domu s bílou střechou, čtyři soukromé zpevněné plochy, čtyři nízké zahradní přístavky, dva kruhové bazény, 11 korun, dva živé ploty a tři zahradní plochy. Tvary podle ortofota, výšky a barvy stylizované.
+- [Pracovní větev](https://github.com/reklubomir-creator/letovice/commits/nocni-revize-2026-12-21/), 549/549 testů, statický build a denní i natočený mobilní náhled. Další krok až v další etapě: prověřit samostatně Rekreační od křižovatky s Třebětínskou směrem k severnímu okraji zástavby; před změnami upřesnit podklady a mezníky.

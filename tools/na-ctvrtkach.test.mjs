@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {ctvrtkyWalk,ctvrtkySheds,ctvrtkySurfaces,ctvrtkyBlock,ctvrtkyBlockRoof,ctvrtkyRowSpecs} from '../src/na-ctvrtkach.js'
+import {ctvrtkyWalk,ctvrtkySheds,ctvrtkySurfaces,ctvrtkyBlock,ctvrtkyBlockRoof,ctvrtkyRowSpecs,ctvrtkyWestVerge} from '../src/na-ctvrtkach.js'
 import {trebetinskaSchoolWalk} from '../src/trebetinska-school-link.js'
 const j=n=>JSON.parse(read('data/'+n+'.json','utf8')),raw=j('city'),city=cityData(raw,j('square'))
 const gap=(p,a,b)=>{
@@ -43,4 +43,26 @@ test('Verified residential block and attached terraced homes keep footprints and
  assert.ok(Math.max(...roof[0].filter((_,i)=>i%3===2))<Math.max(...b.roof[0].filter((_,i)=>i%3===2)))
  assert.ok(roof[0].every((v,i)=>i%3===2||v===b.roof[0][i]))
  for(const id of [b.id,...ctvrtkyRowSpecs.keys()])assert.equal(special.get(id)[2],2)
+})
+test('The surveyed western cul-de-sac retains the existing walkway end and isolated private yards',()=>{
+ const way=city.lines.find(l=>l.id===260971315)
+ assert.deepEqual(way.pts.flat(),raw.lines.find(r=>r[0]===way.id)[4].map(v=>v/10))
+ assert.deepEqual(ctvrtkyWalk.pts.at(-1),[871.94,-1377.03])
+ for(const p of sample(ctvrtkyWestVerge.pts))assert.ok(way.pts.slice(1).every((b,i)=>gap(p,way.pts[i],b)>way.w/2+ctvrtkyWestVerge.width/2+.24),p.join(","))
+ for(const id of [394959660,394959555,394959559,394959566]){
+  assert.ok(city.buildings.some(b=>b.id===id))
+  assert.equal(ctvrtkyRowSpecs.get(id)[2],2)
+ }
+ assert.equal(ctvrtkyRowSpecs.get(394959660)[1],'#eae5da')
+ for(const id of [-170589,-170590]){
+  const pool=city.zones.find(z=>z.id===id)
+  assert.equal(pool.k,'swimming_pool')
+  assert.ok(pool.noAutoParking)
+  assert.ok(Math.max(...pool.rings[0].map(p=>p[1]))<-1417)
+ }
+ for(const id of [-170580,-170581,-170582,-170583]){
+  const yard=ctvrtkySurfaces.find(s=>s.id===id)
+  assert.equal(yard.k,'paved')
+  assert.ok(ringSamples(yard.ring).every(p=>way.pts.slice(1).every((b,i)=>gap(p,way.pts[i],b)>way.w/2)),String(id))
+ }
 })
