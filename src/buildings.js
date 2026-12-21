@@ -1,3 +1,4 @@
+import {reviewSheds} from './trebetin-review.js'
 import {ctvrtkyRowSpecs,ctvrtkySheds,ctvrtkyBlock,ctvrtkyBlockRoof} from './na-ctvrtkach.js'
 import {trebetinskaSchoolInfill} from './trebetinska-school-link.js'
 import {trebetinskaWestInfill} from './trebetinska-west.js'
@@ -70,7 +71,7 @@ const shops={
 export const special=new Map([
  [394959474,['#c5c28d','#8b4e41',2,5.75,'house']], // Purkyňova 123/19, striped two-storey frontage.
  ...[...naPozaruInfill,...naKopeckuInfill].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'utility']]),
- ...[...purkynovaYardInfill,...trebetinskaWestInfill,...trebetinskaSchoolInfill,...ctvrtkySheds].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'purkynova-outbuilding']]),
+ ...[...purkynovaYardInfill,...trebetinskaWestInfill,...trebetinskaSchoolInfill,...ctvrtkySheds,...reviewSheds].map(({id,wall,tiles,height})=>[id,[wall,tiles,1,height,'purkynova-outbuilding']]),
  ...ctvrtkyRowSpecs,
  [ctvrtkyBlock.id,['#b1a08a','#9b5743',2,6.35,'ctvrtky-block']],
  ...schoolBuildingSpecs,

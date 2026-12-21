@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {cityData,pointIn} from '../src/geo.js'
+import {special} from '../src/buildings.js'
+import {trebetinReview,reviewRuts} from '../src/trebetin-review.js'
+
+const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
+const dist=(p,a,b)=>{
+ const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)))
+ return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)
+}
+const sample=r=>r.slice(1).flatMap((q,i)=>{
+ const n=Math.max(1,Math.ceil(Math.hypot(q[0]-r[i][0],q[1]-r[i][1])))
+ return Array.from({length:n+1},(_,k)=>r[i].map((x,j)=>x+(q[j]-x)*k/n))
+})
+const b=(p,id)=>c.buildings.find(o=>o.id!==id&&p[0]>=o.b[0]&&p[0]<=o.b[2]&&p[1]>=o.b[1]&&p[1]<=o.b[3]&&pointIn(p,o.rings[0]))?.id
+const roads=c.lines.filter(l=>['motorway','primary','secondary','tertiary','residential','service','unclassified','living_street'].includes(l.k))
+const near=(p,buff=0)=>roads.filter(l=>p[0]>l.b[0]-18&&p[0]<l.b[2]+18&&p[1]>l.b[1]-18&&p[1]<l.b[3]+18).find(l=>l.pts.slice(1).some((q,i)=>dist(p,l.pts[i],q)<l.w/2+buff))?.id
+
+test('The review contains five bounded sections; only existing road axes and access are used',()=>{
+ assert.equal(trebetinReview.length,5)
+ assert.equal(new Set(trebetinReview.map(s=>s.name)).size,5)
+ for(const id of new Set(trebetinReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id)
+  assert.ok(l)
+  assert.deepEqual(l.pts.flat(),raw.lines.find(q=>q[0]===id)[4].map(v=>v/10))
+ }
+ assert.deepEqual([...reviewRuts.keys()].sort(),[260971288,503949236])
+ for(const [id,r] of reviewRuts){
+  const l=c.lines.find(q=>q.id===id)
+  assert.ok(r.from>0&&r.to<l.len&&r.to>r.from)
+ }
+ const ids=trebetinReview.flatMap(s=>[...s.surfaces,...s.sheds].map(o=>o.id))
+ assert.equal(ids.length,new Set(ids).size)
+ assert.ok(ids.every(id=>!c.lines.some(l=>l.id===id)))
+})
+for(const s of trebetinReview)test(s.name+': model details remain off streets and outside buildings',()=>{
+ for(const z of s.surfaces){
+  const zone=c.zones.find(q=>q.id===z.id)
+  assert.deepEqual(zone?.rings[0],z.ring)
+  assert.ok(zone.noAutoParking)
+ }
+ for(const v of s.sheds){
+  assert.equal(special.get(v.id)?.[4],'purkynova-outbuilding')
+  assert.deepEqual(c.buildings.find(q=>q.id===v.id)?.rings[0],v.ring)
+ }
+ for(const q of [...s.surfaces,...s.sheds,...s.planting]){
+  for(const p of sample([...q.ring,q.ring[0]]))assert.ok(!b(p,q.id)&&!near(p,.02),[q.id??q.kind,p,b(p,q.id),near(p,.02)].join(' '))
+ }
+ for(const q of [...s.hedges,...s.walks]){
+  for(const p of sample(q.pts))assert.ok(!b(p)&&!near(p,q.width*.5+.15),p.join(','))
+ }
+})

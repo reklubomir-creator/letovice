@@ -1,3 +1,4 @@
+import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts} from './trebetin-review.js'
 import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
 import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
 import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
@@ -72,9 +73,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk,ctvrtkyWalk].map(o=>({...o,b:bounds(o.pts)}))
-const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting,...ctvrtkyPlanting].map(o=>({...o,b:bounds(o.ring)}))
-const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges,...ctvrtkyHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk,ctvrtkyWalk,...reviewWalks].map(o=>({...o,b:bounds(o.pts)}))
+const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting,...ctvrtkyPlanting,...reviewPlanting].map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges,...ctvrtkyHedges,...reviewHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
 
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
@@ -189,7 +190,7 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces].map(({id})=>id)])
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces,...reviewSurfaces].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
@@ -524,6 +525,15 @@ export function ground(a,data,trees){
    c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
+  // The mapped axes and junctions are unchanged; show only the observed unpaved reaches.
+  for(const l of list){
+   const r=reviewRuts.get(l.id)
+   if(!r)continue
+   const n=Math.max(2,Math.ceil((r.to-r.from)/2)),offset=Math.min(l.w*.25,.74)
+   const part=side=>Array.from({length:n+1},(_,i)=>at(l,r.from+(r.to-r.from)*i/n,side))
+   streetLine(part(0),mix(P.leaf,P.snow,.72),(l.w+.25)*s)
+   for(const side of [-offset,offset])streetLine(part(side),mix('#a69b83',P.snow,.36),.59*s)
+  }
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge)drawSquareBridges(a,dry,true)
  }
