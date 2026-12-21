@@ -10,7 +10,7 @@ import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
-import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaPavement,shellForecourt,shellMouthFlares,shellInteriorAxes} from './prazska-front.js'
+import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaPavement,shellForecourt,shellMouthFlares,shellInteriorAxes,shellNorthUnmarked,shellNorthExitSigns} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -130,6 +130,19 @@ function shellFuel(a){
   poly([ridge[0],ridge[1],p(1.7,D,5.65),p(1.7,-D,5.65)],'#b8c9d6')
  })
 }
+function paintShellExitSigns(a){
+ const {point,s,add,visible,line,poly}=a
+ for(const [x,y] of shellNorthExitSigns){
+  const [X,Y]=point(x,y);if(!visible(X,Y,7*s))continue
+  const p=(u,z)=>point(x+.52*u,y+.854*u,z)
+  add(Y,()=>{
+   line([[X,Y],p(0,2.38)],'#949c9d',.09*s)
+   const face=.854*a.cam.S+.52*a.cam.C>0
+   poly(Array.from({length:16},(_,i)=>{const f=i*Math.PI/8;return p(.33*Math.cos(f),2.38+.33*Math.sin(f))}),face?'#c83228':'#888f90', '#d2d3cd',.045*s)
+   if(face)poly([p(-.235,2.43),p(.235,2.43),p(.235,2.33),p(-.235,2.33)],'#fff8e9')
+  })
+ }
+}
 function paintShellTotem(a){
  const {point,poly,s,add,visible,c}=a,{position:[x,y],angle,width,depth,height}=shellTotem
  const [tx,ty]=point(x,y);if(!visible(tx,ty,16*s))return
@@ -221,6 +234,7 @@ export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
  paintShellTotem(a)
+ paintShellExitSigns(a)
  prazskaWash(a,data)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
@@ -703,7 +717,7 @@ export function ground(a,data,trees){
  }
  // Zebra bars are measured along the actual road axis and span its carriageway.
  if(s>.85)for(const z of details.zebras){
-  if(!visible(...point(z.x,z.y),s*10))continue
+  if(shellNorthUnmarked(z)||!visible(...point(z.x,z.y),s*10))continue
   const p=(u,v)=>point(z.x+u*Math.cos(z.angle)-v*Math.sin(z.angle),z.y+u*Math.sin(z.angle)+v*Math.cos(z.angle))
   const half=Math.max(.7,z.w/2-.28),count=Math.max(2,Math.floor(half*2/.68))
   for(let i=0;i<count;i++){
