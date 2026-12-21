@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,reviewRuts} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -31,11 +31,11 @@ test('The review contains five bounded sections; only existing road axes and acc
   const l=c.lines.find(q=>q.id===id)
   assert.ok(r.from>0&&r.to<l.len&&r.to>r.from)
  }
- const ids=trebetinReview.flatMap(s=>[...s.surfaces,...s.sheds].map(o=>o.id))
+ const ids=streetPatchSections.flatMap(s=>[...s.surfaces,...s.sheds].map(o=>o.id))
  assert.equal(ids.length,new Set(ids).size)
  assert.ok(ids.every(id=>!c.lines.some(l=>l.id===id)))
 })
-for(const s of trebetinReview)test(s.name+': model details remain off streets and outside buildings',()=>{
+for(const s of streetPatchSections)test(s.name+': model details remain off streets and outside buildings',()=>{
  for(const z of s.surfaces){
   const zone=c.zones.find(q=>q.id===z.id)
   assert.deepEqual(zone?.rings[0],z.ring)
@@ -51,4 +51,18 @@ for(const s of trebetinReview)test(s.name+': model details remain off streets an
  for(const q of [...s.hedges,...s.walks]){
   for(const p of sample(q.pts))assert.ok(!b(p)&&!near(p,q.width*.5+.15),p.join(','))
  }
+})
+
+test('Polní batch contains five more bounded sections and preserves its streets and bridge',()=>{
+ assert.equal(polniReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,10)
+ for(const id of new Set(polniReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.bridge,line[3])
+ }
+ assert.equal(c.lines.find(q=>q.id===849162832).bridge,1)
+ assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520].sort())
+ for(const id of reviewFlatRoofs) assert.ok(c.buildings.some(b=>b.id===id),String(id))
 })

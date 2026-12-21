@@ -8,7 +8,7 @@ První souhrnná pětice na přání z 21. 12. 2026. Úpravy jsou jen v pracovn�
 - Přidáno pět oddělených zpevněných ploch a jeden známý bazén na západní straně, 12 korun, šest úseků živého plotu a tři zelené plochy. Čtyři střechy dostaly doložené šedomodré či hnědé tóny. Známý přístavek hned u horního vjezdu a dřívější úpravy u východních řadovek zůstaly, bez duplikace.
 
 ## Rekreační od obslužné odbočky k Polní
-- Rozsah: jižní pokračování OSM 763309454 od obslužné odbočky (49.557482 N, 16.585743 E) k jižní vidlici (49.556993 N, 16.585552 E). V místě končí tento úsek, ne průjezdná komunikace: u Křetínky jsou vidět obě navazující větve. Napojení a dopravní graf zůstávají.
+- Rozsah: jižní pokračování OSM 763309454 od obslužné odbočky (49.557482 N, 16.585743 E) k jižní vidlici (49.556993 N, 16.585552 E). V místě končí tento úsek, ne průjezdná komunikace: u Třebětinky jsou vidět obě navazující větve. Napojení a dopravní graf zůstávají.
 - [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.58490,49.55658,16.58657,49.55776&bboxSR=4326&imageSR=4326&size=1336,944&format=jpg&f=image) a [Street View ze srpna 2026 u jižní vidlice](https://www.google.com/maps/@?api=1&map_action=pano&pano=OsHKa-jG49JrR5SttiY5Tw&heading=216). Panoráma u Polní dokládá neznačenou vozovku, travnatý kraj a plot; vodní tok a zábradlí dál za kontrolovaným úsekem jsou beze změny.
 - Přidáno pět zpevněných ploch, tři nízké přístavky, jeden kruhový bazén, deset korun, tři úseky živého plotu a tři plochy výsadby. Pět střech dostalo ověřené odstíny. Zahradní vjezdy zůstávají pouze vizuální, bez přidávání veřejného přístupu či stání.
 
@@ -30,6 +30,6 @@ Pracovní geometrie v místních metrech, tvary podle ortofota, výšky a barvy 
 - [Ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox=16.58590,49.55716,16.58694,49.55852&bboxSR=4326&imageSR=4326&size=832,1088&format=jpg&f=image) a [Street View ze srpna 2026](https://www.google.com/maps/@?api=1&map_action=pano&pano=i5oa1JV648ie2gTkAxecDw&heading=166). Na hlavní Třebětínskou se připojuje úzký travnatý pruh se dvěma štěrkovými kolejemi; příjezd od Rekreační je místy zpevněný. Změnilo se pouze vykreslení povrchu v rozsahu 60–152 m od Rekreační, nikoli dopravní graf, šířka nebo průjezdnost. Chodník ani veřejná stání nepřibyla.
 - Podle ortofota doplněný jeden zahradní přístavek a zpevněný dvůr u domu 394959490, odstín jedné střechy, živé ploty, zahradní záhony a devět korun. Dvě sousední stavby z předchozí etapy zůstaly bez duplicit. Rozsah záhonů a korun je stylizovaný.
 
-Párové náhledy pro kontrolu: pracovní mapa vlevo, ČÚZK vpravo. Další pětici lze začít u jižní vidlice směrem na Polní a podél Křetínky, s podklady pro každý samostatný úsek.
+Párové náhledy pro kontrolu: pracovní mapa vlevo, ČÚZK vpravo. Další pětici lze začít u jižní vidlice směrem na Polní a podél Třebětinky, s podklady pro každý samostatný úsek.
 
 Ověření: 560/560 regresních testů, statický build a vizuální kontrola pěti párových výřezů i natočeného mobilního náhledu.

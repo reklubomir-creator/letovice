@@ -2,12 +2,19 @@ import {sections as rekreacni} from './trebetin-review-rekreacni.js'
 import {sections as pricni} from './trebetin-review-pricni.js'
 import {sections as inner} from './trebetin-review-inner.js'
 import {sections as spur} from './trebetin-review-spur.js'
+import {sections as polni} from './polni-review-polni.js'
+import {sections as creek} from './polni-review-creek.js'
+import {sections as west} from './polni-review-west.js'
+import {sections as hlinikach} from './polni-review-hlinikach.js'
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
-const combine=key=>trebetinReview.flatMap(section=>section[key]??[])
+export const polniReview=[...polni,...creek,...west,...hlinikach]
+export const streetPatchSections=[...trebetinReview,...polniReview]
+const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')
 export const reviewSheds=combine('sheds')
 export const reviewHedges=combine('hedges')
 export const reviewPlanting=combine('planting')
 export const reviewRuts=new Map(combine('ruts').map(r=>[r.roadId,r]))
+export const reviewFlatRoofs=new Set(combine('flatRoofs'))
