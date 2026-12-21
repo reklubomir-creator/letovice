@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,polniReview,cihelnaReview,northReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -83,7 +83,7 @@ test('Square and U Cihelny add five reviewed sections without relocating the pub
 
 test('The fourth batch contains five more sections and keeps the country track unconnected to new roads',()=>{
  assert.equal(northReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,20)
+ assert.equal(new Set([...trebetinReview,...polniReview,...cihelnaReview,...northReview].map(s=>s.name)).size,20)
  for(const id of new Set(northReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -93,4 +93,16 @@ test('The fourth batch contains five more sections and keeps the country track u
  const track=c.lines.find(l=>l.id===260971307)
  assert.equal(track.k,'track')
  assert.deepEqual(reviewRuts.get(track.id),{roadId:260971307,from:12,to:161})
+})
+
+test('The fifth batch adds five measured reaches and retains Příční’s mapped junctions',()=>{
+ assert.equal(pricniReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,25)
+ const ids=new Set(pricniReview.flatMap(s=>s.roadIds))
+ for(const id of ids){
+  const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.k,line[1])
+ }
 })
