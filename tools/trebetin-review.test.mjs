@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview,streetPatchSections,reviewRuts,reviewFlatRoofs,reviewLightRoadSpans} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview,jevicskaTownReview,streetPatchSections,reviewRuts,reviewFlatRoofs,reviewLightRoadSpans} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -63,7 +63,7 @@ test('Polní batch contains five more bounded sections and preserves its streets
   assert.equal(l.bridge,line[3])
  }
  assert.equal(c.lines.find(q=>q.id===849162832).bridge,1)
- assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520,260571562,260571806,394959513,868696179,394959852,1330868155].sort())
+ assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520,260571562,260571806,394959513,868696179,394959852,1330868155,...jevicskaTownReview.flatMap(s=>s.flatRoofs??[])].sort())
  for(const id of reviewFlatRoofs) assert.ok(c.buildings.some(b=>b.id===id),String(id))
 })
 
@@ -109,7 +109,7 @@ test('The fifth batch adds five measured reaches and retains Příční’s mapp
 
 test('Havírna has five bounded reaches and no new routable road or automatic parking',()=>{
  assert.equal(havirnaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!havirnaWestNorthReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)).map(s=>s.name)).size,30)
+ assert.equal(new Set(streetPatchSections.filter(s=>!havirnaWestNorthReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,30)
  for(const id of new Set(havirnaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -131,7 +131,7 @@ test('The Havírna apron joins both existing branches as one paved ring',()=>{
 
 test('West and north Havírna add five reviewed reaches without new routes or parking',()=>{
  assert.equal(havirnaWestNorthReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)).map(s=>s.name)).size,35)
+ assert.equal(new Set(streetPatchSections.filter(s=>!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,35)
  for(const id of new Set(havirnaWestNorthReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -143,7 +143,7 @@ test('West and north Havírna add five reviewed reaches without new routes or pa
 
 test('Jevíčská and its north continuation add five measured sections without new routes',()=>{
  assert.equal(jevicskaNorthReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!northInfillReview.includes(s)).map(s=>s.name)).size,40)
+ assert.equal(new Set(streetPatchSections.filter(s=>!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,40)
  for(const id of new Set(jevicskaNorthReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -169,7 +169,7 @@ test('Visible house approaches on north Jevíčská are painted, not new routes 
 
 test('The north extension adds five sections and recolours only surveyed access spans',()=>{
  assert.equal(northInfillReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,45)
+ assert.equal(new Set(streetPatchSections.filter(s=>!jevicskaTownReview.includes(s)).map(s=>s.name)).size,45)
  for(const id of new Set(northInfillReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -181,4 +181,19 @@ test('The north extension adds five sections and recolours only surveyed access 
   const l=c.lines.find(o=>o.id===id)
   assert.ok(q.from>=0&&q.to>q.from&&q.to<=l.len)
  }
+})
+
+
+test('The Jevíčská return covers five streetside sections and the existing footway',()=>{
+ assert.equal(jevicskaTownReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,50)
+ for(const id of new Set(jevicskaTownReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.k,line[1])
+ }
+ assert.equal(c.lines.find(q=>q.id===1285498701).k,'footway')
+ assert.ok(jevicskaTownReview.flatMap(s=>s.flatRoofs??[]).length>=20)
+ assert.ok(jevicskaTownReview.flatMap(s=>s.surfaces).every(z=>c.zones.find(q=>q.id===z.id)?.noAutoParking))
 })

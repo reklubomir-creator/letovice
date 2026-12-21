@@ -1,3 +1,4 @@
+import {jevicskaRoadsideWalk} from './jevicska-town-review.js'
 import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
 import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
 import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
@@ -370,7 +371,7 @@ export function ground(a,data,trees){
   pts.push(project(...l.pts.at(-1)))
   const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
   const shellPavement=shellPrazskaPavement(l)
-  return {...l,path:pts,shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
+  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk,shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
@@ -459,7 +460,7 @@ export function ground(a,data,trees){
   c.restore()
  }
  plantedGround()
- const walkPavers=mix(P.pave,P.snow,.66)
+ const walkPavers=mix(P.pave,P.snow,.66),roadsideWalk=mix('#a59e8f',P.snow,.49)
  const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
@@ -513,7 +514,7 @@ export function ground(a,data,trees){
    stroke(path,P.stone,W)
    if(s<=1.3){stroke(path,P.dark,W*.59);stroke(path,P.shade,W*.48);stroke(path,P.edge,W*.38)}
   }else if(walk){
-   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.walkPavers?walkPavers:P.snow,W)
+   stroke(path,l.bridge?P.wall:k==='track'?P.pave:havelBrickLinks.has(l.id)?brick:l.gravelWalk?roadsideWalk:l.walkPavers?walkPavers:P.snow,W)
    const purkynova=purkynovaWalkPaint(l,purkynovaRoad)
    if(purkynova.length>1)stroke(terrainRing(purkynova,false).map(proj),mix(P.pave,P.snow,.30),W)
    if(k==='steps')stroke(path,P.shade,W,[.18*s,.42*s])
@@ -554,7 +555,7 @@ export function ground(a,data,trees){
   }
  }
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
- const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
+ const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.gravelWalk?roadsideWalk:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
