@@ -1,6 +1,7 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Restaurace Na Koupališti](RESTAURACE-U-KOUPALISTE.md): přízemí, skutečné štíty, dlouhý vikýř, fotovoltaika a nízké křídlo. Oprava k 65 úsekům bez nasazení; dál Rekreační nad koupalištěm.
+- [Čtrnáctá pětice: Rekreační nad koupalištěm](REKREACNI-NAD-KOUPALISTEM.md). Celkem 70 pracovních úseků bez nasazení; dál P. Františka Krchňáka od Purkyňovy ke křižovatce s Příční.
+- [Restaurace Na Koupališti](RESTAURACE-U-KOUPALISTE.md): přízemí, skutečné štíty, dlouhý vikýř, fotovoltaika a nízké křídlo. Oprava k 65 úsekům bez nasazení.
 - [Třináctá pětice: U Koupaliště až k tenisovým kurtům](U-KOUPALISTE-REVIEW.md). Celkem 65 úseků bez nasazení; další je Rekreační nad koupalištěm.
 - [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení; zpřesněny také cesty a příjezdy.
 - [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení.
@@ -12,7 +13,6 @@
 - Vydání [fd814cb](https://github.com/reklubomir-creator/letovice/commit/fd814cb490d2e662e00fe1eda45bec6fa642b961): [Pages #590](https://github.com/reklubomir-creator/letovice/actions/runs/50593012304) úspěšně, 495/495 testů, na mobilu zkontrolovány přihlášené detaily 16 a 20 i hrací karta bez obrázku; živé soubory shodné. 21–24 mají obrázky až při veřejném otevření galerie.
 - Vydání [5122bcb](https://github.com/reklubomir-creator/letovice/commit/5122bcbbec3ce6b0fe32c5ba508baf04b8ea399d): [Pages #589](https://github.com/reklubomir-creator/letovice/actions/runs/50592516653) úspěšně, 495/495 testů, obrázek 20 otevřen na mobilu, živý WebP i související soubory shodné. Obrázky 21–24 zůstávají před datem neveřejné.
 - Hrací karta pouze text; ověřené původní obrázky 1–15 a 17–20 jsou v samostatných Adventních oknech, bez vymyšlené adresy. Okénko 16 drží původní dvojici. Obrázky 21–24 při veřejném otevření galerie 24.12. ve 12:00.
-- Vydání [ab5295b](https://github.com/reklubomir-creator/letovice/commit/ab5295b9b3a341e2a53af7f66715b2fbededb531): [Pages #588](https://github.com/reklubomir-creator/letovice/actions/runs/50592096012) úspěšně, 494/494 testů. Denní i noční mobilní kontrola nízkého 204/8, tři moduly shodné na živém webu. Ruční přejímka čeká.
 - Nádražní 204/8: skutečný cíl posledního snímku je nízký zelený dům (113989080). [Západní dveře nahrazeny oknem, bez pěšího vstupu](NADRAZNI.md).
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
 - Pražská u Shellu a Třebětínské náměstí: [podklady a rozsah](PRAZSKA-TREBETIN.md). Další průchod: Pražská u DOPAZ a parkoviště kamionů, Třebětínská od náměstí ke školce. Západní dveře Nádražní 8 odstraněny i z pěší simulace; ruční přejímka čeká.
