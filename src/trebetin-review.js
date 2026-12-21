@@ -9,11 +9,16 @@ import {sections as hlinikach} from './polni-review-hlinikach.js'
 import {sections as squareBranches} from './cihelna-review-square.js'
 import {sections as chapelSide} from './cihelna-review-chapel.js'
 import {sections as cihelna} from './cihelna-review-cihelna.js'
+import {sections as cihelnaSpur} from './north-review-spur.js'
+import {sections as housing} from './north-review-housing.js'
+import {sections as countryTrack} from './north-review-track.js'
+import {sections as connector} from './north-review-connector.js'
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
 export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview]
+export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')

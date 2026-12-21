@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,polniReview,cihelnaReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,cihelnaReview,northReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -26,7 +26,7 @@ test('The review contains five bounded sections; only existing road axes and acc
   assert.ok(l)
   assert.deepEqual(l.pts.flat(),raw.lines.find(q=>q[0]===id)[4].map(v=>v/10))
  }
- assert.deepEqual([...reviewRuts.keys()].sort(),[260971288,503949236])
+ assert.deepEqual([...reviewRuts.keys()].sort(),[260971288,260971307,503949236])
  for(const [id,r] of reviewRuts){
   const l=c.lines.find(q=>q.id===id)
   assert.ok(r.from>0&&r.to<l.len&&r.to>r.from)
@@ -69,7 +69,7 @@ test('Polní batch contains five more bounded sections and preserves its streets
 
 test('Square and U Cihelny add five reviewed sections without relocating the public roads or the chapel',()=>{
  assert.equal(cihelnaReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,15)
+ assert.equal(new Set([...trebetinReview,...polniReview,...cihelnaReview].map(s=>s.name)).size,15)
  for(const id of new Set(cihelnaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -79,4 +79,18 @@ test('Square and U Cihelny add five reviewed sections without relocating the pub
  const chapel=c.buildings.find(o=>o.id===686827972)
  assert.ok(chapel)
  assert.deepEqual(chapel.rings[0].flat(),raw.buildings.find(o=>o[0]===chapel.id)[3][0].map(v=>v/10))
+})
+
+test('The fourth batch contains five more sections and keeps the country track unconnected to new roads',()=>{
+ assert.equal(northReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,20)
+ for(const id of new Set(northReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.k,line[1])
+ }
+ const track=c.lines.find(l=>l.id===260971307)
+ assert.equal(track.k,'track')
+ assert.deepEqual(reviewRuts.get(track.id),{roadId:260971307,from:12,to:161})
 })
