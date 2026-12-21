@@ -1,6 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Patnáctá pětice: P. Františka Krchňáka](KRCHNAKOVA-REVIEW.md). Celkem 75 pracovních úseků, bez nasazení. Dál východní Purkyňova mezi odbočkami ke Krchňákově a Příční.
+- [Šestnáctá pětice: Purkyňova od Krchňákovy k Příční](PURKYNOVA-VYCHOD-NAPOJENI.md). Celkem 80 pracovních úseků, bez nasazení; navazující práci držet v obytných Letovicích. Předchozí pětice: [P. Františka Krchňáka](KRCHNAKOVA-REVIEW.md).
 - [Čtrnáctá pětice: Rekreační nad koupalištěm](REKREACNI-NAD-KOUPALISTEM.md). Celkem 70 pracovních úseků bez nasazení; dál P. Františka Krchňáka od Purkyňovy ke křižovatce s Příční.
 - [Restaurace Na Koupališti](RESTAURACE-U-KOUPALISTE.md): přízemí, skutečné štíty, dlouhý vikýř, fotovoltaika a nízké křídlo. Oprava k 65 úsekům bez nasazení.
 - [Třináctá pětice: U Koupaliště až k tenisovým kurtům](U-KOUPALISTE-REVIEW.md). Celkem 65 úseků bez nasazení; další je Rekreační nad koupalištěm.
