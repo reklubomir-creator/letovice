@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 21.12.2026 v 05:12 uživatel schválil dva předložené úseky: Třebětínská Rekreační–školka a Na čtvrtkách východ. Západní část zůstává samostatně k přejímce. [Podklady a rozsah](docs/OVERNIGHT-STREET-REVIEW.md).
 - 20.12.2026 uživatel v 22:00 výslovně schválil společné nasazení [balíku 21 úseků](docs/STREET-REVIEW-BATCH.md) (1.9.14.118). Další noční revizi požádal provést zvlášť, bez nasazení do další společné přejímky. Adventní vydání zůstávají nezávislá.
 - 20.12.2026 uživatel upřesnil chybějící příjezd a cestu mezi domy uprostřed Na Kopečku. Vyznačit doložené povrchy, nezakládat veřejné trasy.
 - 20.12.2026 uživatel požádal na Na Požáru doplnit chybějící stavby v prostřední části a u České soukromý vjezd, dlažbu a bazén podle ortofota. [Podklady](docs/NA-POZARU.md).

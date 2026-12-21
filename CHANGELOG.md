@@ -1,3 +1,8 @@
+# 1.9.14.120 · 21. 12. 2026
+
+- Schválené dva úseky: Třebětínská od Rekreační ke školce a východní část Na čtvrtkách. Doplněné chodníky, vjezdy, vedlejší stavby, zeleň a doložená průčelí. [Rozsah a podklady](docs/OVERNIGHT-STREET-REVIEW.md).
+- Bez změn adventních nápověd a galerie.
+
 # 1.9.14.119
 
 - Textová nápověda č. 21 v Hrací kartě. Číslo 24 se odemyká ve 12:00 českého času. Bez změny Adventních oken.
