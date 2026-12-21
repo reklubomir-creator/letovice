@@ -1,3 +1,4 @@
+import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
 import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
 import {purkynovaHedges,purkynovaPlanting} from './purkynova-gardens.js'
 import {purkynovaYardSurfaces} from './purkynova-yards.js'
@@ -70,9 +71,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk].map(o=>({...o,b:bounds(o.pts)}))
-const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting].map(o=>({...o,b:bounds(o.ring)}))
-const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk].map(o=>({...o,b:bounds(o.pts)}))
+const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting].map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
 
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
@@ -187,7 +188,7 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards].map(({id})=>id)])
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
@@ -419,7 +420,7 @@ export function ground(a,data,trees){
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
   const stroke=rail||k==='platform'?line:streetLine
   const markCenter=()=>{
-   const reach=purkynovaCenterPaint(l)
+   const reach=trebetinskaSchoolCenterPaint(l)??purkynovaCenterPaint(l)
    if(reach===null||reach.length>1)stroke(reach===null?path:terrainRing(reach,false).map(proj),P.snow+'b0',.18*s,[2.8*s,3.8*s])
   }
   if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id))return

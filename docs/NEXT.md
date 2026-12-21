@@ -1,5 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
+- Noční pracovní větev: [Třebětínská, Rekreační až před MŠ](OVERNIGHT-STREET-REVIEW.md#1-třebětínská-od-rekreační-ke-školce). Navazuje Na čtvrtkách od stejné křižovatky. Beze změny produkce nebo adventu.
 - Vydání [9165be7](https://github.com/reklubomir-creator/letovice/commit/9165be76a6906970afe83f1a9f2972934b167861): [Pages #593](https://github.com/reklubomir-creator/letovice/actions/runs/50692399960) úspěšně; 540/540 testů a mobilní ověření nápovědy 21. Hrací karta zachová text, 24. se odemyká ve 12:00. Na živém webu ověřena verze a shoda pěti souborů.
 - Vydání [29c8eae](https://github.com/reklubomir-creator/letovice/commit/29c8eaeb74f4e153302bda1d5161c0ca44cdd210): [Pages #592](https://github.com/reklubomir-creator/letovice/actions/runs/50679629683) úspěšně; 540/540 testů a mobilní kontrola okének i hrací karty. Na živém webu ověřena verze a shoda šesti souborů. [Balík 21 úseků](STREET-REVIEW-BATCH.md) schválen společně 20.12. ve 22:00. Další krok: Třebětínská od Rekreační ke školce v pracovní větvi, bez nasazení.
 - Vydání [bf39668](https://github.com/reklubomir-creator/letovice/commit/bf3966868768a84b240b21e1ffac0fe3918115f4): [Pages #591](https://github.com/reklubomir-creator/letovice/actions/runs/50593556196) úspěšně; 495/495 testů, kontrola všech 20 otevřených polí po přihlášení v mobilním náhledu, všech 18 nových obrázků shodných na živém webu. Hrací karta zůstala textová.
@@ -46,5 +47,4 @@
 - Západní část náměstí: osm průčelí 158/30–165/44, dvě kolmé řady na trojúhelníkovém parkovišti, severní stání a západní osvětlení včetně čtyř lamp na silničním mostě.
 - Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.
 - Nábřeží Svitavy: skutečné stupně a úzké schodiště, klikací karta „Dotknout se vody“ a odlišený silniční most od jižní lávky. [Zdroje](../NAMESTI.md).
-- Velký státní znak nad dveřmi radnice nyní používá oficiální vyobrazení Pražského hradu, nikoli ruční zjednodušení.
 - Dlážděná část náměstí podle snímků po rekonstrukci: kruhová parková svítidla, žulové ostrůvky, dřevěné sedáky a zimní vypnuté trysky v úrovni dlažby. [Zdroje](../NAMESTI.md). Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).

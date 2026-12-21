@@ -1,3 +1,4 @@
+import {trebetinskaSchoolRoofs,trebetinskaSchoolTrees} from './trebetinska-school-link.js'
 import {trebetinskaWestTrees} from './trebetinska-west.js'
 import {purkynovaYardTrees} from './purkynova-yards.js'
 // Reviewed from ČÚZK orthophotos. Heights are stylised; don't infer entrances.
@@ -154,7 +155,12 @@ export const trebetinskaWestFront={
   [394959613,'#a9614b'],[394959866,'#71514e'],[394959768,'#865453']],
  trees:trebetinskaWestTrees,
 }
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront]
+export const trebetinskaSchoolFront={
+ key:'Třebětínská od Rekreační ke školce',
+ roofTones:trebetinskaSchoolRoofs,
+ trees:trebetinskaSchoolTrees,
+}
+export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront,trebetinskaSchoolFront]
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 
