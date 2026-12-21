@@ -7,6 +7,7 @@
 
 ## Zápisy a vydání
 - 21.12.2026 uživatel požádal dál nepracovat na lesních úsecích a vrátit revizi do zastavěné části Letovic.
+- 21.12.2026 uživatel požádal ověřit restauraci u koupaliště ze Street View. Hlavní přízemí, okna západního štítu a vikýře namísto celého patra; navazující křídlo nízké. [Podklady](docs/RESTAURACE-U-KOUPALISTE.md).
 - 21.12.2026 uživatel upozornil na chybějící cesty v pětici kolem 9. května. Při další revizi zkontrolovat proti ortofotu i návaznost příjezdů, pěšin a viditelných nezpevněných cest; soukromé cesty nezavádět do tras.
 - 21.12.2026 uživatel upozornil na chybějící cesty u domů na Jevíčské nad Havírnou. Doplnit pouze v ortofotu doložené příjezdy a úseky.
 - 21.12.2026 uživatel doplnil chybějící stánky s draky a proutěným zbožím v severní části Shellu. Zachovat výjezd a chodník.

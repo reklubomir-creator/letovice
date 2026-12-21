@@ -1,5 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
+- [Restaurace Na Koupališti](RESTAURACE-U-KOUPALISTE.md): přízemí, skutečné štíty, dlouhý vikýř, fotovoltaika a nízké křídlo. Oprava k 65 úsekům bez nasazení; dál Rekreační nad koupalištěm.
 - [Třináctá pětice: U Koupaliště až k tenisovým kurtům](U-KOUPALISTE-REVIEW.md). Celkem 65 úseků bez nasazení; další je Rekreační nad koupalištěm.
 - [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení; zpřesněny také cesty a příjezdy.
 - [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení.
@@ -20,7 +21,6 @@
 - Další úsek po noční dávce: Halasova západně od odbočení Na Lavičkách směrem k okraji zástavby. Jižní Podlesí a vlastní ulice Lesná a Na Lavičkách také zbývají.
 - Halasova od Lesné k Na Lavičkách: [severní chodník a vozovka bez středové čáry](HALASOVA.md#lesná-až-k-na-lavičkách--1914110). Ruční přejímka čeká.
 - Halasova mezi Lesnou a Podlesím: [oboustranné chodníky, krátké jižní zahnutí, severní konec před travnatým rohem](HALASOVA.md). Beze změn mostu a tras. Ruční přejímka čeká.
-- Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
 - Nádražní od keramičky ke stanici: souvislý východní chodník a doložené uliční průčelí výpravní budovy. [Podklady a omezení](NADRAZNI.md). Přejímka čeká.
 - Nádražní od viaduktu: [první etapa u č. 6 a 8](NADRAZNI.md). Střední úsek zpracován v 1.9.14.107; další severní průchod začít za předprostorem.
 - [Modré hvězdy](PROSINCOVA-SVETLA.md) na náměstí visí směrem do vozovky i v obloucích; pozice sloupů nezměněny.
