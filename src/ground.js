@@ -1,4 +1,4 @@
-import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts} from './trebetin-review.js'
+import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
 import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
 import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
 import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
@@ -573,6 +573,13 @@ export function ground(a,data,trees){
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
    for(const ring of z.rings)poly(terrainRing(ring).map(proj),P.road)
+  }
+  // The light, compacted service surfaces here are full-width, not two ruts.
+  for(const l of list){
+   const q=reviewLightRoadSpans.get(l.id)
+   if(!q)continue
+   const steps=Math.max(2,Math.ceil((q.to-q.from)/2.3))
+   streetLine(Array.from({length:steps+1},(_,i)=>at(l,q.from+(q.to-q.from)*i/steps)),mix(P.pave,'#b4a58c',.48),l.w*s)
   }
   // The mapped axes and junctions are unchanged; show only the observed unpaved reaches.
   for(const l of list){

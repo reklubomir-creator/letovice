@@ -21,14 +21,15 @@ import {sections as krchnak} from './pricni-review-krchnak.js'
 import {havirnaReview} from './havirna-review.js'
 import {havirnaWestNorthReview} from './havirna-west-north-review.js'
 import {jevicskaNorthReview} from './jevicska-north-review.js'
-export {havirnaReview,havirnaWestNorthReview,jevicskaNorthReview}
+import {northInfillReview} from './north-infill-review.js'
+export {havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview}
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
 export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
 export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
 export const pricniReview=[...pricniEnd,...jeviv,...havir,...krchnak]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')
@@ -37,3 +38,5 @@ export const reviewHedges=combine('hedges')
 export const reviewPlanting=combine('planting')
 export const reviewRuts=new Map(combine('ruts').map(r=>[r.roadId,r]))
 export const reviewFlatRoofs=new Set(combine('flatRoofs'))
+
+export const reviewLightRoadSpans=new Map(combine('lightRoadSpans').map(q=>[q.roadId,q]))

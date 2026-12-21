@@ -1,6 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Osmá pětice na Jevíčské nad Havírnou](JEVICSKA-SEVER-REVIEW.md) navazuje na [sedmou pětici západně a severně od Havírny](HAVIRNA-ZAPAD-SEVER-REVIEW.md). Bez nasazení; dál prověřit hlavní silnici nad odbočkou.
+- [Devátá pětice nad Jevíčskou](NAD-JEVICSKOU-REVIEW.md) navazuje na [osmou pětici](JEVICSKA-SEVER-REVIEW.md). Bez nasazení; další je hlavní silnice nad polní odbočkou.
 - [Šestá pětice a oprava souvislé plochy](HAVIRNA-OKOLI-REVIEW.md) i samostatné [průčelí restaurace](HAVIRNA-PRUCELI.md) zůstávají v pracovní větvi k souhrnné přejímce.
 - Vydání [9165be7](https://github.com/reklubomir-creator/letovice/commit/9165be76a6906970afe83f1a9f2972934b167861): [Pages #593](https://github.com/reklubomir-creator/letovice/actions/runs/50692399960) úspěšně; 540/540 testů a mobilní ověření nápovědy 21. Hrací karta zachová text, 24. se odemyká ve 12:00. Na živém webu ověřena verze a shoda pěti souborů.
 - Vydání [29c8eae](https://github.com/reklubomir-creator/letovice/commit/29c8eaeb74f4e153302bda1d5161c0ca44cdd210): [Pages #592](https://github.com/reklubomir-creator/letovice/actions/runs/50679629683) úspěšně; 540/540 testů a mobilní kontrola okének i hrací karty. Na živém webu ověřena verze a shoda šesti souborů. [Balík 21 úseků](STREET-REVIEW-BATCH.md) schválen společně 20.12. ve 22:00. Další krok: Třebětínská od Rekreační ke školce v pracovní větvi, bez nasazení.
