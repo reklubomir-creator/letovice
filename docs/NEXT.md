@@ -1,6 +1,7 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení; další je spodní 9. května směrem k centru.
+- [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení. Následuje východní U Koupaliště směrem k areálu.
+- [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení.
 - [Desátá pětice: Jevíčská, Purkyňova a V domkách](JEVICSKA-V-DOMKACH-REVIEW.md). Na žádost pokračovat v zastavěných Letovicích, už ne v lesních úsecích. Bez nasazení.
 - [Šestá pětice a oprava souvislé plochy](HAVIRNA-OKOLI-REVIEW.md) i samostatné [průčelí restaurace](HAVIRNA-PRUCELI.md) zůstávají v pracovní větvi k souhrnné přejímce.
 - Vydání [9165be7](https://github.com/reklubomir-creator/letovice/commit/9165be76a6906970afe83f1a9f2972934b167861): [Pages #593](https://github.com/reklubomir-creator/letovice/actions/runs/50692399960) úspěšně; 540/540 testů a mobilní ověření nápovědy 21. Hrací karta zachová text, 24. se odemyká ve 12:00. Na živém webu ověřena verze a shoda pěti souborů.
@@ -17,7 +18,6 @@
 - Vydání [95b37b6](https://github.com/reklubomir-creator/letovice/commit/95b37b6fbab9145a8bb7fce1dee88032601f8e83): [Pages #584](https://github.com/reklubomir-creator/letovice/actions/runs/50581613143) build i nasazení úspěšné. 489/489 testů, tři pohledy včetně mobilního dne a noci, oba moduly shodné na živém webu. [Halasova a Lesná](https://letovice.lubarek.cz/#map=49.54162,16.56690,18,0&era=now).
 - Podlesí od Halasovy k prvnímu ohybu: [zelený pás se čtyřmi stromy, šedá střecha a doložené omezení chodníku](PODLESI.md). Ruční přejímka čeká.
 - Další úsek po noční dávce: Halasova západně od odbočení Na Lavičkách směrem k okraji zástavby. Jižní Podlesí a vlastní ulice Lesná a Na Lavičkách také zbývají.
-- Vydání [f4fe7d6](https://github.com/reklubomir-creator/letovice/commit/f4fe7d6373537615ac7c11a83a97d874c4a74ed1): [Pages #582](https://github.com/reklubomir-creator/letovice/actions/runs/50560252322) build i nasazení úspěšné. 486/486 testů, čtyři pohledy včetně mobilního dne a noci, tři upravené moduly shodné na živém webu. [Halasova u Podlesí](https://letovice.lubarek.cz/#map=49.54251,16.56961,18,2&era=now).
 - Halasova od Lesné k Na Lavičkách: [severní chodník a vozovka bez středové čáry](HALASOVA.md#lesná-až-k-na-lavičkách--1914110). Ruční přejímka čeká.
 - Halasova mezi Lesnou a Podlesím: [oboustranné chodníky, krátké jižní zahnutí, severní konec před travnatým rohem](HALASOVA.md). Beze změn mostu a tras. Ruční přejímka čeká.
 - Vydání [9cd5d11](https://github.com/reklubomir-creator/letovice/commit/9cd5d1154efaa0872becc9d63d6a6575c1bc9c41): [Pages #581](https://github.com/reklubomir-creator/letovice/actions/runs/50549541379), build i nasazení úspěšné; 484/484 testů, šest pohledů v Chromium včetně mobilního dne a noci. [Uliční fasáda](https://letovice.lubarek.cz/#map=49.55604,16.57132,16,2&era=now) · [chodník](https://letovice.lubarek.cz/#map=49.55084,16.57247,14,0&era=now) · [hřiště](https://letovice.lubarek.cz/#map=49.54370,16.56919,18,2&era=now).
