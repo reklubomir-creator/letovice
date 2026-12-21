@@ -155,3 +155,14 @@ test('Jevíčská and its north continuation add five measured sections without 
  assert.ok(pointIn([537.6,-2361.7],apron.ring))
  assert.equal(c.zones.find(z=>z.id===apron.id).noAutoParking,true)
 })
+
+test('Visible house approaches on north Jevíčská are painted, not new routes or parking',()=>{
+ const zones=jevicskaNorthReview.slice(0,2).flatMap(s=>s.surfaces)
+ assert.deepEqual(zones.map(z=>z.id),[-173020,-173021,-173022,-173023,-173024,-173025])
+ for(const z of zones){
+  assert.ok(c.zones.find(q=>q.id===z.id)?.noAutoParking)
+  assert.ok(!c.lines.some(q=>q.id===z.id))
+ }
+ assert.ok(pointIn([313.2,-1767.6],zones[1].ring))
+ assert.ok(pointIn([306.5,-1889.4],zones[3].ring))
+})

@@ -1,12 +1,31 @@
 // Orthophoto-derived, display-only ground details. Coordinates in local metres.
 const section=(name,roadIds,details)=>({name,roadIds,walks:[],surfaces:[],sheds:[],hedges:[],planting:[],trees:[],roofTones:[],...details})
+// Small display-only access surfaces. A tapered strip is built around the
+// surveyed centre of each one; hidden links and through traffic are not inferred.
+function access(id,pts,width,joinRoads){
+ const bank=side=>pts.map(([x,y],i)=>{
+  const A=pts[Math.max(0,i-1)],B=pts[Math.min(pts.length-1,i+1)]
+  const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)
+  return [x-dy*width*.5*side/d,y+dx*width*.5*side/d]
+ })
+ return {id,k:'paved',ring:[...bank(-1),...bank(1).reverse()],...(joinRoads?{joinRoads}:null)}
+}
+export const jevicskaHouseAccess=[
+ access(-173020,[[320.7,-1718.7],[319,-1724.7],[318.3,-1731.5],[317.7,-1736]],3.5,[47198393]),
+ access(-173021,[[314.6,-1754.5],[312.8,-1760.6],[313.2,-1767.6],[313.35,-1772.7],[313.4,-1779.5],[313.6,-1783.8],[315.5,-1787.4],[318.8,-1794.6],[321.8,-1800.9],[324.8,-1806.7],[327.45,-1812.7],[326.8,-1818.8],[327.45,-1826.6]],2.4),
+ access(-173022,[[399.2,-1809.4],[393.9,-1811.8],[389.1,-1813.4],[382.3,-1814.4]],2.65,[259324932]),
+ access(-173023,[[300.2,-1875.5],[304.7,-1878.45],[306.2,-1883.7],[306.5,-1889.4],[308.1,-1895],[316.6,-1900.0],[327.5,-1900.6]],3.6,[47198395]),
+ access(-173024,[[302.7,-1876.1],[305.8,-1873.6],[306.4,-1867],[305.9,-1859.7],[311.3,-1858.4],[320,-1858.9]],2.8,[47198395]),
+ access(-173025,[[409.8,-1952.6],[404.8,-1953.4],[400.4,-1954.7],[396.6,-1954.9]],3.3,[259324932]),
+]
 export const jevicskaNorthReview=[
- section('Jevíčská · od Havírny k prvním domům',[503949229,259324932],{
+ section('Jevíčská · od Havírny k prvním domům',[503949229,259324932,47198393],{
   roofTones:[[394959755,'#77716c'],[394959801,'#9b6150'],[394959565,'#946d5a'],[394959510,'#8e6e5e'],[1243669427,'#aaa394']],
   trees:[[343,-1804,6,false],[347,-1816,7,false],[357,-1830,9,false],[343,-1741,7,false],[352,-1769,8,false],[414,-1813,7,false],[383,-1745,5,false],[390,-1753,6,false]],
-  surfaces:[{id:-173011,k:'paved',ring:[[391,-1810.5],[395,-1812.0],[397.2,-1810.6],[395.6,-1808.2],[392,-1808.9]]}],
+  surfaces:jevicskaHouseAccess.slice(0,3),
  }),
- section('Jevíčská · mezi horními domy',[259324932],{
+ section('Jevíčská · mezi horními domy',[259324932,47198395],{
+  surfaces:jevicskaHouseAccess.slice(3),
   roofTones:[[394959579,'#a16c54'],[394959573,'#a19a91'],[1330868155,'#929396']],
   flatRoofs:[1330868155],
   sheds:[{id:-173012,ring:[[377.3,-1953.2],[394.3,-1951.5],[394.6,-1948.9],[377,-1950.5]],height:2.4,ridge:.3,wall:'#a0a199',tiles:'#c5c6bf'}],
