@@ -1,3 +1,4 @@
+import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
 import {trebetinskaSchoolWalk,trebetinskaSchoolYards,trebetinskaSchoolHedges,trebetinskaSchoolPlanting,trebetinskaSchoolCenterPaint} from './trebetinska-school-link.js'
 import {trebetinskaWestWalk,trebetinskaWestYards,trebetinskaWestHedges,trebetinskaWestPlanting} from './trebetinska-west.js'
 import {purkynovaHedges,purkynovaPlanting} from './purkynova-gardens.js'
@@ -71,9 +72,9 @@ function spriteMask(a,x,y,H,draw,depthY){
 }
 const foot=['path','footway','steps','track','cycleway','pedestrian','bridleway']
 const mainRoad=l=>!foot.includes(l.k)&&!['service','platform','rail'].includes(l.k)
-const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk].map(o=>({...o,b:bounds(o.pts)}))
-const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting].map(o=>({...o,b:bounds(o.ring)}))
-const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
+const reviewedNorthWalks=[purkynovaEastWalk,trebetinskaWestWalk,trebetinskaSchoolWalk,ctvrtkyWalk].map(o=>({...o,b:bounds(o.pts)}))
+const purkynovaPlantedGround=[...purkynovaPlanting,...trebetinskaWestPlanting,...trebetinskaSchoolPlanting,...ctvrtkyPlanting].map(o=>({...o,b:bounds(o.ring)}))
+const purkynovaHedgePaint=[...purkynovaHedges,...trebetinskaWestHedges,...trebetinskaSchoolHedges,...ctvrtkyHedges].map(o=>({...o,b:bounds(o.pts),trace:terrainRing(o.pts,false)}))
 
 const zoneOrder=['farmland','residential','industrial','cleared','meadow','park','garden','allotments','grass','cemetery','orchard','wood','scrub','school','hospital','parking','paved','bus_station','track','pitch','football','tennis','swimming_pool','water']
 // Self-service fuel station: open canopy, red columns, blue fascia.
@@ -188,7 +189,7 @@ function prazskaWash(a,data){
   }
  })
 }
-const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards].map(({id})=>id)])
+const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
