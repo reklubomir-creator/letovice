@@ -5,7 +5,7 @@ Pracovní revize, nikoli nasazení. Předchozí úprava průčelí restaurace z�
 | --- | --- |
 | Havírna od Jevíčské k rozcestí | Střechy horní řady, zahradní zeleň a jednotlivé koruny podél místní komunikace. |
 | Havírna od rozcestí k západní odbočce | Tóny navazující řady, krátký živý plot a nízká stavba v zahradě. |
-| Havírna od rozcestí k severní odbočce | Zpevněná část rozšířeného prostranství a stromové skupiny kolem něj. Bez doplnění parkovacích stání. |
+| Havírna od rozcestí k severní odbočce | Souvislé zpevněné rozšířené prostranství s oběma napojeními a stromové skupiny kolem něj. Bez doplnění parkovacích stání. |
 | Havírna dolním obloukem k Havírenské | Stromy a zeleň po obou stranách oblouku a odlišené střechy. |
 | Slepá část Havírenské | Dvě bílé ploché střechy, zpevněný okraj příjezdu a stromy na sousedních pozemcích. |
 

@@ -16,7 +16,7 @@ const sample=r=>r.slice(1).flatMap((q,i)=>{
 })
 const b=(p,id)=>c.buildings.find(o=>o.id!==id&&p[0]>=o.b[0]&&p[0]<=o.b[2]&&p[1]>=o.b[1]&&p[1]<=o.b[3]&&pointIn(p,o.rings[0]))?.id
 const roads=c.lines.filter(l=>['motorway','primary','secondary','tertiary','residential','service','unclassified','living_street'].includes(l.k))
-const near=(p,buff=0)=>roads.filter(l=>p[0]>l.b[0]-18&&p[0]<l.b[2]+18&&p[1]>l.b[1]-18&&p[1]<l.b[3]+18).find(l=>l.pts.slice(1).some((q,i)=>dist(p,l.pts[i],q)<l.w/2+buff))?.id
+const near=(p,buff=0,except=[])=>roads.filter(l=>!except.includes(l.id)&&p[0]>l.b[0]-18&&p[0]<l.b[2]+18&&p[1]>l.b[1]-18&&p[1]<l.b[3]+18).find(l=>l.pts.slice(1).some((q,i)=>dist(p,l.pts[i],q)<l.w/2+buff))?.id
 
 test('The review contains five bounded sections; only existing road axes and access are used',()=>{
  assert.equal(trebetinReview.length,5)
@@ -46,7 +46,7 @@ for(const s of streetPatchSections)test(s.name+': model details remain off stree
   assert.deepEqual(c.buildings.find(q=>q.id===v.id)?.rings[0],v.ring)
  }
  for(const q of [...s.surfaces,...s.sheds,...s.planting]){
-  for(const p of sample([...q.ring,q.ring[0]]))assert.ok(!b(p,q.id)&&!near(p,.02),[q.id??q.kind,p,b(p,q.id),near(p,.02)].join(' '))
+  for(const p of sample([...q.ring,q.ring[0]]))assert.ok(!b(p,q.id)&&!near(p,.02,q.joinRoads),[q.id??q.kind,p,b(p,q.id),near(p,.02,q.joinRoads)].join(' '))
  }
  for(const q of [...s.hedges,...s.walks]){
   for(const p of sample(q.pts))assert.ok(!b(p)&&!near(p,q.width*.5+.15),p.join(','))
@@ -118,4 +118,13 @@ test('Havírna has five bounded reaches and no new routable road or automatic pa
  }
  assert.equal(c.lines.find(l=>l.id===503949228).k,'service')
  assert.ok(havirnaReview.flatMap(s=>s.surfaces).every(z=>c.zones.find(q=>q.id===z.id)?.noAutoParking))
+})
+
+test('The Havírna apron joins both existing branches as one paved ring',()=>{
+ const apron=havirnaReview.flatMap(s=>s.surfaces).find(z=>z.id===-172001)
+ assert.deepEqual(apron.joinRoads,[47198395,503949226])
+ for(const p of [[218.7,-1774.1],[216,-1789],[222,-1791],[209.5,-1784.8],[222.3,-1782.5]])assert.ok(pointIn(p,apron.ring),String(p))
+ assert.equal(c.zones.find(z=>z.id===apron.id).rings.length,1)
+ assert.equal(c.zones.find(z=>z.id===apron.id).noAutoParking,true)
+ assert.match(fs.readFileSync('src/ground.js','utf8'),/if\(!bridge\)for\(const z of zones\)if\(joinedApronIds.has\(z.id\)\)/)
 })

@@ -190,6 +190,7 @@ function prazskaWash(a,data){
   }
  })
 }
+const joinedApronIds=new Set(reviewSurfaces.filter(z=>z.joinRoads).map(z=>z.id))
 const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards,...ctvrtkySurfaces,...reviewSurfaces].map(({id})=>id)])
 export function ground(a,data,trees){
  prazskaFuel(a)
@@ -213,6 +214,7 @@ export function ground(a,data,trees){
   }
  }
  for(const z of zones){
+  if(joinedApronIds.has(z.id))continue
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
@@ -525,6 +527,10 @@ export function ground(a,data,trees){
    c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
+  // One fill across the joined apron erases interior road strokes, not the route graph.
+  if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
+   for(const ring of z.rings)poly(terrainRing(ring).map(proj),P.road)
+  }
   // The mapped axes and junctions are unchanged; show only the observed unpaved reaches.
   for(const l of list){
    const r=reviewRuts.get(l.id)
