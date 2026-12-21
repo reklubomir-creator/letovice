@@ -10,7 +10,7 @@ import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
-import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees} from './prazska-front.js'
+import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaEdge,shellForecourt,shellNorthMouth,shellInteriorAxes} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -104,7 +104,7 @@ function prazskaFuel(a){
 }
 // Shell Pražská 1050/84b; canopy footprint and translucent strip from ČÚZK.
 function shellFuel(a){
- const {point,poly,s,add,visible}=a,{center:[x,y],halfWidth:W,halfDepth:D,sign:[su,sv]}=shellCanopy
+ const {point,poly,s,add,visible}=a,{center:[x,y],halfWidth:W,halfDepth:D}=shellCanopy
  const [u,v]=point(x,y);if(!visible(u,v,40*s))return
  const base=a.cam.height(x,y)
  const p=(u,v,h=0)=>point(...shellPoint(u,v),h,base)
@@ -129,14 +129,39 @@ function shellFuel(a){
   poly([p(-1.7,-D,5.65),p(-1.7,D,5.65),ridge[1],ridge[0]],'#9baec1')
   poly([ridge[0],ridge[1],p(1.7,D,5.65),p(1.7,-D,5.65)],'#b8c9d6')
  })
- const [tx,ty]=p(su,sv)
+}
+function paintShellTotem(a){
+ const {point,poly,s,add,visible,c}=a,{position:[x,y],angle,width,depth,height}=shellTotem
+ const [tx,ty]=point(x,y);if(!visible(tx,ty,16*s))return
+ const C=Math.cos(angle),S=Math.sin(angle),base=a.cam.height(x,y)
+ const p=(u,v,h)=>point(x+C*u-S*v,y+S*u+C*v,h,base)
+ const w=width/2,d=depth/2
+ const ends=[[-w,-d],[w,-d],[w,d],[-w,d]]
  add(ty,()=>{
-  block(su,sv,.48,.48,6.5,'#e7e8e4','#f8f8f3')
-  block(su,sv,.85,.35,6.8,'#e9e9e6','#f5c52d')
-  const [X,Y]=p(su,sv,6.1)
-  poly([[X-.65*s,Y],[X,Y-.7*s],[X+.65*s,Y],[X+.45*s,Y+.48*s],[X-.45*s,Y+.48*s]],'#f7c82b','#d63428',.16*s)
+  const lo=ends.map(([u,v])=>p(u,v,0)),hi=ends.map(([u,v])=>p(u,v,height))
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=ends[i]
+   if(lo[j][0]>=lo[i][0])continue
+   poly([lo[i],lo[j],hi[j],hi[i]],i%2?'#b9bdbe':'#f1f0e9')
+   if(i%2)continue
+   const face=(u1,u2,z1,z2)=>[p(u1,v,z1),p(u2,v,z1),p(u2,v,z2),p(u1,v,z2)]
+   poly(face(-.64,.64,.65,4.35),'#292d2e')
+   for(const z of [1.1,1.77,2.44,3.11]){
+    poly(face(-.49,-.16,z,z+.28),'#e7e7e1')
+    for(let k=0;k<4;k++)poly(face(-.03+k*.13,.05+k*.13,z,z+.20),'#f24935')
+   }
+   poly(face(-.6,.6,3.76,4.20),'#247158')
+   const shape=[[-.54,5.50],[-.44,5.79],[-.22,5.96],[0,6.01],[.22,5.96],[.44,5.79],[.54,5.50],[.35,5.09],[.10,5.08],[0,4.99],[-.10,5.08],[-.35,5.09]]
+   poly(shape.map(([u,z])=>p(u,v,z)),'#faca31','#cd362b',.10*s)
+   c.strokeStyle='#cd362b';c.lineWidth=.07*s
+   for(const [u,z] of [[-.36,5.64],[-.22,5.80],[0,5.87],[.22,5.80],[.36,5.64]]){
+    c.beginPath();c.moveTo(...p(0,v,5.10));c.lineTo(...p(u,v,z));c.stroke()
+   }
+  }
+  poly(hi,'#f8f6ec')
  })
 }
+
 // Two-bay touchless wash opposite Prazska 558/85; approximate footprint from street photo.
 function prazskaWash(a,data){
  const {point,poly,line,s,add,visible,c}=a,x=58,y=-1393
@@ -195,6 +220,7 @@ const yardSurfaceIds=new Set([...naPozaruSurfaceIds,...[...naKopeckuSurfaces,...
 export function ground(a,data,trees){
  prazskaFuel(a)
  shellFuel(a)
+ paintShellTotem(a)
  prazskaWash(a,data)
  const {c,P,cam,point,s,w,h,poly,line,box,shadow,visible,add,glow,ellipse}=a
  const near=z=>intersects(a.bounds,z.b)
@@ -218,7 +244,7 @@ export function ground(a,data,trees){
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
-  const col=yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===shellForecourt.id?mix(P.road,P.snow,.13):yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -427,7 +453,7 @@ export function ground(a,data,trees){
    const reach=trebetinskaSchoolCenterPaint(l)??purkynovaCenterPaint(l)
    if(reach===null||reach.length>1)stroke(reach===null?path:terrainRing(reach,false).map(proj),P.snow+'b0',.18*s,[2.8*s,3.8*s])
   }
-  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id))return
+  if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id)||shellInteriorAxes.has(l.id))return
   if(l.surface){
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
@@ -511,9 +537,10 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id))
+ const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
  const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
+ if(intersects(a.bounds,[-179,-1832,-110,-1715]))poly(terrainRing(shellPrazskaEdge).map(proj),P.road)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
   const list=dry.filter(l=>l.bridge===bridge)
@@ -521,6 +548,7 @@ export function ground(a,data,trees){
   for(const l of list)road(l,0)
   for(const j of links)streetLine([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.26)*s)
   for(const l of list.filter(l=>foot.includes(l.k)))road(l,1)
+  if(!bridge&&intersects(a.bounds,[-162,-1811,-153,-1801]))poly(terrainRing(shellNorthMouth).map(proj),mix(P.road,P.snow,.13))
   for(const l of list.filter(l=>l.k==='service'||l.k==='platform'))road(l,1)
   for(const j of links){
    const narrow=j.l.w<=j.other.w?j.l:j.other

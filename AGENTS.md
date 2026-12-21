@@ -6,6 +6,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 21.12.2026 uživatel požádal o lepší silnici u Shellu a ověření polohy totemu ve Street View. Upraveny ústí a okraj Pražské, totem na jižním konci ostrůvku; trasy nezměněny.
 - 21.12.2026 uživatel upřesnil, že plocha na třetím náhledu u severní odbočky Havírny je celistvá. Vykreslit jeden souvislý povrch, bez nových stání či změn tras.
 - 21.12.2026 uživatel požádal o pokračování revize a posílání vždy pěti dokončených úseků najednou, každý s mapou a ortofotem vedle sebe. Pětice je jeden pracovní balík; nasazení až po společném schválení.
 - 20.12.2026 uživatel v 22:00 výslovně schválil společné nasazení [balíku 21 úseků](docs/STREET-REVIEW-BATCH.md) (1.9.14.118). Další noční revizi požádal provést zvlášť, bez nasazení do další společné přejímky. Adventní vydání zůstávají nezávislá.
