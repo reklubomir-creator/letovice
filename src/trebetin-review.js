@@ -19,14 +19,15 @@ import {sections as havir} from './pricni-review-havir.js'
 import {sections as krchnak} from './pricni-review-krchnak.js'
 
 import {havirnaReview} from './havirna-review.js'
-export {havirnaReview}
+import {havirnaWestNorthReview} from './havirna-west-north-review.js'
+export {havirnaReview,havirnaWestNorthReview}
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
 export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
 export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
 export const pricniReview=[...pricniEnd,...jeviv,...havir,...krchnak]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')
