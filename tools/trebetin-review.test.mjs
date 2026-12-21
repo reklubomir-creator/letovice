@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,polniReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,cihelnaReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -55,7 +55,7 @@ for(const s of streetPatchSections)test(s.name+': model details remain off stree
 
 test('Polní batch contains five more bounded sections and preserves its streets and bridge',()=>{
  assert.equal(polniReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,10)
+ assert.equal(new Set([...trebetinReview,...polniReview].map(s=>s.name)).size,10)
  for(const id of new Set(polniReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -65,4 +65,18 @@ test('Polní batch contains five more bounded sections and preserves its streets
  assert.equal(c.lines.find(q=>q.id===849162832).bridge,1)
  assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520].sort())
  for(const id of reviewFlatRoofs) assert.ok(c.buildings.some(b=>b.id===id),String(id))
+})
+
+test('Square and U Cihelny add five reviewed sections without relocating the public roads or the chapel',()=>{
+ assert.equal(cihelnaReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,15)
+ for(const id of new Set(cihelnaReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.k,line[1])
+ }
+ const chapel=c.buildings.find(o=>o.id===686827972)
+ assert.ok(chapel)
+ assert.deepEqual(chapel.rings[0].flat(),raw.buildings.find(o=>o[0]===chapel.id)[3][0].map(v=>v/10))
 })

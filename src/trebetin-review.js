@@ -6,10 +6,14 @@ import {sections as polni} from './polni-review-polni.js'
 import {sections as creek} from './polni-review-creek.js'
 import {sections as west} from './polni-review-west.js'
 import {sections as hlinikach} from './polni-review-hlinikach.js'
+import {sections as squareBranches} from './cihelna-review-square.js'
+import {sections as chapelSide} from './cihelna-review-chapel.js'
+import {sections as cihelna} from './cihelna-review-cihelna.js'
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
 export const polniReview=[...polni,...creek,...west,...hlinikach]
-export const streetPatchSections=[...trebetinReview,...polniReview]
+export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')
