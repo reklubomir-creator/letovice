@@ -22,5 +22,6 @@ export const cardClues=Object.freeze({
  18:'Hájku, háječku, hájku zelený...\nZde se ukrývá číslo hledaný.',
  19:'Ulice stejná,\njako den předchozí.\n\nNa straně opačné\nokno se nachází.',
  20:'Skladatel, co v Litomyšli spatřil svět,\npo něm je ulice pojmenovaná hned.\n\nS písní na rtu se v podvečer projdi,\nčíslo dvacáté za oknem najdi.',
- 21:'Na stejné ulici zůstaň co včera,\ni dnes tam hledej světlo za večera.'
+ 21:'Na stejné ulici zůstaň co včera,\ni dnes tam hledej světlo za večera.',
+ 22:'Na klondajku zůstaň, nikam neutíkej,\nv jeho bočních ulicích dobře se dívej.'
 })

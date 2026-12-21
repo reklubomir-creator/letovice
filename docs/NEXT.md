@@ -1,5 +1,6 @@
-# Checkpoint 21.12.2026 – 1.9.14.121
+# Checkpoint 22.12.2026 – 1.9.14.122
 
+- Vydání 1.9.14.122: přepis nápovědy 22 v Hrací kartě, bez změny galerie a odemykání 24.12. ve 12:00. Další text vyjde 23.12. o české půlnoci.
 - [Schválená revize 80 úseků](STREET-REVIEW-80.md), 21.12.2026 v 17:54. Vydání 1.9.14.121 zachovává adventní obsah. Další revize pouze v zastavěných Letovicích.
 - [Vydání b4b35db](https://github.com/reklubomir-creator/letovice/commit/b4b35dbf0d06a65d2119366dc0c1a5f6f06d215f): [Pages #594](https://github.com/reklubomir-creator/letovice/actions/runs/50726575661) úspěšně, 547/547 testů, oba úseky ověřeny v mobilním náhledu; na živém webu shoda osmi modulů. [Schválené úseky](OVERNIGHT-STREET-REVIEW.md): Třebětínská od Rekreační ke školce a východ Na čtvrtkách. [Západní část](https://github.com/reklubomir-creator/letovice/commit/4f915d24a3a1e9c918f04e250fd7671411a1ffe3) je pouze pracovní; příští úsek Rekreační od Třebětínské.
 - Vydání [9165be7](https://github.com/reklubomir-creator/letovice/commit/9165be76a6906970afe83f1a9f2972934b167861): [Pages #593](https://github.com/reklubomir-creator/letovice/actions/runs/50692399960) úspěšně; 540/540 testů a mobilní ověření nápovědy 21. Hrací karta zachová text, 24. se odemyká ve 12:00.

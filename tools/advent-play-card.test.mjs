@@ -88,6 +88,9 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  const twentyFirst=Date.UTC(2026,11,20,23)
  assert.equal(cardClueSlots({},twentyFirst-1)[20].status,'locked')
  assert.equal(cardClueSlots({},twentyFirst)[20].text,'Na stejné ulici zůstaň co včera,\ni dnes tam hledej světlo za večera.')
+ const twentySecond=Date.UTC(2026,11,21,23)
+ assert.equal(cardClueSlots({},twentySecond-1)[21].status,'locked')
+ assert.equal(cardClueSlots({},twentySecond)[21].text,'Na klondajku zůstaň, nikam neutíkej,\nv jeho bočních ulicích dobře se dívej.')
  const noon=Date.UTC(2026,11,24,11),fixture={24:'Testovací text, bez skutečné nápovědy.'}
  assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'locked')
  assert.equal(cardClueSlots({},noon-1,fixture)[23].status,'locked')

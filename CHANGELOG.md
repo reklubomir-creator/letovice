@@ -1,3 +1,7 @@
+# 1.9.14.122 · 22. 12. 2026
+
+- Text nápovědy č. 22 v Hrací kartě od české půlnoci. Galerie a její termíny beze změny.
+
 # 1.9.14.121 · 21. 12. 2026
 
 - Společně schválených [80 úseků](docs/STREET-REVIEW-80.md): návaznosti ulic, chodníky, příjezdy, zeleň, střechy a doložená průčelí v Třebětíně a okolí.
