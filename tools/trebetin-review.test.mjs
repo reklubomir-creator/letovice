@@ -257,7 +257,7 @@ test('Visible paths at 9. května preserve the footway joins and never become tr
  assert.ok(tracks.every(t=>t.pts[0][0]<253&&t.pts.at(-1)[0]>315))
 })
 
-import {koupalisteUnmarkedLots,koupalisteClayCourts,koupalisteReviewedPaths} from '../src/u-koupaliste-review.js'
+import {koupalisteUnmarkedLots,koupalisteClayCourts,koupalisteReviewedPaths,koupalisteLotMouth} from '../src/u-koupaliste-review.js'
 
 test('Five pool approaches do not add lanes, parking bays or change pool outlines',()=>{
  assert.equal(uKoupalisteReview.length,5)
@@ -284,4 +284,11 @@ test('Five pool approaches do not add lanes, parking bays or change pool outline
   assert.ok(c.zones.find(q=>q.id===z.id)?.noAutoParking)
   assert.ok(sample([...z.ring,z.ring[0]]).every(p=>!pointIn(p,water.rings[0])))
  }
+})
+
+test('The larger tennis lot and its west approach meet without a snow gap',()=>{
+ const merge=c.zones.find(q=>q.id===koupalisteLotMouth),lot=c.zones.find(q=>q.id===69728098)
+ const joint=[568.4,-792]
+ assert.ok(pointIn(joint,merge.rings[0])&&pointIn(joint,lot.rings[0]))
+ assert.ok(merge.noAutoParking)
 })

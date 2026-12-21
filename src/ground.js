@@ -1,4 +1,4 @@
-import {koupalisteClayCourts,koupalisteReviewedPaths} from './u-koupaliste-review.js'
+import {koupalisteClayCourts,koupalisteReviewedPaths,koupalisteLotMouth} from './u-koupaliste-review.js'
 import {devatehoKvetnaRoadsideWalks} from './devateho-kvetna-review.js'
 import {jevicskaRoadsideWalk} from './jevicska-town-review.js'
 import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
@@ -575,7 +575,8 @@ export function ground(a,data,trees){
   if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
-   for(const ring of z.rings)poly(terrainRing(ring).map(proj),P.road)
+   const tone=z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):P.road
+   for(const ring of z.rings)poly(terrainRing(ring).map(proj),tone)
   }
   // The light, compacted service surfaces here are full-width, not two ruts.
   for(const l of list){

@@ -1,6 +1,7 @@
 // Orthophoto adjustments around the public pool; no new vehicle or walking links.
 const section=(name,roadIds,details)=>({name,roadIds,walks:[],surfaces:[],sheds:[],hedges:[],planting:[],trees:[],roofTones:[],...details})
 export const koupalisteUnmarkedLots=new Set([47157571,69728059,69728098])
+export const koupalisteLotMouth=-173084
 export const koupalisteClayCourts=new Set([69728066,69728069,69728095])
 export const koupalisteReviewedPaths=new Set([47198392,69728093])
 export const uKoupalisteReview=[
@@ -31,7 +32,7 @@ export const uKoupalisteReview=[
  section('U Koupaliště · plocha před tenisovým areálem',[290081618,69728065,69728077,69728093,47198392],{
   roofTones:[[47198386,'#aaa9a1'],[394959772,'#bdbbb2'],[394959646,'#886e5b']],
   surfaces:[
-   {id:-173084,k:'paved',ring:[[546.2,-802],[555,-801.2],[561.7,-798.6],[564.8,-794.7],[564.4,-791],[560,-789.1],[558.1,-785.5],[550.7,-788.9],[545.1,-793.7]],joinRoads:[69728077]},
+   {id:koupalisteLotMouth,k:'paved',ring:[[546.2,-802],[555,-801.2],[561.7,-798.6],[569.2,-794.7],[569,-789.9],[560,-789.1],[558.1,-785.5],[550.7,-788.9],[545.1,-793.7]],joinRoads:[69728077]},
    {id:-173085,k:'paved',ring:[[574,-817.2],[576,-816.7],[575.7,-809.7],[580.5,-807.5],[579,-804.7],[573.7,-807.8],[572.5,-814.4]],joinRoads:[69728065,290081618]},
   ],
   trees:[[602,-822,6,false]],
