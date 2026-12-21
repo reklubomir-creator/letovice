@@ -1,5 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
+- [Šestá pětice kolem Havírny](HAVIRNA-OKOLI-REVIEW.md): nová zeleň, střechy a doložené plochy bez změny tras. Pracovní větev k souhrnné přejímce; produkce dál 1.9.14.120. Další krok: západní a severní pokračování Havírny.
 - Pracovní [uliční průčelí restaurace Havírna](HAVIRNA-PRUCELI.md) podle panoramat, bez změny okolí a bez nasazení. Živá verze 1.9.14.120. [Pátá pětice](PRICNI-SEVER-REVIEW.md) zůstává k přejímce; navazující Havírna a Havírenská nebyly v tomto kroku předmětem změny.
 - Vydání [9165be7](https://github.com/reklubomir-creator/letovice/commit/9165be76a6906970afe83f1a9f2972934b167861): [Pages #593](https://github.com/reklubomir-creator/letovice/actions/runs/50692399960) úspěšně; 540/540 testů a mobilní ověření nápovědy 21. Hrací karta zachová text, 24. se odemyká ve 12:00. Na živém webu ověřena verze a shoda pěti souborů.
 - Vydání [29c8eae](https://github.com/reklubomir-creator/letovice/commit/29c8eaeb74f4e153302bda1d5161c0ca44cdd210): [Pages #592](https://github.com/reklubomir-creator/letovice/actions/runs/50679629683) úspěšně; 540/540 testů a mobilní kontrola okének i hrací karty. Na živém webu ověřena verze a shoda šesti souborů. [Balík 21 úseků](STREET-REVIEW-BATCH.md) schválen společně 20.12. ve 22:00. Další krok: Třebětínská od Rekreační ke školce v pracovní větvi, bez nasazení.
@@ -42,7 +43,6 @@
 - Jedna anonymní pracovnice úklidu: oranžová reflexní vesta, batoh, smeták a lopatka; za dne střídá veřejné pěší úseky a zastavuje se na zametení.
 - Výlohy 158/30–162/38, průjezd s mříží, kavárna K+K, samostatné vstupy WC a pivnice u Svitavy. Květinářství 704/39 a lavička u viaduktu; jednosměrka od viaduktu k východu zachována a označena.
 - Okénko Zmrzlina Letovice 201/33 znovu podle detailní fotky a srpnového panoramatu; na severozápadním rohu má Karlov Gym 165/44 skutečný obloukový vchod, vývěsní štít a doložené podélné parkování.
-- Nábřeží: čtyři zapuštěná teplá svítidla u konce schodů, světlo pod zábradlím a slabé odlesky u břehu podle noční fotografie.
 - Jižní západní řada: 199/37–201/33 od viaduktu k ZUŠ, šikmá stání u ostrůvku. Na mostě dvě řady světelných rampouchů; lampy před kresbou budov, bez přemalování dlažbou. Konce chodníků na obou přemostěních plynule navazují na břeh.
 - Západní část náměstí: osm průčelí 158/30–165/44, dvě kolmé řady na trojúhelníkovém parkovišti, severní stání a západní osvětlení včetně čtyř lamp na silničním mostě.
 - Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.

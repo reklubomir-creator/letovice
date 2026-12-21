@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
-import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
+import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,havirnaReview,streetPatchSections,reviewRuts,reviewFlatRoofs} from '../src/trebetin-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -63,7 +63,7 @@ test('Polní batch contains five more bounded sections and preserves its streets
   assert.equal(l.bridge,line[3])
  }
  assert.equal(c.lines.find(q=>q.id===849162832).bridge,1)
- assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520].sort())
+ assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520,260571562,260571806].sort())
  for(const id of reviewFlatRoofs) assert.ok(c.buildings.some(b=>b.id===id),String(id))
 })
 
@@ -97,7 +97,7 @@ test('The fourth batch contains five more sections and keeps the country track u
 
 test('The fifth batch adds five measured reaches and retains Příční’s mapped junctions',()=>{
  assert.equal(pricniReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,25)
+ assert.equal(new Set([...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview].map(s=>s.name)).size,25)
  const ids=new Set(pricniReview.flatMap(s=>s.roadIds))
  for(const id of ids){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
@@ -105,4 +105,17 @@ test('The fifth batch adds five measured reaches and retains Příční’s mapp
   assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
   assert.equal(l.k,line[1])
  }
+})
+
+test('Havírna has five bounded reaches and no new routable road or automatic parking',()=>{
+ assert.equal(havirnaReview.length,5)
+ assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,30)
+ for(const id of new Set(havirnaReview.flatMap(s=>s.roadIds))){
+  const l=c.lines.find(q=>q.id===id), line=raw.lines.find(q=>q[0]===id)
+  assert.ok(l&&line)
+  assert.deepEqual(l.pts.flat(),line[4].map(v=>v/10))
+  assert.equal(l.k,line[1])
+ }
+ assert.equal(c.lines.find(l=>l.id===503949228).k,'service')
+ assert.ok(havirnaReview.flatMap(s=>s.surfaces).every(z=>c.zones.find(q=>q.id===z.id)?.noAutoParking))
 })
