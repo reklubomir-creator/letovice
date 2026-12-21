@@ -1,3 +1,4 @@
+import {koupalisteClayCourts,koupalisteReviewedPaths} from './u-koupaliste-review.js'
 import {devatehoKvetnaRoadsideWalks} from './devateho-kvetna-review.js'
 import {jevicskaRoadsideWalk} from './jevicska-town-review.js'
 import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
@@ -260,7 +261,7 @@ export function ground(a,data,trees){
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
-  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':koupalisteClayCourts.has(z.id)&&k==='tennis'?mix('#ab6b49',P.snow,.30+.32*a.t):court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -372,7 +373,7 @@ export function ground(a,data,trees){
   pts.push(project(...l.pts.at(-1)))
   const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
   const shellPavement=shellPrazskaPavement(l)
-  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk||devatehoKvetnaRoadsideWalks.has(l.id),shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
+  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk||devatehoKvetnaRoadsideWalks.has(l.id)||koupalisteReviewedPaths.has(l.id),shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{

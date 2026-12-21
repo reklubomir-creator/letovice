@@ -1,6 +1,7 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení; zpřesněny také cesty a příjezdy. Následuje východní U Koupaliště směrem k areálu.
+- [Třináctá pětice: U Koupaliště až k tenisovým kurtům](U-KOUPALISTE-REVIEW.md). Celkem 65 úseků bez nasazení; další je Rekreační nad koupalištěm.
+- [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení; zpřesněny také cesty a příjezdy.
 - [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení.
 - [Desátá pětice: Jevíčská, Purkyňova a V domkách](JEVICSKA-V-DOMKACH-REVIEW.md). Na žádost pokračovat v zastavěných Letovicích, už ne v lesních úsecích. Bez nasazení.
 - [Šestá pětice a oprava souvislé plochy](HAVIRNA-OKOLI-REVIEW.md) i samostatné [průčelí restaurace](HAVIRNA-PRUCELI.md) zůstávají v pracovní větvi k souhrnné přejímce.
@@ -15,7 +16,6 @@
 - Vydání [9314dc2](https://github.com/reklubomir-creator/letovice/commit/9314dc225f4b49640e197076a4e5c92b461e1b3e): [Pages #587](https://github.com/reklubomir-creator/letovice/actions/runs/50591525345) úspěšně, 493/493 testů, denní mobilní náhledy všech míst; shoda sedmi změněných modulů na živém webu. Ruční přejímka čeká.
 - Pražská u Shellu a Třebětínské náměstí: [podklady a rozsah](PRAZSKA-TREBETIN.md). Další průchod: Pražská u DOPAZ a parkoviště kamionů, Třebětínská od náměstí ke školce. Západní dveře Nádražní 8 odstraněny i z pěší simulace; ruční přejímka čeká.
 - Vydání [73cd85f](https://github.com/reklubomir-creator/letovice/commit/73cd85f1b160dbf1a534eb007c9b9fad7ad19725): [Pages #586](https://github.com/reklubomir-creator/letovice/actions/runs/50590742394) úspěšně, 489/489 testů, nápověda č. 20 a čitelnost ověřené na mobilu; shodný text a styl na živém webu. Předchozí obsahový commit [895fe0a](https://github.com/reklubomir-creator/letovice/commit/895fe0a32bf45e7b64a4a6bcd608eac1ae0d643a), [Pages #585](https://github.com/reklubomir-creator/letovice/actions/runs/50590613133) úspěšně. Č. 21 a 22 zveřejnit teprve o jejich české půlnoci.
-- Vydání [95b37b6](https://github.com/reklubomir-creator/letovice/commit/95b37b6fbab9145a8bb7fce1dee88032601f8e83): [Pages #584](https://github.com/reklubomir-creator/letovice/actions/runs/50581613143) build i nasazení úspěšné. 489/489 testů, tři pohledy včetně mobilního dne a noci, oba moduly shodné na živém webu. [Halasova a Lesná](https://letovice.lubarek.cz/#map=49.54162,16.56690,18,0&era=now).
 - Podlesí od Halasovy k prvnímu ohybu: [zelený pás se čtyřmi stromy, šedá střecha a doložené omezení chodníku](PODLESI.md). Ruční přejímka čeká.
 - Další úsek po noční dávce: Halasova západně od odbočení Na Lavičkách směrem k okraji zástavby. Jižní Podlesí a vlastní ulice Lesná a Na Lavičkách také zbývají.
 - Halasova od Lesné k Na Lavičkách: [severní chodník a vozovka bez středové čáry](HALASOVA.md#lesná-až-k-na-lavičkách--1914110). Ruční přejímka čeká.

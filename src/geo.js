@@ -1,3 +1,4 @@
+import {koupalisteUnmarkedLots} from './u-koupaliste-review.js'
 import {devatehoKvetnaBankWalk} from './devateho-kvetna-review.js'
 import {reviewSurfaces,reviewSheds} from './trebetin-review.js'
 import {ctvrtkySurfaces,ctvrtkySheds} from './na-ctvrtkach.js'
@@ -304,6 +305,7 @@ export function cityData(city,sq){
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
+  if(koupalisteUnmarkedLots.has(z.id))z.unmarked=true
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
   if(westParking.has(z.id)){const o=westParking.get(z.id);z.rings=[o.ring];z.b=bounds(o.ring);z.reviewedBays=o.bays}
