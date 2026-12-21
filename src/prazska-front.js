@@ -8,12 +8,32 @@ export function shellPoint(u,v){
 }
 // Within the grass strip, immediately before its rounded southern tip.
 export const shellTotem={position:[-113.9,-1741.5],angle:-.55,width:1.55,depth:.32,height:6.25}
-// Roadside shoulder and widening at the two mouths; these are paint, not new routes.
-export const shellPrazskaEdge=[
- [-178.3,-1831.6],[-175.1,-1828.2],[-171.8,-1826.7],[-158.6,-1804.8],[-154.7,-1796.7],
- [-148.4,-1785.4],[-141.5,-1772.9],[-134.7,-1759.2],[-127.2,-1745.7],
- [-120.3,-1734],[-112.9,-1720.5],[-110.2,-1715.5],[-114.3,-1718.8],
- [-124.1,-1736.1],[-130.9,-1747.5],[-144.9,-1773.5],[-157.7,-1797.5],[-170.2,-1820.1],[-174.5,-1826.2],
+// Visible pavement only: interpolate the 8 m → 9.6 m transition of Pražská
+// over both sides of the shared node, rather than a stepped shoulder.
+export function shellPrazskaPavement(l){
+ if(l.id!==1282828219&&l.id!==1282828220)return
+ const ends=[l.pts[0],l.pts.at(-1)], [a,b]=ends[0][1]<ends[1][1]?ends:ends.reverse()
+ const n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2))
+ const bank=side=>Array.from({length:n+1},(_,i)=>{
+  const t=i/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t
+  const p=Math.max(0,Math.min(1,(y+1798)/42))
+  const hw=(4+.8*p*p*(3-2*p))*side
+  return [x+.862*hw,y-.507*hw]
+ })
+ return [...bank(-1),...bank(1).reverse()]
+}
+function softCorners(ring,radius){
+ const along=(a,b)=>{const d=Math.min(.43,radius/(Math.hypot(b[0]-a[0],b[1]-a[1])||1));return a.map((v,i)=>v+(b[i]-v)*d)}
+ return ring.flatMap((v,i)=>{
+  const a=along(v,ring[(i+ring.length-1)%ring.length]),b=along(v,ring[(i+1)%ring.length])
+  return Array.from({length:7},(_,i)=>{const t=i/6,r=1-t;return v.map((x,j)=>r*r*a[j]+2*r*t*x+t*t*b[j])})
+ })
+}
+// Follow the curved tarmac returns in the orthophoto. These fill seams only
+// on the station side; they do not create or move a traffic or walking axis.
+export const shellMouthFlares=[
+ softCorners([[-166.6,-1810.2],[-161.8,-1809.1],[-157.7,-1810.0],[-154.1,-1804.1],[-154.9,-1800.9],[-155.9,-1798.1],[-155.2,-1794.6],[-158.0,-1796],[-162.1,-1803.2]],2.6),
+ softCorners([[-125.4,-1741.8],[-120.2,-1739.1],[-115.7,-1736.4],[-109.8,-1738.1],[-106.9,-1744.2],[-101.2,-1747.4],[-95.7,-1748.3],[-93.6,-1745.9],[-98.9,-1740.2],[-104.2,-1736.8],[-109.4,-1733.1],[-113.1,-1728.9],[-115.7,-1727.7],[-121.8,-1733.5]],3.7),
 ]
 export const shellForecourt={id:-173005,rings:[
  [[-168,-1805],[-165,-1810],[-162.9,-1813.6],[-158.9,-1810],[-156.4,-1809.6],
@@ -22,8 +42,7 @@ export const shellForecourt={id:-173005,rings:[
  [-100.1,-1777.2],[-94.6,-1782.2],[-93.7,-1776.4],[-96.5,-1769.9],[-94.9,-1764.1],
  [-98.3,-1758.8],[-101.2,-1753.8],[-100.2,-1749.6],[-96.8,-1748],[-89.2,-1752.8],
  [-80,-1759.6],[-75.6,-1756.8],[-85.5,-1748],[-91.4,-1742.7],[-98.4,-1738.5],
- [-103.4,-1733.2],[-108.9,-1725.2],[-107.9,-1720.9],[-104.7,-1715.3],[-107.3,-1713.1],
- [-111.8,-1720.5],[-117.3,-1730],[-121.7,-1737.3],[-126.8,-1746.3],[-132.3,-1756],
+ [-103.4,-1733.2],[-109.9,-1729.5],[-114.4,-1728.6],[-117.3,-1730],[-121.7,-1737.3],[-126.8,-1746.3],[-132.3,-1756],
  [-137,-1764.1],[-141.5,-1772.3],[-146.3,-1781.2],[-151.4,-1789.9],[-156.5,-1797.7],
  [-161.6,-1802.3],[-166,-1797]],
  [[-154.7,-1797.5],[-153.3,-1799.9],[-150.6,-1801.9],[-147.5,-1800.5],[-146,-1798.1],
@@ -32,9 +51,7 @@ export const shellForecourt={id:-173005,rings:[
  [-116,-1745.3],[-113.1,-1745.9],[-111,-1744.9],[-109.8,-1742.5],[-110.5,-1739.7],
  [-113.2,-1737.9],[-115.7,-1737.7],[-119.2,-1739.5],[-123.2,-1743.7],[-127.8,-1750.8],
  [-136,-1765.5],[-145.1,-1781.4],[-149.8,-1789.5],[-152.5,-1794.3]],
-]}
-// The pedestrian route continues over the asphalt; no white sidewalk stripe across the mouth.
-export const shellNorthMouth=[[-161.2,-1809],[-158.6,-1810.6],[-153.5,-1802.7],[-156.5,-1801.2]]
+].map((ring,i)=>softCorners(ring,i?2.3:3.3))}
 export const shellInteriorAxes=new Set([26376534])
 export const shellTrees=[
  [-120.39,-1829.51,7,false],

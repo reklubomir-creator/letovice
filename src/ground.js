@@ -10,7 +10,7 @@ import {naPozaruSurfaceIds} from './na-pozaru-infill.js'
 import {ceskaKretinkaBridge,drawCeskaKretinkaParapet} from './ceska-west-bridge.js'
 import {westStreetAuditTrees,westStreetPavedIds,kralovceCycleSurface} from './west-street-audit.js'
 import {trebetinskaStreetTrees} from './trebetinska-front.js'
-import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaEdge,shellForecourt,shellNorthMouth,shellInteriorAxes} from './prazska-front.js'
+import {dopazCanopy,dopazForecourt,dopazInteriorAxes,shellCanopy,shellPoint,shellTrees,shellTotem,shellPrazskaPavement,shellForecourt,shellMouthFlares,shellInteriorAxes} from './prazska-front.js'
 import {podlesiBankTrees} from './podlesi-front.js'
 import {halasovaUnmarkedRoads} from './halasova-front.js'
 import {paintNadrazniFence} from './nadrazni-front.js'
@@ -244,7 +244,7 @@ export function ground(a,data,trees){
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
-  const col=z.id===shellForecourt.id?mix(P.road,P.snow,.13):yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':court?P.park:k==='bus_station'?P.road:k==='parking'?(z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -355,7 +355,8 @@ export function ground(a,data,trees){
   }
   pts.push(project(...l.pts.at(-1)))
   const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
-  return {...l,path:pts,surface:l.pavement?.map(rings=>rings.map(ringPath)),
+  const shellPavement=shellPrazskaPavement(l)
+  return {...l,path:pts,shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
@@ -455,6 +456,7 @@ export function ground(a,data,trees){
   }
   if(l.id===halasovaFoot.id||spans.includes(l.id)||squareUnifiedWalkSurfaces.has(l.id)||delikasInteriorRoads.has(l.id)||dopazInteriorAxes.has(l.id)||shellInteriorAxes.has(l.id))return
   if(l.surface){
+   if(l.shellPavement&&pass===0)return
    for(const rings of l.surface){
     c.beginPath();ringsPath(rings)
     if(l.id===-113989789||l.id===1168439642){
@@ -540,7 +542,6 @@ export function ground(a,data,trees){
  const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
  const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
- if(intersects(a.bounds,[-179,-1832,-110,-1715]))poly(terrainRing(shellPrazskaEdge).map(proj),P.road)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
   const list=dry.filter(l=>l.bridge===bridge)
@@ -548,13 +549,13 @@ export function ground(a,data,trees){
   for(const l of list)road(l,0)
   for(const j of links)streetLine([proj(j.a),proj(j.b)],P.edge,(Math.min(j.l.w,j.other.w)+.26)*s)
   for(const l of list.filter(l=>foot.includes(l.k)))road(l,1)
-  if(!bridge&&intersects(a.bounds,[-162,-1811,-153,-1801]))poly(terrainRing(shellNorthMouth).map(proj),mix(P.road,P.snow,.13))
   for(const l of list.filter(l=>l.k==='service'||l.k==='platform'))road(l,1)
   for(const j of links){
    const narrow=j.l.w<=j.other.w?j.l:j.other
    c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
+  if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
    for(const ring of z.rings)poly(terrainRing(ring).map(proj),P.road)
