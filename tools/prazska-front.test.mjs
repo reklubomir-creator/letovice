@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {prepareCity,transportDetails,furnitureClearance} from '../src/topology.js'
 import {shellCanopy,shellPoint,shellTrees,shellForecourt,shellTotem,shellPrazskaPavement,shellMouthFlares,shellInteriorAxes,shellNorthUnmarked,shellNorthExitSigns} from '../src/prazska-front.js'
 import {pointIn} from '../src/geo.js'
+import {shellStalls} from '../src/shell-stalls.js'
 const read=n=>JSON.parse(readFileSync('data/'+n+'.json','utf8'))
 const city=prepareCity(read('city'),read('square'))
 const t=transportDetails(city.lines,city.props,city.buildings,city.zones)
@@ -57,4 +58,21 @@ test('The north Shell exit is unmarked and south Havírna crossing remains visib
  assert.equal(exit.detail[4],1)
  assert.equal(shellNorthExitSigns.length,2)
  for(const p of shellNorthExitSigns)assert.ok(!pointIn(p,shellMouthFlares[0]))
+})
+test('The surveyed stand roofs are north of the exit and clear of buildings, road and sidewalk',()=>{
+ assert.equal(shellStalls.length,2)
+ const clear=furnitureClearance(city.lines,t.crossings,city.buildings,city.zones,t.lamps)
+ for(const st of shellStalls){
+  for(const [i,p] of st.ring.entries()){
+   const q=st.ring[(i+1)%st.ring.length]
+   for(let j=0;j<=16;j++){
+    const a=p.map((v,k)=>v+(q[k]-v)*j/16)
+    assert.ok(a[1]<-1816&&clear.tree(a,.15),a.join(','))
+    assert.ok(!shellMouthFlares.some(ring=>pointIn(a,ring)))
+   }
+  }
+  assert.ok(st.height+st.ridge<4)
+ }
+ const [a,b]=shellStalls
+ assert.ok(a.ring.every(p=>!pointIn(p,b.ring))&&b.ring.every(p=>!pointIn(p,a.ring)))
 })

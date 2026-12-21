@@ -48,6 +48,7 @@ import {square150,drawSquare150Facade,drawSquare150Chimney} from './square-150.j
 import {drawHavelBust,drawHavelBenches} from './havel-bust.js'
 import {drawMasarykStatue} from './masaryk-statue.js'
 import {drawSurveyedShelters,isSurveyedShelterBuilding} from './bus-stop-design.js'
+import {drawShellStalls} from './shell-stalls.js'
 import {drawSchoolObjects} from './school-grounds.js'
 import {drawPublicPlayEquipment} from './playgrounds.js'
 import {drawDruzstevni2,druzstevni2,drawDruzstevniGarage,druzstevniGarage} from './druzstevni-2.js'
@@ -1525,6 +1526,7 @@ export function buildings(a,city){
  drawHavelBenches(a)
  paintCeskaFences(a,city.buildings)
  drawSurveyedShelters(a)
+ drawShellStalls(a)
  drawElps(a)
  drawSchoolObjects(a)
  drawPublicPlayEquipment(a)
