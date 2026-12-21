@@ -1,6 +1,6 @@
 # Checkpoint 21.12.2026 – 1.9.14.119
 
-- [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení. Následuje východní U Koupaliště směrem k areálu.
+- [Dvanáctá pětice: 9. května a U Koupaliště](9-KVETNA-U-KOUPALISTE-REVIEW.md). Celkem 60 pracovních úseků, bez nasazení; zpřesněny také cesty a příjezdy. Následuje východní U Koupaliště směrem k areálu.
 - [Jedenáctá pětice: V domkách východ, Rekreační a Okružní](V-DOMKACH-EAST-REVIEW.md). Celkem 55 pracovních úseků, bez nasazení.
 - [Desátá pětice: Jevíčská, Purkyňova a V domkách](JEVICSKA-V-DOMKACH-REVIEW.md). Na žádost pokračovat v zastavěných Letovicích, už ne v lesních úsecích. Bez nasazení.
 - [Šestá pětice a oprava souvislé plochy](HAVIRNA-OKOLI-REVIEW.md) i samostatné [průčelí restaurace](HAVIRNA-PRUCELI.md) zůstávají v pracovní větvi k souhrnné přejímce.

@@ -1,3 +1,4 @@
+import {devatehoKvetnaRoadsideWalks} from './devateho-kvetna-review.js'
 import {jevicskaRoadsideWalk} from './jevicska-town-review.js'
 import {reviewWalks,reviewSurfaces,reviewHedges,reviewPlanting,reviewRuts,reviewLightRoadSpans} from './trebetin-review.js'
 import {ctvrtkyWalk,ctvrtkySurfaces,ctvrtkyHedges,ctvrtkyPlanting} from './na-ctvrtkach.js'
@@ -371,7 +372,7 @@ export function ground(a,data,trees){
   pts.push(project(...l.pts.at(-1)))
   const ringPath=ring=>(s>1?terrainRing(ring):ring).map(proj)
   const shellPavement=shellPrazskaPavement(l)
-  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk,shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
+  return {...l,path:pts,gravelWalk:l.id===jevicskaRoadsideWalk||devatehoKvetnaRoadsideWalks.has(l.id),shellPavement:!!shellPavement,surface:shellPavement?[[ringPath(shellPavement)]]:l.pavement?.map(rings=>rings.map(ringPath)),
    masks:l.cutouts?.map(b=>b.rings.map(ringPath))}
  })
  const at=(l,dist,side=0)=>{
@@ -598,9 +599,10 @@ export function ground(a,data,trees){
  paintCourtRamp(a)
  drawHalasovaBridges(a,lines)
  drawCeskaKretinkaParapet(a,lines.find(l=>l.id===ceskaKretinkaBridge.id))
- if(s>.58)for(const {b,pts,width:W} of reviewedNorthWalks){
+ if(s>.58)for(const {b,pts,width:W,style} of reviewedNorthWalks){
   if(!intersects(a.bounds,b))continue
   const path=terrainRing(pts,false).map(proj),width=W*s
+  if(style==='tire'){streetLine(path,mix('#8f7a5d',P.snow,.30),width);continue}
   streetLine(path,mix(P.edge,P.snow,.40),width+.23*s)
   streetLine(path,mix(P.pave,P.snow,.30),width)
  }

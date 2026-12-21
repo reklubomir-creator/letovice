@@ -10,3 +10,8 @@ Pracovní větev k souhrnné přejímce. Celkem 60 pracovních úseků, bez nasa
 | U Koupaliště od Pražské | Dvě zpevněné plochy mezi budovami, barvy střech a koruny mimo komunikace. |
 
 [Zdroj: Ortofoto ČR, Zeměměřický úřad / ČÚZK](https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), výřezy EPSG:4326. Pěší a jízdní síť ani půdorysy budov se nemění. Rozšíření povrchu v rozvětvení je čistě vizuální a nezakládá nové trasy nebo parkovací místa. Další průchod: východní část U Koupaliště od spojení s 9. května směrem k areálu.
+
+## Doplnění cest po kontrole
+- Pod 9. května jsou dokreslené dvě vyjeté koleje s ústím k ulici; končí v poslední čitelné části ortofota, nevytvářejí průjezd ani parkování.
+- Pěšina od Pražské (OSM 283080605) vede podle viditelného oblouku a je zvýrazněná světlým štěrkem. Oba konce i odbočení na 290081649 zůstávají na stejných uzlech.
+- Doplněné pouze viditelné části příjezdů pod Okružní a u zpevněné smyčky poblíž Pražské, bez nové odbočky na hlavní tah.

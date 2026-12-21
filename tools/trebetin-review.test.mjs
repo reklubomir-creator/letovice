@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {cityData,pointIn} from '../src/geo.js'
 import {special} from '../src/buildings.js'
 import {trebetinReview,polniReview,cihelnaReview,northReview,pricniReview,havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview,jevicskaTownReview,vDomkachEastReview,devatehoKvetnaReview,streetPatchSections,reviewRuts,reviewFlatRoofs,reviewLightRoadSpans} from '../src/trebetin-review.js'
+import {devatehoKvetnaBankWalk,devatehoKvetnaRoadsideWalks} from '../src/devateho-kvetna-review.js'
 
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')), raw=j('city'), c=cityData(raw,j('square'))
 const dist=(p,a,b)=>{
@@ -238,4 +239,20 @@ test('The 9. května batch protects the route network and the grass at the junct
   assert.ok(!c.lines.some(q=>q.id===z.id))
   assert.ok((z.joinRoads??[]).every(id=>s.roadIds.includes(id)),String(z.id))
  }
+})
+
+test('Visible paths at 9. května preserve the footway joins and never become traffic links',()=>{
+ const {id,pts}=devatehoKvetnaBankWalk
+ const old=raw.lines.find(l=>l[0]===id)[4]
+ const corrected=c.lines.find(l=>l.id===id)
+ assert.deepEqual(corrected.pts,pts)
+ assert.deepEqual(pts[0],old.slice(0,2).map(x=>x/10))
+ assert.deepEqual(pts.at(-1),old.slice(-2).map(x=>x/10))
+ const fork=c.lines.find(l=>l.id===290081649).pts[0]
+ assert.ok(pts.some(p=>p.every((v,i)=>v===fork[i])))
+ for(const p of sample(pts))assert.equal(b(p),undefined,p.join(','))
+ assert.ok([...devatehoKvetnaRoadsideWalks].every(id=>c.lines.find(l=>l.id===id)?.k==='footway'))
+ const tracks=devatehoKvetnaReview[1].walks.filter(w=>w.style==='tire')
+ assert.equal(tracks.length,2)
+ assert.ok(tracks.every(t=>t.pts[0][0]<253&&t.pts.at(-1)[0]>315))
 })

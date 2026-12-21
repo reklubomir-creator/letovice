@@ -1,3 +1,4 @@
+import {devatehoKvetnaBankWalk} from './devateho-kvetna-review.js'
 import {reviewSurfaces,reviewSheds} from './trebetin-review.js'
 import {ctvrtkySurfaces,ctvrtkySheds} from './na-ctvrtkach.js'
 import {trebetinskaSchoolInfill,trebetinskaSchoolYards} from './trebetinska-school-link.js'
@@ -391,6 +392,7 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
+  if(id===devatehoKvetnaBankWalk.id&&k==='footway')pts=devatehoKvetnaBankWalk.pts.map(p=>[...p])
   if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn]
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
