@@ -19,6 +19,22 @@ function segmentDistance(p,a,b){
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
  return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)
 }
+// Both the ordinary walkers and patrol planner use the same forest. Store each
+// tree just once by its centre, and derive its collision/display dimensions only
+// when it is actually near a pedestrian.
+const forestIndices=new WeakMap()
+const forestKey=(x,y)=>x+':'+y
+function forestIndex(points,cell){
+ if(!points)return new Map()
+ if(forestIndices.has(points))return forestIndices.get(points)
+ const index=new Map()
+ for(const p of points){
+  if(distance(p,bartovaChestnut.p)<bartovaChestnut.clear||isReplacedHavelParkTree(...p))continue
+  const k=forestKey(Math.floor(p[0]/cell),Math.floor(p[1]/cell))
+  let bucket=index.get(k);if(!bucket){bucket=[];index.set(k,bucket)}bucket.push(p)
+ }
+ forestIndices.set(points,index);return index
+}
 export function pedestrianClearance(data){
  const roads=new Map()
  const cells=new Map(),cell=16,visual=new Map()
@@ -83,7 +99,7 @@ export function pedestrianClearance(data){
   const [x,y,dx,dy]=along(l,l.len*i/Math.ceil(l.len/.45))
   circle([x-dy*side,y+dx*side],.09,.95,.1,'railing')
  }
- for(const p of data.forestPoints||[]){if(!ordinary(p)||isReplacedHavelParkTree(...p))continue;const n=(Math.imul(p[0],593)+Math.imul(p[1],1171))>>>0,h=5+n%8;circle(p,.95,h,h*(n%5<3?.255:.38),n%5<3?'pine':'tree')}
+ const forest=forestIndex(data.forestPoints,cell)
  for(const l of data.lines||[])if(l.k==='wall')for(let i=1;i<l.pts.length;i++){
   const a=l.pts[i-1],b=l.pts[i],n=Math.max(1,Math.ceil(distance(a,b)/.45))
   for(let j=0;j<=n;j++)circle([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],.35,1,.45,'wall')
@@ -132,6 +148,11 @@ export function pedestrianClearance(data){
     else if((pointIn(p,o.rings[0])&&!o.rings.slice(1).some(q=>pointIn(p,q)))||o.rings.some(q=>q.some((a,i)=>segmentDistance(p,a,q[(i+1)%q.length])<r)))return false
    }
   }
+  // A tree can touch a pedestrian from the neighbouring centre cell.
+  const range=r+.95
+  for(let x=Math.floor((p[0]-range)/cell);x<=Math.floor((p[0]+range)/cell);x++)for(let y=Math.floor((p[1]-range)/cell);y<=Math.floor((p[1]+range)/cell);y++){
+   for(const q of forest.get(key(x,y))||[])if(distance(p,q)<range)return false
+  }
   return true
  }
  // The baked static scenery is below the animated canvas. Conservatively
@@ -147,6 +168,14 @@ export function pedestrianClearance(data){
    if(y<v-.35*s||top>=y||v<=y-H||right<x-W||left>x+W)continue
    const bottom=y
    if(top<bottom&&v>y-H)return true
+  }
+  for(let x=Math.floor((p[0]-35)/cell);x<=Math.floor((p[0]+35)/cell);x++)for(let y=Math.floor((p[1]-35)/cell);y<=Math.floor((p[1]+35)/cell);y++){
+   for(const q of forest.get(key(x,y))||[]){
+    if(Math.abs(q[0]-p[0])>35||Math.abs(q[1]-p[1])>35)continue
+    const n=(Math.imul(q[0],593)+Math.imul(q[1],1171))>>>0,h=5+n%8
+    const [X,Y]=M.screen(...q),H=h*s,W=h*(n%5<3?.255:.38)*s
+    if(Y>=v-.35*s&&top<Y&&v>Y-H&&right>=X-W&&left<=X+W)return true
+   }
   }
   return false
  }

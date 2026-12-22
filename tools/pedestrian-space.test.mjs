@@ -35,3 +35,17 @@ test('primary school has wall clearance except at the actual passage',()=>{
  assert.equal(c.safe([587.5,288.9],.4),true)
  assert.equal(c.safe([588.1,292],1.05),false)
 })
+
+test('forest centre indexing preserves collision and occlusion across cell edges',()=>{
+ const forestPoints=[[160,160],[-160,34],[-153,36]] // two replaced Havel trees
+ const c=pedestrianClearance({forestPoints})
+ assert.equal(c.safe([158.7,160],.5),false) // neighbouring cell, inside radius
+ assert.equal(c.safe([158.5,160],.5),true)
+ assert.equal(c.safe([161.3,160],.5),false)
+ assert.equal(c.safe([-153,36],.5),true)
+ const M={z:1,screen:(x,y)=>[x,y]},profile={height:1,type:'adult'}
+ assert.equal(c.occluded(M,[160,157],160,157,profile),true)
+ assert.equal(c.occluded(M,[160,166],160,166,profile),false)
+ // The second clearance (patrol layout) reuses the same forest without mutation.
+ assert.equal(pedestrianClearance({forestPoints}).safe([158.7,160],.5),false)
+})

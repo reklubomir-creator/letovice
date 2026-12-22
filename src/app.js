@@ -927,13 +927,16 @@ try{
   const from=Number.parseInt(percent.textContent,10)||0,target=Math.round(loaded/7*100),start=performance.now()
   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420
   const tick=now=>{
-   const t=duration?Math.min(1,(now-start)/duration):1
+   const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1
    percent.textContent=Math.floor(from+(target-from)*(1-(1-t)**3))+' %'
    if(t<1)percentFrame=requestAnimationFrame(tick)
   }
   if(duration)percentFrame=requestAnimationFrame(tick);else tick(start)
  }
  const raw=await load(()=>advance(Math.min(6,loaded+1)))
+ // Give the final downloaded-data progress update one visible frame before
+ // synchronous map setup.
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  const M=createMap(raw,config,()=>{
   advance(7)
   const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450

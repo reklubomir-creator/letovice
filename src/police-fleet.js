@@ -72,7 +72,7 @@ export function roadPlanner(data,allowSquare=false,radius=1900){
   return route
  }
 }
-function footRoute(from,to,clear,zebras,otherCars,strict=true){
+function* footRoute(from,to,clear,zebras,otherCars,strict=true){
  const step=.65,at=(i,j)=>[from[0]+i*step,from[1]+j*step]
  const allowed=p=>clear.safe(p,.42)&&(!strict||!clear.inRoad(p)||zebras.some(z=>dist(p,[z.x,z.y])<z.w/2+3.4))&&!otherCars.some(c=>dist(p,xy(c))<1.12)
  const link=(a,b)=>allowed(mix(a,b,.5))&&allowed(b)
@@ -81,6 +81,7 @@ function footRoute(from,to,clear,zebras,otherCars,strict=true){
  heap.push([dist(from,to),[0,0]])
  let goal=null,count=0
  while(heap.a.length&&count++<35000){
+  if((count&63)===0)yield
   const [priority,[i,j]]=heap.pop(),k=i+':'+j,p=at(i,j),g=best.get(k)
   if(priority>g+dist(p,to)+.0001)continue
   if(dist(p,to)<1&&link(p,to)){goal=k;break}
@@ -96,7 +97,12 @@ function footRoute(from,to,clear,zebras,otherCars,strict=true){
 }
 const isCar=p=>!p.depot&&!p.heavy&&!p.truckYard
 const nearest=(parking,p,max=100)=>parking.filter(c=>isCar(c)&&dist(xy(c),p)<max).sort((a,b)=>dist(xy(a),p)-dist(xy(b),p))
+// Use the same deterministic route planner in synchronous tests and sliced browser startup.
 export function policeFleetLayout(data,parking,clearance){
+ const steps=policeFleetLayoutSteps(data,parking,clearance)
+ let next=steps.next();while(!next.done)next=steps.next();return next.value
+}
+export function* policeFleetLayoutSteps(data,parking,clearance){
  const municipal=nearest(parking,policeStations.municipal.p,100)[0]||null
  // Dedicated illustrative spaces along the square-facing facade, not public parking.
  const angle=Math.atan2(2.7,20.5),dx=Math.cos(angle),dy=Math.sin(angle)
@@ -108,12 +114,14 @@ export function policeFleetLayout(data,parking,clearance){
   const kind=bay===municipal?'municipal':'state',outings=[]
   const targets=parking.filter(p=>isCar(p)&&!reserved.has(p)&&dist(xy(p),xy(bay))>200&&dist(xy(p),xy(bay))<1100)
   const lots=[...new Map(targets.map(p=>[p.lot,p])).values()].sort((a,b)=>stableRoll(a.lot,i)-stableRoll(b.lot,i))
-  for(const dest of lots.slice(0,12)){const out=route(bay,dest),back=route(dest,bay);if(out&&back){outings.push({out,back,dest});if(outings.length>=3)break}}
+  for(const dest of lots.slice(0,12)){yield;const out=route(bay,dest),back=route(dest,bay);if(out&&back){outings.push({out,back,dest});if(outings.length>=3)break}}
   fleet.push({id:'police-'+i,kind,bay,outings})
  }
  const school=schoolPatrolLayout(data,parking,clearance);let duty=null
  if(municipal&&school.officers.length){
+  yield
   const walkClear=pedestrianClearance({...data,zones:data.zones.filter(z=>z.k!=='parking')})
+  yield
   const officers=school.officers.slice(0,4)
   const candidates=nearest(parking,officers[0].p,180).filter(p=>!reserved.has(p)&&officers.every(o=>dist(o.p,xy(p))>7))
   const zebras=data.transport?.zebras||[]
@@ -121,6 +129,7 @@ export function policeFleetLayout(data,parking,clearance){
   // is the fallback where the map has no separately drawn footway.
   for(const strict of [true,false]){
    for(const bay of candidates.slice(0,22)){
+    yield
     const out=route(municipal,bay),back=route(bay,municipal);if(!out||!back)continue
     const buffer=parking.filter(p=>p!==bay&&dist(xy(p),xy(bay))<=5)
     const local=parking.filter(p=>p!==bay&&dist(xy(p),xy(bay))<65&&!buffer.includes(p)),walking=[]
@@ -128,7 +137,7 @@ export function policeFleetLayout(data,parking,clearance){
      let walk=null
      for(const side of [i%2?1:-1,i%2?-1:1]){
       const p=[bay.x-Math.sin(bay.angle)*side*1.35,bay.y+Math.cos(bay.angle)*side*1.35]
-      walk=footRoute(p,o.p,walkClear,zebras,local,strict);if(walk)break
+      walk=yield* footRoute(p,o.p,walkClear,zebras,local,strict);if(walk)break
      }
      if(walk)walking.push({...o,walk})
     }

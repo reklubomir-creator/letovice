@@ -30,7 +30,7 @@ import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
 import {activityTime,pedestrianActivity,schoolRush,stableRoll} from './day-rhythm.js'
 import {schoolPlace,schoolNodeKind} from './school-calendar.js'
-import {policeFleetLayout,policeFleetFrame} from './police-fleet.js'
+import {policeFleetLayoutSteps,policeFleetFrame} from './police-fleet.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
 const cars=['#c2c8ce','#f4f3ef','#29323b','#525c65','#334d85','#ad3038','#728292','#1f7469','#b79d72','#672c45','#e4b93b','#2d3138','#f1f0eb','#a3acb2','#1b4162','#6e8272']
 const coats=['#b94b4a','#387bbc','#687582','#e6b24e','#348269','#77458f','#a54c61','#355173','#464e50','#d1b68c','#65734f','#9983a8','#275b5d','#8b6750','#7e94ab','#c7c7ba']
@@ -721,7 +721,10 @@ export function animate(M){
  const districtLabels=[...M.index.villages,...(M.index.outside||[])].map(([n,x,y])=>[n,x/10,y/10,true])
  const labelWidth=(name,font)=>{const k=font+'|'+name;if(!labelWidths.has(k)){c.font=font;labelWidths.set(k,c.measureText(name).width*.5+7)}return labelWidths.get(k)}
  let traffic
- read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
+ // The animated transport dataset is independent of the static opening view.
+ M.afterFirstPaint.then(()=>setTimeout(()=>{
+  read('traffic.json',()=>{}).then(d=>{traffic=movement(M,d,vehicle);M.update()}).catch(()=>{M.noData=true})
+ },500))
  M.vehicleAt=(x,y)=>{
   let min=Math.max(15,M.z*2),hit
   for(const {a,b,run}of M.vehicleHits||[]){
@@ -735,7 +738,12 @@ export function animate(M){
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
  let familyRoutes=null,familyClock=.01,family=[]
  let sweeperPaths=null,sweeperClock=9,sweeper=null
- const policeFleet=policeFleetLayout(data,parked,clearance),beetle=beetleLayout(data,parked,policeFleet.reserved)
+ // The illustrative school patrol route search is expensive. Let the first city
+ // image paint before running the unchanged route search in small idle slices.
+ let policeFleet={fleet:[],duty:null,reserved:new Set()},beetle=null
+ M.afterFirstPaint.then(()=>setTimeout(()=>runSlices(policeFleetLayoutSteps(data,parked,clearance),layout=>{
+  policeFleet=layout;beetle=beetleLayout(data,parked,layout.reserved);M.update()
+ }),500))
  const refuseFleet=refuseFleetLayout(data)
  let walkBounds=[0,0,0,0]
  const festiveWalks=[
