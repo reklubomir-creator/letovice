@@ -74,7 +74,7 @@ function bind(M){
  }
  function navigate(fn){
   if(!panel.hidden){
-   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle','support'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
   }else if(!results.hidden){
    panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
   }
@@ -124,7 +124,7 @@ function bind(M){
   M.arrived=null
   vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();if(!follow.active){M.pin=null;M.focusVehicle=null}clicked=null;connectionBody=null;connectionKey='';M.update()
-  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle'])$(id).setAttribute('aria-expanded','false')
+  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle','support'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
  }
@@ -144,6 +144,7 @@ function bind(M){
   if(kind==='future')projectsToggle.setAttribute('aria-expanded','true')
   if(kind==='lockers')$('lockersToggle').setAttribute('aria-expanded','true')
   if(kind==='feedback')$('feedbackToggle').setAttribute('aria-expanded','true')
+  if(kind==='support')$('support').setAttribute('aria-expanded','true')
   if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
   if(['connections','transit'].includes(kind)){
    $('transit').setAttribute('aria-expanded','true')

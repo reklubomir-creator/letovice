@@ -16,6 +16,7 @@ const shapes={
  snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10l2.9-.94L6.8 6M4 14l2.9.94L6.8 18M20 10l-2.9-.94.1-3.06M20 14l-2.9.94.1 3.06"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.4"/>',
  tip:'<path d="M8.5 16v-1c0-2-3-3-3-6.5a6.5 6.5 0 0 1 13 0c0 3.5-3 4.5-3 6.5v1ZM10 20h4"/>',
+ heart:'<path fill="currentColor" stroke="none" d="M12 21S2 14.5 2 7.8C2 2 9.2 1.2 12 6c2.8-4.8 10-4 10 1.8C22 14.5 12 21 12 21Z"/>',
  feedback:'<path d="M3 5h18v12H9l-6 4V5ZM8 9h8m-8 4h6"/>',
  flag:'<path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/>',
  target:'<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="2"/>'

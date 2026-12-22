@@ -296,3 +296,5 @@
 - 14:26: kontrola přístřešku z čelního a západního pohledu (G3wnjFZI5oj8iax9w-C3Qg, ATenKeM-wzJ57AkwHXN8EA, srpen 2026): světlé štípané tvárnice, průchod uprostřed směrem k silnici, světle průsvitný oblouk v kovových žebrech.
 
 - 22.12.2026 14:30: uživatel požaduje, aby se před prvním vykreslením vždy prohlédlo Street View ze všech dostupných relevantních stran a až poté upravoval model. Schválil publikaci opraveného COOPu s tlačítkem zpětné vazby. Přednost při opouštění přechodu, chodci se nesmí překrývat ani procházet překážkami. Připomínky pouze soukromě do správy, poloha vybraného místa nebo středu mapy, nikoli GPS zařízení. Zachovat advent, 14 boxů, analytiku a 163 úseků.
+
+- 22.12.2026 14:34–14:35: uživatel požádal o viditelnější srdíčko dobrovolného příspěvku v pravé liště. Návrh: pod GPS, teplá červená, beze změny účtu, QR a dobrovolnosti. Mobilní a kompaktní zobrazení ověřeno; 22.12.2026 ve 14:37 uživatel schválil publikaci („Super, můžeme to nasadit“), vydání 1.10.5.

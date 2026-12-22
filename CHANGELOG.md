@@ -1,3 +1,7 @@
+# 1.10.5 · 22. 12. 2026
+
+- Výraznější dobrovolná podpora: červené srdíčko v pravé liště pod GPS, nikoli v patičce. Účet, QR a dobrovolnost beze změny.
+
 # 1.10.4 · 22. 12. 2026
 
 - Přístřešek pro kontejnery a skutečný vzhled malé provozovny u COOPu dle panoramat srpen 2026 a ČÚZK.

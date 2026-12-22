@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.4
+# Checkpoint 22.12.2026 – 1.10.5
+
+- Uživatel 22.12.2026 ve 14:37 schválil viditelnější srdíčko dobrovolného příspěvku v pravé liště pod GPS. Vydání 1.10.5 bez změny účtu, QR platby, zpětné vazby, adventu či mapové geometrie.
 
 - Uživatel 22.12.2026 ve 14:30 schválil nasazení COOPu s tlačítkem zpětné vazby. Přístřešek se světle béžovými tvárnicemi a vstupem uprostřed, plochá střecha a doložené průčelí provozovny. Plynulejší pohyb chodců, přednost při opouštění přechodu, soukromé podněty s vybraným bodem mapy. 163 schválených uličních úseků, adventní časování i analytika zachovány. Dříve samostatná pětice a ZUŠ stále k přejímce.
 
