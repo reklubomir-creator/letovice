@@ -1,5 +1,5 @@
-# Radar Letovice: samostatný prostředník (zatím nenasazen)
-Stávající statická mapa používá sdílený CORS prostředník; při 429 zobrazuje Stav nedostupný. Tento samostatný Worker je připravený k ověření, ale do mapy není zapojený.
+# Radar Letovice: dočasně skrytý (1.10.8)
+Veřejný endpoint mapy /api/obloha vrací 404, oba přímé zdroje odpověděly bez CORS hlavičky a existující samostatný Worker 22.12.2026 v 15:22 vrátil 503 (upstream HTTP 429). Veřejné tlačítko zůstává skryté a deaktivované, dokud nebude ověřeno spolehlivé a licenčně přípustné HTTPS rozhraní. Sdílený CORS prostředník byl z klienta odstraněn. Níže je připravený návrh samostatného Workeru, nikoli potvrzení aktuální konfigurace nasazeného Workeru.
 - [adsb.fi: otevřená data a podmínky](https://github.com/adsbfi/opendata/blob/main/README.md#limits): osobní nekomerční využití s odkazem na zdroj, veřejný limit 1 dotaz za sekundu.
 - Jeden sdílený SQLite Durable Object se u čerstvého hlášení dotazuje nejvýše jednou za 45 sekund, i po restartu. Do zdroje jde jen pevný střed a 15 NM; zobrazení ořeže na 25 km. Neposíláme návštěvnickou polohu, nepřijímáme uživatelské parametry a nepoužíváme klíč zdroje. Nepřístupnost stará přes 90 s se nezaměňuje za čerstvé prázdné pole. Pokud zdroj žádá odklad, relé i nový klient jej dodrží.
 - Samostatný Worker nepoužívá ani nemění Worker adventní administrace. Nepřecházet na placený tarif; [bezplatný SQLite Durable Object](https://developers.cloudflare.com/durable-objects/) je podporován. Nepublikovat přihlašovací údaje ani nenasadit do neověřeného účtu.

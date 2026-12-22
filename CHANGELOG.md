@@ -1,3 +1,7 @@
+# 1.10.8 · 22. 12. 2026
+
+- Dočasně skrytý radar letadel; vlastní rozhraní vrací výpadek upstream 429. Bez sdíleného CORS prostředníka.
+
 # 1.10.7 · 22. 12. 2026
 
 - Samoobnovení mapy při výpadku dat či modulů po vydání nové verze; při trvalé chybě tlačítko Zkusit znovu, bez nekonečné smyčky.

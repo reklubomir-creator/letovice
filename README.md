@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.10.7
+Verze 1.10.8
 
 Mapa pracuje v prohlížeči. Základ mapy načítá soubory z vlastního webu a nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Adventní správa běží odděleně: v nastavení mapy je odkaz k přihlášení správce. Mapa načítá jen zveřejněná okénka a při výpadku služby ponechá statický kalendář. [Návod ke správě](docs/ADVENT-ADMIN.md). Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 
@@ -28,7 +28,7 @@ python3 -m http.server 8080 --directory dist --bind 127.0.0.1
 
 Otevřete http://127.0.0.1:8080/ přes HTTP. Modulové skripty a načítání lokálních dat vyžadují webový server. Složka dist je výstup a při novém sestavení se nahradí.
 
-Pro verzi s leteckým radarem spusťte `npm run hosted` a pro místní náhled `npm run dev` s Node 24. Serverová část v dist/server/index.js používá statické soubory v dist/client. Dotaz /api/obloha načítá výhradně okolí Letovic z [adsb.lol](https://www.adsb.lol/) pod ODbL 1.0. Hlášení se obnovují při otevřeném panelu přibližně po 30 sekundách. Při výpadku, překročení limitu nebo pokud prohlížeč nepovolí přímý dotaz ADS-B.lol zůstává odkaz na Flightradar24. Radar neslouží k navigaci.
+Letecký radar je dočasně skrytý, protože veřejné API a prostředník neposkytují spolehlivé hlášení. Viz [RADAR.md](RADAR.md); aktivace až po ověření bezpečného vlastního HTTPS rozhraní a podmínek zdroje.
 
 ## Nasazení
 

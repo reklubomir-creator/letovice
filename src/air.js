@@ -2,7 +2,8 @@ import {clock} from './weather.js'
 import {aircraftName,airlineName,textField,routeLookup} from './air-info.js'
 const flightMap='https://www.flightradar24.com/49.55,16.57/11'
 const radius=25
-// Set only after validating the live HTTPS Worker /api/obloha and CORS.
+// Set only after validating a reliable, licensed HTTPS Worker /api/obloha and CORS.
+// Empty configuration keeps the public feature disabled; do not use a shared CORS proxy.
 const ownRadar=''
 const format=n=>n.toLocaleString('cs-CZ')
 export function retryDelay(raw,now){
@@ -51,6 +52,8 @@ export function publicFeed(data,now){
 }
 export function aircraftPanel(M,{open,close,active,panel,element,small}){
  const button=document.getElementById('air')
+ if(!ownRadar)return
+ button.hidden=false;button.disabled=false
  let last=null,retry=0,pending=false,failed=false
  const lookup=routeLookup()
  const link=(where,title,url)=>{const a=element('a',where,title);a.href=url;a.rel='noopener noreferrer';a.target='_blank'}
@@ -60,8 +63,6 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   const box=element('div',panel)
   const footer=element('div',panel,null,'air-links')
   link(footer,'Flightradar24 ↗',flightMap)
-  if(ownRadar)link(footer,'ADS-B · adsb.fi ↗','https://adsb.fi/')
-  else link(footer,'ADS-B · adsb.lol ↗','https://www.adsb.lol/')
   link(footer,'Trasy · VRS ↗','https://github.com/vradarserver/standing-data')
   function draw(){
    if(!box.isConnected)return
@@ -78,6 +79,10 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    canvas.width=canvas.height=480;canvas.setAttribute('aria-label','Polohy letadel v okolí Letovic')
    radar(canvas,flights)
    element('small',box,'Hlášení v '+clock(last.time)+' · pouze zachycené civilní lety')
+   if(typeof last.source?.name==='string'){
+    const source=element('small',box,'Zdroj: '+last.source.name)
+    try{const url=new URL(last.source.url);if(url.protocol==='https:')link(source,' ↗',url.href)}catch{}
+   }
    if(failed)element('small',box,'Aktualizace se nezdařila; zobrazeno poslední čerstvé hlášení.')
    if(!flights.length)element('p',box,failed?'V posledním čerstvém hlášení nebylo zachyceno žádné letadlo.':'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
    for(const f of flights){
@@ -97,30 +102,16 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   async function refresh(){
    if(!box.isConnected||document.hidden)return
    if(!pending&&Date.now()>=retry){
-    const interval=ownRadar?45000:60000
+    const interval=45000
     pending=true;retry=Date.now()+interval;draw()
     try{
-     let data
-     try{
-      const r=await fetch(ownRadar||'./api/obloha',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
-      if(!r.ok){
-       if(ownRadar){const now=Date.now();retry=Math.max(retry,now+retryDelay(r.headers.get('Retry-After'),now))}
-       throw Error()
-      }
-      data=await r.json()
-      if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error()
-     }catch{
-      if(ownRadar)throw Error('Configured relay unavailable')
-      // GitHub Pages has no API runtime. The fixed public query goes through
-      // a CORS proxy, with no visitor coordinates, cookies or API keys.
-      const r=await fetch('https://proxy.cors.dev/https://api.adsb.lol/v2/point/49.5467/16.5743/15',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
-      if(!r.ok){
-       const now=Date.now(),delay=retryDelay(r.headers.get('Retry-After'),now)
-       retry=now+Math.max(r.status===429?600000:60000,delay)
-       throw Error('Feed unavailable')
-      }
-      data=publicFeed(await r.json(),Date.now())
+     const r=await fetch(ownRadar,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
+     if(!r.ok){
+      const now=Date.now();retry=Math.max(retry,now+retryDelay(r.headers.get('Retry-After'),now))
+      throw Error('Feed unavailable')
      }
+     const data=await r.json()
+     if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error('Invalid feed')
      if(Math.abs(data.time-Date.now())>90000)throw Error('Stale feed')
      last=data;failed=false
     }catch{failed=true;retry=Math.max(retry,Date.now()+interval)}

@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.7
+# Checkpoint 22.12.2026 – 1.10.8
+
+- Radar letadel dočasně skrytý podle uživatele: veřejné API nemá CORS, samostatné relé vrací 503 / upstream 429. Aktivovat až po prokázání bezpečného, spolehlivého zdroje a povolení jeho veřejného použití.
 
 - Oprava opakovaného selhání načtení po publikaci nové verze: jednorázová automatická obnova celého dokumentu s obejitím cache, opakování datového požadavku a zachování předchozího veřejného datového balíku. Bez směšování dat mezi verzemi.
 
