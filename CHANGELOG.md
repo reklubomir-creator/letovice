@@ -1,3 +1,8 @@
+# 1.10.6 · 22. 12. 2026
+
+- Výřez mapy přímo v detailu podnětu bez opuštění seznamu.
+- Červené počitadlo nevyřešených podnětů v nastavení pouze po ověřeném přihlášení správce.
+
 # 1.10.5 · 22. 12. 2026
 
 - Výraznější dobrovolná podpora: červené srdíčko v pravé liště pod GPS, nikoli v patičce. Účet, QR a dobrovolnost beze změny.

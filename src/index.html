@@ -2,6 +2,23 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
+<!-- Count-only token from owner OAuth: strip the fragment before any external asset or analytics. -->
+<script>
+(()=>{
+ const key='vl.ownerBadge.v1',pending='vl.ownerBadge.pending.v1',params=new URLSearchParams(location.hash.slice(1));
+ if(params.has('badge')){
+  let restore='';
+  try{
+   const flow=JSON.parse(sessionStorage.getItem(pending)||'null'),token=params.get('badge');
+   sessionStorage.removeItem(pending);
+   if(flow&&flow.state===params.get('badgeState')&&Date.now()-flow.time<600000&&/^(custom|pages)\.\d{13}\.[\w-]{43}\.[\w-]{43}$/.test(token)&&Number(token.split('.')[1])>Date.now()){
+    sessionStorage.setItem(key,token);restore=typeof flow.hash==='string'&&flow.hash.startsWith('#map=')?flow.hash:'';
+   }
+  }catch{}
+  history.replaceState(null,'',location.pathname+location.search+restore);
+ }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12233d">
 <meta name="description" content="Projdi se zasněženými Letovicemi. Najdi svůj dům, místní obchody a památky na interaktivní pixelartové mapě.">
@@ -79,5 +96,12 @@
 </main>
 <script type="module" src="app.js"></script>
 <!-- Cloudflare Web Analytics: privacy-first page loads only, not map navigation. -->
-<script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"1024126a6efc4a939d1926e17f0c18ba","spa":false}'></script>
+<template id="analytics-beacon"><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"1024126a6efc4a939d1926e17f0c18ba","spa":false}'></script></template>
+<script>
+// Owner tabs carry a short-lived count credential; do not load third-party analytics there.
+(()=>{let owner=false;try{owner=!!sessionStorage.getItem('vl.ownerBadge.v1')}catch{};if(owner)return;
+ const source=document.getElementById('analytics-beacon').content.querySelector('script'),beacon=document.createElement('script');
+ for(const a of source.attributes)beacon.setAttribute(a.name,a.value);document.body.append(beacon);
+})();
+</script>
 </body></html>

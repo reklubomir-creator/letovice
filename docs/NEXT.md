@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.5
+# Checkpoint 22.12.2026 – 1.10.6
+
+- Uživatel 22.12.2026 v 15:38 schválil náhled místa podnětu přímo v administraci a soukromé počitadlo nevyřešených podnětů u nastavení i položky Podněty k mapě. Vydání 1.10.6, bez změny geometrie a adventu.
 
 - Uživatel 22.12.2026 ve 14:37 schválil viditelnější srdíčko dobrovolného příspěvku v pravé liště pod GPS. Vydání 1.10.5 bez změny účtu, QR platby, zpětné vazby, adventu či mapové geometrie.
 

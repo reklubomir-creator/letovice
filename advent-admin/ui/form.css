@@ -50,3 +50,10 @@ header a{color:var(--gold)}
 #feedback-items .feedback-item{background:#101c18;padding:.8rem;margin-top:.7rem}
 #feedback-items p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:.6rem}
 #feedback-items a{display:block;color:var(--gold)}
+
+.feedback-preview{margin:.65rem 0;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.feedback-preview summary{padding:.75rem .85rem;color:var(--gold);cursor:pointer;font-weight:650}
+.feedback-preview[open] summary{border-bottom:1px solid var(--line)}
+.excerpt-frame{overflow:hidden;width:100%}
+.excerpt-frame iframe{display:block;width:100%;aspect-ratio:620/350;border:0;background:#102238}
+.feedback-preview a{padding:.55rem .85rem}

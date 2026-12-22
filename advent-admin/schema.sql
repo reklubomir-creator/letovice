@@ -19,3 +19,7 @@ CREATE TABLE IF NOT EXISTS map_feedback (
 );
 CREATE INDEX IF NOT EXISTS map_feedback_created ON map_feedback(created);
 CREATE INDEX IF NOT EXISTS map_feedback_fingerprint ON map_feedback(fingerprint,created);
+
+CREATE TABLE IF NOT EXISTS feedback_badge_sessions (id TEXT PRIMARY KEY, session_nonce TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS feedback_badge_session ON feedback_badge_sessions(session_nonce);
+CREATE INDEX IF NOT EXISTS feedback_badge_expiry ON feedback_badge_sessions(expires);

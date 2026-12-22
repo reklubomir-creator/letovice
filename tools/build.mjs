@@ -60,6 +60,8 @@ for(const x of readdirSync('dist').filter(x=>x.endsWith('.js'))){
 }
 const html='dist/index.html'
 writeFileSync(html,readFileSync(html,'utf8').replace('src="app.js"','src="app.js?v='+version+'"').replace('href="style.css"','href="style.css?v='+version+'"'))
+const previewHtml='dist/map-preview.html'
+writeFileSync(previewHtml,readFileSync(previewHtml,'utf8').replace('src="map-preview.js"','src="map-preview.js?v='+version+'"').replace('href="map-preview.css"','href="map-preview.css?v='+version+'"'))
 writeFileSync('dist/.nojekyll','')
 import {execFileSync} from 'node:child_process'
 execFileSync(process.platform==='win32'?'python':'python3',['tools/archive.py',...photos])

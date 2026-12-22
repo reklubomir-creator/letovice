@@ -2,7 +2,7 @@ const allowed=new Set(['https://letovice.lubarek.cz','https://reklubomir-creator
 const day=86_400_000, hour=3_600_000, maxBytes=4096
 const schema=["CREATE TABLE IF NOT EXISTS map_feedback(\n id TEXT PRIMARY KEY, created INTEGER NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL,\n era TEXT NOT NULL CHECK(era IN ('now','future')), source TEXT NOT NULL CHECK(source IN ('center','selected')),\n message TEXT NOT NULL CHECK(length(message) BETWEEN 10 AND 700), fingerprint TEXT NOT NULL,\n resolved INTEGER NOT NULL DEFAULT 0 CHECK(resolved IN (0,1))\n)", "\nCREATE INDEX IF NOT EXISTS map_feedback_created ON map_feedback(created)", "\nCREATE INDEX IF NOT EXISTS map_feedback_fingerprint ON map_feedback(fingerprint,created)"]
 const ready=new WeakMap()
-async function prepareSchema(db){
+export async function prepareSchema(db){
  if(!ready.has(db))ready.set(db,db.batch(schema.map(sql=>db.prepare(sql))).catch(error=>{ready.delete(db);throw error}))
  return ready.get(db)
 }

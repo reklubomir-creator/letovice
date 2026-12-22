@@ -549,3 +549,7 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 :root[data-theme=light] #tools #support[aria-expanded=true]{color:#a43442;background:#edc1be}
 .clean #tools #support{display:none!important}
 @media(max-height:575px){#tools #support svg{width:19px;height:19px}}
+
+.owner-count{display:inline-flex;min-width:20px;height:20px;padding:0 4px;justify-content:center;align-items:center;background:#cb2838;color:#fff;border:1px solid #fff8;border-radius:20px;font:bold 11px/1 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px #0005;text-decoration:none}
+#tools .gear-count{position:absolute;top:3px;right:2px;pointer-events:none;z-index:1}
+#panel .owner-feedback-row{display:flex;align-items:center;justify-content:space-between;gap:7px;text-decoration:none}

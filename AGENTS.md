@@ -13,6 +13,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 22.12.2026 15:38 uživatel schválil společné nasazení výřezů místa podnětu a červeného počitadla nevyřešených podnětů pro přihlášeného správce u nastavení i položky Podněty k mapě.
 - 22.12.2026 07:31: uživatel přijal opravenou Družstevní s přístřešky a zadními vstupy, plynule navázat Komenského a Bezručovou. Zatím pracovní návrh, bez nasazení.
 - 22.12.2026 07:21 uživatel požaduje při revizi ověřovat Street View zejména ve stínu budov a doplnit skutečné kontejnerové přístřešky. Ověřena tři stanoviště, zadní kryté vstupy, schodiště a chodníky; podklady v DRUZSTEVNI-PRUCHODNI-REVIEW.md.
 - 22.12.2026 07:15: na Družstevní a Průchodní uživatel požaduje u třívchodových paneláků právě tři přístupy skutečně ke dveřím a doplnění chodníků. Severní kolmé stání je z hlavní silnice, další z vnitrobloku s travnatým oddělením; zachovat odlišné vjezdy a zeleň.
@@ -298,3 +299,7 @@
 - 22.12.2026 14:30: uživatel požaduje, aby se před prvním vykreslením vždy prohlédlo Street View ze všech dostupných relevantních stran a až poté upravoval model. Schválil publikaci opraveného COOPu s tlačítkem zpětné vazby. Přednost při opouštění přechodu, chodci se nesmí překrývat ani procházet překážkami. Připomínky pouze soukromě do správy, poloha vybraného místa nebo středu mapy, nikoli GPS zařízení. Zachovat advent, 14 boxů, analytiku a 163 úseků.
 
 - 22.12.2026 14:34–14:35: uživatel požádal o viditelnější srdíčko dobrovolného příspěvku v pravé liště. Návrh: pod GPS, teplá červená, beze změny účtu, QR a dobrovolnosti. Mobilní a kompaktní zobrazení ověřeno; 22.12.2026 ve 14:37 uživatel schválil publikaci („Super, můžeme to nasadit“), vydání 1.10.5.
+
+- 22.12.2026 14:48: uživatel požádal o náhled místa podnětu přímo ve správě bez opuštění seznamu. Pracovní statický mapový výřez s červenou značkou a volitelným odkazem na celou mapu. Bez odesílání návštěvnosti z náhledu; UI ověřeno na dvou lokálních testovacích podnětech.
+
+- 22.12.2026 14:49: uživatel požádal o červený počet nevyřešených podnětů na ozubeném kolečku i u soukromé položky Podněty k mapě. Pouze ověřený vlastník po samostatném přihlášení správce, žádný veřejný přístup k počtu. Podepsaná a odvolatelná čtecí známka nejvýše 15 minut, soukromá karta bez analytiky.

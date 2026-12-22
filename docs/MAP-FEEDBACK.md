@@ -13,3 +13,11 @@ Před veřejným označením funkce za živou ověř Worker OPTIONS s přesným 
 Ochrana zneužití: maximálně 4096 B vstupu, 700 znaků, pevné mapové hranice, honeypot, stejný normalizovaný text + bod a období se během 24 h neukládají dvakrát, atomický globální limit 60/h a 300/den. Origin je ochrana prohlížeče, nikoli neprolomitelná CAPTCHA; úmyslný bot může vyčerpat globální limit. Žádné IP identifikátory, žádné cookies pro návštěvníky. D1 ukládá text, čas, stav a mapové souřadnice. Bez veřejné čtecí cesty. Další správu retence a případnou ochranu proti cílenému zneužití řešit až podle skutečné potřeby.
 
 Nasazení schváleno 22. 12. 2026 ve 14:30, verze 1.10.4.
+
+## Výřez přímo v administraci (schváleno 22.12.2026)
+Po otevření „Zobrazit místo“ se vloží jediný statický výřez aktuální mapy z veřejné stránky `map-preview.html` s vyznačeným bodem, bez spuštění dopravy, GPS, animací či analytiky. Zavření nebo otevření jiného podnětu rám uvolní. Původní seznam a jeho pozice zůstávají zachovány; úplnou mapu lze otevřít zvláštním odkazem.
+## Oznámení vlastníka
+
+V Nastavení zvol **Přihlásit správce mapy**; přihlášení vlastníka probíhá přes stávající OAuth v hlavním okně prohlížeče, takže funguje i při blokování cookies třetích stran. Po návratu se zobrazí červený počet nevyřešených podnětů na ozubeném kolečku a v soukromé položce Podněty k mapě. Nulový počet ani běžný veřejný režim červenou značku nezobrazují. Kliknutí na položku otevře správu. Odpojit oznámení odstraní oprávnění z mapy; běžné odhlášení ve správě odvolá všechna oznámení vydaná pro danou relaci.
+
+Mapě se přes krátce použitý fragment URL předá výhradně podepsaná, časově omezená a odvolatelná čtecí známka pro počet podnětů, nikoli správcovská cookie či GitHub token. Fragment se bezprostředně odstraní před načtením dalších zdrojů; známka zůstává pouze v sessionStorage příslušné karty, na kartě správce se vůbec nenačítá analytický skript. Server ověřuje přesný původ, typ, podpis, platnost a aktivní registr známky. Po vypršení relace (nejvýše 15 minut) značka zmizí. Počet se aktualizuje jednou za minutu, při otevření Nastavení a při návratu do aplikace. Endpoint neposkytuje text ani seznam a veřejný POST formulář se nemění.

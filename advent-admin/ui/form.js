@@ -134,7 +134,22 @@ async function loadFeedback(resolved=feedbackResolved,append=false){
    const card=feedbackElement(feedbackItems,'section','','feedback-item')
    feedbackElement(card,'small',new Date(item.created).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+' · '+(item.era==='future'?'Budoucnost':'Současnost'))
    feedbackElement(card,'p',item.message)
-   const link=feedbackElement(card,'a','Zobrazit místo v mapě');link.href='https://letovice.lubarek.cz/#map='+[item.lat,item.lon,18,0].join(',')+'&era='+item.era;link.target='_blank';link.rel='noopener noreferrer'
+   const excerpt=feedbackElement(card,'details','','feedback-preview')
+   feedbackElement(excerpt,'summary','Zobrazit místo')
+   const holder=feedbackElement(excerpt,'div','','excerpt-frame')
+   const loc=new URLSearchParams({lat:String(item.lat),lon:String(item.lon),era:item.era==='future'?'future':'now'})
+   excerpt.addEventListener('toggle',()=>{
+    if(!excerpt.open){holder.replaceChildren();return}
+    // One static preview at a time; the feedback list stays mounted.
+    for(const other of feedbackItems.querySelectorAll('details.feedback-preview[open]'))if(other!==excerpt)other.open=false
+    if(holder.firstChild)return
+    const frame=feedbackElement(holder,'iframe')
+    frame.title='Výřez mapy u tohoto podnětu'
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin')
+    frame.referrerPolicy='no-referrer';frame.loading='lazy'
+    frame.src='https://letovice.lubarek.cz/map-preview.html?'+loc
+   })
+   const link=feedbackElement(excerpt,'a','Otevřít celou mapu ↗');link.href='https://letovice.lubarek.cz/#map='+[item.lat,item.lon,18,0].join(',')+'&era='+item.era;link.target='_blank';link.rel='noopener noreferrer'
    const b=feedbackElement(card,'button',feedbackResolved?'Vrátit mezi nevyřešené':'Označit vyřešené','secondary');b.type='button'
    const remove=feedbackElement(card,'button','Smazat podnět','secondary');remove.type='button'
    remove.onclick=async()=>{if(feedbackBusy||!confirm('Trvale odstranit tento podnět?'))return;remove.disabled=true;feedbackBusy=true;try{await request('/admin/feedback/'+item.id,{delete:true});card.remove();feedbackOffset=Math.max(0,feedbackOffset-1);feedbackStatus.textContent='Podnět smazán.'}catch(e){feedbackStatus.textContent=e.message;remove.disabled=false}finally{feedbackBusy=false}}

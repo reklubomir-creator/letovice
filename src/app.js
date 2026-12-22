@@ -10,6 +10,7 @@ import {calendar,windows,adventPublic,adventAccess} from './advent.js'
 import {mountAdventPlayCard} from './advent-play-card.js'
 import {adventOrigin,mergePublishedWindows} from './advent-online.js'
 import {feedbackPoint,mountFeedback} from './map-feedback.js'
+import {badgeClient,badgeNumber} from './feedback-badge.js'
 import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
 import {hm,findLiveRun,clockAt} from './traffic.js'
@@ -556,9 +557,29 @@ function bind(M){
    const [x,y]=geo([point.lon,point.lat]);M.pin={x,y,up:selected?.up||0};M.update()
   })
  }
+ let badgeState={connected:false,count:null}
+ const gear=$('settings'),gearCount=element('span',gear,'','owner-count gear-count');gearCount.hidden=true
+ const ownerBadge=badgeClient(adventOrigin+'/api/feedback/count',state=>{
+  badgeState=state;const shown=badgeNumber(state.count);gearCount.hidden=!shown;gearCount.textContent=shown
+  const title='Nastavení mapy'+(shown?' · nevyřešené podněty: '+state.count:'');gear.title=title;gear.setAttribute('aria-label',title)
+  const row=panel.querySelector('#ownerFeedbackRow'),rowCount=panel.querySelector('#ownerFeedbackCount'),connect=panel.querySelector('#ownerFeedbackConnect'),disconnect=panel.querySelector('#ownerFeedbackDisconnect')
+  if(row){row.hidden=state.count===null;rowCount.hidden=!shown;rowCount.textContent=shown;row.setAttribute('aria-label','Podněty k mapě · nevyřešené: '+(state.count??0))}
+  if(connect)connect.hidden=state.connected
+  if(disconnect)disconnect.hidden=!state.connected
+ })
+ ownerBadge.start();setInterval(()=>{if(!document.hidden&&ownerBadge.hasToken())ownerBadge.refresh()},60000)
+ addEventListener('focus',()=>ownerBadge.refresh())
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ownerBadge.refresh()})
  function settings(){
   open('settings','Nastavení mapy')
   element('button',panel,'✎ Nahlásit chybu v mapě','row').onclick=()=>feedback()
+  const ownerRow=element('a',panel,'Podněty k mapě','row owner-feedback-row');ownerRow.id='ownerFeedbackRow';ownerRow.href=adventOrigin+'/badge/review';ownerRow.target='_blank';ownerRow.rel='noopener noreferrer';ownerRow.hidden=badgeState.count===null
+  ownerRow.setAttribute('aria-label','Podněty k mapě · nevyřešené: '+(badgeState.count??0))
+  const count=element('span',ownerRow,badgeNumber(badgeState.count),'owner-count');count.id='ownerFeedbackCount';count.hidden=!badgeNumber(badgeState.count)
+  const connect=element('button',panel,'Přihlásit správce mapy','row');connect.id='ownerFeedbackConnect';connect.hidden=badgeState.connected
+  connect.onclick=()=>{const url=ownerBadge.connect(new URL(link()).hash);if(url)location.assign(url);else toast('Přihlášení není v tomto prohlížeči dostupné.')}
+  const disconnect=element('button',panel,'Odpojit oznámení správce','row');disconnect.id='ownerFeedbackDisconnect';disconnect.hidden=!badgeState.connected;disconnect.onclick=()=>ownerBadge.disconnect()
+  if(ownerBadge.hasToken())ownerBadge.refresh()
   function choice(key,title,options){
    element('h3',panel,title)
    const group=element('div',panel,null,'appearance-choice')

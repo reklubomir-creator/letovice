@@ -1,0 +1,7 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#102238;color:#e8f2ff;font-family:system-ui,sans-serif;overflow:hidden}
+main{position:relative;width:100%;height:100%;display:grid;place-items:center}
+canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+canvas[hidden]{display:none}
+p{margin:0 12px;text-align:center;font-size:.92rem}
+small{position:absolute;bottom:4px;right:5px;font-size:9px;padding:3px 4px;background:#102238d9;border-radius:4px}
