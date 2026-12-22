@@ -134,6 +134,10 @@ function clearFurniture(data,find){
 // Apply the same geometry to rendering and to the pedestrian obstacle map.
 export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
+ // Na Vyhlídce / Alšova: ČÚZK and the owner's review show only the
+ // south-east zebra across Bártova. Remove the duplicate north-west marker.
+ data.props=data.props.filter(([k,x,y])=>k!=='crossing'||Math.hypot(x-593.58,y-38.69)>.2)
+
  data.zones.push(valeaParking)
  // The attached photographed garage is not in the base extract. Keep
  // the same footway and endpoints, with a short detour around its south side.

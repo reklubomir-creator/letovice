@@ -21,3 +21,35 @@ test('Komenského apartment entrances match actual facade segments',()=>{
   assert.equal(doors.length,count);assert.ok(doors.every(t=>t>0&&t<1))
  }
 })
+
+import {schoolCrossingSteps,schoolStairGeometry,schoolHiddenWalkStrokes} from '../src/school-crossing-steps.js'
+test('school crossing has a real descending flight with two continuous side handrails',()=>{
+ const h=(x,y)=>371+(y-309)*.07
+ const result=schoolStairGeometry(h)
+ assert.ok(result.upper>result.lower)
+ const treads=result.faces.filter(f=>f.kind==='tread'),risers=result.faces.filter(f=>f.kind==='riser')
+ assert.equal(treads.length,5);assert.equal(risers.length,5)
+ for(let i=0;i<treads.length;i++){
+  assert.equal(new Set(treads[i].vertices.map(p=>p[2])).size,1)
+  assert.equal(new Set(risers[i].vertices.map(p=>p[2])).size,2)
+  assert.ok(risers[i].vertices[2][2]>risers[i].vertices[0][2])
+ }
+ assert.equal(result.rails.length,2)
+ assert.equal(result.cheeks.length,2)
+ assert.ok(result.cheeks.every(c=>c.length===3&&c.at(-1).kind==='cap'))
+ assert.ok(schoolCrossingSteps.high[1]>319.5&&schoolCrossingSteps.width>=10)
+ assert.ok(result.rails.every(r=>r.every(p=>p.middle[2]>p.base[2]&&p.middle[2]<p.top[2])))
+ assert.equal(result.paving.length,2)
+ assert.ok(result.rails.every(r=>r.every(p=>Math.abs(p.top[2]-p.base[2]-.92)<1e-8)))
+ assert.deepEqual(schoolCrossingSteps.door,data.lines.find(l=>l.id===437501985).pts.at(-1))
+ assert.deepEqual(schoolCrossingSteps.sidewalk,data.lines.find(l=>l.id===708040661).pts.at(-1))
+ assert.ok(data.props.some(z=>z[0]==='crossing'&&Math.hypot(z[1]-540.5,z[2]-335)<5))
+})
+
+test('school forecourt no longer paints the separately rounded diagonal pedestrian stroke',()=>{
+ assert.deepEqual([...schoolHiddenWalkStrokes],[708041217])
+ assert.ok(data.lines.some(l=>l.id===708041217&&l.k==='footway'))
+ for(const id of [437501987,708040661,708041218,708041219])assert.ok(!schoolHiddenWalkStrokes.has(id)&&data.lines.some(l=>l.id===id))
+ const source=readFileSync(new URL('../src/ground.js',import.meta.url),'utf8')
+ for(const code of ['schoolHiddenWalkStrokes.has(l.id)','!schoolHiddenWalkStrokes.has(j.l.id)','!schoolHiddenWalkStrokes.has(j.other.id)'])assert.ok(source.includes(code))
+})

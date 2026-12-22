@@ -1,3 +1,7 @@
+import {paintHasJirSolar} from './haska-jiraskova-review.js'
+import {komBezMansards} from './komenskeho-bezrucova-review.js'
+import {drawRefuseShelters,refuseShelterIds} from './estate-refuse-shelters.js'
+import {druzstevniDoorRows,estateRearDoorRows,estateFrontColors,estateSouthBlocks,drawEstateEntranceDetails} from './druzstevni-review.js'
 import {poolRestaurant,paintPoolRestaurantWall,paintPoolGable,poolRestaurantRoof,poolRestaurantRoofDetails} from './koupaliste-restaurant.js'
 import {havirnaFront,paintHavirnaFront,paintHavirnaTower,paintHavirnaDormers} from './havirna-front.js'
 import {reviewSheds,reviewFlatRoofs} from './trebetin-review.js'
@@ -215,6 +219,7 @@ export function monasteryGate(p,q){
 }
 // Komenského: entrance positions matched to the address points in data/search.json.
 const komenskehoDoors=new Map([
+ ...druzstevniDoorRows,
  [849119749,[10,.526]],[849119750,[10,.488]],[849119752,[11,.506]],[849119751,[11,.482]],
  [1484771677,[11,.676]],[1484771678,[11,.515]],[1484771882,[7,.471]],[1484771883,[3,.465]],
  [282549743,[13,.878,.451,.122]],[55936016,[5,.8,.5,.205]],[55935883,[10,.86,.51,.21]]
@@ -234,30 +239,32 @@ export function apartmentFacadeLayout(b,j){
  if(!e||!e.len||!axis.len)return {windows:[],doors:[],stairs:[],blank:true}
  const ax=axis.dx/axis.len,ay=axis.dy/axis.len,project=p=>p[0]*ax+p[1]*ay
  const us=ring.map(project),min=Math.min(...us),max=Math.max(...us),span=max-min
- const tower=b.profile?.subtype==='tower',mapped=komenskehoDoors.has(b.id)
+ const tower=b.profile?.subtype==='tower',mapped=komenskehoDoors.has(b.id)||komBezMansards.has(b.id)
  const parallel=Math.abs(e.dx*ax+e.dy*ay)/e.len>.87
  const start=project(e.q),end=project(e.p),delta=end-start
  const local=u=>(u-start)/delta,inside=f=>f*e.len>.65&&(1-f)*e.len>.65
  const points=(a,z,step)=>{const n=Math.max(1,Math.round((z-a)/step));return Array.from({length:n},(_,i)=>a+(z-a)*(i+.5)/n)}
  const cross=ring.map(p=>-p[0]*ay+p[1]*ax),width=Math.max(...cross)-Math.min(...cross)
- const blank=!parallel&&(!tower||span>width*1.25)
- const windows=blank?[]:parallel&&!tower?points(min,max,2.65).map(local).filter(inside).sort((a,b)=>a-b):points(0,1,1/Math.max(1,Math.round(e.len/2.65)))
+ const blank=!(b.profile?.multiWing&&e.len>=5)&&!parallel&&(!tower||span>width*1.25)&&!(b.profile?.modern&&e.len>=5)
+ const windows=blank?[]:parallel&&!tower&&!b.profile?.multiWing?points(min,max,2.65).map(local).filter(inside).sort((a,b)=>a-b):points(0,1,1/Math.max(1,Math.round(e.len/2.65)))
  let doors=[],stairs=[]
- if(mapped){
-  doors=komenskehoEntrances(b.id,j)
+ if(komBezMansards.has(b.id)){
+  doors=(komBezMansards.get(b.id).doors.find(r=>r[0]===j)||[]).slice(1).map(t=>1-t);stairs=doors.slice()
+ }else if(mapped){
+  doors=[...komenskehoEntrances(b.id,j),...(estateRearDoorRows.get(b.id)||[]).filter(([edge])=>edge===j).map(([,t])=>1-t)]
   const row=komenskehoDoors.get(b.id),front=edges[row[0]]
   if(front&&parallel){stairs=komenskehoEntrances(b.id,row[0]).map(f=>local(project(front.q)+f*(project(front.p)-project(front.q)))).filter(inside)}
   else stairs=doors.slice()
  }else if(tower){
   if(j===axis.i)doors=[.5]
   stairs=doors.slice()
- }else if(parallel&&span>=5){
+ }else if(parallel&&span>=5&&!b.profile?.multiWing){
   const sections=points(min,max,17)
   stairs=sections.map(local).filter(inside)
   doors=stairs.slice()
  }
  if(!mapped&&b.osm?.entrances){doors=b.osm.entrances[j]||[];stairs=doors.slice()}
- return {windows,doors,stairs,blank}
+ return {windows,doors,stairs,blank,rear:estateSouthBlocks.has(b.id)&&e.dx<0,front:estateSouthBlocks.has(b.id)&&e.dx>0}
 }
 // The two existing footway endpoints meet the opposite walls of the school.
 export function schoolPassage(id,p,q){
@@ -336,7 +343,7 @@ function facade(a,b,f){
  let {A,B,len}=f
  const dx=B[0]-A[0],dy=B[1]-A[1],L=len*s,h=H*s*UP,heavy=['school','primary','bus'].includes(kind),church=kind==='church'||kind==='chapel'
  let shaded=mix(color,P.shadow,clamp(.015+.44*(1-dx/L)+.14*a.t+(dy<0?.09:0),.04,.7))
- const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id),block=kind==='apartments'
+ const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id)||komBezMansards.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
  if(paintPoolRestaurantWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
@@ -669,15 +676,16 @@ function facade(a,b,f){
   const sections=tower?1:Math.max(1,Math.round(len/17)),sectionWidth=L/sections
   box(0,-h,L,.32*s,mix(concrete,P.ink,.38))
   box(0,-Math.min(hw*.24,.65*s),L,Math.min(hw*.24,.65*s),baseColor)
+  if(b.profile?.mansard){box(0,-.8*s,L,.8*s,mix(shaded,'#9b8b7b',.5));for(let j=0;j<n;j++){const X=layout.windows[j]*L;if(!entrances.some(e=>Math.abs(X-e)<pitch*.6))box(X-.31*s,-.6*s,.62*s,.32*s,'#41576a')}}
   // Windowless end walls retain only concrete seams and any mapped entrance.
   for(let j=0;j<n;j++){
    const X=layout.windows[j]*L
    const stair=stairSlots.some(e=>Math.abs(X-e)<=pitch*.5)
-   const balcony=!stair&&len>=10&&n>=3&&(tower?j%3===1:j%3===2)
+   const balcony=!b.profile?.mansard&&!layout.rear&&!stair&&len>=10&&n>=3&&(b.profile?.modern?j%3===1:layout.front?j%3!==0:tower?j%3===1:j%3===2)
    if(stair)box(X-pitch*.37,-h+.32*s,pitch*.74,h-.75*s,mix(shaded,accent,.55))
-   if(balcony)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
+   if(balcony&&!b.profile?.modern)box(X-pitch*.46,-h+.32*s,pitch*.92,h-.75*s,accent)
    for(let k=0;k<levels;k++){
-    const top=-hw*(k+.79),hi=hw*(stair?.40:.51),W=Math.min(pitch*(stair?.52:.69),(stair?1.15:1.86)*s),left=X-W/2
+    const top=-hw*(k+.79),hi=hw*(b.profile?.modern&&k===0?.34:stair?.40:.51),W=Math.min(pitch*(b.profile?.modern?.81:stair?.52:.69),(b.profile?.modern?2.45:stair?1.15:1.86)*s),left=X-W/2
     const lit=litWindow(b.id,kind,f.j,j,k,a.activity,a.t,b.nightWindows)
     if(k===0&&entrances.some(e=>Math.abs(X-e)<pitch*.6))continue
     box(left-.08*s,top-.08*s,W+.16*s,hi+.16*s,concrete)
@@ -685,7 +693,7 @@ function facade(a,b,f){
     if(s>1.2)box(X-.055*s,top,.11*s,hi,concrete)
     if(balcony&&k>0){
      const bw=Math.min(pitch*.91,2.75*s),base=top+hi+.07*s
-     box(X-bw/2,base-hw*.32,bw,hw*.32,mix(accent,P.ink,.31))
+     box(X-bw/2,base-hw*.32,bw,hw*.32,b.profile?.modern?mix('#41484c',P.shadow,.2):layout.front?mix(b.id===282549743?'#946c61':b.id===55935883?'#78856b':'#9e4545',P.shadow,.16*a.t):mix(accent,P.ink,.31))
      if(s>1.15)for(let q=1;q<4;q++)box(X-bw/2+bw*q/4,base-hw*.30,.055*s,hw*.29,concrete)
      box(X-bw/2-.08*s,base,bw+.16*s,.19*s,concrete)
      box(X-bw/2-.08*s,base-.035*s,bw+.16*s,.075*s,P.snow)
@@ -693,11 +701,11 @@ function facade(a,b,f){
    }
   }
   for(const X of entrances){
-    const W=Math.min(1.75*s,2*X*.85,2*(L-X)*.85),D=Math.min(hw*.89,2.25*s*UP)
-    box(X-W*.56,-D-.12*s,W*1.12,D+.12*s,mix(concrete,P.ink,.3))
-    box(X-W/2,-D,W,D,'#344b60')
-    box(X-W*.4,-D*.88,W*.8,D*.48,mix(P.water,P.ink,.3))
-    if(s>.85){box(X-.065*s,-D,.13*s,D,concrete);box(X-W*.7,-D-.2*s,W*1.4,.15*s,P.snow)}
+    const W=Math.min(1.75*s,2*X*.85,2*(L-X)*.85),D=Math.min(hw*.89,2.25*s*UP),rise=layout.front?.73*s*UP:0
+    box(X-W*.56,-D-.12*s-rise,W*1.12,D+.12*s,mix(concrete,P.ink,.3))
+    box(X-W/2,-D-rise,W,D,layout.rear?'#705245':'#344b60')
+    box(X-W*.4,-D*.88-rise,W*.8,D*.48,mix(P.water,P.ink,.3))
+    if(s>.85){box(X-.065*s,-D-rise,.13*s,D,concrete);box(X-W*.7,-D-.2*s-rise,W*1.4,.15*s,P.snow)}
    }
    if(!blankEnd&&s>1.1)for(let j=1;j<sections;j++)box(j*sectionWidth-.075*s,-h+.3*s,.15*s,h-.8*s,mix(shaded,P.ink,.23))
   if(s>1.3)for(let k=1;k<levels;k++)box(0,-k*hw,L,.065*s,mix(shaded,P.ink,.15))
@@ -1531,6 +1539,8 @@ export function buildings(a,city){
  drawHavelBenches(a)
  paintCeskaFences(a,city.buildings)
  drawSurveyedShelters(a)
+ drawRefuseShelters(a)
+ drawEstateEntranceDetails(a)
  drawShellStalls(a)
  drawElps(a)
  drawSchoolObjects(a)
@@ -1560,7 +1570,7 @@ export function buildings(a,city){
  for(let b of parts()){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
-  if(isSurveyedShelterBuilding(id))continue
+  if(isSurveyedShelterBuilding(id)||refuseShelterIds.has(id))continue
   let base=(id===113988580||id===nadrazniFront.low)?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
   if(!visible(X,Y,(size+Math.max(42,b.osm?.wall||0))*s))continue
 
@@ -1579,7 +1589,7 @@ export function buildings(a,city){
   const profile=spec?null:(b.profile||buildingProfile(b))
   let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
   let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
-  let color=spec?.[0]||profile?.color||plaster[Math.floor(rng()*plaster.length)]
+  let color=spec?.[0]||estateFrontColors.get(id)||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   if(b.wing==='office'){H=7.6;levels=2;color='#c25538'}
   if(b.schoolWing){H=9.95;levels=3}
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
@@ -1651,6 +1661,7 @@ export function buildings(a,city){
    drawRoof(a,b)
    poolDetails?.()
    paintPruchodniSolar(a,b)
+   paintHasJirSolar(a,b)
    pruchodniDetail?.()
    barnGable?.()
    valeaRail?.()

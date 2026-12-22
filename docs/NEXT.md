@@ -1,5 +1,20 @@
-# Checkpoint 22.12.2026 – 1.9.14.122
+# Checkpoint 22.12.2026 – 1.9.14.123
 
+- Uživatel v 09:10 schválil souhrnné nasazení 50 nových úseků (celkem 153 zkontrolovaných úseků). Vydání 1.9.14.123; nápovědy a režim adventních okének beze změny. Další Na Stráni a jižní Zámecká; samostatná kontrola úvodního načítání. Níže uvedené pracovní kroky tvoří schválenou pětici po pětici a jsou nyní součástí tohoto vydání.
+
+- U školy podle uživatele bez stylizované červené vodicí čáry, ostatní úpravy zachovány.
+- Druhá kontrola školy: zpřesněná šířka, schody přímo od horního chodníku, betonové bočnice a dvojité příčky zábradlí; pracovní návrh.
+- Korekce u ZŠ Komenského 07:43: široké schody od přechodu s dvojím zábradlím a návaznou dlažbou, ověřené Street View; součást stejné pracovní pětice.
+- [Pracovní revize Družstevní a Průchodní](DRUZSTEVNI-PRUCHODNI-REVIEW.md), 5 nových úseků, celkem 35 k souhrnnému nasazení. Bez nasazení.
+- [Komenského a Bezručova](KOMENSKEHO-BEZRUCOVA-REVIEW.md): dalších 5 pracovních úseků, celkem 40. Ověřená dlážděná podélná a kolmá stání, dokončený areál, hladké nároží, přístřešek na Bezručově. Po přejímce pokračovat J. Haška a Jiráskova.
+- Street View: skutečné zvýšené vstupy, zadní kryté dveře a chodníky ve stínu, živé ploty a 3 doložená kontejnerová stanoviště na Družstevní/Průchodní/Komenského. Ověřovat i stíněné fasády a přístřešky, nikoli odhadovat pouze z ortofota.
+- Oprava Družstevní: 18 přístupů přesně k 18 dveřím, skutečné chodníky a dva oddělené pásy parkování (hlavní a vnitroblok) se zelení; zachovat při následujících revizích.
+- [Pracovní revize Albína Krejčího](ALBINA-KREJCIHO-REVIEW.md), 5 nových úseků, celkem 30 k souhrnnému nasazení. Bez nasazení.
+- [Pracovní revize Sadové a Pod Klášterem](SADOVA-POD-KLASTEREM-REVIEW.md), 5 nových úseků, celkem 25 k souhrnnému nasazení. Bez nasazení.
+- [Pracovní revize Krátké a Nové](KRATKA-NOVA-REVIEW.md), 5 nových úseků, celkem 20 k souhrnnému nasazení. Bez nasazení.
+- [Pracovní revize Na Vyhlídce a Střední](VYHLIDKA-STREDNI-REVIEW.md), 5 nových úseků; vzhled přijat s opravou jediného přechodu u Alšovy. Spolu se Smetanovou a Alšovou/Boční 15 k přejímce; bez nasazení.
+- [Pracovní revize Alšovy a Boční](ALSOVA-BOCNI-REVIEW.md), 5 nových úseků; spolu se Smetanovou 10 k přejímce, bez nasazení.
+- [Pracovní revize Smetanovy a Jevíčské](SMETANOVA-REVIEW.md): pět dalších obytných úseků, nová barva dlažby Jevíčské. Celkem 5 nových úseků k přejímce nad schválenou osmdesátkou; bez nasazení.
 - Vydání 1.9.14.122: přepis nápovědy 22 v Hrací kartě, bez změny galerie a odemykání 24.12. ve 12:00. Další text vyjde 23.12. o české půlnoci.
 - [Schválená revize 80 úseků](STREET-REVIEW-80.md), 21.12.2026 v 17:54. Vydání 1.9.14.121 zachovává adventní obsah. Další revize pouze v zastavěných Letovicích.
 - [Vydání b4b35db](https://github.com/reklubomir-creator/letovice/commit/b4b35dbf0d06a65d2119366dc0c1a5f6f06d215f): [Pages #594](https://github.com/reklubomir-creator/letovice/actions/runs/50726575661) úspěšně, 547/547 testů, oba úseky ověřeny v mobilním náhledu; na živém webu shoda osmi modulů. [Schválené úseky](OVERNIGHT-STREET-REVIEW.md): Třebětínská od Rekreační ke školce a východ Na čtvrtkách. [Západní část](https://github.com/reklubomir-creator/letovice/commit/4f915d24a3a1e9c918f04e250fd7671411a1ffe3) je pouze pracovní; příští úsek Rekreační od Třebětínské.
@@ -50,3 +65,7 @@
 - Severní konec schodů je opřený o souvislou stěnu a dlážděný nástup u mostu; zábradlí už nekončí osamoceným sloupkem.
 - Nábřeží Svitavy: skutečné stupně a úzké schodiště, klikací karta „Dotknout se vody“ a odlišený silniční most od jižní lávky. [Zdroje](../NAMESTI.md).
 - Dlážděná část náměstí podle snímků po rekonstrukci: kruhová parková svítidla, žulové ostrůvky, dřevěné sedáky a zimní vypnuté trysky v úrovni dlažby. [Zdroje](../NAMESTI.md). Severní řada od kebabu k řece: sedm průčelí 151/14–157/28, průběžný chodník a šikmé parkování mimo vozovku. [Zdroje](SQUARE-FACADES.md).
+
+- Pracovní pětice 25: [J. Haška a Jiráskova](HASKA-JIRASKOVA-REVIEW.md), 45 nových pracovních úseků, čeká na souhrnné nasazení. Dále Mánesova, Nerudova.
+
+- Pracovní pětice 26: [Mánesova, Nerudova a Zámecká](MANESOVA-NERUDOVA-REVIEW.md), 50 pracovních úseků k souhrnnému nasazení. Příště Na Stráni a jižní Zámecká.

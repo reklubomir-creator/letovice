@@ -1,3 +1,6 @@
+import {manNerHouseProfile} from './manesova-nerudova-review.js'
+import {hasJirProfiles,hasJirRoof,hasJirGarageIds} from './haska-jiraskova-review.js'
+import {komBezMansards,komNewBlockIds} from './komenskeho-bezrucova-review.js'
 import {clamp,intersects} from './geo.js'
 // Identified residential blocks: retain the recorded footprint and storeys.
 const blocks=new Set([113989100,394959889,55936014,55936007,849119749,849119750,849119751,849119752,1484771677,1484771678,1484771882,1484771883,113989049,113989190,394959846,113989508,113989669,113990236,113989863,113989361,55936038,412609056,412609057,55936099])
@@ -8,10 +11,15 @@ export const estateLevels=new Map([[55935885,4],[55935889,4],[55935892,4],[28254
 const lowApartments=new Map([[113989062,3],[113988491,2],[113990270,2]])
 // Untagged, address-free narrow footprints adjacent to matching garage bays or in a matching row.
 export const inferredGarages=new Set([113989708,113990047,218660905,218660906,218660907,218660910,218660912,282549755,1084272377,1243669433])
-export const manualBuildingProfile=id=>blocks.has(id)||estateLevels.has(id)||lowApartments.has(id)||inferredGarages.has(id)||[113988580,283440818,1193193125,640382215,273805369].includes(id)
+export const manualBuildingProfile=id=>manNerHouseProfile.has(id)||hasJirGarageIds.has(id)||hasJirProfiles.has(id)||komBezMansards.has(id)||blocks.has(id)||estateLevels.has(id)||lowApartments.has(id)||inferredGarages.has(id)||[113988580,283440818,1193193125,640382215,273805369].includes(id)
 const blockColors=['#d0cdc3','#d8cdbb','#d4d8d0','#ded5c7','#c7ccd1'], garageColors=['#b5b0a7','#c7b9a3','#aeb6b7','#c9c5b9','#b7a99a']
 export function buildingProfile(b){
  const {id,k,l,roof}=b
+ if(manNerHouseProfile.has(id))return manNerHouseProfile.get(id)
+ if(hasJirGarageIds.has(id))return {kind:'garage',levels:1,H:2.8,color:'#ddd7cc',roofColor:'#855349',flat:false}
+ if(hasJirProfiles.has(id))return hasJirProfiles.get(id)
+ const kom=komBezMansards.get(id)
+ if(kom)return {kind:'apartments',subtype:'slab',levels:2,H:kom.wall,color:kom.color,roofColor:kom.roof,flat:false,mansard:true}
  const area=Math.abs(b.rings[0].reduce((sum,p,i,r)=>sum+p[0]*r[(i+1)%r.length][1]-p[1]*r[(i+1)%r.length][0],0))/2
  if(blocks.has(id)||estateLevels.has(id)||lowApartments.has(id)||k==='apartments'||k==='dormitory'||(['residential','yes'].includes(k)&&l>=4&&area>=100)){
   const levels=estateLevels.get(id)||lowApartments.get(id)||l||(k==='dormitory'?3:4)
@@ -25,7 +33,7 @@ export function buildingProfile(b){
   const a=Math.max(...u)-Math.min(...u),bwidth=Math.max(...v)-Math.min(...v)
   const short=Math.min(a,bwidth),long=Math.max(a,bwidth)
   const subtype=levels>=5&&short>=10&&long/short<1.85?'tower':'slab'
-  return {kind:'apartments',subtype,levels,H:levels*2.85+.65,color:blockColors[Math.abs(id)%blockColors.length],roofColor:'#67737b',flat:estateLevels.has(id)||blocks.has(id)||levels>=4||!roof.length,long,short}
+  return {kind:'apartments',subtype,levels,H:levels*2.85+.65,color:komNewBlockIds.has(id)?'#e5e5e1':blockColors[Math.abs(id)%blockColors.length],roofColor:komNewBlockIds.has(id)?'#b4b8ba':'#67737b',modern:komNewBlockIds.has(id),flat:estateLevels.has(id)||blocks.has(id)||levels>=4||!roof.length,long,short}
  }
  if(k==='garage'||k==='garages'||k==='carport'||inferredGarages.has(id)){
   const levels=l>1&&area>220&&!inferredGarages.has(id)?l:1
@@ -65,5 +73,5 @@ export function prepareBuildingTypes(data){
 
 // Empty geometry is the renderer's explicit horizontal roof representation.
 export function roofGeometry(b,profile=buildingProfile(b)){
- return b.osm?.mesh??(profile?.flat?[]:b.roof)
+ return hasJirRoof(b)??b.osm?.mesh??(profile?.flat?[]:b.roof)
 }

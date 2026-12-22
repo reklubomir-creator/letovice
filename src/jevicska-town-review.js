@@ -51,5 +51,5 @@ export const jevicskaTownReview=[
   trees:[[225,-1187,6,false],[249,-1150,5,false],[202,-1173,7,false]],
  }),
 ]
-// Distinguish the existing light roadside walking strip only.
+// October 2026 municipal renewal: concrete parketa pavers on this existing east-side sidewalk.
 export const jevicskaRoadsideWalk=1285498701

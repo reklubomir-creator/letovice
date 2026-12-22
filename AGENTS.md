@@ -1,11 +1,22 @@
 # Letovice – pravidla agenta 2.5
 
 1. Začni [aktuálním stavem](docs/NEXT.md). Ověř HEAD, pracovní změny, package.json a jednou stav nasazení. Čti jen příslušnou etapu ROADMAP a potřebné položky CODE_MAP v docs/. Používej rg, symboly a krátké rozsahy. Velká data i logy filtruj lokálně, neopakuj čtení.
+- 22.12.2026 07:52 uživatel požádal vynechat v mapě stylizovaný vodicí pás u ZŠ; přechod, chodník, schody a zábradlí zachovat.
+- 22.12.2026 07:48: po opětovné kontrole ZŠ z obou stran je horní schod přímo na hraně širšího chodníku, schodiště má betonové bočnice a dvojité kovové příčky. Upraveno v pracovním návrhu.
+- 22.12.2026 07:43 uživatel upozornil na schodiště mezi přechodem Komenského a hlavním vstupem ZŠ; Street View potvrzuje široký sestup a dvě krajní zábradlí. Připravená oprava bez nasazení.
 2. Aktuální výslovné zadání má přednost. Jinak postupuj podle NEXT a ROADMAP k 2.0.0, s prioritou plynulosti. Zachovej ruční korekce a pravidla revize 2.1. Proveď dostupnou implementaci. Pokud chybí místní prostředí, využij GitHub a Actions.
 3. **STOP** po jednom úkolu. Proveď cílené i regresní testy, build, vizuální kontrolu, commit, nasazení a ověření [Pages](https://reklubomir-creator.github.io/letovice/). Ulož checkpoint a skonči bez dalšího auditu. Při blokátoru nebo docházejícím limitu ulož bezpečný stav s omezením. Nezaměňuj technické ověření, souhlas s nasazením a ruční přejímku.
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 22.12.2026 07:31: uživatel přijal opravenou Družstevní s přístřešky a zadními vstupy, plynule navázat Komenského a Bezručovou. Zatím pracovní návrh, bez nasazení.
+- 22.12.2026 07:21 uživatel požaduje při revizi ověřovat Street View zejména ve stínu budov a doplnit skutečné kontejnerové přístřešky. Ověřena tři stanoviště, zadní kryté vstupy, schodiště a chodníky; podklady v DRUZSTEVNI-PRUCHODNI-REVIEW.md.
+- 22.12.2026 07:15: na Družstevní a Průchodní uživatel požaduje u třívchodových paneláků právě tři přístupy skutečně ke dveřím a doplnění chodníků. Severní kolmé stání je z hlavní silnice, další z vnitrobloku s travnatým oddělením; zachovat odlišné vjezdy a zeleň.
+- 22.12.2026 07:07 uživatel přijal opravený oblouk Albína Krejčího × Družstevní (bez falešného stromu u hrany); pokračovat Družstevní.
+- 22.12.2026 06:55: při každé další revizi kontrolovat skutečný způsob parkování podle ortofota/panoramatu (podélně, šikmo, kolmo), skutečné vjezdy a volný průjezd; neodvozovat orientaci pouze z tvaru plochy a nevymýšlet nová stání.
+- 22.12.2026 06:51: ulice Pod Klášterem musí mít skutečné znázornění schodiště k I/43, křižovatka Komenského × Zámecká oblý průjezd. Při všech dalších revizích kontrolovat poloměry a hladké návaznosti vozovek dle ortofota, nikoli hranaté zlomy. Zachovat skutečné chodníky a dopravní topologii.
+- 22.12.2026 v 06:47 uživatel změnil rytmus komunikace: při revizi ulic neposílat průběžná hlášení, ozvat se až s hotovou pěticí mapy a ortofota a napsat, kterou ulicí se bude pokračovat po schválení. Tato novější instrukce nahrazuje dílčí průběžné oznamování.
+- 22.12.2026 v 05:57 uživatel schválil pětici Na Vyhlídce/Střední s výhradou: v prvním náhledu na Bártově ponechat jediný jihovýchodní přechod dle ortofota. Pracovní návrh, bez nasazení.
 - 21.12.2026 v 17:54 uživatel odsouhlasil nasazení všech 80 předložených úseků (pětice 1–16 včetně navazujících doložených oprav). [Rozsah 1.9.14.121](docs/STREET-REVIEW-80.md). Samostatný západ Na čtvrtkách do těchto 80 nepatří; adventní obsah a termíny beze změny.
 - 21.12.2026 v 05:12 uživatel schválil dva předložené úseky: Třebětínská Rekreační–školka a Na čtvrtkách východ. Západní část zůstává samostatně k přejímce. [Podklady a rozsah](docs/OVERNIGHT-STREET-REVIEW.md).
 - 21.12.2026 uživatel požádal dál nepracovat na lesních úsecích a vrátit revizi do zastavěné části Letovic.
@@ -250,3 +261,11 @@
 - 19.12.2026 | 1.9.14.58 | Vystupující křídlo pivnice do L podle ortofota ČÚZK a červencových snímků; vstup i vývěska na čelní stěně; oddělené WC a průchozí lávka | [b903eb8](https://github.com/reklubomir-creator/letovice/commit/b903eb8e2a1ccbecab7d55342c783912717f27b6) | 403/403; [#532](https://github.com/reklubomir-creator/letovice/actions/runs/50497979452) úspěšné; mapa ověřena | uživatel schválil hospodu a tvar do L 19.12.2026 v 15:22
 
 - 19.12.2026 | 1.9.14.59 | Souvislá obslužná plocha až k Delikas, výjezd odbočkou proti Tyršově, zelenobílé balisety i podél parkoviště u pošty | [43119ed](https://github.com/reklubomir-creator/letovice/commit/43119ed8ebb59796cba6d67e61e10151358b944c) | 403/403; [#533](https://github.com/reklubomir-creator/letovice/actions/runs/50498811851) úspěšné; mapa ověřena | ruční přejímka čeká
+
+**08:09 uživatelská korekce:** kromě červené vodicí čáry vynechána i bílá zaoblená diagonální kresba od zebry směrem východním (OSM 708041217); příslušná pěší trasa zůstává v síti, bez vlastní vykreslené čáry a spojovacích tahů. Schody, zábradlí, přechod a okolní chodníky zachovány.
+
+22. 12. 08:17: uživatel schválil odstranění bílé diagonální čáry u ZŠ Komenského. Pokračování pěticí J. Haška a Jiráskova (docs/HASKA-JIRASKOVA-REVIEW.md), 45 nových pracovních úseků. Další Mánesova a Nerudova. Zásadně ověřovat obrubníky, hladké silniční oblouky, skutečné parkování, vjezdy a přístupy ke dveřím proti ortofotu a Street View. Posílat po pěti s porovnáním, nasadit až při výslovném pokynu.
+
+22. 12. 09:01: uživatel schválil J. Haška / Jiráskova („Zlepšuješ se, pokračuj“). Přidána pracovní pětice Mánesova, Nerudova a spojení Zámeckou, dokumentace docs/MANESOVA-NERUDOVA-REVIEW.md. 50 nových úseků k souhrnnému nasazení. Dále Na Stráni a jižní Zámecká. Respektovat odlišnou skutečnou podobu ulic: Nerudova podélné parkování v dlažebním pásu, Mánesova bez umělého souvislého chodníku. Nepřidávat modelové stání do průjezdného pruhu.
+
+22.12.2026 09:10: uživatel „OK, nasaď to“ schválil všech 50 pracovních úseků (celkem 153 ručně zkontrolovaných), včetně posledních oprav u školy. Vydání 1.9.14.123 s 868 testy, adventní obsah a datum odemčení zachovány. Dále Na Stráni a jižní Zámecká; uživatel požaduje kontrolu plynulosti a délky úvodního načítání.

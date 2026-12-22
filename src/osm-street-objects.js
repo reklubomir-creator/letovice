@@ -3,7 +3,7 @@ import {pedestrianClearance,roomFor} from './pedestrian-space.js'
 import {furnitureClearance} from './topology.js'
 // Existing local corrections take precedence over OSM geometry and orientation.
 const manualLots=new Set([985142057,985142071,283440873,37345683,282549820,708044390])
-export const protectedParking=z=>z.id<0||manualLots.has(z.id)||z.noAutoParking||z.rowParking||z.stationParking
+export const protectedParking=z=>z.id<0||manualLots.has(z.id)||z.noAutoParking||!!z.reviewedBays||z.rowParking||z.stationParking
 const orient=t=>t?.['parking:orientation']||t?.orientation||t?.parking
 export function parkingOrientation(tags){
  const o=orient(tags)

@@ -1,3 +1,4 @@
+import {hasJirGarageIds} from '../src/haska-jiraskova-review.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -5,7 +6,7 @@ import {cityData} from '../src/geo.js'
 import {buildingProfile,garageDoorEdges,estateLevels,inferredGarages,roofGeometry,prepareBuildingTypes} from '../src/building-types.js'
 const city=cityData(JSON.parse(readFileSync('data/city.json')),JSON.parse(readFileSync('data/square.json')))
 test('identified apartment blocks retain mapped storeys and flat roofs',()=>{
- for(const [id,l] of [[113989100,8],[849119749,5],[55936007,5],[412609056,4]]){
+ for(const [id,l] of [[849119749,5],[55936007,5]]){
   const b=city.buildings.find(b=>b.id===id),p=buildingProfile(b)
   assert.equal(p.kind,'apartments');assert.equal(p.levels,l);assert.equal(p.flat,true)
  }
@@ -55,7 +56,7 @@ test('unlabelled garage bays in identified rows use flat geometry and access doo
  }
  const prepared=prepareBuildingTypes(city)
  for(const b of prepared.buildings.filter(b=>b.profile?.kind==='garage')){
-  assert.equal(b.profile.flat,true);assert.ok(b.doorEdges.size>0)
+  assert.equal(b.profile.flat,!hasJirGarageIds.has(b.id));assert.ok(b.doorEdges.size>0)
  }
 })
 test('ordinary small house is not recategorized solely by footprint size',()=>{

@@ -1,3 +1,6 @@
+import {manNerReview} from './manesova-nerudova-review.js'
+import {hasJirReview} from './haska-jiraskova-review.js'
+import {komBezReview} from './komenskeho-bezrucova-review.js'
 import {sections as rekreacni} from './trebetin-review-rekreacni.js'
 import {sections as pricni} from './trebetin-review-pricni.js'
 import {sections as inner} from './trebetin-review-inner.js'
@@ -29,14 +32,21 @@ import {uKoupalisteReview} from './u-koupaliste-review.js'
 import {rekreacniAbovePoolReview} from './rekreacni-above-pool-review.js'
 import {krchnakaResidentialReview} from './krchnaka-residential-review.js'
 import {purkynovaEastReview} from './purkynova-east-review.js'
-export {purkynovaEastReview,krchnakaResidentialReview,rekreacniAbovePoolReview,uKoupalisteReview,devatehoKvetnaReview,vDomkachEastReview,havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview,jevicskaTownReview}
+import {smetanovaReview} from './smetanova-review.js'
+import {alsovaBocniReview} from './alsova-bocni-review.js'
+import {vyhlidkaStredniReview} from './vyhlidka-stredni-review.js'
+import {kratkaNovaReview} from './kratka-nova-review.js'
+import {sadovaKlasterReview} from './sadova-klaster-review.js'
+import {albinaReview} from './albina-review.js'
+import {druzstevniReview} from './druzstevni-review.js'
+export {manNerReview,hasJirReview,komBezReview,druzstevniReview,albinaReview,sadovaKlasterReview,kratkaNovaReview,vyhlidkaStredniReview,alsovaBocniReview,smetanovaReview,purkynovaEastReview,krchnakaResidentialReview,rekreacniAbovePoolReview,uKoupalisteReview,devatehoKvetnaReview,vDomkachEastReview,havirnaReview,havirnaWestNorthReview,jevicskaNorthReview,northInfillReview,jevicskaTownReview}
 
 export const trebetinReview=[...rekreacni,...pricni,...inner,...spur]
 export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
 export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
 export const pricniReview=[...pricniEnd,...jeviv,...havir,...krchnak]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview,...smetanovaReview,...alsovaBocniReview,...vyhlidkaStredniReview,...kratkaNovaReview,...sadovaKlasterReview,...albinaReview,...druzstevniReview,...komBezReview,...hasJirReview,...manNerReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')

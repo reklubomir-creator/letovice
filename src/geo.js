@@ -1,3 +1,8 @@
+import {manNerParking,manNerPavers,manNerRoadWidths} from './manesova-nerudova-review.js'
+import {hasJirParking,hasJirExistingBays,hasJirPavers,hasJirPavedRoads} from './haska-jiraskova-review.js'
+import {komBezParking,komBezExistingBays,komBezReplacedLots,komBezPavers,komNorthWalk,komWestNorthWalk,komSouthWalk} from './komenskeho-bezrucova-review.js'
+import {refuseShelters,refuseShelterRing} from './estate-refuse-shelters.js'
+import {albinaParkingBays,albinaObservedParking} from './albina-parking.js'
 import {koupalisteUnmarkedLots} from './u-koupaliste-review.js'
 import {devatehoKvetnaBankWalk} from './devateho-kvetna-review.js'
 import {reviewSurfaces,reviewSheds} from './trebetin-review.js'
@@ -177,13 +182,13 @@ export const bytexGroundId=-13705
 export const estateParkingRows=[
  // Družstevní, on the estate side of the through road
  [[849.8,271.2],[846.1,253.8]],
- [[839.6,231.3],[838.2,223.1]],
- [[832.1,207.5],[827.5,186.1]],
- [[820.4,161.4],[817.4,148.1]],
+ [[839.8,232.0],[836.2,220.0]],
+ [[832.1,207.5],[827.8,187.4]],
+ [[819.1,159.9],[815.7,147.8]],
  [[811.9,132.1],[809.5,121.5]],
  // Průchodní, on the side of the smaller buildings
  [[765.8,256.2],[764.3,250.6]],
- [[758.6,233.8],[755.2,218.2]],
+ [[758.6,233.8],[755.9,221.1]],
  [[752.2,209.6],[739.5,209.9]],
  [[750.1,192.9],[738.1,193.5]],
  // Komenského, north of the roadway, interrupted at Průchodní
@@ -214,7 +219,7 @@ function estateParkingZone([a,b],i){
  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len
  const p=(u,v)=>[a[0]+u*dx-v*dy,a[1]+u*dy+v*dx]
  const ring=[p(-1.4,-2.6),p(len+1.4,-2.6),p(len+1.4,2.6),p(-1.4,2.6)]
- return {id:estateParkingId(i),k:'parking',rings:[ring],b:bounds(ring),rowParking:true,residentialParking:true}
+ return {id:estateParkingId(i),k:'parking',rings:[ring],b:bounds(ring),rowParking:true,residentialParking:true,unmarked:i===3||i===4}
 }
 // Adjust only close, parallel sidewalks. Preserve junctions, bridges,
  // surveyed pavement edges and intervening cycle tracks.
@@ -225,7 +230,7 @@ export function alignSidewalks(lines){
  for(const l of lines)for(const p of l.pts)counts.set(String(p),(counts.get(String(p))||0)+1)
  const near=(l,d)=>[l.b[0]-d,l.b[1]-d,l.b[2]+d,l.b[3]+d]
  for(const l of lines){
-  if(l.k!=='footway'||l.bridge||l.len<8||l.id===1287059506)continue
+  if(l.k!=='footway'||l.bridge||l.len<8||l.id===1287059506||[437501989,437501988,708041207,1287059507].includes(l.id))continue
   const area=near(l,9),segments=[],paved=[]
   for(const road of roads){
    if(!intersects(road.b,area))continue
@@ -298,13 +303,17 @@ export function squareAccessGap(p){
  })))
 }
 export function cityData(city,sq){
- const zones=city.zones.map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
+ const zones=city.zones.filter(([id])=>id!==708044390).map(([id,k,r])=>{const rings=r.map(coords);return {id,k,rings,b:bounds(rings[0])}})
  zones.push({...dopazForecourt,k:'paved',b:bounds(dopazForecourt.rings[0])})
  zones.push({...shellForecourt,k:'paved',noAutoParking:true,b:bounds(shellForecourt.rings[0])})
  for(const {id,ring} of westStreetPaved)zones.push({id,k:'paved',rings:[ring],b:bounds(ring)})
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
+  if(komBezReplacedLots.has(z.id))z.noAutoParking=true
+  if(hasJirExistingBays.has(z.id)){z.reviewedBays=hasJirExistingBays.get(z.id);z.residentialParking=true}
+  if(komBezExistingBays.has(z.id))z.reviewedBays=komBezExistingBays.get(z.id)
+  if(albinaParkingBays.has(z.id)){z.reviewedBays=albinaParkingBays.get(z.id);z.unmarked=true}
   if(koupalisteUnmarkedLots.has(z.id))z.unmarked=true
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
@@ -314,6 +323,7 @@ export function cityData(city,sq){
  }
  for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces,...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards])zones.push({id,k,rings:[ring],b:bounds(ring)})
  for(const {id,k,ring} of [...ctvrtkySurfaces,...reviewSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring),unmarked:k==='parking',noAutoParking:true})
+ for(const {id,ring,bays} of [...albinaObservedParking,...komBezParking,...hasJirParking,...manNerParking])zones.push({id,k:'parking',rings:[ring],b:bounds(ring),reviewedBays:bays,unmarked:true,residentialParking:true})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
@@ -390,15 +400,28 @@ export function cityData(city,sq){
   const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id:iceYardAnnexId,k:'shed',l:1,rings:[ring],roof:iceYardRoof(ring),b,x,y})
  }
+ for(const o of refuseShelters){
+  const ring=refuseShelterRing(o),b=bounds(ring)
+  buildings.push({id:o.id,k:'shelter',l:1,rings:[ring],roof:[],b,x:o.p[0],y:o.p[1],localShelter:true})
+ }
  const sharedWalk=city.lines.find(l=>l[0]===1287059506&&l[1]==='footway')
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
   if(id===devatehoKvetnaBankWalk.id&&k==='footway')pts=devatehoKvetnaBankWalk.pts.map(p=>[...p])
+  // These two rear paths were hidden by building shadows in the ortho.
+  // Street View shows them north of the north-facing entrances, not through the footprint.
+  if(id===437501989)pts=komNorthWalk.map(p=>[...p])
+  if(id===437501988)pts=komWestNorthWalk.map(p=>[...p])
+  if(id===708041207)pts=komSouthWalk.map(p=>[...p])
+  if(id===1287059507)pts=[[565.6,367.1],[575,367.0],[618,361.4],[637,359.4],[667,355.4],[681,354.6],[695,352.7],[702.4,351.0]]
+  if(id===708044385)pts=[[806.5,210.8],[808,222.0],[775.5,227.1],[768.3,227.9],[763.2,229.9]]
+  if(id===708044387)pts=[[816.7,243],[818.2,254.7],[785,262.1],[780.2,262.7],[774.4,263.4]]
   if(id===1168439646)pts=[...pts.slice(0,2),delikasExitTurn]
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
-  const detail=city.details?.[id]
+  let detail=city.details?.[id]
+  if(hasJirPavedRoads.has(id)){detail=[...(detail??[null,null,null,null,0])];detail[1]='paving_stones'}
   // Úvoz: bow the track around the west face of house 260571503.
   if(id===871719196&&k==='track')pts.splice(2,0,[3052.1,-918],[3052.8,-892])
   // Completed cycleway west from Průchodní to J. Haška, on the south side of Komenského.
@@ -409,7 +432,7 @@ export function cityData(city,sq){
   }
   // Retain the perpendicular footpath to the housing estate; its longitudinal part is now the shared cycleway.
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
-  return {id,k,name,bridge,detail,main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
+  return {id,k,name,bridge,detail,walkPavers:komBezPavers.has(id)||hasJirPavers.has(id)||manNerPavers.has(id),main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:manNerRoadWidths.has(id)?manNerRoadWidths.get(id):[708044385,708044387].includes(id)?1.65:[282549776,282549779,708044383,708044386,708044388].includes(id)?3.1:id===282549730?3.3:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
  // The one-way exit is a branch, not the end of the service aisle.
  const delikas=lines.find(l=>l.id===1168439646)

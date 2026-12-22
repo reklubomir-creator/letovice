@@ -7,10 +7,11 @@ import {pruchodni} from '../src/pruchodni-front.js'
 import {druzstevniGarage,druzstevni2} from '../src/druzstevni-2.js'
 import {pointIn} from '../src/geo.js'
 const data=n=>JSON.parse(read('data/'+n+'.json'))
-test('the two extended rows stay inside the Pruchodni parking surface and do not remove the longitudinal row',()=>{
+test('Pruchodni parking keeps the longitudinal row and clears the photographed refuse shelter',()=>{
  const m=prepareCity(data('city'),data('square')),park=m.zones.find(z=>z.id===pruchodni.parking)
  const count=[-170206,-170207,-170208].map(id=>parkedVehicles(m).filter(p=>p.lot===id).filter(p=>pointIn([p.x,p.y],park.rings[0])).length)
- assert.deepEqual(count,[6,5,5])
+ // The photographed enclosure occupies the end of the former automatic rows.
+ assert.deepEqual(count,[5,4,5])
 })
 test('garage attaches at one edge, and the short footway detour retains endpoints without entering the garage',()=>{
  const city=data('city'),m=prepareCity(city,data('square')),foot=m.lines.find(l=>l.id===druzstevniGarage.path),building=m.buildings.find(b=>b.id===druzstevni2.id)
