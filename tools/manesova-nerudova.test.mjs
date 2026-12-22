@@ -1,3 +1,5 @@
+import {albertAreaReview} from '../src/albert-area-review.js'
+import {capReview} from '../src/capkova-nove-mesto-review.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -8,7 +10,7 @@ import {manNerReview,manNerParking} from '../src/manesova-nerudova-review.js'
 import {streetPatchSections} from '../src/trebetin-review.js'
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=j('city'),c=cityData(raw,j('square'))
 test('five sections on Nerudova, Mánesova, Zámecká preserve the public road axes',()=>{
- assert.equal(manNerReview.length,5);assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,130)
+ assert.equal(manNerReview.length,5);assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)).map(s=>s.name)).size,130)
  for(const id of new Set(manNerReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id);assert.deepEqual(l.pts.flat(),r[4].map(v=>v/10))
  }

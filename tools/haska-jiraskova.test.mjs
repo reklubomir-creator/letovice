@@ -1,3 +1,5 @@
+import {albertAreaReview} from '../src/albert-area-review.js'
+import {capReview} from '../src/capkova-nove-mesto-review.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -8,7 +10,7 @@ import {hasJirExistingBays,hasJirParking,hasJirPavedRoads,hasJirProfiles,hasJirR
 import {manNerReview,streetPatchSections} from '../src/trebetin-review.js'
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=j('city'),c=cityData(raw,j('square'))
 test('five Haška and Jiráskova sections preserve every mapped driving axis',()=>{
- assert.equal(hasJirReview.length,5);assert.equal(new Set(streetPatchSections.filter(s=>!manNerReview.includes(s)).map(s=>s.name)).size,125)
+ assert.equal(hasJirReview.length,5);assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)).map(s=>s.name)).size,125)
  for(const id of new Set(hasJirReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),r[4].map(v=>v/10))

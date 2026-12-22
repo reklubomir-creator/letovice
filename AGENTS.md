@@ -1,6 +1,10 @@
 # Letovice – pravidla agenta 2.5
 
 1. Začni [aktuálním stavem](docs/NEXT.md). Ověř HEAD, pracovní změny, package.json a jednou stav nasazení. Čti jen příslušnou etapu ROADMAP a potřebné položky CODE_MAP v docs/. Používej rg, symboly a krátké rozsahy. Velká data i logy filtruj lokálně, neopakuj čtení.
+- 22.12.2026 12:43: uživatel požaduje odstranit nesourodé překrývání cest v jihozápadním ústí parkoviště Nové Město. Jedna souvislá plocha dle ortofota a panoramatu, bez změny dopravního režimu.
+- 22.12.2026 12:34: západní Čapkova znovu podle Street View: skutečná dvě podlaží, bílá vila s terasou, sousední štít. Stání u zbrojnice jen skutečné navázané na cestu; ostrůvky zakulatit a zachovat skutečnou dlažbu.
+- 22.12.2026 12:25 uživatel požaduje souvislá podélná stání východně na Čapkově, nevycházet ze stínů, chodník před zbrojnicí pouze k pěšímu vstupu; znovu ověřit jednotlivé skutečné parkovací plochy.
+- 22.12.2026 12:16: uživatel požaduje prostor kolem Čapkovy a zbrojnice, potom druhou stranu kolem Alberta a železářství; pět úseků k přejímce. [Podklady](docs/CAPKOVA-NOVE-MESTO-REVIEW.md).
 - 22.12.2026 07:52 uživatel požádal vynechat v mapě stylizovaný vodicí pás u ZŠ; přechod, chodník, schody a zábradlí zachovat.
 - 22.12.2026 07:48: po opětovné kontrole ZŠ z obou stran je horní schod přímo na hraně širšího chodníku, schodiště má betonové bočnice a dvojité kovové příčky. Upraveno v pracovním návrhu.
 - 22.12.2026 07:43 uživatel upozornil na schodiště mezi přechodem Komenského a hlavním vstupem ZŠ; Street View potvrzuje široký sestup a dvě krajní zábradlí. Připravená oprava bez nasazení.
@@ -273,3 +277,12 @@
 22.12.2026: 1.9.14.123 úspěšně nasazena (commit 8818bcd9c9f9af3b6dc24d33d800120c2f3d8a1e, Pages #597); všech 153 úseků zůstává schváleno. Uživatel požádal o rychlejší úvodní načítání. 1.9.14.124 odkládá dopravní simulaci a nákladnou tvorbu tras patrol až po vykreslení statické mapy, výpočet rozděluje na malé kroky, sdílí stromový index, opravuje záporné procento. Zachovává algoritmus tras i všechna data. Měřit skutečnou dobu do první mapy, nikoli odhadovat ze skutečného telefonu; původní 10,85 s při lokálním mobilním viewportu, po patchi 5,41 s.
 
 22.12.2026 | 1.10.1 | uživatel požádal okamžitě nasadit bezplatné Cloudflare Web Analytics. Měřicí kód pouze veřejná mapa, asynchronně, spa:false; mapové souřadnice a vyhledávání neposílat do analytiky, zachovat soukromí a nezpomalovat start. Samostatná změna, čekající pracovní revize ulic se tím nenasazují.
+
+- 22. 12. 2026 – pracovní přejímka Nové Město: uživatel přijal sjednocení spodního napojení, požádal ještě o odstranění nepravidelných výkrojů mezi vnější řadou stání a I/43. Dle ortofota jedna rovná obruba, souvislá dlažba a travnatý pás se skutečnými stromy, bez dalšího asfaltového pásu. Zatím pracovní verze.
+
+- 22. 12. 2026: uživatel přijal Čapkovu / Nové Město / Na Plese včetně rovné obruby u I/43. Následuje pět pracovních výřezů Českobratrské – Albert, přilehlý dvůr, AK Elektro, KIMEX a Stolmat. Po přejímce nasadit dohromady. Ostatní oddělené pracovní návrhy bez výslovného schválení nenahrazovat v produkci.
+
+- Pracovní přejímka Českobratrská: na žádost z 22. 12. doplněna čtveřice plechových garáží u severní štěrkové plochy a skutečné výdejní boxy u KIMEXu dle panoramatu a ortofota.
+- Druhá přejímka výdejních boxů: ověřena orientace AlzaBoxu zády ke komunikaci, samostatný Penguin/Balíkovna, řada PPL/DHL/DPD/GLS/One Box a Z-BOX u protějšího AK Elektro.
+
+- 22.12.2026 13:44 | 1.10.2 | uživatel („Už to vypadá dobře, tak to nasaď“) schválil obě pětice Čapkova a Českobratrská, všechny opravy parkování, obrub, vjezdů, boxů a garáží. Souhrnné vydání 10 úseků; celkem 163 ručně zkontrolovaných. Zachovat analytiku, adventní časování a dřívější schválení. Dříve oddělené pracovní úseky Na Stráni a ZUŠ nejsou součástí tohoto vydání.

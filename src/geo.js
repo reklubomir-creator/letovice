@@ -1,3 +1,5 @@
+import {albertWestParking,albertParcelLockers,albertMetalGarages} from './albert-area-review.js'
+import {capParking,capRoadWidths,noveMestoBays,noveMestoLotRing,noveMestoLoop} from './capkova-nove-mesto-review.js'
 import {manNerParking,manNerPavers,manNerRoadWidths} from './manesova-nerudova-review.js'
 import {hasJirParking,hasJirExistingBays,hasJirPavers,hasJirPavedRoads} from './haska-jiraskova-review.js'
 import {komBezParking,komBezExistingBays,komBezReplacedLots,komBezPavers,komNorthWalk,komWestNorthWalk,komSouthWalk} from './komenskeho-bezrucova-review.js'
@@ -310,6 +312,7 @@ export function cityData(city,sq){
  // Keep existing paved areas, but replace their automatic parking layout with individual rows.
  for(const z of zones){
   if([282549820,708044390].includes(z.id))z.noAutoParking=true
+  if(z.id===437497579){z.reviewedBays=noveMestoBays;z.rings=[noveMestoLotRing];z.b=bounds(noveMestoLotRing)}
   if(komBezReplacedLots.has(z.id))z.noAutoParking=true
   if(hasJirExistingBays.has(z.id)){z.reviewedBays=hasJirExistingBays.get(z.id);z.residentialParking=true}
   if(komBezExistingBays.has(z.id))z.reviewedBays=komBezExistingBays.get(z.id)
@@ -323,7 +326,7 @@ export function cityData(city,sq){
  }
  for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces,...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards])zones.push({id,k,rings:[ring],b:bounds(ring)})
  for(const {id,k,ring} of [...ctvrtkySurfaces,...reviewSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring),unmarked:k==='parking',noAutoParking:true})
- for(const {id,ring,bays} of [...albinaObservedParking,...komBezParking,...hasJirParking,...manNerParking])zones.push({id,k:'parking',rings:[ring],b:bounds(ring),reviewedBays:bays,unmarked:true,residentialParking:true})
+ for(const {id,ring,bays} of [...albinaObservedParking,...komBezParking,...hasJirParking,...manNerParking,...capParking,...albertWestParking])zones.push({id,k:'parking',rings:[ring],b:bounds(ring),reviewedBays:bays,unmarked:true,residentialParking:true})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
@@ -400,6 +403,10 @@ export function cityData(city,sq){
   const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id:iceYardAnnexId,k:'shed',l:1,rings:[ring],roof:iceYardRoof(ring),b,x,y})
  }
+ for(const [items,k] of [[albertParcelLockers,'parcel-locker'],[albertMetalGarages,'garage']])for(const o of items){
+  const ring=o.ring,b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
+  buildings.push({id:o.id,k,l:1,rings:[ring],roof:[],b,x,y})
+ }
  for(const o of refuseShelters){
   const ring=refuseShelterRing(o),b=bounds(ring)
   buildings.push({id:o.id,k:'shelter',l:1,rings:[ring],roof:[],b,x:o.p[0],y:o.p[1],localShelter:true})
@@ -408,6 +415,7 @@ export function cityData(city,sq){
  const sharedPts=sharedWalk?coords(sharedWalk[4]):null
  const lines=city.lines.map(([id,k,name,bridge,a],index)=>{
   let pts=coords(a)
+  if(id===708041743)pts=noveMestoLoop.map(p=>[...p])
   if(id===devatehoKvetnaBankWalk.id&&k==='footway')pts=devatehoKvetnaBankWalk.pts.map(p=>[...p])
   // These two rear paths were hidden by building shadows in the ortho.
   // Street View shows them north of the north-facing entrances, not through the footprint.
@@ -432,7 +440,7 @@ export function cityData(city,sq){
   }
   // Retain the perpendicular footpath to the housing estate; its longitudinal part is now the shared cycleway.
   if(id===1287059506&&sharedPts)pts=pts.slice(1)
-  return {id,k,name,bridge,detail,walkPavers:komBezPavers.has(id)||hasJirPavers.has(id)||manNerPavers.has(id),main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:manNerRoadWidths.has(id)?manNerRoadWidths.get(id):[708044385,708044387].includes(id)?1.65:[282549776,282549779,708044383,708044386,708044388].includes(id)?3.1:id===282549730?3.3:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
+  return {id,k,name,bridge,detail,walkPavers:komBezPavers.has(id)||hasJirPavers.has(id)||manNerPavers.has(id),main:city.mainRails?.includes(id),pavement:city.pavement?.[index]?.map(poly=>poly.map(coords)),w:capRoadWidths.has(id)?capRoadWidths.get(id):manNerRoadWidths.has(id)?manNerRoadWidths.get(id):[708044385,708044387].includes(id)?1.65:[282549776,282549779,708044383,708044386,708044388].includes(id)?3.1:id===282549730?3.3:detail?.[0]==='3'?9.6:detail?.[0]==='1'?3.9:k==='river'&&name==='Křetínka'?6.5:widths[k]||3,b:bounds(pts),...distancePath(pts)}
  })
  // The one-way exit is a branch, not the end of the service aisle.
  const delikas=lines.find(l=>l.id===1168439646)
@@ -518,15 +526,13 @@ export function cityData(city,sq){
  // The apron meets the centreline of Nové Město on the segment 107.1–135.8.
  const apron=[[119.25,121.15],[115.7,132],[112,148.2-4.9*8.2/28.7]]
  // One continuous paved surface. The centreline remains for routing only.
- const forecourt=[[109.9,118.6],[128.6,123.7],[127.6,127.2],[123.9,126.1],
-  [123.1,126.2],[122.5,126.8],[118.9,138.3],[118.8,139.5],[119.1,140.5],
-  [119.9,141.4],[121.1,141.9],[123.2,142.1],[124,143.37],[107.1,148.2],
+ const forecourt=[[109.9,118.6],[128.6,123.7],[126.7,128.0],[125.7,133.5],[126.0,136.2],[128.0,138.2],[130.4,139.1],[132.3,141.0],[107.1,148.2],
   [98.6,147.9],[99.1,146],[100.8,145.5],[101.7,144.5],[105.5,130.9]]
  lines.push({id:-113989789,pavement:[[forecourt]],k:'service',name:'',bridge:0,w:6,b:bounds(apron),...distancePath(apron)})
  // East access from the street to the rear drill yard.
  const yard=[[143.1,136.8],[144.1,131.4],[147.8,117],[148.3,112],[146.2,108.2],[141,105.6],[132.7,103.4]]
  lines.push({id:-113989790,k:'service',name:'',bridge:0,w:3.7,b:bounds(yard),...distancePath(yard)})
- const walk=[[126.8,127.6],[124.1,128],[121.5,135.5],[123,138],[137.8,134.5],[143.1,136.8]]
+ const walk=[[126.8,127.6],[126.2,130.3],[126.4,134.3],[128.2,136.2],[137.8,134.5],[143.1,136.8]]
  lines.push({id:-113989791,k:'footway',name:'',bridge:0,w:1.55,b:bounds(walk),...distancePath(walk)})
  const cemetery=zones.find(z=>z.id===47198373)
  if(cemetery){

@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.1
+# Checkpoint 22.12.2026 – 1.10.2
+
+- Uživatel 22.12.2026 ve 13:44 schválil všech deset nových úseků Čapkova / Nové Město / Na Plese a Českobratrská / Albert / KIMEX / Stolmat, včetně výdejních boxů, orientace a čtyř garáží. Vydání 1.10.2: 163 zkontrolovaných úseků celkem; advent a analytika zachovány. Dřívější samostatná pětice a ZUŠ zůstávají k přejímce. [Čapkova](CAPKOVA-NOVE-MESTO-REVIEW.md) · [Českobratrská](ALBERT-AREA-REVIEW.md).
 
 - Měření návštěvnosti a výkonu Cloudflare Web Analytics (veřejný web), asynchronně a bez započítávání přesunů mapy jako dalších návštěv. Bez DNS změn, bez změn Workers, geometrie a adventu; samostatné vydání.
 

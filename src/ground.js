@@ -1,3 +1,5 @@
+import {albertAreaPaves,albertPaverDividers,albertParkingPavers,albertWestParking,albertBoulevardTrees,albertOldFactoryLoop,albertCourtPavement} from './albert-area-review.js'
+import {capPaves,noveMestoMarkings,capFrontMarkings,noveMestoParkingPavers,noveMestoIslands,noveMestoIslandBeds,noveMestoShrubs,fireFrontStreetRing,fireFrontPavingRing,fireFrontGrass,capRoadParkingIds,capAsphaltRing,noveMestoUnifiedRoadIds,noveMestoSouthFootwayId,noveMestoSouthFootwayEnd,noveMestoUnifiedPavement,noveMestoOuterCurb,noveMestoVerge} from './capkova-nove-mesto-review.js'
 import {manNerPavedAprons,manNerParkingColors,manNerPavers} from './manesova-nerudova-review.js'
 import {hasJirPavers,hasJirPavedAprons,drawHasJirPavilion} from './haska-jiraskova-review.js'
 import {drawSchoolCrossingSteps,schoolHiddenWalkStrokes} from './school-crossing-steps.js'
@@ -264,11 +266,11 @@ export function ground(a,data,trees){
   }
  }
  for(const z of zones){
-  if(joinedApronIds.has(z.id))continue
+  if(joinedApronIds.has(z.id)||z.id===437497579)continue
   if(zoneOrder.indexOf(z.k)>=zoneOrder.indexOf('parking'))plantedGround()
   const k=z.k,wet=k==='water'||k==='swimming_pool',court=['pitch','football','tennis','track'].includes(k)
   const yardPaving=k==='paved'&&yardSurfaceIds.has(z.id)
-  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':koupalisteClayCourts.has(z.id)&&k==='tennis'?mix('#ab6b49',P.snow,.30+.32*a.t):court?P.park:k==='bus_station'?P.road:k==='parking'?(manNerParkingColors.has(z.id)?manNerParkingColors.get(z.id)==='road'?P.road:mix(manNerParkingColors.get(z.id)==='brick'?'#ad7468':'#969795',P.snow,.44):z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
+  const col=z.id===shellForecourt.id?P.road:yardPaving?mix('#a99d90',P.snow,.30+.12*a.t):z.id===47198367?P.snow:wet?P.water:k==='wood'?P.wood+'ba':koupalisteClayCourts.has(z.id)&&k==='tennis'?mix('#ab6b49',P.snow,.30+.32*a.t):court?P.park:k==='bus_station'?P.road:k==='parking'?(capRoadParkingIds.has(z.id)||z.id===437497579?P.road:manNerParkingColors.has(z.id)?manNerParkingColors.get(z.id)==='road'?P.road:mix(manNerParkingColors.get(z.id)==='brick'?'#ad7468':'#969795',P.snow,.44):z.unmarked?mix('#95897b',P.snow,.49):P.pave):k==='paved'?(z.id===dopazForecourt.id||westStreetPavedIds.has(z.id))?mix(P.road,P.snow,.24):mix(P.pave,P.snow,.66):k==='cleared'?mix(P.stone,P.snow,.66):k==='residential'?P.snow+'3e':k==='farmland'?P.field+'75':k==='industrial'?P.stone+'56':P.park+'95'
   c.beginPath()
   for(let ring of z.rings){
    let f=true
@@ -277,7 +279,7 @@ export function ground(a,data,trees){
   }
   c.fillStyle=col;c.fill('evenodd')
   if(yardPaving){c.lineWidth=Math.max(.16*s,.65);c.strokeStyle=mix('#726b63',P.snow,.42);c.stroke()}
-  if(wet||court&&z.id!==47198367||k==='parking'||k==='farmland'){
+  if(wet||court&&z.id!==47198367||k==='parking'&&!capRoadParkingIds.has(z.id)||k==='farmland'){
    c.lineWidth=wet?Math.max(s*.83,1):Math.max(s*.22,.6);c.strokeStyle=wet?P.ice:court?P.bright:P.shade+'60';c.stroke()
   }
   if(wet){
@@ -308,6 +310,7 @@ export function ground(a,data,trees){
    }
   }
  }
+ if(intersects(a.bounds,[9,-126,55,-78]))poly(terrainRing(albertCourtPavement).map(proj),mix('#a9a69c',P.snow,.45))
  const burial=data.zones.find(z=>z.id===47198373)
  if(burial&&near(burial))drawCemetery(a,data,burial)
  if(visible(...point(743,205),32*s))paintPruchodniParking(a,zones.find(z=>z.id===pruchodni.parking))
@@ -462,6 +465,12 @@ export function ground(a,data,trees){
  const walkPavers=mix(P.pave,P.snow,.66),roadsideWalk=mix('#a59e8f',P.snow,.49)
  const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
+  if(noveMestoUnifiedRoadIds.has(l.id)||albertOldFactoryLoop.has(l.id))return
+  if(l.id===noveMestoSouthFootwayId){
+   const pts=[...l.pts.filter(p=>p[1]>noveMestoSouthFootwayEnd[1]),noveMestoSouthFootwayEnd]
+   if(pts.length>1)streetLine(terrainRing(pts,false).map(proj),pass===0?P.edge:P.road,(l.w+(pass===0?.22:0))*s)
+   return
+  }
   const path=l.path,k=l.k,W=l.w*s,rail=k==='rail',walk=foot.includes(k),major=l.w>=6.3&&!halasovaUnmarkedRoads.has(l.id)
   const stroke=rail||k==='platform'?line:streetLine
   const markCenter=()=>{
@@ -561,9 +570,11 @@ export function ground(a,data,trees){
    if(R>.1)line([A,B],P.stone,4.1*s+R*s*.43)
   }
  }
- const roadLinks=details.roadJoins.filter(j=>intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!schoolHiddenWalkStrokes.has(j.l.id)&&!schoolHiddenWalkStrokes.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
+ const roadLinks=details.roadJoins.filter(j=>!albertOldFactoryLoop.has(j.l.id)&&!albertOldFactoryLoop.has(j.other.id)&&!noveMestoUnifiedRoadIds.has(j.l.id)&&!noveMestoUnifiedRoadIds.has(j.other.id)&&!((j.l.id===noveMestoSouthFootwayId||j.other.id===noveMestoSouthFootwayId)&&Math.min(j.a[1],j.b[1])<218)&&intersects(a.bounds,j.bounds)&&!squareUnifiedWalkSurfaces.has(j.l.id)&&!squareUnifiedWalkSurfaces.has(j.other.id)&&!schoolHiddenWalkStrokes.has(j.l.id)&&!schoolHiddenWalkStrokes.has(j.other.id)&&!delikasInteriorRoads.has(j.l.id)&&!delikasInteriorRoads.has(j.other.id)&&!dopazInteriorAxes.has(j.l.id)&&!dopazInteriorAxes.has(j.other.id)&&!shellInteriorAxes.has(j.l.id)&&!shellInteriorAxes.has(j.other.id))
  const roadColor=l=>havelBrickLinks.has(l.id)?brick:foot.includes(l.k)?l.bridge?P.wall:l.k==='track'?P.pave:l.gravelWalk?roadsideWalk:(druzstevniEstateWalkIds.has(l.id)||komBezPavers.has(l.id)||hasJirPavers.has(l.id)||manNerPavers.has(l.id))?mix(P.pave,P.snow,.30):l.walkPavers?walkPavers:P.snow:l.k==='service'||['paving_stones','sett','gravel'].includes(l.detail?.[1])?P.pave:P.road
  paintAfkApron(a)
+ if(intersects(a.bounds,[66,125,109,149]))poly(terrainRing(fireFrontStreetRing).map(proj),P.road)
+ if(intersects(a.bounds,[43,26,54,115]))poly(terrainRing(capAsphaltRing).map(proj),P.road)
  for(let bridge of [0,1]){
   if(bridge)drawSquareBridges(a,dry,false)
   const list=dry.filter(l=>l.bridge===bridge)
@@ -580,8 +591,32 @@ export function ground(a,data,trees){
   if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
-   const tone=z.id===-173215||hasJirPavedAprons.has(z.id)||manNerPavedAprons.has(z.id)?P.pave:z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):z.k==='cleared'?mix('#b4a58c',P.snow,.48):P.road
+   const tone=z.id===-173215||hasJirPavedAprons.has(z.id)||manNerPavedAprons.has(z.id)||capPaves.has(z.id)||albertAreaPaves.has(z.id)?P.pave:z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):z.k==='cleared'?mix('#b4a58c',P.snow,.48):P.road
    for(const ring of z.rings)poly(terrainRing(ring).map(proj),tone)
+  }
+  if(!bridge&&intersects(a.bounds,[74,126,105,143])){
+   poly(terrainRing(fireFrontPavingRing).map(proj),mix(P.pave,P.snow,.36))
+   poly(terrainRing(fireFrontGrass).map(proj),mix(P.leaf,P.snow,.42),mix(P.pave,P.snow,.35),.22*s)
+  }
+  if(!bridge&&intersects(a.bounds,[69,139,145,217])){
+   poly(terrainRing(noveMestoVerge).map(proj),mix(P.leaf,P.snow,.66))
+   poly(terrainRing(noveMestoUnifiedPavement).map(proj),P.road)
+   // The curb only follows the real outside edge, never the join seams.
+   line(terrainRing(noveMestoUnifiedPavement.slice(18),false).map(proj),mix(P.edge,P.snow,.30),.15*s)
+
+   for(const ring of noveMestoParkingPavers)poly(terrainRing(ring).map(proj),mix(P.pave,P.snow,.43))
+   line(terrainRing(noveMestoOuterCurb,false).map(proj),mix(P.edge,P.snow,.25),.19*s)
+   for(const ring of noveMestoIslandBeds)poly(terrainRing(ring).map(proj),mix(P.pave,P.snow,.32),mix(P.edge,P.snow,.25),Math.max(.7,.29*s))
+   for(const ring of noveMestoIslands)poly(terrainRing(ring).map(proj),mix(P.leaf,P.snow,.43))
+   for(const [x,y,r] of noveMestoShrubs){const p=point(x,y);ellipse(p[0],p[1],r*s,r*s*.55,mix(P.leaf,P.snow,.26))}
+  }
+  if(!bridge&&intersects(a.bounds,[55,-126,73,-62])){
+   poly(terrainRing(albertParkingPavers).map(proj),mix('#a9a09a',P.snow,.5))
+   for(const pts of albertPaverDividers)line(terrainRing(pts,false).map(proj),mix('#ad756a',P.snow,.40),.28*s)
+   for(const z of albertWestParking){
+    poly(terrainRing(z.ring).map(proj),mix('#aa9c99',P.snow,.48))
+    for(const [x,y] of z.bays)for(const d of [-2.7,2.7])line([[z.ring[0][0],y+d],[z.ring[1][0],y+d]].map(proj),mix(P.snow,'#ffffff',.4),.15*s)
+   }
   }
   // Follow the surveyed through bend instead of leaving a sharp T-shaped
   // centre mark at Komenského / Zámecká.
@@ -767,7 +802,7 @@ export function ground(a,data,trees){
   }
  }
  // Outline only individual mapped polygons accepted by the parking solver.
- if(s>.85)for(const ring of [...(data.parkingMarkings||[]),...schoolBayMarkings,...tyrsovaBayMarkings]){
+ if(s>.85)for(const ring of [...(data.parkingMarkings||[]),...schoolBayMarkings,...tyrsovaBayMarkings,...noveMestoMarkings,...capFrontMarkings]){
   if(!ring.some(p=>inside(p,a.bounds)))continue
   line([...ring,ring[0]].map(proj),mix(P.snow,'#ffffff',.4),Math.max(.7,.12*s))
  }
@@ -874,6 +909,7 @@ export function ground(a,data,trees){
  const westPavedHere=zones.filter(z=>westStreetPavedIds.has(z.id)||yardSurfaceIds.has(z.id))
  const sprites=new Map()
  const plant=(X,Y,H,seed,pine,landmark=false)=>{
+  if(X>=9&&X<=55.3&&Y>=-125&&Y<=-78&&pointIn([X,Y],albertCourtPavement))return
   if(westPavedHere.some(z=>inside([X,Y],z.b)&&pointIn([X,Y],z.rings[0])))return
   if(!landmark&&Math.hypot(X-bartovaChestnut.p[0],Y-bartovaChestnut.p[1])<bartovaChestnut.clear)return
   // No trunks or crowns within the wash apron and its road approach.
@@ -937,7 +973,7 @@ export function ground(a,data,trees){
  // reviewed position. Ground furniture/rail clearance still applies.
  const reviewedTrees=[...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees,...westStreetAuditTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
- const estateVerge=druzstevniParkingVergeTrees.filter(([x,y])=>inside([x,y],B))
+ const estateVerge=[...druzstevniParkingVergeTrees,...albertBoulevardTrees].filter(([x,y])=>inside([x,y],B))
  const exclusionTrees=[...(intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees),...estateVerge]
  const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)

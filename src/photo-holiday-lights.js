@@ -4,7 +4,7 @@ import {mix} from './palette.js'
 // along-street spacing is estimated, not a lamp passport.
 export const elektroComets=[[57.7,-110],[57.9,-143],[58.2,-166]]
 export const photoSquareStar=({source,id,p:[x]})=>source==='decoration'&&id===69728072&&x>-32&&x<145
-export const elektro={id:113989279,extension:113988648,position:[53.6,-146.0],source:'https://akelektro.eu/prodejna-letovice/',box:[57.2,-152.4]}
+export const elektro={id:113989279,extension:113988648,position:[53.6,-146.0],source:'https://akelektro.eu/prodejna-letovice/'}
 export const elektroStyles=[
  [elektro.id,['#cf753f','#78695f',1,3.98,'elektro']],
  [elektro.extension,['#d57c44','#78695f',1,3.98,'elektro']]
@@ -77,20 +77,4 @@ export function paintElektro(a,b,f,{L,h,shade}){
   line([[x,y],[x,y+d]],C,.035*s)
   if(t>.23)box(x-.045*s,y+d-.035*s,.09*s,.08*s,i%3?'#fff4d8':'#e1f3ff')
  }
-}
-export function paintElektroBox(a){
- const {position:p}=elektro,xy=elektro.box,{s,point,visible,cam,zbuf,P,poly,line}=a
- if(s<.8||!visible(...point(...p),27*s))return
- const base=cam.height(...xy),Y=point(...xy)[1],Z=(base-329)*.68*s
- const v=(u,d,h)=>[...point(xy[0]+d,xy[1]+u,h,base),Z+.89*s*h]
- const p0=v(-1.65,-.27,0),p1=v(1.65,-.27,0),p2=v(-1.65,.27,0),p3=v(1.65,.27,0)
- const q0=v(-1.65,-.27,1.68),q1=v(1.65,-.27,1.68),q2=v(-1.65,.27,1.68),q3=v(1.65,.27,1.68)
- const shapes=[[p0,p1,q1,q0],[p2,p3,q3,q2],[p0,p2,q2,q0],[p1,p3,q3,q1],[q0,q1,q3,q2]]
- const faces=shapes.map((p,i)=>({p,k:zbuf?.face(-170399,p),i,d:p.reduce((n,[x,y,z])=>n+y+z,0)/4})).sort((u,v)=>u.d-v.d)
- a.add(Y,()=>{for(const f of faces)a.paint(f.k,()=>{
-  poly(f.p,mix(f.i===4?'#d5d3d0':'#b9b8b2',P.shadow,.2+.33*a.t),P.ink,.055*s)
-  if(f.i!==1)return
-  for(let i=1;i<8;i++){const u=-1.65+3.3*i/8;line([v(u,.28,.05),v(u,.28,1.43)],mix('#69716d',P.shadow,.4),.027*s)}
-  for(const h of [.30,.60,.88,1.16,1.45])line([v(-1.63,.28,h),v(1.63,.28,h)],mix('#69716d',P.shadow,.4),.027*s)
- })})
 }
