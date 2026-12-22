@@ -42,7 +42,7 @@
 - 19.12.2026 uživatel požádal o noční pokračování revize ulic jednu po druhé a ranní ruční kontrolu. U každé etapy uvádět ověřené úseky a odkazy, neoznačovat celou ulici za hotovou bez kontroly její zbývající části.
 - Nové požadavky a výslovná schválení ihned zapisuj sem, samotné issue nestačí. Jediný řádek na mikroopravu aktualizuj ve tvaru datum | verze | rozsah | kódový commit | CI/nasazení | přejímka s datem. Schválené změny otevírej jen při doložené regresi nebo novém zadání.
 - 18.12.2026 uživatel požádal o levnější pokračování. NEXT drž do 50 řádků, jen aktuální verze, commit, stav, testy, nasazení a přesný další krok. Historii stručně do docs/WORK_STATUS.md. ROADMAP měň při změně plánu, CODE_MAP při změně architektury. README a CHANGELOG aktualizuj při vydání nebo věcné změně.
-- Lokální vizuální korekce mají novou, nikdy neopakovanou microversion X.Y.Z.N i po revertu. V package.json ponech version X.Y.Z. Ověř zobrazovanou verzi a jedinečné URL modulů v buildu.
+- 22.12.2026 uživatel požádal o kratší a přehledné verzování. Od verze 1.10.0 používej výhradně tři složky X.Y.Z (jediný zdroj package.json: version). Drobné vydané změny zvyšují Z (1.10.1, 1.10.2…), rozsáhlejší nová funkce Y; žádnou již vydanou verzi neopakuj ani po revertu. Ověř zobrazovanou verzi a jedinečné URL modulů a dat v buildu.
 
 ## Letovice západně od kolejí 19.12.2026
 - Navázat na Tyršovu za přejezdem v celé západní zástavbě: Halasova, Podlesí, Lesná, Na Lavičkách, U Královce, Rybníky, Česká a vzdálenější severní úsek Nádražní. Kromě budov zahrnout doložené stromy; nepřidávat neurčité průchody ani parkovací místa. [Evidence rozsahu](docs/WEST-OF-RAIL.md).

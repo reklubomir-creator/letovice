@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.9.14.124
+# Checkpoint 22.12.2026 – 1.10.0
+
+- Přechod na třísložkové verzování 1.10.0, následně 1.10.1 atd. Obsah a rychlejší načítání mapy z vydání [1.9.14.124](https://github.com/reklubomir-creator/letovice/commit/1994cbcd3d0dddbdba4b614a01e334bf91a73380) zachovány; všech 153 schválených úseků, adventní časování beze změny. [Pages #598](https://github.com/reklubomir-creator/letovice/actions/runs/51009393383) úspěšné. Další Na Stráni a jižní Zámecká.
 
 - Úvodní načítání: verze 1.9.14.124 rozděluje nákladné výpočty policejní hlídky na kratší kroky po zobrazení první mapy, odloží dopravní animace a využívá sdílený index stromů; průběžná procenta zůstávají v rozsahu 0–100. Bez změny schválených úseků a adventního obsahu. Lokální měření mobilního viewportu (390 × 844) na staré verzi 1.9.14.122: 10,85 s → 5,41 s normální CPU, 43,48 s → 12,82 s při 4× zpomaleném CPU; skutečné časy telefonu závisí na síti a zařízení.
 - Verze 1.9.14.123: [nasazení #597](https://github.com/reklubomir-creator/letovice/actions/runs/51008166050) úspěšné; 868/868, veřejný web ověřen.

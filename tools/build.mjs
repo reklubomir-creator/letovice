@@ -7,8 +7,7 @@ import {mergeNationalRail} from './national-rail.mjs'
 import {compileSurfaces} from './area-surfaces.mjs'
 import {windows} from '../src/advent-windows.js'
 import {basename,dirname,resolve} from 'node:path'
-const {version:baseVersion,microversion}=JSON.parse(readFileSync('package.json'))
-const version=microversion||baseVersion
+const {version}=JSON.parse(readFileSync('package.json'))
 if(process.env.GITHUB_ACTIONS==='true')validateExtract(JSON.parse(readFileSync('data/osm-attributes.json','utf8')))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist/data',{recursive:true})

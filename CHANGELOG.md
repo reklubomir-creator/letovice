@@ -1,3 +1,15 @@
+# 1.10.0 · 22. 12. 2026
+
+- Zjednodušené třísložkové verzování; beze změny mapových dat, funkčnosti a adventního obsahu.
+
+# 1.9.14.124 · 22. 12. 2026
+
+- Rychlejší první zobrazení mapy, odložený a rozdělený výpočet policejních hlídek a dopravních animací.
+
+# 1.9.14.123 · 22. 12. 2026
+
+- Nasazeno 50 dalších schválených úseků, celkem 153 zkontrolovaných úseků.
+
 # 1.9.14.122 · 22. 12. 2026
 
 - Text nápovědy č. 22 v Hrací kartě od české půlnoci. Galerie a její termíny beze změny.
