@@ -1,3 +1,7 @@
+# 1.10.1 · 22. 12. 2026
+
+- Bezplatné Cloudflare Web Analytics, asynchronně a bez měření navigace uvnitř mapy; informace o soukromí ve zdrojích. Žádné změny geometrie nebo adventního kalendáře.
+
 # 1.10.0 · 22. 12. 2026
 
 - Zjednodušené třísložkové verzování; beze změny mapových dat, funkčnosti a adventního obsahu.

@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.0
+# Checkpoint 22.12.2026 – 1.10.1
+
+- Měření návštěvnosti a výkonu Cloudflare Web Analytics (veřejný web), asynchronně a bez započítávání přesunů mapy jako dalších návštěv. Bez DNS změn, bez změn Workers, geometrie a adventu; samostatné vydání.
 
 - Přechod na třísložkové verzování 1.10.0, následně 1.10.1 atd. Obsah a rychlejší načítání mapy z vydání [1.9.14.124](https://github.com/reklubomir-creator/letovice/commit/1994cbcd3d0dddbdba4b614a01e334bf91a73380) zachovány; všech 153 schválených úseků, adventní časování beze změny. [Pages #598](https://github.com/reklubomir-creator/letovice/actions/runs/51009393383) úspěšné. Další Na Stráni a jižní Zámecká.
 
