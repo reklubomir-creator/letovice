@@ -286,3 +286,8 @@
 - Druhá přejímka výdejních boxů: ověřena orientace AlzaBoxu zády ke komunikaci, samostatný Penguin/Balíkovna, řada PPL/DHL/DPD/GLS/One Box a Z-BOX u protějšího AK Elektro.
 
 - 22.12.2026 13:44 | 1.10.2 | uživatel („Už to vypadá dobře, tak to nasaď“) schválil obě pětice Čapkova a Českobratrská, všechny opravy parkování, obrub, vjezdů, boxů a garáží. Souhrnné vydání 10 úseků; celkem 163 ručně zkontrolovaných. Zachovat analytiku, adventní časování a dřívější schválení. Dříve oddělené pracovní úseky Na Stráni a ZUŠ nejsou součástí tohoto vydání.
+
+- 22.12.2026 13:51: uživatel přerušil uliční audit a žádá samostatně dohledat výdejní boxy všech dopravců. Pracovní přejímka: 14 skutečných míst (15 modelových částí), sedm nových boxů v pěti lokalitách, popis a vyhledávání všech. PPL/DHL je jediný sdílený bank; sdílené výdejní sítě neduplikovat. Ověření a odkazy docs/PARCEL-LOCKERS.md; další nasazení až po schválení.
+- 22.12.2026 14:02–14:03: Boxy druhé zprava v dolní liště místo Přehrady, která zůstává ve vyhledávání. U COOP posunout obě schránky vpravo od vchodu k parkování, bez překážky před dveřmi. Společná pracovní přejímka s boxy.
+
+- 22.12.2026 14:10 | 1.10.3 | uživatel („Teď už to je super, tak to publikuj“) schválil všech 14 výdejních míst, polohu COOP vpravo u parkování a nové tlačítko Boxy druhé zprava. Zachovat 163 schválených úseků, analytiku a adventní termíny. Samostatné Na Stráni a ZUŠ zatím nenasazovat.

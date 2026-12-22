@@ -28,7 +28,7 @@ export function prepareOsmPlaces(data,source,manual,register=[]){
    businesses.removed++
   }else{
    const [x,y]=r.xy,p={z:13,up:2,kind:'place',...old,x:old?.x??x,y:old?.y??y,id:r.id,ids:old?.ids||r.ids,name:r.name,sub:r.address,
-    number:r.address.match(/\d+(?:\/\d+[a-z]?)?/)?.[0]||'',alias:[old?.alias,old?.name,r.category,r.address].filter(Boolean).join(' '),
+    number:r.address.match(/\d+(?:\/\d+[a-z]?)?/)?.[0]||'',alias:[old?.alias,old?.name,r.category,r.address,r.alias].filter(Boolean).join(' '),
     registry:r,text:r.text??old?.text}
    if(old)places[pos]=p
    else places.push(p)

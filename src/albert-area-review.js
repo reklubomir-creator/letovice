@@ -71,32 +71,13 @@ export const alberAreaStyles=[
  [217203631,['#c7c1b5','#8d7773',1,3.7,'utility']],
 ]
 export function paintAlbertAreaWall(a,b,f,{L,h,shade}){
- if(b.kind==='parcel-locker'||albertGarageSpec.has(b.id)){
+ if(albertGarageSpec.has(b.id)){
   const {s,c,box,P}=a,tint=col=>mix(col,P.shadow,shade)
   a.path(f.outline);c.clip()
-  const o=albertLockerSpec.get(b.id)
-  if(o){
-   box(0,-h,L,h,tint(o.side&&f.j!==o.front?o.side:o.color))
-   if(f.j===o.front){
-    box(0,-h,L,.28*s,tint(o.accent))
-    const cols=Math.max(2,Math.round(o.w/.43)),rows=5
-    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
-     const w=L/cols,hh=(h-.38*s)/rows
-     box(i*w+.035*s,-h+.30*s+j*hh,w-.06*s,hh-.055*s,tint(o.color))
-     box((i+1)*w-.06*s,-h+.30*s+j*hh,.045*s,hh,tint('#606e72'))
-     box(i*w,-h+.30*s+(j+1)*hh-.045*s,w,.045*s,tint('#606e72'))
-    }
-    const x=L*.46;box(x,-h*.64,.22*s,.34*s,tint('#243642'))
-    if(s>=4){c.fillStyle=o.labelColor??'#f7f6ef';c.font='bold '+(.23*s)+'px sans-serif';c.textAlign='center';c.fillText(o.label,L/2,-h+.22*s,L*.92)}
-   }else if(o.label==='AlzaBox'&&f.j===2&&s>=4){
-    box(L*.26,-h*.75,L*.48,.30*s,tint('#eff1ef'));c.fillStyle='#47544a';c.font='bold '+(.22*s)+'px sans-serif';c.textAlign='center';c.fillText('AlzaBox',L/2,-h*.75+.23*s,L*.43)
-   }
-  }else{
-   box(0,-h,L,h,tint('#a6adac'))
-   if(f.j===0){box(.07*L,-h*.88,.86*L,h*.88,tint('#687273'));box(.09*L,-h*.85,.82*L,h*.85,tint('#8d9797'))}
-   for(let i=1;i<Math.max(3,Math.round(f.len/.18));i++){const n=Math.max(3,Math.round(f.len/.18));box(i*L/n,-h,.035*s,h,tint('#7a8584'))}
-   box(0,-h,L,.095*s,tint('#566166'))
-  }
+  box(0,-h,L,h,tint('#a6adac'))
+  if(f.j===0){box(.07*L,-h*.88,.86*L,h*.88,tint('#687273'));box(.09*L,-h*.85,.82*L,h*.85,tint('#8d9797'))}
+  for(let i=1;i<Math.max(3,Math.round(f.len/.18));i++){const n=Math.max(3,Math.round(f.len/.18));box(i*L/n,-h,.035*s,h,tint('#7a8584'))}
+  box(0,-h,L,.095*s,tint('#566166'))
   return true
  }
  if(b.kind!=='ceskobr-commerce')return false

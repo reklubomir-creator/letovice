@@ -21,6 +21,8 @@ const shapes={
 }
 export const icon=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[k]+'</svg>'
 const art={
+ boxes:[
+ '...............','..WWWWWWWWWWW..','..ACCCCCCCCCA..','..AAAAAAAAAAA..','..AWWAWWAWWAA..','..AWWAWWAWOAA..','..AAAAAAAAAAA..','..AWWAWWACCAA..','..AWYAWWACCAA..','..AAAAAAAAAAA..','..AWWAWWAWWAA..','..AWWAWWAWWAA..','..AAAAAAAAAAA..','..TTTTTTTTTTT..'],
  window:[
  '...............','..WWWWWWWWWWW..','..BBBBBBBBBBB..','..BEYYBYOYYEB..','..BEYYBYOYYEB..','..BEYYBYOYYEB..','..BBBBBBBBBBB..','..BEYYBYOYYEB..','..BEYYBYOYYEB..','..BEYYBYOYYEB..','..BBBBBBBBBBB..','.TTTTTTTTTTTTT.','.WWWWWWWWWWWWW.'],
  tree:[

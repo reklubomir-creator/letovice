@@ -1,4 +1,5 @@
-import {albertWestParking,albertParcelLockers,albertMetalGarages} from './albert-area-review.js'
+import {parcelLockers} from './parcel-lockers.js'
+import {albertWestParking,albertMetalGarages} from './albert-area-review.js'
 import {capParking,capRoadWidths,noveMestoBays,noveMestoLotRing,noveMestoLoop} from './capkova-nove-mesto-review.js'
 import {manNerParking,manNerPavers,manNerRoadWidths} from './manesova-nerudova-review.js'
 import {hasJirParking,hasJirExistingBays,hasJirPavers,hasJirPavedRoads} from './haska-jiraskova-review.js'
@@ -403,7 +404,7 @@ export function cityData(city,sq){
   const b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id:iceYardAnnexId,k:'shed',l:1,rings:[ring],roof:iceYardRoof(ring),b,x,y})
  }
- for(const [items,k] of [[albertParcelLockers,'parcel-locker'],[albertMetalGarages,'garage']])for(const o of items){
+ for(const [items,k] of [[parcelLockers,'parcel-locker'],[albertMetalGarages,'garage']])for(const o of items){
   const ring=o.ring,b=bounds(ring),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2
   buildings.push({id:o.id,k,l:1,rings:[ring],roof:[],b,x,y})
  }

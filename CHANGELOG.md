@@ -1,3 +1,12 @@
+# 1.10.3 · 22. 12. 2026
+
+- 14 ověřených výdejních boxů, samostatné karty a nové tlačítko Boxy druhé zprava. Přehrada zůstává ve vyhledávání. Opravená poloha boxů u COOP. [Podklady](docs/PARCEL-LOCKERS.md).
+- Beze změny adventního časování, analytiky a 163 schválených úseků.
+
+# 1.10.2 · 22. 12. 2026
+
+- Deset schválených úseků Čapkova, Nové Město a Českobratrská včetně Alberta, boxů a garáží; celkem 163 úseků.
+
 # 1.10.1 · 22. 12. 2026
 
 - Bezplatné Cloudflare Web Analytics, asynchronně a bez měření navigace uvnitř mapy; informace o soukromí ve zdrojích. Žádné změny geometrie nebo adventního kalendáře.

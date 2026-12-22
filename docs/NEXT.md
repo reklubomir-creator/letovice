@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.2
+# Checkpoint 22.12.2026 – 1.10.3
+
+- Uživatel 22.12.2026 ve 14:10 schválil [výdejní boxy](PARCEL-LOCKERS.md): 14 skutečných míst, 7 nových kabinetů v pěti lokalitách, individuální karty, Boxy druhé zprava, COOP vpravo u parkoviště. Vydání 1.10.3; 163 schválených uličních úseků, adventní časování a analytika zachovány. Dříve oddělené návrhy Na Stráni a ZUŠ zůstávají k přejímce.
 
 - Uživatel 22.12.2026 ve 13:44 schválil všech deset nových úseků Čapkova / Nové Město / Na Plese a Českobratrská / Albert / KIMEX / Stolmat, včetně výdejních boxů, orientace a čtyř garáží. Vydání 1.10.2: 163 zkontrolovaných úseků celkem; advent a analytika zachovány. Dřívější samostatná pětice a ZUŠ zůstávají k přejímce. [Čapkova](CAPKOVA-NOVE-MESTO-REVIEW.md) · [Českobratrská](ALBERT-AREA-REVIEW.md).
 

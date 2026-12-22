@@ -73,7 +73,7 @@ function bind(M){
  }
  function navigate(fn){
   if(!panel.hidden){
-   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
   }else if(!results.hidden){
    panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
   }
@@ -123,7 +123,7 @@ function bind(M){
   M.arrived=null
   vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();if(!follow.active){M.pin=null;M.focusVehicle=null}clicked=null;connectionBody=null;connectionKey='';M.update()
-  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle'])$(id).setAttribute('aria-expanded','false')
+  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
  }
@@ -141,6 +141,7 @@ function bind(M){
   if(kind==='sky')$('sky').setAttribute('aria-expanded','true')
   if(kind==='osm')osmBadge.setAttribute('aria-expanded','true')
   if(kind==='future')projectsToggle.setAttribute('aria-expanded','true')
+  if(kind==='lockers')$('lockersToggle').setAttribute('aria-expanded','true')
   if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
   if(['connections','transit'].includes(kind)){
    $('transit').setAttribute('aria-expanded','true')
@@ -288,6 +289,16 @@ function bind(M){
   }
   return grid
  }
+ function openLockers(){
+  const lockers=index.search('boxy')
+  open('lockers','Výdejní boxy',lockers.length+' ověřených výdejních míst')
+  for(const p of lockers){
+   const b=element('button',panel,null,'row poi-row locker-row');b.type='button';b.innerHTML=icon('pin')
+   const text=element('span',b,p.name);element('small',text,p.sub)
+   b.onclick=()=>navigate(()=>go(p,true))
+  }
+ }
+ $('lockersToggle').onclick=()=>type==='lockers'?close():openLockers()
  $('adventToggle').onclick=openAdvent
  function timing(parent,v){
   const r=delayReport(v)

@@ -1,0 +1,20 @@
+# Výdejní boxy – průzkum 22. 12. 2026
+
+Rozsah je město Letovice včetně jeho místních částí. Do mapy patří fyzické samoobslužné schránky, nikoli každá dopravní služba, která používá sdílený bank. Obchody s obsluhou a sousední samostatné obce se nezapočítávají. Rozměry a orientace jsou odvozeny z fotografií; ČÚZK ortofoto může být starší než instalace. Zdroje jsou u každé samostatné karty v `parcel-lockers.js`.
+
+## Českobratrská
+Dříve schválených osm modelových částí odpovídá sedmi fyzickým výdejním místům: u KIMEXu samostatně PPL/DHL (společná sestava se dvěma logy), DPD, GLS, One Box by Allegro, AlzaBox, Penguin/Balíkovna; u AK Elektro Zásilkovna Z-BOX. Dvojice log PPL/DHL není druhé nezávislé výdejní místo ([oficiální ceník PPL s vyobrazením banku](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_cenik_platny_od_1_10_2026_f4b9fdc78b.pdf#page=6), [blok boxů v panoramatu](https://www.google.com/maps/@?api=1&map_action=pano&pano=AzEP_L2U1migO4pv_9blEg&heading=315)). Geometrie původních schválených částí se nemění, při kliknutí na PPL nebo DHL se otevře jedna společná karta.
+
+## Další úseky
+- Pražská 970/76 u LEDEKO: PPL/DHL bank, jižní stěna, dvířka k jihu, modrá bočnice a solární kryt ([pohled](https://www.google.com/maps/@?api=1&map_action=pano&pano=vr94P1GgVkOjfDZY75MUVw&heading=65)). Staré místo 1064/5 na náměstí je [neaktivní](https://www.firmy.cz/detail/13738650-ppl-parcelbox-letovice.html), neobnovovat.
+- J. Haška 1096/16: Penguin / Balíkovna, na severním okraji chodníku, dvířka k západu, vedle část na textil. Podklady [Česká pošta](https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/67968) a [Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=-RzLDuVSiaOFfRGi1IVTTA&heading=126).
+
+- PENNY, Pražská 1120/25: **dva oddělené boxy**. AlzaBox u východního průčelí západního křídla, dvířka na parkoviště ([fotografie ČP](https://www.postaonline.cz/documents/13422/6263672/67964_exterior_1_1280x960.jpg)); Z-BOX po straně obchodního křídla k I/43, směrem k silnici ([fotografie Packeta](https://files.packeta.com/points/normal/point_36107_8fa5cba66957.jpg)). Obě partnerské Balíkovny jsou stejné fyzické boxy, nikoli nové objekty.
+- COOP Albína Krejčího: bílý dlouhý Z-BOX (840/2), dveře k východu; na jižním konci mátově zelený GLS Parcel Box (876/2a, identifikátor CZ67961-PLOCKER006), stejný směr dveří. [Zásilkovna](https://files.packeta.com/points/normal/point_26589_b9d0b078118f.jpg) a [GLS](https://api.parcel-shop.cz/img/CZ67961-PLOCKER006.jpg). Adresní piny lokátorů nejsou přesná poloha skříní.
+- DOPAZ Pražská 1042/82b: Z-BOX u zeleného plotu, v blízkosti posuvné brány, na severním okraji vjezdu mimo vozovku. [Fotografie Packeta](https://files.packeta.com/points/normal/point_20863_805c55f24cf5.jpg), [panorama](https://www.google.com/maps/@?api=1&map_action=pano&pano=jp0GrcSdMa92hMly8R_lpQ&heading=225). Bod lokátoru v komunikaci nahrazen polohou doloženou viditelným podkladem.
+
+**Součet:** 14 nezávislých fyzických výdejních míst / 15 modelových částí v ověřených adresách. Sedm nových boxů ve 5 lokalitách, sedm již vykreslených má individuální popis. Vyhledáním „boxy“ se zobrazí celý seznam. PPL a DHL mají společnou kartu; jiné partnerské služby také nejsou násobeny. V lokalitách města nebyl ověřen další aktivní OX Point, PPL Maxim je neaktivní. Čísla neoznačují zaručený živý stav: informace ověřeny 22. 12. 2026.
+- Přímý pohled na jižní stěnu LEDEKO dokládá okno západně od PPL, nikoli dveře za skříní; generické falešné dveře na této stěně nahrazeny doloženou podobou. U DOPAZ doplněn pouze krátký úsek zeleného pletiva bez změny vjezdu.
+- 14:02–14:03: dle uživatele nahrazen zástupce Přehrada tlačítkem Boxy v dolní liště druhém zprava, přehrada dál dostupná z vyhledávání. Tlačítko otevře celý přehled 14 boxů bez klávesnice; detail a návrat do přehledu. Podle místního upřesnění oba boxy COOP přesunuty severněji vpravo od vstupu k parkovacím místům; panorama srpen 2026 potvrzuje volný přístup.
+
+- 22.12.2026 14:10: uživatel finální podobu schválil a požádal o publikaci ve verzi 1.10.3.

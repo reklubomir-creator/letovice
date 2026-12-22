@@ -1,4 +1,5 @@
-import {alberAreaStyles,paintAlbertAreaWall,paintAlbertAreaFence,albertParcelLockers,albertMetalGarages} from './albert-area-review.js'
+import {parcelLockers,lockerSpec,paintParcelLockerWall,paintLockerAdjacentWall,drawLockerSiteDetails} from './parcel-lockers.js'
+import {alberAreaStyles,paintAlbertAreaWall,paintAlbertAreaFence,albertMetalGarages} from './albert-area-review.js'
 import {paintCapVillaWall,drawCapVillaTerrace,capYellowRoof,capTanRoof} from './capkova-nove-mesto-review.js'
 import {paintHasJirSolar} from './haska-jiraskova-review.js'
 import {komBezMansards} from './komenskeho-bezrucova-review.js'
@@ -94,7 +95,7 @@ export const special=new Map([
  [pruchodni.id,['#e4e0d8','#797b7c',pruchodni.levels,pruchodni.eave,'apartments']],
  ...elektroStyles,
  ...alberAreaStyles,
- ...albertParcelLockers.map(o=>[o.id,[o.color,'#7c8585',1,2.0,'parcel-locker']]),
+ ...parcelLockers.map(o=>[o.id,[o.color,o.roof||'#7c8585',1,o.height||2.0,'parcel-locker']]),
  ...albertMetalGarages.map(o=>[o.id,['#a6adac','#666e73',1,2.45,'garage']]),
  ...nadrazniStyles,
  ...viaductLowVolumes,
@@ -351,6 +352,8 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id)||komBezMansards.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(paintLockerAdjacentWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(paintParcelLockerWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintAlbertAreaWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintCapVillaWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintPoolRestaurantWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
@@ -1283,6 +1286,12 @@ function drawRoof(a,b){
     poly(ps,mix(roof,P.snow,kind==='viaduct-low'?.55:.73),roof,.22*s)
     line([...ps,ps[0]],mix('#b4a797',P.shade,.24),.32*s)
    }
+   if(j===0&&kind==='parcel-locker'&&lockerSpec.get(b.id)?.solar&&ps.length===4){
+    const u=(f,g)=>xy(xy(ps[0],ps[1],f),xy(ps[3],ps[2],f),g)
+    const panel=[u(.10,.12),u(.9,.12),u(.9,.82),u(.10,.82)]
+    poly(panel,mix('#344a60',P.ink,.24*a.t),'#7a8a99',.06*s)
+    if(s>2)for(let k=1;k<7;k++)line([u(.10+.8*k/7,.12),u(.10+.8*k/7,.82)],'#a5b3ba66',.035*s)
+   }
    if(j===0&&kind==='ceska-ferrokont'){
     poly(ps,mix(roof,P.snow,.66),roof,.22*s)
     if(b.id===ceskaFerrokontRooflights.id&&s>1.3)for(const ring of ceskaFerrokontRooflights.rings){
@@ -1549,6 +1558,7 @@ export function buildings(a,city){
  drawHavelBust(a)
  drawMasarykStatue(a)
  drawFlorian(a)
+ drawLockerSiteDetails(a)
  paintAlbertAreaFence(a)
  paintCourtGate(a)
  drawHavelBenches(a)

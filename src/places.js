@@ -153,6 +153,7 @@ export function makeSearch(data,index,osmSource=[],register=[]){
  function search(term){
   let str=norm(term).replace(/\s*\/\s*/g,'/').replace(/\b(nam|namesti)\b/g,'namesti')
   if(!str)return places.slice(0,7)
+  if(['box','boxy','vydejni box','vydejni boxy','zasilkove boxy','balikove boxy'].includes(str))return allPlaces.filter(p=>p.registry?.category==='Výdejní box').sort((a,b)=>a.name.localeCompare(b.name,'cs'))
   const tokens=str.replace(/\b9 (?=kvet)/g,'').replace(/\bc (p|o|ev)\b/g,'$1').split(' ').filter(x=>!['cp','co','cislo','popisne','p','o'].includes(x)||str.length===1)
   if(!tokens.length)return []
   const numbers=tokens.filter(x=>/^\d/.test(x)),words=tokens.filter(x=>!numbers.includes(x))
