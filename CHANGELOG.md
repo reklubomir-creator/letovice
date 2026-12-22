@@ -1,3 +1,10 @@
+# 1.10.4 · 22. 12. 2026
+
+- Přístřešek pro kontejnery a skutečný vzhled malé provozovny u COOPu dle panoramat srpen 2026 a ČÚZK.
+- Plynulejší míjení pěších, uvolňování přechodů, osoby uvnitř budov nezabírají chodník.
+- Soukromá zpětná vazba s bodem na mapě, žádný uživatelský účet ani GPS.
+- Beze změny adventního časování, analytiky, 14 boxů a 163 schválených úseků.
+
 # 1.10.3 · 22. 12. 2026
 
 - 14 ověřených výdejních boxů, samostatné karty a nové tlačítko Boxy druhé zprava. Přehrada zůstává ve vyhledávání. Opravená poloha boxů u COOP. [Podklady](docs/PARCEL-LOCKERS.md).

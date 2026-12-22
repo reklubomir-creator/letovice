@@ -291,3 +291,8 @@
 - 22.12.2026 14:02–14:03: Boxy druhé zprava v dolní liště místo Přehrady, která zůstává ve vyhledávání. U COOP posunout obě schránky vpravo od vchodu k parkování, bez překážky před dveřmi. Společná pracovní přejímka s boxy.
 
 - 22.12.2026 14:10 | 1.10.3 | uživatel („Teď už to je super, tak to publikuj“) schválil všech 14 výdejních míst, polohu COOP vpravo u parkování a nové tlačítko Boxy druhé zprava. Zachovat 163 schválených úseků, analytiku a adventní termíny. Samostatné Na Stráni a ZUŠ zatím nenasazovat.
+
+- 22.12.2026 14:22: uživatel požádal o zastřešené kontejnerové stanoviště u COOPu a opravu malé provozovny před vchodem. Ověřeno panorama N25dPYa7pAuNwlsnZEp6tw (srpen 2026) a ČÚZK; pracovní přejímka, beze změny boxů a silnic.
+- 14:26: kontrola přístřešku z čelního a západního pohledu (G3wnjFZI5oj8iax9w-C3Qg, ATenKeM-wzJ57AkwHXN8EA, srpen 2026): světlé štípané tvárnice, průchod uprostřed směrem k silnici, světle průsvitný oblouk v kovových žebrech.
+
+- 22.12.2026 14:30: uživatel požaduje, aby se před prvním vykreslením vždy prohlédlo Street View ze všech dostupných relevantních stran a až poté upravoval model. Schválil publikaci opraveného COOPu s tlačítkem zpětné vazby. Přednost při opouštění přechodu, chodci se nesmí překrývat ani procházet překážkami. Připomínky pouze soukromě do správy, poloha vybraného místa nebo středu mapy, nikoli GPS zařízení. Zachovat advent, 14 boxů, analytiku a 163 úseků.

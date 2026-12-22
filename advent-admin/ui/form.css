@@ -45,3 +45,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .photo-preview{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
 .photo-preview img{width:5.25rem;height:4rem;object-fit:cover;border-radius:.45rem}
 header a{color:var(--gold)}
+
+#feedback-review{margin:1rem 0}
+#feedback-items .feedback-item{background:#101c18;padding:.8rem;margin-top:.7rem}
+#feedback-items p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:.6rem}
+#feedback-items a{display:block;color:var(--gold)}

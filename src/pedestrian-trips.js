@@ -143,7 +143,7 @@ export function planTrip(a,blocked=-1){
  const trip=chooseTrip(a.graph,a.node,a.recent,a.roll,blocked,a.minDistance,a.goalBias)
  if(!trip)return false
  a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
- a.wait=0;a.dwell=0;a.avoidSide=0;return true
+ a.wait=0;a.dwell=0;a.avoidSide=0;a.retreat=false;return true
 }
 // If the preferred long trip is blocked, try a short legal alternative.
  // Do not teleport an agent back onto a graph node or into an obstacle.
@@ -152,12 +152,21 @@ export function recoverTrip(a,blocked){
  const trip=chooseTrip(a.graph,a.node,[],a.roll,blocked,1,a.goalBias)
  if(!trip)return false
  a.trip=trip;a.next=dist(a.p,a.graph.nodes[a.node].p)<.001?1:0
- a.wait=0;a.dwell=0;a.avoidSide=0
+ a.wait=0;a.dwell=0;a.avoidSide=0;a.retreat=false
  return true
+}
+// Indoor arrivals are not physical obstacles. Admission to the outdoor
+// collision index is checked again after the indoor dwell has elapsed.
+export function walkerIndoors(a){return a.dwell>0&&!!a.graph.nodes[a.node]?.entrance}
+export function walkerIntent(a){
+ const n=a.graph?.nodes?.[a.trip?.path[a.next]],last=a.graph?.nodes?.[a.node]
+ if(n&&last){const dx=n.p[0]-last.p[0],dy=n.p[1]-last.p[1],d=Math.hypot(dx,dy)
+  if(d>.001)return [dx/d,dy/d]}
+ return a.heading
 }
 // Follow a continuous right-hand lane in world coordinates (y points south).
 // Never snap back onto the centreline at every graph sample.
-export function advanceTrip(a,dt,others,safe){
+export function advanceTrip(a,dt,others,safe,staticSafe=safe,inCrossing=()=>false){
  if(dt<=0||a.finished)return
  if(a.dwell>0){
   a.dwell=Math.max(0,a.dwell-dt)
@@ -171,9 +180,15 @@ export function advanceTrip(a,dt,others,safe){
  const step=Math.min(.18,dt)*a.speed
  const ex=edge>.001?(n.p[0]-last.p[0])/edge:(a.heading?.[0]??1)
  const ey=edge>.001?(n.p[1]-last.p[1])/edge:(a.heading?.[1]??0)
- const limit=Math.max(0,Math.min(.85,Math.min(n.width,last.width)/2-a.r-.015))
+ const limit=Math.max(0,Math.min(1.5,Math.min(n.width,last.width)/2-a.r-.015))
  const finish=a.next===path.length-1
- const clear=p=>safe(p,a.r)&&roomFor(p,a.r,others)
+ others=others.filter(o=>!o.graph||!walkerIndoors(o))
+ const centreMid=[(last.p[0]+n.p[0])/2,(last.p[1]+n.p[1])/2]
+ // Wider passing lanes may only enter a carriageway/track when the mapped
+ // walking edge itself enters that corridor. Offsets alone cannot create a crossing.
+ const crossingEdge=inCrossing(last.p)||inCrossing(n.p)||inCrossing(centreMid)
+ const onEdge=p=>crossingEdge||!inCrossing(p)
+ const clear=p=>onEdge(p)&&safe(p,a.r)&&roomFor(p,a.r,others)
  const move=(target,scale=1)=>{
   const dx=target[0]-a.p[0],dy=target[1]-a.p[1],d=Math.hypot(dx,dy)
   if(d<1e-7)return true
@@ -196,9 +211,44 @@ export function advanceTrip(a,dt,others,safe){
  if(edge>.001&&!(finish&&n.entrance))for(let v=limit;v>.025;v-=.04){
   const q=[n.p[0]-ey*v,n.p[1]+ex*v]
   const mid=[(last.p[0]+n.p[0])/2-ey*v,(last.p[1]+n.p[1])/2+ex*v]
-  if(safe(q,a.r)&&safe(mid,a.r)){lane=v;break}
+  if(onEdge(q)&&onEdge(mid)&&staticSafe(q,a.r)&&staticSafe(mid,a.r)){lane=v;break}
  }
  const target=[n.p[0]-ey*lane,n.p[1]+ex*lane]
+ // A crossing user has priority over someone waiting on the pavement.
+ // Compare intended directions, not the sprite heading during side steps.
+ const priority=other=>[other.crossing?0:1,-(other.crossingAge||0),String(other.key??other.i)]
+ const yieldsTo=o=>{const [ac,at,ak]=priority(a),[bc,bt,bk]=priority(o);return ac>bc||ac===bc&&(at>bt||at===bt&&ak>bk)}
+ const opposing=others.find(o=>{
+  const heading=walkerIntent(o)
+  if(!heading||o.dwell>0||o.finished)return false
+  const x=o.p[0]-a.p[0],y=o.p[1]-a.p[1]
+  return x*ex+y*ey>0&&Math.hypot(x,y)<3.5&&heading[0]*ex+heading[1]*ey<-.5
+ })
+ const backtrack=()=>{
+  const back=[last.p[0]-ey*lane,last.p[1]+ex*lane]
+  if(!move(back,.85))return false
+  a.heading=[-ex,-ey];a.wait=0
+  if(dist(a.p,back)<1e-6){
+   if(a.next>1){a.next--;a.node=path[a.next-1]}
+   else {
+    // At the start of the traversed route, try a distinct legal branch.
+    if(!a.crossing&&recoverTrip(a,id))a.retreat=false
+   }
+  }
+  return true
+ }
+ if(a.retreat){
+  if(opposing&&yieldsTo(opposing)){if(backtrack())return}
+  else a.retreat=false
+ }
+ // Do not enter a narrow crossing against somebody already leaving it.
+ // On a wide marked crossing both right-hand lanes still fit normally.
+ if(!a.crossing&&opposing?.crossing&&yieldsTo(opposing)&&inCrossing(target)&&
+   limit+Math.max(0,Math.min(1.5,Math.min(n.width,last.width)/2-opposing.r-.015))<a.r+opposing.r+.12){
+  a.retreat=true
+  if(!backtrack())a.wait=(a.wait||0)+dt
+  return
+ }
  if(dist(a.p,target)<1e-6){reach();return}
  if(move(target)){
   a.wait=0;a.avoidSide=0
@@ -213,30 +263,19 @@ export function advanceTrip(a,dt,others,safe){
    const d=Math.min(step,side>0?limit-off:limit+off)
    if(d<=.005)continue
    const q=[a.p[0]-ey*side*d,a.p[1]+ex*side*d]
-   if(clear(q)&&(!a.avoidSide||side===a.avoidSide)){a.p=q;a.heading=[ex,ey];a.avoidSide=side;a.wait=(a.wait||0)+dt;if(a.wait>12)recoverTrip(a,id);return}
+   if(clear(q)&&(!a.avoidSide||side===a.avoidSide)){a.p=q;a.heading=[ex,ey];a.avoidSide=side;a.wait=(a.wait||0)+dt;if(a.wait>12&&!a.crossing&&!a.retreat)recoverTrip(a,id);return}
   }
  }
  // In a genuinely single-file corridor one walker yields consistently.
- // Backtrack on the already traversed route rather than walking through
- // the other person or inventing a shortcut through a building.
- const priority=String(a.key??a.i)
- const opposing=others.find(o=>{
-  if(!o.heading||o.dwell>0||o.finished)return false
-  const x=o.p[0]-a.p[0],y=o.p[1]-a.p[1]
-  return x*ex+y*ey>0&&Math.hypot(x,y)<2.8&&o.heading[0]*ex+o.heading[1]*ey<-.5
- })
- if(opposing&&priority>String(opposing.key??opposing.i)&&edge>.001){
-  const back=[last.p[0]-ey*lane,last.p[1]+ex*lane]
-  if(move(back,.8)){
-   // Preserve the intended direction for the opposing-walker test.
-   a.heading=[ex,ey]
-   if(dist(a.p,back)<1e-6&&a.next>1){a.next--;a.node=path[a.next-1]}
-   a.wait=0;return
-  }
+ // Continue retreating over already traversed nodes until the other passes
+ // or there is a legal branch, instead of repeatedly turning face to face.
+ if(opposing&&yieldsTo(opposing)&&edge>.001&&(!a.crossing||opposing.crossing)){
+  a.retreat=true
+  if(backtrack())return
  }
  a.wait=(a.wait||0)+dt
  // A slow person ahead is not a reason to continually replan a trip.
- if(a.wait>12){
+ if(a.wait>12&&!a.crossing&&!a.retreat){
   const old=a.trip
   if(!recoverTrip(a,id)){a.trip=old;a.wait=0;a.avoidSide=0}
  }

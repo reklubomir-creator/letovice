@@ -20,7 +20,7 @@ import {ducks} from './ducks.js'
 import {riverVisit,visitLift,feedParticles} from './river-terrace.js'
 import {winterLife} from './winter-life.js'
 import {pedestrianClearance,walkerRadius,roomFor} from './pedestrian-space.js'
-import {walkingGraphSteps,planTrip,advanceTrip} from './pedestrian-trips.js'
+import {walkingGraphSteps,planTrip,advanceTrip,walkerIndoors} from './pedestrian-trips.js'
 import {buildingEntrances} from './pedestrian-entrances.js'
 import {coach} from './rail.js'
 import {exposed,maskFarSide,portalAt} from './bridge.js'
@@ -898,7 +898,7 @@ export function animate(M){
   // Fictional group stroll, pausing for passing pedestrians and vehicles.
   if(civicOnDuty()&&s>=1.38&&civicHome.some(o=>inside(o.p,walkBounds))){
    const delta=config.motion?Math.min(.1,Math.max(0,dt)):0
-   const eligible=a=>a?.active&&!a.finished&&a.profile.type==='adult'&&a.dwell<=0&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!clearance.inRoad(a.p)
+   const eligible=a=>a?.active&&!a.finished&&!walkerIndoors(a)&&a.profile.type==='adult'&&a.dwell<=0&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!clearance.inRoad(a.p)
    if(civicTalk){
     civicTalk.left-=delta
     if(civicTalk.left<=0||!eligible(civicTalk.agent)||!roomFor(civicTalk.agent.p,civicTalk.agent.r,parkedDraws)){
@@ -912,7 +912,7 @@ export function animate(M){
      else civicCooldown=2
     }
    }
-   const nearby=[...family,...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished).map(a=>({p:a.p,r:a.r}))]
+   const nearby=[...family,...parkedDraws.map(v=>({p:v.p,r:v.r||.5})),...[...agents.values()].filter(a=>a?.active&&!a.finished&&!walkerIndoors(a)).map(a=>({p:a.p,r:a.r}))]
    const nextClock=civicClock+(config.motion?Math.min(.1,Math.max(0,dt)):0),next=civicFrame(civicHome,civicRoute,nextClock)
    const clear=next.every(o=>roomFor(o.p,o.r,nearby))
    if(clear&&!civicTalk){civicClock=nextClock;civic=next}
@@ -967,7 +967,7 @@ export function animate(M){
    }
   }
   M.animationStats={...M.animationStats,decemberScene:december?.key??null}
-  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!(a.dwell>0&&a.graph.nodes[a.node].entrance)):[]
+  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!walkerIndoors(a)):[]
   if(s>=1.38&&sweeperDaylight(activity.hour)){
    sweeperPaths??=sweeperRoutes(clearance)
    const nextTime=config.motion?sweeperClock+dt:9
@@ -1072,24 +1072,35 @@ export function animate(M){
   if(agents.size>700)for(const [key,a] of agents){if(!a||!wanted.has(a)){agents.delete(key);if(agents.size<=500)break}}
   const active=[],index=walkerIndex()
   for(const o of occupied)index.put(o)
-  for(const a of [...wanted].sort((a,b)=>Number(!!b.active)-Number(!!a.active))){
+  for(const a of wanted){
+   // Time indoors passes even if the outdoor doorway is occupied.
+   if(walkerIndoors(a)){
+    a.active=false
+    if(config.motion&&dt>0)advanceTrip(a,dt,[],()=>true)
+   }
+   a.crossing=clearance.inRoad(a.p)||clearance.inRail(a.p)
+   a.crossingAge=a.crossing?(a.crossingAge||0)+Math.min(.18,dt):0
+  }
+  for(const a of [...wanted].sort((a,b)=>Number(b.crossing)-Number(a.crossing)||Number(!!b.active)-Number(!!a.active))){
+   if(a.finished||walkerIndoors(a))continue
    if(free(a.p,a.r)&&roomFor(a.p,a.r,index.nearby(a.p,a.r+.12))){active.push(a);a.active=true;index.put(a)}
    else a.active=false
   }
   if(config.motion&&dt>0)for(const a of active){
    // Preserve the exact collision checks and opposing-walker lookahead.
-   const exiting=!clearTrack(a.p,a.r)
+   const exiting=a.crossing,leavingRail=clearance.inRail(a.p)
    if(civicTalk?.agent===a&&!exiting){index.put(a);continue}
    if(civicTalk?.agent===a){civicTalk=null;civicCooldown=12}
-   advanceTrip(a,dt,index.nearby(a.p,Math.max(3.2,a.r+1),a),
-    (p,r)=>free(p,r)&&(exiting||clearTrack(p,r))&&walkSafe(p,r))
-   index.put(a)
+   advanceTrip(a,dt,index.nearby(a.p,Math.max(3.7,a.r+1),a),
+    (p,r)=>free(p,r)&&(leavingRail||clearTrack(p,r))&&walkSafe(p,r),clearance.safe,p=>clearance.inRoad(p)||clearance.inRail(p))
+   if(walkerIndoors(a)){index.remove(a);a.active=false}
+   else index.put(a)
   }
   M.animationStats={...M.animationStats,walkers:active.length,walkerGraphs:graphs.size}
   for(const a of active){
    if(portalAt(...a.p))continue
    const [u,v]=M.screen(...a.p)
-   if(a.dwell>0&&a.graph.nodes[a.node].entrance)continue
+   if(walkerIndoors(a))continue
    if(u<0||u>M.w||v<0||v>M.h+26)continue
    const talking=civicTalk?.agent===a, target=talking?civic[1].p:[a.p[0]+a.heading[0],a.p[1]+a.heading[1]]
    const B=M.screen(...target),L=Math.hypot(B[0]-u,B[1]-v)||1

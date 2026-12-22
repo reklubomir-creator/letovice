@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.3
+# Checkpoint 22.12.2026 – 1.10.4
+
+- Uživatel 22.12.2026 ve 14:30 schválil nasazení COOPu s tlačítkem zpětné vazby. Přístřešek se světle béžovými tvárnicemi a vstupem uprostřed, plochá střecha a doložené průčelí provozovny. Plynulejší pohyb chodců, přednost při opouštění přechodu, soukromé podněty s vybraným bodem mapy. 163 schválených uličních úseků, adventní časování i analytika zachovány. Dříve samostatná pětice a ZUŠ stále k přejímce.
 
 - Uživatel 22.12.2026 ve 14:10 schválil [výdejní boxy](PARCEL-LOCKERS.md): 14 skutečných míst, 7 nových kabinetů v pěti lokalitách, individuální karty, Boxy druhé zprava, COOP vpravo u parkoviště. Vydání 1.10.3; 163 schválených uličních úseků, adventní časování a analytika zachovány. Dříve oddělené návrhy Na Stráni a ZUŠ zůstávají k přejímce.
 

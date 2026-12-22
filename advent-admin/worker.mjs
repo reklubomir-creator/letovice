@@ -1,5 +1,6 @@
 // Advent administration 1.9.13: authenticated drafts and explicit publication.
 import {storageRoute} from './admin-store.mjs'
+import {feedbackPublic,feedbackAdmin} from './feedback-store.mjs'
 // Separate origin, top-level navigation only. No GitHub token in browser storage.
 const owner=340604736 // reklubomir-creator, verified via GitHub repository metadata
 const encoder=new TextEncoder()
@@ -38,6 +39,7 @@ async function handle(request,env){
  const get=request.method==='GET'
  if(protocol!=='https:')return reply(403,'Použijte HTTPS.')
  if(get&&pathname==='/health')return reply(200,'letovice-advent')
+ if(pathname==='/api/feedback')return feedbackPublic(request,env.ADVENT_DB)
  if(get&&env.ADVENT_DB&&(pathname==='/api/published'||pathname.startsWith('/api/photos/'))){
   const response=await storageRoute(request,env.ADVENT_DB,pathname)
   if(response)return response
@@ -66,6 +68,7 @@ async function handle(request,env){
  }
  if(!get&&request.headers.get('Origin')!==origin)return reply(403,'Nepovolený původ.')
  if(!await authenticated(request,secret,origin))return reply(401,'Přihlaste se na /login.')
+ if(pathname==='/admin/feedback'||pathname.startsWith('/admin/feedback/'))return feedbackAdmin(request,env.ADVENT_DB,pathname)
  if(request.method==='POST'&&pathname==='/logout')return reply(200,'Odhlášeno.',[cookie('advent','',0)])
  if(env.ADVENT_DB&&((get&&pathname==='/')||pathname.startsWith('/admin/'))){
   const {document,css,script,addresses}=await import('./ui.bundle.mjs')

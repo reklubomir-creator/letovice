@@ -18,7 +18,7 @@ import {pointIn,intersects} from './geo.js'
 export function buildingEntrances(buildings,area,r){
  const result=[]
  for(const b of buildings){
-  if(noNadrazniStreetDoor(b.id)||b.id===square679.id||!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
+  if(b.localShelter||noNadrazniStreetDoor(b.id)||b.id===square679.id||!intersects(b.b,area)||['garage','garages','shed','hut','barn','carport','industrial','roof','utility','farm_auxiliary','outbuilding','cabin'].includes(b.k))continue
   const profile=buildingProfile(b)
   if(profile&&['garage','utility','small-sacred'].includes(profile.kind))continue
   const ring=b.rings[0]
@@ -46,6 +46,7 @@ export function buildingEntrances(buildings,area,r){
    else if(profile?.kind==='apartments')fs=apartmentFacadeLayout({...b,profile},j).doors
    else if(b.id===113989789||b.id===282549737){if(j===3)fs=[.5]}
    else if(b.id===283440785){if(Math.min(p[0],q[0])<239)fs=[.5]}
+   else if(b.id===273805440){if(j===2)fs=[.4164]}
    else if(shopFronts.has(b.id)){if(shopFronts.get(b.id).includes(j)&&L>=5)fs=b.id===640382219?[.21,.69]:[.5]}
    else if(L>5){const heavy=[113989492,432451779].includes(b.id),n=Math.max(1,Math.floor((L-.6)/(heavy?3.2:b.id===282549739?3.45:b.id===113989518?4.15:2.86)));fs=[(.34+(L-.68)*(Math.floor(n/2)+.5)/n)/L]}
    for(const f of fs){

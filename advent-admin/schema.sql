@@ -10,3 +10,12 @@ CREATE TABLE IF NOT EXISTS advent_entries (
  PRIMARY KEY(day,published)
 );
 CREATE INDEX IF NOT EXISTS advent_public ON advent_entries(published,day);
+
+CREATE TABLE IF NOT EXISTS map_feedback (
+ id TEXT PRIMARY KEY, created INTEGER NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL,
+ era TEXT NOT NULL CHECK(era IN ('now','future')), source TEXT NOT NULL CHECK(source IN ('center','selected')),
+ message TEXT NOT NULL CHECK(length(message) BETWEEN 10 AND 700), fingerprint TEXT NOT NULL,
+ resolved INTEGER NOT NULL DEFAULT 0 CHECK(resolved IN (0,1))
+);
+CREATE INDEX IF NOT EXISTS map_feedback_created ON map_feedback(created);
+CREATE INDEX IF NOT EXISTS map_feedback_fingerprint ON map_feedback(fingerprint,created);

@@ -36,7 +36,7 @@ function forestIndex(points,cell){
  forestIndices.set(points,index);return index
 }
 export function pedestrianClearance(data){
- const roads=new Map()
+ const roads=new Map(),rails=new Map()
  const cells=new Map(),cell=16,visual=new Map()
  const key=(x,y)=>x+':'+y
  const insert=(o,b)=>{
@@ -45,18 +45,20 @@ export function pedestrianClearance(data){
   }
  }
  for(const l of data.lines||[]){
-  if(!['primary','secondary','tertiary','residential','unclassified','trunk','service','living_street'].includes(l.k))continue
+  const rail=l.k==='rail'&&!l.bridge
+  if(!rail&&!['primary','secondary','tertiary','residential','unclassified','trunk','service','living_street'].includes(l.k))continue
   for(let i=1;i<l.pts.length;i++){
-   const a=l.pts[i-1],b=l.pts[i],w=(l.w||5)/2,[x,y,u,v]=bounds([a,b])
+   const a=l.pts[i-1],b=l.pts[i],w=rail?1.75:(l.w||5)/2,[x,y,u,v]=bounds([a,b]),index=rail?rails:roads
    for(let j=Math.floor((x-w)/cell);j<=Math.floor((u+w)/cell);j++)
     for(let k=Math.floor((y-w)/cell);k<=Math.floor((v+w)/cell);k++){
      const id=key(j,k)
-     if(!roads.has(id))roads.set(id,[])
-     roads.get(id).push({a,b,w})
+     if(!index.has(id))index.set(id,[])
+     index.get(id).push({a,b,w})
     }
   }
  }
- const inRoad=p=>roads.get(key(Math.floor(p[0]/cell),Math.floor(p[1]/cell)))?.some(o=>segmentDistance(p,o.a,o.b)<o.w)??false
+ const inCorridor=(index,p)=>index.get(key(Math.floor(p[0]/cell),Math.floor(p[1]/cell)))?.some(o=>segmentDistance(p,o.a,o.b)<o.w)??false
+ const inRoad=p=>inCorridor(roads,p),inRail=p=>inCorridor(rails,p)
  const circle=(p,r,h=0,w=r,kind='solid')=>{
   if(!p)return
   const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h){const k=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell));if(!visual.has(k))visual.set(k,[]);visual.get(k).push(o)}
@@ -179,7 +181,7 @@ export function pedestrianClearance(data){
   }
   return false
  }
- return {safe,occluded,inRoad}
+ return {safe,occluded,inRoad,inRail}
 }
 export const walkerRadius=profile=>profile.type==='stroller'?1.05:profile.type==='cane'?.56:profile.type==='child'?.36:.40
 export function clearWalkSegments(l,r,safe){

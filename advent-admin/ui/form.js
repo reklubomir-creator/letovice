@@ -119,3 +119,32 @@ $('logout').addEventListener('click',async()=>{
  await fetch('/logout',{method:'POST'});location.assign('/login')
 })
 run(async()=>{addresses=await request('/admin/addresses');await loadDay();ready=true})
+
+// Untrusted resident input is rendered only as textContent. No external images or links from input.
+let feedbackResolved=false,feedbackOffset=0,feedbackBusy=false
+const feedbackStatus=$('feedback-status'),feedbackItems=$('feedback-items'),feedbackMore=$('feedback-more')
+function feedbackElement(parent,tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;parent.append(node);return node}
+async function loadFeedback(resolved=feedbackResolved,append=false){
+ if(feedbackBusy)return
+ feedbackBusy=true;feedbackStatus.textContent='Načítám…';feedbackMore.disabled=true
+ if(!append){feedbackResolved=resolved;feedbackOffset=0;feedbackItems.replaceChildren()}
+ try{
+  const data=await request('/admin/feedback?resolved='+Number(feedbackResolved)+'&offset='+feedbackOffset)
+  for(const item of data.items){
+   const card=feedbackElement(feedbackItems,'section','','feedback-item')
+   feedbackElement(card,'small',new Date(item.created).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+' · '+(item.era==='future'?'Budoucnost':'Současnost'))
+   feedbackElement(card,'p',item.message)
+   const link=feedbackElement(card,'a','Zobrazit místo v mapě');link.href='https://letovice.lubarek.cz/#map='+[item.lat,item.lon,18,0].join(',')+'&era='+item.era;link.target='_blank';link.rel='noopener noreferrer'
+   const b=feedbackElement(card,'button',feedbackResolved?'Vrátit mezi nevyřešené':'Označit vyřešené','secondary');b.type='button'
+   const remove=feedbackElement(card,'button','Smazat podnět','secondary');remove.type='button'
+   remove.onclick=async()=>{if(feedbackBusy||!confirm('Trvale odstranit tento podnět?'))return;remove.disabled=true;feedbackBusy=true;try{await request('/admin/feedback/'+item.id,{delete:true});card.remove();feedbackOffset=Math.max(0,feedbackOffset-1);feedbackStatus.textContent='Podnět smazán.'}catch(e){feedbackStatus.textContent=e.message;remove.disabled=false}finally{feedbackBusy=false}}
+   b.onclick=async()=>{if(feedbackBusy)return;b.disabled=true;feedbackBusy=true;try{await request('/admin/feedback/'+item.id,{resolved:!feedbackResolved});card.remove();feedbackOffset=Math.max(0,feedbackOffset-1);feedbackStatus.textContent='Stav uložen.'}catch(e){feedbackStatus.textContent=e.message;b.disabled=false}finally{feedbackBusy=false}}
+  }
+  feedbackOffset+=data.items.length;feedbackMore.hidden=!data.more
+  feedbackStatus.textContent=feedbackItems.children.length?(feedbackResolved?'Vyřešené podněty':'Nevyřešené podněty'):'Žádné podněty.'
+ }catch(e){feedbackStatus.textContent=e.message}
+ finally{feedbackBusy=false;feedbackMore.disabled=false}
+}
+$('feedback-open').onclick=()=>loadFeedback(false)
+$('feedback-closed').onclick=()=>loadFeedback(true)
+feedbackMore.onclick=()=>loadFeedback(feedbackResolved,true)

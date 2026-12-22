@@ -9,6 +9,7 @@ import {aircraftPanel} from './air.js'
 import {calendar,windows,adventPublic,adventAccess} from './advent.js'
 import {mountAdventPlayCard} from './advent-play-card.js'
 import {adventOrigin,mergePublishedWindows} from './advent-online.js'
+import {feedbackPoint,mountFeedback} from './map-feedback.js'
 import {livery} from './livery.js'
 import {delayReport,serviceTime,timetableRows} from './timetable.js'
 import {hm,findLiveRun,clockAt} from './traffic.js'
@@ -73,7 +74,7 @@ function bind(M){
  }
  function navigate(fn){
   if(!panel.hidden){
-   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
+   panelHistory.push({type,nodes:[...panel.childNodes],className:panel.className,scroll:panel.scrollTop,section,clicked,pin:M.pin,vehicleSource,connectionBody,connectionKey,connectionMode,board,expanded:['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle'].map(id=>[id,$(id).getAttribute('aria-expanded')]),transitTitle:$('transit').title})
   }else if(!results.hidden){
    panelHistory.push({type:'search',value:query.value,scroll:results.scrollTop,selected})
   }
@@ -123,7 +124,7 @@ function bind(M){
   M.arrived=null
   vehicleSource=null
   type='';panel.hidden=true;panel.replaceChildren();if(!follow.active){M.pin=null;M.focusVehicle=null}clicked=null;connectionBody=null;connectionKey='';M.update()
-  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle'])$(id).setAttribute('aria-expanded','false')
+  for(let id of ['sky','settings','air','transit','gpsBadge','osmBadge','projectsToggle','lockersToggle','feedbackToggle'])$(id).setAttribute('aria-expanded','false')
   $('transit').title='Zobrazit jízdní řády a aktuální spoje'
   $('transit').setAttribute('aria-label',$('transit').title)
  }
@@ -142,6 +143,7 @@ function bind(M){
   if(kind==='osm')osmBadge.setAttribute('aria-expanded','true')
   if(kind==='future')projectsToggle.setAttribute('aria-expanded','true')
   if(kind==='lockers')$('lockersToggle').setAttribute('aria-expanded','true')
+  if(kind==='feedback')$('feedbackToggle').setAttribute('aria-expanded','true')
   if(['settings','light'].includes(kind))$('settings').setAttribute('aria-expanded','true')
   if(['connections','transit'].includes(kind)){
    $('transit').setAttribute('aria-expanded','true')
@@ -545,8 +547,17 @@ function bind(M){
   link.href=elp?officialDepartures:terminal?'https://content.idsjmk.cz/mapa/Uzel-Letovicezelst.pdf':'https://content.idsjmk.cz/mapa/Uzel-Letovicenamesti.pdf'
   link.target='_blank';link.rel='noopener'
  }
+ function feedback(selected=null){
+  const point=feedbackPoint(wgs(selected?[selected.x,selected.y]:M.world()),config.future,selected?.kind==='position'?'center':selected?'selected':'center')
+  navigate(()=>{
+   open('feedback','Nahlásit chybu v mapě','Pomoz nám zpřesnit Letovice')
+   mountFeedback(panel,point,adventOrigin+'/api/feedback')
+   const [x,y]=geo([point.lon,point.lat]);M.pin={x,y,up:selected?.up||0};M.update()
+  })
+ }
  function settings(){
   open('settings','Nastavení mapy')
+  element('button',panel,'✎ Nahlásit chybu v mapě','row').onclick=()=>feedback()
   function choice(key,title,options){
    element('h3',panel,title)
    const group=element('div',panel,null,'appearance-choice')
@@ -681,6 +692,7 @@ function bind(M){
   para('Ulice, domy a vodní toky vycházejí z mapových dat. Tvary střech a vzhled fasád jsou výtvarnou interpretací. Sníh, stromy, výzdoba, tržiště a provoz jsou ilustrativní.')
   para('Poloha vánočního stromu je odhad podle plánu obnovy náměstí. Výšky čerpáme z modelu reliéfu ČÚZK.')
   small('Podklady a licence').innerHTML='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© přispěvatelé OpenStreetMap</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a><br>Upravené výřezy DMR 5G a Ortofota ČR © ČÚZK, Zeměměřický úřad · <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a><br><br><a href="./sources.html" target="_blank" rel="noopener">Zdroje, úpravy a data ke stažení</a>'
+  action('Nahlásit chybu v mapě',()=>feedback())
   action('Zpět na mapu',close,null,true)
  }
  function link(){
@@ -771,6 +783,7 @@ function bind(M){
   small(Math.round(M.height(p.x,p.y))+' m n. m. · '+lat.toFixed(5)+'° N, '+lon.toFixed(5)+'° E')
   action('Přiblížit',()=>{close();M.fly(p.x,p.y,Math.min(22,Math.max(M.z*1.3,p.z*1.27)),p.up||0);M.pin=p;clicked=p},'plus')
   action('Sdílet',share,'share')
+  action('Nahlásit chybu zde',()=>feedback(p))
   if(pin)M.pin=p
  }
  function go(p,show=false){
@@ -878,6 +891,7 @@ function bind(M){
  $('zoomIn').onclick=()=>M.zoom(1.4)
  $('zoomOut').onclick=()=>M.zoom(1/1.4)
  bindMyLocation(M,{button:$('myLocation'),marker:$('myLocationMarker'),label:$('myLocationLabel'),notify:toast,close,onCameraStart:()=>stopFollow()})
+ $('feedbackToggle').onclick=()=>type==='feedback'?close():feedback(clicked)
  $('settings').onclick=()=>type==='settings'?close():settings()
  futureToggle.onclick=()=>{setFuture(!config.future);toast(config.future?'Vize Letovic':'Současnost 2026')}
  projectsToggle.onclick=()=>type==='future'?close():futureList()

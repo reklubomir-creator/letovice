@@ -53,3 +53,61 @@ test('opposing adults pass on their right without stopping or overlap',()=>{
  }
  assert.ok(a.p[0]>18&&b.p[0]<6)
 })
+
+const routed=(g,key,route,r=.4)=>({key,i:key,graph:g,node:route[0],p:g.nodes[route[0]].p.slice(),r,speed:1,roll:()=>0,recent:[],minDistance:20,wait:0,trip:{path:route,goal:route.at(-1)},next:1})
+test('adult and stroller actually pass within a 3.25m mapped pavement, without wall contact',()=>{
+ const width=3.25,l={...line([[0,0],[24,0]]),w:width}
+ const legal=(p,r)=>Math.abs(p[1])+r<=width/2+1e-8
+ const g=walkingGraph([l],area,1.05,legal),ids=g.sources.get(l)
+ const a=routed(g,'adult',ids),b=routed(g,'stroller',ids.slice().reverse(),1.05)
+ for(let i=0;i<450&&a.trip&&b.trip;i++){
+  const before=[a.p.slice(),b.p.slice()]
+  advanceTrip(a,.1,[b],legal);advanceTrip(b,.1,[a],legal)
+  for(const [j,o] of [a,b].entries()){
+   assert.ok(legal(o.p,o.r));assert.ok(Math.hypot(o.p[0]-before[j][0],o.p[1]-before[j][1])<=.1+1e-8)
+  }
+  assert.ok(Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1])>=a.r+b.r+.12-1e-8)
+ }
+ assert.ok(a.p[0]>18&&b.p[0]<6)
+})
+
+test('a hidden indoor dwell does not block a pedestrian on the outside path',()=>{
+ const l=line([[0,0],[20,0]]),g=walkingGraph([l],area,.4,safe),ids=g.sources.get(l)
+ const a=routed(g,'a',ids)
+ const n=g.nodes[ids[1]];n.entrance={id:'door'}
+ const indoor={...routed(g,'b',ids),node:n.id,p:n.p.slice(),dwell:60}
+ for(let i=0;i<40;i++)advanceTrip(a,.1,[indoor],safe)
+ assert.ok(a.p[0]>2.5)
+ assert.equal(indoor.dwell,60)
+})
+
+test('a narrow crossing gives its existing walker priority and waits on the blocked pavement without overlap',()=>{
+ const l={...line([[0,0],[12,0]]),w:1.15},branch={...line([[12,0],[12,10]]),w:1.15}
+ const legal=(p,r)=>(Math.abs(p[1])<=.575-r+1e-8&&p[0]>=-.1&&p[0]<=12+.1)||(Math.abs(p[0]-12)<=.575-r+1e-8&&p[1]>=0&&p[1]<=10)
+ const crossing=p=>p[0]>2&&p[0]<8.5&&p[1]<.3
+ const g=walkingGraph([l,branch],area,.4,legal),ids=g.sources.get(l)
+ const e=routed(g,'z-exiting',ids.slice(4)),w=routed(g,'a-waiting',ids.slice().reverse())
+ let cleared=false
+ for(let i=0;i<600&&!cleared;i++){
+  for(const a of [e,w]){a.crossing=crossing(a.p);a.crossingAge=a.crossing?(a.crossingAge||0)+.1:0}
+  const before=[e.p.slice(),w.p.slice()]
+  advanceTrip(e,.1,[w],legal,legal,crossing);advanceTrip(w,.1,[e],legal,legal,crossing)
+  for(const [j,a] of [e,w].entries()){
+   assert.ok(legal(a.p,a.r));assert.ok(Math.hypot(a.p[0]-before[j][0],a.p[1]-before[j][1])<=.1+1e-8)
+  }
+  assert.ok(Math.hypot(e.p[0]-w.p[0],e.p[1]-w.p[1])>=e.r+w.r+.12-1e-8)
+  cleared=e.p[0]>=9
+ }
+ assert.ok(cleared,'existing crossing pedestrian must get to the pavement')
+})
+
+test('a wider right-hand passing offset cannot create a new crossing into adjacent traffic lanes',()=>{
+ const l={...line([[0,0],[24,0]]),w:4},g=walkingGraph([l],area,.4,safe),ids=g.sources.get(l)
+ const a=routed(g,'a',ids)
+ const road=p=>p[1]>.6
+ for(let i=0;i<100;i++){
+  advanceTrip(a,.1,[],safe,safe,road)
+  assert.ok(!road(a.p))
+ }
+ assert.ok(a.p[0]>8)
+})

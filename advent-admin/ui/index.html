@@ -6,6 +6,12 @@
 <header><p class="eyebrow">VÁNOČNÍ LETOVICE</p><h1>Správa adventních okének</h1>
 <p class="notice">Uložení návrhu mapu nemění. Fotky, nápovědu a adresu uvidí návštěvníci až po zveřejnění a otevření kalendáře.</p>
 <p><a href="https://reklubomir-creator.github.io/letovice/">Zpět na mapu</a> · <button class="secondary" id="logout" type="button">Odhlásit se</button></p></header>
+<section id="feedback-review">
+<h2>Podněty k mapě</h2><p class="notice">Soukromá kontrola upozornění od návštěvníků. Podnět sám mapu nemění.</p>
+<div class="actions"><button id="feedback-open" type="button">Načíst nevyřešené</button><button id="feedback-closed" type="button">Vyřešené</button></div>
+<p id="feedback-status" class="status" role="status"></p><div id="feedback-items"></div>
+<button id="feedback-more" class="secondary" type="button" hidden>Další podněty</button>
+</section>
 <form id="draft">
 <label for="day">Den adventu</label><select id="day"></select>
 <p class="status" id="status" role="status" aria-live="polite"></p>
