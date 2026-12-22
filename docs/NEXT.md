@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.8
+# Checkpoint 23.12.2026 – 1.10.9
+
+- Nápověda 23: pouze textový přepis v Hrací kartě od české půlnoci. Č. 24 a obrazové nápovědy 21–24 až 24.12. ve 12:00. Ostatní změny beze změny.
 
 - Radar letadel dočasně skrytý podle uživatele: veřejné API nemá CORS, samostatné relé vrací 503 / upstream 429. Aktivovat až po prokázání bezpečného, spolehlivého zdroje a povolení jeho veřejného použití.
 

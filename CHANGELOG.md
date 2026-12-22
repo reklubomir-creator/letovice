@@ -1,3 +1,7 @@
+# 1.10.9 · 23. 12. 2026
+
+- Textový přepis nápovědy 23 v Hrací kartě, bez řešení, obrázků nebo změny mapových bodů. Galerie a její otevření 24.12. ve 12:00 beze změny.
+
 # 1.10.8 · 22. 12. 2026
 
 - Dočasně skrytý radar letadel; vlastní rozhraní vrací výpadek upstream 429. Bez sdíleného CORS prostředníka.

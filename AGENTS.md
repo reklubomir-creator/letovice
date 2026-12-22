@@ -13,6 +13,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 23.12.2026 | 1.10.9 | zveřejnění textové nápovědy 23 v Hrací kartě dle schváleného časování; žádné snímky ani nové mapové body; č. 24 a snímky 21–24 až 24.12. ve 12:00.
 - 22.12.2026 16:20 uživatel požádal ověřit bezpečné napojení letadel a pokud nebude spolehlivé, skrýt ikonu. Veřejný radar zůstává vypnutý do ověření funkčního vlastního HTTPS rozhraní a licenčních podmínek; žádný sdílený CORS fallback.
 - 22.12.2026 15:50 uživatel hlásí potřebu ruční obnovy po každém nasazení (chybí square.json). Opravovat načtení jako celek, zachovat předchozí zveřejněná data, žádné směšování verzí a automatická obnova maximálně jednou.
 - 22.12.2026 15:38 uživatel schválil společné nasazení výřezů místa podnětu a červeného počitadla nevyřešených podnětů pro přihlášeného správce u nastavení i položky Podněty k mapě.
