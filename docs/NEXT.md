@@ -1,4 +1,6 @@
-# Checkpoint 22.12.2026 – 1.10.6
+# Checkpoint 22.12.2026 – 1.10.7
+
+- Oprava opakovaného selhání načtení po publikaci nové verze: jednorázová automatická obnova celého dokumentu s obejitím cache, opakování datového požadavku a zachování předchozího veřejného datového balíku. Bez směšování dat mezi verzemi.
 
 - Uživatel 22.12.2026 v 15:38 schválil náhled místa podnětu přímo v administraci a soukromé počitadlo nevyřešených podnětů u nastavení i položky Podněty k mapě. Vydání 1.10.6, bez změny geometrie a adventu.
 

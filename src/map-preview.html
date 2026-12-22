@@ -14,6 +14,24 @@
 <canvas id="preview-map" width="620" height="350" aria-label="Statický výřez vánoční mapy Letovic se značkou místa" hidden></canvas>
 <small>© OpenStreetMap · ČÚZK · ilustrace mapy</small>
 </main>
-<script type="module" src="map-preview.js"></script>
+<script type="module">
+const retryKey='__vl_refresh'
+let recovering=false
+window.vlPreviewRecover=error=>{
+ console.error(error)
+ if(recovering)return
+ const url=new URL(location.href),status=document.getElementById('preview-status')
+ if(url.searchParams.has(retryKey)){status.textContent='Výřez se nepodařilo načíst. Celou mapu lze otevřít odkazem.';return}
+ recovering=true
+ status.textContent='Aktualizujeme výřez mapy…'
+ url.searchParams.set(retryKey,String(Date.now()))
+ setTimeout(()=>location.replace(url.href),700)
+}
+window.vlPreviewReady=()=>{
+ const url=new URL(location.href)
+ if(url.searchParams.has(retryKey)){url.searchParams.delete(retryKey);history.replaceState(history.state,'',url.href)}
+}
+import('./map-preview.js?v=__VERSION__').catch(window.vlPreviewRecover)
+</script>
 </body>
 </html>

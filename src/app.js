@@ -28,7 +28,12 @@ const localAdventPreview=['127.0.0.1','localhost','[::1]'].includes(location.hos
  && document.querySelector('meta[name="letovice-advent-preview"]')?.content==='local'
 for(let e of document.querySelectorAll('[data-px]'))e.innerHTML=pixel(e.dataset.px)
 for(let e of document.querySelectorAll('[data-icon]')){e.innerHTML=icon(e.dataset.icon);if(e.title)e.setAttribute('aria-label',e.title)}
-const fail=e=>{$('loading').setAttribute('data-failed','');console.error(e);$('status').textContent='Mapu se nepodařilo načíst. '+e.message;$('loading').hidden=false}
+const fail=e=>{
+ if(!$('loading').hidden&&window.vlStartup){window.vlStartup.fail(e);return}
+ // A rendering failure after the map is open must not unexpectedly reload it.
+ $('loading').setAttribute('data-failed','');console.error(e);$('status').textContent='Mapu se nepodařilo načíst. '+e.message;$('loading').hidden=false
+ const retry=$('startupRetry');if(retry)retry.hidden=false
+}
 import {makeSearch,places,byId} from './places.js'
 import {animate} from './life.js'
 import {weather} from './weather.js'
@@ -987,7 +992,7 @@ try{
  const M=createMap(raw,config,()=>{
   advance(7)
   const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450
-  setTimeout(()=>{$('loading').hidden=true},delay)
+  setTimeout(()=>{$('loading').hidden=true;window.vlStartup?.ready()},delay)
  },fail)
  bind(M)
 }catch(e){fail(e)}

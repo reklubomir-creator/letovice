@@ -12,16 +12,24 @@ export const datasetUrl=(name,version=new URL(import.meta.url).searchParams.get(
  './data/'+(version?encodeURIComponent(version)+'/':'')+name
 export const read=async(name,onload)=>{
  const zipped=typeof DecompressionStream!=='undefined'&&name!=='square.json'
- let res=await fetch(datasetUrl(name+(zipped?'.gz':'')))
- if(!res.ok&&zipped)res=await fetch(datasetUrl(name))
- if(!res.ok)throw Error('Chybí soubor '+name)
- let b=await res.arrayBuffer()
- if(new Uint8Array(b,0,1)[0]===31&&new Uint8Array(b)[1]===139){
-  const ds=new DecompressionStream('gzip')
-  b=await new Response(new Blob([b]).stream().pipeThrough(ds)).arrayBuffer()
+ const attempt=async retry=>{
+  const get=path=>fetch(datasetUrl(path)+(retry?'?retry='+Date.now():''),retry?{cache:'no-store'}:undefined)
+  let res
+  if(zipped)try{res=await get(name+'.gz')}catch{}
+  if(!res?.ok)res=await get(name)
+  if(!res.ok)throw Error('Chybí soubor '+name)
+  let b=await res.arrayBuffer()
+  if(b.byteLength===0)throw Error('Prázdný soubor '+name)
+  if(new Uint8Array(b)[0]===31&&new Uint8Array(b)[1]===139){
+   const ds=new DecompressionStream('gzip')
+   b=await new Response(new Blob([b]).stream().pipeThrough(ds)).arrayBuffer()
+  }
+  return name.endsWith('json')?JSON.parse(new TextDecoder().decode(b)):b
  }
+ let value
+ try{value=await attempt(false)}catch{value=await attempt(true)}
  onload()
- return name.endsWith('json')?JSON.parse(new TextDecoder().decode(b)):b
+ return value
 }
 export async function load(onload){
  const [city,sq,reg,local,forest,index,buildingAttributes]=await Promise.all([...['city.json','square.json','relief.bin','valley.bin','trees.bin','search.json'].map(n=>read(n,onload)),read('building-attributes.json',()=>{}).catch(()=>({schema:1,source:'unavailable',buildings:{}}))])

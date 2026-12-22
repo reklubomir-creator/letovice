@@ -13,6 +13,7 @@
 4. V každé zprávě o změnách uveď verzi, popis, krátké SHA s přímým odkazem pro každý commit a ověřený stav CI a nasazení. Při výslovném převzetí vizuální kontroly uživatelem označ přejímku jako čekající. Výsledek oznam po každém úkolu i v navazující sérii, včetně informace, zda je změna živá.
 
 ## Zápisy a vydání
+- 22.12.2026 15:50 uživatel hlásí potřebu ruční obnovy po každém nasazení (chybí square.json). Opravovat načtení jako celek, zachovat předchozí zveřejněná data, žádné směšování verzí a automatická obnova maximálně jednou.
 - 22.12.2026 15:38 uživatel schválil společné nasazení výřezů místa podnětu a červeného počitadla nevyřešených podnětů pro přihlášeného správce u nastavení i položky Podněty k mapě.
 - 22.12.2026 07:31: uživatel přijal opravenou Družstevní s přístřešky a zadními vstupy, plynule navázat Komenského a Bezručovou. Zatím pracovní návrh, bez nasazení.
 - 22.12.2026 07:21 uživatel požaduje při revizi ověřovat Street View zejména ve stínu budov a doplnit skutečné kontejnerové přístřešky. Ověřena tři stanoviště, zadní kryté vstupy, schodiště a chodníky; podklady v DRUZSTEVNI-PRUCHODNI-REVIEW.md.

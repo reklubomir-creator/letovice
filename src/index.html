@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
+<meta name="map-version" content="__VERSION__">
 <!-- Count-only token from owner OAuth: strip the fragment before any external asset or analytics. -->
 <script>
 (()=>{
@@ -92,14 +93,45 @@
  <div id="followRun" class="glass" hidden><span id="followRunText"></span><button type="button" class="btn" id="stopFollowRun">Ukončit sledování</button></div>
  <section id="panel" class="glass" hidden aria-live="polite"></section>
  <div id="toast" class="glass" hidden role="status"></div>
- <div id="loading"><span data-px="tree"></span><strong>Vánoční Letovice</strong><p id="status">Načítáme vánoční Letovice…</p><div id="progress" role="progressbar" aria-label="Načítání mapy" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span></span></div><span id="progressPercent" aria-hidden="true">0 %</span><span id="loadingDots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <div id="loading"><span data-px="tree"></span><strong>Vánoční Letovice</strong><p id="status">Načítáme vánoční Letovice…</p><div id="progress" role="progressbar" aria-label="Načítání mapy" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span></span></div><span id="progressPercent" aria-hidden="true">0 %</span><button id="startupRetry" type="button" class="btn" hidden>Zkusit znovu</button><span id="loadingDots" aria-hidden="true"><i></i><i></i><i></i></span></div>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" id="map-bootstrap">
+// The HTML may outlive its release files in Safari or an intermediate cache.
+// Reload the document once (not only the data) to avoid mixing releases.
+const retryKey='__vl_refresh',freshURL=()=>{const u=new URL(location.href);u.searchParams.set(retryKey,String(Date.now()));return u}
+let recovering=false,ready=false
+const retryButton=document.getElementById('startupRetry')
+retryButton.onclick=()=>location.replace(freshURL().href)
+window.vlStartup={
+ fail(error){
+  if(ready||recovering)return
+  console.error(error)
+  const status=document.getElementById('status'),loading=document.getElementById('loading')
+  loading.hidden=false
+  if(!new URL(location.href).searchParams.has(retryKey)){
+   recovering=true
+   status.textContent='Aktualizujeme mapu na nejnovější verzi…'
+   setTimeout(()=>location.replace(freshURL().href),700)
+  }else{
+   loading.setAttribute('data-failed','')
+   status.textContent='Mapu se zatím nepodařilo načíst. Zkontroluj připojení a zkus to znovu.'
+   retryButton.hidden=false
+  }
+ },
+ ready(){
+  if(recovering)return
+  ready=true
+  const u=new URL(location.href)
+  if(u.searchParams.has(retryKey)){u.searchParams.delete(retryKey);history.replaceState(history.state,'',u.href)}
+ }
+}
+import('./app.js?v=__VERSION__').catch(error=>window.vlStartup.fail(error))
+</script>
 <!-- Cloudflare Web Analytics: privacy-first page loads only, not map navigation. -->
 <template id="analytics-beacon"><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"1024126a6efc4a939d1926e17f0c18ba","spa":false}'></script></template>
 <script>
 // Owner tabs carry a short-lived count credential; do not load third-party analytics there.
-(()=>{let owner=false;try{owner=!!sessionStorage.getItem('vl.ownerBadge.v1')}catch{};if(owner)return;
+(()=>{let owner=false;try{owner=!!sessionStorage.getItem('vl.ownerBadge.v1')}catch{};if(owner||new URLSearchParams(location.search).has('__vl_refresh'))return;
  const source=document.getElementById('analytics-beacon').content.querySelector('script'),beacon=document.createElement('script');
  for(const a of source.attributes)beacon.setAttribute(a.name,a.value);document.body.append(beacon);
 })();

@@ -1,3 +1,8 @@
+# 1.10.7 · 22. 12. 2026
+
+- Samoobnovení mapy při výpadku dat či modulů po vydání nové verze; při trvalé chybě tlačítko Zkusit znovu, bez nekonečné smyčky.
+- Předchozí zveřejněný datový balík zůstává k dispozici během dalšího vydání.
+
 # 1.10.6 · 22. 12. 2026
 
 - Výřez mapy přímo v detailu podnětu bez opuštění seznamu.

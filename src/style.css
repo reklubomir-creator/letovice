@@ -553,3 +553,6 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 .owner-count{display:inline-flex;min-width:20px;height:20px;padding:0 4px;justify-content:center;align-items:center;background:#cb2838;color:#fff;border:1px solid #fff8;border-radius:20px;font:bold 11px/1 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px #0005;text-decoration:none}
 #tools .gear-count{position:absolute;top:3px;right:2px;pointer-events:none;z-index:1}
 #panel .owner-feedback-row{display:flex;align-items:center;justify-content:space-between;gap:7px;text-decoration:none}
+
+#startupRetry{padding:10px 20px;min-height:44px;background:var(--gold);color:#18263f;font-weight:700;border-radius:10px}
+#loading #status{max-width:min(90%,560px);text-align:center}

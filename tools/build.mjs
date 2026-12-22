@@ -1,4 +1,5 @@
 import {validateExtract} from "./validate-extract.mjs"
+import {retainPreviousData} from './retain-map-data.mjs'
 import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
@@ -51,7 +52,7 @@ await buildAttributes()
 // Publish restored original data under an unambiguous release path.
 mkdirSync('dist/data/'+version,{recursive:true})
 for(const x of readdirSync('dist/data',{withFileTypes:true}).filter(x=>x.isFile()))cpSync('dist/data/'+x.name,'dist/data/'+version+'/'+x.name)
-for(const x of ['index.html','app.js','sources.html'])writeFileSync('dist/'+x,readFileSync('src/'+x,'utf8').replaceAll('__VERSION__',version))
+for(const x of ['index.html','app.js','sources.html','map-preview.html'])writeFileSync('dist/'+x,readFileSync('src/'+x,'utf8').replaceAll('__VERSION__',version))
 // Version all ES-module imports including the render worker.
 for(const x of readdirSync('dist').filter(x=>x.endsWith('.js'))){
  const path='dist/'+x
@@ -65,3 +66,10 @@ writeFileSync(previewHtml,readFileSync(previewHtml,'utf8').replace('src="map-pre
 writeFileSync('dist/.nojekyll','')
 import {execFileSync} from 'node:child_process'
 execFileSync(process.platform==='win32'?'python':'python3',['tools/archive.py',...photos])
+
+// Keep the previous public snapshot on Pages when available. A transient
+// network failure must not prevent a new functional release from publishing.
+if(process.env.GITHUB_ACTIONS==='true'){
+ try{console.log('Previous map snapshot:',await retainPreviousData({version}))}
+ catch(error){console.warn('Previous snapshot unavailable; automatic startup recovery remains active:',error.message)}
+}

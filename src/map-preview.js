@@ -30,7 +30,7 @@ export async function showPreview(search=location.search){
   c.beginPath();c.moveTo(X,Y);c.lineTo(X-9,Y-15);c.lineTo(X+9,Y-15);c.closePath();c.fill();c.stroke()
   c.beginPath();c.arc(X,Y-22,12,0,Math.PI*2);c.fill();c.stroke()
   c.fillStyle='#fff4db';c.beginPath();c.arc(X,Y-22,4,0,Math.PI*2);c.fill()
-  status.hidden=true;canvas.hidden=false;canvas.dataset.ready='true'
- }catch(error){status.textContent='Výřez se nepodařilo načíst. Celou mapu lze otevřít odkazem.';console.error(error)}
+  status.hidden=true;canvas.hidden=false;canvas.dataset.ready='true';window.vlPreviewReady?.()
+ }catch(error){if(window.vlPreviewRecover)window.vlPreviewRecover(error);else{status.textContent='Výřez se nepodařilo načíst. Celou mapu lze otevřít odkazem.';console.error(error)}}
 }
 if(typeof document!=='undefined')showPreview()
