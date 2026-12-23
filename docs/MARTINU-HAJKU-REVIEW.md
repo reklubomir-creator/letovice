@@ -1,0 +1,6 @@
+# Ve Žlíbku, B. Martinů a U Hájku — pracovní balíček (23. 12. 2026)
+Stav: připraveno k pozdější přejímce; nenasazovat bez schválení.
+- Ve Žlíbku: ortofoto ČÚZK, severní část nemá Street View. Doplňujeme pouze čitelné příjezdové pásy a obratiště, nikoli domnělý chodník.
+- B. Martinů: Street View ze srpna 2026 (LElBpisOQx0-4DmC0w28LA, TWGO5ufHHfL9D_v0pXkTAA, a1qMdOLvEUILhh6Cd8UcGQ) a ortofoto. Ponechána osa, severní podélná stání, vstupní plochy jižní řadové zástavby, nižší ploché střechy. Poloha jednotlivých soukromých schodů není dostatečně přesná pro nový model.
+- U Hájku: panoramata z období stavby (a1qMdOLvEUILhh6Cd8UcGQ, iagUgkEdPh4WZLWLMPJG3Q). Městský projekt https://www.letovice.net/oprava-mistni-komunikace-vodovodu-kanalizace-v-ulici-u-hajku a fotografie https://www.letovice.net/image/4334757/1000/1000/ , https://www.letovice.net/image/4334758/1000/1000/ potvrzují nový souvislý asfalt, oboustrannou zámkovou dlažbu a vstupy. Nedoplňujeme staveniště ani stání na chodník; šířky dle dostupných podkladů přibližné, dokončený stav u všech vjezdů nebyl doložen.
+- Srovnávací výřezy: skutečný lokálně sestavený canvas mapy a ortofoto ČÚZK, stejný výřez. Ortofoto © Zeměměřický úřad, CC BY 4.0.

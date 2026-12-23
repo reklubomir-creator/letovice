@@ -35,13 +35,18 @@ function paper(c,w,h,columns){
 }
 export function drawSurveyedSigns(a,{x,y,stand,nx,ny,plate}){
  const {point,line,s,t}=a,sq=isSquareStand(stand),field=isFieldSign(x,y)
+ const slat=x===-287.2&&y===-3170.59
  const local=albinaSign(x,y)||(x===schoolShelter.sign[0]&&y===schoolShelter.sign[1]?schoolShelter:null)
- if(!sq&&!local&&!field)return false
+ if(!sq&&!local&&!field&&!slat)return false
  const pole=mix(galvanized,a.P.shade,t*.3),ink=mix(edge,a.P.ink,.32)
  line([point(x,y),point(x,y,3.05)],ink,.12*s)
  line([point(x,y,.06),point(x,y,3.02)],pole,.075*s)
  const ticket=(c,w,h)=>paper(c,w,h,local?.timetable||1)
- if(sq||field||local?.school){
+ if(slat){
+  const face=(c,w,h)=>{rect(c,w,h,cream);oval(c,0,-.10*h,w*.81,h*.72,blue);busGlyph(c,w*.73,h*.78,-.13*h)}
+  plate(2.77,.68,.85,.065,face,(c,w,h)=>rect(c,w,h,'#a5acaf'))
+  plate(1.61,.62,.60,.055,ticket,(c,w,h)=>rect(c,w,h,'#97a3a7'))
+ }else if(sq||field||local?.school){
   const front=(c,w,h)=>{
    rect(c,w*.77,h*.84,cream)
    oval(c,0,-.72*h,w*.90,h*.27,blue)

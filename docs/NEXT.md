@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.10
+# Checkpoint 23.12.2026 – 1.10.11
+
+- 23.12.2026 09:23 uživatel schválil celý ranní balík 100 úseků, opravy Bártovy, Albína Krejčího, mostů a podchodu a [nové zázemí a parkoviště Křetínka](PREHRADA-ZAZEMI.md) s informační kartou. Celkem 263 ručně zkontrolovaných úseků. Starší samostatné Na Stráni a ZUŠ zůstávají k přejímce. Další revize po pěti obytnými úseky, čistě lesní spojnice přeskočit.
 
 - Nápověda 23: pouze textový přepis v Hrací kartě od české půlnoci. Č. 24 a obrazové nápovědy 21–24 až 24.12. ve 12:00. Ostatní změny beze změny.
 

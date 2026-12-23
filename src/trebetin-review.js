@@ -1,3 +1,43 @@
+import {smrNorthReview} from './smrzov-sever-review.js'
+export {smrNorthReview}
+import {smrSouthReview} from './smrzov-jih-review.js'
+export {smrSouthReview}
+import {babReview} from './babolky-review.js'
+export {babReview}
+import {podReview} from './podoli-review.js'
+export {podReview}
+import {kladEastReview} from './kladoruby-vychod-review.js'
+export {kladEastReview}
+import {kladReview} from './kladoruby-zapad-review.js'
+export {kladReview}
+import {kochReview} from './kochov-review.js'
+export {kochReview}
+import {novChReview} from './novici-chlum-review.js'
+export {novChReview}
+import {jasReview} from './jasinov-review.js'
+export {jasReview}
+import {zabReview} from './zabludov-review.js'
+export {zabReview}
+import {lhoKneReview} from './lhota-knezevisko-review.js'
+export {lhoKneReview}
+import {mezReview} from './meziricko-review.js'
+export {mezReview}
+import {borSlatReview} from './borova-slatinka-review.js'
+export {borSlatReview}
+import {kroupVysluniReview} from './kroupka-vysluni-review.js'
+export {kroupVysluniReview}
+import {zastChalZahrReview} from './zastavky-chaloupky-zahrady-review.js'
+export {zastChalZahrReview}
+import {bartKostelReview} from './bartova-kostel-review.js'
+export {bartKostelReview}
+import {martHajReview} from './martinu-hajku-review.js'
+export {martHajReview}
+import {klevetovReview} from './klevetov-review.js'
+export {klevetovReview}
+import {zbonekReview} from './zbonek-review.js'
+export {zbonekReview}
+import {brnBrahmReview} from './brnenska-brahmsova-review.js'
+export {brnBrahmReview}
 import {albertAreaReview} from './albert-area-review.js'
 import {capReview} from './capkova-nove-mesto-review.js'
 import {manNerReview} from './manesova-nerudova-review.js'
@@ -48,11 +88,12 @@ export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
 export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
 export const pricniReview=[...pricniEnd,...jeviv,...havir,...krchnak]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview,...smetanovaReview,...alsovaBocniReview,...vyhlidkaStredniReview,...kratkaNovaReview,...sadovaKlasterReview,...albinaReview,...druzstevniReview,...komBezReview,...hasJirReview,...manNerReview,...capReview,...albertAreaReview]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview,...smetanovaReview,...alsovaBocniReview,...vyhlidkaStredniReview,...kratkaNovaReview,...sadovaKlasterReview,...albinaReview,...druzstevniReview,...komBezReview,...hasJirReview,...manNerReview,...capReview,...albertAreaReview,...brnBrahmReview,...zbonekReview,...klevetovReview,...martHajReview,...bartKostelReview,...zastChalZahrReview,...kroupVysluniReview,...borSlatReview,...mezReview,...lhoKneReview,...zabReview,...jasReview,...novChReview,...kochReview,...kladReview,...kladEastReview,...podReview,...babReview,...smrSouthReview,...smrNorthReview]
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')
 export const reviewSheds=combine('sheds')
+export const reviewHouses=combine('houses')
 export const reviewHedges=combine('hedges')
 export const reviewPlanting=combine('planting')
 export const reviewRuts=new Map(combine('ruts').map(r=>[r.roadId,r]))

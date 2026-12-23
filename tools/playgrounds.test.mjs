@@ -10,8 +10,8 @@ const city=prepareCity(read('city'),read('square'))
 const search=makeSearch(city,read('search'))
 const hasBuilding=(x,y)=>city.buildings.some(b=>x>=b.b[0]&&x<=b.b[2]&&y>=b.b[1]&&y<=b.b[3]&&pointIn([x,y],b.rings[0])&&!b.rings.slice(1).some(r=>pointIn([x,y],r)))
 test('children’s playground cards have unique locations, sources and searchable names',()=>{
- assert.equal(playgrounds.length,16)
- assert.equal(new Set(playgrounds.map(p=>p.id)).size,16)
+ assert.equal(playgrounds.length,17)
+ assert.equal(new Set(playgrounds.map(p=>p.id)).size,17)
  for(const p of playgrounds){
   assert.ok(p.sources.every(url=>url.startsWith('https://')))
   assert.ok(search.catalog.byId.has(p.id))

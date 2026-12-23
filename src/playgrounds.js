@@ -27,6 +27,7 @@ const rows=[
  ['lhota','Lhota',49.53666,16.56531,'Lhota u Letovic · orientační poloha','Menší dětské hřiště s houpačkami a lezeckým lanem podle fotokatalogu. Porost zakrývá přesný obrys.',[catalog('lhota-u-letovic',14171)]],
  ['meziricko','Meziříčko',49.567762,16.551562,'Meziříčko · vedle víceúčelového hřiště','Menší dětská plocha vedle samostatného míčového hřiště; na ortofotu je patrná skluzavka.',[directory,municipal+'#page=13'], [[-4.9,-2.0],[-1.7,-4.6],[2.2,-3.5],[3.4,-1.0],[-1.1,3.2],[-4.7,2.1]], [['play',-.7,-.8,2.68]]],
  ['kladoruby','Kladoruby',49.554081,16.608054,'Kladoruby · u obecního sportoviště','Samostatná malá dětská plocha vedle zázemí sportoviště. Pod stromy není celý obrys rozeznatelný.',[directory,municipal+'#page=13'], [[-2.8,-1.3],[.4,-4.1],[3.3,-1.0],[4.0,2.3],[.7,3.8],[-2.4,2.5]]],
+ ['zabludov','Zábludov',49.54105202,16.54602789,'Vedle obecní budovy u severní odbočky','Travnaté hřiště s dřevěnou sestavou, kolotočem a vahadlem; podle Street View 08/2026.', ['https://www.google.com/maps?layer=c&cbll=49.541196,16.546236&cbp=12,180,0,0,0'], [[-4,-3],[3.5,-3],[3.0,6],[-4.5,6]], [['wood',-1.6,1.9,1.57],['merry',1,-1.6,0],['seesaw',.9,4.2,0]]],
  ['zbonek','Zboněk',49.52316,16.58488,'Zboněk · u Svitavy','Obnovené hřiště: skluzavka s lezením, houpačky, kolotoč a pružinová houpadla.', ['https://zbonekaklevetov.cz/zajimavosti/hriste/'], [[-5.2,-3.9],[4.5,-5.5],[7.9,2.0],[3.9,6.7],[-2.8,4.5]], [['play',1.2,-2.5,2.66],['swing',4.5,.9,.20],['merry',-.9,1.4,0],['rocker',2.5,3.2,0]]]
 ]
 export const playgrounds=rows.map(([key,label,lat,lon,sub,text,sources,rings=[],pieces=[],extraPads=[]])=>{
@@ -45,7 +46,7 @@ export function drawPlaygroundSurfaces(a){
  const {s,P,point,visible,poly}=a
  if(s<.42)return
  const fill=mix(P.pave,P.snow,.79),edge=mix(P.edge,P.snow,.72)
- for(const p of playgrounds)if(p.ring.length&&visible(...point(p.x,p.y),27*s))
+ for(const p of playgrounds)if(p.key!=='zabludov'&&p.ring.length&&visible(...point(p.x,p.y),27*s))
   for(const r of [p.ring,...p.extraPads])poly(r.map(q=>point(...q)),p.key==='u-kralovce'?mix('#e1d8c6',P.snow,.53):fill,edge,Math.max(.4,s*.13))
 }
 export function drawPublicPlayEquipment(a){

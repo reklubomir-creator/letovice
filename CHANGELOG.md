@@ -1,3 +1,9 @@
+# 1.10.11 · 23. 12. 2026
+
+- Souhrnná uživatelem schválená revize 100 zastavěných úseků (celkem 263), včetně propojky TYLEX, Bártovy, obou mostů u Zastávky a pěšího podchodu.
+- Nové sociální zázemí a celé parkoviště u Křetínky ve Vranové podle fotografií ze slavnostního otevření; pěší štěrková plocha bez parkování, kládové lavičky a informační karta budovy.
+- Adventní termíny, měření návštěvnosti, radar letadel a ostatní schválené funkce zachovány.
+
 # 1.10.10 · 23. 12. 2026
 
 - Zabezpečené vlastní relé ADSB.lol, sdílený dvouminutový limit a bezpečná diagnostika. Produkční připojení ověřeno; ikona letadel znovu dostupná na pravé liště. Aktualizace dat nejvýše po dvou minutách. Žádné jiné změny mapy.

@@ -1,3 +1,23 @@
+import {smrNorthReview} from '../src/smrzov-sever-review.js'
+import {smrSouthReview} from '../src/smrzov-jih-review.js'
+import {babReview} from '../src/babolky-review.js'
+import {podReview} from '../src/podoli-review.js'
+import {kladEastReview} from '../src/kladoruby-vychod-review.js'
+import {kladReview} from '../src/kladoruby-zapad-review.js'
+import {kochReview} from '../src/kochov-review.js'
+import {novChReview} from '../src/novici-chlum-review.js'
+import {jasReview} from '../src/jasinov-review.js'
+import {zabReview} from '../src/zabludov-review.js'
+import {lhoKneReview} from '../src/lhota-knezevisko-review.js'
+import {mezReview} from '../src/meziricko-review.js'
+import {borSlatReview} from '../src/borova-slatinka-review.js'
+import {kroupVysluniReview} from '../src/kroupka-vysluni-review.js'
+import {zastChalZahrReview} from '../src/zastavky-chaloupky-zahrady-review.js'
+import {bartKostelReview} from '../src/bartova-kostel-review.js'
+import {martHajReview} from '../src/martinu-hajku-review.js'
+import {klevetovReview} from '../src/klevetov-review.js'
+import {zbonekReview} from '../src/zbonek-review.js'
+import {brnBrahmReview} from '../src/brnenska-brahmsova-review.js'
 import {albertAreaReview} from '../src/albert-area-review.js'
 import {capReview} from '../src/capkova-nove-mesto-review.js'
 import test from 'node:test'
@@ -66,7 +86,7 @@ test('Polní batch contains five more bounded sections and preserves its streets
   assert.equal(l.bridge,line[3])
  }
  assert.equal(c.lines.find(q=>q.id===849162832).bridge,1)
- assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520,260571562,260571806,394959513,868696179,394959852,1330868155,...jevicskaTownReview.flatMap(s=>s.flatRoofs??[]),...smetanovaReview.flatMap(s=>s.flatRoofs??[]),...alsovaBocniReview.flatMap(s=>s.flatRoofs??[]),...vyhlidkaStredniReview.flatMap(s=>s.flatRoofs??[]),...kratkaNovaReview.flatMap(s=>s.flatRoofs??[]),...sadovaKlasterReview.flatMap(s=>s.flatRoofs??[]),...albinaReview.flatMap(s=>s.flatRoofs??[]),...druzstevniReview.flatMap(s=>s.flatRoofs??[]),...komBezReview.flatMap(s=>s.flatRoofs??[]),...hasJirReview.flatMap(s=>s.flatRoofs??[]),...manNerReview.flatMap(s=>s.flatRoofs??[])].sort())
+ assert.deepEqual([...reviewFlatRoofs].sort(),[394959641,394959650,686827977,686827978,394959487,394959521,394959846,394959889,394959520,260571562,260571806,394959513,868696179,394959852,1330868155,...jevicskaTownReview.flatMap(s=>s.flatRoofs??[]),...smetanovaReview.flatMap(s=>s.flatRoofs??[]),...alsovaBocniReview.flatMap(s=>s.flatRoofs??[]),...vyhlidkaStredniReview.flatMap(s=>s.flatRoofs??[]),...kratkaNovaReview.flatMap(s=>s.flatRoofs??[]),...sadovaKlasterReview.flatMap(s=>s.flatRoofs??[]),...albinaReview.flatMap(s=>s.flatRoofs??[]),...druzstevniReview.flatMap(s=>s.flatRoofs??[]),...komBezReview.flatMap(s=>s.flatRoofs??[]),...hasJirReview.flatMap(s=>s.flatRoofs??[]),...manNerReview.flatMap(s=>s.flatRoofs??[]),...brnBrahmReview.flatMap(s=>s.flatRoofs??[]),...zbonekReview.flatMap(s=>s.flatRoofs??[]),...martHajReview.flatMap(s=>s.flatRoofs??[]),...zastChalZahrReview.flatMap(s=>s.flatRoofs??[]),...kroupVysluniReview.flatMap(s=>s.flatRoofs??[]),...zabReview.flatMap(s=>s.flatRoofs??[]),...novChReview.flatMap(s=>s.flatRoofs??[])].sort())
  for(const id of reviewFlatRoofs) assert.ok(c.buildings.some(b=>b.id===id),String(id))
 })
 
@@ -112,7 +132,7 @@ test('The fifth batch adds five measured reaches and retains Příční’s mapp
 
 test('Havírna has five bounded reaches and no new routable road or automatic parking',()=>{
  assert.equal(havirnaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!havirnaWestNorthReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,30)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!havirnaWestNorthReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,30)
  for(const id of new Set(havirnaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -134,7 +154,7 @@ test('The Havírna apron joins both existing branches as one paved ring',()=>{
 
 test('West and north Havírna add five reviewed reaches without new routes or parking',()=>{
  assert.equal(havirnaWestNorthReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,35)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!jevicskaNorthReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,35)
  for(const id of new Set(havirnaWestNorthReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -146,7 +166,7 @@ test('West and north Havírna add five reviewed reaches without new routes or pa
 
 test('Jevíčská and its north continuation add five measured sections without new routes',()=>{
  assert.equal(jevicskaNorthReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,40)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!northInfillReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,40)
  for(const id of new Set(jevicskaNorthReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -172,7 +192,7 @@ test('Visible house approaches on north Jevíčská are painted, not new routes 
 
 test('The north extension adds five sections and recolours only surveyed access spans',()=>{
  assert.equal(northInfillReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,45)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)&&!jevicskaTownReview.includes(s)).map(s=>s.name)).size,45)
  for(const id of new Set(northInfillReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -189,7 +209,7 @@ test('The north extension adds five sections and recolours only surveyed access 
 
 test('The Jevíčská return covers five streetside sections and the existing footway',()=>{
  assert.equal(jevicskaTownReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)).map(s=>s.name)).size,50)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)&&!vDomkachEastReview.includes(s)).map(s=>s.name)).size,50)
  for(const id of new Set(jevicskaTownReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -203,7 +223,7 @@ test('The Jevíčská return covers five streetside sections and the existing fo
 
 test('East V domkách and adjoining residential blocks add five display-only sections',()=>{
  assert.equal(vDomkachEastReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)).map(s=>s.name)).size,55)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)&&!devatehoKvetnaReview.includes(s)).map(s=>s.name)).size,55)
  for(const id of new Set(vDomkachEastReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -223,7 +243,7 @@ test('East V domkách and adjoining residential blocks add five display-only sec
 
 test('The 9. května batch protects the route network and the grass at the junction',()=>{
  assert.equal(devatehoKvetnaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)).map(s=>s.name)).size,60)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)&&!uKoupalisteReview.includes(s)).map(s=>s.name)).size,60)
  for(const id of new Set(devatehoKvetnaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -263,7 +283,7 @@ import {koupalisteUnmarkedLots,koupalisteClayCourts,koupalisteReviewedPaths,koup
 
 test('Five pool approaches do not add lanes, parking bays or change pool outlines',()=>{
  assert.equal(uKoupalisteReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)).map(s=>s.name)).size,65)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)&&!rekreacniAbovePoolReview.includes(s)).map(s=>s.name)).size,65)
  for(const id of new Set(uKoupalisteReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -297,7 +317,7 @@ test('The larger tennis lot and its west approach meet without a snow gap',()=>{
 
 test('The five residential Rekreační reaches keep the street network and do not invent parking',()=>{
  assert.equal(rekreacniAbovePoolReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)).map(s=>s.name)).size,70)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)&&!krchnakaResidentialReview.includes(s)).map(s=>s.name)).size,70)
  for(const id of new Set(rekreacniAbovePoolReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),line=raw.lines.find(q=>q[0]===id)
   assert.ok(l&&line)
@@ -320,7 +340,7 @@ test('The five residential Rekreační reaches keep the street network and do no
 
 test('Krchňáka keeps both branches and the previous northern review; the paved aprons reach mapped roads',()=>{
  assert.equal(krchnakaResidentialReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)).map(s=>s.name)).size,75)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)&&!purkynovaEastReview.includes(s)).map(s=>s.name)).size,75)
  for (const id of new Set(krchnakaResidentialReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -344,7 +364,7 @@ test('Krchňáka keeps both branches and the previous northern review; the paved
 
 test('Eastern Purkyňova fills visual gaps without adding roads, parked cars or private paths to routing',()=>{
  assert.equal(purkynovaEastReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)).map(s=>s.name)).size,80)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)&&!smetanovaReview.includes(s)).map(s=>s.name)).size,80)
  for(const id of new Set(purkynovaEastReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -361,7 +381,7 @@ test('Eastern Purkyňova fills visual gaps without adding roads, parked cars or 
 
 test('Smetanova adds five residential sections, preserving the original streets and accessible topology',()=>{
  assert.equal(smetanovaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)).map(s=>s.name)).size,85)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)&&!alsovaBocniReview.includes(s)).map(s=>s.name)).size,85)
  for(const id of new Set(smetanovaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -384,7 +404,7 @@ test('Completed Jevíčská sidewalk repair uses pavers, not gravel, on the mapp
 
 test('Alšova and Boční add five residential sections and retain the original graph',()=>{
  assert.equal(alsovaBocniReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)).map(s=>s.name)).size,90)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)&&!vyhlidkaStredniReview.includes(s)).map(s=>s.name)).size,90)
  for(const id of new Set(alsovaBocniReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -396,7 +416,7 @@ test('Alšova and Boční add five residential sections and retain the original 
 })
 test('Na Vyhlídce and Střední add five measured residential sections without traffic changes',()=>{
  assert.equal(vyhlidkaStredniReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)).map(s=>s.name)).size,95)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)&&!kratkaNovaReview.includes(s)).map(s=>s.name)).size,95)
  for(const id of new Set(vyhlidkaStredniReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -408,19 +428,19 @@ test('Na Vyhlídce and Střední add five measured residential sections without 
  }
 })
 
-test('Na Vyhlídce at Alšova retains only the surveyed south-east zebra on Bártova',async()=>{
+test('Na Vyhlídce at Alšova retains only the surveyed north-west zebra on Bártova',async()=>{
  const {prepareCity,transportDetails}=await import('../src/topology.js')
  const scene=prepareCity(raw,j('square'))
  const zebras=transportDetails(scene.lines,scene.props,scene.buildings,scene.zones).zebras
  const nearby=zebras.filter(z=>Math.hypot(z.x-597,z.y-42)<15)
  assert.equal(nearby.length,1)
- assert.ok(Math.hypot(nearby[0].x-600.73,nearby[0].y-44.61)<.2)
- assert.equal(scene.props.filter(([k,x,y])=>k==='crossing'&&Math.hypot(x-593.58,y-38.69)<.2).length,0)
+ assert.ok(Math.hypot(nearby[0].x-593.58,nearby[0].y-38.69)<.2)
+ assert.equal(scene.props.filter(([k,x,y])=>k==='crossing'&&Math.hypot(x-600.73,y-44.61)<.2).length,0)
 })
 
 test('Krátká and Nová add five street sections with unchanged roads and non-routing paved access',()=>{
  assert.equal(kratkaNovaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)).map(s=>s.name)).size,100)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)&&!sadovaKlasterReview.includes(s)).map(s=>s.name)).size,100)
  for(const id of new Set(kratkaNovaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -435,7 +455,7 @@ test('Krátká and Nová add five street sections with unchanged roads and non-r
 test('Sadová and Pod Klášterem add five reviewed reaches without new routes or automatic parking',()=>{
  assert.equal(sadovaKlasterReview.length,5)
  assert.equal(c.lines.find(l=>l.id===282549730).w,3.3)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)).map(s=>s.name)).size,105)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)&&!albinaReview.includes(s)).map(s=>s.name)).size,105)
  for(const id of new Set(sadovaKlasterReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -449,7 +469,7 @@ test('Sadová and Pod Klášterem add five reviewed reaches without new routes o
 
 test('Albína Krejčího adds five reviewed reaches and leaves route axes unchanged',()=>{
  assert.equal(albinaReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)).map(s=>s.name)).size,110)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)&&!druzstevniReview.includes(s)).map(s=>s.name)).size,110)
  for(const id of new Set(albinaReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -465,7 +485,7 @@ test('Albína Krejčího adds five reviewed reaches and leaves route axes unchan
 
 test('Družstevní and Průchodní add five measured residential sections with existing driving paths',()=>{
  assert.equal(druzstevniReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)).map(s=>s.name)).size,115)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)&&!komBezReview.includes(s)).map(s=>s.name)).size,115)
  for(const id of new Set(druzstevniReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id), row=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),row[4].map(v=>v/10))
@@ -481,7 +501,7 @@ test('Družstevní and Průchodní add five measured residential sections with e
 
 test('Komenského and Bezručova add five bounded sections with existing driving axes',()=>{
  assert.equal(komBezReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)).map(s=>s.name)).size,120)
+ assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)&&!manNerReview.includes(s)&&!hasJirReview.includes(s)).map(s=>s.name)).size,120)
  for(const id of new Set(komBezReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id)
   assert.deepEqual(l.pts.flat(),r[4].map(v=>v/10))

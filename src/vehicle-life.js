@@ -1,3 +1,4 @@
+import {zbonekTruckRest} from './klevetov-review.js'
 import {dopazTruckYard} from './prazska-front.js'
 import {squareParkingId,pointIn,random,distancePath,clamp,intersects} from './geo.js'
 import {roadOverlap} from './road-collision.js'
@@ -54,8 +55,8 @@ export function parkingCategory(zone,buildings){
 export function parkedVehicles(data){
  const all=[],furniture=(data.props||[]).filter(([k])=>['waste_basket','fire_hydrant','bicycle_parking'].includes(k))
  for(const z of data.zones.filter(z=>z.k==='parking'&&!z.noAutoParking)){
-  if(z.id===dopazTruckYard.id){
-   const slots=dopazTruckYard.slots
+  if(z.id===dopazTruckYard.id||z.id===zbonekTruckRest.id){
+   const slots=z.id===zbonekTruckRest.id?zbonekTruckRest.slots:dopazTruckYard.slots
    const r=random(z.id)
    for(const [x,y,angle,kind] of slots){
     const dx=Math.cos(angle),dy=Math.sin(angle),L=kind==='semi'?8.1:kind==='bus'?5.2:2.4,W=kind==='car'?1.1:1.3
@@ -63,7 +64,7 @@ export function parkedVehicles(data){
     if(!footprint.every(p=>inZone(p,z)))continue
     if(data.lines.some(l=>['primary','service'].includes(l.k)&&intersects(l.b,[x-L-5,y-L-5,x+L+5,y+L+5])&&footprint.some(p=>l.pts.slice(1).some((q,i)=>gap(p,l.pts[i],q)<(l.w||3)/2+.4))))continue
     if(all.some(v=>Math.hypot(v.x-x,v.y-y)<(kind==='car'?3:4)))continue
-    all.push({x,y,angle,color:kind==='semi'?4:Math.floor(r()*600),occupancy:r(),lot:z.id,heavy:kind==='semi',depot:kind==='bus',truckYard:true,path:distancePath([[x-dx*10,y-dy*10],[x+dx*10,y+dy*10]]),at:10})
+    all.push({x,y,angle,color:kind==='semi'&&z.id!==zbonekTruckRest.id?4:Math.floor(r()*600),occupancy:r(),lot:z.id,heavy:kind==='semi',depot:kind==='bus',truckYard:true,path:distancePath([[x-dx*10,y-dy*10],[x+dx*10,y+dy*10]]),at:10})
    }
    continue
   }

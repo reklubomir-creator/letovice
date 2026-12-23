@@ -1,3 +1,4 @@
+import {zastavkyRoadLevel} from './zastavky-bridges.js'
 import {halasovaRoadLevel} from './halasova-bridges.js'
 import {paintRybnikyFigures} from './rybniky-nativity.js'
 import {eventAt} from './square-december-events.js'
@@ -209,7 +210,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13)
   X=pose.x;Y=pose.y;tx=pose.dx;ty=pose.dy
  }
- const roadLevel=train||extra.parked?null:halasovaRoadLevel(M.height,X,Y)
+ const roadLevel=train||extra.parked?null:(halasovaRoadLevel(M.height,X,Y)??zastavkyRoadLevel(M.height,X,Y))
  const lift=train?carriage.point(0)[2]-(M.height(X,Y)-329)*.68/.89:roadLevel==null?0:(roadLevel-M.height(X,Y))*.68/.89
  const [x,y]=screen(X,Y,lift)
  if(x< -22*z||x>M.w+22*z||y< -16*z||y>M.h+16*z)return
@@ -279,7 +280,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  const ends=vehicleLampEnds({train,engine,tail:extra.tail,parked:extra.parked})
  if(ends.front&&hi>=L&&M.t>.20&&z>.65){
   const reach=train?15:9,spread=train?3.5:2.8
-  const world=(u,v)=>{const a=X+tx*u-ty*v,b=Y+ty*u+tx*v;const h=roadLevel==null?null:halasovaRoadLevel(M.height,a,b);return screen(a,b,h==null?0:(h-M.height(a,b))*.68/.89)}
+  const world=(u,v)=>{const a=X+tx*u-ty*v,b=Y+ty*u+tx*v;const h=roadLevel==null?null:(halasovaRoadLevel(M.height,a,b)??zastavkyRoadLevel(M.height,a,b));return screen(a,b,h==null?0:(h-M.height(a,b))*.68/.89)}
   const start=world(L,0),end=world(L+reach,0)
   const g=c.createLinearGradient(...start,...end)
   g.addColorStop(0,'rgba(255,235,174,'+(.34*M.t)+')');g.addColorStop(1,'rgba(255,235,174,0)')

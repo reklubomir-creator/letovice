@@ -1,0 +1,2 @@
+# Dolní Smržov – jih a střed
+Pět návrhů podle ČÚZK ortofota a Google Street View, srpen 2025/26. Snímky ověřeny z veřejných silnic. Silnice 36829 má nepřerušené bílé krajní čáry, nikoli dělicí čáru; zachovány silniční oblouky. Doplněné skutečné vjezdy, travnaté pásy, zpevněné předprostory, nízké domy, hospodářská zástavba a sportoviště včetně oplocení, sítě a malé lávky. Žádné generované parkování na přidaných soukromých plochách. Návrh nepublikován.

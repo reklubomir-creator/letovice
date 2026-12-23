@@ -135,8 +135,8 @@ function clearFurniture(data,find){
 export function prepareCity(city,sq,levels={}){
  const data=cityData(city,sq),{lines,buildings}=data
  // Na Vyhlídce / Alšova: ČÚZK and the owner's review show only the
- // south-east zebra across Bártova. Remove the duplicate north-west marker.
- data.props=data.props.filter(([k,x,y])=>k!=='crossing'||Math.hypot(x-593.58,y-38.69)>.2)
+ // north-west zebra across Bártova and one at the chestnut. Remove duplicates.
+ data.props=data.props.filter(([k,x,y])=>k!=='crossing'||(Math.hypot(x-600.73,y-44.61)>.2&&Math.hypot(x-686.65,y-109.91)>.2))
 
  data.zones.push(valeaParking)
  // The attached photographed garage is not in the base extract. Keep
@@ -155,6 +155,11 @@ export function prepareCity(city,sq,levels={}){
   l.level=t
   if(isWater(l)&&(['culvert','yes','flooded'].includes(t.tunnel)||t.covered==='yes'))l.buried=true
   if(t.bridge&&t.bridge!=='no'&&l.id>0)l.bridge=1
+ }
+ for(const l of lines){
+  if(l.id===147029247||l.id===1041220273)l.level={...l.level,layer:1,bridge:'yes',railing:'yes'}
+  if(l.id===1325496506)l.level={...l.level,layer:1,bridge:'yes'}
+  if(l.id===1168442912)l.level={...l.level,layer:0}
  }
  const find=index(lines.filter(l=>isRoad(l)||l.k==='rail'||l.k==='platform'))
  const extra=[]
@@ -244,6 +249,8 @@ export function transportDetails(lines,props=[],buildings=[],zones=[]){
   let best=null
   for(const e of roadFind([x,y],6)){
    const n=nearest([x,y],e)
+   if(Math.hypot(x-593.58,y-38.69)<.4&&e.l.id!==366767628)continue
+   if(Math.hypot(x-693.14,y-105.3)<.4&&e.l.id!==36932445)continue
    if(n.d<=Math.max(3,e.l.w/2)&&(!best||n.d<best.d))best={...n,w:e.l.w}
   }
   return best?{x:best.q[0],y:best.q[1],angle:best.angle,w:best.w}:{x,y,angle:t,w:5}
