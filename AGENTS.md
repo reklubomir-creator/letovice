@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 17:40:47 | 1.10.15 | uživatel výslovně schválil scénu Polévka pro chudé a bohaté podle fotografií minulého ročníku, 135 stylizovaných návštěvníků, dva zastřešené stánky, kapelu, Betlémské světlo a jmelí; pouze 24.12.2026 12:00–14:00 SEČ. [Podklady a plakát](docs/CHRISTMAS-SOUP-2026.md). Bez změn adventních termínů, uličních revizí, radaru a analytiky.
+
 1. Začni [aktuálním stavem](docs/NEXT.md). Ověř HEAD, pracovní změny, package.json a jednou stav nasazení. Čti jen příslušnou etapu ROADMAP a potřebné položky CODE_MAP v docs/. Používej rg, symboly a krátké rozsahy. Velká data i logy filtruj lokálně, neopakuj čtení.
 - 22.12.2026 12:43: uživatel požaduje odstranit nesourodé překrývání cest v jihozápadním ústí parkoviště Nové Město. Jedna souvislá plocha dle ortofota a panoramatu, bez změny dopravního režimu.
 - 22.12.2026 12:34: západní Čapkova znovu podle Street View: skutečná dvě podlaží, bílá vila s terasou, sousední štít. Stání u zbrojnice jen skutečné navázané na cestu; ostrůvky zakulatit a zachovat skutečnou dlažbu.

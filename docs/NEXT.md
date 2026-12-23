@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.14
+# Checkpoint 23.12.2026 – 1.10.15
+
+- 23.12.2026 17:40 uživatel schválil [štědrodenní polévku](CHRISTMAS-SOUP-2026.md) ve formě historicky doložené stylizované scény (135 návštěvníků). 24.12. 12:00–14:00 SEČ. Advent nadále dle původního harmonogramu; podchod Pražská zůstává samostatnou revizí k přejímce.
 
 - 23.12.2026 17:19 uživatel schválil společné vydání označníku Albert a vánoční výzdoby náměstí podle jeho fotografií. Zvonička na místě západního sněhuláka, fiktivní socha z náměstí odstraněna. [Doklady](SQUARE-DECEMBER-PHOTOS.md). 333 úseků + hřbitov beze změny. Rozsviťme Česko je samostatný návrh, čeká na vyjádření pořadatelů.
 

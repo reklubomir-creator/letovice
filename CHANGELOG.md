@@ -1,3 +1,8 @@
+# 1.10.15 · 23. 12. 2026
+
+- Polévka pro chudé a bohaté podle fotografií ročníku 2025: dva tmavé stánky u radnice, kapela, Betlémské světlo, jmelí, 135 stylizovaných návštěvníků; karta s oficiální pozvánkou a plakátem.
+- Scéna bude podle schválení uživatele 24. 12. od 12:00 do 14:00 českého času; stávající adventní termíny a ostatní funkce beze změny.
+
 # 1.10.14 · 23. 12. 2026
 
 - Zadní kulatý svítící označník Albert SUPERMARKET se dvěma stojinami, poloha dle uživatele.

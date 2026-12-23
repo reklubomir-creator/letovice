@@ -2,7 +2,7 @@ import {centerUnderpassInterior,centerUnderpassRampHeight} from './center-road-f
 import {zastavkyRoadLevel} from './zastavky-bridges.js'
 import {halasovaRoadLevel} from './halasova-bridges.js'
 import {paintRybnikyFigures} from './rybniky-nativity.js'
-import {eventAt} from './square-december-events.js'
+import {eventAt,decemberVisitors} from './square-december-events.js'
 import {sweeperRoutes,sweeperDaylight,sweeperFrame,sweeperProfile} from './street-sweeper.js'
 import {animatedTownHallFlags} from './town-hall-cloth.js'
 import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
@@ -109,6 +109,12 @@ export function person(M,world,x,y,seed,time,freeze=false,heading=[1,0],profile=
   const wave=Math.max(0,Math.sin(profile.throwPhase*Math.PI/.30))*1.6*(profile.throwPhase<.30?1:0)
   line(side*1.05,6.6,side*(1.9+wave),5.4+wave,col,.95)
   oval(side*(1.9+wave),5.4+wave,.28,.3,skin)
+ }
+ if(profile.soupBowl&&!stroller&&!cane){
+  // Visitor cradles a small bowl of soup in both hands.
+  line(-1.0,6.6,-.62,5.25,col,.92);line(1.0,6.6,.62,5.25,col,.92)
+  oval(-.63,5.20,.24,.25,skin);oval(.63,5.20,.24,.25,skin)
+  oval(0,5.02,.76,.32,'#d7e0e3');oval(0,5.20,.62,.18,'#b48449')
  }
  if(profile.talking){
   const wave=Math.sin(time*3+seed)*.55
@@ -952,7 +958,7 @@ export function animate(M){
   }
   parkedDraws.push(...winter(time,activity))
   const december=eventAt(Math.floor(Date.now()/60000))
-  if(december&&s>=1.38&&intersects(walkBounds,[-52,-16,10,10])){
+  if(december&&s>=1.38&&intersects(walkBounds,[-52,-16,32,20])){
    for(const {p,w,d,kind} of december.props){
     for(const offset of [-.30,0,.30])parkedDraws.push({p:[p[0]+w*offset,p[1]],r:d*.52,draw:()=>{}})
     if(config.motion&&['food','soup','drink'].includes(kind))parkedDraws.push({p,r:0,draw:()=>{
@@ -962,11 +968,22 @@ export function animate(M){
      }
     }})
    }
-   for(const [i,p] of december.visitors.entries()){
-    if(!inside(p,walkBounds)||!clearance.safe(p,.42)||clearance.inRoad(p)||!roomFor(p,.42,parkedDraws.map(o=>({p:o.p,r:o.r??.7}))))continue
-    const [u,v]=M.screen(...p),profile=pedestrianProfile(950+i,false,true)
-    parkedDraws.push({p,r:.47,draw:()=>person(M,p,u,v,950+i,time,true,[i%3?-1:1,0],profile)})
+   const occupied=parkedDraws.map(o=>({p:o.p,r:o.r??.7}))
+   let present=0
+   for(const [i,p] of decemberVisitors(december,clearance).entries()){
+    if(present>=(december.crowdLimit??Infinity))break
+    if(!inside(p,walkBounds)||!clearance.safe(p,.42)||clearance.inRoad(p)||!roomFor(p,.42,occupied))continue
+    const [u,v]=M.screen(...p),profile=pedestrianProfile(950+i,december.key==='stedrodenni-polevka',december.key!=='stedrodenni-polevka')
+    if(december.key==='stedrodenni-polevka'){profile.winterCoat=true;profile.soupBowl=i%3===0;if(i%4!==0)profile.coat=['#373f45','#555c66','#596e69','#3d4c61','#774d45','#565456'][i%6]}
+    const r=profile.type==='stroller'?.60:.47
+    if(!roomFor(p,r,occupied))continue
+    const target=december.props.filter(o=>o.kind==='soup'||o.kind==='music'||o.kind==='lantern').sort((a,b)=>Math.hypot(p[0]-a.p[0],p[1]-a.p[1])-Math.hypot(p[0]-b.p[0],p[1]-b.p[1]))[0]
+    const [U,V]=target?M.screen(...target.p):[u+(i%3?-1:1),v],L=Math.hypot(U-u,V-v)||1
+    const heading=[(U-u)/L,(V-v)/L]
+    parkedDraws.push({p,r,draw:()=>person(M,p,u,v,950+i,time,true,heading,profile)})
+    occupied.push({p,r});present++
    }
+   M.animationStats={...M.animationStats,decemberVisitors:present}
   }
   M.animationStats={...M.animationStats,decemberScene:december?.key??null}
   const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!walkerIndoors(a)&&!centerUnderpassInterior(a.p)):[]
