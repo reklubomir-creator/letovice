@@ -1,8 +1,8 @@
-# Checkpoint 23.12.2026 – 1.10.9
+# Checkpoint 23.12.2026 – 1.10.10
 
 - Nápověda 23: pouze textový přepis v Hrací kartě od české půlnoci. Č. 24 a obrazové nápovědy 21–24 až 24.12. ve 12:00. Ostatní změny beze změny.
 
-- Radar letadel dočasně skrytý podle uživatele: veřejné API nemá CORS, samostatné relé vrací 503 / upstream 429. Aktivovat až po prokázání bezpečného, spolehlivého zdroje a povolení jeho veřejného použití.
+- Radar letadel: ADSB.lol klíč uložený jako šifrovaný Secret, 1 000 požadavků/den, vlastní sdílené relé a dvouminutový limit. Produkční Worker 40254d94 po opravě kompatibility vrací HTTP 200 s aktuálními daty; ikona obnovena. [Podklady](../RADAR.md).
 
 - Oprava opakovaného selhání načtení po publikaci nové verze: jednorázová automatická obnova celého dokumentu s obejitím cache, opakování datového požadavku a zachování předchozího veřejného datového balíku. Bez směšování dat mezi verzemi.
 

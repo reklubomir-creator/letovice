@@ -2,9 +2,9 @@ import {clock} from './weather.js'
 import {aircraftName,airlineName,textField,routeLookup} from './air-info.js'
 const flightMap='https://www.flightradar24.com/49.55,16.57/11'
 const radius=25
-// Set only after validating a reliable, licensed HTTPS Worker /api/obloha and CORS.
-// Empty configuration keeps the public feature disabled; do not use a shared CORS proxy.
-const ownRadar=''
+// Public read-only HTTPS relay; the provider key stays in the server Secret.
+const ownRadar='https://letovice-radar.rek-lubomir.workers.dev/api/obloha'
+const freshnessMs=165000
 const format=n=>n.toLocaleString('cs-CZ')
 export function retryDelay(raw,now){
  const t=raw?.trim()
@@ -50,9 +50,9 @@ export function publicFeed(data,now){
  }
  return {time:stamp,flights:flights.sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))}
 }
-export function aircraftPanel(M,{open,close,active,panel,element,small}){
+export function aircraftPanel(M,{open,close,active,panel,element,small},endpoint=ownRadar){
  const button=document.getElementById('air')
- if(!ownRadar)return
+ if(!endpoint)return
  button.hidden=false;button.disabled=false
  let last=null,retry=0,pending=false,failed=false
  const lookup=routeLookup()
@@ -68,23 +68,23 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
    if(!box.isConnected)return
    box.replaceChildren()
    const now=Date.now()
-   if(!last||Math.abs(last.time-now)>90000){
+   if(!last||Math.abs(last.time-now)>freshnessMs){
     element('p',box,pending?'Načítám hlášené polohy…':'Aktuální letecká data jsou dočasně nedostupná.')
     if(last)element('small',box,'Poslední úspěšné hlášení: '+clock(last.time)+' (již neaktuální)')
     if(retry>now&&!pending)element('small',box,'Další pokus v '+clock(retry))
     return
    }
-   const flights=last.flights.filter(f=>now-f.time<90000)
+   const flights=last.flights.filter(f=>now-f.time<freshnessMs)
    const canvas=element('canvas',box,null,'radar')
    canvas.width=canvas.height=480;canvas.setAttribute('aria-label','Polohy letadel v okolí Letovic')
    radar(canvas,flights)
-   element('small',box,'Hlášení v '+clock(last.time)+' · pouze zachycené civilní lety')
+   element('small',box,'Hlášení v '+clock(last.time)+' · obnova cca každé 2 min · civilní lety')
    if(typeof last.source?.name==='string'){
-    const source=element('small',box,'Zdroj: '+last.source.name)
+    const source=element('small',box,'Zdroj: '+last.source.name+(last.source.license?' · '+last.source.license:''))
     try{const url=new URL(last.source.url);if(url.protocol==='https:')link(source,' ↗',url.href)}catch{}
    }
    if(failed)element('small',box,'Aktualizace se nezdařila; zobrazeno poslední čerstvé hlášení.')
-   if(!flights.length)element('p',box,failed?'V posledním čerstvém hlášení nebylo zachyceno žádné letadlo.':'V okruhu 25 km od Letovic se aktuálně nenachází žádné hlášené letadlo.')
+   if(!flights.length)element('p',box,failed?'V posledním čerstvém hlášení nebylo zachyceno žádné letadlo.':'V posledním hlášení nebylo v okruhu 25 km zachyceno žádné civilní letadlo.')
    for(const f of flights){
     const row=element('div',box,null,'flight')
     element('strong',row,[f.name||'Let bez označení',airlineName(f)].filter(Boolean).join(' · '))
@@ -102,17 +102,17 @@ export function aircraftPanel(M,{open,close,active,panel,element,small}){
   async function refresh(){
    if(!box.isConnected||document.hidden)return
    if(!pending&&Date.now()>=retry){
-    const interval=45000
+    const interval=30000
     pending=true;retry=Date.now()+interval;draw()
     try{
-     const r=await fetch(ownRadar,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
+     const r=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8500)})
      if(!r.ok){
       const now=Date.now();retry=Math.max(retry,now+retryDelay(r.headers.get('Retry-After'),now))
       throw Error('Feed unavailable')
      }
      const data=await r.json()
      if(!Number.isFinite(data.time)||!Array.isArray(data.flights))throw Error('Invalid feed')
-     if(Math.abs(data.time-Date.now())>90000)throw Error('Stale feed')
+     if(Math.abs(data.time-Date.now())>freshnessMs)throw Error('Stale feed')
      last=data;failed=false
     }catch{failed=true;retry=Math.max(retry,Date.now()+interval)}
     finally{pending=false}

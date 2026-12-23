@@ -1,3 +1,7 @@
+# 1.10.10 · 23. 12. 2026
+
+- Zabezpečené vlastní relé ADSB.lol, sdílený dvouminutový limit a bezpečná diagnostika. Produkční připojení ověřeno; ikona letadel znovu dostupná na pravé liště. Aktualizace dat nejvýše po dvou minutách. Žádné jiné změny mapy.
+
 # 1.10.9 · 23. 12. 2026
 
 - Textový přepis nápovědy 23 v Hrací kartě, bez řešení, obrázků nebo změny mapových bodů. Galerie a její otevření 24.12. ve 12:00 beze změny.
