@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import test from 'node:test'
@@ -10,7 +11,7 @@ import {babReview,babWidths,babStyles,babNotice} from '../src/babolky-review.js'
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),c=cityData(raw,read('square'))
 test('Babolky five reviewed sections preserve axes and modeled road surfaces',()=>{
  assert.equal(babReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)).map(s=>s.name)).size,230)
+ assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)).map(s=>s.name)).size,230)
  for(const id of new Set(babReview.flatMap(s=>s.roadIds))){
   assert.ok(raw.lines.some(l=>l[0]===id),id)
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id)

@@ -1,3 +1,7 @@
+import {northIndustrialReview} from './prazska-industry-review.js'
+import {westGapReview} from './west-gap-review.js'
+import {prazskaStredReview} from './prazska-stred-review.js'
+import {straniReview} from './strani-potucky-review.js'
 import {smrNorthReview} from './smrzov-sever-review.js'
 export {smrNorthReview}
 import {smrSouthReview} from './smrzov-jih-review.js'
@@ -88,7 +92,9 @@ export const polniReview=[...polni,...creek,...west,...hlinikach]
 export const cihelnaReview=[...squareBranches,...chapelSide,...cihelna]
 export const northReview=[...cihelnaSpur,...housing,...countryTrack,...connector]
 export const pricniReview=[...pricniEnd,...jeviv,...havir,...krchnak]
-export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview,...smetanovaReview,...alsovaBocniReview,...vyhlidkaStredniReview,...kratkaNovaReview,...sadovaKlasterReview,...albinaReview,...druzstevniReview,...komBezReview,...hasJirReview,...manNerReview,...capReview,...albertAreaReview,...brnBrahmReview,...zbonekReview,...klevetovReview,...martHajReview,...bartKostelReview,...zastChalZahrReview,...kroupVysluniReview,...borSlatReview,...mezReview,...lhoKneReview,...zabReview,...jasReview,...novChReview,...kochReview,...kladReview,...kladEastReview,...podReview,...babReview,...smrSouthReview,...smrNorthReview]
+export const streetPatchSections=[...trebetinReview,...polniReview,...cihelnaReview,...northReview,...pricniReview,...havirnaReview,...havirnaWestNorthReview,...jevicskaNorthReview,...northInfillReview,...jevicskaTownReview,...vDomkachEastReview,...devatehoKvetnaReview,...uKoupalisteReview,...rekreacniAbovePoolReview,...krchnakaResidentialReview,...purkynovaEastReview,...smetanovaReview,...alsovaBocniReview,...vyhlidkaStredniReview,...kratkaNovaReview,...sadovaKlasterReview,...albinaReview,...druzstevniReview,...komBezReview,...hasJirReview,...manNerReview,...capReview,...albertAreaReview,...brnBrahmReview,...zbonekReview,...klevetovReview,...martHajReview,...bartKostelReview,...zastChalZahrReview,...kroupVysluniReview,...borSlatReview,...mezReview,...lhoKneReview,...zabReview,...jasReview,...novChReview,...kochReview,...kladReview,...kladEastReview,...podReview,...babReview,...smrSouthReview,...smrNorthReview,...straniReview,...northIndustrialReview,...westGapReview,...prazskaStredReview]
+export const latestMainTownReview=[...straniReview,...northIndustrialReview,...westGapReview,...prazskaStredReview]
+export {straniReview,northIndustrialReview,westGapReview,prazskaStredReview}
 const combine=key=>streetPatchSections.flatMap(section=>section[key]??[])
 export const reviewWalks=combine('walks')
 export const reviewSurfaces=combine('surfaces')

@@ -163,7 +163,10 @@ export const trebetinskaSchoolFront={
  trees:trebetinskaSchoolTrees,
 }
 export const ctvrtkyEast={key:'Na čtvrtkách u školky',roofTones:[],trees:ctvrtkyTrees}
-export const westStreetSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront,trebetinskaSchoolFront,ctvrtkyEast,...streetPatchSections.map(s=>({key:s.name,roofTones:s.roofTones,trees:s.trees}))]
+const reviewedSections=[halasovaWest,naLavickach,lesna,southPodlesi,southRybniky,northRybniky,ceskaKretinka,ceskaServicesFront,ceskaFolerFront,ceskaFerrokontFront,ceskaDamEnd,kralovceStreet,kralovceSouth,kralovceNorth,naPozaru,naKopecku,purkynovaWestFront,purkynovaEastFront,trebetinskaWestFront,trebetinskaSchoolFront,ctvrtkyEast,...streetPatchSections.map(s=>({key:s.name,roofTones:s.roofTones,trees:s.trees}))]
+// A later field review supersedes earlier roof tones at adjacent section boundaries.
+const lastRoofSection=new Map(reviewedSections.flatMap((s,i)=>s.roofTones.map(([id])=>[id,i])))
+export const westStreetSections=reviewedSections.map((s,i)=>({...s,roofTones:s.roofTones.filter(([id])=>lastRoofSection.get(id)===i)}))
 export const westStreetAuditRoofs=new Map(westStreetSections.flatMap(s=>s.roofTones))
 export const westStreetAuditTrees=westStreetSections.flatMap(s=>s.trees)
 

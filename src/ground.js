@@ -1,3 +1,4 @@
+import {straniPavedAprons} from './strani-potucky-review.js'
 import {reservoirAccess,reservoirParkingTrees,reservoirWalkway,reservoirFacility} from './prehrada-zazemi.js'
 import {zastavkyRoadLevel,drawZastavkyBridge} from './zastavky-bridges.js'
 import {smrNorthPaves} from './smrzov-sever-review.js'
@@ -79,7 +80,7 @@ import {pitchMarkings} from './pitch-markings.js'
 import {flowTracks,rippleSites} from './water-life.js'
 import {forestStart} from './performance.js'
 import {railDepthFaces} from './rail-depth.js'
-import {cemeteryLayout,drawCemetery} from './cemetery.js'
+import {cemeteryLayout,drawCemetery,drawCemeteryWall} from './cemetery.js'
 import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from './bridge.js'
 import {railPoint} from './rail.js'
 import {random,along,bounds,intersects,inside,pointIn,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
@@ -638,7 +639,7 @@ export function ground(a,data,trees){
   if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
-   const tone=z.id===-173215||hasJirPavedAprons.has(z.id)||manNerPavedAprons.has(z.id)||capPaves.has(z.id)||albertAreaPaves.has(z.id)||brnBrahmPaves.has(z.id)||zbonekPaves.has(z.id)||klevetovPaves.has(z.id)||martHajPaves.has(z.id)||bartKostelPaves.has(z.id)||zastChalZahrPaves.has(z.id)||kroupVysluniPaves.has(z.id)||borSlatPaves.has(z.id)||mezPaves.has(z.id)||lhoKnePaves.has(z.id)||zabPaves.has(z.id)||jasPaves.has(z.id)||novChPaved.has(z.id)||kochPaves.has(z.id)||kladPaves.has(z.id)||kladEastPaves.has(z.id)||podPaves.has(z.id)||babPaves.has(z.id)||smrSouthPaves.has(z.id)||smrNorthPaves.has(z.id)?P.pave:z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):z.k==='cleared'?mix('#b4a58c',P.snow,.48):P.road
+   const tone=z.id===-173215||hasJirPavedAprons.has(z.id)||manNerPavedAprons.has(z.id)||straniPavedAprons.has(z.id)||capPaves.has(z.id)||albertAreaPaves.has(z.id)||brnBrahmPaves.has(z.id)||zbonekPaves.has(z.id)||klevetovPaves.has(z.id)||martHajPaves.has(z.id)||bartKostelPaves.has(z.id)||zastChalZahrPaves.has(z.id)||kroupVysluniPaves.has(z.id)||borSlatPaves.has(z.id)||mezPaves.has(z.id)||lhoKnePaves.has(z.id)||zabPaves.has(z.id)||jasPaves.has(z.id)||novChPaved.has(z.id)||kochPaves.has(z.id)||kladPaves.has(z.id)||kladEastPaves.has(z.id)||podPaves.has(z.id)||babPaves.has(z.id)||smrSouthPaves.has(z.id)||smrNorthPaves.has(z.id)?P.pave:z.id===koupalisteLotMouth?mix('#95897b',P.snow,.49):z.k==='cleared'?mix('#b4a58c',P.snow,.48):P.road
    for(const ring of z.rings)poly(terrainRing(ring).map(proj),tone)
   }
   if(!bridge&&intersects(a.bounds,[74,126,105,143])){
@@ -930,7 +931,7 @@ export function ground(a,data,trees){
   })
  }
  if(s>1){
-  for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83)}
+  for(const l of lines)if(l.k==='wall'){streetLine(l.path,P.stone,s);streetLine(l.path.map(([X,Y])=>[X,Y-s*.67]),P.snow,s*.83);if(l.id<=-471983730&&l.id>=-471983732)drawCemeteryWall(a,l)}
   drawStreetGarlands(a,details.garlands||[])
   paintNadrazniFence(a)
   for(const {p,h,attachment,source,id,side,towardRoad} of details.lamps||[]){
@@ -1021,16 +1022,14 @@ export function ground(a,data,trees){
    plant(x,y,8,Math.abs(x*47+y),false)
   }
  }
- if(burial&&intersects(B,[103,-410,340,-205])){
-  for(const [x,y] of cemeteryLayout(data,burial).trees)if(inside([x,y],B))plant(x,y,6+Math.abs(Math.floor(x))%4,Math.floor(x*93),false)
- }
+ const cemeteryTrees=burial&&intersects(B,[103,-410,340,-205])?cemeteryLayout(data,burial).trees:[]
  // Remove only nearby generic forest samples for trees actually drawn at a
  // reviewed position. Ground furniture/rail clearance still applies.
- const reviewedTrees=[...reservoirParkingTrees,...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees,...westStreetAuditTrees].filter(([x,y,h,pine])=>
+ const reviewedTrees=[...cemeteryTrees,...reservoirParkingTrees,...tyrsovaTrees,...westOfRailTrees,...iceYardTrees,...viaductBlockTrees,...halasovaBankTrees,...podlesiBankTrees,...shellTrees,...trebetinskaStreetTrees,...westStreetAuditTrees].filter(([x,y,h,pine])=>
   inside([x,y],B)&&(!data.furnitureClearance||data.furnitureClearance.tree([x,y],h*(pine?.26:.38))))
  const estateVerge=[...druzstevniParkingVergeTrees,...albertBoulevardTrees,zbonekLandmarkTree].filter(([x,y])=>inside([x,y],B))
  const exclusionTrees=[...(intersects(B,[120,60,185,146])?[...reviewedTrees,...fireGardenTrees]:reviewedTrees),...estateVerge]
- const hasReviewedTree=(x,y)=>exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
+ const hasReviewedTree=(x,y)=>(burial&&pointIn([x,y],burial.rings[0]))||exclusionTrees.some(([X,Y])=>Math.hypot(X-x,Y-y)<5.5)
  for(const [x,y,h,pine] of reviewedTrees)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),pine)
  for(const [x,y,h] of estateVerge)plant(x,y,h,Math.abs(Math.round(x*391+y*31)),false,true)
  // Forest samples sorted by y with a 9 m jitter band.

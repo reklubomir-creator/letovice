@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -25,7 +26,7 @@ const onBuilding=p=>city.buildings.some(o=>p[0]>=o.b[0]&&p[0]<=o.b[2]&&p[1]>=o.b
 const onRoad=(p,margin=.1)=>city.lines.some(l=>['tertiary','service','primary','residential'].includes(l.k)&&p[0]>l.b[0]-15&&p[0]<l.b[2]+15&&p[1]>l.b[1]-15&&p[1]<l.b[3]+15&&l.pts.slice(1).some((q,j)=>gap(p,l.pts[j],q)<l.w/2+margin))
 test('Na Kroupce, Údolní, Na Výsluní add five sections without changing mapped axes',()=>{
  assert.equal(kroupVysluniReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)).map(s=>s.name)).size,175)
+ assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)).map(s=>s.name)).size,175)
  for(const id of new Set(kroupVysluniReview.flatMap(s=>s.roadIds))){
   const lines=city.lines.filter(l=>l.id===id),rs=raw.lines.filter(r=>r[0]===id)
   assert.ok(lines.length&&rs.length,String(id))

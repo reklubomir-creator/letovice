@@ -1,3 +1,6 @@
+import {cemeteryPathWidths,cemeteryPavedPaths,cemeterySouthLink} from './cemetery-review.js'
+import {pennyReviewedParkingId,pennyReviewedBays} from './prazska-stred-review.js'
+import {straniParking,straniPavedRoads} from './strani-potucky-review.js'
 import {reservoirFacility,reservoirFacilityRing,reservoirFacilityPaving,reservoirFacilityRoof,reservoirParkingBays,reservoirParkingRing,reservoirWestParking,reservoirAccess,reservoirBenches,reservoirWalkway} from './prehrada-zazemi.js'
 import {smrNorthWidths} from './smrzov-sever-review.js'
 import {smrSouthWidths} from './smrzov-jih-review.js'
@@ -345,6 +348,7 @@ export function cityData(city,sq){
   if(albinaParkingBays.has(z.id)){z.reviewedBays=albinaParkingBays.get(z.id);z.unmarked=true}
   if(koupalisteUnmarkedLots.has(z.id))z.unmarked=true
   if(z.id===lotexForecourtId){z.k='paved';z.noAutoParking=true}
+  if(z.id===pennyReviewedParkingId)z.reviewedBays=pennyReviewedBays
   if(z.id===albertParking.id){z.rings=[albertParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=albertParking.bays}
   if(westParking.has(z.id)){const o=westParking.get(z.id);z.rings=[o.ring];z.b=bounds(o.ring);z.reviewedBays=o.bays}
   if(z.id===northSquareParking.id){z.rings=[northSquareParking.ring];z.b=bounds(z.rings[0]);z.reviewedBays=northSquareParking.bays}
@@ -352,7 +356,7 @@ export function cityData(city,sq){
  }
  for(const {id,k,ring} of [...iceYardSurfaces,...viaductYardSurfaces,...naPozaruSurfaces,...naKopeckuSurfaces,...purkynovaYardSurfaces,...trebetinskaWestYards,...trebetinskaSchoolYards])zones.push({id,k,rings:[ring],b:bounds(ring)})
  for(const {id,k,ring} of [...ctvrtkySurfaces,...reviewSurfaces])zones.push({id,k,rings:[ring],b:bounds(ring),unmarked:k==='parking',noAutoParking:true})
- for(const {id,ring,bays} of [...albinaObservedParking,...komBezParking,...hasJirParking,...manNerParking,...capParking,...albertWestParking,...zbonekParking,...martHajParking,...udolParking,...lhoParking])zones.push({id,k:'parking',rings:[ring],b:bounds(ring),reviewedBays:bays,unmarked:true,residentialParking:true})
+ for(const {id,ring,bays} of [...albinaObservedParking,...komBezParking,...hasJirParking,...manNerParking,...capParking,...albertWestParking,...zbonekParking,...martHajParking,...udolParking,...lhoParking,...straniParking])zones.push({id,k:'parking',rings:[ring],b:bounds(ring),reviewedBays:bays,unmarked:true,residentialParking:true})
  zones.push({id:karlovParking.id,k:'parking',rings:[karlovParking.ring],b:bounds(karlovParking.ring),reviewedBays:karlovParking.bays})
  zones.push({id:square1065Parking.id,k:'parking',rings:[square1065Parking.ring],b:bounds(square1065Parking.ring),reviewedBays:square1065Parking.bays})
  zones.push({id:square216Courtyard.id,k:'parking',rings:[square216Courtyard.ring],b:bounds(square216Courtyard.ring),reviewedBays:square216Courtyard.bays})
@@ -461,7 +465,7 @@ export function cityData(city,sq){
   // Insert a graph node without changing the existing main-road alignment.
   if(id===69728072&&pts[0]?.[0]===-60.6&&pts[1]?.[0]===40)pts.splice(1,0,squareRoadJunction)
   let detail=city.details?.[id]
-  if(hasJirPavedRoads.has(id)){detail=[...(detail??[null,null,null,null,0])];detail[1]='paving_stones'}
+  if(hasJirPavedRoads.has(id)||straniPavedRoads.has(id)){detail=[...(detail??[null,null,null,null,0])];detail[1]='paving_stones'}
   // Úvoz: bow the track around the west face of house 260571503.
   if(id===871719196&&k==='track')pts.splice(2,0,[3052.1,-918],[3052.8,-892])
   // Completed cycleway west from Průchodní to J. Haška, on the south side of Komenského.
@@ -581,6 +585,13 @@ export function cityData(city,sq){
  const cemetery=zones.find(z=>z.id===47198373)
  if(cemetery){
   const [a,b,c,d,e]=cemetery.rings[0]
+  // Verified paths remain pedestrian-only, and preserve the original centerlines.
+  for(const l of lines)if(cemeteryPathWidths.has(l.id)){
+   l.w=cemeteryPathWidths.get(l.id)
+   if(cemeteryPavedPaths.has(l.id))l.walkPavers=true
+  }
+  const link=cemeterySouthLink
+  lines.push({id:link.id,k:'footway',w:link.w,walkPavers:true,bridge:0,name:'',b:bounds(link.pts),...distancePath(link.pts)})
   // Break the perimeter at the mapped paths and the two service entrances.
   const walls=[[[213,-236.1],a,e,d,c,[303.5,-284.34]],[[298.7,-281.7],[263,-262.06]],[[252.7,-256.63],[219.3,-239.38]]]
   walls.forEach((pts,i)=>lines.push({id:-471983730-i,k:'wall',w:.5,bridge:0,name:'',b:bounds(pts),...distancePath(pts)}))

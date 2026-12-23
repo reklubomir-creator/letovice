@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -13,7 +14,7 @@ import {kladReview,kladWidths,kladChapel,kladChapelRoof,kladShelterRing} from '.
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),c=cityData(raw,read('square'))
 test('Kladoruby five western sections retain the surveyed road axes and bridges',()=>{
  assert.equal(kladReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)).map(s=>s.name)).size,215)
+ assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)).map(s=>s.name)).size,215)
  for(const id of new Set(kladReview.flatMap(s=>s.roadIds))){
   assert.ok(raw.lines.some(l=>l[0]===id),id)
   assert.deepEqual(c.lines.filter(l=>l.id===id).map(l=>l.pts.flat()),raw.lines.filter(l=>l[0]===id).map(l=>l[4].map(v=>v/10)))

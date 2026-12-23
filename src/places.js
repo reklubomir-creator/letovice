@@ -1,3 +1,4 @@
+import {tylexHeatingStack} from './strani-potucky-review.js'
 import {reservoirFacility,reservoirOpening} from './prehrada-zazemi.js'
 import {dopazCanopy} from './prazska-front.js'
 import {trebetinChapel} from './trebetin-chapel.js'
@@ -92,7 +93,7 @@ export const places=[
  ['tenis','Tenisové kurty',712,-747,4.4,0,[],'U Koupaliště','Vedle areálu koupaliště se táhne řada tenisových dvorců.','tenis sportoviste'],
  ['zastavka','Letovice zastávka',173,1217,5.7,0,[],'Železniční zastávka','Menší ze dvou železničních zastavení v Letovicích leží poblíž soutoku Svitavy a Křetínky.','vlak'],
  ['muzeum','Muzeum města Letovice',495,971,4.6,4,[113988606],'Areál Tylex','Muzeum sídlí v areálu bývalé textilní výroby. Ke vchodu se dostaneš ze Zámecké ulice.','tylex muzeum mesta'],
- ['komin','Komín Tylexu',326.51,949.43,5.5,35,[11540140264],'Areál Tylex · 82 m','Vysoký průmyslový komín stojí u textilního areálu mezi řekou a Zámeckou ulicí.','tylex telex tovarna'],
+ ['komin','Komín Tylexu',326.51,949.43,5.5,35,[11540140264],'Areál Tylex · 82 m','82 metrů vysoký komín z betonových tvárnic. Červeno-bílé pásy u vrcholu potvrzuje panorama ze září 2026. Karta neoznačuje výrobní areál jako volně přístupný.','tylex telex tovarna komin',[tylexHeatingStack.source]],
  ['zmrzlina','Zmrzlina Letovice',-171,-24,15,3,[113990252],'Masarykovo náměstí 201/33','Na průčelí hledej žlutobílý štít a barevně osvětlené tabule. Okénko je sezónní. U okénka skáče maskot Krajánek, i za šera až do 18:00.','zmrzlinove okenko krajanek maskot krajka'],
  ['pivoteka','SALENAtéka Letovice',111,-837,16,3,[113990097],'Pražská 419/58','Pivotéka a vinotéka na Pražské. V mapě ji poznáš podle výlohy s lahvemi.','pivoteka vinoteka pivo'],
  ['kebab-150','Dům Masarykovo náměstí 150/12',69,-28.9,17,1.3,[square150.id],'Masarykovo náměstí 150/12 · nároží Českobratrské','Přízemní nárožní dům s lososovou výlohou Kebab House a krémovou částí průčelí pod společnou střechou. Model podle snímků ze srpna 2026.','kebab house namesti ceskobratrska rohovy dum',[square150.source,square150.corner]],
@@ -128,7 +129,7 @@ export const places=[
  ['coop-albina','COOP Jednota – Albína Krejčího',513.7,231.3,9,7,[273805369],'Albína Krejčího 840/2','Prodejna potravin.','coop jednota potraviny obchod'],
  ['coop-prazska','COOP Jednota – Pražská',126,-746.9,10,4,[113989527],'Pražská 807/48','Prodejna s oranžovou fasádou a krytým vstupem.','coop jednota potraviny obchod'],
  ['letiste','Letiště Letovice (LKLETO)',1758.3,1.48,2.1,0,[],'Sportovní letiště · Písečná','Veřejná plocha pro sportovní létání. Travnatá dráha 16/34, podle VFR příručky. Model je orientační, nikoli navigační.','letiste lkleto letecky klub letadla draha aeroklub'],
- ['hrbitov','Hřbitov Letovice',218,-310,4.2,0,[],'Pod Kostelem · nad Pražskou','Parkoviště leží u jihovýchodního vstupu. Řady hrobů jsou zakreslené orientačně.','hrbitov letovice pohrebiste pod kostelem'],
+ ['hrbitov','Hřbitov Letovice',218,-310,4.2,0,[],'Pod Kostelem · nad Pražskou','Parkoviště leží u jihovýchodního vstupu. Členění areálu, hlavní cesty a pásy náhrobků odpovídají ortofotu. Jednotlivé značky náhrobků jsou pouze ilustrační, nejde o evidenci hrobových míst.','hrbitov letovice pohrebiste pod kostelem'],
  ['sberny-dvur','Sběrný dvůr Letovice',210,-2450,4.6,0,[394959629],'Třebětín 276 · Červený vrch','Technické služby Malá Haná. Příjezdy, vykládka a lidé jsou simulace. Poloha vybavení je přibližná podle ortofota ČÚZK.','tsmh odpad sberny dvur cerveny vrch kontejnery sako'],
  ['reuse','RE-USE centrum Letovice',246,-2476,9,2,[],'Sběrný dvůr · Třebětín 276','Prostor pro předávání funkčních věcí k dalšímu využití. Poloha uvnitř areálu je orientační. Leták centra neuvádí polední přestávku, aktuální provoz dvora ji má.','reuse re-use centrum darovani knihy trebetin'],
  ['vez','Vodárenská věž',116,-349,9,9,[640382215],'Březovský vodovod','Úzkou cihlovou věž s kuželovou střechou najdeš severně od náměstí.','vodarenska vez vodovod']

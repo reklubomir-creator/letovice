@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -8,7 +9,7 @@ import {smrNorthReview,smrNorthWidths,smrNorthStyles} from '../src/smrzov-sever-
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),c=cityData(raw,read('square'))
 test('Dolní Smržov five northern sections preserve road termini and verified building IDs',()=>{
  assert.equal(smrNorthReview.length,5)
- assert.equal(new Set(streetPatchSections.map(s=>s.name)).size,240)
+ assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)).map(s=>s.name)).size,240)
  for(const id of new Set(smrNorthReview.flatMap(s=>s.roadIds))){
   assert.ok(raw.lines.some(l=>l[0]===id),id)
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id)

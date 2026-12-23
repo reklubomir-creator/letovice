@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -30,7 +31,7 @@ import {manNerReview,manNerParking} from '../src/manesova-nerudova-review.js'
 import {streetPatchSections} from '../src/trebetin-review.js'
 const j=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=j('city'),c=cityData(raw,j('square'))
 test('five sections on Nerudova, Mánesova, Zámecká preserve the public road axes',()=>{
- assert.equal(manNerReview.length,5);assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)).map(s=>s.name)).size,130)
+ assert.equal(manNerReview.length,5);assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)&&!borSlatReview.includes(s)&&!kroupVysluniReview.includes(s)&&!zastChalZahrReview.includes(s)&&!bartKostelReview.includes(s)&&!martHajReview.includes(s)&&!klevetovReview.includes(s)&&!zbonekReview.includes(s)&&!brnBrahmReview.includes(s)&&!albertAreaReview.includes(s)&&!capReview.includes(s)).map(s=>s.name)).size,130)
  for(const id of new Set(manNerReview.flatMap(s=>s.roadIds))){
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id);assert.deepEqual(l.pts.flat(),r[4].map(v=>v/10))
  }

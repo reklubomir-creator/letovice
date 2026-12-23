@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.11
+# Checkpoint 23.12.2026 – 1.10.12
+
+- 23.12.2026 12:54 uživatel výslovně schválil vydání 20 městských úseků (283 uličních úseků celkem) i samostatné revize hřbitova a garáže s kontejnerem. [20 úseků](MAIN-TOWN-20-REVIEW.md) · [Hřbitov](CEMETERY-REVIEW.md). Další okolí kostela a přilehlé cesty; garáž nepočítat znovu.
 
 - 23.12.2026 09:23 uživatel schválil celý ranní balík 100 úseků, opravy Bártovy, Albína Krejčího, mostů a podchodu a [nové zázemí a parkoviště Křetínka](PREHRADA-ZAZEMI.md) s informační kartou. Celkem 263 ručně zkontrolovaných úseků. Starší samostatné Na Stráni a ZUŠ zůstávají k přejímce. Další revize po pěti obytnými úseky, čistě lesní spojnice přeskočit.
 

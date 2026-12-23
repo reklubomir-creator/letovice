@@ -1,3 +1,10 @@
+# 1.10.12 · 23. 12. 2026
+
+- Schválených 20 dalších zastavěných městských úseků (celkem 283); čtyři pětice dle ortofota a uličních snímků.
+- U Zámecké 1047/33a upraven bytový dům s garážovou úrovní, balkony a terasou; nový vysoký označník Penny a přízemní garáž u hřbitova.
+- Hřbitov: revize cest, hrobových pásů, stromů a obvodové zdi; přízemní garáž doplněna o východní zelený kontejner za kovovým ohrazením a zpevněný předprostor.
+- Zachovány advent, měření návštěvnosti, radar a předchozí nasazené funkce.
+
 # 1.10.11 · 23. 12. 2026
 
 - Souhrnná uživatelem schválená revize 100 zastavěných úseků (celkem 263), včetně propojky TYLEX, Bártovy, obou mostů u Zastávky a pěšího podchodu.

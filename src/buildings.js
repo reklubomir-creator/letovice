@@ -1,3 +1,9 @@
+import {potuckyApartments,potuckyBase,paintPotuckyFacade,potuckyParts} from './potucky-apartments.js'
+import {northIndustrialStyles} from './prazska-industry-review.js'
+import {westGapStyles} from './west-gap-review.js'
+import {drawStolmatGuard,drawPennyTotem} from './prazska-stred-review.js'
+import {cemeteryGarage,cemeteryGarageSpec,paintCemeteryGarage,drawCemeteryContainer} from './cemetery-garage.js'
+import {tylexHeatingStack} from './strani-potucky-review.js'
 import {reservoirFacility,paintReservoirFacilityWall,paintReservoirRoof} from './prehrada-zazemi.js'
 import {smrNorthStyles,drawSmrNorthDetails} from './smrzov-sever-review.js'
 import {smrSouthStyles,drawSmrSouthDetails} from './smrzov-jih-review.js'
@@ -101,6 +107,8 @@ const shops={
  113988674:[0,'MORAVEC','#8e412a','#ffc16d'],
 }
 export const special=new Map([
+ [cemeteryGarage.id,cemeteryGarageSpec],
+ [potuckyApartments.id,[potuckyApartments.wall,potuckyApartments.roof,potuckyApartments.levels,potuckyApartments.eaves,'potucky-apartments']],
  [reservoirFacility.id,[reservoirFacility.wall,reservoirFacility.roof,1,reservoirFacility.eaves,'reservoir-facility']],
  [poolRestaurant.id,[poolRestaurant.wall,poolRestaurant.roof,poolRestaurant.levels,poolRestaurant.eaves,'pool-restaurant']],
  [poolRestaurant.annex,[poolRestaurant.annexWall,poolRestaurant.annexRoof,1,poolRestaurant.annexEaves,'pool-annex']],
@@ -137,6 +145,8 @@ export const special=new Map([
  ...podStyles,
  ...babStyles,
  ...smrSouthStyles,
+ ...northIndustrialStyles,
+ ...westGapStyles,
  ...smrNorthStyles,
  ...parcelLockers.map(o=>[o.id,[o.color,o.roof||'#7c8585',1,o.height||2.0,'parcel-locker']]),
  ...albertMetalGarages.map(o=>[o.id,['#a6adac','#666e73',1,2.45,'garage']]),
@@ -396,6 +406,8 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id)||komBezMansards.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(paintPotuckyFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(paintCemeteryGarage(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintVysluniFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintLockerAdjacentWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintParcelLockerWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
@@ -1656,28 +1668,12 @@ export function buildings(a,city){
  if(s>=1.15&&typeof Path2D==='function')a.zbuf=makeDepth(a.w,a.h)
  const restoreRail=a.zbuf?a.prepareRailDepth?.():null
  a.paint=(key,fn)=>a.zbuf?a.zbuf.paint(a.c,key,fn):fn()
- const [cx,cy]=point(326.51,949.43)
- if(visible(cx,cy,85*s))add(cy,()=>{
-  const H=82*UP*s
-  for(let i=0;i<32;i++){
-   let R=s*(3.25-1.6*i/32),y=cy-H*(i+1)/32
-   box(cx-R,y,R*2,H/32+1,P.ink)
-   box(cx-R*.91,y,R*1.78,H/32+1,i<6?'#884d40':i%2?'#b16e54':'#a96752')
-   box(cx-R*.64,y,R*.62,H/32+1,'#da9d73')
-   box(cx+R*.43,y,R*.48,H/32+1,'#673f41')
-  }
-  for(const z of [.94,1]){
-   const y=cy-z*H
-   box(cx-2.65*s,y,5.3*s,.64*s,P.ink);box(cx-2.65*s,y,5.3*s,.19*s,P.snow)
-   for(let j=-2;j<=2;j++)box(cx+j*s,y-s,.14*s,s,P.ink)
-   box(cx-2.1*s,y-s,s*4.2,.15*s,P.ink)
-  }
-  a.ellipse(cx,cy-H,1.6*s,.63*s,P.ink);a.spark(cx+1.8*s,cy-H-s,.47*s,'#fe4934')
-  a.hits.push([11540140264,[[cx-3*s,cy],[cx-3*s,cy-H],[cx+3*s,cy-H],[cx+3*s,cy]],cy])
- })
  drawTylexOverpass(a)
  drawZbonekNotice(a)
  drawKlevetovDetails(a)
+ drawStolmatGuard(a)
+ drawPennyTotem(a)
+ drawCemeteryContainer(a)
  drawBartKostelWall(a)
  drawFreitagCanopy(a)
  drawZastChalZahrDetails(a)
@@ -1695,6 +1691,7 @@ export function buildings(a,city){
  drawSmrNorthDetails(a)
  drawCeramicChimney(a)
  drawCeramicChimney(a,mrazekStack)
+ drawCeramicChimney(a,tylexHeatingStack)
  drawHavelBust(a)
  drawMasarykStatue(a)
  drawFlorian(a)
@@ -1741,7 +1738,7 @@ export function buildings(a,city){
   if(!intersects(b.b,a.bounds))continue
   let {id,k,rings,x,y,l}=b
   if(id===mezShelterId||isSurveyedShelterBuilding(id)||refuseShelterIds.has(id)||vysluniUnbuilt.has(id))continue
-  let base=(id===113988580||id===nadrazniFront.low)?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
+  let base=id===potuckyApartments.id?potuckyBase(b,cam.height):(id===113988580||id===nadrazniFront.low)?Math.max(...rings[0].map(([u,v])=>cam.height(u,v))):cam.height(x,y),[X,Y]=point(x,y,0,base),width=b.b[2]-b.b[0],height=b.b[3]-b.b[1],size=Math.max(width,height)
   if(!visible(X,Y,(size+Math.max(42,b.osm?.wall||0))*s))continue
 
   if(id===1193193125||id===640382215){
@@ -1810,6 +1807,7 @@ export function buildings(a,city){
   const landing=id===valea.id&&faces.some(f=>f.j===valea.entranceEdge&&f.B[0]-f.A[0]>s*.85)?valeaLanding(a,b):null
   const valeaRail=id===valea.id?paintValeaRail(a,b):null
   const pruchodniDetail=pruchodniParts(a,b)
+  const potuckyDetail=potuckyParts(a,b)
   const barnGable=paintNorthBarnGable(a,b)
   const wineDetails=id===square1065.id?drawSquare1065Details(a,b):null
   const crossDetails=kind==='square-cross'?crossRoofDetails(a,b):null
@@ -1835,6 +1833,7 @@ export function buildings(a,city){
    paintBartKostelSolar(a,b)
    paintBorovaSolar(a,b)
    pruchodniDetail?.()
+   potuckyDetail?.()
    barnGable?.()
    valeaRail?.()
    landing?.()

@@ -6,8 +6,8 @@ export const storkSeason=date=>{const m=Number(date?.slice(5,7));return m>=4&&m<
 export function chimneyGeometry(profile=ceramicChimney){
  const {position:[x,y],height:H,baseRadius:R,topRadius:r,glazed}=profile
  const ring=(z,rad)=>Array.from({length:12},(_,i)=>[x+rad*Math.cos(i*Math.PI/6),y+rad*Math.sin(i*Math.PI/6),z])
- const levels=[[0,R],[1.3,R],[H-.85,r],[H-.65,r*1.16],[H,r*1.16],[H+.12,r*1.16],[H+.18,r*1.38],[H+.55,r*1.45]].map(([z,rad])=>ring(z,rad))
- const colors=glazed?['#8c614e','#965e46','#754f42','#ab7554','#596660','#a79160','#865344']:['#875743','#aa624a','#75463c','#b36b4e','#705044','#604b35','#795e3e']
+ const levels=(profile.bands||[[0,R],[1.3,R],[H-.85,r],[H-.65,r*1.16],[H,r*1.16],[H+.12,r*1.16],[H+.18,r*1.38],[H+.55,r*1.45]]).map(([z,rad])=>ring(z,rad))
+ const colors=profile.bands?profile.bands.map(b=>b[2]):glazed?['#8c614e','#965e46','#754f42','#ab7554','#596660','#a79160','#865344']:['#875743','#aa624a','#75463c','#b36b4e','#705044','#604b35','#795e3e']
  const faces=[]
  for(let k=0;k<levels.length-1;k++)for(let i=0;i<12;i++){
   const j=(i+1)%12

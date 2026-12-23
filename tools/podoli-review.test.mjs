@@ -1,3 +1,4 @@
+import {latestMainTownReview} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -11,7 +12,7 @@ import {podReview,podWidths,podBridge,podStyles,podTimetable} from '../src/podol
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),c=cityData(raw,read('square'))
 test('Podolí five sections preserve road identities, bridge and surveyed building footprints',()=>{
  assert.equal(podReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)).map(s=>s.name)).size,225)
+ assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)).map(s=>s.name)).size,225)
  for(const id of new Set(podReview.flatMap(s=>s.roadIds))){
   assert.ok(raw.lines.some(l=>l[0]===id),id)
   const l=c.lines.find(q=>q.id===id),r=raw.lines.find(q=>q[0]===id)
