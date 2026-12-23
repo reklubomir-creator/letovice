@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.19
+# Checkpoint 23.12.2026 – 1.10.20
+
+- 23.12.2026 18:30 uživatel požádal o estetickou korekci mobilního ovládání. Obnoven jednotný svislý sloupec všech tří skupin nástrojů, TV ikona nad full-screen; TV stránka a sváteční režim beze změny.
 
 - 23.12.2026 18:20–18:21 uživatel požádal o viditelný TV přepínač a odlišený popisek sdíleného TV odkazu. Ikonka u celé obrazovky; odkaz tv.html, statický Open Graph titulek „Vánoční Letovice – TV režim“, starý ?tv=1 funkční; [podklady](SMART-TV.md).
 

@@ -1,3 +1,7 @@
+# 1.10.20 · 23. 12. 2026
+
+- Na mobilu opět všechny ovládací prvky v jednom svislém sloupci; TV ikonka zůstává nad celoobrazovkovým tlačítkem. Kompaktní výška na nízkých displejích, TV režim a odlišný odkaz zachovány.
+
 # 1.10.19 · 23. 12. 2026
 
 - Ikonka televize u celé obrazovky zapíná/vypíná TV ovládání bez přenačtení. Vlastní statická stránka tv.html se samostatným titulkem a náhledem pro sdílení; původní ?tv=1 zachován.

@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 18:30 | 1.10.20 | uživateli se nelíbí dvousloupcová spodní skupina nástrojů na iPhonu; všechny tři skupiny opět jeden svislý sloupec, ikona TV nad celoobrazovkovým tlačítkem. Kompaktní výška tlačítek na nižších displejích; bez kolize s vyhledáváním a spodními místy. TV odkaz a funkce zachovány.
+
 - 23.12.2026 18:20–18:21 | 1.10.19 | přání uživatele: ikona televize u celé obrazovky přepíná TV režim bez načtení, viditelný stav, standardní režim se zachová. Samostatná statická adresa tv.html s titulkem a Open Graph popisem „Vánoční Letovice – TV režim“ pro sdílení; původní ?tv=1 je stále funkční a při otevření se přepíše na tv.html. [Podklady](docs/SMART-TV.md).
 
 - 23.12.2026 18:08–18:09 | 1.10.18 | podnět uživatele: Smart TV Samsung QE75QN900F, vestavěný Internet neumí posun myší. TV režim automaticky a přes ?tv=1; viditelná klikací směrová tlačítka, zoom, otáčení, Home; šipky a OK při doručení událostí do stránky, fallback numerických keyCode. Běžné telefony/počítače beze změny. Pokus na skutečné televizi musí potvrdit uživatel. [Podklady](docs/SMART-TV.md).
