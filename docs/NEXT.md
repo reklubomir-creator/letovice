@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.16
+# Checkpoint 23.12.2026 – 1.10.17
+
+- 23.12.2026 17:52 uživatel požádal o [štědrodenní rytmus](CHRISTMAS-EVE-RHYTHM.md): Penny dvě auta celý den, obchodní parkoviště po 14 h prázdná, od 16 h nízký provoz a rodinné procházky. Jen 24.12.2026, polévka 12–14 a adventní termíny zachovány.
 
 - 23.12.2026 17:44 uživatel požádal o další navýšení počtu návštěvníků a plná parkoviště kolem náměstí během polévky. 220 pozic a všechna ověřená blízká stání v centru/obchodech; průjezdy a běžný režim mimo uvedené dvě hodiny zachovány.
 

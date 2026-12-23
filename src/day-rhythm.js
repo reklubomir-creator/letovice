@@ -5,6 +5,16 @@ export function activityTime(epochMinute=Math.floor(Date.now()/60000),mode='auto
  const p=Object.fromEntries(clock.formatToParts(new Date(epochMinute*60000)).map(x=>[x.type,x.value]))
  return {...schoolDay(p.year+'-'+p.month+'-'+p.day),hour:({den:12,vecer:18,noc:2})[mode]??(+p.hour+ +p.minute/60)}
 }
+// One-off, user-directed illustrative Christmas Eve 2026 scene, based on actual Prague time.
+export const isChristmasEve=a=>a?.date==='2026-12-24'
+export const christmasEveFamilyTime=a=>isChristmasEve(a)&&a.hour>=16&&a.hour<21
+export function simulatedRoadRate(calendar,hour,group){
+ if(isChristmasEve(calendar))return hour>=16?(group===2?.12:.07):hour>=14?.25:.55
+ return calendar.holiday?.55:calendar.vacation&&!calendar.weekend&&((hour>=6&&hour<=8)||(hour>=12&&hour<=16))?.78:1
+}
+export function lateThroughTrafficMinimum(calendar,hour){
+ return hour>=22||hour<5?(isChristmasEve(calendar)&&hour>=16?8:60):0
+}
 export function dailyCurve(hour,points){
  const h=((hour%24)+24)%24
  for(let i=1;i<points.length;i++){
@@ -77,14 +87,14 @@ export function schoolRush(activity,kind='school'){
 }
 export function pedestrianActivity(activity,kind=null){
  const h=activity.hour,off=activity.weekend||activity.holiday
- const general=dailyCurve(h,off?[[0,.015],[6,.015],[8,.17],[10,.65],[12,.78],[16,.95],[19,.5],[22,.08],[24,.015]]:[[0,.015],[4,.015],[5.5,.18],[6.5,.72],[7.5,1],[9,.53],[12,.65],[14,.88],[16,1],[18,.7],[20,.35],[22,.08],[24,.015]])
+ const general=christmasEveFamilyTime(activity)?.16:isChristmasEve(activity)&&h>=21?.025:dailyCurve(h,off?[[0,.015],[6,.015],[8,.17],[10,.65],[12,.78],[16,.95],[19,.5],[22,.08],[24,.015]]:[[0,.015],[4,.015],[5.5,.18],[6.5,.72],[7.5,1],[9,.53],[12,.65],[14,.88],[16,1],[18,.7],[20,.35],[22,.08],[24,.015]])
  const rush=kind?schoolRush(activity,kind):0
  return {rate:Math.min(1,general+ rush*.75),rush,extra:Math.ceil(rush*5),childChance:kind==='preschool'?.45:.76}
 }
 export function playActivity(activity){
  const h=activity.hour
  // Outdoor children's games never run at night or during morning school rush.
- if(h<8||h>=18)return 0
+ if(h<8||h>=18||isChristmasEve(activity)&&h>=16)return 0
  if(activity.schoolOpen)return dailyCurve(h,[[0,0],[12,0],[13,.2],[14,.65],[15,1],[16.5,.75],[17.5,.1],[18,0],[24,0]])
  return dailyCurve(h,[[0,0],[8,0],[9,.4],[10,.9],[12,.7],[14,1],[16.5,.85],[17.5,.1],[18,0],[24,0]])
 }

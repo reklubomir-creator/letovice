@@ -18,6 +18,7 @@ import {connectKordis} from './kordis.js'
 import {updateGpsMotion,playbackLag} from './gps-motion.js'
 import {observeQueue,stepQueue,queueSpeedCap} from './gps-queue.js'
 import {schoolDay} from './school-calendar.js'
+import {simulatedRoadRate,lateThroughTrafficMinimum} from './day-rhythm.js'
 const prague=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 export function clockAt(ms){
  const [date,t]=prague.format(ms).split(' ')
@@ -196,11 +197,10 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  function hourly(d,h){
   const r=random((d*24+h)*13179)
   const calendar=schoolDay(new Date(d*86400000).toISOString().slice(0,10))
-  const factor=calendar.holiday?.55:calendar.vacation&&!calendar.weekend&&((h>=6&&h<=8)||(h>=12&&h<=16))?.78:1
   for(const [id,daily,group]of data.drives){
-   // I/43 through traffic: at night at least 60 vehicles/hour per direction (120 total).
-   const base=daily*intensity(d,h)*factor/24
-   const count=group===2&&(h>=22||h<5)?Math.max(60,base):base
+   // Regular nights retain the I/43 floor; the one-off Christmas Eve scenario is much quieter.
+   const base=daily*intensity(d,h)*simulatedRoadRate(calendar,h,group)/24
+   const count=group===2?Math.max(lateThroughTrafficMinimum(calendar,h),base):base
    const n=Math.floor(count+r())
    for(let j=0;j<n;j++){
     const start=(h+(j+.1+.8*r())/n)*3600+(d-day)*86400

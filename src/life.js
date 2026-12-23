@@ -5,7 +5,7 @@ import {paintRybnikyFigures} from './rybniky-nativity.js'
 import {eventAt,decemberVisitors} from './square-december-events.js'
 import {sweeperRoutes,sweeperDaylight,sweeperFrame,sweeperProfile} from './street-sweeper.js'
 import {animatedTownHallFlags} from './town-hall-cloth.js'
-import {squareFamilyRoutes,familyDaylight,familyFrame} from './square-family.js'
+import {squareFamilyRoutes,familyDaylight,familyFrame,christmasFamilyRoutes,christmasFamilyFrame} from './square-family.js'
 import {runSlices} from './work-slices.js'
 import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js'
 import {yardLife} from './yard.js'
@@ -30,7 +30,7 @@ import {movement} from './traffic.js'
 import {livery} from './livery.js'
 import {read} from './map.js'
 import {parkedVehicles,parkingOccupancy,vehicleLampEnds,vehicleEndVisible} from './vehicle-life.js'
-import {activityTime,pedestrianActivity,schoolRush,stableRoll} from './day-rhythm.js'
+import {activityTime,pedestrianActivity,schoolRush,stableRoll,christmasEveFamilyTime,isChristmasEve} from './day-rhythm.js'
 import {schoolPlace,schoolNodeKind} from './school-calendar.js'
 import {policeFleetLayoutSteps,policeFleetFrame} from './police-fleet.js'
 import {random,along,clamp,distancePath,viewBounds,intersects,inside,bounds,tree} from './geo.js'
@@ -744,7 +744,7 @@ export function animate(M){
   return hit
  }
  const clearance=pedestrianClearance(data),graphs=new Map(),agents=new Map()
- let familyRoutes=null,familyClock=.01,family=[]
+ let familyRoutes=null,familyClock=.01,family=[],eveRoutes=null,eveGroups=[]
  let sweeperPaths=null,sweeperClock=9,sweeper=null
  // The illustrative school patrol route search is expensive. Let the first city
  // image paint before running the unchanged route search in small idle slices.
@@ -862,7 +862,7 @@ export function animate(M){
    }
   }
   const allowed=(key,kind,extra,profile)=>{
-   if(!dailyWalkRates.has(kind))dailyWalkRates.set(kind,pedestrianActivity(activity,kind))
+   if(!dailyWalkRates.has(kind))dailyWalkRates.set(kind,pedestrianActivity(isChristmasEve(actual)?actual:activity,kind))
    const p=dailyWalkRates.get(kind)
    if(profile?.type==='child'&&(activity.hour<6||activity.hour>=21))return false
    if(!dailyWalkRolls.has(key))dailyWalkRolls.set(key,stableRoll(key,'daily-pedestrian'))
@@ -877,7 +877,7 @@ export function animate(M){
     if(inside(p,walkBounds))parkedDraws.push({p,r:4.3,draw:()=>vehicle(M,v.path,v.at,1,v.id,false,false,false,null,true,extra)})
    }
    const festive=beetleFrame(beetle)
-   const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday,december))
+   const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday,december,actual))
    if(festive){
     const extra={kind:'newbeetle',parked:!festive.moving,now:Date.now()}
     if(festive.moving&&traffic)movingPolice.push({...festive,extra})
@@ -956,7 +956,7 @@ export function animate(M){
    }
    parkedDraws.push({p,r:own.mode==='vehicle'?2.4:.6,draw})
   }
-  parkedDraws.push(...winter(time,activity))
+  parkedDraws.push(...winter(time,isChristmasEve(actual)?actual:activity))
   if(december&&s>=1.38&&intersects(walkBounds,[-52,-16,32,20])){
    for(const {p,w,d,kind} of december.props){
     for(const offset of [-.30,0,.30])parkedDraws.push({p:[p[0]+w*offset,p[1]],r:d*.52,draw:()=>{}})
@@ -1003,7 +1003,20 @@ export function animate(M){
    }
   }else sweeper=null
   M.animationStats={...M.animationStats,streetSweeper:!!sweeper&&inside(sweeper.p,walkBounds)}
-  if(s>=1.38&&familyDaylight(activity.hour)&&intersects(walkBounds,[-56,-19,42,18])){
+  if(s>=1.38&&christmasEveFamilyTime(actual)&&intersects(walkBounds,[-550,-620,650,700])){
+   eveRoutes??=christmasFamilyRoutes(data,clearance)
+   if(eveGroups.length!==eveRoutes.length)eveGroups=eveRoutes.map((route,i)=>({route,b:bounds(route.path.pts),t:3+i%3*3,cast:[]}))
+   family=[]
+   const others=[...parkedDraws.map(o=>({p:o.p,r:o.r||1.15})),...previous]
+   for(const [i,g] of eveGroups.entries()){
+    if(!intersects(walkBounds,g.b))continue
+    const nextTime=g.t+(config.motion?dt:0)
+    const cast=christmasFamilyFrame(g.route,config.motion?nextTime:5+i%3*2,i)
+    if(cast.every(o=>roomFor(o.p,o.r,others))){g.t=nextTime;g.cast=cast}
+    if(g.cast.some(o=>!roomFor(o.p,o.r,others)))continue
+    family.push(...g.cast);others.push(...g.cast)
+   }
+  }else if(s>=1.38&&!christmasEveFamilyTime(actual)&&familyDaylight(isChristmasEve(actual)?actual.hour:activity.hour)&&intersects(walkBounds,[-56,-19,42,18])){
    // Compute the checked paths once, only when this public area is in view.
    familyRoutes??=squareFamilyRoutes(data.square,clearance)
    const nextTime=familyClock+(config.motion?dt:0)
@@ -1012,7 +1025,8 @@ export function animate(M){
    if(next.every(o=>roomFor(o.p,o.r,free))){
     familyClock=nextTime;family=next
    }
-   for(const [i,o] of family.entries()){
+  }else family=[]
+  for(const [i,o] of family.entries()){
     if(!inside(o.p,walkBounds)||o.opacity<=0)continue
     const [u,v]=M.screen(...o.p),[x,y]=M.screen(o.p[0]+o.heading[0],o.p[1]+o.heading[1])
     const L=Math.hypot(x-u,y-v)||1
@@ -1022,7 +1036,6 @@ export function animate(M){
      c.restore()
     }})
    }
-  }else family=[]
   M.animationStats={...M.animationStats,squareFamily:family.filter(o=>inside(o.p,walkBounds)).length}
   if(traffic)traffic(parkedDraws,previous,s>=1.38?walk:null,movingPolice)
   else {

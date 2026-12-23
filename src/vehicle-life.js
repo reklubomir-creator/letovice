@@ -2,7 +2,8 @@ import {zbonekTruckRest} from './klevetov-review.js'
 import {dopazTruckYard} from './prazska-front.js'
 import {squareParkingId,pointIn,random,distancePath,clamp,intersects} from './geo.js'
 import {roadOverlap} from './road-collision.js'
-import {parkingRate} from './day-rhythm.js'
+import {parkingRate,isChristmasEve} from './day-rhythm.js'
+import {pennyReviewedParkingId} from './prazska-stred-review.js'
 const inZone=(p,z)=>pointIn(p,z.rings[0])&&!z.rings.slice(1).some(r=>pointIn(p,r))
 const gap=(p,a,b)=>{
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
@@ -170,9 +171,17 @@ export function clearParking(cars,data){
 export function christmasSoupParking(car,event){
  return event?.key==='stedrodenni-polevka'&&Math.hypot(car.x,car.y)<230&&['centre','retail'].includes(parkingKind(car))
 }
-export function parkingOccupancy(car,hour,weekend=false,event=null){
- if(christmasSoupParking(car,event))return true
+export function parkingOccupancy(car,hour,weekend=false,event=null,actual=null){
  const kind=parkingKind(car)
+ if(isChristmasEve(actual)){
+  // Penny is closed all day; only two of the current 26 validated bays are occupied.
+  if(car.lot===pennyReviewedParkingId)return car.occupancy<.10
+  // No invented parked vehicles: empty mapped retail spots after the event.
+  if(actual.hour>=14&&(kind==='retail'||[437497917,437497918].includes(car.lot)))return false
+  if(christmasSoupParking(car,event))return true
+  if(actual.hour>=16&&kind==='centre')return car.occupancy<.10
+ }
+ if(christmasSoupParking(car,event))return true
  const rate=car.truckYard&&!car.heavy&&!car.depot?.35:parkingRate(kind,hour,weekend)
  return car.occupancy<rate
 }

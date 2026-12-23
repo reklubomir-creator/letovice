@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 17:52 | 1.10.17 | podle uživatele pouze 24.12.2026 SEČ: Penny celodenně 2 auta, od 14 h prázdná parkoviště u ostatních obchodů (také COOP), od 16 h velmi nízký simulovaný silniční provoz a skupinky rodin na čtyřech trasách náměstí a šesti skutečných pěších trasách, do 21 h. Zachovat živou dopravu, IZS, rezidenční stání mimo obchodní řady a původní scénu polévky 12–14. [Podklady](docs/CHRISTMAS-EVE-RHYTHM.md).
+
 - 23.12.2026 17:44 | 1.10.16 | na výslovný požadavek uživatele větší dav (220 deterministických bezpečných pozic) a plná okolní existující parkoviště v okruhu 230 m (střed města a obchody). Pouze 24.12. 12–14 SEČ; zachována šířka průjezdu IZS, žádná nová stání, jiné časy beze změny. [Scéna](docs/CHRISTMAS-SOUP-2026.md).
 
 - 23.12.2026 17:40:47 | 1.10.15 | uživatel výslovně schválil scénu Polévka pro chudé a bohaté podle fotografií minulého ročníku, 135 stylizovaných návštěvníků, dva zastřešené stánky, kapelu, Betlémské světlo a jmelí; pouze 24.12.2026 12:00–14:00 SEČ. [Podklady a plakát](docs/CHRISTMAS-SOUP-2026.md). Bez změn adventních termínů, uličních revizí, radaru a analytiky.

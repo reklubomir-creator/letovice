@@ -37,19 +37,51 @@ export function squareFamilyRoutes(square,clearance){
   return true
  })
 }
-export function familyFrame(routes,time){
- if(!routes.length||!Number.isFinite(time))return []
- const phase=(time%familyPeriod+familyPeriod)%familyPeriod
- const route=routes[(Math.floor(time/familyPeriod)%routes.length+routes.length)%routes.length]
- const len=route.len-extent,speed=.78,pause=2.2
- const travel=len/speed,back=phase>=travel+pause
+function routeFrame(route,time,spacing=formation,profiles=familyProfiles,leadMax=extent,continuous=false){
+ const len=route.len-leadMax,speed=.78,pause=2.2
+ if(len<=0)return []
+ const travel=len/speed,period=continuous?2*travel+pause:familyPeriod
+ const phase=(time%period+period)%period,back=phase>=travel+pause
  const t=back?phase-travel-pause:phase
  if(phase>=2*travel+pause||len<=0)return []
  const front=back?len-Math.min(len,t*speed):Math.min(len,t*speed)
- const fade=Math.min(1,phase/.8,(2*travel+pause-phase)/.8)
- return familyProfiles.map((profile,i)=>{
-  const [lead,side]=formation[i],sway=.045*Math.sin(phase*1.35+i*2.7)
+ const fade=continuous?1:Math.min(1,phase/.8,(2*travel+pause-phase)/.8)
+ return profiles.map((profile,i)=>{
+  const [lead,side]=spacing[i],sway=.045*Math.sin(phase*1.35+i*2.7)
   const {p,heading}=position(route,front+lead,side+sway)
   return {p,r,profile,opacity:fade,walking:t<travel,heading:back?heading.map(n=>-n):heading}
  })
+}
+export function familyFrame(routes,time){
+ if(!routes.length||!Number.isFinite(time))return []
+ const route=routes[(Math.floor(time/familyPeriod)%routes.length+routes.length)%routes.length]
+ return routeFrame(route,time)
+}
+
+// Several independent fictional family groups follow checked square paths and
+// existing public footway centrelines. Narrow routes use single-file formation.
+const narrowFormation=[[3.54,0],[2.36,0],[1.18,0],[0,0]]
+const anchors=[[-160,-70],[0,-320],[180,240],[410,240],[-150,270],[-220,-480],[25,545],[-380,120]]
+export function christmasFamilyRoutes(data,clearance){
+ const routes=squareFamilyRoutes(data.square,clearance).map(path=>({path,narrow:false}))
+ for(const anchor of anchors){
+  const nearby=(data.lines||[]).filter(l=>['footway','pedestrian'].includes(l.k)&&!l.bridge&&l.len>=19&&l.b[0]<anchor[0]+120&&l.b[2]>anchor[0]-120&&l.b[1]<anchor[1]+120&&l.b[3]>anchor[1]-120)
+  let best=null,dd=120
+  for(const l of nearby)for(let start=1;start+18<l.len;start+=5){
+   const middle=along(l,start+9).slice(0,2),d=Math.hypot(middle[0]-anchor[0],middle[1]-anchor[1])
+   if(d>=dd||routes.some(o=>Math.hypot(...along(o.path,o.path.len/2).slice(0,2).map((v,i)=>v-middle[i]))<42))continue
+   const pts=Array.from({length:37},(_,i)=>along(l,start+i*.5).slice(0,2))
+   if(pts.some(p=>!clearance.safe(p,.67)||clearance.inRoad(p)||clearance.inRail(p)))continue
+   // Avoid sharp corners and obstructed segments between samples.
+   if(pts.some((p,i)=>i>=2&&Math.hypot(p[0]-pts[i-2][0],p[1]-pts[i-2][1])<.91))continue
+   dd=d;best={path:distancePath(pts),narrow:true,source:l.id}
+  }
+  if(best)routes.push(best)
+ }
+ return routes
+}
+const familyColors=[['#26333e','#ad674d','#376b72','#6e6c63'],['#535763','#8d7555','#794363','#333d49'],['#3e594d','#ba8151','#4c7484','#63585e']]
+export function christmasFamilyFrame(route,time,index){
+ const colors=familyColors[index%familyColors.length],profiles=familyProfiles.map((p,i)=>({...p,coat:colors[i],winterCoat:true}))
+ return routeFrame(route.path,time,route.narrow?narrowFormation:formation,profiles,route.narrow?3.54:extent,true)
 }
