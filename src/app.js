@@ -22,7 +22,7 @@ import {futureProjects,futureById,futureHit} from './future.js'
 import {followSelection} from './follow-run.js'
 import {bindMyLocation} from './my-location.js'
 import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
-import {remoteKey,televisionMode,mountTvRemote} from './tv-remote.js'
+import {remoteKey,televisionMode,mountTvRemote,tvModeURL,tvTitle} from './tv-remote.js'
 const $=id=>document.getElementById(id)
 // This entry point is injected only by the loopback preview server, not by the Pages build.
 const localAdventPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
@@ -70,6 +70,7 @@ function bind(M){
 
  animate(M)
  const index=makeSearch(M.data,M.index,M.osmPlaces,register),panel=$('panel'),query=$('query'),results=$('results'),finder=$('finder')
+ let tv=null
  let type='',timer,section=null,selected=-1,found=[],clicked=null,block=false,connectionBody=null,connectionKey=''
  let vehicleSource=null,connectionMode='all'
  const follow=followSelection(),followBar=$('followRun'),followText=$('followRunText')
@@ -726,11 +727,11 @@ function bind(M){
  function link(){
   const [lon,lat]=wgs(clicked?[clicked.x,clicked.y]:M.world())
   const target=clicked?.kind==='future'?'&projekt='+clicked.id:clicked?.id?'&misto='+encodeURIComponent(clicked.id):clicked?.kind==='address'?'&adresa='+[Math.round(clicked.x*10),Math.round(clicked.y*10)].join(','):''
-  return location.origin+location.pathname+'?v='+encodeURIComponent(version)+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
+  return new URL(tv?'tv.html':'./',location.href).href+'?v='+encodeURIComponent(version)+'#map='+[lat.toFixed(7),lon.toFixed(7),M.z.toFixed(3),+M.q.toFixed(5)].join(',')+target+'&era='+(config.future?'future':'now')
  }
  async function share(){
   let url=link()
-  if(navigator.share){try{await navigator.share({title:'Vánoční Letovice',url});return}catch(e){if(e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:tvTitle(!!tv),url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Odkaz na místo je zkopírovaný.')}
   catch{
    navigate(()=>{
@@ -954,10 +955,23 @@ function bind(M){
   const only=$('world').classList.toggle('clean');fullLabel()
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
- const tv=televisionMode(navigator.userAgent,location.search)?mountTvRemote(M,document,()=>go(byId.namesti)):null
+ const tvToggle=$('tvToggle')
+ const setTvMode=(active,writeURL=false)=>{
+  if(active&&!tv)tv=mountTvRemote(M,document,()=>go(byId.namesti))
+  else if(!active&&tv){tv.destroy();tv=null}
+  const label=active?'Vypnout TV režim':'Zapnout TV režim'
+  tvToggle.title=label;tvToggle.setAttribute('aria-label',label);tvToggle.setAttribute('aria-pressed',String(active))
+  document.title=tvTitle(active)
+  if(writeURL)try{history.replaceState(history.state,'',tvModeURL(location.href,active))}catch{}
+ }
+ const tvPage=!!document.querySelector('meta[name="map-tv-mode"][content="1"]')
+ setTvMode(televisionMode(navigator.userAgent,location.search,tvPage),new URLSearchParams(location.search).get('tv')==='1')
+ tvToggle.onclick=()=>{const active=!tv;setTvMode(active,true);if(active)tv.focus()}
+
  document.addEventListener('keydown',e=>{
   const key=remoteKey(e)
   if(localAdventPreview&&document.querySelector('#local-advent-dialog[open]'))return
+  if(key==='Enter'&&e.target===tvToggle){e.preventDefault();if(!e.repeat)tvToggle.click();return}
   if(key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
   if(e.target.closest?.('input,textarea,select,[contenteditable=true]')||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return
   // In TV mode let native spatial navigation operate on menus or other controls.

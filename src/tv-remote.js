@@ -6,10 +6,20 @@ export const remoteKey=e=>{
  const key=e.key
  return aliases[key]||(!key||key==='Unidentified'?legacy[e.keyCode||e.which]||'':key)
 }
-export function televisionMode(agent='',search=''){
+export function televisionMode(agent='',search='',tvPage=false){
  const mode=new URLSearchParams(search).get('tv')
  if(mode==='0')return false
- return mode==='1'||/Smart[- ]?TV|Tizen|HbbTV|Web0S|webOS.TV|NetCast|BRAVIA|AppleTV|tvOS|AFT[A-Z]/i.test(agent)
+ return mode==='1'||tvPage||/Smart[- ]?TV|Tizen|HbbTV|Web0S|webOS.TV|NetCast|BRAVIA|AppleTV|tvOS|AFT[A-Z]/i.test(agent)
+}
+// Unlike query-only links, the separate static HTML page has its own title
+// for social preview crawlers. Keep the existing hash and other query values.
+export const tvTitle=active=>active?'Vánoční Letovice – TV režim':'Vánoční Letovice'
+export function tvModeURL(href,active){
+ const url=new URL(href),page=new URL(active?'tv.html':'./',url)
+ page.search=url.search;page.hash=url.hash
+ if(active)page.searchParams.delete('tv')
+ else page.searchParams.set('tv','0')
+ return page
 }
 export const mapDirection={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}
 const commands=[
@@ -58,9 +68,11 @@ export function mountTvRemote(M,doc,home){
  }
  const hint=doc.createElement('small');hint.textContent='Klikni na šipky ovladačem. Mapa = přímé šipky.';nav.append(hint)
  world.append(nav)
- const initial=()=>{if(doc.activeElement===doc.body||doc.activeElement===world)focusMap()}
+ const initial=()=>{if(nav.isConnected&&(doc.activeElement===doc.body||doc.activeElement===world))focusMap()}
  M.afterFirstPaint?.then(initial)
  return {
+  focus:focusMap,
+  destroy(){if(nav.contains(doc.activeElement))focusMap();nav.remove();world.classList.remove('tv-mode')},
   handle(e,key=remoteKey(e)){
    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return false
    const focused=doc.activeElement,action=focused?.dataset?.tvAction

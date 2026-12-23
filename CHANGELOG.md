@@ -1,3 +1,7 @@
+# 1.10.19 · 23. 12. 2026
+
+- Ikonka televize u celé obrazovky zapíná/vypíná TV ovládání bez přenačtení. Vlastní statická stránka tv.html se samostatným titulkem a náhledem pro sdílení; původní ?tv=1 zachován.
+
 # 1.10.18 · 23. 12. 2026
 
 - Režim Smart TV s ovládáním mapy přes klikací šipky, zoom, otáčení a návrat na náměstí; automatická detekce TV a odkaz ?tv=1. Podpora šipek/OK a starších keyCode v prohlížeči. Štědrodenní harmonogram a jiné režimy beze změny.

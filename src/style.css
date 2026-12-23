@@ -571,3 +571,21 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 :root[data-hand=left] #tvNav{left:auto;right:max(var(--pad),env(safe-area-inset-right))}
 :root[data-theme=light] #tvNav strong,:root[data-theme=light] #tvNav button,:root[data-theme=light] #tvNav small{color:#243b58}
 @media(max-width:850px){#tvNav{width:152px;padding:7px;gap:4px}#tvNav button{min-height:34px;font-size:20px}#tvNav small{font-size:.65rem}}
+
+#tools #tvToggle[aria-pressed=false]{color:#edf3ff}
+#tools #tvToggle[aria-pressed=true]{color:var(--gold);background:#ffda811a}
+:root[data-theme=light] #tools #tvToggle[aria-pressed=false]{color:#263f5a}
+:root[data-theme=light] #tools #tvToggle[aria-pressed=true]{color:#80500c;background:#f1e4c7}
+/* Keep the additional TV switch clear of the search and shortcuts on short portrait screens. */
+@media(min-height:576px) and (max-height:700px) and (max-width:680px){
+ #tools>div:last-child{grid-template-columns:repeat(2,1fr)}
+ #tools>div:last-child button+button:after{display:none}
+}
+@media(min-height:576px) and (max-height:700px) and (max-width:680px){
+ #tools{justify-items:end}
+ :root[data-hand=left] #tools{justify-items:start}
+}
+@media(min-height:701px) and (max-height:780px) and (min-width:681px){
+ #tools{gap:8px}
+ #tools button{height:42px;width:42px}
+}

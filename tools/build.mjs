@@ -1,5 +1,6 @@
 import {validateExtract} from "./validate-extract.mjs"
 import {retainPreviousData} from './retain-map-data.mjs'
+import {makeTvPage} from './tv-page.mjs'
 import {cpSync, mkdirSync, rmSync, readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
@@ -61,6 +62,7 @@ for(const x of readdirSync('dist').filter(x=>x.endsWith('.js'))){
 }
 const html='dist/index.html'
 writeFileSync(html,readFileSync(html,'utf8').replace('src="app.js"','src="app.js?v='+version+'"').replace('href="style.css"','href="style.css?v='+version+'"'))
+writeFileSync('dist/tv.html',makeTvPage(readFileSync(html,'utf8')))
 const previewHtml='dist/map-preview.html'
 writeFileSync(previewHtml,readFileSync(previewHtml,'utf8').replace('src="map-preview.js"','src="map-preview.js?v='+version+'"').replace('href="map-preview.css"','href="map-preview.css?v='+version+'"'))
 writeFileSync('dist/.nojekyll','')

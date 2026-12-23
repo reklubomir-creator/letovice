@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.18
+# Checkpoint 23.12.2026 – 1.10.19
+
+- 23.12.2026 18:20–18:21 uživatel požádal o viditelný TV přepínač a odlišený popisek sdíleného TV odkazu. Ikonka u celé obrazovky; odkaz tv.html, statický Open Graph titulek „Vánoční Letovice – TV režim“, starý ?tv=1 funkční; [podklady](SMART-TV.md).
 
 - 23.12.2026 18:08 uživatel doložil problém s posunem mapy na Smart TV Samsung QE75QN900F. [Ovládání TV](SMART-TV.md) přidává klikací panel, šipky, zoom, otáčení a návrat na náměstí. Ruční režim ?tv=1; předchozí scenérie a termíny zachovány.
 
