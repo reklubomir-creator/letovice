@@ -1,0 +1,6 @@
+# Opravy Letovice, po revizi 50 úseků (schváleno 23.12.2026 14:54)
+- Na Požáru: ČÚZK ortofoto (výřez v obrázku 6); Google Street View srpen 2026, 11 Na Požáru, https://www.google.com/maps?layer=c&cbll=49.54850,16.57127&cbp=12,55,,0,0 . Šedá zpevněná rozšířená plocha u plotu železnice s auty; plocha je spojitá a není fiktivní komunikace.
+- Podchod pod I/43 jižně od kruhového objezdu: ČÚZK, výřez 3; Google Street View srpen 2026 https://www.google.com/maps?layer=c&cbll=49.54677,16.57690&cbp=12,170,,0,0 — modrá zábradlí na obou stranách a betonová opěrná zeď; propojení existujících cyklostezek. Přesná hloubka a vnitřní profil nebyly změřeny, portály schematické. Graf propojuje konce, podzemní úsek je oddělen od pohybu chodců a vozidel na povrchu.
+- Na Plese: ČÚZK výřez 10; Google Street View srpen 2026 https://www.google.com/maps?layer=c&cbll=49.54317,16.57287&cbp=12,40,,0,0 — rozšíření vozovky a diagonální bílé vodorovné značení v prostředku; konkrétní trojúhelník obkreslen dle ortofota. Nezměněny trasy vozidel.
+
+- Konečný podchod: dlouhé zakřivené zábradlí podle skutečné hrany náspu na obou stranách, souvislá krajnice, ústí pod náspem a opěrné stěny; kontrola 0°, 45°, 90°, 135°, 180°, 225°, 270° a 315°, schváleno uživatelem.

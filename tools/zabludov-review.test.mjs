@@ -1,4 +1,4 @@
-import {latestMainTownReview} from '../src/trebetin-review.js'
+import {latestMainTownReview,newTown50Review} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -18,7 +18,7 @@ import {zabReview,zabWidths,zabChapel,zabChapelRoof,zabRows,zabShelterRing} from
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),c=cityData(raw,read('square'))
 test('Zábludov five bounded sections preserve original road geometry',()=>{
  assert.equal(zabReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)).map(s=>s.name)).size,195)
+ assert.equal(new Set(streetPatchSections.filter(s=>!newTown50Review.includes(s)&&!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)).map(s=>s.name)).size,195)
  for(const id of new Set(zabReview.flatMap(s=>s.roadIds))){
   assert.deepEqual(c.lines.filter(l=>l.id===id).map(l=>l.pts.flat()),raw.lines.filter(l=>l[0]===id).map(l=>l[4].map(v=>v/10)))
  }

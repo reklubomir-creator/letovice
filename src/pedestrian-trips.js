@@ -62,6 +62,7 @@ export function* walkingGraphSteps(lines,area,r,safe,accessible=false,places=[],
    const gap=dist(n.p,q.p)
    // Do not connect separate levels or invent a crossing of a roadway.
    if(Boolean(n.l.bridge)!==Boolean(q.l.bridge)&&gap>.12)continue
+   if(Boolean(n.l.tunnel)!==Boolean(q.l.tunnel)&&(!n.terminal||!q.terminal||gap>.12))continue
    if(gap>.12&&!n.terminal&&!q.terminal&&gap>.65)continue
    link(n,q,1.15)
   }

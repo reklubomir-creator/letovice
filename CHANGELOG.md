@@ -1,3 +1,10 @@
+# 1.10.13 · 23. 12. 2026
+
+- Schválený balík 50 zastavěných uličních úseků v deseti pěticích podle ortofota a doložených uličních snímků; celkem 333 úseků a samostatná revize hřbitova.
+- Na Požáru skutečné obratiště, Na Plese šířka a šrafované trojúhelníky, ŠKB palety a vzhled skladového areálu, Rekreační šest bytových domů podle podkladů.
+- Podchod pod Pražskou: propojené zahloubené nájezdy, skutečná zakřivená zábradlí a souvislý násep podle Street View a ČÚZK, oddělený podzemní pěší průchod; vizuálně ověřen v osmi natočeních.
+- Bez změn adventních termínů, měření návštěvnosti a radaru. Světýlka nejsou součástí tohoto vydání.
+
 # 1.10.12 · 23. 12. 2026
 
 - Schválených 20 dalších zastavěných městských úseků (celkem 283); čtyři pětice dle ortofota a uličních snímků.

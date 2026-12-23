@@ -1,3 +1,4 @@
+import {centerUnderpassInterior} from './center-road-fixes.js'
 import {masarykStatue} from './masaryk-statue.js'
 import {bellPoint,wishingBell} from './wishing-bell.js'
 import {viaductBenchPoint,viaductOneWay,delikasSeating,westDelikasRail,delikasPlanters,westBalisets,pivniceBankRail} from './west-square-layout.js'
@@ -58,7 +59,7 @@ export function pedestrianClearance(data){
   }
  }
  const inCorridor=(index,p)=>index.get(key(Math.floor(p[0]/cell),Math.floor(p[1]/cell)))?.some(o=>segmentDistance(p,o.a,o.b)<o.w)??false
- const inRoad=p=>inCorridor(roads,p),inRail=p=>inCorridor(rails,p)
+ const inRoad=p=>!centerUnderpassInterior(p)&&inCorridor(roads,p),inRail=p=>inCorridor(rails,p)
  const circle=(p,r,h=0,w=r,kind='solid')=>{
   if(!p)return
   const o={p,r,h,w,kind};insert(o,[p[0]-r,p[1]-r,p[0]+r,p[1]+r]);if(h){const k=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell));if(!visual.has(k))visual.set(k,[]);visual.get(k).push(o)}

@@ -1,3 +1,4 @@
+import {mix} from './palette.js'
 // Na čtvrtkách, eastern bend, surveyed in August 2026. Locations in local metres.
 export const ctvrtkyWalk={"width":1.48,"pts":[[899.58,-1363.46],[899.29,-1367.57],[897.6,-1372.02],[895.7,-1376.36],[894.2,-1379.14],[893.7,-1380.36],[891.91,-1380.48],[889.01,-1380.14],[886.34,-1379.59],[883.37,-1379.14],[880.19,-1378.47],[877.44,-1378.14],[874.62,-1377.58],[871.94,-1377.03]]}
 export const ctvrtkySurfaces=[
@@ -41,7 +42,11 @@ export const ctvrtkyTrees=[
 ]
 
 // Two levels on the surveyed terraced units; low, flat gray roofs in the orthophoto.
+// Street View August 2026: 131/16–134/10 form two pairs, two levels,
+// red first pair and salmon/plaster second pair, with recessed garage entrances.
+export const ctvrtkyWestRows=new Map([[394959660,{edge:1,flip:false,wall:'#b64b42'}],[394959555,{edge:1,flip:true,wall:'#b64b42'}],[394959559,{edge:2,flip:false,wall:'#bc8a71'}],[394959566,{edge:2,flip:true,wall:'#bc8a71'}]])
 export const ctvrtkyRowSpecs=new Map([
+ ...Array.from(ctvrtkyWestRows,([id,r])=>[id,[r.wall,'#74777a',2,5.9,'house']]),
  [394959605,['#c3947c','#6f7276',2,5.9,'house']],
  [394959623,['#dca987','#787b7c',2,6,'house']],
  [394959628,['#dfd5ba','#717679',2,5.94,'house']],
@@ -51,4 +56,25 @@ export const ctvrtkyBlock={id:394959651,front:0,entrances:[.215,.697],regular:[.
 export function ctvrtkyBlockRoof([xyz,faces]){
  // Preserve the footprint and surveyed hipped silhouette; reduce the former steep ridgeline.
  return [xyz.map((v,i)=>i%3===2&&v>0?Math.round(v*.46):v),faces]
+}
+
+// Street-facing bays only; adjoining party walls and other four existing
+// reviewed houses preserve their prior styling. The relief is flattened into
+// the existing facade, so it remains correct at the other map rotations.
+export function paintCtvrtkyWestRow(a,b,f,{L,h,shade}){
+ const o=ctvrtkyWestRows.get(b.id);if(!o||f.j!==o.edge)return false;
+ const {box,c,path,s,P}=a,tint=k=>mix(k,P.shadow,shade),x=(u,w)=>L*(o.flip?1-u-w:u),R=(u,z,w,d,k)=>box(x(u,w),-h*z,L*w,h*d,tint(k));
+ c.save();path(f.outline);c.clip();
+ R(0,1,1,.045,'#45464a');
+ // Recessed ground garage, entrance and a horizontal outer window.
+ R(.57,.48,.41,.47,'#5d4742');R(.62,.395,.32,.38,'#6f5948');
+ R(.47,.40,.10,.39,'#54423c');R(.488,.30,.043,.09,'#737d80');
+ R(.08,.38,.25,.13,'#5c4a42');R(.095,.356,.22,.085,'#76828a');
+ // Upper two windows plus the recessed balcony bay and vertical railing.
+ for(const u of [.08,.32]){R(u,.88,.18,.22,'#674b42');R(u+.016,.86,.148,.178,'#77848a');R(u+.085,.86,.013,.178,'#544943');}
+ R(.57,.88,.41,.39,'#7c5546');R(.61,.85,.14,.245,'#697a81');R(.77,.85,.17,.245,'#697a81');
+ R(.575,.62,.40,.035,'#b7b2aa');R(.575,.72,.40,.027,'#59493e');
+ for(let u=.585;u<.97;u+=.045)R(u,.72,.014,.10,'#59493e');
+ if(s>1.3)for(let u=.64;u<.94;u+=.025)R(u,.382,.004,.36,'#87705a');
+ c.restore();return true;
 }

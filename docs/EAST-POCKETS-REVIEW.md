@@ -1,0 +1,22 @@
+# Balíčky 3–4 · 10 nových detailních úseků Letovic
+Základový strom vydání 1.10.12; změny pouze v pracovním návrhu. Zdroj všech deseti pohledů: veřejná služba ČÚZK ORTOFOTO, prosinec 2026 přístup, datum konkrétního snímkování služba neuvádí. https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer (© Zeměměřický úřad · CC BY 4.0). Půdorysy a osy veřejných cest zachované. Nejde o nové průjezdné ulice, parkovací místa ani přeměření budov. U dvorů přibyly jen skutečně viditelné povrchy; nejasný světle hnědý úsek na severu Třebětínské nebyl vydáván za novou sjízdnou cestu. Výšky korun ilustrativní. Ulice v této oblasti již byly zčásti zkontrolovány, zde jde výhradně o dříve neřešené vnitřní kapsy, zachycené nové skupiny střech, zahrad, dvorů a garáží. Pravé fotografie jsou ortofoto; pro Na čtvrtkách navíc ověřena fasáda v Google Street View (srpen 2026), u ostatních míst bez spolehlivého Street View neodvozujeme patra, fasády, vstupy ani skryté využití ploch. Čtyři západní řadové střechy Na čtvrtkách jsou viditelně ploché; Street View potvrzuje dvě podlaží, první dvě červená průčelí, další dvě lososová a garážová vrata pod zapuštěnými balkony. Zdroj https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.55915,16.58585&heading=0 . Upraveno v src/na-ctvrtkach.js a jedno malé vykreslovací napojení v src/buildings.js. Navazují na již ověřenou východní řadu, jejíž detaily se nemění.
+
+## Balíček 3
+1. Příční – P. Františka Krchňáka: dosud neřešené střechy mezi ulicemi; krátké zpevněné vjezdy a zřetelné koruny.
+2. Na čtvrtkách západ: tři domy za hlavní řadou a přilehlé původní zahradní vjezdy, zeleň.
+3. Na čtvrtkách severozápad: čtyři ploché střechy navazující na již ověřenou východní řadu, předpolí a dosud neřešené vedlejší domy.
+4. Třebětínská sever: dva jasně viditelné obytné/hospodářské střechy; hustá zeleň, střechy pod vegetací ponechány bez odhadu.
+5. U Cihelny jih: odlišeny venkovské domy a stodoly, doložené malé zpevněné plochy, koruny mimo stávající komunikace.
+
+## Balíček 4
+1. Třebětínská–Rekreační: nové střechy a skutečně viditelný štěrkový soukromý příjezd do bloku bez přidávání spoje pro navigaci.
+2. Rekreační: stávající zadní garážové řady a jejich obslužné plochy, žádné nové parkování.
+3. Okružní: střechy jižní i severní řady, souvislé skutečné předpolí poblíž většího občanského objektu.
+4. 9. května: skutečné soukromé příjezdy mezi domy a stávající zástavba v bloku; nezakládají veřejné spoje ani stání.
+5. Na Hliníkách východ: zahradní objekty a doložené pěší/obslužné přístupy.
+
+## Integrace
+Přidat import `import {eastPocketReview} from './east-pockets-review.js'` do src/trebetin-review.js a `...eastPocketReview` do konce `streetPatchSections` (neměnit historický `latestMainTownReview`). Do starého očekávaného soupisu `reviewFlatRoofs` v tools/trebetin-review.test.mjs přiřadit 394959660,394959555,394959559,394959566 nebo `...eastPocketReview.flatMap(s=>s.flatRoofs??[])`. Případná historická očekávání celkových délek aktualizuje integrátor. Lokální nové testy ověřují počet a jedinečnost, původní osy komunikací, žádné parkování na nových dvorcích, nové střechy a koruny mimo překážky. Geometrické regresní testy deseti úseků prošly před finálním očištěním; po něm prošly všechny čtyři nové cílené testy. Čerstvé vykreslení úseku 3/3 po opravě fasády proběhlo bez JS chyb. Bez nasazení nebo zveřejnění.
+
+## Oprava bytových domů Rekreační (po připomínce)
+Adresní body ze zdrojového vyhledávání a půdorysy ČÚZK jednoznačně odlišují šest bytových objektů od rodinných domů. RÚIAN 24774456 (https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/24774456) má 844 m², 4 evidovaná podlaží a 20 bytů; OSM 394959521 má odpovídající půdorys 842 m². Uliční pohled srpen 2026 https://www.google.com/maps/@?api=1&map_action=pano&pano=37UGuHUZDPOHz9fNkMXzgg&heading=136.3 jasně ukazuje garážovou úroveň a dvě obytné řady, nikoli čtyři nadzemní řady. V mapě jsou proto tři viditelné úrovně, červená/žlutá garážová vrata a prosklené balkony dvou řad západního průčelí, zděný sokl, světlé fasády. Čtvrtá evidovaná úroveň není na veřejném pohledu patrná. Výška přibližná. Další bytové objekty 183/11–185/15 (3 podlaží), 191/26+28 (2), 192/30 (3), 99/32 (5), 198/21+199/23 (6): odpovídající registrované počty podlaží a ploché střechy doložené ortofotem; u neviditelných průčelí zůstává neutrální stylizace, ne individuální odhad balkónů. Zdroj odvozených údajů RÚIAN: https://cleanwhale.cz/budovy/letovice/rekreacni . Plochy a vozovky se nemění.

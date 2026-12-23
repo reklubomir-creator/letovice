@@ -1,3 +1,4 @@
+import {paintCenterRoadFixes} from './center-road-fixes.js'
 import {straniPavedAprons} from './strani-potucky-review.js'
 import {reservoirAccess,reservoirParkingTrees,reservoirWalkway,reservoirFacility} from './prehrada-zazemi.js'
 import {zastavkyRoadLevel,drawZastavkyBridge} from './zastavky-bridges.js'
@@ -488,6 +489,7 @@ export function ground(a,data,trees){
  const walkPavers=mix(P.pave,P.snow,.66),roadsideWalk=mix('#a59e8f',P.snow,.49)
  const purkynovaRoad=lines.find(l=>l.id===purkynovaWest.road)
  const paintRoad=(l,pass)=>{
+  if(l.tunnel)return
   if(noveMestoUnifiedRoadIds.has(l.id)||albertOldFactoryLoop.has(l.id))return
   if(l.id===noveMestoSouthFootwayId){
    const pts=[...l.pts.filter(p=>p[1]>noveMestoSouthFootwayEnd[1]),noveMestoSouthFootwayEnd]
@@ -635,7 +637,17 @@ export function ground(a,data,trees){
    const narrow=j.l.w<=j.other.w?j.l:j.other
    c.lineCap='butt';streetLine([proj(j.a),proj(j.b)],roadColor(narrow),Math.min(j.l.w,j.other.w)*s);c.lineCap='round'
   }
+  // Excavate and detail the underpass after its surface footways, but
+  // before the real carriageway. The same road renderer then occludes
+  // depressed faces at every interpolated camera orientation.
+  if(!bridge&&intersects(a.bounds,[155,-34,216,-4])){
+   paintCenterRoadFixes(a,"underpass",list.filter(mainRoad))
+   // Restore the exact road curb/edge strokes as well as the road fill.
+   // Redraw just the adjacent carriageways/roundabout segment.
+   for(const l of list.filter(l=>[784325667,1370663845,1582479119,1582479120].includes(l.id)))road(l,0)
+  }
   for(const l of list.filter(mainRoad).sort((a,b)=>a.w-b.w))road(l,1)
+  if(!bridge)paintCenterRoadFixes(a,"surfaces")
   if(!bridge&&intersects(a.bounds,[-167,-1812,-93,-1721]))for(const ring of shellMouthFlares)poly(terrainRing(ring).map(proj),P.road)
   // One fill across the joined apron erases interior road strokes, not the route graph.
   if(!bridge)for(const z of zones)if(joinedApronIds.has(z.id)){
@@ -689,6 +701,7 @@ export function ground(a,data,trees){
   for(const l of list.filter(l=>l.k==='rail'))road(l,1)
   if(bridge){drawSquareBridges(a,dry,true);drawZastavkyBridge(a,dry,true)}
  }
+ paintCenterRoadFixes(a,"markings")
  drawPodBusMarking(a)
  drawSmrCourt(a)
  if(visible(...point(302,408),58*s))paintValeaTerrace(a,data.buildings.find(b=>b.id===valea.id))

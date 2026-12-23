@@ -1,4 +1,4 @@
-import {latestMainTownReview} from '../src/trebetin-review.js'
+import {latestMainTownReview,newTown50Review} from '../src/trebetin-review.js'
 import {smrNorthReview} from '../src/smrzov-sever-review.js'
 import {smrSouthReview} from '../src/smrzov-jih-review.js'
 import {babReview} from '../src/babolky-review.js'
@@ -22,7 +22,7 @@ const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json')),raw=read('city'),ci
 const dist=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
 test('Borová and Slatinka add five reviewed sections; existing public road alignments are preserved',()=>{
  assert.equal(borSlatReview.length,5)
- assert.equal(new Set(streetPatchSections.filter(s=>!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)).map(s=>s.name)).size,180)
+ assert.equal(new Set(streetPatchSections.filter(s=>!newTown50Review.includes(s)&&!latestMainTownReview.includes(s)&&!smrNorthReview.includes(s)&&!smrSouthReview.includes(s)&&!babReview.includes(s)&&!podReview.includes(s)&&!kladEastReview.includes(s)&&!kladReview.includes(s)&&!kochReview.includes(s)&&!novChReview.includes(s)&&!jasReview.includes(s)&&!zabReview.includes(s)&&!lhoKneReview.includes(s)&&!mezReview.includes(s)).map(s=>s.name)).size,180)
  for(const id of new Set(borSlatReview.flatMap(s=>s.roadIds))){
   if(id===1132334817)continue // pre-existing Borová footway smoothing, unchanged by this batch
   assert.deepEqual(city.lines.filter(l=>l.id===id).map(l=>l.pts.flat()),raw.lines.filter(l=>l[0]===id).map(l=>l[4].map(v=>v/10)))

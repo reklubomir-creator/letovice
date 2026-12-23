@@ -1,3 +1,4 @@
+import {centerUnderpass} from './center-road-fixes.js'
 import {cemeteryPathWidths,cemeteryPavedPaths,cemeterySouthLink} from './cemetery-review.js'
 import {pennyReviewedParkingId,pennyReviewedBays} from './prazska-stred-review.js'
 import {straniParking,straniPavedRoads} from './strani-potucky-review.js'
@@ -557,6 +558,7 @@ export function cityData(city,sq){
   lines.push({id:-1370663842,k:'primary',name:'',bridge:0,w:8,pavement:[[ring]],b:bounds(ring),...distancePath(pts)})
  }
  alignSidewalks(lines)
+ {const {id,k,width:w,pts}=centerUnderpass;lines.push({id,k,w,name:"",bridge:0,tunnel:true,b:bounds(pts),...distancePath(pts)})}
  // Connect the southern sidewalk to the single surveyed zebra.
  const chestnutAccess=lines.find(l=>l.id===437501996)
  if(chestnutAccess){const pts=[[693.14,105.3],[694.95,107.8],[692.8,113.1],...chestnutAccess.pts.slice(1)];Object.assign(chestnutAccess,distancePath(pts),{b:bounds(pts)})}

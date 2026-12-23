@@ -1,3 +1,6 @@
+import {paintRekreacniFacade,rekreacniBlocks} from './rekreacni-apartments.js'
+import {paintSouthIndustrialRoof} from './south-industrial-roof.js'
+import {northGap50Styles,paintNorthGap50Roof,paintSkbWall,drawSkbStacks} from './north-gap-50-review.js'
 import {potuckyApartments,potuckyBase,paintPotuckyFacade,potuckyParts} from './potucky-apartments.js'
 import {northIndustrialStyles} from './prazska-industry-review.js'
 import {westGapStyles} from './west-gap-review.js'
@@ -36,7 +39,7 @@ import {druzstevniDoorRows,estateRearDoorRows,estateFrontColors,estateSouthBlock
 import {poolRestaurant,paintPoolRestaurantWall,paintPoolGable,poolRestaurantRoof,poolRestaurantRoofDetails} from './koupaliste-restaurant.js'
 import {havirnaFront,paintHavirnaFront,paintHavirnaTower,paintHavirnaDormers} from './havirna-front.js'
 import {reviewSheds,reviewFlatRoofs} from './trebetin-review.js'
-import {ctvrtkyRowSpecs,ctvrtkySheds,ctvrtkyBlock,ctvrtkyBlockRoof} from './na-ctvrtkach.js'
+import {ctvrtkyRowSpecs,ctvrtkySheds,ctvrtkyBlock,ctvrtkyBlockRoof,paintCtvrtkyWestRow} from './na-ctvrtkach.js'
 import {trebetinskaSchoolInfill} from './trebetinska-school-link.js'
 import {trebetinskaWestInfill} from './trebetinska-west.js'
 import {purkynovaYardInfill} from './purkynova-yards.js'
@@ -146,6 +149,7 @@ export const special=new Map([
  ...babStyles,
  ...smrSouthStyles,
  ...northIndustrialStyles,
+ ...northGap50Styles,
  ...westGapStyles,
  ...smrNorthStyles,
  ...parcelLockers.map(o=>[o.id,[o.color,o.roof||'#7c8585',1,o.height||2.0,'parcel-locker']]),
@@ -406,7 +410,10 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id)||komBezMansards.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(paintRekreacniFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(paintCtvrtkyWestRow(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintPotuckyFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
+ if(paintSkbWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintCemeteryGarage(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintVysluniFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintLockerAdjacentWall(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
@@ -1335,7 +1342,9 @@ function surfaces(a,b){
  }
  const [xyz,faces]=b.roofData,pts=[],r=b.id===reservoirFacility.id?1:b.id===poolRestaurant.id?poolRestaurant.roofScale:b.id===ceskaServiceHall.id?ceskaServiceHall.roofScale:[trebetinChapel.id,slatChapel.id,mezChapel.id,lhoChapel.id,kneChapel.id,zabChapel.id,jasChapel.id,novChapel.id,kladChapel.id].includes(b.id)?1:westSquareHouses.get(b.id)?.scale??northSquareRow.get(b.id)?.scale??(['bartova','bus-terminal','square-cross'].includes(kind)?1:kind==='square-150'?.48:kind==='square-679'?square679.roofScale:kind==='square-148'?square148.roofScale:kind==='church'?.68:kind==='chapel'?.85:kind==='town'?.52:kind==='castle'?.82:kind==='farm-court'?.65:kind==='valea'?.65:kind==='school-workshops'?.16:.735)
  for(let i=0;i<xyz.length;i+=3){
-  let z=H+(kind!=='pool-restaurant'&&kind!=='square-cross'&&kind!=='valea'&&kind!=='farm-court'&&![trebetinChapel.id,slatChapel.id,mezChapel.id,lhoChapel.id,kneChapel.id,zabChapel.id,jasChapel.id,novChapel.id,kladChapel.id].includes(b.id)&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
+  // The three ŠKB stock buildings have shallow metal roofs, confirmed in the August 2026 street panorama. Preserve the plan and reduce only the roof rise.
+  const skbShallowRoof=[260571700,260571837,260571740].includes(b.id)
+  let z=H+(skbShallowRoof?xyz[i+2]*.018:kind!=='pool-restaurant'&&kind!=='square-cross'&&kind!=='valea'&&kind!=='farm-court'&&![trebetinChapel.id,slatChapel.id,mezChapel.id,lhoChapel.id,kneChapel.id,zabChapel.id,jasChapel.id,novChapel.id,kladChapel.id].includes(b.id)&&b.osm?.scale!=null?xyz[i+2]*b.osm.scale*.1:Math.min(8.7,xyz[i+2]*r*.1))
   pts.push([...point(xyz[i]/10,xyz[i+1]/10,z,base),zh+z*s*UP])
  }
  b.pts=pts
@@ -1398,7 +1407,7 @@ function drawRoof(a,b){
   for(let j=0;j<rings.length;j++){
    let ps=b.flat[j]
    poly(ps,j===0?P.snow:P.shade,roof,Math.min(2,s*.32))
-   if(j===0){paintBrnIndustrialRoof(a,b,ps);paintZbonekSolar(a,b);paintVysluniRoof(a,b,ps)}
+   if(j===0){paintBrnIndustrialRoof(a,b,ps);paintZbonekSolar(a,b);paintVysluniRoof(a,b,ps);paintNorthGap50Roof(a,b,ps);paintSouthIndustrialRoof(a,b)}
    if((b.wing==='hall'||b.wing==='office')&&j===0){
     const top=pts=>pts.map(([x,y])=>point(x,y,H,base))
     const hall=b.wing==='hall'
@@ -1674,6 +1683,7 @@ export function buildings(a,city){
  drawStolmatGuard(a)
  drawPennyTotem(a)
  drawCemeteryContainer(a)
+ drawSkbStacks(a)
  drawBartKostelWall(a)
  drawFreitagCanopy(a)
  drawZastChalZahrDetails(a)
@@ -1754,15 +1764,15 @@ export function buildings(a,city){
   if(id===druzstevniGarage.id){drawDruzstevniGarage(a,base);continue}
   const rng=random(Math.imul(166561,id)),spec=b.wing==='freitag-low'?freitagAnnexSpec:b.wing==='arts-annex'?artsSchoolAnnex:b.wing==='arts-street'?artsStreetWing:special.get(id)||b.future,centre=Math.abs(x)<160&&Math.abs(y)<82
   const profile=spec?null:(b.profile||buildingProfile(b))
-  let levels=spec?.[2]||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
-  let H=spec?.[3]||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
+  let levels=spec?.[2]||(rekreacniBlocks.has(id)?profile?.levels:null)||b.osm?.levels||profile?.levels||l||(centre||size>23?2:1)
+  let H=spec?.[3]||(rekreacniBlocks.has(id)?profile?.H:null)||b.osm?.wall||(b.osm?.levels?levels*(profile?.kind==='apartments'?2.85:3.23)+.65:profile?.H)||(levels*3.23+.72)
   let color=spec?.[0]||estateFrontColors.get(id)||profile?.color||plaster[Math.floor(rng()*plaster.length)]
   if(b.wing==='office'){H=7.6;levels=2;color='#c25538'}
   if(b.schoolWing){H=9.95;levels=3}
   const roofColor=(b.schoolWing?'#945644':spec?.[1])||profile?.roofColor||tiles[Math.floor(rng()*tiles.length)]
   const roof=mix(tyrsovaSouthRoofs.get(id)??(!spec?(trebetinskaStreetRoofs.get(id)??westStreetAuditRoofs.get(id)??westOfRailRoofs.get(id)):undefined)??roofColor,P.ink,.21*a.t)
   const kind=spec?.[4]||profile?.kind||k,faces=[],ground=rings[0].map(([x,y])=>point(x,y,0,base))
-  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===kladChapel.id?kladChapelRoof(rings[0]):id===novChapel.id?novChapelRoof(rings[0]):id===jasChapel.id?jasChapelRoof(rings[0]):id===zabChapel.id?zabChapelRoof(rings[0]):id===lhoGuesthouseId?lhoGuestRoof(rings[0]):brnHipIds.has(id)?brnBrahmHipRoof(b):id===113988922?capYellowRoof(b.roof):id===113988796?capTanRoof(b.roof):id===poolRestaurant.id?poolRestaurantRoof(b.roof):id===poolRestaurant.annex?[]:ctvrtkyRowSpecs.has(id)||reviewFlatRoofs.has(id)?[]:id===ctvrtkyBlock.id?ctvrtkyBlockRoof(b.roof):[lhoChapel.id,kneChapel.id].includes(id)?lhoKneRoof(rings[0],id):id===mezChapel.id?mezChapelRoof(rings[0]):id===slatChapel.id?slatChapelRoof(rings[0]):id===trebetinChapel.id?trebetinChapelRoof(rings[0]):id===pruchodni.id?[]:id===69728067?(farmHip(rings[0])||b.roof):id===valea.id?b.roof:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):kind==='bartova-annex'?[]:(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','coop-annex','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','ceska-workshop','ceska-ferrokont','afk-club','elektro','ceskobr-commerce'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
+  b={...b,profile,base,H,rng,levels,kind,spec,centre,roof,roofData:id===kladChapel.id?kladChapelRoof(rings[0]):id===novChapel.id?novChapelRoof(rings[0]):id===jasChapel.id?jasChapelRoof(rings[0]):id===zabChapel.id?zabChapelRoof(rings[0]):id===lhoGuesthouseId?lhoGuestRoof(rings[0]):brnHipIds.has(id)?brnBrahmHipRoof(b):id===113988922?capYellowRoof(b.roof):id===113988796?capTanRoof(b.roof):id===poolRestaurant.id?poolRestaurantRoof(b.roof):id===poolRestaurant.annex?[]:rekreacniBlocks.has(id)||ctvrtkyRowSpecs.has(id)||reviewFlatRoofs.has(id)?[]:id===ctvrtkyBlock.id?ctvrtkyBlockRoof(b.roof):[lhoChapel.id,kneChapel.id].includes(id)?lhoKneRoof(rings[0],id):id===mezChapel.id?mezChapelRoof(rings[0]):id===slatChapel.id?slatChapelRoof(rings[0]):id===trebetinChapel.id?trebetinChapelRoof(rings[0]):id===pruchodni.id?[]:id===69728067?(farmHip(rings[0])||b.roof):id===valea.id?b.roof:id===iceHouseId||id===iceYardAnnexId||kind==='arts'?b.roof:id===viaductSolarId?viaductSolarRoof(rings[0]):b.schoolWing?schoolWingRoof(rings[0]):kind==='square-cross'?crossRoof(rings[0],id):kind==='bus-terminal'?busTerminalRoof(rings[0]):['retail-east','penny'].includes(kind)?retailRoof(b):kind==='bartova'?bartovaRoof(rings[0]):kind==='bartova-annex'?[]:(townRow.get(id)?.flat||westSquareHouses.get(id)?.flat)?[]:(flatSchoolRoof(id)||tyrsovaFlat.has(id)||['albert','coop','coop-annex','firestation','mas11','primary','arts-annex','arts-street-wing','viaduct-low','station-shed','ceska-workshop','ceska-ferrokont','afk-club','elektro','ceskobr-commerce'].includes(kind))?[]:id===394959882?(trebetinskaRoof(rings[0])||roofGeometry(b,profile)):roofGeometry(b,profile),color,faces,trim:mix('#fff0d6',P.shade,.24+.26*a.t)}
   if(kind==='apartments'&&deepNight(a.activity.hour)){
    const keys=[]
    for(let edge=0;edge<rings[0].length;edge++){

@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.12
+# Checkpoint 23.12.2026 – 1.10.13
+
+- 23.12.2026 14:54 uživatel výslovně schválil a požádal nasadit všech 50 nových úseků, včetně pěti korekcí a finálního podchodu. Celkem 333 uličních úseků + hřbitov; [doložení](MAIN-TOWN-50-REVIEW.md). Navázat dalšími dosud neověřenými obytnými úseky, lesy přeskočit. Světýlka zatím nepublikovat, čeká se na souhlas pořadatelů.
 
 - 23.12.2026 12:54 uživatel výslovně schválil vydání 20 městských úseků (283 uličních úseků celkem) i samostatné revize hřbitova a garáže s kontejnerem. [20 úseků](MAIN-TOWN-20-REVIEW.md) · [Hřbitov](CEMETERY-REVIEW.md). Další okolí kostela a přilehlé cesty; garáž nepočítat znovu.
 

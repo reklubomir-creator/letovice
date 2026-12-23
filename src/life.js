@@ -1,3 +1,4 @@
+import {centerUnderpassInterior,centerUnderpassRampHeight} from './center-road-fixes.js'
 import {zastavkyRoadLevel} from './zastavky-bridges.js'
 import {halasovaRoadLevel} from './halasova-bridges.js'
 import {paintRybnikyFigures} from './rybniky-nativity.js'
@@ -968,7 +969,7 @@ export function animate(M){
    }
   }
   M.animationStats={...M.animationStats,decemberScene:december?.key??null}
-  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!walkerIndoors(a)):[]
+  const previous=s>=1.38?[...agents.values()].filter(a=>a?.active&&!a.finished&&allowed(a.key,a.schoolKind,a.extra,a.profile)&&inside(a.p,walkBounds)&&!walkerIndoors(a)&&!centerUnderpassInterior(a.p)):[]
   if(s>=1.38&&sweeperDaylight(activity.hour)){
    sweeperPaths??=sweeperRoutes(clearance)
    const nextTime=config.motion?sweeperClock+dt:9
@@ -1084,7 +1085,7 @@ export function animate(M){
   }
   for(const a of [...wanted].sort((a,b)=>Number(b.crossing)-Number(a.crossing)||Number(!!b.active)-Number(!!a.active))){
    if(a.finished||walkerIndoors(a))continue
-   if(free(a.p,a.r)&&roomFor(a.p,a.r,index.nearby(a.p,a.r+.12))){active.push(a);a.active=true;index.put(a)}
+   if((centerUnderpassInterior(a.p)||free(a.p,a.r))&&roomFor(a.p,a.r,index.nearby(a.p,a.r+.12))){active.push(a);a.active=true;index.put(a)}
    else a.active=false
   }
   if(config.motion&&dt>0)for(const a of active){
@@ -1093,14 +1094,15 @@ export function animate(M){
    if(civicTalk?.agent===a&&!exiting){index.put(a);continue}
    if(civicTalk?.agent===a){civicTalk=null;civicCooldown=12}
    advanceTrip(a,dt,index.nearby(a.p,Math.max(3.7,a.r+1),a),
-    (p,r)=>free(p,r)&&(leavingRail||clearTrack(p,r))&&walkSafe(p,r),clearance.safe,p=>clearance.inRoad(p)||clearance.inRail(p))
+    (p,r)=>(centerUnderpassInterior(p)||free(p,r))&&(leavingRail||clearTrack(p,r))&&walkSafe(p,r),clearance.safe,p=>clearance.inRoad(p)||clearance.inRail(p))
    if(walkerIndoors(a)){index.remove(a);a.active=false}
    else index.put(a)
   }
   M.animationStats={...M.animationStats,walkers:active.length,walkerGraphs:graphs.size}
   for(const a of active){
-   if(portalAt(...a.p))continue
-   const [u,v]=M.screen(...a.p)
+   if(portalAt(...a.p)||centerUnderpassInterior(a.p))continue
+   const rampHeight=centerUnderpassRampHeight(a.p,M.cam.height)
+   const [u,v]=M.screen(...a.p,rampHeight===null?0:(rampHeight-M.cam.height(...a.p))*.68/.89)
    if(walkerIndoors(a))continue
    if(u<0||u>M.w||v<0||v>M.h+26)continue
    const talking=civicTalk?.agent===a, target=talking?civic[1].p:[a.p[0]+a.heading[0],a.p[1]+a.heading[1]]

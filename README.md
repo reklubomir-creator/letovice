@@ -1,6 +1,8 @@
 # Vánoční Letovice
 
-Verze 1.10.12
+Verze 1.10.13
+
+Ručně zkontrolováno 333 uličních úseků a samostatný areál hřbitova. [Posledních 50 úseků](docs/MAIN-TOWN-50-REVIEW.md).
 
 Mapa pracuje v prohlížeči. Základ mapy načítá soubory z vlastního webu a nepotřebuje klíče, serverovou databázi ani externí mapové dlaždice. Adventní správa běží odděleně: v nastavení mapy je odkaz k přihlášení správce. Mapa načítá jen zveřejněná okénka a při výpadku služby ponechá statický kalendář. [Návod ke správě](docs/ADVENT-ADMIN.md). Návěstidla se načítají z publikovaného OSM výřezu. Nastavení se ukládají do prohlížeče. Aktuální počasí se stahuje z Open-Meteo pro pevný bod v centru. Tlačítko vlastní polohy po udělení souhlasu sleduje polohu zařízení. Souřadnice zůstávají v prohlížeči. Kamera průběžně centruje značku, ikona odhaduje chůzi, kolo nebo vozidlo. Ruční posun a výběr místa kameru pozastaví. Tlačítkem ji lze obnovit nebo sledování vypnout.
 

@@ -1,0 +1,18 @@
+# Severní Letovice · 10 pracovních úseků (23.12.2026)
+Podklad vpravo: výřezy veřejné služby ČÚZK ORTOFOTO (https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer), © Zeměměřický úřad, CC BY 4.0. Datum jednotlivého snímkování nebylo z exportu zjištěno. Vlevo skutečný pracovní canvas mapy, nikoli generovaná imitace. Nové uliční snímky nebyly v těchto deseti výřezech samostatně ověřeny; proto žádné odhady výšky budovy, detailů průčelí, schodů či uličního mobiliáře mimo podklad. Na Výsluní už schválenou rezidenční trasu neopakujeme, snímek zachycuje dřívější stav výstavby. Před publikací potřebujeme vizuální přejímku.
+- 01 Pražská severní hala u Údolní: světlé kovové střechy, barevně rozdílné starší provozní střechy, krátká zpevněná plocha v areálu u jižní hrany haly.
+- 02 Pražská jižní výrobní dvůr: světlé střechy a dlouhá načervenalá střecha, otevřený vnitřní asfaltový dvůr. Vozidla na ortu nejsou důkaz vyznačených stání.
+- 03 Pražská obytná odbočka čp. 787–788: odbočka se světlejší štěrkovou plochou, barevně odpovídající střechy a doložitelné koruny mimo komunikace.
+- 04 Pražská horní řada novostaveb: tmavší střechy moderních staveb a červenohnědá velká střecha; skutečné předprostory; ponechány rozměry budov.
+- 05 Pražská jižní řada novostaveb: vínová a tmavě šedá střecha, krátký přístup a koruny mimo příjezdovou komunikaci.
+- 06 Havírna západní zahradní osada: různé střešní tóny obytných a zahradních staveb, malý předprostor a koruny v zahradách. Nevymýšleny nové cesty pod stromy.
+- 07 Nádražní severní železniční zázemí: prokazatelná otevřená plocha u silnice a dva čitelné střešní tóny. Stav částečně nečitelné budovy nelze z jediného podkladu potvrdit; beze změny půdorysu.
+- 08 Nádražní provozní objekty: tři hlavní tmavé střechy, menší vedlejší budovy a krátká plocha u skutečného přístupu. Koleje a stávající nástupiště zachovány.
+- 09 Pražská domy u odbočky na nádraží: různé střešní tóny, koruny a dvě malé zpevněné plochy. Plynulost průjezdné komunikace ponechána.
+- 10 Pražská skladový areál: světlé střechy skladů, dvory u vjezdů – žádná nová fingovaná stání, žádné přidávání provozu mimo síť.
+- Na doložených devíti průmyslových objektech je místo generických obytných oken neutrální užitková fasáda; zachovány dosavadní výšky okapů i půdorysy. U dvou hal jsou zakresleny čitelné světlíky jako přibližné plošné symboly, ne odhad detailu průčelí. 10/10 kolizních kontrol, 3/3 specifických testů.
+
+### User revision – ŠKB building supplies
+
+Source: actual Google Street View, August 2026, 49.5609775,16.5735009, pano `NY_w9xXBMyXVCE-ptIevUA` ([view](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.56095,16.5735&heading=80&pitch=0&fov=90)), matched to the ČÚZK orthophoto. The proprietor identifies the shop as Pražská 1042/82b with indoor and outdoor storage ([official site](https://stavebninyskb.cz/)). A continuous road-side line of wrapped blue/yellow goods, grey concrete stock, pale packets and brown/orange stock is visible on the north of the gate, with a second smaller group to the south. The tan hall has an upper band of windows; the pale façade to its south has an office level and utility bays. The main driveway remains clear. The stocks are representative low-detail pallet groups following the real visible positions; the number, exact packaging, material and inventory are not claimed. Source photos and plant/parking shadows were not interpreted as pavement cuts. Road geometry is unchanged. Street-section test checks pallet corners clear of real mapped roads and footprints.
+The same street panorama shows shallow metal roof planes over all three mapped ŠKB warehouse units, rather than steep hipped roofs; their original footprints are retained and only the roof rise is reduced.
