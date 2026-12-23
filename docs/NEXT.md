@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.15
+# Checkpoint 23.12.2026 – 1.10.16
+
+- 23.12.2026 17:44 uživatel požádal o další navýšení počtu návštěvníků a plná parkoviště kolem náměstí během polévky. 220 pozic a všechna ověřená blízká stání v centru/obchodech; průjezdy a běžný režim mimo uvedené dvě hodiny zachovány.
 
 - 23.12.2026 17:40 uživatel schválil [štědrodenní polévku](CHRISTMAS-SOUP-2026.md) ve formě historicky doložené stylizované scény (135 návštěvníků). 24.12. 12:00–14:00 SEČ. Advent nadále dle původního harmonogramu; podchod Pražská zůstává samostatnou revizí k přejímce.
 

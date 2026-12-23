@@ -844,7 +844,7 @@ export function animate(M){
   ref=spec
  }
  function move(time,dt){
-  const s=M.z,parkedDraws=[]
+  const s=M.z,parkedDraws=[],december=eventAt(Math.floor(Date.now()/60000))
   const stamp=Math.floor(Date.now()/60000)+':'+config.time
   if(stamp!==parkingStamp){
    parkingStamp=stamp;actual=activityTime();activity=activityTime(Math.floor(Date.now()/60000),config.time);dailyWalkRates.clear();dailyWalkRolls.clear()
@@ -877,7 +877,7 @@ export function animate(M){
     if(inside(p,walkBounds))parkedDraws.push({p,r:4.3,draw:()=>vehicle(M,v.path,v.at,1,v.id,false,false,false,null,true,extra)})
    }
    const festive=beetleFrame(beetle)
-   const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday))
+   const occupied=visibleParking.filter(p=>p!==beetle?.bay&&p!==festive?.dest&&!police.reserved.has(p)&&parkingOccupancy(p,activity.hour,activity.weekend||activity.holiday,december))
    if(festive){
     const extra={kind:'newbeetle',parked:!festive.moving,now:Date.now()}
     if(festive.moving&&traffic)movingPolice.push({...festive,extra})
@@ -957,7 +957,6 @@ export function animate(M){
    parkedDraws.push({p,r:own.mode==='vehicle'?2.4:.6,draw})
   }
   parkedDraws.push(...winter(time,activity))
-  const december=eventAt(Math.floor(Date.now()/60000))
   if(december&&s>=1.38&&intersects(walkBounds,[-52,-16,32,20])){
    for(const {p,w,d,kind} of december.props){
     for(const offset of [-.30,0,.30])parkedDraws.push({p:[p[0]+w*offset,p[1]],r:d*.52,draw:()=>{}})

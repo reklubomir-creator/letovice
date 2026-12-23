@@ -1,4 +1,4 @@
-import {RELIEF,UP,random} from './geo.js'
+import {RELIEF,UP,random,squareAccessGap,squareAccessWidth} from './geo.js'
 import {mix} from './palette.js'
 
 const cut=(day,hour)=>Date.parse(`2026-12-${day}T${hour}:00:00+01:00`)/60000
@@ -16,11 +16,11 @@ function christmasSoupVisitors(){
   }
  }
  // Two short groups in front of the serving booths, then the square.
- group(-43,12.7,24,4,1.35,1.27,.13)
- group(-44,-6.5,14,10,1.39,1.33,.04)
- group(-23,-4.8,12,7,1.42,1.42,.02)
- group(-5,-3.7,15,7,1.46,1.40,.08)
- group(13,-6.5,6,5,1.7,1.52,.08)
+ group(-43,10.8,27,6,1.23,1.20,.10)
+ group(-46,-9.6,17,13,1.25,1.23,.04)
+ group(-24,-8.4,19,12,1.25,1.26,.02)
+ group(-4,-8.0,17,13,1.26,1.26,.08)
+ group(14,-7.8,13,10,1.28,1.26,.08)
  for(let i=pts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
  return pts
 }
@@ -30,7 +30,7 @@ export const decemberEvents=[
   {kind:'drink',p:[3,-9],w:4.1,d:2.25,label:'SVAŘÁK'},
   {kind:'photo',p:[-1,7],w:3.85,d:1.55,label:'FOTOKOUTEK'}
  ],visitors:[[-8,-5.7],[-5.7,-5.8],[-3.9,-4.8],[.8,-6.5],[3.3,-6.4],[4.3,-4.7],[-2.2,4.6],[.6,4.4]]},
- {key:'stedrodenni-polevka',id:-170624,start:cut(24,12),end:cut(24,14),focus:[-33,16.3],crowdLimit:135,props:[
+ {key:'stedrodenni-polevka',id:-170624,start:cut(24,12),end:cut(24,14),focus:[-33,16.3],crowdLimit:220,props:[
   {kind:'soup',p:[-33,16.3],w:5.5,d:2.6,label:'POLÉVKA PRO CHUDÉ A BOHATÉ',frontage:true},
   {kind:'music',p:[-4,9],w:4.5,d:2.55,label:'KOLEDY'},
   {kind:'lantern',p:[-16,17.4],w:4.35,d:2.35,label:'BETLÉMSKÉ SVĚTLO',frontage:true}
@@ -43,15 +43,15 @@ export function decemberVisitors(event,clearance){
  let list=visitorLayout.get(clearance)
  if(list)return list
  list=[]
- const counts=[0,0,0],caps=[57,47,31]
+ const counts=[0,0,0],caps=[82,72,66]
  const area=p=>p[0]<-24?0:p[0]<0?1:2
  for(const [i,p] of [...event.visitors,...event.visitors].entries()){
   if(list.length>=event.crowdLimit)break
   const k=area(p)
   if(i<event.visitors.length&&counts[k]>=caps[k])continue
-  if(!clearance.safe(p,.52)||clearance.inRoad(p))continue
+  if(!clearance.safe(p,.52)||clearance.inRoad(p)||squareAccessGap(p)<squareAccessWidth/2+.60)continue
   if(event.props.some(o=>Math.abs(p[0]-o.p[0])<o.w/2+.63&&Math.abs(p[1]-o.p[1]-.09*(p[0]-o.p[0]))<o.d/2+.63))continue
-  if(list.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1.17))continue
+  if(list.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1.10))continue
   list.push(p);counts[k]++
  }
  visitorLayout.set(clearance,list)

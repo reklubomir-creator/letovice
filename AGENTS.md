@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 17:44 | 1.10.16 | na výslovný požadavek uživatele větší dav (220 deterministických bezpečných pozic) a plná okolní existující parkoviště v okruhu 230 m (střed města a obchody). Pouze 24.12. 12–14 SEČ; zachována šířka průjezdu IZS, žádná nová stání, jiné časy beze změny. [Scéna](docs/CHRISTMAS-SOUP-2026.md).
+
 - 23.12.2026 17:40:47 | 1.10.15 | uživatel výslovně schválil scénu Polévka pro chudé a bohaté podle fotografií minulého ročníku, 135 stylizovaných návštěvníků, dva zastřešené stánky, kapelu, Betlémské světlo a jmelí; pouze 24.12.2026 12:00–14:00 SEČ. [Podklady a plakát](docs/CHRISTMAS-SOUP-2026.md). Bez změn adventních termínů, uličních revizí, radaru a analytiky.
 
 1. Začni [aktuálním stavem](docs/NEXT.md). Ověř HEAD, pracovní změny, package.json a jednou stav nasazení. Čti jen příslušnou etapu ROADMAP a potřebné položky CODE_MAP v docs/. Používej rg, symboly a krátké rozsahy. Velká data i logy filtruj lokálně, neopakuj čtení.

@@ -166,7 +166,12 @@ export function clearParking(cars,data){
  }
  return kept
 }
-export function parkingOccupancy(car,hour,weekend=false){
+// Event crowds fill only already validated centre/retail bays; never roads, private residential rows or depot spaces.
+export function christmasSoupParking(car,event){
+ return event?.key==='stedrodenni-polevka'&&Math.hypot(car.x,car.y)<230&&['centre','retail'].includes(parkingKind(car))
+}
+export function parkingOccupancy(car,hour,weekend=false,event=null){
+ if(christmasSoupParking(car,event))return true
  const kind=parkingKind(car)
  const rate=car.truckYard&&!car.heavy&&!car.depot?.35:parkingRate(kind,hour,weekend)
  return car.occupancy<rate

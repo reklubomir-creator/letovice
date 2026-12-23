@@ -1,3 +1,7 @@
+# 1.10.16 · 23. 12. 2026
+
+- Na přání uživatele hustší stylizovaný dav se 220 bezpečnými pozicemi a plná okolní existující parkoviště během polévky 24.12. 12:00–14:00 SEČ. Průjezdy, normální parkovací režim mimo akci a adventní termíny zachovány.
+
 # 1.10.15 · 23. 12. 2026
 
 - Polévka pro chudé a bohaté podle fotografií ročníku 2025: dva tmavé stánky u radnice, kapela, Betlémské světlo, jmelí, 135 stylizovaných návštěvníků; karta s oficiální pozvánkou a plakátem.
