@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 22:54–23:06 | 1.10.22 | uživatel požádal zkontrolovat J. Haška 16 a upravit oba navazující domy 14/16. Street View srpen 2026, ČÚZK: čtyři plná pohledová podlaží + podkroví, skutečné západní vstupy, dřevěné lodžie, krémovo-meruňková fasáda, střešní vikýře a borovice; žádné dveře na štítech. Zachovat parkoviště a dopravní osy. [Doklady](docs/HASKA-14-16.md). Náhled obou domů schválen uživatelem „Ok“ 23:06:31; vydání pouze této opravy, bez změny adventu.
+
 - 23.12.2026 19:39–19:40 | 1.10.21 | uživatel poskytl tabulku všech 24 adres a 23 fotografií. Výslovný souhlas se soukromým zpřístupněním galerie po hesle 2026 již 23.12.; veřejně přesně 24.12. ve 12:00 SEČ. 24. na náměstí bez fotografie, doplní se z akce. Fotky, vazby na domy a dosud neveřejné obrázky nápověd výhradně v soukromé D1, nikdy v otevřeném GitHub před termínem. Přístup kontroluje čas i heslo serverově; odlišná tabulka a časově omezený import se silným klíčem, v repozitáři pouze jeho hash. [Postup](docs/ADVENT-GALLERY-FINAL.md).
 
 - 23.12.2026 18:30 | 1.10.20 | uživateli se nelíbí dvousloupcová spodní skupina nástrojů na iPhonu; všechny tři skupiny opět jeden svislý sloupec, ikona TV nad celoobrazovkovým tlačítkem. Kompaktní výška tlačítek na nižších displejích; bez kolize s vyhledáváním a spodními místy. TV odkaz a funkce zachovány.

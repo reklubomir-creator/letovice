@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.21
+# Checkpoint 23.12.2026 – 1.10.22
+
+- 23.12.2026 23:06 schválená revize obou bytových domů J. Haška 14 a 16 dle Street View a ortofota. [Podklady](HASKA-14-16.md). Uživatel schválil před nasazením; beze změn adventu.
 
 - 23.12.2026 19:39–19:40 uživatel dodal adresy a fotky 1–23; náhled na heslo a celé veřejné odemčení 24.12. 12:00 SEČ. Č.24 na náměstí s původní nápovědou, fotografie až po akci. Data ve Worker D1, bez předčasných veřejných adres a fotek. [Postup](ADVENT-GALLERY-FINAL.md).
 

@@ -1,3 +1,7 @@
+# 1.10.22 · 23. 12. 2026
+
+- J. Haška 1095/14 a 1096/16: čtyři pohledová podlaží a podkroví, skutečné západní vstupy, dřevěné lodžie, barevné štíty a střešní vikýře, borovice. Stávající parkování a cesty zachovány. Uživatel schválil náhled ve 23:06; adventní galerie a termíny beze změny.
+
 # 1.10.21 · 23. 12. 2026
 
 - Adventní galerie: serverové časování a náhled na heslo; soukromé úložiště D1, skutečné přiřazení okének k místům, fotky a původní nápovědy. Veřejné odemčení na Štědrý den ve 12:00; 24. okénko na náměstí s fotografií po akci.

@@ -60,3 +60,27 @@ test('photographed apartment has three full levels and actual roof; courtyard re
   }
  }
 })
+
+test('Haška 14 and 16: four visible bands, genuine west entrance, no invented end doors',async()=>{
+ const {apartmentFacadeLayout}=await import('../src/buildings.js')
+ const {haskaDoublehouse}=await import('../src/haska-doublehouse.js')
+ const {buildingEntrances}=await import('../src/pedestrian-entrances.js')
+ for(const [id,s] of haskaDoublehouse){
+  const b=c.buildings.find(o=>o.id===id),profile=buildingProfile(b)
+  assert.equal(profile.levels,4)
+  const layouts=b.rings[0].map((_,j)=>apartmentFacadeLayout({...b,profile},j))
+  assert.equal(layouts.flatMap(o=>o.doors).length,1)
+  assert.equal(layouts[s.west[1]].doors.length,1)
+  assert.ok(layouts[s.outside].end)
+  assert.ok(layouts[s.shared].blank)
+  assert.ok(layouts[s.west[0]].balconies.length)
+  assert.ok(layouts[s.west[2]].balconies.length)
+  const doors=buildingEntrances([b],b.b,.4)
+  assert.equal(doors.length,1)
+  assert.ok(doors[0].normal[0]<-.95)
+  const [v,f]=roofGeometry(b)
+  assert.equal(v.length/3,28)
+  assert.ok(f.some(a=>a.join(',')==='20,21,22'))
+  assert.ok(f.some(a=>a.join(',')==='24,25,26'))
+ }
+})

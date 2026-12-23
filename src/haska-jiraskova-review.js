@@ -1,3 +1,4 @@
+import {addHaskaDormers} from './haska-doublehouse.js'
 // Orthophoto and street-level evidence (August 2026), local metres.
 // Keep street axes and parcel boundaries. Paved aprons are visual surfaces,
 // not new roads or authorizations for visitors to park on private parcels.
@@ -51,9 +52,12 @@ export const hasJirReview=[
   surfaces:[hasJirArcs[0],hasJirArcs[1],
    // Entire garage forecourt follows the existing service lane.
    apron(-173258,[[529.5,380.4],[533.9,379.9],[537.7,410.9],[533.5,411.4]],'cleared',[708041160]),
-   apron(-173259,[[525.2,425.7],[551.8,422.7],[552.6,427.8],[525.9,430.9]],'paved',[708041160])
+   apron(-173259,[[525.2,425.7],[551.8,422.7],[552.6,427.8],[525.9,430.9]],'paved',[708041160]),
+   // Connect the existing pedestrian approach to each observed west-facing door.
+   apron(-1910961,[[573.2,388.35],[574.70,388.25],[574.90,389.75],[573.35,389.85]]),
+   apron(-1910951,[[576.6,409.25],[578.10,409.13],[578.31,410.75],[576.8,410.88]])
   ],
-  trees:[[570.1,370.3,4.2,true],[573.0,420.0,3.4,true]],
+  trees:[[570.1,370.3,4.2,true],[573.0,420.0,3.4,true],[569.1,394.3,8.5,true],[571.3,395.7,7.2,true],[568.8,407.0,6.8,true]],
   roofTones:[[113989190,'#795a50'],[113989049,'#795a50']]
  }),
  section('J. Haška · východní sídliště a dvůr',[upper,671312929,708041171,849119755,1287059509],{
@@ -112,8 +116,8 @@ export const hasJirReview=[
 // not eight full floors as formerly used from the noisy numeric record.
 export const hasJirProfiles=new Map([
  [113989100,{kind:'apartments',subtype:'slab',levels:3,H:9.1,color:'#d4ae92',roofColor:'#93634e',flat:false}],
- [113989190,{kind:'apartments',subtype:'slab',levels:5,H:14.9,color:'#d4c2b9',roofColor:'#795a50',flat:false}],
- [113989049,{kind:'apartments',subtype:'slab',levels:5,H:14.9,color:'#d4c2b9',roofColor:'#795a50',flat:false}],
+ [113989190,{kind:'apartments',subtype:'slab',levels:4,H:11.85,color:'#efd5ae',roofColor:'#795a50',flat:false}],
+ [113989049,{kind:'apartments',subtype:'slab',levels:4,H:11.85,color:'#efd5ae',roofColor:'#795a50',flat:false}],
  [113989203,{kind:'apartments',subtype:'slab',levels:5,H:14.9,color:'#d9b6aa',roofColor:'#76584c',flat:false,multiWing:true}],
  [113989508,{kind:'apartments',subtype:'slab',levels:4,H:12.0,color:'#c68c68',roofColor:'#a85b42',flat:false,modern:true}],
  [412609056,{kind:'apartments',subtype:'tower',levels:4,H:12.0,color:'#d7d0c4',roofColor:'#434956',flat:false}],
@@ -166,7 +170,7 @@ export function hasJirRoof(b){
  if(b.id===113989203)return courtyardHipRoof(b)
  const ends=ridgeEnds.get(b.id)
  if(!ends)return null
- return roofWing(b.rings[0],ends)
+ return addHaskaDormers(b,roofWing(b.rings[0],ends))
 }
 
 // The orthophoto shows a wide array of photovoltaic modules on the inner

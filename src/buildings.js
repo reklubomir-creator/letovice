@@ -1,3 +1,4 @@
+import {haskaFacadeLayout,paintHaskaDoublehouse,paintHaskaDormer} from './haska-doublehouse.js'
 import {paintRekreacniFacade,rekreacniBlocks} from './rekreacni-apartments.js'
 import {paintSouthIndustrialRoof} from './south-industrial-roof.js'
 import {northGap50Styles,paintNorthGap50Roof,paintSkbWall,drawSkbStacks} from './north-gap-50-review.js'
@@ -295,6 +296,7 @@ export function komenskehoEntrances(id,j){
 // A building-wide axis prevents each fragment of a long wall from inventing
 // a different entrance count. Fractions use the renderer's q -> p direction.
 export function apartmentFacadeLayout(b,j){
+ const haska=haskaFacadeLayout(b,j);if(haska)return haska
  const ring=b.rings[0],edges=ring.map((p,i)=>{
   const q=ring[(i+1)%ring.length],dx=p[0]-q[0],dy=p[1]-q[1]
   return {p,q,dx,dy,len:Math.hypot(dx,dy),i}
@@ -410,6 +412,7 @@ function facade(a,b,f){
  const fac=f.outline,slope=dy/L,estate=komenskehoDoors.has(b.id)||komBezMansards.has(b.id),block=kind==='apartments'
  c.save();c.transform(dx/L,slope,0,1,A[0],A[1])
  poly(fac,shaded,P.ink+'bf',Math.min(1.05,s*.34))
+ if(paintHaskaDoublehouse(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintRekreacniFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintCtvrtkyWestRow(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
  if(paintPotuckyFacade(a,b,f,{L,h,shade:clamp(.05+.35*(1-dx/L)+.2*a.t,.04,.65)})){c.restore();return}
@@ -1478,6 +1481,7 @@ function drawRoof(a,b){
     poly(rect,'#7c5540');poly(rect.map(p=>xy(p,xy(mid,w,.33),.16)),'#566c7c')
     line([u,top,v],roof,.15*s);return
    }
+   if(paintHaskaDormer(a,b,ps,indices))return
    if(paintReservoirRoof(a,b,ps,indices))return
    if(paintPoolGable(a,b,ps,indices))return
    if(kind==='bus-terminal'&&ps.length===3){drawBusTerminalGable(a,b,ps,indices);return}
