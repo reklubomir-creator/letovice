@@ -556,3 +556,18 @@ h2{font-size:1.44rem;margin:3px 22px 10px 0;line-height:1.12}
 
 #startupRetry{padding:10px 20px;min-height:44px;background:var(--gold);color:#18263f;font-weight:700;border-radius:10px}
 #loading #status{max-width:min(90%,560px);text-align:center}
+
+/* A remote's arrows may move only the Samsung Internet cursor. Real clickable
+   movement controls are visible on Smart TV or an explicit ?tv=1 link. */
+#tvNav{position:absolute;z-index:3;left:max(var(--pad),env(safe-area-inset-left));top:50%;transform:translateY(-50%);padding:10px;width:190px;display:grid;gap:7px;pointer-events:auto}
+#tvNav strong{font-size:.92rem;text-align:center;color:#ffda81}
+#tvNav .tv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#tvNav button{min-height:44px;background:#ffffff13;border:1px solid #ffffff27;border-radius:8px;font-size:26px;color:#fffbef;touch-action:manipulation}
+#tvNav button[data-tv-action=map],#tvNav button[data-tv-action=home]{font-size:.84rem;font-weight:650}
+#tvNav button:focus,#tvNav button:hover{outline:2px solid #ffc859;outline-offset:0;background:#ffffff30}
+#tvNav small{font-size:.72rem;line-height:1.35;color:#cbd8ef;text-align:center}
+.tv-mode #desktopRotation{display:none}
+.tv-mode #city:focus-visible{outline:2px solid #ffc859;outline-offset:-3px}
+:root[data-hand=left] #tvNav{left:auto;right:max(var(--pad),env(safe-area-inset-right))}
+:root[data-theme=light] #tvNav strong,:root[data-theme=light] #tvNav button,:root[data-theme=light] #tvNav small{color:#243b58}
+@media(max-width:850px){#tvNav{width:152px;padding:7px;gap:4px}#tvNav button{min-height:34px;font-size:20px}#tvNav small{font-size:.65rem}}

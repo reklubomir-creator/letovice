@@ -22,6 +22,7 @@ import {futureProjects,futureById,futureHit} from './future.js'
 import {followSelection} from './follow-run.js'
 import {bindMyLocation} from './my-location.js'
 import {normalizeAppearance,applyAppearance,watchAppearance} from './appearance.js'
+import {remoteKey,televisionMode,mountTvRemote} from './tv-remote.js'
 const $=id=>document.getElementById(id)
 // This entry point is injected only by the loopback preview server, not by the Pages build.
 const localAdventPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
@@ -953,16 +954,20 @@ function bind(M){
   const only=$('world').classList.toggle('clean');fullLabel()
   if(only)toast('Ovládání obnovíš stejným tlačítkem.')
  }
+ const tv=televisionMode(navigator.userAgent,location.search)?mountTvRemote(M,document,()=>go(byId.namesti)):null
  document.addEventListener('keydown',e=>{
+  const key=remoteKey(e)
   if(localAdventPreview&&document.querySelector('#local-advent-dialog[open]'))return
-  if(e.key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
-  if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return
-  const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[e.key]
+  if(key==='Escape'){if(follow.active){stopFollow();return}if(panelHistory.length&&!panel.hidden){backPanel();return}done();close();$('world').classList.remove('clean');fullLabel();return}
+  if(e.target.closest?.('input,textarea,select,[contenteditable=true]')||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return
+  // In TV mode let native spatial navigation operate on menus or other controls.
+  if(tv){if(panel.hidden&&results.hidden&&tv.handle(e,key))return;if(!panel.hidden||!results.hidden||e.target.closest?.('button,a'))return}
+  const move={ArrowRight:[72,0],ArrowLeft:[-72,0],ArrowUp:[0,-72],ArrowDown:[0,72]}[key]
   if(move){e.preventDefault();M.move(...move)}
-  if(e.key==='Home')go(byId.namesti)
-  if(e.key==='+'||e.key==='=')M.zoom(1.33)
-  if(e.key==='-')M.zoom(.75)
-  if(e.key==='/'){e.preventDefault();query.focus()}
+  if(key==='Home')go(byId.namesti)
+  if(key==='+'||key==='=')M.zoom(1.33)
+  if(key==='-')M.zoom(.75)
+  if(key==='/'){e.preventDefault();query.focus()}
  })
  mode()
 }

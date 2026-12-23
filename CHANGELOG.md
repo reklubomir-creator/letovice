@@ -1,3 +1,7 @@
+# 1.10.18 · 23. 12. 2026
+
+- Režim Smart TV s ovládáním mapy přes klikací šipky, zoom, otáčení a návrat na náměstí; automatická detekce TV a odkaz ?tv=1. Podpora šipek/OK a starších keyCode v prohlížeči. Štědrodenní harmonogram a jiné režimy beze změny.
+
 # 1.10.17 · 23. 12. 2026
 
 - Štědrý den: Penny celodenně dvě vozidla, ostatní obchodní parkoviště po 14:00 prázdná; od 16:00 minimální modelový provoz a deset rodinných skupinek na ověřených trasách. Platí jen 24.12.2026 v českém čase, živá doprava a IZS zůstávají.

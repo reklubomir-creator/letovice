@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.17
+# Checkpoint 23.12.2026 – 1.10.18
+
+- 23.12.2026 18:08 uživatel doložil problém s posunem mapy na Smart TV Samsung QE75QN900F. [Ovládání TV](SMART-TV.md) přidává klikací panel, šipky, zoom, otáčení a návrat na náměstí. Ruční režim ?tv=1; předchozí scenérie a termíny zachovány.
 
 - 23.12.2026 17:52 uživatel požádal o [štědrodenní rytmus](CHRISTMAS-EVE-RHYTHM.md): Penny dvě auta celý den, obchodní parkoviště po 14 h prázdná, od 16 h nízký provoz a rodinné procházky. Jen 24.12.2026, polévka 12–14 a adventní termíny zachovány.
 
