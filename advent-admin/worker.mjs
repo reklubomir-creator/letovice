@@ -1,5 +1,6 @@
 // Advent administration 1.9.13: authenticated drafts and explicit publication.
 import {storageRoute} from './admin-store.mjs'
+import {galleryRoute} from './gallery-store.mjs'
 import {feedbackPublic,feedbackAdmin} from './feedback-store.mjs'
 import {badgeCount,issueBadge,revokeOwnerBadges,validBadgeFlow} from './feedback-badge.mjs'
 // Separate origin, top-level navigation only. No GitHub token in browser storage.
@@ -40,6 +41,7 @@ async function handle(request,env){
  const get=request.method==='GET'
  if(protocol!=='https:')return reply(403,'Použijte HTTPS.')
  if(get&&pathname==='/health')return reply(200,'letovice-advent')
+ if(pathname.startsWith('/api/gallery'))return galleryRoute(request,env.ADVENT_DB,env.GITHUB_CLIENT_SECRET)
  if(pathname==='/api/feedback')return feedbackPublic(request,env.ADVENT_DB)
  if(pathname==='/api/feedback/count')return badgeCount(request,env.ADVENT_DB,env.GITHUB_CLIENT_SECRET,origin)
  if(get&&env.ADVENT_DB&&(pathname==='/api/published'||pathname.startsWith('/api/photos/'))){

@@ -1,3 +1,7 @@
+# 1.10.21 · 23. 12. 2026
+
+- Adventní galerie: serverové časování a náhled na heslo; soukromé úložiště D1, skutečné přiřazení okének k místům, fotky a původní nápovědy. Veřejné odemčení na Štědrý den ve 12:00; 24. okénko na náměstí s fotografií po akci.
+
 # 1.10.20 · 23. 12. 2026
 
 - Na mobilu opět všechny ovládací prvky v jednom svislém sloupci; TV ikonka zůstává nad celoobrazovkovým tlačítkem. Kompaktní výška na nízkých displejích, TV režim a odlišný odkaz zachovány.

@@ -27,7 +27,7 @@ async function readJson(request){
   throw new BadInput('Údaje se nepodařilo načíst.')
  }
 }
-function checkPhoto(s){
+export function checkPhoto(s){
  if(typeof s!=='string'||s.length>maxPhoto||!/^[A-Za-z0-9+/]+={0,2}$/.test(s)||s.length%4!==0)return false
  let b
  try{b=atob(s)}catch{return false}

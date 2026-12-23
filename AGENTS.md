@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 23.12.2026 19:39–19:40 | 1.10.21 | uživatel poskytl tabulku všech 24 adres a 23 fotografií. Výslovný souhlas se soukromým zpřístupněním galerie po hesle 2026 již 23.12.; veřejně přesně 24.12. ve 12:00 SEČ. 24. na náměstí bez fotografie, doplní se z akce. Fotky, vazby na domy a dosud neveřejné obrázky nápověd výhradně v soukromé D1, nikdy v otevřeném GitHub před termínem. Přístup kontroluje čas i heslo serverově; odlišná tabulka a časově omezený import se silným klíčem, v repozitáři pouze jeho hash. [Postup](docs/ADVENT-GALLERY-FINAL.md).
+
 - 23.12.2026 18:30 | 1.10.20 | uživateli se nelíbí dvousloupcová spodní skupina nástrojů na iPhonu; všechny tři skupiny opět jeden svislý sloupec, ikona TV nad celoobrazovkovým tlačítkem. Kompaktní výška tlačítek na nižších displejích; bez kolize s vyhledáváním a spodními místy. TV odkaz a funkce zachovány.
 
 - 23.12.2026 18:20–18:21 | 1.10.19 | přání uživatele: ikona televize u celé obrazovky přepíná TV režim bez načtení, viditelný stav, standardní režim se zachová. Samostatná statická adresa tv.html s titulkem a Open Graph popisem „Vánoční Letovice – TV režim“ pro sdílení; původní ?tv=1 je stále funkční a při otevření se přepíše na tv.html. [Podklady](docs/SMART-TV.md).

@@ -9,6 +9,7 @@ import {aircraftPanel} from './air.js'
 import {calendar,windows,adventPublic,adventAccess} from './advent.js'
 import {mountAdventPlayCard} from './advent-play-card.js'
 import {adventOrigin,mergePublishedWindows} from './advent-online.js'
+import {fetchGallery,mergeGallery} from './advent-gallery.js'
 import {feedbackPoint,mountFeedback} from './map-feedback.js'
 import {badgeClient,badgeNumber} from './feedback-badge.js'
 import {livery} from './livery.js'
@@ -225,14 +226,14 @@ function bind(M){
  }
  const fixedDays=calendar(windows,index.addrs)
  let days=fixedDays,adventLoad=0
- let adventUnlocked=false
+ let adventUnlocked=false,adventPassword=null
  function playCard(){
   open('advent-card','Hrací karta','Letovický adventní kalendář 2026')
   panel.classList.add('advent-card')
   mountAdventPlayCard(panel,'./hraci-karta-2026.webp?v='+encodeURIComponent(version))
  }
  function openAdvent(){
-  if(adventPublic()||adventUnlocked){openAvailableCalendar();return}
+  if(adventPublic()||adventUnlocked){openAvailableCalendar(adventPublic()?null:adventPassword);return}
   open('advent','Adventní okna','Veřejně od 24. prosince ve 12:00')
   para('Fotky a nápovědy se na mapě zobrazí na Štědrý den ve 12:00, aby nepokazily překvapení při odhalování okének naživo.')
   action('Hrací karta',()=>navigate(playCard),null,true)
@@ -240,18 +241,27 @@ function bind(M){
   const form=element('form',panel,null,'advent-login'),input=element('input',form),status=element('p',form)
   input.type='password';input.inputMode='numeric';input.placeholder='Heslo';input.setAttribute('aria-label','Heslo adventního kalendáře');input.required=true;status.setAttribute('role','status')
   const submit=element('button',form,'Otevřít kalendář','row');submit.type='submit'
-  form.onsubmit=e=>{e.preventDefault();if(adventAccess(input.value)){adventUnlocked=true;openAvailableCalendar()}else{status.textContent='Nesprávné heslo';input.select()}}
+  form.onsubmit=e=>{e.preventDefault();if(adventAccess(input.value)){adventUnlocked=true;adventPassword=input.value;openAvailableCalendar(adventPublic()?null:adventPassword)}else{status.textContent='Nesprávné heslo';input.select()}}
  }
- function openAvailableCalendar(){
+ function openAvailableCalendar(password=null){
   const stamp=++adventLoad
   const grid=showCalendar()
-  fetch(adventOrigin+'/api/published',{credentials:'omit',signal:AbortSignal.timeout(3000)})
-   .then(r=>r.ok?r.json():null).then(data=>{
+  fetchGallery(password).then(data=>{
+   if(adventLoad!==stamp)return
+   days=mergeGallery(fixedDays,data,index.addrs,byId.namesti)
+   if(grid.isConnected)showCalendar()
+  }).catch(async()=>{
+   // Keep the original gallery route available if the new storage is temporarily offline.
+   try{
+    const r=await fetch(adventOrigin+'/api/published',{credentials:'omit',signal:AbortSignal.timeout(3000)})
+    const data=r.ok?await r.json():null
     if(!data||adventLoad!==stamp)return
     days=mergePublishedWindows(fixedDays,data.windows,index.addrs)
-    if(grid.isConnected)showCalendar()
-   }).catch(()=>{})
+    if(grid.isConnected){showCalendar();para('Celou galerii se nyní nepodařilo načíst. Zkus okna znovu otevřít.')}
+   }catch{}
+  })
  }
+ setInterval(()=>{if(adventPublic()&&!panel.hidden&&panel.querySelector('.advent-login'))openAvailableCalendar()},1000)
  function photoBlock(label,url,description){
   element('small',panel,label,'window-label')
   const link=element('a',panel);link.href=url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',label+' – otevřít celý snímek')
@@ -280,8 +290,11 @@ function bind(M){
     panel.classList.add('advent-detail')
     M.fly(p.x,p.y,14,p.up||4,'advent')
     M.pin=clicked=p
-    action('Zobrazit dům na mapě',()=>{close();M.pin=p;M.fly(p.x,p.y,14,p.up||4,'advent');M.update()},'pin')
-    if(item.hintUrl){
+    action(day===24?'Zobrazit náměstí na mapě':'Zobrazit dům na mapě',()=>{close();M.pin=p;M.fly(p.x,p.y,14,p.up||4,'advent');M.update()},'pin')
+    if(item.gallery){
+     if(item.photoUrl)photoBlock('Fotografie okénka',item.photoUrl,alt)
+     else element('p',panel,'Fotografie bude doplněna po akci na náměstí.','window-hint')
+    }else if(item.hintUrl){
      photoBlock('Fotografie okénka',item.urls[0],'Adventní okénko '+day)
 
     }else if(item.urls){

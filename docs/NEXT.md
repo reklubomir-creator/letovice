@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.20
+# Checkpoint 23.12.2026 – 1.10.21
+
+- 23.12.2026 19:39–19:40 uživatel dodal adresy a fotky 1–23; náhled na heslo a celé veřejné odemčení 24.12. 12:00 SEČ. Č.24 na náměstí s původní nápovědou, fotografie až po akci. Data ve Worker D1, bez předčasných veřejných adres a fotek. [Postup](ADVENT-GALLERY-FINAL.md).
 
 - 23.12.2026 18:30 uživatel požádal o estetickou korekci mobilního ovládání. Obnoven jednotný svislý sloupec všech tří skupin nástrojů, TV ikona nad full-screen; TV stránka a sváteční režim beze změny.
 
