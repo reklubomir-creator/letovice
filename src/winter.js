@@ -1,8 +1,9 @@
 import {random,clamp} from './geo.js'
 import {mix} from './palette.js'
 import {star} from './paint.js'
+import {coolLed,coldStrand} from './cool-holiday-led.js'
 export function spruce(a,x,y,H,seed,festive=false){
- const {poly,line,box,ellipse,P,spark,s,glow}=a,r=random(seed),W=H*(festive?.345:.255),top=y-H
+ const {poly,line,box,ellipse,P,spark,s,glow}=a,r=random(seed),W=H*(festive?.345:.255),top=y-H,main=festive&&seed===1214
  if(H<7){poly([[x-W,y],[x,top],[x+W,y]],P.spruce);return}
  box(x-H*.032,y-.22*H,.065*H,.22*H,P.bark)
  let steps=festive?11:H>40?8:5
@@ -26,17 +27,25 @@ export function spruce(a,x,y,H,seed,festive=false){
   if(festive){
    for(let m=0;m<Math.round(4+p*10);m++){
     const f=m/(3+p*10)*1.78-.9,X=x+f*R,Y=b+R*(.02-.27*f*f)-H*.012
-    spark(X,Y,Math.max(1,H*(.009+.004*r())),m%4?'#d8f6ff':'#a6dcff',m%2===0)
+    if(main)coolLed(a,X,Y,Math.max(.60,H*(.006+.002*r())))
+    else spark(X,Y,Math.max(1,H*(.009+.004*r())),m%4?'#d8f6ff':'#a6dcff',m%2===0)
    }
    for(let m=0;m<2+p*4;m++){
     const f=r()*1.6-.8,X=x+f*R,Y=b-H*(.024+r()*.045),B=H*(.011+.009*r())
     ellipse(X,Y,B*1.12,B*1.17,P.dark)
     ellipse(X,Y-.15*B,B,B,['#bde3ff','#8ebdde','#dce9ef','#a9c5d5','#fffaf6'][(j+m)%5])
-    box(X-.54*B,Y-.9*B,B*.65,B*.63,'#fff9ca')
+    box(X-.54*B,Y-.9*B,B*.65,B*.63,main?'#e7f7ff':'#fff9ca')
    }
   }
  }
- if(festive){star(a,x,top,H*.065,'#d7f5ff');glow(x,y-H*.43,H*.6,'#a8dcff',.06);spark(x,top,H*.025,'#e6faff')}
+ if(festive){
+  if(main){
+   const R=H*.048,outline=Array.from({length:17},(_,i)=>{const a=i*Math.PI/8-Math.PI/2,r=R*(i%2?.28:1);return [x+r*Math.cos(a),top+r*Math.sin(a)]})
+   if(a.t>.16)glow(x,top,R*2.7,'#719aff',.42)
+   line(outline,'#a4c7ff',Math.max(1,R*.19));line(outline,'#f1f8ff',Math.max(.5,R*.08))
+  }else{star(a,x,top,H*.065,'#d7f5ff');spark(x,top,H*.025,'#e6faff')}
+  glow(x,y-H*.43,H*.6,'#a8dcff',.06)
+ }
 }
 export function deciduous(a,x,y,H,seed){
  const {line,box,ellipse,P}=a,r=random(seed),R=H*(.27+r()*.13)
@@ -136,7 +145,8 @@ export function wreath(a,x,y,r){
 export function nativity(a,X,Y){
  const {point,poly,line,s,cam,P,spark}=a,base=cam.height(X,Y)
  const p=(x,y,z=0)=>point(X+x,Y+y,z,base)
- const wood='#895231',light='#c18b56',cream='#eee1c8',dark='#462e27'
+ const noct=(a.t??0)*.33, tone=col=>noct?mix(col,P.shadow,noct):col
+ const wood=tone('#895231'),light=tone('#c18b56'),cream=tone('#eee1c8'),dark=tone('#462e27')
  const beam=(A,B,w,col=wood)=>line([p(...A),p(...B)],col,w*s)
  const draw=(pts,col)=>poly(pts.map(q=>p(...q)),col)
  const objects=[],put=(x,y,fn)=>objects.push({depth:-cam.S*x+cam.C*y,fn})
@@ -149,12 +159,22 @@ export function nativity(a,X,Y){
  const corners=[[-1.9,-1.9],[1.9,-1.9],[1.9,1.9],[-1.9,1.9]]
  for(let i=0;i<4;i++){
   const A=corners[i],B=corners[(i+1)%4]
-  put(...A,()=>beam([...A,0],[...A,2.7],.16,light))
+  put(...A,()=>{
+   beam([...A,0],[...A,2.7],.16,light)
+   const leds=[]
+   for(let j=0;j<=28;j++){
+    const ang=j/28*Math.PI*2*6,dx=.10*Math.cos(ang),dy=.10*Math.sin(ang),z=.10+j/28*2.52
+    if(-cam.S*dx+cam.C*dy>=0)leds.push(p(A[0]+dx,A[1]+dy,z))
+    else{coldStrand(a,leds,.055*s);if(leds.length===1)coolLed(a,...leds[0],.055*s);leds.length=0}
+   }
+   coldStrand(a,leds,.055*s)
+  })
   if(i===2)continue
   const q=(t,h)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,h]
   put(...q(.5,0).slice(0,2),()=>{
    for(let j=1;j<16;j++)beam(q(j/16,.08),q(j/16,.67),.11,light)
    for(const h of [.14,.58])beam(q(0,h),q(1,h),.085)
+   coldStrand(a,Array.from({length:24},(_,j)=>p(...q(j/23,.69))),.060*s)
   })
  }
  // Faceted wooden solids, back faces hidden at every camera angle.
@@ -205,6 +225,7 @@ export function nativity(a,X,Y){
  for(let i=0;i<4;i++){
   const A=corners[i],B=corners[(i+1)%4]
   beam([...A,2.68],[...B,2.68],.15,wood)
+  coldStrand(a,Array.from({length:23},(_,j)=>{const f=j/22;return p(A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,2.57-.07*Math.sin(f*Math.PI))}),.057*s)
  }
  // The far eave can project above the ridge without the roof plane
  // being hidden. Paint both planes back to front using world depth.
@@ -222,12 +243,27 @@ export function nativity(a,X,Y){
  }
  const v=cam.C>0?2.14:-2.14
  for(const k of [-1,1])beam([k*2.15,v,2.72],[0,v,3.55],.13,light)
- if(cam.C>0)for(let i=-6;i<=6;i++)spark(...p(i*.29,1.9,2.59),s*.065,'#ffe7a4',false)
+ // The real front has a delicate illuminated net, not a wooden gate.
+ if(cam.C>0)for(const z of [.58,.34,.14]){
+  const pts=Array.from({length:25},(_,j)=>{const f=j/24;return p(-1.9+3.8*f,1.92,z-.07*Math.sin(f*Math.PI))})
+  coldStrand(a,pts,.052*s)
+ }
 }
 export function decoratedCone(a,X,Y,seed){
- const {point,poly,ellipse,line,s}=a,r=random(seed),[x,y]=point(X,Y),H=2.1*s,W=.53*s
- ellipse(x,y,W,W*.33,'#62715d')
- poly([[x-W,y-.11*s],[x,y-H],[x+W,y-.11*s]],'#fffaf1','#d6d4ce',.06*s)
- for(let j=0;j<8;j++){const f=.2+r()*.65,u=(r()-.5)*2*W*(1-f),v=y-H*f;ellipse(x+u,v,.09*s,.08*s,j%3?'#8a5a35':'#b73f36')}
- line([[x-.11*s,y-H-.17*s],[x+.11*s,y-H+.05*s],[x+.13*s,y-H-.2*s]],'#d24d42',.09*s)
+ const {point,poly,ellipse,line,s}=a,r=random(seed),[x,y]=point(X,Y),H=(1.74+r()*.28)*s,W=.48*s
+ const top=y-H-.19*s,bottom=y-.17*s
+ a.shadow?.(x,y,W*.95,W*.43)
+ // Slender metal supports beneath the fabric, rounded skirt.
+ for(const f of [-.65,-.22,.62])line([[x+f*W,bottom-.03*s],[x+f*W,y+.025*s]],'#9ba5a4',.041*s)
+ poly([[x-.065*s,top],[x+W*.15,top+H*.27],[x+W*.52,top+H*.62],[x+W,bottom-.12*s],[x+W*.68,bottom],[x-W*.62,bottom],[x-W,bottom-.12*s],[x-W*.53,top+H*.62],[x-W*.16,top+H*.27]],'#f0ede7','#cac8c1',.055*s)
+ for(let j=1;j<11;j++){const f=j/11,yy=top+H*f,R=W*f*.90;line([[x-R,yy],[x-R*.3,yy+.065*s],[x+R*.5,yy+.04*s],[x+R,yy]],j%2?'#dedbd6':'#faf8f3',.043*s)}
+ for(let j=0;j<9;j++){
+  const f=.24+r()*.7,u=(r()-.5)*1.48*W*f,v=top+H*f,B=.08*s,color=['#77584a','#9d7460','#64686d','#4b555f','#c6a579'][(seed+j)%5],cx=x+u
+  if(j%3===0){const Q=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,R=i%2?B*.45:B;return [cx+R*Math.cos(a),v+R*Math.sin(a)]});poly(Q,color)}
+  else if(j%3===1){ellipse(cx-B*.42,v-B*.26,B*.49,B*.49,color);ellipse(cx+B*.42,v-B*.26,B*.49,B*.49,color);poly([[cx-B*.86,v-B*.09],[cx+B*.86,v-B*.09],[cx,v+B*.94]],color)}
+  else{ellipse(cx,v-B*.63,B*.38,B*.37,color);line([[cx-B,v-B*.02],[cx+B,v-B*.02]],color,.10*s);line([[cx,v-B*.09],[cx,v+B*.59]],color,.11*s);line([[cx-B*.64,v+B*.92],[cx,v+B*.42],[cx+B*.64,v+B*.92]],color,.08*s)}
+ }
+ const bow='#c24d42',b=.115*s
+ poly([[x,top],[x-b*1.6,top-b],[x-b*1.35,top+b],[x,top+.02*s],[x+b*1.6,top+b],[x+b*1.6,top-b]],bow)
+ line([[x,top],[x-b*.8,top+b*1.75]],bow,.065*s);line([[x,top],[x+b*.8,top+b*1.7]],bow,.065*s)
 }

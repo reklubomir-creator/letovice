@@ -1,4 +1,6 @@
-# Checkpoint 23.12.2026 – 1.10.13
+# Checkpoint 23.12.2026 – 1.10.14
+
+- 23.12.2026 17:19 uživatel schválil společné vydání označníku Albert a vánoční výzdoby náměstí podle jeho fotografií. Zvonička na místě západního sněhuláka, fiktivní socha z náměstí odstraněna. [Doklady](SQUARE-DECEMBER-PHOTOS.md). 333 úseků + hřbitov beze změny. Rozsviťme Česko je samostatný návrh, čeká na vyjádření pořadatelů.
 
 - 23.12.2026 14:54 uživatel výslovně schválil a požádal nasadit všech 50 nových úseků, včetně pěti korekcí a finálního podchodu. Celkem 333 uličních úseků + hřbitov; [doložení](MAIN-TOWN-50-REVIEW.md). Navázat dalšími dosud neověřenými obytnými úseky, lesy přeskočit. Světýlka zatím nepublikovat, čeká se na souhlas pořadatelů.
 

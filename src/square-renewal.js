@@ -19,6 +19,7 @@ export function squareRingLamp(a,x,y,H){
   glow(x,Y+H*.025,H*.32,'#dfbb80',.13*t)
  }
  line(trace,dark,H*.026)
+ if(t>.18)line(trace,'#ffe6b4',Math.max(.7,H*.019))
 }
 
 // The tall stepped road arm appears in the 2026 views of II/365, not
@@ -55,9 +56,16 @@ export function squarePlanterLayout(ring){
  return {outer:ring,inner,seats}
 }
 
+export const isConeGrassPlot=ring=>pointIn([-12,-5.7],ring)
+
 export function paintSquarePlanters(a,bedRings){
  const {point,poly,P,s,cam}=a
  for(const ring of bedRings){
+  if(isConeGrassPlot(ring)){
+   // This particular grass island is level with the paving, not a raised planter.
+   poly(ring.map(p=>point(...p)),mix('#617d55',P.snow,.13),mix('#8b907e',P.snow,.25),.095*s)
+   continue
+  }
   const {outer,inner,seats}=squarePlanterLayout(ring),base=cam.height(...center(ring)),z=.55
   const p=(pt,h)=>point(...pt,h,base),zv=(pt,h)=>[...p(pt,h),((base-329)*RELIEF+h*UP)*s]
   const stone=mix('#adb0aa',P.snow,.33),topStone=mix('#d6d5ca',P.snow,.48),edge=mix('#9da4ac',P.snow,.34)

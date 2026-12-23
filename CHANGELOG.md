@@ -1,3 +1,10 @@
+# 1.10.14 · 23. 12. 2026
+
+- Zadní kulatý svítící označník Albert SUPERMARKET se dvěma stojinami, poloha dle uživatele.
+- Zvonička místo západního sněhuláka, zachována čtvercová základna; modrobílé LED spirály a světelná síť betlému.
+- Hlavní strom má studené LED a bílou osmicípou hvězdu; kužely na travnatém ostrůvku s látkovými ozdobami. Odstraněna fiktivní socha z náměstí, kruhové lampy svítí.
+- Uživatelem schváleno 17:19; 333 schválených uličních úseků + hřbitov beze změny. Adventní termíny, radar, měření návštěvnosti a ostatní funkce beze změny.
+
 # 1.10.13 · 23. 12. 2026
 
 - Schválený balík 50 zastavěných uličních úseků v deseti pěticích podle ortofota a doložených uličních snímků; celkem 333 úseků a samostatná revize hřbitova.

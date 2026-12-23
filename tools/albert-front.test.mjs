@@ -48,3 +48,19 @@ test('only the west wall has the four storefront murals, and the 3D fascia enter
   paint(key,draw){assert.ok(finished&&key>0);draw();painters++}}, {...b,base:329})
  assert.ok(faces>100);finished=true;draw();assert.equal(painters,faces)
 })
+
+test('rear circular illuminated sign on the Pražská grass verge does not occupy pedestrian or road space',async()=>{
+ const {albertRearSign,drawAlbertRearSign}=await import('../src/albert-front.js')
+ const {camera}=await import('../src/geo.js'),{position:[x,y],radius}=albertRearSign
+ assert.ok(radius>1&&radius<2)
+ for(const line of m.lines.filter(o=>intersects(o.b,[x-12,y-12,x+12,y+12])&&['primary','cycleway','footway','residential','service'].includes(o.k))) for(let d=0;d<=line.len;d+=.3){const [X,Y]=along(line,d);assert.ok(Math.hypot(X-x,Y-y)>line.w/2+.24,'clearance '+line.id)}
+ assert.ok(!m.buildings.some(b=>b.rings.some(r=>pointIn([x,y],r))))
+ for(const q of [0,.5,1,1.5,2,2.5,3,3.5]){
+  let count=0,labels=[],glows=0;const cam=camera(()=>329,q)
+  const c={save(){},restore(){},transform(...v){assert.ok(v.every(Number.isFinite))},beginPath(){},ellipse(){},fill(){},fillRect(){},fillText(s){labels.push(s)}}
+  const a={s:10,t:1,cam,P:{shadow:'#142036'},c,point:(x,y,z,b)=>cam.proj(x,y,z,b).map(n=>n*10),visible:()=>true,zbuf:{face(id,pp){assert.ok(pp.every(p=>p.every(Number.isFinite)));return 1}},poly(){count++},add(y,draw){draw()},paint(k,draw){draw()},glow(){glows++}}
+  drawAlbertRearSign(a);assert.ok(count>=54)
+  if(q===1){assert.deepEqual(labels,['albert','SUPERMARKET']);assert.equal(glows,1)}
+  if(q===3){assert.equal(labels.length,0);assert.equal(glows,0)}
+ }
+})

@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {pointIn,squareAccessGap,squareAccessWidth} from '../src/geo.js'
 import {prepareCity,transportDetails,furnitureClearance} from '../src/topology.js'
 import {marketLamps,pedestrianClearance} from '../src/pedestrian-space.js'
-import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquarePlanters,squarePlanterLayout,paintSquareDryJets} from '../src/square-renewal.js'
+import {isSquareParkAnchor,isSquareRoadAnchor,squareRingLamp,squareRoadLamp,squareRenewalBins,paintSquarePlanters,isConeGrassPlot,squarePlanterLayout,paintSquareDryJets} from '../src/square-renewal.js'
 
 const data=n=>JSON.parse(read('data/'+n+'.json','utf8')),m=prepareCity(data('city'),data('square'))
 m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
@@ -46,8 +46,8 @@ test('low granite walls and inset seats stay within the mapped square beds',()=>
   for(const q of cfg.seats)assert.ok(pointIn(q.reduce(([x,y],[u,v])=>[x+u/4,y+v/4],[0,0]),ring))
  }
  paintSquarePlanters(a,beds)
- assert.equal(a.staticDepthFaces.length,beds.reduce((sum,r)=>sum+2*r.length,0))
- assert.ok(figs.length>=beds.length*8)
+ assert.equal(a.staticDepthFaces.length,beds.filter(r=>!isConeGrassPlot(r)).reduce((sum,r)=>sum+2*r.length,0))
+ assert.ok(figs.length>=(beds.length-1)*8+1)
 })
 
 test('the approach lanes and crossings stay open alongside the new furniture',()=>{

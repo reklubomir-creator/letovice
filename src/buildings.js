@@ -73,7 +73,7 @@ import {drawTownRowFront,drawTownHallPoles} from './town-row-front.js'
 import {square1065,square1065Opening} from './square-1065-layout.js'
 import {drawSquare1065Wall,drawSquare1065Details} from './square-1065.js'
 import {albert} from './albert-layout.js'
-import {drawAlbertWall,drawAlbertFront} from './albert-front.js'
+import {drawAlbertWall,drawAlbertFront,drawAlbertRearSign} from './albert-front.js'
 import {square215,drawSquare215Awning} from './square-215.js'
 import {square216,drawSquare216Facade,drawSquare216Balconies} from './square-216.js'
 import {squareCrossHouses,drawCrossFacade,crossRoof,crossRoofDetails} from './square-cross-houses.js'
@@ -1707,6 +1707,7 @@ export function buildings(a,city){
  drawFlorian(a)
  drawLockerSiteDetails(a)
  paintAlbertAreaFence(a)
+ drawAlbertRearSign(a)
  paintCourtGate(a)
  drawHavelBenches(a)
  paintCeskaFences(a,city.buildings)

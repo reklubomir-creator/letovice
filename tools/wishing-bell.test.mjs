@@ -8,14 +8,15 @@ import {byId} from '../src/places.js'
 import {wishingBell,bellPoint,drawWishingBell} from '../src/wishing-bell.js'
 const data=name=>JSON.parse(read('data/'+name+'.json','utf8'))
 
-test('wishing bell stands on square next to Christmas tree, outside road and the two event footprints',()=>{
+test('wishing bell stands on square in place of the western snowman, outside road and event footprints',()=>{
  const m=prepareCity(data('city'),data('square'))
  m.transport=transportDetails(m.lines,m.props,m.buildings,m.zones)
  const c=pedestrianClearance(m),[x,y]=wishingBell.p,[X,Y]=m.square.xmasTree
  assert.ok(pointIn(wishingBell.p,m.square.square))
- assert.ok(Math.hypot(X-x,Y-y)>4 && Math.hypot(X-x,Y-y)<8)
+ assert.deepEqual([x,y],[-39,4])
+ assert.ok(Math.hypot(X-x,Y-y)>12)
  for(const p of wishingBell.posts){const pt=bellPoint(...p);assert.equal(c.inRoad(pt),false);assert.equal(c.safe(pt,.05),false)}
- for(const p of [bellPoint(-1.6,0),bellPoint(1.6,0)])assert.ok(c.safe(p,.42))
+ for(const p of [bellPoint(-1.6,0),bellPoint(0,1.6)])assert.ok(c.safe(p,.42))
  assert.ok(c.safe(bellPoint(0,-1.30),.5))
  assert.deepEqual([byId['zvonicka-prani'].x,byId['zvonicka-prani'].y],wishingBell.p)
  assert.ok(geo(wgs(wishingBell.p)).every((v,i)=>Math.abs(v-wishingBell.p[i])<1e-6))

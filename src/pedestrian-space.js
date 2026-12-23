@@ -11,10 +11,10 @@ import {surveyedShelters,albinaShelterFrame,isSurveyedShelterBuilding} from './b
 import {havelBust,havelParkTree,havelParkBenches,isReplacedHavelParkTree} from './havel-bust.js'
 // Shared with the static renderer; all dimensions and positions are local metres.
 export const marketLamps=[[-43,-3],[-12,-14],[-5,4],[33,-2],[-54,3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
-export const marketSnowmen=[[-20,-6],[-39,4],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
-export const marketPines=[[-59,3],[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
-export const marketStatue=[-21.43,3.34]
-export const marketCones=[[-9,-3],[-5,-2],[-1,-1],[3,0],[-7,1],[-3,2],[1,3],[5,4],[9,4]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+export const marketSnowmen=[[-20,-6],[24,-3]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+export const marketPines=[[-37,9],[-6,13],[37,13],[11,-8],[-82,10],[-85,18],[-89,25],[-82,-7],[-87,1],[-89,-18],[-82,-42],[-87,-61]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
+// Nine fabric cones in the grass island east of the main tree (photos 23 Dec).
+export const marketCones=[[-14.1,-7.2],[-12.0,-7.1],[-10.15,-7.15],[-13.85,-5.7],[-11.9,-5.65],[-10.10,-5.55],[-14.1,-4.2],[-12.05,-4.3],[-10.15,-4.25]].filter(p=>squareAccessGap(p)>squareAccessWidth/2+1.1)
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 function segmentDistance(p,a,b){
  const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
@@ -127,7 +127,6 @@ export function pedestrianClearance(data){
    const [x,y]=sq.nativityApprox
    polygon([[[-2,-2],[2,-2],[2,2],[-2,2]].map(([u,v])=>[x+u,y+v])])
   }
-  circle(marketStatue,1.2,4.2,1.0,'statue')
  }
  function safe(p,r=.5){
   if(school){

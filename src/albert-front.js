@@ -112,3 +112,44 @@ export function drawAlbertFront(a,b){
  })
  return ()=>jobs.forEach(run=>run())
 }
+
+// Rear illuminated circular roadside sign: user supplied evening photo,
+// 2026-12-23. Position is an estimate on the grass, from the ČÚZK image.
+export const albertRearSign={position:[121.7,-71.3],angle:Math.atan2(.94,.35),radius:1.55,centerHeight:4.05,depth:.18}
+export function drawAlbertRearSign(a){
+ const {position:[x,y],angle,radius:R,centerHeight:H,depth:D}=albertRearSign
+ const {s,t,point,visible,cam,zbuf,c,poly,add}=a
+ const [sx,sy]=point(x,y);if(s<.65||!visible(sx,sy,8*s))return
+ const base=cam.height(x,y),C=Math.cos(angle),S=Math.sin(angle)
+ const p=(u,v,h)=>[...point(x+C*u-S*v,y+S*u+C*v,h,base),((base-329)*RELIEF+h*UP)*s]
+ const faces=[],face=(vs,col,detail)=>{const pp=vs.map(q=>p(...q));faces.push({pp,col,detail,key:zbuf?.face(0,pp),order:pp.reduce((n,q)=>n+q[1]+q[2],0)/pp.length})}
+ const ring=[[-.095,-.095],[.095,-.095],[.095,.095],[-.095,.095]]
+ for(const u0 of [-.50,.50])for(let i=0;i<4;i++){const [au,av]=ring[i],[bu,bv]=ring[(i+1)%4],A=[au+u0,av],B=[bu+u0,bv];face([[...A,0],[...B,0],[...B,H-R+.22],[...A,H-R+.22]],mix('#838b90',a.P.shadow,.4+t*.25))}
+ const rim=Array.from({length:48},(_,i)=>[R*Math.cos(i*Math.PI/24),H+R*Math.sin(i*Math.PI/24)])
+ for(let i=0;i<rim.length;i++){const [u,h]=rim[i],[v,k]=rim[(i+1)%rim.length];face([[u,-D/2,h],[v,-D/2,k],[v,D/2,k],[u,D/2,h]],mix('#d4dbdf',a.P.shadow,.19+t*.12))}
+ // Actual plane, not a billboard: the opposite face is neutral, and the
+ // logo reads only from the road-facing (east) side without mirroring.
+ face(rim.map(([u,h])=>[u,D/2,h]),mix('#d2d7d9',a.P.shadow,.20+t*.22))
+ const O=p(0,-D/2,H),U=p(1,-D/2,H),V=p(0,-D/2,H-1)
+ const ex=U[0]-O[0],ey=U[1]-O[1],zx=V[0]-O[0],zy=V[1]-O[1]
+ const front=ex*zy-ey*zx<0 // east-facing plane has negative local u in screen when seen from east
+ const draw=()=>{
+  if(!front||Math.abs(ex)<.20*s)return
+  const orient=ex>0?1:-1
+  c.save();c.transform(ex*orient,ey*orient,zx,zy,O[0],O[1])
+  for(const [xx,yy,rx,ry,r,col] of [[-.23,-.61,.14,.33,.68,'#217cb0'],[.015,-.63,.15,.35,.87,'#57a549'],[.24,-.46,.14,.38,1.20,'#ebc743']]){
+   c.beginPath();c.ellipse(xx,yy,rx,ry,r,0,Math.PI*2);c.fillStyle=col;c.fill()
+  }
+  c.textAlign='center';c.fillStyle='#1766a0';c.font='bold .78px sans-serif';c.fillText('albert',0,.23,2.52)
+  c.fillRect(-.99,.34,1.98,.045)
+  c.font='bold .26px sans-serif';c.fillText('SUPERMARKET',0,.68,2.2);c.restore()
+ }
+ face(rim.map(([u,h])=>[u,-D/2,h]),front&&t>.15?'#fffef7':mix('#f7f8f6',a.P.shadow,.08+t*.12),draw)
+ faces.sort((f,g)=>f.order-g.order)
+ add(sy,()=>{
+  for(const f of faces)a.paint(f.key,()=>{poly(f.pp,f.col);f.detail?.()})
+  // Restrained cool illumination like the nighttime photo; only when the
+  // actual sign face is turned toward the camera.
+  if(front&&t>.15&&s>1)a.glow(O[0],O[1],R*s*1.65,'#d7eaff',Math.min(.22,t*.21))
+ })
+}

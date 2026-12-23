@@ -1,11 +1,12 @@
 import {RELIEF,UP} from './geo.js'
 import {mix} from './palette.js'
+import {coldStrand,coolLed} from './cool-holiday-led.js'
 
-// MKS November 2026 photos show the bell's shape, not a surveyed footprint.
+// User's 23 Dec 2026 photo: bell beside the ring lamp in front of the pharmacy.
 const half=.60, post=.52, overhang=.12
 const cos=Math.cos(.09),sin=Math.sin(.09)
 export const wishingBell={
- id:-170629,p:[-32.5,-4.1],height:2.66,
+ id:-170629,p:[-39,4],height:2.66,
  source:'https://mksletovice.cz/ImageViewer/4750687#image4750687',
  footprint:[[-half,-half],[half,-half],[half,half],[-half,half]],
  posts:[[-post,-post],[post,-post],[post,post],[-post,post]],
@@ -34,7 +35,7 @@ export function drawWishingBell(a){
   return face(ceiling,top)
  }
  const feet=paint(0,0),wood=mix('#8f5a37',P.shade,.22)
- const warm=mix('#e2c89d',P.snow,.26),roof=mix('#35373f',P.shadow,.26)
+ const warm=mix('#e2c89d',P.snow,.26),roof=mix('#a4794e',P.shadow,.30)
  a.shadow(...feet,.86*s,.61*s)
  add(feet[1],()=>{
   const front=([u,v])=>paint(u,v)[1]
@@ -42,10 +43,16 @@ export function drawWishingBell(a){
   const picks=[boxAt(0,0,2*half,2*half,0,.115,wood,mix('#47413b',P.snow,.27))]
   const post=([u,v])=>{
    boxAt(u,v,.09,.09,.115,2.13,wood)
-   if(s>=3)for(let i=0;i<7;i++){
-    const z=.31+i*.25,sign=i%2?1:-1
-    line([paint(u-sign*.045,v-.051,z),paint(u+sign*.043,v-.051,z+.14)],'#483625',.029*s)
-    if(a.t>.28)ellipse(...paint(u,v-.056,z+.07),.030*s,.034*s,'#f3c775')
+   // Spiral strand follows the four faces of the wooden post. Paint only
+   // the visible semicircle on each turn, avoiding LEDs through the timber.
+   const N=24,wire=[]
+   for(let i=0;i<=N;i++){
+    const q=i/N*2*Math.PI*5,dx=.070*Math.cos(q),dy=.070*Math.sin(q),z=.22+i/N*1.94
+    const frontness=paint(u+dx,v+dy,z)[1]-paint(u,v,z)[1]
+    if(frontness>=-.01){
+     const spot=paint(u+dx,v+dy,z);if(wire.length)line([wire.at(-1),spot],'#415567',Math.max(.4,.018*s))
+     wire.push(spot);coolLed(a,...spot,.05*s)
+    }else wire.length=0
    }
   }
   for(const p of posts.slice(0,2))post(p)
@@ -61,6 +68,8 @@ export function drawWishingBell(a){
    const A=paint(-.6,v,2.55),B=paint(.6,v,2.55)
    const arch=[[-.60,2.16],[-.44,2.20],[-.29,2.285],[-.15,2.34],[0,2.36],[.15,2.34],[.29,2.285],[.44,2.20],[.60,2.16]]
    picks.push(face([[-.60,v,2.55],[.60,v,2.55],...arch.slice().reverse().map(([u,z])=>[u,v,z])],warm))
+   const lips=arch.map(([u,z])=>paint(u,v,z-.045))
+   coldStrand(a,lips,.048*s)
    if(s>5 && v<0){
     const C=paint(0,v,2.425),dx=(B[0]-A[0])/1.2,dy=(B[1]-A[1])/1.2,flip=Math.sign(dx)||1
     c.save();c.transform(flip*dx,flip*dy,0,s*UP,...C);c.font='bold .205px Georgia, serif'
@@ -70,6 +79,7 @@ export function drawWishingBell(a){
   for(const u of [-.6,.6]){
    if(front([u,0])<front([-u,0]))continue
    face([[u,-half,2.20],[u,half,2.20],[u,half,2.55],[u,-half,2.55]],mix(warm,P.shadow,.23))
+   coldStrand(a,Array.from({length:10},(_,i)=>paint(u,-half+2*half*i/9,2.18)),.046*s)
   }
   const eaves=wishingBell.footprint.map(([u,v])=>[u+Math.sign(u)*overhang,v+Math.sign(v)*overhang,2.55])
   const cap=wishingBell.footprint.map(([u,v])=>[Math.sign(u)*.115,Math.sign(v)*.115,2.66])

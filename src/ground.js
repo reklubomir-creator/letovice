@@ -86,7 +86,7 @@ import {railLift,viaduct,otherDecks,spans,roadId,stationBlend,riverBlend} from '
 import {railPoint} from './rail.js'
 import {random,along,bounds,intersects,inside,pointIn,clamp,TILT,terrainRing,bartovaChestnut,bartovaStairsId,squareParkingRow,squareParkingAngle,squareParkingBays,squareParkingStep,squareBaySkew,squareAccessPaths,squareAccessWidth,zusBoardCurb,zusBoardSidewalk} from './geo.js'
 import {spruce,deciduous,lamp,snowman,nativity,decoratedCone} from './winter.js'
-import {marketLamps,marketSnowmen,marketPines,marketStatue,marketCones} from './pedestrian-space.js'
+import {marketLamps,marketSnowmen,marketPines,marketCones} from './pedestrian-space.js'
 import {mix} from './palette.js'
 import {surface,artist} from './paint.js'
 import {recreation} from './recreation.js'
@@ -1095,9 +1095,8 @@ export function ground(a,data,trees){
    spriteMask(a,x,y,H,(b,X,Y)=>squareRingLamp(b,X,Y,H),a.depthY(...p))
   }
   on(sq.nativityApprox,()=>nativity(a,...sq.nativityApprox))
-  for(const [i,p] of marketCones.entries())on(p,()=>decoratedCone(a,...p,728+i))
+  for(const [i,p] of marketCones.entries()){const [,y]=point(...p);add(y,()=>decoratedCone(a,...p,728+i))}
   for(let p of marketSnowmen)on(p,(x,y)=>snowman(a,x,y,2.65*s))
-  on(marketStatue,(x,y)=>{box(x-.81*s,y-s*2,s*1.62,2*s,P.stone);box(x-s,y-s*2.15,s*2,.3*s,P.snow);box(x-.45*s,y-s*3.9,.9*s,s*1.8,P.spruce);ellipse(x,y-4.1*s,.37*s,.44*s,P.spruce)})
  }
  for(let [X,Y] of marketPines){
   plant(X,Y,6.8+Math.abs(X)%3,X*137,true)
