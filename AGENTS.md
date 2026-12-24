@@ -1,5 +1,9 @@
 # Letovice – pravidla agenta 2.5
 
+- Dárečky i hvězdička mají od 19:47 skutečné mapové souřadnice, výšku a stálou velikost ve světě; reagují na zoom, posun a natočení kamery. Automatické vypnutí beze změny.
+
+- 24.12.2026 19:45–19:46 | 1.10.26 | uživatel požádal o ukončení simulovaných procházek do půlnoci, a rodinná skupina má být pouze jedna, ne čtyři stejné. Skutečný čas, žádný simulovaný chodec od 19:45; živá GPS, IZS, dárky i hvězdička beze změny.
+
 - 24.12.2026 19:39 | 1.10.25 | uživatel požádal o sněžení dárků všude ihned až do půlnoci a jednu poletující hvězdičku; jednorázová animace ve všech záběrech, podle skutečného českého času, bez zásahu do geometrie, dopravy či počasí. Respektovat vypnuté sněžení/animace.
 
 - 24.12.2026 08:59 | 1.10.24 | uživatel schválil nasazení IZS včetně směrovek. Průjezd se zapnutými majáky, úhyb a čekání vozidel/chodců; bezpečný návrat do pruhu. Oprava Bártovy a ostatní samostatné návrhy zůstávají mimo vydání.

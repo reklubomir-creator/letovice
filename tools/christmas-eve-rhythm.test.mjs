@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {activityTime,isChristmasEve,christmasEveFamilyTime,simulatedRoadRate,lateThroughTrafficMinimum,pedestrianActivity,playActivity} from '../src/day-rhythm.js'
+import {activityTime,isChristmasEve,christmasEveFamilyTime,christmasEveAtHome,simulatedRoadRate,lateThroughTrafficMinimum,pedestrianActivity,playActivity} from '../src/day-rhythm.js'
 import {parkingKind,parkingOccupancy,parkedVehicles} from '../src/vehicle-life.js'
 import {eventAt} from '../src/square-december-events.js'
 import {prepareCity,transportDetails} from '../src/topology.js'
@@ -26,7 +26,16 @@ test('Christmas Eve shop parking follows actual Prague time, Penny is nearly emp
 test('actual time controls quiet simulated traffic and family strolls without changing real transit',()=>{
  assert.equal(christmasEveFamilyTime(day('15:59')),false)
  assert.equal(christmasEveFamilyTime(day('16:00')),true)
- assert.equal(christmasEveFamilyTime(day('20:59')),true)
+ assert.equal(christmasEveFamilyTime(day('19:44')),true)
+ assert.equal(christmasEveFamilyTime(day('19:45')),false)
+ assert.equal(christmasEveFamilyTime(day('20:59')),false)
+ assert.equal(christmasEveAtHome(day('19:44')),false)
+ assert.equal(christmasEveAtHome(day('19:45')),true)
+ assert.equal(christmasEveAtHome(day('23:59')),true)
+ assert.equal(christmasEveAtHome(at('2026-12-25T00:00:00+01:00')),false)
+ assert.equal(pedestrianActivity(day('19:45')).rate,0)
+ assert.equal(pedestrianActivity(day('23:59'),'primary').rate,0)
+ assert.ok(pedestrianActivity(at('2026-12-25T00:00:00+01:00')).rate>0)
  assert.equal(christmasEveFamilyTime(day('21:00')),false)
  assert.equal(simulatedRoadRate(day('13:00'),13,1),.55)
  assert.equal(simulatedRoadRate(day('14:00'),14,1),.25)
@@ -49,4 +58,12 @@ test('several separate family groups follow checked square routes and mapped pub
    assert.ok(scene.slice(i+1).every(q=>Math.hypot(o.p[0]-q.p[0],o.p[1]-q.p[1])>=o.r+q.r+.02))
   }
  }
+})
+
+test('Christmas evening displays at most one family and skips simulated walkers at home',()=>{
+ const src=read('src/life.js','utf8')
+ assert.match(src,/christmasFamilyRoutes\(data,clearance\)\.slice\(0,1\)/)
+ assert.match(src,/const atHome=christmasEveAtHome\(actual\)/)
+ assert.match(src,/traffic\(parkedDraws,previous,!atHome&&s>=1\.38\?walk:null,movingPolice\)/)
+ assert.match(src,/if\(atHome\)\{agents\.clear\(\);eveGroups=\[\];family=\[\]/)
 })

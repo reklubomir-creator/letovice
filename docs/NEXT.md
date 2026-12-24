@@ -1,4 +1,8 @@
-# Checkpoint 24.12.2026 – 1.10.25
+# Checkpoint 24.12.2026 – 1.10.26
+
+- Dárečky i hvězdička mají od 19:47 skutečné mapové souřadnice, výšku a stálou velikost ve světě; reagují na zoom, posun a natočení kamery. Automatické vypnutí beze změny.
+
+- 19:45–00:00 SEČ bez simulovaných chodců a skupin; rodinná skupina jen jedna v předchozí fázi. Zachovat živou dopravu a sněžení dárků.
 
 - Sněžení dárků a jedna poletující hvězdička 24.12.2026 od 19:39 do 00:00 SEČ; automaticky skončí bez obnovy stránky. Bez změny ostatních rozpracovaných revizí.
 

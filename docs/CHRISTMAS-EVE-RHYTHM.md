@@ -4,3 +4,5 @@
 - Simulované osobní a nákladní silniční vozidlo: po 14 h 25 % standardní intenzity, po 16 h 7 % na místních silnicích a 12 % na I/43; výjimka nočního minima I/43 snížena na 8/hod/směr. Skutečné jízdní řády, GPS a IZS beze změny. Vozidla dojedou již rozjeté trasy.
 - Od 16 do 21 deset nezávislých anonymních rodin na čtyřech stávajících cestách na náměstí a šesti prověřených úsecích existujících pěších tras; samostatné skupiny a běžné kolize, úzká spojení v zástupu. Jednotliví chodci omezeni, hry po 16 h vypnuty. Žádné skutečné osoby ani jejich trasy.
 - Mimo 24.12.2026 vše v původním režimu. Adventní termíny, rozložení scény polévky, radar a analytika nezměněny.
+
+- Aktualizace 24.12. 19:46: uživatel zkrátil rodinné procházky do 19:45 a požaduje nejvýše jednu skupinku. Od 19:45 do půlnoci žádné simulované venkovní postavy; živá GPS a vozidla beze změny.

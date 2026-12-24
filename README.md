@@ -1,6 +1,6 @@
 # Vánoční Letovice
 
-Verze 1.10.25
+Verze 1.10.26
 
 Ručně zkontrolováno 333 uličních úseků a samostatný areál hřbitova. [Posledních 50 úseků](docs/MAIN-TOWN-50-REVIEW.md).
 

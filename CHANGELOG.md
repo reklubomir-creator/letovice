@@ -1,3 +1,9 @@
+# 1.10.26 · 24. 12. 2026
+
+- Dárečky i hvězdička mají od 19:47 skutečné mapové souřadnice, výšku a stálou velikost ve světě; reagují na zoom, posun a natočení kamery. Automatické vypnutí beze změny.
+
+- Štědrý večer od 19:45 do půlnoci bez simulovaných chodců, rodin a dalších venkovních postav. Od 16:00 nejvýše jedna rodinná skupina, nikoli kopie. Skutečná GPS, vozidla IZS, výzdoba, dárky a hvězdička zůstávají.
+
 # 1.10.25 · 24. 12. 2026
 
 - Jednorázové sněžení barevných pixelových dárků a jedna poletující hvězdička po celém zobrazení mapy od 19:39 do půlnoci českého času; automatické ukončení i bez obnovení stránky. Respektuje vypnutí animací a sněžení.
