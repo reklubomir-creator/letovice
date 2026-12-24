@@ -1,7 +1,8 @@
 import {routeSpeed} from './osm-traffic.js'
 import {along,clamp} from './geo.js'
-import {collisionLimitedRoad,roadPose,roadIndex} from './road-collision.js'
+import {collisionLimitedRoad,vehiclePose,roadIndex} from './road-collision.js'
 import {segmentCross,gateOffset} from './topology.js'
+import {emergencyPriority} from './emergency-priority.js'
 // Compute longitudinal stop lines once for each route. Only actual crossings
 // of the road axis qualify; passing near the crossing is insufficient.
 export function routeGates(path,crossings){
@@ -37,7 +38,7 @@ export function routeGates(path,crossings){
 // actual arc distance. No changes to live GPS positions or route reservations.
 export function followingCaps(items){
  const index=roadIndex(),poses=new Map(),result=new Map()
- for(const v of items)if(v.l){const pose=roadPose(v.l,v.state.d,v.half,v.width||1);poses.set(v,pose);index.put(v,pose)}
+ for(const v of items)if(v.l){const pose=vehiclePose(v);poses.set(v,pose);index.put(v,pose)}
  for(const v of items){
   if(v.gps||!poses.has(v))continue
   const p=poses.get(v),speed=Math.max(0,v.state.speed||0),reach=Math.min(65,Math.max(20,speed*2.7+v.half+10))
@@ -48,6 +49,7 @@ export function followingCaps(items){
    const same=v.l===other.l,heading=p.dx*q.dx+p.dy*q.dy
    const ahead=same?other.state.d-v.state.d:x*p.dx+y*p.dy
    if(ahead<=0||ahead>reach)continue
+   if((v.state.lateral||other.state.lateral)&&heading>.84&&Math.abs(x*p.dy-y*p.dx)>=p.width+q.width+.21)continue
    if(!same&&(heading<.67||Math.abs(x*p.dy-y*p.dx)>Math.min(p.width,q.width)+.6))continue
    const gap=ahead-p.half-q.half-1.6,leader=Math.max(0,other.state.speed||0)
    // Time headway control approaches the leader's speed, not an abrupt stop.
@@ -63,6 +65,7 @@ export function followingCaps(items){
 // Persistent route progress. Virtual travel time is paused by a queue; buses
 // retain their stop dwell times and never jump to the published timetable.
 export function advanceRoad(items,closed,dt,walkers=[],followingCache=null){
+ const emergencyCaps=emergencyPriority(items,dt,walkers)
  // The comfort predictor is not the collision solver. Refresh at 4 Hz in
  // the live map, while the actual safety envelope is checked each step.
  let following
@@ -77,12 +80,13 @@ export function advanceRoad(items,closed,dt,walkers=[],followingCache=null){
  const active=[]
  for(const v of items){
   const st=v.state,from=st.d,desired=Math.max(from,v.target(st.time+dt))
-  const speed=Math.max(0,st.speed||0),cap=v.gps?v.maxSpeed:routeSpeed(v.l,from,v.maxSpeed)
-  const wanted=Math.min(cap,following.get(st)??Infinity)
+  const speed=Math.max(0,st.speed||0),cap=v.gps?v.maxSpeed:routeSpeed(v.l,from,v.maxSpeed,v.emergency?1.38:1)
+  const emergencyCap=emergencyCaps.get(st)??Infinity
+  const wanted=Math.min(cap,following.get(st)??Infinity,emergencyCap)
   const nextSpeed=Math.min(cap,wanted<speed?Math.max(wanted,speed-3.5*dt):Math.min(wanted,speed+2.2*dt))
-  const target=Math.min(desired,from+Math.max(nextSpeed,.1)*dt)
+  const target=Math.min(desired,from+Math.max(nextSpeed,emergencyCap===0?0:.1)*dt)
   const gate=v.gates.find(g=>g.gate+v.half+2>=from&&g.gate-from<160)
-  active.push({...v,from,next:target,gate,nextSpeed,wantsMove:desired>from+.002})
+  active.push({...v,from,next:target,gate,nextSpeed,waitsForEmergency:emergencyCap===0&&nextSpeed<.015,wantsMove:desired>from+.002})
  }
  // Compare different routes approaching the same crossing on the same side.
  const groups=new Map()
@@ -116,7 +120,7 @@ export function advanceRoad(items,closed,dt,walkers=[],followingCache=null){
   // Only count an unwanted standstill caused by another vehicle. A scheduled
   // stop, pedestrian, closed gate or an ordinary moving queue is not a jam.
   const blockers=(v.blockers||[]).filter(o=>o.state).map(o=>o.state)
-  const blocked=v.wantsMove&&!v.waitsForGate&&delta<.015*dt&&blockers.length>0&&!(v.blockers||[]).some(o=>!o.state)
+  const blocked=v.wantsMove&&!v.waitsForGate&&!v.waitsForEmergency&&delta<.015*dt&&blockers.length>0&&!(v.blockers||[]).some(o=>!o.state)
   st.blockedFor=blocked?(st.blockedFor||0)+dt:0
   st.blockedBy=blocked?blockers:[]
  }
@@ -131,7 +135,7 @@ export function deadlockVictims(items,threshold=8){
  function visit(st){
   if(onStack.has(st)){
    const cycle=stack.slice(stack.indexOf(st)).map(s=>eligible.get(s))
-   const options=cycle.filter(v=>!v.gps).sort((a,b)=>Number(!!a.bus)-Number(!!b.bus)||String(a.id).localeCompare(String(b.id)))
+   const options=cycle.filter(v=>!v.gps&&!v.emergency).sort((a,b)=>Number(!!a.bus)-Number(!!b.bus)||String(a.id).localeCompare(String(b.id)))
    if(options.length)victims.add(options[0].id)
    return
   }

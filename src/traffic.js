@@ -5,13 +5,14 @@ import {networkMatcher,routeRules,routeSpeed,railSpeedProfile,sharedSwitches,swi
 import {loadRailSignals,signalAspect,drawRailSignal} from './rail-signals.js'
 import {bayRoute,departures} from './square-stops.js'
 import {alignment,coach} from './rail.js'
-import {roadPose,roadIndex,walkerBox,laneMatcher} from './road-collision.js'
+import {roadPose,vehiclePose,roadIndex,walkerBox,laneMatcher} from './road-collision.js'
 import {chooseTrack,advanceTrain,timeAtPosition,trainLength,forecastConflict} from './rail-dispatch.js'
 import {crossingGateSigns,gateGeometry} from './topology.js'
 import {panel,faceView,approachNormal} from './oriented-props.js'
 import {crossingTrackRange,crossingTrainWindow,crossingStates,crossingLights} from './crossing.js'
 import {routeGates,advanceRoad} from './road-traffic.js'
 import {emergencyTrips} from './vehicle-life.js'
+import {isEmergency,emergencyApproach} from './emergency-priority.js'
 import {along,coords,distancePath,clamp,random} from './geo.js'
 import {passengerStops,delayReport} from './timetable.js'
 import {connectKordis} from './kordis.js'
@@ -151,7 +152,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  }
  const matchLane=laneMatcher(M.data?.lines,transport.roads)
  const roundaboutArcs=(M.data?.lines||[]).filter(l=>[37200905,1582479118,1582479119,1582479120].includes(l.id))
- const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;return applyRoadRules(matchLane(l))}
+ const markRoad=l=>{l.roundaboutArcs=roundaboutArcs;l.priorityCrossings=M.data.transport?.zebras||[];return applyRoadRules(matchLane(l))}
  const geometryOf=id=>{
   if(!geometry.has(id))geometry.set(id,distancePath(coords(data.paths[id])))
   return geometry.get(id)
@@ -183,6 +184,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
  }
  let cars=[],key,live=[],signalRuns=[],stamp,now=Date.now(),day,sec
  let emergencyRoutes
+ const emergencyPolicePaths=new WeakMap()
  const crossingRanges=new Map(),crossingWindows=new WeakMap()
  function windowsFor(run,crossings,lane){
   let cache=crossingWindows.get(run.trip)
@@ -328,10 +330,10 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   }
   const signals=crossingStates(crossings,windows,0),closed=new Set(signals.flatMap((s,k)=>s.blocked?[k]:[]))
   const items=[],seen=new Set(),spawnIndex=roadIndex()
-  for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width))
+  for(const [id,s] of states)if(s.l&&s.d<=s.l.len)spawnIndex.put(id,roadPose(s.l,s.d,s.half,s.width,s.lateral||0))
   for(const w of walkers)spawnIndex.put(w,walkerBox(w.p,w.r))
   const bodies=walk?roadIndex():null,approach=walk?roadIndex():null
-  function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw,gps=false,bus=false){
+  function enqueue(id,pathId,l,target,initialTime,half,maxSpeed,draw,gps=false,bus=false,emergency=false){
    if(retiredRoad.has(id))return
    if(deferredRoad.has(id)){
     if(!gps&&now<deferredRoad.get(id))return
@@ -351,7 +353,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     spawnIndex.put(id,roadPose(l,d,half,width))
    }
    if(state.d>l.len)return
-   items.push({id,state,gates:gates.get(pathId),target,half,width,maxSpeed,draw,l,gps,bus})
+   items.push({id,state,gates:gates.get(pathId),target,half,width,maxSpeed,draw,l,gps,bus,emergency})
   }
   for(const {id,start,speed,color,truck,kind,active}of cars){
    const age=time-start
@@ -361,11 +363,14 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    if(age*speed>geometryOf(id).len&&!states.has(key)&&!pendingRoad.has(key))continue
    const l=road(id)
    if(!['ambulance','fire','police'].includes(kind)&&l.osmRules?.reasons.length)continue
-   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,d=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed}))
+   enqueue(key,id,l,t=>Math.max(0,t*speed),age,kind==='semi'?8.1:kind==='ambulance'?2.95:truck?4.05:2.13,speed,(d,st)=>vehicle(M,l,d,1,color,false,false,false,null,truck,{kind,active,now,speed,lateral:st.lateral,maneuverSignal:st.maneuverSignal}),false,false,isEmergency(kind,active))
   }
   for(const v of police){
-   const l=v.path,speed=l.len/v.period,heavy=v.extra.kind==='refuse'
-   enqueue(v.tripId,v.tripId,l,t=>Math.min(l.len,Math.max(0,t*speed)),v.age,heavy?4.05:2.13,Math.max(speed,1),d=>vehicle(M,l,d,1, heavy?v.id:1,false,false,false,null,heavy,{...v.extra,now,speed}))
+   const emergency=isEmergency(v.extra.kind,v.extra.active)
+   let l=v.path
+   if(emergency){if(!emergencyPolicePaths.has(l))emergencyPolicePaths.set(l,markRoad(distancePath(l.pts)));l=emergencyPolicePaths.get(l)}
+   const speed=l.len/v.period,heavy=v.extra.kind==='refuse'
+   enqueue(v.tripId,v.tripId,l,t=>Math.min(l.len,Math.max(0,t*speed)),v.age,heavy?4.05:2.13,Math.max(speed,1),(d,st)=>vehicle(M,l,d,1, heavy?v.id:1,false,false,false,null,heavy,{...v.extra,now,speed,lateral:st.lateral,maneuverSignal:st.maneuverSignal}),false,false,emergency)
   }
   for(const run of live){
    run.t=Math.floor(run.t)+now%1000/1000
@@ -376,7 +381,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     if(model){if(state)state.time=run.t-step;else pendingRoad.delete(k)}
     enqueue(k,key,l,model?model.target:t=>position({...adjusted,t},l.len),run.t,5.2,18,(d,st)=>{
      run.xy=along(l,d);run.gpsFix=fix?.f||null;run.focusUp=0;run.delay=Math.max(0,Math.round(run.t-st.time));run.next=run.trip[7].find(m=>m[2]>=st.time-(fix?.late??0));M.live.push(run)
-     vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18})
+     vehicle(M,l,d,1,1,false,true,true,run,false,{now,speed:18,lateral:st.lateral,maneuverSignal:st.maneuverSignal})
     },!!fix,true)
     continue
    }
@@ -412,8 +417,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    for(let d=q.base+24;d<=Math.min(q.path.len,q.base+80);d+=8)points.push(roadPose(q.path,d,2.13))
    zones.push({bus:roadPose(q.path,q.base,5.2),speed,points})
   }
-  for(const v of items)if(zones.length&&!v.gps&&!v.bus&&String(v.id).startsWith('car:')){
-   const p=roadPose(v.l,v.state.d,v.half,v.width)
+  for(const v of items)if(zones.length&&!v.gps&&!v.bus&&!v.emergency&&String(v.id).startsWith('car:')){
+   const p=vehiclePose(v)
    for(const zone of zones)v.maxSpeed=Math.min(v.maxSpeed,queueSpeedCap(p,zone))
   }
   const released=step>0?advanceRoad(items,closed,step,walkers,followingCache):new Set()
@@ -423,7 +428,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
    else retiredRoad.add(v.id)
   }
   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len){
-   const d=v.state.d,pose=roadPose(v.l,d,v.half,v.width)
+   const d=v.state.d,pose=vehiclePose(v)
    bodies?.put(v,pose)
    // Offscreen cars remain in physics and collisions. Buses also keep
    // their live metadata callbacks, even when they are outside the view.
@@ -436,7 +441,7 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
   // collision solver, so a guessed queue cannot hold back a real GPS vehicle.
   if([...queues.values()].some(q=>q.active||q.cars.some(Boolean))){
    const occupied=roadIndex()
-   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len)occupied.put(v.id,roadPose(v.l,v.state.d,v.half,v.width))
+   for(const v of items)if(!released.has(v.id)&&v.state.d<=v.l.len)occupied.put(v.id,vehiclePose(v))
    for(const w of walkers)occupied.put(w,walkerBox(w.p,w.r))
    for(const [k,q] of queues){
     const bus=states.get('bus:'+k)
@@ -469,8 +474,8 @@ export function movement(M,data,vehicle,gps=connectKordis(M)){
     queue([s.x,s.y],()=>drawRailSignal(M,s,signalAspect(s,active)))
    }
   }
-  M.animationStats={...M.animationStats,roadVehicles:items.length,trains:trainStates.size,drawObjects:draws.length}
-  if(walk)walk(queue,(p,r)=>bodies.free(walkerBox(p,r)),(p,r)=>approach.free(walkerBox(p,r)))
+  M.animationStats={...M.animationStats,roadVehicles:items.length,emergencyVehicles:items.filter(v=>v.emergency).length,emergencyPassing:items.filter(v=>v.state.passing).length,emergencyYielding:items.filter(v=>!v.emergency&&v.state.lateral>0).length,trains:trainStates.size,drawObjects:draws.length}
+  if(walk)walk(queue,(p,r)=>bodies.free(walkerBox(p,r)),(p,r)=>approach.free(walkerBox(p,r)),emergencyApproach(items.filter(v=>!released.has(v.id))))
   for(const o of draws.sort((a,b)=>a.depth-b.depth))o.draw()
   if(M.focusVehicle){
    const v=findLiveRun(M.live,M.focusVehicle)

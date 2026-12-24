@@ -90,11 +90,11 @@ export function laneOffset(route,d){
   next?next+(target-next)*smooth((b-d)/20):target)
 }
 // Match the renderer's right-hand lane and rigid vehicle chord.
-export function roadPose(l,at,half,width=1){
+export function roadPose(l,at,half,width=1,lateral=0){
  const chord=half>7?6.2:half>4.5?3.7:half>3.1?3.5:3.1
  const A=along(l,at-chord),B=along(l,at+chord),d=Math.hypot(B[0]-A[0],B[1]-A[1])
  const [x,y,ux,uy]=along(l,at),dx=d?(B[0]-A[0])/d:ux,dy=d?(B[1]-A[1])/d:uy
- const offset=laneOffset(l,at)
+ const offset=laneOffset(l,at)+lateral
  // Round a sharp vertex without changing timetable distance or moving
  // endpoints. Limit the adjustment on hairpins and at turnarounds.
  const mx=(A[0]+B[0])/2-x,my=(A[1]+B[1])/2-y
@@ -110,6 +110,8 @@ export function roadPose(l,at,half,width=1){
  }
  return pose
 }
+// Physics, visible sprites and spawn checks all use the same lateral position.
+export const vehiclePose=(v,d=v.state.d)=>roadPose(v.l,d,v.half,v.width||1,v.state?.lateral||0)
 // Separating-axis test for two oriented ground-plane rectangles.
 export function roadOverlap(a,b,gap=.20){
  const dx=b.x-a.x,dy=b.y-a.y
@@ -143,14 +145,14 @@ export function collisionLimitedRoad(active,walkers=[]){
  const index=roadIndex(),memo=new Map()
  const pose=(v,d)=>{
   let cache=memo.get(v);if(!cache){cache=new Map();memo.set(v,cache)}
-  if(!cache.has(d))cache.set(d,roadPose(v.l,d,v.half,v.width||1))
+  if(!cache.has(d))cache.set(d,vehiclePose(v,d))
   return cache.get(d)
  }
  const vehicles=active.filter(v=>v.l)
  for(const w of walkers)index.put(w,walkerBox(w.p,w.r))
  for(const v of vehicles)index.put(v,pose(v,v.from))
  // Vehicles already in motion get priority over a vehicle trying to enter.
- for(const v of vehicles.sort((a,b)=>Number(!!b.gps)-Number(!!a.gps)||b.nextSpeed-a.nextSpeed||b.from-a.from)){
+ for(const v of vehicles.sort((a,b)=>Number(!!b.gps)-Number(!!a.gps)||Number(!!b.emergency)-Number(!!a.emergency)||b.nextSpeed-a.nextSpeed||b.from-a.from)){
   v.blockers=[]
   index.remove(v)
   const owner=v.state||v
@@ -158,7 +160,7 @@ export function collisionLimitedRoad(active,walkers=[]){
   owner.yieldsTo=null
   // Yield before entering a bend if the oncoming vehicle could pass
   // here but could no longer clear our next position.
-  if(v.next>v.from){
+  if(v.next>v.from&&!v.state?.passing){
    const here=pose(v,v.from),next=pose(v,v.next)
    // An oncoming semi needs room for its whole length before a narrow
    // turn. Include the longest reserved vehicle in the broad phase.

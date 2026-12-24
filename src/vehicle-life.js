@@ -190,7 +190,8 @@ export function emergencyTrips(day,hour,routeIds){
  const r=random((day*24+hour)*97813+7531),types=['police','ambulance','fire']
  return Array.from({length:3},(_,j)=>{
   const kind=types[Math.floor(r()*types.length)]
-  return {id:routeIds[Math.floor(r()*routeIds.length)],minute:j*20+3+r()*13,kind,active:r()<.38,speed:kind==='fire'?11:13}
+  const id=routeIds[Math.floor(r()*routeIds.length)],minute=j*20+3+r()*13,active=r()<.38
+  return {id,minute,kind,active,speed:active?(kind==='fire'?17.8:19.5):kind==='fire'?11:13}
  })
 }
 export function vehicleLampEnds({train=false,engine=false,tail=false,parked=false}={}){

@@ -181,12 +181,12 @@ export function policeFleetFrame(layout,ms=Date.now()){
   const offset=v.kind==='municipal'?900+stableRoll(a.date,cycle,v.id)*600:idx*1800+180+stableRoll(a.date,cycle,v.id)*360
   const outing=v.outings[Math.floor(stableRoll(a.date,cycle,v.id,'destination')*v.outings.length)]
   if(hour>=8.25&&hour<20&&outing){
-   const out=travel(outing.out),back=travel(outing.back)
+   const beacon=v.kind==='state'&&stableRoll(a.date,cycle,v.id,'beacon')<.24
+   const out=beacon?Math.max(12,outing.out.len/18):travel(outing.out),back=travel(outing.back)
    if(out+back<1100&&phase>=offset&&phase<offset+out+back){
     reserved.add(outing.dest)
     // A minority of existing state-police outbounds read as fictional calls.
     // School duty, returns and parked vehicles remain unlit.
-    const beacon=v.kind==='state'&&stableRoll(a.date,cycle,v.id,'beacon')<.24
     if(phase<offset+out)vehicles.push(carAt(v,outing.out,phase-offset,out,a.date+':'+cycle+':out',beacon))
     else vehicles.push(carAt(v,outing.back,phase-offset-out,back,a.date+':'+cycle+':back'))
     continue

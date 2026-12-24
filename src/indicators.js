@@ -57,3 +57,9 @@ export function turnIndicator(route,at,now=0,speed=10){
  const e=cache.get(route).find(e=>at>=e.d-(e.lead??lead)&&at<=e.d+(e.roundabout?3:5))
  return e&&Math.floor(now/375)%2===0?e.side:0
 }
+
+// An explicit lateral maneuver takes precedence over geometric junction
+// signals, including the dark phase of the flasher.
+export function vehicleIndicator(route,at,now=0,speed=10,maneuver=0){
+ return maneuver?Math.floor(now/375)%2===0?maneuver:0:turnIndicator(route,at,now,speed)
+}

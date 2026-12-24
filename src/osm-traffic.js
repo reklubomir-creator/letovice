@@ -88,7 +88,7 @@ export function routeRules(roads={},restrictions=[]){
   return route
  }
 }
-export function routeSpeed(route,at,fallback){
+export function routeSpeed(route,at,fallback,multiplier=1){
  let limit=fallback
  const spans=route?.osmRules?.spans||[]
  let lo=0,hi=spans.length
@@ -96,7 +96,7 @@ export function routeSpeed(route,at,fallback){
  for(let i=lo;i<spans.length;i++){
   const s=spans[i]
   if(s.lo>at+Math.max(12,fallback*fallback/4))break
-  if(s.speed!=null)limit=Math.min(limit,Math.sqrt(s.speed*s.speed+4*Math.max(0,s.lo-at)))
+  if(s.speed!=null)limit=Math.min(limit,Math.sqrt((s.speed*multiplier)**2+4*Math.max(0,s.lo-at)))
  }
  return limit
 }

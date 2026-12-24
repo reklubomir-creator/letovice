@@ -11,7 +11,7 @@ import {refuseFleetLayout,refuseFleetFrame,refuseBeacon} from './refuse-fleet.js
 import {yardLife} from './yard.js'
 import {civicLayout,civicWalkClear,civicStroll,civicFrame} from './civic-cameo.js'
 import {bodyClass,carDimensions,carSections,specialLoad,trainBody,vehiclePalette,vehicleCabProfile,cargoFaces,truckBeacon,beaconLit,emergencyLivery} from './vehicle-style.js'
-import {turnIndicator} from './indicators.js'
+import {vehicleIndicator} from './indicators.js'
 import {drawWater} from './water-life.js'
 import {walkerIndex,screenBounds} from './performance.js'
 import {krajStep,drawKrajanek,krajIsOpen} from './ice-krajanek.js'
@@ -214,7 +214,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
  const carriage=train?coach(l,at):null
  if(train){[X,Y]=carriage.point(0);tx=carriage.dx;ty=carriage.dy}
  else if(!extra.parked&&!extra.yard&&!extra.own){
-  const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13)
+  const pose=roadPose(l,at,still?5.2:semi?8.1:truck?4.05:extra.kind==='ambulance'?2.95:2.13,1,extra.lateral||0)
   X=pose.x;Y=pose.y;tx=pose.dx;ty=pose.dy
  }
  const roadLevel=train||extra.parked?null:(halasovaRoadLevel(M.height,X,Y)??zastavkyRoadLevel(M.height,X,Y))
@@ -691,7 +691,7 @@ function vehicle(M,l,at,dir,i,train=false,engine=false,still=false,run=null,truc
   }
  }
  if(z>.40&&!extra.parked){
-  const indicator=train?0:turnIndicator(l,at,extra.now??Date.now(),extra.speed??10)
+  const indicator=train?0:vehicleIndicator(l,at,extra.now??Date.now(),extra.speed??10,extra.maneuverSignal)
   for(let v of [-1,1])for(let u of [-1,1]){
    if(u*L<lo||u*L>hi||u===1&&!ends.front||u===-1&&!ends.rear)continue
    const edge=p(u*L,W,0)[0]-p(u*L,-W,0)[0]
@@ -1043,7 +1043,7 @@ export function animate(M){
    if(s>=1.38)walk((p,draw)=>draws.push({p,draw}),()=>true,()=>true)
    for(const item of draws.map(o=>({...o,depth:-M.cam.S*o.p[0]+M.cam.C*o.p[1]})).sort((a,b)=>a.depth-b.depth))item.draw()
   }
-  function walk(queue,free,clearTrack){
+  function walk(queue,free,clearTrack,clearEmergency=()=>true){
   const wanted=new Set(),occupied=parkedDraws.map(o=>({p:o.p,r:o.r||1.15}))
   if(krajIsOpen(actual.hour)&&inside([-171,-24],walkBounds)){
    const mascot=krajStep(config.motion?time:0),[u,v]=M.screen(...mascot.p)
@@ -1123,7 +1123,7 @@ export function animate(M){
    if(civicTalk?.agent===a&&!exiting){index.put(a);continue}
    if(civicTalk?.agent===a){civicTalk=null;civicCooldown=12}
    advanceTrip(a,dt,index.nearby(a.p,Math.max(3.7,a.r+1),a),
-    (p,r)=>(centerUnderpassInterior(p)||free(p,r))&&(leavingRail||clearTrack(p,r))&&walkSafe(p,r),clearance.safe,p=>clearance.inRoad(p)||clearance.inRail(p))
+    (p,r)=>(centerUnderpassInterior(p)||free(p,r))&&(leavingRail||clearTrack(p,r))&&(exiting||!clearance.inRoad(p)||clearEmergency(p,r))&&walkSafe(p,r),clearance.safe,p=>clearance.inRoad(p)||clearance.inRail(p))
    if(walkerIndoors(a)){index.remove(a);a.active=false}
    else index.put(a)
   }

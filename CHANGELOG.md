@@ -1,3 +1,7 @@
+# 1.10.24 · 24. 12. 2026
+
+- IZS se zapnutými majáky: rychlejší simulovaný průjezd, bezpečné předjetí kde je prostor, včasný úhyb a čekání aut, chodci čekají před vozovkou. Blinkry při změně pruhu; železniční uzávěry a živá GPS beze změny.
+
 # 1.10.23 · 24. 12. 2026
 
 - Textová nápověda č. 24 v Hrací kartě se otevírá o české půlnoci jako ostatní. Galerie a řešení až ve 12:00; žádná změna soukromých dat.

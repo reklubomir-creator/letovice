@@ -1,4 +1,6 @@
-# Checkpoint 24.12.2026 – 1.10.23
+# Checkpoint 24.12.2026 – 1.10.24
+
+- 24.12.2026 08:02: [pracovní úprava IZS](IZS-PRIORITY.md) – rychlejší aktivní výjezdy, bezpečné předjetí kde je dostatečný prostor, plynulé uhýbání vozidel, čekání chodců před vozovkou. Uživatel 24.12. 08:59 schválil nasazení včetně směrovek. Oprava Bártovy zůstává samostatně k přejímce.
 
 - 23.12.2026 23:06 schválená revize obou bytových domů J. Haška 14 a 16 dle Street View a ortofota. [Podklady](HASKA-14-16.md). Uživatel schválil před nasazením; beze změn adventu.
 

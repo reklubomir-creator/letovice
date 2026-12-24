@@ -1,0 +1,10 @@
+# Priorita simulovaných výjezdů IZS – pracovní návrh 24.12.2026
+
+Zadání uživatele 08:02: IZS se zapnutými majáky musí jezdit rychleji než ostatní, předjíždět, auta a chodci musí uhýbat a čekat.
+
+- Modrý maják znamená aktivní simulovaný výjezd, ne okamžitou fázi blikání. Hasiči mají volnou cestou cíl 17,8 m/s (64 km/h), sanitka 19,5 m/s, aktivní policejní výjezd až 18 m/s. Lokální fyzické omezení, stále platná skutečná trasa a uzavřený přejezd; při pomalém vůdci bez místa se IZS řadí za vůdce, nikoli do chodníku, proti překážce nebo mimo silnici.
+- Předjetí jen na ověřeně dostatečně široké obousměrné a rovné vozovce, mimo křižující či blízká protijedoucí vozidla, kruhové objezdy, zebry a přejezdy. Vozidlo před IZS postupně uhýbá k pravému obrubníku a čeká, aktivní výjezd najde potřebný boční odstup. Po projetí celé délky se oba bezpečně vracejí. Na úzké silnici vozidla zpomalí/uhnou jen v dostupné šířce, kolizní solver kontroluje obálky ve všech krocích.
+- Vstup na vozovku při blížícím se výjezdu je pro nové přecházející chodce pozastaven. Chodce, kteří jsou již na vozovce, nechá fyzika bezpečně dojít; žádné zatlačení do zdi nebo do automobilu. Živé GPS autobusy a vlaky nemění trasu, nepřidáváme nový provoz ani odhady jejich pohybu.
+- Uživatel schválil nasazení 24.12. v 08:59, včetně doplněných směrovek. Reálný snímek mapy Nádražní: OSM 283082965, úsek 140,8 m, šířka 6,4 m. Deterministická ukázka na skutečné geometrii: za 2,4 s osobní automobil stojí, za 3,2 s jej hasiči předjíždějí, za 5,5 s jsou oba zpět v původním pruhu. Ověřeno testovací kolizní fyzikou a skutečným mapovým vykreslovačem; také mobilní start aplikace. Nové testy: aktivní/pouze vizuální maják, široká/úzká a obsazená vozovka, vlaková uzávěra a zebra, GPS autobus, čekání chodce a průjezd skutečnou Nádražní.
+
+24.12. v 08:19 uživatel požádal ověřit blinkry při úhybu. Směrovka se rozbliká v zamýšleném směru změny pruhu, vpravo při úhybu k okraji, vlevo při návratu; IZS při předjetí vlevo, při zařazení vpravo. Běží do dokončení manévru a po krátký dozvuk, jinak původní směrovky podle trasy. Živé GPS se nemění.

@@ -1,5 +1,11 @@
 # Letovice – pravidla agenta 2.5
 
+- 24.12.2026 08:59 | 1.10.24 | uživatel schválil nasazení IZS včetně směrovek. Průjezd se zapnutými majáky, úhyb a čekání vozidel/chodců; bezpečný návrat do pruhu. Oprava Bártovy a ostatní samostatné návrhy zůstávají mimo vydání.
+
+- 24.12.2026 08:19 | pracovní návrh IZS | směrovky vpravo při uhýbání, vlevo při návratu; IZS při předjíždění vlevo, při zařazení vpravo. Zachovat blikání i původní směrovky na křižovatkách.
+
+- 24.12.2026 08:02 | pracovní návrh IZS | uživatel požaduje, aby výjezd se zapnutými majáky byl rychlejší, bezpečně předjížděl, auta uhnula a čekala a chodci nevstupovali do průjezdu. Prioritní simulace pouze u aktivních hasičů, záchranky a policie; skutečné GPS, koleje, původní trasy a vypnuté majáky zachovat. Před nasazením vizuální přejímka; [podklady](docs/IZS-PRIORITY.md).
+
 - 24.12.2026 07:27 | 1.10.23 | uživatel upřesnil, že dnešní textová nápověda č. 24 má být dostupná již ráno jako ostatní dny. Veřejná řešení, adresy a fotogalerie zůstávají serverově zamčené do 12:00 SEČ; předtištěná 24 beze změny. Tímto se nahrazuje původní polední termín textové nápovědy.
 
 - 23.12.2026 22:54–23:06 | 1.10.22 | uživatel požádal zkontrolovat J. Haška 16 a upravit oba navazující domy 14/16. Street View srpen 2026, ČÚZK: čtyři plná pohledová podlaží + podkroví, skutečné západní vstupy, dřevěné lodžie, krémovo-meruňková fasáda, střešní vikýře a borovice; žádné dveře na štítech. Zachovat parkoviště a dopravní osy. [Doklady](docs/HASKA-14-16.md). Náhled obou domů schválen uživatelem „Ok“ 23:06:31; vydání pouze této opravy, bez změny adventu.
