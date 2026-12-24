@@ -1,4 +1,6 @@
-# Checkpoint 24.12.2026 – 1.10.24
+# Checkpoint 24.12.2026 – 1.10.25
+
+- Sněžení dárků a jedna poletující hvězdička 24.12.2026 od 19:39 do 00:00 SEČ; automaticky skončí bez obnovy stránky. Bez změny ostatních rozpracovaných revizí.
 
 - 24.12.2026 08:02: [pracovní úprava IZS](IZS-PRIORITY.md) – rychlejší aktivní výjezdy, bezpečné předjetí kde je dostatečný prostor, plynulé uhýbání vozidel, čekání chodců před vozovkou. Uživatel 24.12. 08:59 schválil nasazení včetně směrovek. Oprava Bártovy zůstává samostatně k přejímce.
 

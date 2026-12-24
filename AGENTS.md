@@ -1,5 +1,7 @@
 # Letovice – pravidla agenta 2.5
 
+- 24.12.2026 19:39 | 1.10.25 | uživatel požádal o sněžení dárků všude ihned až do půlnoci a jednu poletující hvězdičku; jednorázová animace ve všech záběrech, podle skutečného českého času, bez zásahu do geometrie, dopravy či počasí. Respektovat vypnuté sněžení/animace.
+
 - 24.12.2026 08:59 | 1.10.24 | uživatel schválil nasazení IZS včetně směrovek. Průjezd se zapnutými majáky, úhyb a čekání vozidel/chodců; bezpečný návrat do pruhu. Oprava Bártovy a ostatní samostatné návrhy zůstávají mimo vydání.
 
 - 24.12.2026 08:19 | pracovní návrh IZS | směrovky vpravo při uhýbání, vlevo při návratu; IZS při předjíždění vlevo, při zařazení vpravo. Zachovat blikání i původní směrovky na křižovatkách.

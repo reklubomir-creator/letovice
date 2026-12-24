@@ -1,3 +1,7 @@
+# 1.10.25 · 24. 12. 2026
+
+- Jednorázové sněžení barevných pixelových dárků a jedna poletující hvězdička po celém zobrazení mapy od 19:39 do půlnoci českého času; automatické ukončení i bez obnovení stránky. Respektuje vypnutí animací a sněžení.
+
 # 1.10.24 · 24. 12. 2026
 
 - IZS se zapnutými majáky: rychlejší simulovaný průjezd, bezpečné předjetí kde je prostor, včasný úhyb a čekání aut, chodci čekají před vozovkou. Blinkry při změně pruhu; železniční uzávěry a živá GPS beze změny.

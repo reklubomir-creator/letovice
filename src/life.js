@@ -1,3 +1,4 @@
+import {giftSnowActive,drawGiftSnow,drawGiftStar} from './gift-snow.js'
 import {centerUnderpassInterior,centerUnderpassRampHeight} from './center-road-fixes.js'
 import {zastavkyRoadLevel} from './zastavky-bridges.js'
 import {halasovaRoadLevel} from './halasova-bridges.js'
@@ -1198,7 +1199,10 @@ export function animate(M){
     c.stroke()
    }
   }
-  if(config.snow&&(config.weather==='winter'||weather?.snow)||flurry>0){
+  if(giftSnowActive(Date.now(),config)){
+   drawGiftSnow(c,flakes,w,h,time)
+   drawGiftStar(c,w,h,time)
+  }else if(config.snow&&(config.weather==='winter'||weather?.snow)||flurry>0){
    const N=flurry>0?flakes.length:Math.min(flakes.length,Math.round(w*h/5050))
    for(let i=0;i<N;i++){
     let [u,v,k,j]=flakes[i],y=mod(v*h+time*(13+34*k),h+9)-3,x=mod(u*w+time*(wind+k*4)+Math.sin(time*.7+j)*13,w+4)
