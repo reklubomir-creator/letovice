@@ -24,5 +24,6 @@ export const cardClues=Object.freeze({
  20:'Skladatel, co v Litomyšli spatřil svět,\npo něm je ulice pojmenovaná hned.\n\nS písní na rtu se v podvečer projdi,\nčíslo dvacáté za oknem najdi.',
  21:'Na stejné ulici zůstaň co včera,\ni dnes tam hledej světlo za večera.',
  22:'Na klondajku zůstaň, nikam neutíkej,\nv jeho bočních ulicích dobře se dívej.',
- 23:'Z klondajku směrem dolů cesta vede,\npo místním novináři jméno nese.\n\nKdyž z kopce ke kruháči půjdeš,\npak předposlední číslo najdeš.'
+ 23:'Z klondajku směrem dolů cesta vede,\npo místním novináři jméno nese.\n\nKdyž z kopce ke kruháči půjdeš,\npak předposlední číslo najdeš.',
+ 24:'Všechna čísla už máš?\nPak určitě na náměstí přispěcháš.\n\nV poledne pravé, pod vánoční strom,\nbude zde svítit okno jak hrom!'
 })

@@ -39,7 +39,7 @@ test('the card round-trips, resets only its own key, and handles denied local st
 test('verified clues use publication numbers and preserve separate verses',async()=>{
  const {cardClues,clueSource}=await import('../src/advent-play-clues.js')
  const days=Object.keys(cardClues).map(Number)
- assert.ok(days.length>=20&&days.length<=23)
+ assert.equal(days.length,24)
  assert.deepEqual(days,Array.from({length:days.length},(_,i)=>i+1))
  assert.ok(Object.values(cardClues).every(text=>typeof text==='string'&&text.includes('\n')))
  assert.match(cardClues[1],/budova má strany čtyři/)
@@ -94,11 +94,14 @@ test('24 clue tiles respect the Czech midnight boundary and missing source conte
  const twentyThird=Date.UTC(2026,11,22,23)
  assert.equal(cardClueSlots({},twentyThird-1)[22].status,'locked')
  assert.equal(cardClueSlots({},twentyThird)[22].text,'Z klondajku směrem dolů cesta vede,\npo místním novináři jméno nese.\n\nKdyž z kopce ke kruháči půjdeš,\npak předposlední číslo najdeš.')
- const noon=Date.UTC(2026,11,24,11),fixture={24:'Testovací text, bez skutečné nápovědy.'}
- assert.equal(cardClueSlots({},Date.UTC(2026,11,23,23))[23].status,'locked')
- assert.equal(cardClueSlots({},noon-1,fixture)[23].status,'locked')
- assert.equal(cardClueSlots({},noon,fixture)[23].text,fixture[24])
- assert.equal(cardClueSlots({},noon,{})[23].status,'missing')
+ const christmasMidnight=Date.UTC(2026,11,23,23),fixture={24:'Testovací text, bez skutečné nápovědy.'}
+ assert.equal(cardClueSlots({},christmasMidnight-1)[23].status,'locked')
+ assert.equal(cardClueSlots({},christmasMidnight)[23].status,'ready')
+ assert.match(cardClueSlots({},christmasMidnight)[23].text,/V poledne pravé, pod vánoční strom/)
+ assert.equal(cardClueSlots({},christmasMidnight-1,fixture)[23].status,'locked')
+ assert.equal(cardClueSlots({},christmasMidnight,fixture)[23].text,fixture[24])
+ assert.equal(cardClueSlots({},christmasMidnight,{})[23].status,'missing')
+ assert.equal(cardClueSlots({},Date.UTC(2026,11,24,7)).filter(x=>x.status==='ready').length,24)
  assert.equal(cardClueSlots({},Date.UTC(2027,0,1))[0].status,'ready')
 })
 

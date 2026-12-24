@@ -33,7 +33,7 @@ export function fitCardMap(width,height){
 export const cardPickDelay=420
 export function cardClueStatus(number,now=Date.now(),clues=cardClues){
  if(!Number.isInteger(number)||number<1||number>24)return 'missing'
- const opens=number===24?Date.UTC(2026,11,24,11):Date.UTC(2026,11,number-1,23)
+ const opens=Date.UTC(2026,11,number-1,23)
  if(now<opens)return 'locked'
  return Object.hasOwn(clues,number)&&typeof clues[number]==='string'&&clues[number].trim()?'ready':'missing'
 }
@@ -194,7 +194,7 @@ export function mountAdventPlayCard(parent,mapURL){
  }
  function showHints(){
   begin('Nápovědy k okénkům',hintButton)
-  el('p',modal,'Nápovědy se odemykají v den okénka o půlnoci českého času, 24. prosince až ve 12:00. Fajfka označuje zapsané číslo. Jeho nápovědu můžeš otevřít znovu.')
+  el('p',modal,'Nápovědy se odemykají v den okénka o půlnoci českého času. Fajfka označuje zapsané číslo. Jeho nápovědu můžeš otevřít znovu.')
   const grid=el('div',modal,'','play-card-choices play-clue-grid')
   const result=el('div',modal,'','play-card-clue');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true')
   const selectedTitle=el('strong',result)
@@ -222,11 +222,11 @@ export function mountAdventPlayCard(parent,mapURL){
     if(recorded)b.dataset.recorded='true'
     el('span',b,String(number))
     b.disabled=status!=='ready'
-    const suffix=status==='locked'?', od '+number+'. prosince '+(number===24?'12:00':'00:00'):b.disabled?', '+statusText[status]:''
+    const suffix=status==='locked'?', od '+number+'. prosince '+'00:00':b.disabled?', '+statusText[status]:''
     b.setAttribute('aria-label','Nápověda '+number+(recorded?', zapsáno':'')+suffix)
     b.title=b.getAttribute('aria-label')
     if(!b.disabled)b.setAttribute('aria-pressed','false')
-    if(status==='locked')el('small',b,number===24?'12:00':number+'. 12.')
+    if(status==='locked')el('small',b,number+'. 12.')
     if(recorded&&status==='ready')el('small',b,'✓').setAttribute('aria-hidden','true')
     if(status==='missing')el('small',b,'—')
    }

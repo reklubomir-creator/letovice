@@ -1,3 +1,7 @@
+# 1.10.23 · 24. 12. 2026
+
+- Textová nápověda č. 24 v Hrací kartě se otevírá o české půlnoci jako ostatní. Galerie a řešení až ve 12:00; žádná změna soukromých dat.
+
 # 1.10.22 · 23. 12. 2026
 
 - J. Haška 1095/14 a 1096/16: čtyři pohledová podlaží a podkroví, skutečné západní vstupy, dřevěné lodžie, barevné štíty a střešní vikýře, borovice. Stávající parkování a cesty zachovány. Uživatel schválil náhled ve 23:06; adventní galerie a termíny beze změny.

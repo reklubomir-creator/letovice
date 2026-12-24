@@ -1,4 +1,4 @@
-# Checkpoint 23.12.2026 – 1.10.22
+# Checkpoint 24.12.2026 – 1.10.23
 
 - 23.12.2026 23:06 schválená revize obou bytových domů J. Haška 14 a 16 dle Street View a ortofota. [Podklady](HASKA-14-16.md). Uživatel schválil před nasazením; beze změn adventu.
 
@@ -24,7 +24,7 @@
 
 - 23.12.2026 09:23 uživatel schválil celý ranní balík 100 úseků, opravy Bártovy, Albína Krejčího, mostů a podchodu a [nové zázemí a parkoviště Křetínka](PREHRADA-ZAZEMI.md) s informační kartou. Celkem 263 ručně zkontrolovaných úseků. Starší samostatné Na Stráni a ZUŠ zůstávají k přejímce. Další revize po pěti obytnými úseky, čistě lesní spojnice přeskočit.
 
-- Nápověda 23: pouze textový přepis v Hrací kartě od české půlnoci. Č. 24 a obrazové nápovědy 21–24 až 24.12. ve 12:00. Ostatní změny beze změny.
+- Textové nápovědy 1–24 dostupné od české půlnoci; uživatel 24.12. v 07:27 upřesnil, že č. 24 už má být vidět. Galerie včetně fotografií a řešení zůstává uzamčena do 12:00.
 
 - Radar letadel: ADSB.lol klíč uložený jako šifrovaný Secret, 1 000 požadavků/den, vlastní sdílené relé a dvouminutový limit. Produkční Worker 40254d94 po opravě kompatibility vrací HTTP 200 s aktuálními daty; ikona obnovena. [Podklady](../RADAR.md).
 
